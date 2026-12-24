@@ -1,0 +1,38 @@
+ 
+#creation-awaken-list[hidden] { display:none; }
+#creation-awaken-list:not([hidden]) { position:absolute; z-index:7; left:54.4%; top:2.6%; width:41%; height:4.8%; display:flex; gap:1.2%; }
+#creation-awaken-list .creation-awaken-btn {
+  position:static; flex:1 1 0; width:auto; height:100%; min-width:0; padding:0; border:1px solid rgba(224,183,88,.58); border-radius:4px;
+  background:linear-gradient(180deg,rgba(57,43,24,.92),rgba(22,16,10,.92)); color:#f0df9f; font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(10px,1.15vw,16px); white-space:nowrap; text-shadow:0 1px 3px #000;
+}
+#creation-awaken-list .creation-awaken-btn:hover, #creation-awaken-list .creation-awaken-btn.active { color:#fff8d7; border-color:#f2c766; background:linear-gradient(180deg,rgba(104,74,28,.95),rgba(41,27,11,.95)); transform:none; }
+@media (max-width:600px) and (orientation:portrait) {
+   
+  #creation-screen:has(#creation-panel:not(.hidden)) { padding-top:48px; box-sizing:border-box; overflow-x:hidden; }
+  #creation-panel #creation-avatar-stage { height:246px; }
+  #creation-awaken-list:not([hidden]) { left:12px; top:530px; width:calc(100% - 24px); height:40px; gap:5px; }
+  #creation-awaken-list .creation-awaken-btn { font-size:13px; height:40px; }
+}
+ 
+@media not all and (max-width:600px) and (orientation:portrait) {
+  #creation-screen :is(#login-art-stage,#load-art-stage,#creation-panel:not(.hidden)) { width:min(100vw,calc((100vh - var(--orig-bar-h,0px)) * 4 / 3)); }
+}
+ 
+@media (orientation:landscape) and (max-height:520px) {
+  #creation-screen :is(#login-art-stage,#load-art-stage,#creation-panel:not(.hidden)) { width:min(100vw,760px); max-width:none; max-height:none; }
+  #creation-screen #creation-panel:not(.hidden) { top:0; transform:translate(-50%,0); }
+  #creation-screen:has(#login-art-stage) { align-items:flex-start; }
+  #creation-screen #load-select-panel:not(.hidden) { align-items:flex-start; overflow-y:auto; }
+}
+ 
+#load-action-panel #merge-recovery-entry { display:flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; white-space:nowrap; }
+ 
+#login-server-note { margin-top:.9em; color:#f2d98a; font-size:clamp(11px,.85vw,15px); font-weight:700; line-height:1.5; text-align:center; }
+@media (max-width:600px) { #login-server-note { font-size:13px; } }
+ 
+@media (max-width:768px), (max-height:520px) and (pointer:coarse) {
+  #creation-screen { overflow-x:hidden; }
+  #creation-screen, #creation-screen #load-select-panel { scrollbar-width:none; }
+  #creation-screen::-webkit-scrollbar, #creation-screen #load-select-panel::-webkit-scrollbar { width:0; height:0; }
+}

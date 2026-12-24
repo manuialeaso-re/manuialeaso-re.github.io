@@ -1,0 +1,30 @@
+ 
+#game-screen :is(.status-exp-bar,.ally-exp-bar,.compact-team-bar){height:15px}
+#game-screen :is(.status-exp-bar,.ally-exp-bar,.compact-team-bar) .bar-text{font-size:12px;line-height:15px;font-variant-numeric:tabular-nums}
+.status-vitals-row>.compact-vital-bar{height:44%;min-height:15px}
+.status-vitals-row>.compact-vital-bar .bar-text{font-size:12px;font-variant-numeric:tabular-nums}
+#game-screen .ally-compact-head{grid-template-columns:minmax(0,1fr) auto 96px}
+#combat-filter-pills button{font-size:12px!important;line-height:1.4}
+#squad-list .flex.items-center>.text-slate-400,.squad-pet-card .text-slate-400{font-size:12px}
+#afk-hotbar .hb-key,#afk-hotbar .hb-cnt{font-size:12px!important;line-height:13px}
+#afk-hotbar .hb-auto{padding:0;width:9px;height:9px;top:3px;right:3px;border-radius:50%;background:#4ade80}
+.afk-nametag{font-size:max(12px,1em)}
+.afk-nametag .t{font-size:12px!important}
+@media (max-width:640px){.afk-nametag{font-size:12px!important}}
+.classic-skill-mode button{font-size:12px;padding:3px 0;white-space:nowrap}
+.classic-item-main{position:relative}
+ 
+body.afk-invlist:not(.m-unified):not(#_) .classic-inventory-viewport>.list-item{height:50px!important;min-height:50px!important;max-height:50px!important;box-sizing:border-box;padding-block:4px!important;contain-intrinsic-size:auto 40px}
+body.afk-invlist:not(.m-unified):not(#_) .classic-inventory-viewport .classic-item-main .classic-name-box>span:not(.classic-slot-name):not(.classic-item-flags):not(#_){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal!important;overflow:hidden!important;font-size:15px;line-height:19px}
+.classic-item-lock-badge{font-size:12px;width:16px;height:16px}
+.classic-item-junk-label{font-size:12px}
+body.m-unified :is(.lm-currency>span,.lm-worldbar span,#lm-event-text,#lm-exp-text,.lm-experience,.lm-experience span,#lm-recovery,#lm-recovery span,#lm-rename,#lm-rename span,#lm-player-level,#lm-castle,#lm-hp-text,#lm-mp-text,.lm-status-summary,#lm-status-toggle small,.hb-names span,.lm-menu-items button span){font-size:12px!important}
+body.m-unified .lm-experience{line-height:14px}
+body.m-unified .lm-currencies .lm-currency>strong{font-size:12px!important}
+#game-screen .mob-badge-row>*,#game-screen .afk-rr-sht,#game-screen .mob-target .text-\[11px\]{font-size:12px!important}
+#game-screen .mob-badge-row{flex:none;max-height:52px}
+#game-screen .mob-badge-row>*{line-height:16px}
+ 
+.gear-grade i{font-style:normal}
+.classic-inventory-viewport .gear-grade i{display:none}
+.classic-inventory-viewport .gear-grade{box-shadow:inset 0 0 0 1px;border-radius:3px;margin-right:2px}

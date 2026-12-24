@@ -1,0 +1,105 @@
+'use strict';
+
+
+
+(function(W){
+ const ERR=e=>{try{const l=W.__afkCoreErr||(W.__afkCoreErr=[]);if(l.length<50)l.push('class-pets.js: '+String(e&&e.stack||e).slice(0,300));}catch(x){}};
+ const CC=W.LineageClassCombat;if(!CC||!CC.__cores||CC.__pets)return;
+ const K=CC.__cores,P=K.state,N=v=>Number(v)||0;
+ const T=K.T,API=K.API,live=K.live,hp=K.hp,mhp=K.mhp,B=K.B;
+ const DEF={
+  v3_elf_10:{n:'靈契使',dir:'混合系'},
+  v3_mage_14:{n:'亡靈召喚師',dir:'組織大軍'},
+  v3_illusion_30:{n:'夢靈塑師',dir:'幫隊伍'},
+  v3_mage_fusion_elf:{n:'元素共鳴者',dir:'幫主人'},
+  v3_warrior_fusion_elf:{n:'獸靈鬥士',dir:'幫寵物'},
+  v3_dragon_fusion_elf:{n:'翡翠龍使',dir:'混合系'},
+  v3_illusion_fusion_elf:{n:'森夢使',dir:'幫隊伍'}
+ };
+ const rt=()=>K.route();
+ const on=()=>K.on&&!!player&&!!player.classPath&&!!DEF[rt()];
+ const comps=()=>K.comps();
+ const isComp=x=>!!x&&comps().indexOf(x)>=0;
+ const S={pact:new WeakMap(),arrayUntil:0,arrayAt:-99,raised:0,bone:0,dreamAt:-99,dreamUntil:0,dreamBlock:new WeakSet(),wake:null,wakeUntil:0,keepAt:-99,
+  petHarvest:false,capAt:-99,wingAt:-99,healAt:-99,prevN:0};
+ const ELN={fire:'火',water:'水',wind:'風',earth:'地'},ELS=['fire','water','wind','earth'];
+ const target=()=>K.curTarget();
+ 
+ W.__afkTeamChain=a=>on()&&S.wake==='chain'&&T()<S.wakeUntil&&K.isTeam(a)?.10:0;
+ 
+ function keepBurst(){if(!on()||rt()!=='v3_mage_fusion_elf'||!comps().length)return false;const now=T();if(now-S.keepAt<20)return false;S.keepAt=now;return true;}
+ 
+ function tick(){
+  if(!on()||player.dead)return;harvestWatch();const r=rt(),now=T(),cs=comps();
+  
+  if(r==='v3_elf_10'){cs.forEach((x,i)=>{if(!S.pact.has(x))S.pact.set(x,ELS[[...new Set(cs.map(y=>S.pact.get(y)).filter(Boolean))].length%4]);});
+   const have=new Set(cs.map(x=>S.pact.get(x)));if(have.size>=4&&now>=S.arrayUntil&&now-S.arrayAt>=20){S.arrayAt=now;S.arrayUntil=now+8;K.log('四靈陣：全隊屬性傷害 +15%（8 秒）');}}
+  
+  if(r==='v3_mage_14'){try{const a=API(),list=player.summonsV2||[];const t=a?a.now():0;for(let i=list.length-1;i>=0;i--){const x=list[i];if(!x||!x._armyExtra)continue;
+    if(!(N(x.hp)>0)){list.splice(i,1);if(x._capExtra)continue;S.bone=Math.min(5,S.bone+1);K.log('骨牆：替你擋 1 次攻擊');}else if(x._classExpires<=t)list.splice(i,1);}}catch(e){}}
+  if(r==='v3_mage_14'&&cs.length&&now-S.capAt>=8){S.capAt=now;raise(true);}   
+  
+  if(r==='v3_illusion_30'&&cs.length){if(now-S.dreamAt>=20){S.dreamAt=now;S.dreamUntil=now+5;S.dreamBlock=new WeakSet();K.log('寵物入夢：每位隊友各擋 1 次攻擊');}
+   if(S.dreamUntil&&now>=S.dreamUntil){S.dreamUntil=0;const pick=['atk','cut','heal','chain'][Math.floor(Math.random()*4)];S.wake=pick;S.wakeUntil=now+8;
+    if(pick==='heal')for(const x of K.team())if(live(x))K.heal(x,mhp(x)*.05);
+    K.log('夢醒：'+({atk:'全隊攻擊 +10%',cut:'全隊減傷 +10%',heal:'全隊回 HP 5%',chain:'全隊每次攻擊 10% 連打 2 下'})[pick]+'（8 秒）');}}
+  
+  if(r==='v3_illusion_fusion_elf'){const sp=P.cl.length;if(sp&&now-S.healAt>=3){S.healAt=now;const low=K.team().filter(live).filter(x=>!isComp(x)).sort((a,b)=>hp(a)/mhp(a)-hp(b)/mhp(b))[0];if(low)for(let i=0;i<sp;i++)K.heal(low,B()*.5);}
+   if(sp&&cs.length&&Math.floor(now*2)%2===0)for(const x of K.team())if(live(x))K.heal(x,mhp(x)*.01);}
+ }
+ setInterval(()=>{try{tick();}catch(e){ERR(e);}},500);
+ 
+ setInterval(()=>{try{if(typeof player==='undefined'||!player||!player.summonsV2)return;const a=API();const t=a?a.now():0;const keep=rt()==='v3_mage_14'&&K.on;const list=player.summonsV2;for(let i=list.length-1;i>=0;i--){const x=list[i];if(x&&x._armyExtra&&(!keep||x._classExpires<=t))list.splice(i,1);}}catch(e){}},1000);
+ function raise(cap){try{const list=player.summonsV2||(player.summonsV2=[]);if(!cap&&list.filter(x=>x._armyExtra&&!x._capExtra&&live(x)).length>=5)return;if(cap&&list.filter(x=>x._capExtra&&live(x)).length>=2)return;
+  const form=window.__afkMainSumForm?window.__afkMainSumForm():(typeof _sumDefaultForm==='function'?_sumDefaultForm(player):null),e=form&&typeof _sumTierOf==='function'?_sumTierOf(form):null,a=API();if(!e||!a)return;
+  list.push({uid:typeof uid==='function'?uid():'army'+Math.random(),skId:'sk_summon',form,lv:e.mob.lv,hp:e.mob.hp,mhp:e.mob.hp,_atkCd:5,_armyExtra:true,_capExtra:!!cap,_classSpirit:true,_classExpires:a.now()+(cap?30:15)});if(!cap)K.log('亡者軍團：倒下的怪站起來替你打 15 秒');}catch(e){}}
+ 
+ function killed(t,byPet){const r=rt();
+  if(r==='v3_mage_14'&&Math.random()<.10)raise();
+  if(r==='v3_warrior_fusion_elf'&&byPet)P.rage=Math.min(100,N(P.rage)+5);}
+ 
+ function outgoing(c){
+  const t=c.target;if(!K.isTeam(c.actor)||!t||!(c.damage>0))return;const r=rt(),now=T();let m=1;
+  if(r==='v3_elf_10'&&now<S.arrayUntil&&c.element&&c.element!=='none')m*=1.15;
+  if(S.wake==='atk'&&now<S.wakeUntil)m*=1.1;
+  c.damage*=m;
+ }
+ function afterHit(c){if(c.actor!==player||!c.target||!(c.actualDamage>0))return;if(!(hp(c.target)>0))killed(c.target,false);}
+ 
+ function petHit(c){
+  const pet=c.companion,t=c.target;if(!pet||!t)return;const r=rt(),now=T();
+  if(c.actualDamage==null){let m=1;
+   if(r==='v3_elf_10'){m*=1.1;if(now<S.arrayUntil)m*=1.15;const e=S.pact.get(pet);if(e&&!c.element)c.element=e;}
+   if(r==='v3_warrior_fusion_elf'&&now<N(P.rageUntil)&&Math.random()<.3)m*=2;           
+   if(r==='v3_dragon_fusion_elf'&&S.petHarvest){S.petHarvest=false;m*=1.6;K.ms(t).weak=0;K.log('龍翼：寵物一起收割');}
+   if(S.wake==='atk'&&now<S.wakeUntil)m*=1.1;
+   c.damage*=m;return;}
+  if(!(c.actualDamage>0))return;
+  if(!(hp(t)>0))killed(t,true);
+  if(r==='v3_mage_fusion_elf'){const e=c.element&&ELS.indexOf(c.element)>=0?c.element:ELS.filter(x=>!P.elements.has(x))[0];if(e)K.addEle(e,t);}
+  if(r==='v3_dragon_fusion_elf'){const s=K.ms(t);s.weak=Math.min(5,N(s.weak)+1);
+   const mine=target();if(s.weak>=5&&mine&&K.ms(mine).weak>=5&&now-S.wingAt>=15){S.wingAt=now;for(const m of K.mobs())K.hit(m,B()*2,'physical');s.weak=0;K.ms(mine).weak=0;K.log('龍翼合擊：全體 200%');}}
+ }
+ 
+ function incoming(c){
+  const v=c.actor;if(!(c.damage>0)||!v||!K.isTeam(v))return;const r=rt(),now=T();
+  if(r==='v3_mage_14'&&v===player&&S.bone>0){S.bone--;c.damage=0;return;}
+  if(r==='v3_illusion_30'&&now<S.dreamUntil&&!S.dreamBlock.has(v)){S.dreamBlock.add(v);c.damage=0;return;}
+  if(S.wake==='cut'&&now<S.wakeUntil)c.damage*=.9;
+ }
+ 
+ let lastHarvest=0;function harvestWatch(){if(rt()!=='v3_dragon_fusion_elf')return;const h=N(P.harvestAt);if(h&&h!==lastHarvest){lastHarvest=h;S.petHarvest=true;}}
+ const orig=CC.event;
+ CC.event=function(name,c){
+  if(!on()||!c)return orig.apply(this,arguments);
+  if(name==='beforeHurt'){const r=orig.apply(this,arguments);try{if(!c.__pets){c.__pets=1;incoming(c);}}catch(e){ERR(e);}return r;}
+  const r=orig.apply(this,arguments);
+  try{
+   if((name==='beforeHit'||name==='beforeSkill')&&!c.__pets){c.__pets=1;outgoing(c);}
+   else if(name==='directHit'&&!c.__petsD){c.__petsD=1;afterHit(c);}
+   else if(name==='petHit'){const key=c.actualDamage==null?'__petsB':'__petsA';if(!c[key]){c[key]=1;petHit(c);}}
+  }catch(e){ERR(e);}
+  return r;
+ };
+ CC.__pets={DEF,comps,state:S,keepBurst};
+})(window);
