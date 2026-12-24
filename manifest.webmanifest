@@ -1,6 +1,6 @@
 {
-  "name": "次元時空・單機版",
-  "short_name": "次元時空・單機版",
+  "name": "次元時空 : RE",
+  "short_name": "次元時空RE",
   "description": "單機放置遊戲：進度只存在這台裝置，不需要連線伺服器。",
   "lang": "zh-TW",
   "start_url": "./",
@@ -28,5 +28,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }

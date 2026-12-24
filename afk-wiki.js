@@ -114,7 +114,7 @@
   function enterStandalone() {
     var cs = document.getElementById('creation-screen'); if (cs) cs.style.display = 'none';
     var gs = document.getElementById('game-screen'); if (gs) gs.style.display = 'none';
-    document.title = '小百科 — 放置天堂';
+    document.title = '小百科 — 次元時空 : RE';
     var m = document.getElementById('m-wiki-modal');
     if (m) {
       m.setAttribute('data-standalone', '1');

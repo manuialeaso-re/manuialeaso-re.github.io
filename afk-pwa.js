@@ -6,6 +6,7 @@
 
   var ICON = 'pwa-icon-192.png';
   var reg = null;            
+  var firstVisit = !!(navigator.serviceWorker && !navigator.serviceWorker.controller);   
   var deferredPrompt = null; 
 
   function ready(fn) {
@@ -38,52 +39,64 @@
     if (!document.querySelector('meta[name="theme-color"]')) add('meta', { name: 'theme-color', content: '#1b211b' });
     if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
     if (!document.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
-    if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) add('meta', { name: 'apple-mobile-web-app-title', content: '次元奇岩城' });
+    if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) add('meta', { name: 'apple-mobile-web-app-title', content: '次元時空RE' });
   }
 
   
   
-  function onInstallClick() {
-    installNoticeBox(doInstall);
+  var FLAG = 'afk_pwa_installed';
+  function plat() {
+    var u = navigator.userAgent || '', touch = (navigator.maxTouchPoints || 0) > 1;
+    var ios = isIOS() || (/Macintosh/.test(u) && touch);          
+    if (/\b(?:Line|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger)\b/i.test(u)) return ios ? 'inapp-ios' : 'inapp';
+    if (ios) return 'ios';
+    if (/Macintosh/.test(u) && /Version\/[\d.]+ Safari/.test(u)) return 'mac';
+    if (/Firefox\//.test(u) && !/Android/.test(u)) return 'none';
+    if (/Edg\//.test(u)) return 'edge';
+    return 'menu';
   }
-  function installNoticeBox(onOk) {
+  var KEEP = '移除 APP 時存檔可能一起被清掉，移除前請先匯出存檔。';
+  var SPLIT = 'APP 讀不到這裡的存檔：請先匯出存檔，再到 APP 裡匯入。';
+  var GUIDE = {
+    ios: ['點「分享」鈕，選「加入主畫面」。', SPLIT],
+    'inapp-ios': ['這裡不能安裝。請先用 Safari 開啟這個網址，再點「分享」鈕選「加入主畫面」。', SPLIT],
+    inapp: ['這裡不能安裝。請先點右上角選單，用 Chrome 開啟這個網址，再按一次「安裝成 APP」。', '這裡的存檔不會跟過去：請先匯出存檔，再到 Chrome 匯入。'],
+    mac: ['點上方選單「檔案」，選「加入 Dock」。', SPLIT],
+    none: ['這個瀏覽器不能安裝，請改用 Chrome 或 Edge 開啟這個網址。', '這裡的存檔不會跟過去：請先匯出存檔，再到那邊匯入。'],
+    edge: ['點右上角「⋯」選單，選「應用程式」，再選「安裝」這個網站。', KEEP],
+    menu: ['點右上角「⋮」選單，選「安裝應用程式」或「加到主畫面」。', KEEP]
+  };
+  function onInstallClick() {
+    if (document.getElementById('afk-pwa-notice')) return;
+    var ev = deferredPrompt, g = ev ? ['安裝後從桌面圖示開啟，存檔跟現在共用。', KEEP] : GUIDE[plat()];
     var m = document.createElement('div');
     m.id = 'afk-pwa-notice';
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
     m.setAttribute('aria-label', '安裝成 APP');
     m.setAttribute('style', 'position:fixed;inset:0;top:var(--orig-bar-h,0px);z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;');
+    var B = 'type="button" style="flex:1;min-height:44px;padding:10px;border-radius:8px;cursor:pointer;';
     m.innerHTML =
-      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;max-width:380px;width:100%;padding:20px;color:#e2e8f0;text-align:left;">' +
-      '<div style="font-weight:bold;font-size:15px;margin-bottom:12px;text-align:center;">📥 安裝成 APP</div>' +
-      '<div class="lm-install-body" style="line-height:1.8;font-size:13px;color:#cbd5e1;margin-bottom:16px;">' +
-      '安裝後可從桌面／主畫面像 App 一樣開啟，存檔保存在這個瀏覽器／裝置上。圖片會在你玩到時自動下載並快取，玩過的內容離線也能看。<br><br>' +
-      '<b style="color:#fbbf24;">提醒：</b>日後若要「移除安裝」，<b>部分瀏覽器或系統會連同存檔一起清掉，部分則會保留</b>——各家行為不一定相同。為了保險，移除前建議先到遊戲內<b>匯出存檔</b>備份，日後重裝或換裝置都能再匯入回來。' +
-      '</div>' +
+      '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;max-width:380px;width:100%;max-height:100%;overflow:auto;padding:20px;color:#e2e8f0;text-align:left;">' +
+      '<div style="font-weight:bold;font-size:16px;margin-bottom:12px;text-align:center;">📥 安裝成 APP</div>' +
+      '<div class="lm-install-body" style="line-height:1.8;font-size:14px;margin-bottom:16px;">' + g[0] +
+      '<div style="color:#fbbf24;margin-top:10px;">' + g[1] + '</div></div>' +
       '<div style="display:flex;gap:10px;">' +
-      '<button type="button" id="afk-pwa-ni-cancel" style="flex:1;padding:10px;border-radius:8px;border:1px solid #475569;background:#334155;color:#e2e8f0;cursor:pointer;">取消</button>' +
-      '<button type="button" id="afk-pwa-ni-ok" style="flex:1;padding:10px;border-radius:8px;border:1px solid #16a34a;background:#15803d;color:#fff;cursor:pointer;">知道了，開始安裝</button>' +
-      '</div></div>';
+      (ev ? '<button id="afk-pwa-ni-cancel" ' + B + 'border:1px solid #475569;background:#334155;color:#e2e8f0;">取消</button>' : '') +
+      '<button id="afk-pwa-ni-ok" ' + B + 'border:1px solid #16a34a;background:#15803d;color:#fff;">' + (ev ? '安裝' : '知道了') + '</button></div></div>';
     document.body.appendChild(m);
     function remove() { if (m.parentNode) m.parentNode.removeChild(m); }
-    var layer = window.AFK_UI ? AFK_UI.openLayer(remove) : null;   
-    function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else remove(); }
+    var layer = window.AFK_UI ? AFK_UI.openLayer(remove) : null, done = false;   
+    function close() { if (done) return; done = true; if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else remove(); }
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
-    m.querySelector('#afk-pwa-ni-cancel').addEventListener('click', close);
-    m.querySelector('#afk-pwa-ni-ok').addEventListener('click', function () { close(); onOk(); });
-  }
-  function doInstall() {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      var dp = deferredPrompt;
-      (dp.userChoice || Promise.resolve()).then(function () { deferredPrompt = null; });
-      return;
-    }
-    
-    var guide = isIOS()
-      ? 'iPhone / iPad 安裝方式：\n在 Safari 點下方的「分享」鈕 → 往下找「加入主畫面」→ 加入。\n之後從桌面圖示開啟，即可像 App 一樣遊玩。'
-      : '安裝方式：\n點瀏覽器右上角「⋮」選單 → 選「安裝應用程式」或「加到主畫面」。\n之後從桌面圖示開啟，即可像 App 一樣遊玩。';
-    alert(guide);   
+    if (ev) m.querySelector('#afk-pwa-ni-cancel').addEventListener('click', close);
+    m.querySelector('#afk-pwa-ni-ok').addEventListener('click', function () {
+      if (done) return;                                    
+      close();
+      if (!ev || deferredPrompt !== ev) return;
+      deferredPrompt = null;                               
+      try { Promise.resolve(ev.prompt()).catch(function (e) { console.warn('[AFK-pwa] 安裝視窗沒開成功：', e && e.message); }); } catch (e) { console.warn('[AFK-pwa] 安裝視窗沒開成功：', e && e.message); }
+    });
   }
   
   
@@ -91,7 +104,7 @@
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({
       label: '📥 安裝成 APP',
-      visible: function () { return pwaCapable() && !isStandalone(); },
+      visible: function () { return pwaCapable() && !isStandalone() && lsGet(FLAG) !== '1'; },
       onClick: onInstallClick
     });
   }
@@ -99,9 +112,11 @@
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
+      try { localStorage.removeItem(FLAG); } catch (x) {}   
     });
     window.addEventListener('appinstalled', function () {
-      deferredPrompt = null;
+      deferredPrompt = null; lsSet(FLAG, '1');
+      try { navigator.storage.persist().catch(function () {}); } catch (x) {}   
     });
   }
 
@@ -188,13 +203,20 @@
   
   
   function reconcileCode() {
+    var first = !navigator.serviceWorker.controller || firstVisit;
     whenController(function (ctrl) {
       var keep = [];
       var scripts = document.querySelectorAll('script[src]');
       for (var i = 0; i < scripts.length; i++) keep.push(scripts[i].src);
       var links = document.querySelectorAll('link[rel="stylesheet"][href]');
       for (var j = 0; j < links.length; j++) keep.push(links[j].href);
-      if (keep.length) ctrl.postMessage({ type: 'reconcile-code', keep: keep });
+      
+      var lazy = window.__AFK_LAZY_SRC || {};
+      for (var k in lazy) lazy[k].forEach(function (u) { u = new URL(u, document.baseURI).href; if (keep.indexOf(u) < 0) keep.push(u); });
+      if (!keep.length) return;
+      
+      var imgs = first ? performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return u.indexOf(location.origin + '/') === 0 && /\.(?:png|webp|jpe?g|gif|woff2)(?:\?|$)/i.test(u); }) : [];
+      ctrl.postMessage({ type: 'reconcile-code', keep: keep, fill: true, imgs: imgs });
     });
   }
 

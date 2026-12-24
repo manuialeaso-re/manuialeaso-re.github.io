@@ -1,8 +1,8 @@
 importScripts('site-config.js','merged/media-paths.js','merged/media-router.js');
 
 
-const CODE_VERSION = 'code-439e07779ca0';   
-const BUILD_ID     = 'single-439e07'; 
+const CODE_VERSION = 'code-3b913edd9b1d';   
+const BUILD_ID     = 'single-3b913e'; 
 const IMG_VERSION  = 'img-v3';    
 const CODE_CACHE = 'code-v1';     
 const IMG_CACHE  = IMG_VERSION;
@@ -50,7 +50,7 @@ self.addEventListener('message', (e) => {
     e.waitUntil(reconcileAnim(d.folders, e.source));
   }
   if (d.type === 'reconcile-code' && Array.isArray(d.keep)) {
-    e.waitUntil(reconcileCode(d.keep));
+    e.waitUntil(reconcileCode(d.keep).then(() => d.fill && fillCache(d.keep, d.imgs || [])));
   }
 });
 
@@ -88,6 +88,25 @@ async function reconcileCode(keep) {
     }
     await cache.put(VER_KEY, new Response(CODE_VERSION)).catch(() => {});
   }
+}
+
+
+
+async function fillCache(keep, imgs) {
+  const code = await caches.open(CODE_CACHE), img = await caches.open(IMG_CACHE), root = LineageMedia.site;
+  const jobs = [[code, root], ...['manifest.webmanifest', 'pwa-icon-192.png'].map((p) => [code, new URL(p, root).href]), ...keep.map((u) => [code, u]),
+    ...imgs.map((u) => [img, LineageMedia.route(u)?.url || u])];
+  const work = async () => {
+    for (let j; (j = jobs.shift());) {
+      try {
+        const [c, u] = j;
+        if (new URL(u).origin !== self.location.origin || await c.match(u)) continue;
+        const res = await fetch(u, { cache: 'force-cache' });
+        if (res.status === 200) await c.put(u, res);
+      } catch (err) {   }
+    }
+  };
+  await Promise.all([work(), work(), work(), work()]);
 }
 
 

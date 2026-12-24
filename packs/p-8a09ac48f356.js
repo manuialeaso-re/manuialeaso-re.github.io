@@ -2077,7 +2077,7 @@
   function enterStandalone() {
     var cs = document.getElementById('creation-screen'); if (cs) cs.style.display = 'none';
     var gs = document.getElementById('game-screen'); if (gs) gs.style.display = 'none';
-    document.title = '怪物 / 掉落查詢 — 放置天堂';
+    document.title = '怪物 / 掉落查詢 — 次元時空 : RE';
     var m = document.getElementById('m-dex-modal');
     if (m) {
       m.setAttribute('data-standalone', '1');

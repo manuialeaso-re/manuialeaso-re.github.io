@@ -9,14 +9,6 @@
     else fn();
   }
 
-  
-  
-  function fmtUpdTime(buildAt, build) {
-    if (buildAt && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(buildAt)) return buildAt;
-    var m = /^(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(build || '');
-    return m ? (m[1] + '/' + m[2] + ' ' + m[3] + ':' + m[4]) : '';
-  }
-
   function injectCSS() {
     if (document.getElementById('afk-syncinfo-style')) return;
     var s = document.createElement('style');
@@ -45,8 +37,7 @@
       '<div class="afk-si-row"><span class="afk-si-author">原作者：<span class="afk-si-name">秋玥</span></span>' +
       '（<a class="afk-si-link" href="https://shines871.github.io/idle-lineage-class/" target="_blank" rel="noopener">原版連結</a>）</div>' +
       '<div class="afk-si-row afk-si-linerow"><a class="afk-si-link afk-si-line" href="https://line.me/ti/g2/RRXPx6rMc8ZhxiuNSSziKtcjnhc2AXEPuIOpVA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">加入 LINE 群討論</a></div>' +
-      '<div class="afk-si-row afk-si-verrow"><span class="afk-si-ver"></span></div>' +
-      '<div class="afk-si-row afk-si-updrow"><span class="afk-si-upd"></span></div>';
+      '<div class="afk-si-row afk-si-verrow"><span class="afk-si-ver"></span></div>';
     menu.appendChild(foot);
     
     var links = document.createElement('div');
@@ -57,11 +48,11 @@
     console.log('[AFK-syncinfo] hooks OK — 首頁顯示原作者與加掛版版本號。');
 
     var verRow = foot.querySelector('.afk-si-verrow'), verEl = foot.querySelector('.afk-si-ver');
-    var updRow = foot.querySelector('.afk-si-updrow'), updEl = foot.querySelector('.afk-si-upd');
-    verRow.style.display = 'none'; updRow.style.display = 'none';   
     
-    
-    
+    var note = document.getElementById('login-server-note'), home = note && note.parentNode, mq = window.matchMedia('(max-width:600px),(pointer:coarse)');
+    var place = function () { if (!note) return; if (mq.matches) foot.querySelector('.afk-si-linerow').after(note); else home.appendChild(note); };
+    place(); if (mq.addEventListener) mq.addEventListener('change', place);
+    verRow.style.display = 'none';   
     
     if (!/^https?:$/.test(location.protocol)) return;
     fetch('version.json', { cache: 'no-store' })
@@ -73,8 +64,6 @@
           if (lv) { lv.dataset.giranRelease = String(j.ver).replace(/^v/i, ''); lv.textContent = j.ver; }
           else if (verEl) { verEl.textContent = '版本 ' + j.ver; verRow.style.display = ''; }
         }   
-        var t = fmtUpdTime(j.upstreamAt || j.buildAt, j.build);
-        if (t) { updEl.innerHTML = '最後同步原版 ' + t; updRow.style.display = ''; }
       })
       .catch(function () {   });
   }

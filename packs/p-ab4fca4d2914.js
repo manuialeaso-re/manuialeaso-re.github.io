@@ -324,7 +324,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
         { id: 'storage', name: '設定選單', desc: '首頁的 ⚙ 設定選單，可檢查存檔大小', group: '系統與其他' },
         { id: 'synccompress', name: '存檔即時壓縮', desc: '避免存檔爆掉害角色或倉庫消失；代價是存檔時多花一點時間（建議開著）', group: '系統與其他', def: true },   
         { id: 'powersave', name: '省電模式', desc: '提供完整效果、流暢顯示與極省電三種設定；也可分別關閉動畫、光暈、特效及聲音。', group: '系統與其他' },
-        { id: 'skin', name: '首頁外掛入口/資訊', desc: '整理首頁的外掛入口，並顯示原作者連結與最後同步原版的時間', group: '系統與其他' },
+        { id: 'skin', name: '首頁外掛入口/資訊', desc: '整理首頁的外掛入口，並顯示原作者連結', group: '系統與其他' },
         
         
         { id: 'nobanner', name: '隱藏非官方版本橫幅', desc: '藏掉頂端那條「非官方轉載版本」橫幅，把畫面空間讓回來（開啟時會先確認）', group: '系統與其他' },
