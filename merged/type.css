@@ -22,7 +22,7 @@ body.m-unified :is(.lm-currency>span,.lm-worldbar span,#lm-event-text,#lm-exp-te
 body.m-unified .lm-experience{line-height:14px}
 body.m-unified .lm-currencies .lm-currency>strong{font-size:12px!important}
 #game-screen .mob-badge-row>*,#game-screen .afk-rr-sht,#game-screen .mob-target .text-\[11px\]{font-size:12px!important}
-#game-screen .mob-badge-row{flex:none;max-height:52px}
+#game-screen .mob-badge-row{flex:none;max-height:58px}
 #game-screen .mob-badge-row>*{line-height:16px}
  
 .gear-grade i{font-style:normal}

@@ -101,7 +101,7 @@
         host.innerHTML = '';
         PAGE_SLOTS[page].forEach(pos => { if (pos.gate && !(typeof window[pos.gate] === 'function' && window[pos.gate](player))) return;     if (pos.reb && !(typeof window.__afkRebirthSlotOn === 'function' && window.__afkRebirthSlotOn(player))) return;    
             const actualKey = pos.alt && player.eq[pos.alt] ? pos.alt : pos.k;
-            const item = player.eq[actualKey];
+            const item = player.eq[actualKey] || (player._xeq && (player._xeq[pos.k] || player._xeq[pos.alt]));
             const data = item && typeof DB !== 'undefined' && DB.items[item.id];
             const slot = document.createElement('button');
             slot.type = 'button';

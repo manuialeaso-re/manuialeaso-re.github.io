@@ -1587,7 +1587,7 @@ function renderArkataBuyback(el) {
     let dia = (typeof pandoraGetSharedDiamonds === 'function') ? pandoraGetSharedDiamonds() : 0;
     let itemRows = lost.map((r, i) => {
         let d = r && r.item && DB.items[r.item.id];
-        if (!d) return '';
+        if (!d) return r && r.item ? `<div class="flex items-center gap-2 bg-slate-800/60 border border-slate-600 rounded p-3 text-sm text-slate-400"><img src="${AfkXver.ICON}" alt="" style="width:24px;height:24px;">${AfkXver.esc(AfkXver.nameOf(r.item.id))}<span class="text-red-500 text-xs font-bold">[\u7121\u6cd5\u4f7f\u7528]</span></div>` : '';
         let nm = (typeof getItemFullName === 'function') ? getItemFullName(r.item) : d.n;
         let cl = (typeof getItemColor === 'function') ? getItemColor(r.item) : 'text-white';
         let when = r.t ? new Date(r.t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -1619,7 +1619,7 @@ function arkataRedeemItem(i) {
     let list = Array.isArray(player.pvpLostItems) ? player.pvpLostItems : [];
     let rec = list[i];
     let host = document.getElementById('interaction-content');
-    if (!rec || !rec.item || !DB.items[rec.item.id]) { list.splice(i, 1); if (host) renderArkataBuyback(host); return; }   
+    if (!rec || !rec.item || !DB.items[rec.item.id]) { if (host) renderArkataBuyback(host); return; }   
     if (typeof pandoraGetSharedDiamonds !== 'function' || typeof pandoraAdjustSharedDiamonds !== 'function') { logSys('<span class="text-red-400">\u9f8d\u4e4b\u947d\u77f3\u7cfb\u7d71\u5c1a\u672a\u8f09\u5165\uff0c\u8acb\u91cd\u65b0\u6574\u7406\u5f8c\u518d\u8a66\u3002</span>'); return; }
     if (pandoraGetSharedDiamonds() < ARKATA_REDEEM_COST) { logSys(`<span class="text-red-400">\u9f8d\u4e4b\u947d\u77f3\u4e0d\u8db3\uff08\u9700\u8981 ${ARKATA_REDEEM_COST.toLocaleString()}\uff09\u3002</span>`); return; }
     let pay = pandoraAdjustSharedDiamonds(-ARKATA_REDEEM_COST);

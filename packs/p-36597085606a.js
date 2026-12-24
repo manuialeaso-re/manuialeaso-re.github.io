@@ -164,10 +164,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
  setInterval(()=>{try{if(typeof state!=='undefined'&&state.running&&!state.ff&&!(W.__afkOfflineNow&&W.__afkOfflineNow())&&dressAll(P()))renderTabs(true);}catch(e){console.warn('[gear-grade]',e);}},1500);
  {const o=W.itemSig,f=function(it){return o.apply(this,arguments)+sig(it);};Object.keys(o).forEach(k=>{f[k]=o[k];});W.itemSig=f;glob('itemSig');}
  
- const keepFrom=p=>{const v=p&&p.autoSellRules&&p.autoSellRules.protectGrade;return v==null?3:N(v);};
- if(typeof W._autoSellDecision==='function'){const o=W._autoSellDecision;W._autoSellDecision=function(i){const r=o.apply(this,arguments),p=P(),k=keepFrom(p);if(r&&r.sell&&k&&i&&of(i)>=k&&!((p.autoSellRules||{}).overrides||{})[i.id])return {sell:false};return r;};glob('_autoSellDecision');}
- if(typeof W.openAutoSellRules==='function'){const o=W.openAutoSellRules;W.openAutoSellRules=function(){const r=o.apply(this,arguments);try{const m=document.getElementById('autosell-rule-modal'),b=m&&m.querySelector('#as-pb'),row=b&&b.closest('.as-row');
-  if(row&&!m.querySelector('#as-grade')){const l=document.createElement('label');l.className='as-row';l.innerHTML='\u54c1\u968e <select id="as-grade">'+[[0,'\u4e0d\u4fdd\u7559'],[1,'\u7da0'],[2,'\u85cd'],[3,'\u7d2b'],[4,'\u91d1']].map(x=>'<option value="'+x[0]+'"'+(x[0]===keepFrom(P())?' selected':'')+'>'+x[1]+(x[0]?'\u4ee5\u4e0a':'')+'</option>').join('')+'</select> \u4e0d\u81ea\u52d5\u8ce3';row.parentNode.insertBefore(l,row);l.firstElementChild.onchange=e=>{getAutoSellRules().protectGrade=N(e.target.value);};}}catch(e){}return r;};glob('openAutoSellRules');}
+ 
  
  const show=it=>honest(it);
  {const o=W.getItemFullName;W.getItemFullName=function(it){const r=o.apply(this,arguments);if(!show(it))return r;const g=of(it);return '<span class="gear-grade" style="color:'+COLOR[g]+'"><i>\u3010</i>'+LADDER[g]+'<i>\u3011</i></span>'+r;};Object.keys(o).forEach(k=>{W.getItemFullName[k]=o[k];});glob('getItemFullName');}

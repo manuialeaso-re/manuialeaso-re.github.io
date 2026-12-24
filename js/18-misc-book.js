@@ -28,6 +28,7 @@ const MISC_BOOK_EXCLUDED = {
 
 
 function miscCatKey(id, d) {
+    if (d && d.xv) return null;   
     if (!d) return null;
     if (MISC_BOOK_EXCLUDED[id]) return null;
     var t = d.type;

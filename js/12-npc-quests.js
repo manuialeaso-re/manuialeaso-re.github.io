@@ -155,7 +155,7 @@ function loadWarehouse(){
         try { let tombs = _whTombsRead(); items = items.filter(it => !(it && it.uid != null && tombs[it.uid])); } catch(e){}   
         if(window.GiranAtlas)items=items.filter(it=>!GiranAtlas.isRetired(it?.id));
         _whLoadUids = new Set(items.map(it => it && it.uid).filter(u => u != null));
-        return { items: items, gold: w.gold || 0 };
+        return { items: window.AfkXver ? AfkXver.listIn(items) : items, gold: w.gold || 0 };
     } catch(e){ _whLoadOk = false; return { items: [], gold: 0 }; }   
 }
 function saveWarehouse(w){
@@ -167,6 +167,7 @@ function saveWarehouse(w){
         return false;
     }
     let items = (w && w.items) || [];
+    if (window.AfkXver) items = AfkXver.listOut(items);
     let retired = [];
     
     let tombs = _whTombsRead(); let tombsChanged = false;
@@ -466,6 +467,7 @@ function whWithdraw(uidv, qty){
     let idx = w.items.findIndex(i => i.uid === uidv);
     if(idx < 0) return;
     let it = w.items[idx];
+    if (window.AfkXver && AfkXver.is(it)) return;
     
     let total = it.cnt || 1;
     if(qty === undefined){ let _q = _whQtyVal(); qty = (_q > 0) ? _q : total; }

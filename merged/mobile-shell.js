@@ -398,7 +398,7 @@
   const titles={'item-modal':'\u7269\u54c1\u8a73\u60c5','town-interaction-container':'\u57ce\u93ae\u5c0d\u8a71','warehouse-window':'\u5171\u7528\u5009\u5eab',
     'collection-panel':'\u6536\u85cf\u5716\u9451','card-book':'\u5361\u7247\u5716\u9451','equip-book':'\u88dd\u5099\u5716\u9451','misc-book':'\u9053\u5177\u5716\u9451',
     'afk-hb-modal':'\u65c5\u4eba\u983b\u9053','relic-book':'\u907a\u7269\u5716\u9451','afk-poly-book':'\u8b8a\u8eab\u6536\u85cf','afk-special-book':'\u7279\u6b8a\u6536\u85cf','autosell-rule-modal':'\u81ea\u52d5\u8ca9\u8ce3','autosell-preview-modal':'\u51fa\u552e\u9810\u89bd',
-    'm-logout-modal':'\u89d2\u8272\u8207\u767b\u51fa','m-stat-modal':'\u89d2\u8272\u8cc7\u8a0a','afk-confirm-modal':'\u78ba\u8a8d\u64cd\u4f5c','afk-alert-modal':'\u63d0\u793a',
+    'm-logout-modal':'\u89d2\u8272\u8207\u767b\u51fa','m-stat-modal':'\u89d2\u8272\u8cc7\u8a0a','afk-confirm-modal':'\u78ba\u8a8d\u64cd\u4f5c','afk-alert-modal':'\u63d0\u793a','afk-xver-modal':'\u7248\u672c\u4e0d\u540c',
     'afk-radio-menu':'\u904a\u6232\u96fb\u53f0','m-wiki-modal':'\u5192\u96aa\u5c0f\u767e\u79d1','afk-toggles-overlay':'\u4ecb\u9762\u8a2d\u5b9a','afk-ms-overlay':'\u624b\u6a5f\u986f\u793a',
     'afk-novel':'\u6b21\u5143\u88c2\u7e2b · \u5c0f\u8aaa','afk-gd-ov':'\u5b88\u8b77\u8005\u4e4b\u8a93'};
   let recentLayers=[];

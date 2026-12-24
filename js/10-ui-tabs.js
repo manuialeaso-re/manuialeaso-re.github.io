@@ -110,10 +110,12 @@ function renderClassicSkillBook(sDiv) {
         list = accessibleGeneral.filter(id => Number(DB.skills[id].tier) === stateBook.tier)
             .map(id => ({ id, tier: stateBook.tier }));
     }
+    if (stateBook.mode === 'class' || !classSkills.length) (player._xs || []).forEach(x => list.push({ id:x.id, tier:null, xv:1 }));
     while (list.length < CLASSIC_PAGE_CELLS) list.push({ id:null, tier:null });
     let cells = list.map(entry => {
         let id = entry.id;
         if (!id) return '<div class="classic-skill-cell classic-skill-empty"></div>';
+        if (entry.xv) return `<div class="classic-skill-cell afk-xver" title="${AfkXver.esc(AfkXver.skillName(id))}"><img src="${AfkXver.ICON}" alt="\u7121\u6cd5\u4f7f\u7528" style="width:80%;height:80%;margin:10%;"></div>`;
         let sk = DB.skills[id];
         let learned = (player.skills || []).includes(id);
         let grantedSkill = granted.includes(id);
@@ -290,6 +292,7 @@ function renderTabs(force, visibleScope) {
         if (!visibleScope || visibleScope === tab) { div.innerHTML='';div.appendChild(buildQuickHeader(type)); }
     });
 
+if (window.AfkXver) AfkXver.free(player);
 player.inv.forEach(i => {
     if(!DB.items[i.id]) return;
     let d = DB.items[i.id];
@@ -298,6 +301,7 @@ player.inv.forEach(i => {
     let statusTag = '';
     let itemBg = 'bg-slate-800'; 
     let dimIcon = false; 
+    if (d.xv) { statusTag = '<span class="text-red-500 text-[10px] font-bold">[\u7121\u6cd5\u4f7f\u7528]</span>'; itemBg = 'bg-slate-900'; }
 
     if (d.type === 'skillbk') {
         let sk = DB.skills[d.sk];
@@ -327,9 +331,9 @@ player.inv.forEach(i => {
     
     let el = document.createElement('div'); 
     
-    el.className = `list-item tip-host text-base ${itemBg} rounded mb-1 ${i.lock ? 'border-red-900 border-2' : ''}`;
+    el.className = `list-item tip-host text-base ${itemBg} rounded mb-1 ${i.lock && !d.xv ? 'border-red-900 border-2' : ''}`;
     el.setAttribute('data-tip-uid', i.uid); el.setAttribute('data-tip-src', 'inv');   
-    if (i.lock) el.classList.add('classic-item-locked');
+    if (d.xv) el.classList.add('afk-xver'); else if (i.lock) el.classList.add('classic-item-locked');
     else if (i.junk) el.classList.add('classic-item-junk');
     
     
@@ -342,7 +346,7 @@ player.inv.forEach(i => {
         : ((i.cnt || 1) > 1 ? `<span class="classic-icon-corner-value is-count">${(i.cnt || 1).toLocaleString()}</span>` : '');
     
     
-    let _rowInner = `<div class="classic-item-main"><div class="classic-icon-box">${imgHtml}${_invCornerValue}</div><div class="classic-name-box"><span class="${getItemColor(i)} font-bold">${getItemFullName(i)}</span><span class="classic-item-flags">${statusTag}</span></div>${i.lock ? '<span class="classic-item-lock-badge" aria-hidden="true">\ud83d\udd12</span>' : ''}${(i.junk && !i.lock) ? '<span class="classic-item-junk-label">\u5ee2\u54c1</span>' : ''}</div>`;   
+    let _rowInner = `<div class="classic-item-main"><div class="classic-icon-box">${imgHtml}${_invCornerValue}</div><div class="classic-name-box"><span class="${getItemColor(i)} font-bold">${getItemFullName(i)}</span><span class="classic-item-flags">${statusTag}</span></div>${i.lock && !d.xv ? '<span class="classic-item-lock-badge" aria-hidden="true">\ud83d\udd12</span>' : ''}${(i.junk && !i.lock) ? '<span class="classic-item-junk-label">\u5ee2\u54c1</span>' : ''}</div>`;   
 
     
     let _qeType = (d.type === 'wpn' && !d.isArrow) ? 'wpn' : ((d.type === 'arm' || d.type === 'acc') ? 'arm' : null);
@@ -378,9 +382,10 @@ player.inv.forEach(i => {
     }
     
     
-    if (d.type === 'wpn') {
+    const _tabType = d.xvTab || d.type;
+    if (_tabType === 'wpn') {
         wDiv.appendChild(el); 
-    } else if (d.type === 'arm' || d.type === 'acc') {
+    } else if (_tabType === 'arm' || _tabType === 'acc') {
         aDiv.appendChild(el); 
     } else {
         iDiv.appendChild(el); 
@@ -1323,7 +1328,7 @@ function openModal(item, isEq, slot) {
     if (!isEq && item.id === 'candle') { startRespec(); return; }   
 
     let lockIcon = item.lock ? '\ud83d\udd12' : '\ud83d\udd13';
-    let lockBtnHTML = !isEq ? `<span id="modal-lock-icon" class="text-xl cursor-pointer hover:text-red-400" onclick="toggleLock('${item.uid}')">${lockIcon}</span>` : '';
+    let lockBtnHTML = !isEq && !d.xv ? `<span id="modal-lock-icon" class="text-xl cursor-pointer hover:text-red-400" onclick="toggleLock('${item.uid}')">${lockIcon}</span>` : '';
     
     let imgUrl = getIconUrl(d);
     
@@ -1342,14 +1347,15 @@ function openModal(item, isEq, slot) {
     let sellPrice = getSellPrice(item);
 
     
-    if (!isEq) {
+    if (!isEq && !d.xv) {
          desc += `<br><span class="text-yellow-400 mt-2 block">\u8ca9\u8ce3\u50f9\u683c: ${sellPrice} \u91d1\u5e63</span>`;
     }
     
     document.getElementById('modal-item-desc').innerHTML = desc;
     
     let act = '';
-    if (isEq) {
+    if (d.xv) {}   
+    else if (isEq) {
         
         if (item.bless === 'cursed') {
             act += `<button class="col-span-2 w-full btn border-slate-600 bg-slate-700 text-slate-400 py-3 text-lg font-bold cursor-not-allowed" disabled title="\u88ab\u8a5b\u5492\u7684\u88dd\u5099\u7121\u6cd5\u5378\u4e0b\uff0c\u9700\u5148\u89e3\u9664\u8a5b\u5492">\ud83d\udd12 \u8a5b\u5492\u4e2d\u30fb\u7121\u6cd5\u5378\u9664</button>`;
@@ -2221,7 +2227,7 @@ function setAutoSellOverride(v){let id=document.getElementById('as-item').value;
 function deleteAutoSellOverride(id){_readAutoSellForm();delete getAutoSellRules().overrides[id];openAutoSellRules()}
 function toggleLock(uid) {
     let item = player.inv.find(i => i.uid === uid);
-    if (item) {
+    if (item && !(window.AfkXver && AfkXver.is(item))) {
         item.lock = !item.lock;
         if (item.lock) item.junk = false;   
         

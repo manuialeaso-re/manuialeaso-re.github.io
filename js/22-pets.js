@@ -290,13 +290,25 @@ function _petRosterRead(key) {
         return Array.isArray(arr) ? arr : [];
     } catch (e) { console.warn('petRoster \u89e3\u6790\u5931\u6557', e); return null; }
 }
+let _petAliens = [];   
+function petAliens() { petRoster(); return _petAliens; }
+const _PET_KEYS = ['uid','form','lv','exp','expReqV','mhp','mmp','hp','mp','outOwner','outSlot','outV','out','eq','eqV','v3','v3V','potPct','name','locked'];
+function _petKeepExtra(p) { let x = null; Object.keys(p).forEach(k => { if (k[0] !== '_' && !_PET_KEYS.includes(k)) (x = x || {})[k] = p[k]; }); if (x) p._xf = x; }
+function _petAlienGear(p) {   
+    delete p._xeq;
+    if (!p.eq) return;
+    for (let k of Object.keys(p.eq)) { let g = p.eq[k]; if (!g || !g.id) { delete p.eq[k]; continue; } if (!DB.items[g.id] && !(window.AfkXver && AfkXver.known(g.id))) { (p._xeq = p._xeq || {})[k] = g; delete p.eq[k]; } }
+    if (!p.eq.wpn && !p.eq.arm) delete p.eq;
+}
 function petRoster() {
     if (typeof player === 'undefined' || !player) return _petRoster;
     let key = _petBucketKey();
     if (_petRosterKey !== key) {
         let arr = _petRosterRead(key);
         if (arr === null) { try { let bak = _petRosterRead(key + '_bak'); if (bak !== null) arr = bak; } catch (e) {} }
+        _petAliens = (arr || []).filter(p => p && !PET_BOOK[p.form]);
         _petRoster = (arr || []).filter(p => p && PET_BOOK[p.form]);
+        _petRoster.forEach(_petKeepExtra);
         _petRoster.forEach(p => {
             if (window.GiranAtlas?.archiveActor(p)) { p.eqV = _petNowStamp(); _petRosterDirty = true; }
             if (petMigrateExpReqV3(p)) _petRosterDirty = true;
@@ -306,8 +318,7 @@ function petRoster() {
             if ((p.hp || 0) <= 0 && !p._downed) p.hp = 1;
             p.locked = !!p.locked;
             if (p.eq) {   
-                for (let k of ['wpn', 'arm']) { let g = p.eq[k]; if (!g || !g.id || !DB.items[g.id]) delete p.eq[k]; }
-                if (!p.eq.wpn && !p.eq.arm) delete p.eq;
+                _petAlienGear(p);
             }
             
             
@@ -340,12 +351,12 @@ function _petMergeFromBucket(cur, key) {
     let tombs = _petTombsRead(key);
     Object.keys(_petReleasedUids).forEach(u => tombs[u] = 1);
     _petRoster = _petRoster.filter(p => !tombs[p.uid]);
-    cur.forEach(p => { if (p) petMigrateExpReqV3(p); });   
+    cur.forEach(p => { if (p && PET_BOOK[p.form]) petMigrateExpReqV3(p); });   
     let mine = {}; _petRoster.forEach(p => mine[p.uid] = true);
     let curBy = {}; cur.forEach(p => { if (p && p.uid) curBy[p.uid] = p; });
     
     
-    cur.forEach(p => { if (p && p.uid && !mine[p.uid] && !tombs[p.uid] && PET_BOOK[p.form]) _petRoster.push(p); });   
+    cur.forEach(p => { if (p && p.uid && !mine[p.uid] && !tombs[p.uid] && PET_BOOK[p.form]) { _petKeepExtra(p); _petAlienGear(p); _petRoster.push(p); } });   
     _petRoster.forEach(p => {
         let f = curBy[p.uid];
         if (!f || f === p) return;
@@ -374,7 +385,8 @@ function _petMergeFromBucket(cur, key) {
         
         if ((f.eqV || 0) > (p.eqV || 0)) {
             p.eqV = f.eqV || 0;
-            if (f.eq && (f.eq.wpn || f.eq.arm)) p.eq = JSON.parse(JSON.stringify(f.eq)); else delete p.eq;
+            if (f.eq && Object.keys(f.eq).length) p.eq = JSON.parse(JSON.stringify(f.eq)); else delete p.eq;
+            _petAlienGear(p);
         }
         if ((f.v3V || 0) > (p.v3V || 0)) { p.v3V = f.v3V || 0; if (f.v3 && typeof f.v3 === 'object') p.v3 = JSON.parse(JSON.stringify(f.v3)); else delete p.v3; }   
         
@@ -433,7 +445,13 @@ function petRosterSave() {
             }
             
         }
-        let json = JSON.stringify(_petRoster.map(_petPersist));
+        let out = _petRoster.map(_petPersist);
+        {   
+            let src = bucketOk && cur.length ? cur : _petAliens.map((p, i) => p);
+            src.forEach((p, i) => { if (p && !PET_BOOK[p.form] && !(p.uid && tombs[p.uid])) out.splice(Math.min(i, out.length), 0, p); });
+            _petAliens = out.filter(p => !PET_BOOK[p.form]);
+        }
+        let json = JSON.stringify(out);
         let old = _lzGet(key); if (old != null && !_lzSet(key + '_bak', old)) return false;
         if (!_lzSet(key, _saveWrap(json))) return false;
         _petTombsWrite(key, tombs);
@@ -477,6 +495,8 @@ function _petPersist(p) {
         for (let k of ['wpn', 'arm']) { let g = p.eq[k]; if (g && g.id) o.eq[k] = _petGearPack(g); }
         if (!o.eq.wpn && !o.eq.arm) delete o.eq;
     }
+    if (p._xeq) for (let k in p._xeq) if (!(o.eq && o.eq[k])) (o.eq = o.eq || {})[k] = p._xeq[k];
+    if (p._xf) for (let k in p._xf) if (!(k in o)) o[k] = p._xf[k];
     return o;
 }
 function petMarkDirty() { _petRosterDirty = true; }
@@ -824,7 +844,7 @@ function petGearOpen(uidv, key) {
             <span class="text-purple-300 font-bold">\ud83d\udc3e ${petDisplayName(p)}\uff1a${cfg.n}</span>
             <button onclick="document.getElementById('pet-gear-overlay').remove()" class="btn" style="padding:2px 10px;border:1px solid #475569;border-radius:4px;">\u2715</button>
         </div>
-        <div class="text-slate-400" style="font-size:11px;margin-bottom:6px;">\u76ee\u524d\uff1a<b class="text-amber-300">${cur && DB.items[cur.id] ? DB.items[cur.id].n + ((cur.en || 0) > 0 ? '+' + cur.en : '') : '\uff08\u7121\uff09'}</b></div>
+        <div class="text-slate-400" style="font-size:11px;margin-bottom:6px;">\u76ee\u524d\uff1a<b class="text-amber-300">${cur && DB.items[cur.id] ? DB.items[cur.id].n + ((cur.en || 0) > 0 ? '+' + cur.en : '') : (p._xeq && p._xeq[key] ? AfkXver.esc(AfkXver.nameOf(p._xeq[key].id)) + '\uff3b\u7121\u6cd5\u4f7f\u7528\uff3d' : '\uff08\u7121\uff09')}</b></div>
         ${cur ? `<button onclick="petGearUnequip('${p.uid}','${key}')" class="btn" style="display:block;width:100%;text-align:left;padding:5px 10px;margin:2px 0;border:1px solid #b91c1c;border-radius:4px;background:#1f0a0a;color:#fecaca;font-weight:bold;">\u5378\u4e0b ${DB.items[cur.id] ? DB.items[cur.id].n : ''}${(cur.en || 0) > 0 ? '+' + cur.en : ''}</button>` : ''}
         ${rows || '<div class="text-slate-500" style="text-align:center;padding:12px 0;">\u80cc\u5305\u6c92\u6709\u53ef\u7528\u7684' + cfg.n + '\u2014\u2014\u53ef\u5230 \u4e9e\u4e01 \u8afe\u65af \u8655\u935b\u9020\u3002</div>'}
     </div>`;
@@ -841,6 +861,7 @@ function petGearEquip(uidv, key, invUid) {
     let snap = _petMutationSnapshot();
     let old = p.eq && p.eq[key];
     p.eq = p.eq || {};
+    if (p._xeq && p._xeq[key]) { player.inv.push(AfkXver.pack1(Object.assign({ cnt: 1 }, p._xeq[key]))); delete p._xeq[key]; if (!Object.keys(p._xeq).length) delete p._xeq; }   
     if ((item.cnt || 1) > 1) {   
         item.cnt--;
         p.eq[key] = Object.assign(_petGearPack(item), { uid: (typeof uid === 'function' ? uid() : 'pg' + Date.now() + Math.random().toString(36).slice(2, 6)) });
@@ -1351,6 +1372,7 @@ function renderPetStorageNPC(div, confirmUid) {
     let scrollState = _petStorageScrollState(div);
     let list = petRoster();
     let cha = (player.d && player.d.cha) || 0;
+    let alienRows = petAliens().map(p => `<div class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-sm text-slate-400"><img src="${AfkXver.ICON}" alt="" style="width:32px;height:32px;margin:0 6px;"><span class="font-bold">${AfkXver.esc(p.form || '\uff1f')}</span> Lv.${Number(p.lv) || 1} <span class="text-red-500 text-xs font-bold">[\u7121\u6cd5\u4f7f\u7528]</span></div>`).join('');
     let rows = list.map(p => {
         let def = PET_BOOK[p.form] || {};
         let d = petDerive(p) || {};
@@ -1401,7 +1423,7 @@ function renderPetStorageNPC(div, confirmUid) {
             <span>\u9b45\u529b\uff1a<span class="${petChaUsed() > cha ? 'text-red-400' : 'text-green-400'} font-bold">${petChaUsed()}/${cha}</span></span>
             <span>\u9032\u5316\u679c\u5be6×<span class="text-amber-300 font-bold">${evoCnt}</span>\u3000\u52dd\u5229\u679c\u5be6×<span class="text-amber-300 font-bold">${vicCnt}</span></span>
         </div>
-        <div class="flex flex-col gap-1 overflow-y-auto pr-1" data-pet-storage-list="1" style="max-height:380px">${rows || '<div class="text-slate-500 text-sm text-center py-6">\u4fdd\u7ba1\u7bb1\u7a7a\u7a7a\u5982\u4e5f\u2014\u2014\u53bb\u4f7f\u7528\u8a98\u6355\u9053\u5177\u6355\u6349\u5bf5\u7269\u5427\uff01</div>'}</div>
+        <div class="flex flex-col gap-1 overflow-y-auto pr-1" data-pet-storage-list="1" style="max-height:380px">${(rows + alienRows) || '<div class="text-slate-500 text-sm text-center py-6">\u4fdd\u7ba1\u7bb1\u7a7a\u7a7a\u5982\u4e5f\u2014\u2014\u53bb\u4f7f\u7528\u8a98\u6355\u9053\u5177\u6355\u6349\u5bf5\u7269\u5427\uff01</div>'}</div>
     </div>`;
     _petStorageRestoreScroll(div, scrollState);
 }
@@ -1628,18 +1650,18 @@ function petMigrateLegacy() {
             let form = _PET_LEGACY_COLLARS[id]; if (!form) return 0;   
             for (let i = 0; i < cnt; i++) {
                 if (petRoster().length >= PET_STORAGE_MAX) { lost += cnt - i; return cnt - i; }
-                let inst = petNewInstance(form); if (inst) { petRoster().push(inst); converted++; }
+                let inst = petNewInstance(form); if (inst) { petRoster().push(inst); converted++; (player.afkCollars = player.afkCollars || []).push({ id, pet: inst.uid }); }
             }
             return 0;
         };
         
-        let dead = Object.keys(_PET_LEGACY_COLLARS).concat(_PET_LEGACY_REMOVE);
+        let dead = Object.keys(_PET_LEGACY_COLLARS);
         const sweep = list => (list || []).filter(i => { if (!i || !dead.includes(i.id)) return !!i; if (!_PET_LEGACY_COLLARS[i.id]) return false; let left = convert(i.id, i.cnt || 1); if (left > 0) { i.cnt = left; return true; } return false; });
         player.inv = sweep(player.inv);
         try { let wh = loadWarehouse(); if (_whLoadOk !== false && (wh.items || []).some(i => i && dead.includes(i.id))) { wh.items = sweep(wh.items); saveWarehouse(wh); } } catch (e) { console.warn('\u5009\u5eab\u820a\u5bf5\u7269\u9053\u5177', e); }
         
         if (Array.isArray(player.petStorage)) {
-            player.petStorage = sweep(player.petStorage).filter(s => _PET_LEGACY_COLLARS[s.id]);
+            player.petStorage = sweep(player.petStorage);
             if (!player.petStorage.length) delete player.petStorage;
         }
         if (Array.isArray(player.partners) && player.partners.length) player.partners = [];

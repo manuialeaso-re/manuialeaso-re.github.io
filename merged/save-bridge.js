@@ -87,22 +87,22 @@
   const soft=!!(opt&&opt.import);
   validateRole(value);const blockers=[],warnings=[];
   if(!profile||!record(profile.items))return {ok:false,blockers:[{code:'NO_PROFILE',message:'\u76ee\u6a19\u7248\u672c\u5c1a\u672a\u5b8c\u6210\u9a57\u8b49\u3002'}],warnings};
-  if(value.p.classPath&&profile.classSystem!==1)blockers.push({code:'CLASS_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u65b0\u7248\u8077\u696d\u50b3\u627f\uff0c\u4e0d\u80fd\u5b89\u5168\u4fdd\u7559\u5df2\u56fa\u5b9a\u7684\u6d41\u6d3e\u8207\u5927\u7d55\u3002'});
-  if(value.p.sherineMixed&&profile.sherineSystem!==1)blockers.push({code:'SHERINE_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u4e0d\u652f\u63f4\u5e2d\u7433\u65b0\u820a\u754c\u7d04\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});
+  if(value.p.classPath&&profile.classSystem!==1)warnings.push({code:'CLASS_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u65b0\u7248\u8077\u696d\u50b3\u627f\uff0c\u4e0d\u80fd\u5b89\u5168\u4fdd\u7559\u5df2\u56fa\u5b9a\u7684\u6d41\u6d3e\u8207\u5927\u7d55\u3002'});
+  if(value.p.sherineMixed&&profile.sherineSystem!==1)warnings.push({code:'SHERINE_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u4e0d\u652f\u63f4\u5e2d\u7433\u65b0\u820a\u754c\u7d04\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});
   if(!Number.isInteger(value.p.lv)||value.p.lv<1||!Number.isFinite(value.p.exp)||value.p.exp<0||!Number.isFinite(value.p.gold)||value.p.gold<0||value.p.gold>Number.MAX_SAFE_INTEGER)blockers.push({code:'PROGRESS_INVALID',message:'\u89d2\u8272\u7b49\u7d1a\u3001\u7d93\u9a57\u6216\u91d1\u5e63\u8cc7\u6599\u7570\u5e38\uff0c\u4e0d\u80fd\u76f4\u63a5\u8f49\u63db\u3002'});
   const maxLevel=Array.isArray(profile.rebirthCaps)?profile.rebirthCaps[Math.min(profile.rebirthCaps.length-1,Math.max(0,Math.floor(Number(value.p.rebirth)||0)))]:profile.maxLevel;
   if(Number(value.p.lv)>maxLevel)blockers.push({code:'LEVEL_CAP',message:'\u89d2\u8272\u7b49\u7d1a\u8d85\u904e\u6b64\u7248\u672c\u53ef\u4fdd\u7559\u7684\u4e0a\u9650\u3002'});
   if(Array.isArray(profile.maps)&&typeof value.ms.current==='string'&&!profile.maps.includes(value.ms.current))(soft?warnings:blockers).push({code:'UNKNOWN_MAP',message:'\u6b64\u7248\u672c\u6c92\u6709\u89d2\u8272\u76ee\u524d\u6240\u5728\u7684\u5730\u5716\uff0c\u8acb\u5148\u5728\u4f86\u6e90\u7248\u672c\u56de\u5230\u5171\u901a\u57ce\u93ae\u518d\u532f\u51fa\u3002'});
-  if(Array.isArray(profile.skills)&&Array.isArray(value.p.skills)&&value.p.skills.some(id=>!profile.skills.includes(id)))(soft?warnings:blockers).push({code:'UNKNOWN_SKILL',message:'\u6b64\u7248\u672c\u6c92\u6709\u89d2\u8272\u5df2\u5b78\u6703\u7684\u6280\u80fd\uff0c\u66ab\u6642\u4e0d\u80fd\u5b89\u5168\u8f49\u63db\u3002'});
+  if(Array.isArray(profile.skills)&&Array.isArray(value.p.skills)&&value.p.skills.some(id=>!profile.skills.includes(id)))warnings.push({code:'UNKNOWN_SKILL',ids:value.p.skills.filter(id=>!profile.skills.includes(id)),message:'\u6280\u80fd '+value.p.skills.filter(id=>!profile.skills.includes(id)).join('\u3001')});
   const retired=new Set(profile.retiredItems||[]);
   const checkItem=(item,location)=>{
    if(item===null||item===undefined)return;
    if(!record(item)||typeof item.id==='undefined'){blockers.push({code:'ITEM_SHAPE',location,message:'\u7269\u54c1\u8cc7\u6599\u4e0d\u5b8c\u6574\u3002'});return;}
-   if(profile.sherineSystem!==1&&/^(\u6f6e\u8a93|\u846c\u661f|\u88c2\u93a7|\u51a5\u5951|\u7834\u66c9|\u93e1\u6f6e|\u661f\u796d|\u5c01\u5922|\u566c\u5f71|\u754c\u7e54|\u7956\u8a93|\u71fc\u5fc3)\u5922?$/.test(item.seteff||'')){blockers.push({code:'SHERINE_SYSTEM',location,message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u9019\u4ef6\u5e2d\u7433\u65b0\u7cfb\u7684\u5957\u88dd\u6548\u679c\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});return;}
+   if(profile.sherineSystem!==1&&/^(\u6f6e\u8a93|\u846c\u661f|\u88c2\u93a7|\u51a5\u5951|\u7834\u66c9|\u93e1\u6f6e|\u661f\u796d|\u5c01\u5922|\u566c\u5f71|\u754c\u7e54|\u7956\u8a93|\u71fc\u5fc3)\u5922?$/.test(item.seteff||'')){warnings.push({code:'SHERINE_SYSTEM',location,message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u9019\u4ef6\u5e2d\u7433\u65b0\u7cfb\u7684\u5957\u88dd\u6548\u679c\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});return;}
    if(retired.has(item.id)){warnings.push({code:'RETIRED_ITEM',location,message:'\u6b64\u7269\u54c1\u5df2\u505c\u7528\uff0c\u8b80\u6a94\u6642\u5c07\u4fdd\u7559\u539f\u59cb\u7269\u54c1\u8cc7\u6599\u3002'});return;}
-   if(soft&&(COLLARS.includes(item.id)||DEAD.includes(item.id))){warnings.push({code:'LEGACY_ITEM',location,message:'\u820a\u5bf5\u7269\u9053\u5177\uff0c\u6703\u63db\u6210\u5bf5\u7269\u6216\u6e05\u9664\u3002'});return;}
+   if(soft&&(COLLARS.includes(item.id)||DEAD.includes(item.id))){warnings.push({code:'LEGACY_ITEM',location,message:'\u820a\u5bf5\u7269\u9053\u5177\u3002'});return;}
    const def=itemDefinition(profile,String(item.id));
-   if(!def){(soft?warnings:blockers).push({code:'UNKNOWN_ITEM',location,message:'\u7121\u6cd5\u8fa8\u8b58\u7269\u54c1 '+String(item.id)+'\uff0c\u5df2\u505c\u6b62\u4ee5\u514d\u907a\u5931\u7269\u54c1\u6216\u6548\u679c\uff1b\u8acb\u66f4\u65b0\u7a0b\u5f0f\u8207\u7269\u54c1\u8cc7\u6599\u5f8c\u518d\u8a66\u3002'});return;}
+   if(!def){warnings.push({code:'UNKNOWN_ITEM',location,id:String(item.id),message:'\u7269\u54c1 '+String(item.id)});return;}
    if(def.cap!==null&&Number.isFinite(def.cap)&&Number(item.en)>def.cap)(soft?warnings:blockers).push({code:'ENCHANT_CAP',location,message:'\u6b64\u7248\u672c\u6703\u964d\u4f4e\u9019\u4ef6\u88dd\u5099\u7684\u5f37\u5316\u503c\u3002'});
   };
   value.p.inv.forEach((x,i)=>checkItem(x,'\u80cc\u5305 '+(i+1)));
@@ -113,20 +113,14 @@
   return {ok:!blockers.length,blockers,warnings};
  }
  
- 
  function adaptRole(value,profile,home){
-  const p=value.p,out={removed:0,collars:0,items:0,skills:0,map:false,capped:0},retired=new Set(profile.retiredItems||[]);
-  const box=()=>{if(!record(p.afkPending)||!Array.isArray(p.afkPending.items))p.afkPending={v:1,items:[],skills:[],maps:[]};return p.afkPending;};
-  const n=x=>Math.max(1,Math.floor(Number(x.cnt)||1));
-  const keep=(item,from,slot)=>{if(!record(item)||item.id===undefined)return true;const id=String(item.id);
-   if(DEAD.includes(id)){out.removed+=n(item);return false;}if(COLLARS.includes(id)){out.collars+=n(item);return true;}if(retired.has(item.id))return true;
-   const def=itemDefinition(profile,id);if(!def){box().items.push({from,...(slot?{slot}:{}),item});out.items++;return false;}
-   if(def.cap!==null&&Number.isFinite(def.cap)&&Number(item.en)>def.cap)out.capped++;return true;};
-  p.inv=p.inv.filter(x=>keep(x,'\u80cc\u5305'));
-  for(const k of Object.keys(p.eq))if(p.eq[k]&&!keep(p.eq[k],'\u88dd\u5099',k))p.eq[k]=null;
-  if(record(value.wh)&&Array.isArray(value.wh.items))value.wh.items=value.wh.items.filter(x=>x&&keep(x,'\u5009\u5eab'));
-  if(Array.isArray(profile.skills)&&Array.isArray(p.skills)){const bad=p.skills.filter(id=>!profile.skills.includes(id));if(bad.length){const b=box();b.skills=[...new Set([...(b.skills||[]),...bad])];p.skills=p.skills.filter(id=>profile.skills.includes(id));out.skills=bad.length;}}
-  if(Array.isArray(profile.maps)&&typeof value.ms.current==='string'&&!profile.maps.includes(value.ms.current)){const b=box();b.maps=[...new Set([...(b.maps||[]),value.ms.current])];value.ms.current=home;out.map=true;}
+  const p=value.p,out={collars:0,items:0,skills:0,map:false,capped:0},retired=new Set(profile.retiredItems||[]);
+  const look=item=>{if(!record(item)||item.id===undefined)return;const id=String(item.id);
+   if(COLLARS.includes(id)){out.collars+=Math.max(1,Math.floor(Number(item.cnt)||1));return;}if(retired.has(item.id))return;
+   const def=itemDefinition(profile,id);if(!def)out.items++;else if(def.cap!==null&&Number.isFinite(def.cap)&&Number(item.en)>def.cap)out.capped++;};
+  p.inv.forEach(look);Object.values(p.eq).forEach(look);if(record(value.wh)&&Array.isArray(value.wh.items))value.wh.items.forEach(look);
+  if(Array.isArray(profile.skills)&&Array.isArray(p.skills))out.skills=p.skills.filter(id=>!profile.skills.includes(id)).length;
+  if(Array.isArray(profile.maps)&&typeof value.ms.current==='string'&&!profile.maps.includes(value.ms.current)){if(!record(p.afkPending)||!Array.isArray(p.afkPending.items))p.afkPending={v:1,items:[],skills:[],maps:[]};p.afkPending.maps=[...new Set([...(p.afkPending.maps||[]),value.ms.current])];value.ms.current=home;out.map=true;}
   return out;
  }
  function exportRole(input,profile){const d=inspect(input);if(d.kind!=='role')fail('SELECT_ROLE','\u5b8c\u6574\u5099\u4efd\u8acb\u5148\u9084\u539f\u81f3\u5408\u4f75\u7248\uff0c\u518d\u532f\u51fa\u9078\u5b9a\u89d2\u8272\u3002');const a=analyzeCompatibility(d.value,profile);if(!a.ok)fail('INCOMPATIBLE',a.blockers[0].message);return codec.wrap(d.payload);}

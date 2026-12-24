@@ -1168,6 +1168,24 @@ function _captureMobHit(m) {
     m.justHit = false;
     m._spellHurt = false;
 }
+
+const _mobBadgeW = { t: 0, w: {} };
+function _fitMobBadges(html, row) {
+    if (!html) return html;
+    let tags = html.match(/<span[\s\S]*?<\/span>/g) || [];
+    if (tags.length < 4) return html;
+    let now = Date.now();
+    if (now - _mobBadgeW.t > 3000) { _mobBadgeW.t = now; _mobBadgeW.w = {}; }   
+    let W = _mobBadgeW.w[row];
+    if (!W) { let el = document.querySelector('#mob-list .mob-target' + (row.trim() ? '.' + row.trim() : '')); W = _mobBadgeW.w[row] = Math.max(36, (el && el.offsetWidth || 82) - 28); }
+    let size = t => { let n = 12; for (let c of t.replace(/<[^>]*>/g, '')) n += c.charCodeAt(0) > 255 ? 12 : 8; return Math.min(W, n); };
+    let fits = list => { let rows = 1, x = 0; for (let w of list) { if (x && x + w > W) { rows++; x = 0; } x += w; } return rows <= 3; };
+    let ws = tags.map(size);
+    if (fits(ws)) return html;
+    let n = tags.length - 1;
+    while (n > 1 && !fits(ws.slice(0, n).concat(36))) n--;
+    return tags.slice(0, n).join(' ') + ` <span class="px-1 rounded bg-slate-800 text-slate-200 text-[10px] font-bold">+${tags.length - n}</span>`;
+}
 function _renderMobsImpl() {
     if(state.ff) return; 
     _initMobListGuard();
@@ -1213,6 +1231,7 @@ function _renderMobsImpl() {
             if(_showMobStatus && _rageNow) _badgeTags = `<span class="px-1 rounded text-[10px] font-bold border" style="color:#fecdd3;background:rgba(127,29,29,.88);border-color:#fb7185;text-shadow:0 0 5px #ef4444;">\u72c2\u66b4</span>` + (_badgeTags ? ' ' + _badgeTags : '');
             if(_eleBadge) _badgeTags = _badgeTags ? (_badgeTags + ' ' + _eleBadge) : _eleBadge;
             
+            _badgeTags = _fitMobBadges(_badgeTags, _rowCls);
             let badges = `<div class="mob-badge-row">${_badgeTags}</div>`;
             
             let _statRow = !_showMobStatus ? '' : `${(m.bleeds && m.bleeds.length) ? `<span class="text-[11px] font-bold" style="display:inline-flex;align-items:center;line-height:1;" title="\u51fa\u8840\u5c64\u6578">\ud83e\ude78×${m.bleeds.length}</span>` : ''}${(m._burstPoison && m._burstPoison.left > 0) ? `<span class="text-[11px] font-bold" style="display:inline-flex;align-items:center;line-height:1;color:#a3e635;" title="\u731b\u7206\u5287\u6bd2\uff1a\u6bcf\u79d2100\u56fa\u5b9a\u50b7\u5bb3\uff085\u79d2\uff09">\ud83d\udca5\u6bd2</span>` : ''}${(m._bluntShow && state.ticks < m._bluntShow) ? `<span class="text-[11px] font-bold text-amber-300" style="display:inline-flex;align-items:center;line-height:1;" title="\u920d\u64ca\uff1a\u653b\u64ca\u5ef6\u9072\u4e2d">\ud83d\udd28\u920d</span>` : ''}${(m.hardSkin > 0) ? `<span class="text-[11px] font-bold text-stone-300" style="display:inline-flex;align-items:center;line-height:1;" title="\u786c\u76ae\u503c\uff1a\u984d\u5916\u7269\u7406\u6e1b\u50b7\uff08\u9b54\u6cd5\u4e0d\u6e1b\uff09\uff0c\u53ef\u7528\u920d\u5668/\u91cd\u64ca\u6d88\u78e8">\ud83d\udee1${m.hardSkin}</span>` : ''}`;

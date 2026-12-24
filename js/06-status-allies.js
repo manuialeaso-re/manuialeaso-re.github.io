@@ -758,6 +758,7 @@ function buildAlly(slotN) {
     if (!p || !p.cls) return null;
     let ally = JSON.parse(JSON.stringify(p));   
     window.GiranAtlas?.archiveActor(ally);
+    window.AfkXver?.pack(ally);
     ally._mercPermanentPotions = true;   
     
     ally.buffs = ally.buffs || {}; ally.statuses = ally.statuses || {}; ally.eq = ally.eq || {}; ally.skills = ally.skills || [];

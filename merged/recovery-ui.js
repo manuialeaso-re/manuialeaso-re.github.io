@@ -67,7 +67,9 @@
   const box=$('compatibility');box.replaceChildren();$('portable').disabled=true;
   if(!selected||selected.kind!=='role')return;
   const check=B.analyzeCompatibility(selected.value,LineageProfiles[$('target').value]);
-  const p=document.createElement('p');p.className=check.ok?'good':'bad';p.textContent=check.ok?'\u672c\u6b21\u9053\u5177\u8207\u6578\u503c\u4e0a\u9650\u6aa2\u67e5\u901a\u904e\u3002':'\u6b64\u5b58\u6a94\u66ab\u6642\u7121\u6cd5\u5b89\u5168\u8f49\u5f80\u9019\u500b\u7248\u672c\u3002';box.append(p);
+  const p=document.createElement('p');p.className=check.ok?'good':'bad';const miss=check.warnings.filter(w=>['UNKNOWN_ITEM','UNKNOWN_SKILL','CLASS_SYSTEM','SHERINE_SYSTEM'].includes(w.code));
+  p.textContent=!check.ok?'\u6b64\u5b58\u6a94\u66ab\u6642\u7121\u6cd5\u5b89\u5168\u8f49\u5f80\u9019\u500b\u7248\u672c\u3002':miss.length?'\u6709\u4e9b\u6771\u897f\u90a3\u500b\u7248\u672c\u6c92\u6709\uff0c\u5728\u90a3\u908a\u5b58\u6a94\u5f8c\u53ef\u80fd\u6d88\u5931\uff0c\u8acb\u7559\u8457\u9019\u4efd\u6a94\u6848\u3002':'\u672c\u6b21\u9053\u5177\u8207\u6578\u503c\u4e0a\u9650\u6aa2\u67e5\u901a\u904e\u3002';box.append(p);
+  if(check.ok&&miss.length){const d=document.createElement('details'),s=document.createElement('summary');s.textContent='\u770b\u662f\u54ea\u4e9b';d.append(s);for(const x of miss){const v=document.createElement('div');v.textContent=(x.location?x.location+'\uff1a':'')+x.message;d.append(v);}box.append(d);}
   if(check.blockers.length){const ul=document.createElement('ul');for(const x of check.blockers.slice(0,8)){const li=document.createElement('li');li.textContent=(x.location?x.location+'\uff1a':'')+x.message;ul.append(li);}box.append(ul);}
   $('portable').disabled=!check.ok;
  }

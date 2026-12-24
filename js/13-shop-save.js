@@ -1555,8 +1555,9 @@ function saveStateJson() {
     if (_sv2 && _sv2.length) player.summonsV2 = [];
     let _gv2 = player.guardsV2;   
     if (_gv2 && _gv2.length) player.guardsV2 = [];
+    const _xv = window.AfkXver && AfkXver.open(player);   
     try { return JSON.stringify({ v: SAVE_VERSION, p: player, ms: mapState, ticks: state.ticks }); }
-    finally { if (_sv2 && _sv2.length) player.summonsV2 = _sv2; if (_gv2 && _gv2.length) player.guardsV2 = _gv2; }
+    finally { if (_xv) _xv(); if (_sv2 && _sv2.length) player.summonsV2 = _sv2; if (_gv2 && _gv2.length) player.guardsV2 = _gv2; }
 }
 
 
@@ -1729,41 +1730,14 @@ function consolidateInventory() {
 
 
 
-function purgeOrphanItems(warehouse) {
+function purgeOrphanItems() {   
     try {
-        if (!player || typeof DB === 'undefined' || !DB.items) return 0;
-        let _keepCollar = (typeof _PET_LEGACY_COLLARS !== 'undefined') ? _PET_LEGACY_COLLARS : {};
-        let isOrphan = (id) => id != null && !DB.items[id] && !_keepCollar[id];
-        let removed = 0, back = 0;
-        
-        const _dead = (typeof _PET_LEGACY_REMOVE !== 'undefined') ? _PET_LEGACY_REMOVE : [];
-        const _hold = (it, from) => { if (!it || _dead.includes(it.id) || (window.GiranAtlas && GiranAtlas.isRetired(it.id))) return; let b = player.afkPending; if (!b || !Array.isArray(b.items)) b = player.afkPending = { v: 1, items: [], skills: [], maps: [] }; b.items.push({ from, item: it }); };
-        if (player.afkPending && Array.isArray(player.afkPending.items)) {
-            player.afkPending.items = player.afkPending.items.filter(x => { if (!x || !x.item || isOrphan(x.item.id)) return !!(x && x.item); player.inv.push(x.item); back++; return false; });
-            let _sk = (player.afkPending.skills || []).filter(id => DB.skills && DB.skills[id]);
-            if (_sk.length) { _sk.forEach(id => { if (!player.skills.includes(id)) player.skills.push(id); }); player.afkPending.skills = player.afkPending.skills.filter(id => !_sk.includes(id)); }
-            if (back && typeof logSys === 'function') logSys(`<span class="text-emerald-300">\u5148\u524d\u5e6b\u4f60\u4fdd\u7559\u7684 ${back} \u7a2e\u9053\u5177\uff0c\u5df2\u7d93\u653e\u56de\u80cc\u5305\u3002</span>`);
-        }
-        if (Array.isArray(player.inv)) {
-            let before = player.inv.length;
-            player.inv = player.inv.filter(i => { if (!i) return false; if (!isOrphan(i.id)) return true; _hold(i, '\u80cc\u5305'); return false; });
-            removed += before - player.inv.length;
-        }
-        try {
-            if (typeof loadWarehouse === 'function' && typeof saveWarehouse === 'function') {
-                let wh = warehouse && typeof warehouse === 'object' ? warehouse : loadWarehouse();
-                if (typeof _whLoadOk === 'undefined' || _whLoadOk !== false) {
-                    let items = (wh && wh.items) || [];
-                    let kept = items.filter(it => { if (!it) return false; if (!isOrphan(it.id)) return true; _hold(it, '\u5009\u5eab'); return false; });
-                    if (kept.length !== items.length) { let box = player.afkPending, had = box && Array.isArray(box.items) ? box.items.length - items.filter(it => it && !kept.includes(it) && box.items.some(b => b.item === it)).length : 0; wh.items = kept; if (saveWarehouse(wh)) removed += items.length - kept.length; else if (box && Array.isArray(box.items)) box.items.length = had; }    
-                }
-            }
-        } catch (e) { console.warn('purgeOrphanItems warehouse', e); }
-        if (removed > 0 && typeof logSys === 'function') {
-            logSys(`<span class="text-slate-400">\u5df2\u6574\u7406 ${removed} \u7a2e\u9019\u4e00\u7248\u6c92\u6709\u7684\u820a\u9053\u5177\u3002</span>`);
-        }
-        return removed;
-    } catch (e) { console.warn('purgeOrphanItems', e); return 0; }
+        if (!player || typeof DB === 'undefined' || !DB.items || !window.AfkXver) return 0;
+        AfkXver.takeBack(player);
+        AfkXver.pack(player);
+        (player.allies || []).forEach(a => AfkXver.pack(a));
+    } catch (e) { console.warn('purgeOrphanItems', e); }
+    return 0;
 }
 
 function loadGame() {
@@ -1787,6 +1761,7 @@ function loadGame() {
         
         let d; try { d = JSON.parse(s); } catch(e){ alert('\u6b64\u5b58\u6a94\u4f4d\u7684\u8cc7\u6599\u5df2\u6bc0\u640d\uff0c\u7121\u6cd5\u8f09\u5165\u3002\n\u6b64\u6b04\u4f4d\u5728\u8f09\u5165\u756b\u9762\u6703\u986f\u793a\u70ba\u7a7a\uff0c\u8acb\u76f4\u63a5\u6309\u300c\u532f\u5165\u9032\u5ea6\u300d\u9084\u539f\u5148\u524d\u532f\u51fa\u7684 .json \u5099\u4efd\u6a94\u3002'); return; }
         player = d.p; mapState = d.ms;
+        if (window.AfkXver) { AfkXver.collarRaw = true; try { AfkXver.pack(player); (player.allies || []).forEach(a => AfkXver.pack(a)); } catch (e) { console.warn('xver', e); } finally { AfkXver.collarRaw = false; } }   
         if(window.GiranAtlas){
             GiranAtlas.archiveActor(player);
             for(const ally of player.allies||[])GiranAtlas.archiveActor(ally);
@@ -1849,7 +1824,7 @@ function loadGame() {
         if(player.partners === undefined) player.partners = (player.partner ? [player.partner] : []);
         if(player.allies === undefined || !Array.isArray(player.allies)) player.allies = [];   
         
-        try { if (typeof petMigrateLegacy === 'function') petMigrateLegacy(); } catch (e) { console.warn('petMigrateLegacy', e); }
+        try { if (window.AfkXver) AfkXver.collarRaw = true; if (typeof petMigrateLegacy === 'function') petMigrateLegacy(); } catch (e) { console.warn('petMigrateLegacy', e); } finally { if (window.AfkXver) { AfkXver.collarRaw = false; AfkXver.pack(player); } }    
         
         
         let _loadWarehouse = null, _loadWarehouseReady = false;
@@ -2104,6 +2079,7 @@ function loadGame() {
         
         updateClassPotionRows();
         try { if (typeof _renderAutoSellBtn === 'function') _renderAutoSellBtn(); } catch (e) {}   
+        if (window.AfkXver) setTimeout(AfkXver.notify, 600);   
         _uiConfigReady = true;   
 
         state.running = true;

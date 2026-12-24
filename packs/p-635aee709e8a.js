@@ -687,7 +687,7 @@
     var f = function (item, isEq) {
       var res = o.apply(this, arguments);
       try {
-        if (!on() || isEq || !item || !DB.items[item.id]) return res;
+        if (!on() || isEq || !item || !DB.items[item.id] || DB.items[item.id].xv) return res;
         var p = P(); if (!p || !p.inv.some(function (x) { return x && x.uid === item.uid; })) return res;
         var act = document.getElementById('modal-actions'); if (!act || act.querySelector('#afk-itemrule')) return res;
         var box = document.createElement('div'); box.id = 'afk-itemrule'; box.className = 'col-span-2 w-full mt-2';

@@ -382,22 +382,22 @@ return Object.freeze({compress:LZString.compressToUTF16,decompress:LZString.deco
   const soft=!!(opt&&opt.import);
   validateRole(value);const blockers=[],warnings=[];
   if(!profile||!record(profile.items))return {ok:false,blockers:[{code:'NO_PROFILE',message:'\u76ee\u6a19\u7248\u672c\u5c1a\u672a\u5b8c\u6210\u9a57\u8b49\u3002'}],warnings};
-  if(value.p.classPath&&profile.classSystem!==1)blockers.push({code:'CLASS_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u65b0\u7248\u8077\u696d\u50b3\u627f\uff0c\u4e0d\u80fd\u5b89\u5168\u4fdd\u7559\u5df2\u56fa\u5b9a\u7684\u6d41\u6d3e\u8207\u5927\u7d55\u3002'});
-  if(value.p.sherineMixed&&profile.sherineSystem!==1)blockers.push({code:'SHERINE_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u4e0d\u652f\u63f4\u5e2d\u7433\u65b0\u820a\u754c\u7d04\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});
+  if(value.p.classPath&&profile.classSystem!==1)warnings.push({code:'CLASS_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u65b0\u7248\u8077\u696d\u50b3\u627f\uff0c\u4e0d\u80fd\u5b89\u5168\u4fdd\u7559\u5df2\u56fa\u5b9a\u7684\u6d41\u6d3e\u8207\u5927\u7d55\u3002'});
+  if(value.p.sherineMixed&&profile.sherineSystem!==1)warnings.push({code:'SHERINE_SYSTEM',message:'\u76ee\u6a19\u7248\u672c\u4e0d\u652f\u63f4\u5e2d\u7433\u65b0\u820a\u754c\u7d04\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});
   if(!Number.isInteger(value.p.lv)||value.p.lv<1||!Number.isFinite(value.p.exp)||value.p.exp<0||!Number.isFinite(value.p.gold)||value.p.gold<0||value.p.gold>Number.MAX_SAFE_INTEGER)blockers.push({code:'PROGRESS_INVALID',message:'\u89d2\u8272\u7b49\u7d1a\u3001\u7d93\u9a57\u6216\u91d1\u5e63\u8cc7\u6599\u7570\u5e38\uff0c\u4e0d\u80fd\u76f4\u63a5\u8f49\u63db\u3002'});
   const maxLevel=Array.isArray(profile.rebirthCaps)?profile.rebirthCaps[Math.min(profile.rebirthCaps.length-1,Math.max(0,Math.floor(Number(value.p.rebirth)||0)))]:profile.maxLevel;
   if(Number(value.p.lv)>maxLevel)blockers.push({code:'LEVEL_CAP',message:'\u89d2\u8272\u7b49\u7d1a\u8d85\u904e\u6b64\u7248\u672c\u53ef\u4fdd\u7559\u7684\u4e0a\u9650\u3002'});
   if(Array.isArray(profile.maps)&&typeof value.ms.current==='string'&&!profile.maps.includes(value.ms.current))(soft?warnings:blockers).push({code:'UNKNOWN_MAP',message:'\u6b64\u7248\u672c\u6c92\u6709\u89d2\u8272\u76ee\u524d\u6240\u5728\u7684\u5730\u5716\uff0c\u8acb\u5148\u5728\u4f86\u6e90\u7248\u672c\u56de\u5230\u5171\u901a\u57ce\u93ae\u518d\u532f\u51fa\u3002'});
-  if(Array.isArray(profile.skills)&&Array.isArray(value.p.skills)&&value.p.skills.some(id=>!profile.skills.includes(id)))(soft?warnings:blockers).push({code:'UNKNOWN_SKILL',message:'\u6b64\u7248\u672c\u6c92\u6709\u89d2\u8272\u5df2\u5b78\u6703\u7684\u6280\u80fd\uff0c\u66ab\u6642\u4e0d\u80fd\u5b89\u5168\u8f49\u63db\u3002'});
+  if(Array.isArray(profile.skills)&&Array.isArray(value.p.skills)&&value.p.skills.some(id=>!profile.skills.includes(id)))warnings.push({code:'UNKNOWN_SKILL',ids:value.p.skills.filter(id=>!profile.skills.includes(id)),message:'\u6280\u80fd '+value.p.skills.filter(id=>!profile.skills.includes(id)).join('\u3001')});
   const retired=new Set(profile.retiredItems||[]);
   const checkItem=(item,location)=>{
    if(item===null||item===undefined)return;
    if(!record(item)||typeof item.id==='undefined'){blockers.push({code:'ITEM_SHAPE',location,message:'\u7269\u54c1\u8cc7\u6599\u4e0d\u5b8c\u6574\u3002'});return;}
-   if(profile.sherineSystem!==1&&/^(\u6f6e\u8a93|\u846c\u661f|\u88c2\u93a7|\u51a5\u5951|\u7834\u66c9|\u93e1\u6f6e|\u661f\u796d|\u5c01\u5922|\u566c\u5f71|\u754c\u7e54|\u7956\u8a93|\u71fc\u5fc3)\u5922?$/.test(item.seteff||'')){blockers.push({code:'SHERINE_SYSTEM',location,message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u9019\u4ef6\u5e2d\u7433\u65b0\u7cfb\u7684\u5957\u88dd\u6548\u679c\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});return;}
+   if(profile.sherineSystem!==1&&/^(\u6f6e\u8a93|\u846c\u661f|\u88c2\u93a7|\u51a5\u5951|\u7834\u66c9|\u93e1\u6f6e|\u661f\u796d|\u5c01\u5922|\u566c\u5f71|\u754c\u7e54|\u7956\u8a93|\u71fc\u5fc3)\u5922?$/.test(item.seteff||'')){warnings.push({code:'SHERINE_SYSTEM',location,message:'\u76ee\u6a19\u7248\u672c\u6c92\u6709\u9019\u4ef6\u5e2d\u7433\u65b0\u7cfb\u7684\u5957\u88dd\u6548\u679c\uff0c\u4e0d\u80fd\u5b89\u5168\u8f49\u51fa\u3002'});return;}
    if(retired.has(item.id)){warnings.push({code:'RETIRED_ITEM',location,message:'\u6b64\u7269\u54c1\u5df2\u505c\u7528\uff0c\u8b80\u6a94\u6642\u5c07\u4fdd\u7559\u539f\u59cb\u7269\u54c1\u8cc7\u6599\u3002'});return;}
-   if(soft&&(COLLARS.includes(item.id)||DEAD.includes(item.id))){warnings.push({code:'LEGACY_ITEM',location,message:'\u820a\u5bf5\u7269\u9053\u5177\uff0c\u6703\u63db\u6210\u5bf5\u7269\u6216\u6e05\u9664\u3002'});return;}
+   if(soft&&(COLLARS.includes(item.id)||DEAD.includes(item.id))){warnings.push({code:'LEGACY_ITEM',location,message:'\u820a\u5bf5\u7269\u9053\u5177\u3002'});return;}
    const def=itemDefinition(profile,String(item.id));
-   if(!def){(soft?warnings:blockers).push({code:'UNKNOWN_ITEM',location,message:'\u7121\u6cd5\u8fa8\u8b58\u7269\u54c1 '+String(item.id)+'\uff0c\u5df2\u505c\u6b62\u4ee5\u514d\u907a\u5931\u7269\u54c1\u6216\u6548\u679c\uff1b\u8acb\u66f4\u65b0\u7a0b\u5f0f\u8207\u7269\u54c1\u8cc7\u6599\u5f8c\u518d\u8a66\u3002'});return;}
+   if(!def){warnings.push({code:'UNKNOWN_ITEM',location,id:String(item.id),message:'\u7269\u54c1 '+String(item.id)});return;}
    if(def.cap!==null&&Number.isFinite(def.cap)&&Number(item.en)>def.cap)(soft?warnings:blockers).push({code:'ENCHANT_CAP',location,message:'\u6b64\u7248\u672c\u6703\u964d\u4f4e\u9019\u4ef6\u88dd\u5099\u7684\u5f37\u5316\u503c\u3002'});
   };
   value.p.inv.forEach((x,i)=>checkItem(x,'\u80cc\u5305 '+(i+1)));
@@ -408,20 +408,14 @@ return Object.freeze({compress:LZString.compressToUTF16,decompress:LZString.deco
   return {ok:!blockers.length,blockers,warnings};
  }
  
- 
  function adaptRole(value,profile,home){
-  const p=value.p,out={removed:0,collars:0,items:0,skills:0,map:false,capped:0},retired=new Set(profile.retiredItems||[]);
-  const box=()=>{if(!record(p.afkPending)||!Array.isArray(p.afkPending.items))p.afkPending={v:1,items:[],skills:[],maps:[]};return p.afkPending;};
-  const n=x=>Math.max(1,Math.floor(Number(x.cnt)||1));
-  const keep=(item,from,slot)=>{if(!record(item)||item.id===undefined)return true;const id=String(item.id);
-   if(DEAD.includes(id)){out.removed+=n(item);return false;}if(COLLARS.includes(id)){out.collars+=n(item);return true;}if(retired.has(item.id))return true;
-   const def=itemDefinition(profile,id);if(!def){box().items.push({from,...(slot?{slot}:{}),item});out.items++;return false;}
-   if(def.cap!==null&&Number.isFinite(def.cap)&&Number(item.en)>def.cap)out.capped++;return true;};
-  p.inv=p.inv.filter(x=>keep(x,'\u80cc\u5305'));
-  for(const k of Object.keys(p.eq))if(p.eq[k]&&!keep(p.eq[k],'\u88dd\u5099',k))p.eq[k]=null;
-  if(record(value.wh)&&Array.isArray(value.wh.items))value.wh.items=value.wh.items.filter(x=>x&&keep(x,'\u5009\u5eab'));
-  if(Array.isArray(profile.skills)&&Array.isArray(p.skills)){const bad=p.skills.filter(id=>!profile.skills.includes(id));if(bad.length){const b=box();b.skills=[...new Set([...(b.skills||[]),...bad])];p.skills=p.skills.filter(id=>profile.skills.includes(id));out.skills=bad.length;}}
-  if(Array.isArray(profile.maps)&&typeof value.ms.current==='string'&&!profile.maps.includes(value.ms.current)){const b=box();b.maps=[...new Set([...(b.maps||[]),value.ms.current])];value.ms.current=home;out.map=true;}
+  const p=value.p,out={collars:0,items:0,skills:0,map:false,capped:0},retired=new Set(profile.retiredItems||[]);
+  const look=item=>{if(!record(item)||item.id===undefined)return;const id=String(item.id);
+   if(COLLARS.includes(id)){out.collars+=Math.max(1,Math.floor(Number(item.cnt)||1));return;}if(retired.has(item.id))return;
+   const def=itemDefinition(profile,id);if(!def)out.items++;else if(def.cap!==null&&Number.isFinite(def.cap)&&Number(item.en)>def.cap)out.capped++;};
+  p.inv.forEach(look);Object.values(p.eq).forEach(look);if(record(value.wh)&&Array.isArray(value.wh.items))value.wh.items.forEach(look);
+  if(Array.isArray(profile.skills)&&Array.isArray(p.skills))out.skills=p.skills.filter(id=>!profile.skills.includes(id)).length;
+  if(Array.isArray(profile.maps)&&typeof value.ms.current==='string'&&!profile.maps.includes(value.ms.current)){if(!record(p.afkPending)||!Array.isArray(p.afkPending.items))p.afkPending={v:1,items:[],skills:[],maps:[]};p.afkPending.maps=[...new Set([...(p.afkPending.maps||[]),value.ms.current])];value.ms.current=home;out.map=true;}
   return out;
  }
  function exportRole(input,profile){const d=inspect(input);if(d.kind!=='role')fail('SELECT_ROLE','\u5b8c\u6574\u5099\u4efd\u8acb\u5148\u9084\u539f\u81f3\u5408\u4f75\u7248\uff0c\u518d\u532f\u51fa\u9078\u5b9a\u89d2\u8272\u3002');const a=analyzeCompatibility(d.value,profile);if(!a.ok)fail('INCOMPATIBLE',a.blockers[0].message);return codec.wrap(d.payload);}
@@ -431,6 +425,149 @@ return Object.freeze({compress:LZString.compressToUTF16,decompress:LZString.deco
 });
 
 }catch(e){try{console.error("[pack] merged/save-bridge.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
+;try{ 
+
+
+(function (W) {
+  'use strict';
+  var PRE = 'xver~', seq = 0, CFG = ['selAtkSkill', 'selHealSkill', 'selConvertSkill'];
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/><path d="M9 9l14 14M23 9L9 23" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/></svg>');
+  var esc = function (s) { return String(s).replace(/[&<>"'`]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var prof = function (id) { try { return W.LineageCurrentProfile && W.LineageSaveBridge ? W.LineageSaveBridge.itemDefinition(W.LineageCurrentProfile, String(id)) : null; } catch (e) { return null; } };
+  var retired = function (id) { return !!(W.GiranAtlas && W.GiranAtlas.isRetired && W.GiranAtlas.isRetired(id)); };
+  var is = function (it) { return !!(it && typeof it.id === 'string' && it.id.slice(0, 5) === PRE && typeof it.xo === 'string'); };
+  
+  var known = function (id, strict) { return id == null || id === '' || (own(DB.items, id) && !!DB.items[id]) || retired(id) || (!strict && !!prof(id)); };
+  var nameOf = function (id) { var d = prof(id); if (d && d.name) return d.name; var pet = typeof _PET_LEGACY_COLLARS !== 'undefined' && _PET_LEGACY_COLLARS[id]; return pet ? '\u820a\u9805\u5708\uff08' + pet + '\uff09' : '\u672a\u77e5\u7269\u54c1\uff08' + id + '\uff09'; };
+  function define(id, orig) {
+    if (DB.items[id]) return;
+    var pd = prof(orig.id);
+    
+    Object.defineProperty(DB.items, id, { configurable: true, enumerable: false, writable: true, value: { n: esc(nameOf(orig.id)), type: 'etc', xv: 1, xvTab: pd && pd.type, img: ICON, d: '\u9019\u500b\u7248\u672c\u4e0d\u80fd\u7528\u3002', p: 0, w: 0, weight: 0, noSell: true, noJunk: true, noEnhance: true, noUse: true, noTrade: true, c: 'text-slate-400' } });
+  }
+  function open1(it) { return is(it) ? JSON.parse(it.xo) : it; }
+  function pack1(it) {
+    var id; do { id = PRE + (++seq); } while (DB.items[id]);
+    define(id, it);
+    return { id: id, uid: it.uid != null ? it.uid : (typeof uid === 'function' ? uid() : id), cnt: Math.max(1, Math.floor(Number(it.cnt) || 1)), en: 0, bless: false, anc: false, attr: false, seteff: false, lock: true, junk: false, xo: JSON.stringify(it) };
+  }
+  var alien = function (it, strict) { return !!it && typeof it === 'object' && !Array.isArray(it) && it.id != null && !is(it) && !known(it.id, strict); };
+  var collar = function (id) { return !!(W.LineageSaveBridge && W.LineageSaveBridge.COLLARS.includes(id)); };
+  function listIn(list, strict) {   
+    if (!Array.isArray(list)) return list;
+    for (var i = 0; i < list.length; i++) {
+      if (is(list[i])) { if (!DB.items[list[i].id]) list[i] = pack1(open1(list[i])); }
+      else if (alien(list[i], strict) && !(X.collarRaw && collar(list[i].id))) list[i] = pack1(list[i]);
+    }
+    return list;
+  }
+  var listOut = function (list) { return Array.isArray(list) && list.some(is) ? list.map(open1) : list; };
+  
+  
+  function pack(a, late) {
+    if (!a) return;
+    if (late && Array.isArray(a.inv)) a.inv.forEach(function (it, i) { if (is(it) && known(open1(it).id, true)) a.inv[i] = open1(it); });
+    listIn(a.inv, late);
+    if (a.eq) Object.keys(a.eq).forEach(function (k) {
+      var it = open1(a.eq[k]); if (!alien(it, late)) { if (it !== a.eq[k]) a.eq[k] = it; return; }
+      (a._xeq = a._xeq || {})[k] = pack1(it); a.eq[k] = null;
+    });
+    if (Array.isArray(a.skills)) {
+      var out = []; a.skills.forEach(function (id, i) { if (!DB.skills[id]) out.push({ i: i, id: id }); });
+      if (out.length) {
+        a._xs = (a._xs || []).concat(out); a.skills = a.skills.filter(function (id) { return !!DB.skills[id]; });
+        var c = a.config || {}, keep = {}, bad = {}; out.forEach(function (x) { bad[x.id] = 1; });
+        CFG.forEach(function (k) { if (bad[c[k]]) { keep[k] = c[k]; c[k] = ''; } });
+        if (c.autoBuffSkills) Object.keys(c.autoBuffSkills).forEach(function (id) { if (bad[id]) { (keep.auto = keep.auto || {})[id] = c.autoBuffSkills[id]; delete c.autoBuffSkills[id]; } });
+        if (Object.keys(keep).length) a._xcfg = keep;
+      }
+    }
+  }
+  
+  function free(a) {
+    if (!a || !a._xeq || !a.eq) return;
+    Object.keys(a._xeq).forEach(function (k) { if (a.eq[k]) { a.inv.push(a._xeq[k]); delete a._xeq[k]; } });
+    if (!Object.keys(a._xeq).length) delete a._xeq;
+  }
+  
+  function open(a) {
+    free(a);
+    var has = a && ((Array.isArray(a.inv) && a.inv.some(is)) || a._xeq || a._xs || a._xcfg), kids = (a && Array.isArray(a.allies) ? a.allies : []).map(open).filter(Boolean);
+    if (!has) return kids.length ? function () { kids.forEach(function (f) { f(); }); } : null;
+    var was = { inv: a.inv, eq: a.eq, skills: a.skills, config: a.config, _xeq: a._xeq, _xs: a._xs, _xcfg: a._xcfg };
+    a.inv = listOut(a.inv);
+    if (a._xeq) { a.eq = Object.assign({}, a.eq); Object.keys(a._xeq).forEach(function (k) { a.eq[k] = open1(a._xeq[k]); }); }
+    if (a._xs) { a.skills = a.skills.slice(); a._xs.slice().sort(function (x, y) { return x.i - y.i; }).forEach(function (x) { if (a.skills.indexOf(x.id) < 0) a.skills.splice(Math.min(x.i, a.skills.length), 0, x.id); }); }
+    if (a._xcfg) {
+      a.config = Object.assign({}, a.config); CFG.forEach(function (k) { if (a._xcfg[k] && !a.config[k]) a.config[k] = a._xcfg[k]; });
+      if (a._xcfg.auto) a.config.autoBuffSkills = Object.assign({}, a.config.autoBuffSkills, a._xcfg.auto);
+    }
+    delete a._xeq; delete a._xs; delete a._xcfg;
+    return function () { Object.keys(was).forEach(function (k) { if (was[k] === undefined) delete a[k]; else a[k] = was[k]; }); kids.forEach(function (f) { f(); }); };
+  }
+  
+  function takeBack(p) {
+    var b = p && p.afkPending; if (!b || !Array.isArray(b.items)) return 0;
+    var wh = [], left = 0;
+    b.items.forEach(function (x) {
+      if (!x || !x.item) return;
+      if (x.from === '\u5009\u5eab') { wh.push(x); return; }
+      if (x.from === '\u88dd\u5099' && x.slot && p.eq && !p.eq[x.slot]) p.eq[x.slot] = x.item; else p.inv.push(x.item);
+    });
+    (b.skills || []).forEach(function (id) { if (p.skills.indexOf(id) < 0) p.skills.push(id); });
+    b.items = wh; b.skills = [];
+    if (wh.length) {
+      try {
+        var w = loadWarehouse(), before = JSON.stringify(wh);
+        if (_whLoadOk !== false) {
+          b.items = wh.filter(function (x) {
+            var s = JSON.stringify(x.item);
+            if (w.items.some(function (it) { return x.item.uid != null ? it.uid === x.item.uid : JSON.stringify(open1(it)) === s; })) return false;
+            if (w.items.length >= WH_MAX) return true;
+            w.items.push(x.item); return false;
+          });
+          if (JSON.stringify(b.items) !== before && saveWarehouse(w) === false) b.items = wh;
+        }
+      } catch (e) { b.items = wh; console.warn('xver warehouse', e); }
+      left = b.items.length;
+    }
+    if (!b.items.length && !(b.maps || []).length) delete p.afkPending;
+    return left;
+  }
+  var skillName = function (id) { return '\u672a\u77e5\u6280\u80fd\uff08' + id + '\uff09'; };
+  function list() {   
+    var p = player, r = [], add = function (where, n) { r.push(where + '\uff1a' + n); }, nm = function (it) { var c = Number(it.cnt) || 1, o = open1(it); return nameOf(o.id) + (Number(o.en) > 0 ? ' +' + o.en : '') + (c > 1 ? ' ×' + c : ''); };
+    Object.keys(p._xeq || {}).forEach(function (k) { add('\u8eab\u4e0a', nm(p._xeq[k])); });
+    (p.inv || []).filter(is).forEach(function (i) { add('\u80cc\u5305', nm(i)); });
+    try { loadWarehouse().items.filter(is).forEach(function (i) { add('\u5009\u5eab', nm(i)); }); } catch (e) {}
+    ((p.afkPending || {}).items || []).forEach(function (x) { add('\u5009\u5eab\u6eff\u4e86\u653e\u4e0d\u4e0b', nm(x.item)); });
+    (p._xs || []).forEach(function (x) { add('\u6280\u80fd', skillName(x.id)); });
+    try { petAliens().forEach(function (x) { add('\u5bf5\u7269', String(x.form || '\uff1f')); }); petRoster().forEach(function (q) { Object.keys(q._xeq || {}).forEach(function (k) { add('\u5bf5\u7269\u88dd\u5099', nm(q._xeq[k])); }); }); } catch (e) {}
+    (p.pvpLostItems || []).forEach(function (x) { if (x && x.item && !DB.items[x.item.id]) add('\u8d16\u56de\u6e05\u55ae', nm(x.item)); });
+    return r;
+  }
+  var hash = function (a) { var h = 5381, s = a.join('|'); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+  function notify() {
+    if (!player || !player.cls || !document.body) return;
+    var n0 = player.inv.filter(is).length + Object.keys(player._xeq || {}).length; pack(player, true);
+    if (n0 !== player.inv.filter(is).length + Object.keys(player._xeq || {}).length) try { calcStats(); renderTabs(true); } catch (e) {}
+    var r = list(); if (!r.length) { delete player.afkXvSeen; return; }
+    var h = hash(r.slice().sort()); if (player.afkXvSeen === h) return; player.afkXvSeen = h;
+    var o = document.getElementById('afk-xver-modal'); if (o) o.remove();
+    o = document.createElement('div'); o.id = 'afk-xver-modal';
+    o.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:16px;';
+    o.innerHTML = '<div role="dialog" aria-label="\u7248\u672c\u4e0d\u540c" style="width:min(400px,100%);max-height:80vh;overflow:auto;background:#0f172a;border:1px solid #475569;border-radius:8px;padding:18px;color:#e2e8f0;font-size:15px;line-height:1.6;">'
+      + '<div style="font-weight:bold;">\u6709 ' + r.length + ' \u6a23\u6771\u897f\u5728\u9019\u500b\u7248\u672c\u4e0d\u80fd\u7528\uff0c\u56de\u5230\u539f\u672c\u7684\u7248\u672c\u9084\u5728\u3002</div>'
+      + '<details style="margin:10px 0 14px;"><summary style="cursor:pointer;padding:6px 0;">\u770b\u662f\u54ea\u4e9b</summary><div style="font-size:14px;color:#cbd5e1;overflow-wrap:anywhere;">' + r.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('') + '</div></details>'
+      + '<button type="button" class="btn" style="width:100%;padding:11px;font-weight:bold;">\u77e5\u9053\u4e86</button></div>';
+    o.querySelector('button').onclick = function () { o.remove(); };
+    document.body.appendChild(o);
+  }
+  var X = W.AfkXver = { ICON: ICON, is: is, known: known, pack: pack, pack1: pack1, open: open, open1: open1, free: free, listIn: listIn, listOut: listOut, takeBack: takeBack, list: list, notify: notify, nameOf: nameOf, skillName: skillName, esc: esc, collarRaw: false };
+})(window);
+
+}catch(e){try{console.error("[pack] merged/xver.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
 ;try{ 
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./save-bridge.js'),()=>require('./class-core.js')(require('./class-catalog.js')));else root.LineageRecovery=factory(root.LineageSaveBridge,()=>root.LineageClassCore);})(typeof globalThis!=='undefined'?globalThis:this,function(bridge,getClassCore){
  'use strict';

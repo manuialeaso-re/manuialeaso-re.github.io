@@ -938,6 +938,7 @@ function royalEquipOk(d, id) {
     return false;
 }
 function checkCanEquip(item) {
+    if (window.AfkXver && AfkXver.is(item)) return false;
     let d = DB.items[item.id];
     if(d?.giranId){
         if((d.giranMinLv && player.lv<d.giranMinLv)||(d.giranMaxLv && player.lv>d.giranMaxLv))return false;
@@ -986,6 +987,7 @@ function playerHasWindHelm() {
 }
 
 function equipItem(item) {
+    if (window.AfkXver && AfkXver.is(item)) return;   
     
     { let _real = item && item.uid != null ? player.inv.find(i => i.uid === item.uid) : null; if (_real) item = _real; }
     let d = DB.items[item.id];
@@ -1098,6 +1100,7 @@ function equipItem(item) {
     }
     
     player.eq[slot] = singleItem;
+    if (window.AfkXver) AfkXver.free(player);
     syncShahaArrow();   
     syncDualWield();    
 

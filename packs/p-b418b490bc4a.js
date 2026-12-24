@@ -2485,15 +2485,34 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     }
     return false;
   };
+  
+  var GRADES = 11;   
+  var GG = function () { return W.LineageGrade || null; };
+  var gradeName = function (g) { var G = GG(); return G ? G.LADDER[g] : String(g); };
+  var gradeColor = function (g) { var G = GG(); return G ? G.COLOR[g] : '#e2e8f0'; };
+  var gradeOf = function (i) {
+    var d = i && DB.items[i.id]; if (!d || d.xv || d.isArrow || (d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc')) return -1;
+    var G = GG(); return G ? Math.max(0, Math.min(GRADES - 1, Number(G.of(i)) || 0)) : 0;
+  };
+  
+  var gradeOff = function (r, g) { if (g < 0) return false; if (r.grades) return r.grades[g] === false; var k = r.protectGrade == null ? 3 : Number(r.protectGrade) || 0; return k > 0 && g >= k; };
+  var relicOf = function (i) { var d = i && DB.items[i.id]; return !!(d && (d.relic || (typeof isRelic === 'function' && isRelic(d)))); };
+  var relicSafe = function () { try { return getAutoSellRules().protectRelic !== false; } catch (e) { return true; } };
+  
+  var gradeHit = function (map, i) { var g = gradeOf(i); return g >= 0 && !!(map && map[g]) && !(relicOf(i) && relicSafe()); };
+  var relicAsk = function (g) { return g < 5 || relicSafe() || W.confirm('\u907a\u7269\u4e5f\u7b97\u300c' + gradeName(g) + '\u300d\uff0c\u6703\u4e00\u8d77\u8b8a\u6210\u5ee2\u54c1\u3002\u8981\u52fe\u9078\u55ce\uff1f'); };
+  var gradeBoxes = function (attr, on) { var h = ''; for (var g = 0; g < GRADES; g++) h += '<label style="white-space:nowrap;cursor:pointer;color:' + gradeColor(g) + '"><input type="checkbox" ' + attr + '="' + g + '"' + (on(g) ? ' checked' : '') + '> ' + gradeName(g) + '</label> '; return h; };
   var NAME = {}; AFFIX.forEach(function (a) { NAME[a[0]] = a[1]; });
   var P = function () { return (typeof player !== 'undefined' && player && Array.isArray(player.inv)) ? player : null; };
   var cfg = function () {
-    var p = P(); if (!p) return { sell: {}, store: {}, junk: {}, sellEn: -1, storeEn: -1, junkEn: -1 };
+    var p = P(); if (!p) return { sell: {}, store: {}, junk: {}, sellEn: -1, storeEn: -1, junkEn: -1, sellG: -1, storeG: {}, junkG: {}, quickG: {} };
     var g = p.itemGuard || (p.itemGuard = {});
     if (!g.sell || typeof g.sell !== 'object') g.sell = {};
     if (!g.store || typeof g.store !== 'object') g.store = {};
     if (!g.junk || typeof g.junk !== 'object') g.junk = {};   
     if (g.sellEn == null) g.sellEn = -1; if (g.storeEn == null) g.storeEn = -1; if (g.junkEn == null) g.junkEn = -1;
+    if (g.sellG == null) g.sellG = -1;   
+    ['storeG', 'junkG', 'quickG'].forEach(function (k) { if (!g[k] || typeof g[k] !== 'object') g[k] = {}; });
     if (!g.arrowInit) { g.arrowInit = 1; g.sell.arrow = true; g.store.arrow = true; }
     if (!g.carveInit) { g.carveInit = 1; g.sell.carve = true; }   
     return g;
@@ -2503,12 +2522,14 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     if (!i || !DB.items[i.id]) return '';
     var g = cfg(), set = kind === 'store' ? g.store : kind === 'junk' ? g.junk : g.sell, en = Number(kind === 'store' ? g.storeEn : kind === 'junk' ? g.junkEn : g.sellEn);
     for (var n = 0; n < AFFIX.length; n++) { var k = AFFIX[n][0]; if (set[k] && has(i, k)) return NAME[k]; }
+    var gr = gradeOf(i);
+    if (gr >= 0 && (kind === 'store' ? g.storeG[gr] : kind === 'junk' ? gradeHit(g.junkG, i) : Number(g.sellG) >= 0 && gr >= Number(g.sellG))) return '\u54c1\u968e ' + gradeName(gr);
     var d = DB.items[i.id];
     if (en >= 0 && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && (kind === 'junk' ? (Number(i.en) || 0) <= en : (Number(i.en) || 0) >= en)) return (kind === 'junk' ? '+' + en + ' \u4ee5\u4e0b' : '+' + en + ' \u4ee5\u4e0a');
     return '';
   };
   var blocked = function (i, kind) { return !!why(i, kind); };
-  var count = function (kind) { var g = cfg(), set = kind === 'store' ? g.store : kind === 'junk' ? g.junk : g.sell; return Object.keys(set).filter(function (k) { return set[k]; }).length + (Number(kind === 'store' ? g.storeEn : kind === 'junk' ? g.junkEn : g.sellEn) >= 0 ? 1 : 0); };
+  var count = function (kind) { var g = cfg(), set = kind === 'store' ? g.store : kind === 'junk' ? g.junk : g.sell; return Object.keys(set).filter(function (k) { return set[k]; }).length + (kind === 'store' ? Object.keys(g.storeG).filter(function (k) { return g.storeG[k]; }).length : kind === 'junk' ? Object.keys(g.junkG).filter(function (k) { return g.junkG[k]; }).length : Number(g.sellG) >= 0 ? 1 : 0) + (Number(kind === 'store' ? g.storeEn : kind === 'junk' ? g.junkEn : g.sellEn) >= 0 ? 1 : 0); };
   
   var autoJunk = function (i) { var d = i && DB.items[i.id]; return !!(d && !i.lock && !d.noSell && !d.noJunk && !i._userKeep && !blocked(i, 'sell') && why(i, 'junk')); };
 
@@ -2565,6 +2586,7 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     W._autoSellDecision = function (i, r) {
       if (blocked(i, 'sell')) return { sell: false };
       var rr = r || (typeof getAutoSellRules === 'function' ? getAutoSellRules() : null), d = i && DB.items[i.id];
+      if (rr && gradeOff(rr, gradeOf(i)) && !(!rr.grades && (rr.overrides || {})[i.id])) return { sell: false };   
       if (rr && rr.overrides && rr.overrides[i.id] !== 'keep' && autoJunk(i)) return { sell: true, qty: Number(i.cnt) || 1 };
       if (rr && rr.parts && d && typeof _asEquipType === 'function' && _asEquipType(d)) {
         var ck = ''; try { ck = equipCatKey(i.id, d); } catch (e) {}
@@ -2607,6 +2629,7 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
               return '<div style="margin:4px 0"><b style="color:#fbbf24">' + esc(g) + '</b>\u3000<button type="button" data-ig-all="' + esc(g) + '" style="font-size:12px">\u5168\u9078</button> <button type="button" data-ig-none="' + esc(g) + '" style="font-size:12px">\u5168\u4e0d\u9078</button><div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px">'
                 + groups[g].map(function (c) { return '<label style="white-space:nowrap"><input type="checkbox" class="as-ig-part" data-g="' + esc(g) + '" data-cat="' + esc(c.key) + '"' + (parts[c.key] === false ? '' : ' checked') + '> ' + esc(c.name) + '</label>'; }).join('') + '</div></div>';
             }).join('')
+            + '<div style="margin:4px 0"><b style="color:#fbbf24">\u54c1\u968e</b>\u3000' + gradeBoxes('class="as-ig-grade" data-g', function (n) { return !gradeOff(r, n); }) + '</div>'
             + '<div class="as-row" style="margin-top:8px"><button type="button" id="as-ig-open">\ud83d\udee1 \u7269\u54c1\u4fdd\u8b77\uff08\u4e0d\u80fd\u8ce3 ' + count('sell') + ' \u9805\uff09</button><span class="as-muted">\u4f9d\u8a5e\u689d\uff0f\u5f37\u5316\u503c\u8a2d\u5b9a\u4e0d\u80fd\u8ce3\u7684\u7269\u54c1\uff0c\u624b\u52d5\u8ca9\u8ce3\u8207\u5feb\u901f\u5ee2\u54c1\u4e5f\u4e00\u8d77\u64cb\u3002</span></div>';
           var sec = document.createElement('div'); sec.className = 'as-sec'; sec.id = 'as-ig-sec'; sec.innerHTML = html;
           secs[1].parentNode.insertBefore(sec, secs[1].nextSibling);
@@ -2627,6 +2650,8 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
       try {
         var xs = document.querySelectorAll('#autosell-rule-modal .as-ig-part');
         if (r && xs.length) { var parts = {}; xs.forEach(function (x) { if (!x.checked) parts[x.getAttribute('data-cat')] = false; }); r.parts = parts; }
+        var gs = document.querySelectorAll('#autosell-rule-modal .as-ig-grade');
+        if (r && gs.length) { var gm = {}; gs.forEach(function (x) { if (!x.checked) gm[x.getAttribute('data-g')] = false; }); r.grades = gm; }
       } catch (e) {}
       return r;
     };
@@ -2649,10 +2674,12 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
         + '<td style="text-align:center"><input type="checkbox" data-ig="store" data-k="' + a[0] + '"' + (g.store[a[0]] ? ' checked' : '') + ' aria-label="' + esc(a[1]) + ' \u4e0d\u80fd\u5b58"></td>'
         + '<td style="text-align:center"><input type="checkbox" data-ig="junk" data-k="' + a[0] + '"' + (g.junk[a[0]] ? ' checked' : '') + ' aria-label="' + esc(a[1]) + ' \u81ea\u52d5\u5ee2\u54c1"></td></tr>';
     }).join('');
+    var gradeOn = function (kind, n) { return kind === 'sell' ? Number(g.sellG) >= 0 && n >= Number(g.sellG) : !!g[kind + 'G'][n]; };
+    var gradeRows = ''; for (var gi = 0; gi < GRADES; gi++) gradeRows += '<tr><td style="padding:3px 8px;white-space:nowrap;font-weight:bold;color:' + gradeColor(gi) + '">\u54c1\u968e ' + gradeName(gi) + '</td>' + [['sell', '\u4e0d\u80fd\u8ce3'], ['store', '\u4e0d\u80fd\u5b58'], ['junk', '\u81ea\u52d5\u5ee2\u54c1']].map(function (k) { return '<td style="text-align:center"><input type="checkbox" data-ig-grade="' + k[0] + '" data-g="' + gi + '"' + (gradeOn(k[0], gi) ? ' checked' : '') + ' aria-label="\u54c1\u968e ' + gradeName(gi) + ' ' + k[1] + '"></td>'; }).join('') + '</tr>';
     ov.innerHTML = '<div role="dialog" aria-modal="true" aria-label="\u7269\u54c1\u4fdd\u8b77" style="width:min(520px,94vw);max-height:calc((100dvh - var(--orig-bar-h,0px)) * .92);overflow:auto;background:#172033;border:2px solid #b7791f;border-radius:14px;padding:16px;box-shadow:0 18px 60px #000">'
       + '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:#fde68a">\ud83d\udee1 \u7269\u54c1\u4fdd\u8b77</b><button type="button" data-ig-close style="background:#334155;border:1px solid #64748b;border-radius:6px;padding:4px 12px;color:#fff">\u95dc\u9589</button></div>'
-      + '<div style="color:#94a3b8;font-size:13px;margin:6px 0 8px">\u6253\u52fe\uff1d\u6709\u9019\u500b\u8a5e\u689d\u7684\u7269\u54c1\u300c\u4e0d\u80fd\u8ce3\u300d\uff08\u624b\u52d5\u8ca9\u8ce3\u3001\u5feb\u901f\u5ee2\u54c1\u3001\u81ea\u52d5\u8ca9\u8ce3\u3001\u4e00\u9375\u8ce3\u51fa\u90fd\u8df3\u904e\uff09\uff0f\u300c\u4e0d\u80fd\u5b58\u300d\uff08\u5404\u7a2e\u5b58\u5165\u5009\u5eab\u90fd\u8df3\u904e\uff09\uff0f\u300c\u81ea\u52d5\u5ee2\u54c1\u300d\uff08\u81ea\u52d5\u8ca9\u8ce3\u958b\u8457\u6642\uff0c\u6709\u9019\u500b\u8a5e\u689d\u7684\u5c31\u81ea\u52d5\u6a19\u6210\u5ee2\u54c1\u3001\u7167\u81ea\u52d5\u8ca9\u8ce3\u7684\u7b49\u5f85\u79d2\u6578\u8ce3\u6389\uff1b\u4e0d\u80fd\u8ce3\u7684\u512a\u5148\uff09\u3002\u53ea\u8981\u7b26\u5408\u5176\u4e2d\u4e00\u9805\u5c31\u7b97\u3002\u8a2d\u5b9a\u8ddf\u8457\u89d2\u8272\u5b58\u6a94\u3002</div>'
-      + '<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="color:#fbbf24"><th style="text-align:left;padding:3px 8px">\u8a5e\u689d</th><th>\u4e0d\u80fd\u8ce3</th><th>\u4e0d\u80fd\u5b58</th><th>\u81ea\u52d5\u5ee2\u54c1</th></tr></thead><tbody>' + rows
+      + '<div style="color:#94a3b8;font-size:13px;margin:6px 0 8px">\u540c\u6642\u52fe\u5230\u6642\uff0c\u300c\u4e0d\u80fd\u8ce3\u300d\u512a\u5148\u3002</div>'
+      + '<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="color:#fbbf24"><th style="text-align:left;padding:3px 8px">\u8a5e\u689d</th><th>\u4e0d\u80fd\u8ce3</th><th>\u4e0d\u80fd\u5b58</th><th>\u81ea\u52d5<br>\u5ee2\u54c1</th></tr></thead><tbody>' + gradeRows + rows
       + '<tr><td style="padding:6px 8px">\u5f37\u5316\u503c\uff08\u6b66\u5668\u3001\u9632\u5177\u3001\u98fe\u54c1\uff09</td><td style="text-align:center">' + enSel('sell', Number(g.sellEn)) + '</td><td style="text-align:center">' + enSel('store', Number(g.storeEn)) + '</td><td style="text-align:center">' + enSel('junk', Number(g.junkEn)) + '</td></tr></tbody></table>'
       + '<div id="afk-ig-sum" style="margin-top:8px;color:#fcd34d;font-size:13px"></div></div>';
     document.body.appendChild(ov);
@@ -2672,6 +2699,13 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     ov.addEventListener('change', function (ev) {
       var x = ev.target, gg = cfg();
       if (x.matches('[data-ig]')) { var kd = x.getAttribute('data-ig'), set = kd === 'store' ? gg.store : kd === 'junk' ? gg.junk : gg.sell; if (x.checked) set[x.getAttribute('data-k')] = true; else delete set[x.getAttribute('data-k')]; changed(); }
+      else if (x.matches('[data-ig-grade]')) {
+        var gk = x.getAttribute('data-ig-grade'), n = Number(x.getAttribute('data-g'));
+        if (gk === 'junk' && x.checked && !relicAsk(n)) { x.checked = false; return; }
+        if (gk === 'sell') { gg.sellG = x.checked ? n : n + 1 < GRADES ? n + 1 : -1; ov.querySelectorAll('[data-ig-grade="sell"]').forEach(function (b) { b.checked = gg.sellG >= 0 && Number(b.getAttribute('data-g')) >= gg.sellG; }); }   
+        else if (x.checked) gg[gk + 'G'][n] = true; else delete gg[gk + 'G'][n];
+        changed();
+      }
       else if (x.matches('[data-ig-en]')) { var ke = x.getAttribute('data-ig-en'); gg[ke === 'store' ? 'storeEn' : ke === 'junk' ? 'junkEn' : 'sellEn'] = Number(x.value); changed(); }
     });
     
@@ -2696,13 +2730,37 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
           b.className = 'btn border-amber-700 bg-slate-800 hover:bg-slate-700 px-2 py-1 text-xs font-bold text-amber-200 rounded mt-1';
           b.textContent = '\ud83d\udee1 \u7269\u54c1\u4fdd\u8b77\uff08\u4e0d\u80fd\u8ce3 ' + count('sell') + ' \u9805\uff09'; b.onclick = openGuard;
           hdr.appendChild(b);
+          if (type !== 'item') {
+            var gb = document.createElement('div'); gb.className = 'afk-qj-grades'; gb.style.cssText = 'display:flex;flex-wrap:wrap;gap:2px 10px;padding:4px 2px 0;font-size:14px;font-weight:bold';
+            gb.innerHTML = gradeBoxes('data-qj-grade', function (n) { return !!cfg().quickG[n]; });
+            gb.addEventListener('change', function (ev) {
+              var n = Number(ev.target.getAttribute('data-qj-grade')), on = ev.target.checked, q = cfg().quickG;
+              if (on && !relicAsk(n)) { ev.target.checked = false; return; }
+              if (on) q[n] = true; else delete q[n];
+              var one = {}; one[n] = true;
+              _qjEligibleItems(type).forEach(function (i) { if (gradeHit(one, i)) { if (on) quickJunk[type].sel[i.uid] = true; else delete quickJunk[type].sel[i.uid]; } });
+              renderTabs(true);
+            });
+            hdr.appendChild(gb);
+          }
         }
       } catch (e) {}
       return hdr;
     };
   }
 
-  W.__afkItemGuard = { AFFIX: AFFIX, has: has, why: why, blocked: blocked, autoJunk: autoJunk, cfg: cfg, open: openGuard, clearJunk: clearJunk, lockOn: lockOn, lockOff: lockOff };
+  
+  if (typeof W.toggleQuickJunk === 'function') {
+    var oTQ = W.toggleQuickJunk;
+    W.toggleQuickJunk = function (type) {
+      var r = oTQ.apply(this, arguments);
+      try { var q = cfg().quickG, st = quickJunk[type], n = 0; if (st.active && type !== 'item' && Object.keys(q).length) { _qjEligibleItems(type).forEach(function (i) { if (!st.sel[i.uid] && gradeHit(q, i)) { st.sel[i.uid] = true; n++; } }); if (n) renderTabs(true); } } catch (e) {}
+      return r;
+    };
+    try { (0, eval)('toggleQuickJunk = window.toggleQuickJunk'); } catch (e) {}
+  }
+
+  W.__afkItemGuard = { gradeOf: gradeOf, AFFIX: AFFIX, has: has, why: why, blocked: blocked, autoJunk: autoJunk, cfg: cfg, open: openGuard, clearJunk: clearJunk, lockOn: lockOn, lockOff: lockOff };
 })();
 
 }catch(e){try{console.error("[pack] afk-itemguard.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
