@@ -1261,6 +1261,7 @@
       for (var j = 0; j < arr.length; j++) { if (arr[j] && arr[j].closeTs === rec.closeTs) { hit = j; break; } }
       if (hit >= 0) arr[hit] = rec; else arr.unshift(rec);
       if (arr.length > HIST_MAX) arr = arr.slice(0, HIST_MAX);
+      while (arr.length > 1 && JSON.stringify(arr).length > 30000) arr.pop();   
       localStorage.setItem(histKey(), JSON.stringify(arr));
     } catch (e) { console.warn('[AFK] recordHistory error:', e); }
   }
@@ -1492,11 +1493,11 @@
     try { var t = localStorage.getItem(DRATE_PREFIX + currentSlot); if (t) _drate = JSON.parse(t) || {}; } catch (e) { _drate = {}; }
     return _drate;
   }
-  function drateSave() { if (!_drateDirty || !_drate || _drateSlot == null) return; _drateDirty = false; try { localStorage.setItem(DRATE_PREFIX + _drateSlot, JSON.stringify(_drate, function (k, v) { return (typeof v === 'number' && v % 1) ? +v.toPrecision(5) : v; })); } catch (e) {} }   
+  function drateSave() { if (!_drateDirty || !_drate || _drateSlot == null) return; _drateDirty = false; try { for (var short5 = function (k, v) { return (typeof v === "number" && v % 1) ? +v.toPrecision(5) : v; }, ks = Object.keys(_drate).sort(function (a, b) { return (_drate[a].at || 0) - (_drate[b].at || 0) || (_drate[a].k || 0) - (_drate[b].k || 0); }); ks.length > 1 && JSON.stringify(_drate, short5).length > 30000;) delete _drate[ks.shift()]; localStorage.setItem(DRATE_PREFIX + _drateSlot, JSON.stringify(_drate, function (k, v) { return (typeof v === 'number' && v % 1) ? +v.toPrecision(5) : v; })); } catch (e) {} }   
   function drateBucket() {
     if (!validSlot()) return null;
     var d = drateLoad(), k = drateKey(); if (!k || k.indexOf('town_') === 0) return null;
-    var b = d[k]; if (!b) b = d[k] = { k: 0, i: {} };
+    var b = d[k]; if (!b) b = d[k] = { k: 0, i: {} }; b.at = Math.floor(Date.now() / 1000);
     if (b.k >= DRATE_MAX_K) { b.k = Math.floor(b.k / 2); for (var id in b.i) { b.i[id] = b.i[id] / 2; if (b.i[id] < 0.01) delete b.i[id]; } if (b.e) { delete b.e; delete b.ke; } if (b.ke2) { b.ke2 = Math.floor(b.ke2 / 2); for (var ie in b.e2) b.e2[ie] = b.e2[ie] / 2; } if (b.kp) b.kp = Math.floor(b.kp / 2); if (b.tt) { b.tt = Math.floor(b.tt / 2); b.tk = Math.floor((b.tk || 0) / 2); } }
     return b;
   }

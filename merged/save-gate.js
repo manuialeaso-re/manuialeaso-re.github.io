@@ -165,7 +165,7 @@
     const after=R.capture(localStorage);
     if(!R.scan(after).canRepair)throw Error('\u5099\u4efd\u671f\u9593\u6709\u5176\u4ed6\u904a\u6232\u5206\u9801\u555f\u52d5\uff0c\u8acb\u95dc\u9589\u5f8c\u91cd\u65b0\u532f\u5165\u3002');
     
-    const stable=k=>k!=='fb5_active_role_sessions_v1'&&k!=='fb5_tab_ver_v1'&&k!==R.DEVICE_CLOCK&&k!==R.SHADOW_IDX&&!/^afk_diag_/.test(k);
+    const stable=k=>!R.deviceOnly(k);
     for(const k of new Set([...Object.keys(keys),...Object.keys(after)]))if(stable(k)&&keys[k]!==after[k]){trace.step('\u5099\u4efd\u671f\u9593\u8cc7\u6599\u8b8a\u52d5','\u8b8a\u52d5\u7684\u8cc7\u6599\uff1a'+k);throw Error('\u5099\u4efd\u671f\u9593\u8cc7\u6599\u5df2\u8b8a\u66f4\uff0c\u8acb\u91cd\u65b0\u532f\u5165\u3002');}
     if(own)trace.end(true,'\u6aa2\u67e5\u901a\u904e');
     return true;

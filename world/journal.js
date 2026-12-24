@@ -3,6 +3,7 @@ window.GiranJournal=(()=>{
   const key='lineage_giran_journal_v1',queue=[];
   const sinks=new Map([['combat-log','\u6230\u9b25'],['sys-log','\u7cfb\u7d71'],['exp-log','\u7d93\u9a57']]);
   const limits={'\u6230\u9b25':400,'\u7cfb\u7d71':600,'\u6389\u5bf6':400,'\u7d93\u9a57':400};
+  const MAX_TEXT=1e5;
   let flushScheduled=false,writeError='',listener=null;
   const template=document.createElement('template');
   function add(entry){queue.push(entry);if(listener)listener(entry);}
@@ -120,7 +121,9 @@ window.GiranJournal=(()=>{
   function retain(rows){
     const ordered=rows.slice().sort((a,b)=>a.at-b.at);
     const recent=new Set(Object.entries(limits).flatMap(([kind,cap])=>ordered.filter(x=>x.kind===kind).slice(-cap)));
-    return ordered.filter(x=>recent.has(x));
+    const out=ordered.filter(x=>recent.has(x));let size=0,i=out.length;   
+    while(i>0&&(size+=JSON.stringify(out[i-1]).length+1)<=MAX_TEXT)i--;
+    return i?out.slice(i):out;
   }
   function parseFile(text){
     const rows=JSON.parse(text);

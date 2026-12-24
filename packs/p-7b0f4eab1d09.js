@@ -51,7 +51,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
         if (r && r.parent && !api.enabled(r.parent)) return false;
         
         
-        if (r && !adjustable(r) && r.id !== 'nobanner' && !window.__afkTestAnyToggle) return def;   
+        if (r && !adjustable(r) && !window.__afkTestAnyToggle) return def;   
         var v;
         if (id in lsCache) v = lsCache[id];
         else { try { v = lsCache[id] = localStorage.getItem(LS + id); } catch (e) { memoOk = false; return def; } }
@@ -108,7 +108,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
             if (memoOk) memo[id] = r;
             return r;
         },
-        set: function (id, on) { if (!adjustable(find(id)) && id !== 'nobanner' && !window.__afkTestAnyToggle) return false;     memo = Object.create(null); try { localStorage.setItem(LS + id, on ? '1' : '0'); lsCache[id] = on ? '1' : '0'; return true; } catch (e) { return false; } },
+        set: function (id, on) { if (!adjustable(find(id)) && !window.__afkTestAnyToggle) return false; memo = Object.create(null); try { localStorage.setItem(LS + id, on ? '1' : '0'); lsCache[id] = on ? '1' : '0'; return true; } catch (e) { return false; } },
 
         list: function () { return registry.slice(); },
         options: function () { return registry.filter(adjustable); },
@@ -326,8 +326,6 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
         { id: 'powersave', name: '\u7701\u96fb\u6a21\u5f0f', desc: '\u63d0\u4f9b\u5b8c\u6574\u6548\u679c\u3001\u6d41\u66a2\u986f\u793a\u8207\u6975\u7701\u96fb\u4e09\u7a2e\u8a2d\u5b9a\uff1b\u4e5f\u53ef\u5206\u5225\u95dc\u9589\u52d5\u756b\u3001\u5149\u6688\u3001\u7279\u6548\u53ca\u8072\u97f3\u3002', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
         { id: 'skin', name: '\u9996\u9801\u5916\u639b\u5165\u53e3/\u8cc7\u8a0a', desc: '\u6574\u7406\u9996\u9801\u7684\u5916\u639b\u5165\u53e3\uff0c\u4e26\u986f\u793a\u539f\u4f5c\u8005\u9023\u7d50', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
         
-        
-        { id: 'nobanner', name: '\u96b1\u85cf\u975e\u5b98\u65b9\u7248\u672c\u6a6b\u5e45', desc: '\u85cf\u6389\u9802\u7aef\u90a3\u689d\u300c\u975e\u5b98\u65b9\u8f49\u8f09\u7248\u672c\u300d\u6a6b\u5e45\uff0c\u628a\u756b\u9762\u7a7a\u9593\u8b93\u56de\u4f86\uff08\u958b\u555f\u6642\u6703\u5148\u78ba\u8a8d\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
         { id: 'offline', name: '\u96e2\u7dda\u5feb\u901f\u7d50\u7b97', desc: '\u95dc\u6389\u904a\u6232\u56de\u4f86\u81ea\u52d5\u7d50\u7b97\u639b\u6a5f\u6536\u76ca', group: '\u904a\u6232\u73a9\u6cd5' },
         { id: 'traditional', name: '\u50b3\u7d71\u6a21\u5f0f(\u507d)', desc: '\u6253\u5230\u6216\u505a\u51fa\u4f86\u7684\u88dd\u5099\u81ea\u5e36\u96a8\u6a5f\u5f37\u5316\u503c\uff08\u5728\u9078\u89d2\u5361\u53f3\u4e0a\u89d2\u9010\u89d2\u8272\u958b\u95dc\uff09', group: '\u904a\u6232\u73a9\u6cd5' },
         { id: 'dograce', name: '\u8cfd\u72d7\u5834', desc: '\u8ced\u54ea\u96bb\u72d7\u7b2c\u4e00\uff0c\u62bc\u91d1\u5e63\u6216\u9f8d\u947d\u3001\u4e2d\u4e86\u81ea\u52d5\u5165\u888b\uff08\u81ea\u52d5\u5316\u5206\u9801\u958b\u555f\uff09', group: '\u904a\u6232\u73a9\u6cd5' },

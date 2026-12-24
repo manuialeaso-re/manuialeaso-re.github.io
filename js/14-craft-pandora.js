@@ -923,11 +923,11 @@ function whConsumeId(id, n) {
     if (n <= 0) return 0;
     try {
         let w = loadWarehouse();
-        let need = n, stacks = w.items.filter(i => i.id === id && !i.lock);   
+        let need = n, took = [], stacks = w.items.filter(i => i.id === id && !i.lock);   
         stacks.sort((a, b) => (((a.en||0)*100)+(a.anc?10:0)+(a.bless?10:0)+(a.attr?10:0)+(a.seteff?50:0)) - (((b.en||0)*100)+(b.anc?10:0)+(b.bless?10:0)+(b.attr?10:0)+(b.seteff?50:0)));
-        for (let st of stacks) { if (need <= 0) break; let d = Math.min(st.cnt, need); if (d > 0 && st.bless === true) _craftBlessCount += d; st.cnt -= d; need -= d; }   
+        for (let st of stacks) { if (need <= 0) break; let d = Math.min(st.cnt, need); if (d > 0 && st.bless === true) _craftBlessCount += d; st.cnt -= d; need -= d; took.push({ u: st.uid, id: id, n: d }); }   
         w.items = w.items.filter(i => i.cnt == null || i.cnt > 0);   
-        saveWarehouse(w);
+        if (!saveWarehouse(w) && window.__afkWhOwe) __afkWhOwe(took);
         return n - need;
     } catch (e) { return 0; }
 }
@@ -940,7 +940,7 @@ function whRemoveStackByUid(uid, n) {
         if (idx < 0) return false;
         let st = w.items[idx];
         if ((st.cnt || 1) > n) st.cnt -= n; else w.items.splice(idx, 1);
-        saveWarehouse(w);
+        if (!saveWarehouse(w) && window.__afkWhOwe) __afkWhOwe([{ u: uid, n: n }]);
         return true;
     } catch (e) { return false; }
 }

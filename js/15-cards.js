@@ -424,7 +424,7 @@ function _dollWhExcessConsume(tier, n) {
             if (take >= c) w.items.splice(i, 1); else it.cnt = c - take;
             need -= take; changed = true;
         }
-        if (changed) saveWarehouse(w);
+        if (changed && !saveWarehouse(w)) return 0;   
         return n - need;
     } catch (e) { return 0; }
 }

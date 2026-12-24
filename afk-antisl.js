@@ -128,7 +128,7 @@
   var ckRead = function () { try { var m = JSON.parse(localStorage.getItem(CK) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } };
   
   var IDBN = 'lineage-goddess-ckpt';
-  var idb = function () { return new Promise(function (res, rej) { var r = indexedDB.open(IDBN, 1); r.onupgradeneeded = function () { r.result.createObjectStore('ckpt'); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); };
+  var idb = function () { return new Promise(function (res, rej) { setTimeout(function () { rej(Error('\u903e\u6642')); }, 8000); var r = indexedDB.open(IDBN, 1); r.onupgradeneeded = function () { r.result.createObjectStore('ckpt'); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); };
   var idbOp = function (mode, fn) { return idb().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction('ckpt', mode), q = fn(t.objectStore('ckpt')), out; if (q) q.onsuccess = function () { out = q.result; }; t.oncomplete = function () { res(out); }; t.onerror = function () { rej(t.error); }; t.onabort = function () { rej(t.error || Error('\u7d00\u9304\u9ede\u5beb\u5165\u4e2d\u6b62')); }; }); }); };
   var rawPut = function (k, v) { return idbOp('readwrite', function (st) { return st.put(v, k); }); };
   var rawGet = function (k) { return idbOp('readonly', function (st) { return st.get(k); }); };

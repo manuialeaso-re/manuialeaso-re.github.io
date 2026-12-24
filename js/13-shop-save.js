@@ -1755,7 +1755,7 @@ function purgeOrphanItems(warehouse) {
                 if (typeof _whLoadOk === 'undefined' || _whLoadOk !== false) {
                     let items = (wh && wh.items) || [];
                     let kept = items.filter(it => { if (!it) return false; if (!isOrphan(it.id)) return true; _hold(it, '\u5009\u5eab'); return false; });
-                    if (kept.length !== items.length) { wh.items = kept; saveWarehouse(wh); removed += items.length - kept.length; }
+                    if (kept.length !== items.length) { let box = player.afkPending, had = box && Array.isArray(box.items) ? box.items.length - items.filter(it => it && !kept.includes(it) && box.items.some(b => b.item === it)).length : 0; wh.items = kept; if (saveWarehouse(wh)) removed += items.length - kept.length; else if (box && Array.isArray(box.items)) box.items.length = had; }    
                 }
             }
         } catch (e) { console.warn('purgeOrphanItems warehouse', e); }

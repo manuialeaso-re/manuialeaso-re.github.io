@@ -5,7 +5,7 @@ window.LineageLocalActionLock=(()=>{
   let opening;
   function db(){
     if(!opening)opening=new Promise((resolve,reject)=>{
-      const request=indexedDB.open('lineage-local-action-lock',1);
+      setTimeout(()=>reject(Error('\u700f\u89bd\u5668\u7684\u8cc7\u6599\u5eab\u6c92\u6709\u56de\u61c9\uff0c\u8acb\u91cd\u958b\u904a\u6232\u518d\u8a66\u3002')),8000);const request=indexedDB.open('lineage-local-action-lock',1);
       request.onupgradeneeded=()=>request.result.createObjectStore('actions');
       request.onerror=()=>reject(request.error);
       request.onsuccess=()=>{

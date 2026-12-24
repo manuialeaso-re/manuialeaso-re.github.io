@@ -1521,7 +1521,7 @@
       if (typeof loadWarehouse !== 'function' || typeof saveWarehouse !== 'function') return;
       var w = loadWarehouse(); if (typeof _whLoadOk !== 'undefined' && !_whLoadOk) return;   
       var n = 0; w.items = (w.items || []).filter(function (it) { if (it && it.id === ID) { n += Number(it.cnt) || 1; return false; } return true; });
-      if (n > 0) saveWarehouse(w);
+      if (n > 0 && !saveWarehouse(w)) return;   
       a.b += n; a.wh = 2; movedIn += n;
       if (n > 0) try { logSys('<span class="text-rose-300">\u5009\u5eab\u88e1\u7684\u8840\u9f8d\u947d ' + n.toLocaleString() + ' \u9846\u5df2\u642c\u9032\u5e33\u865f\u5171\u7528\uff08\u6240\u6709\u89d2\u8272\u5171\u7528\uff09\u3002</span>'); } catch (e) {}
     } catch (e) { console.warn('[AFK-blooddia] \u5009\u5eab\u642c\u5bb6', e); }

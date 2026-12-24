@@ -25,6 +25,8 @@
   if(count)changes.push({key:QUARANTINE,before:bridge.own(keys,QUARANTINE)?keys[QUARANTINE]:null,after:JSON.stringify(q),reason:'PRESERVE_QUARANTINE'});
   return {changes,count};
  }
+ 
+ const deviceOnly=k=>k===DEVICE_CLOCK||k===SHADOW_IDX||k==='fb5_active_role_sessions_v1'||k==='fb5_tab_ver_v1'||/^afk_(diag|recon)_|^fb5_.*_lock$/.test(k);
  function error(code,message){const e=new Error(message);e.code=code;return e;}
  function capture(store){
   const journal=typeof window!=='undefined'&&window.GiranJournal&&store===window.localStorage?window.GiranJournal:null;
@@ -152,8 +154,8 @@
   if(!bridge.record(incoming)||Object.values(incoming).some(v=>typeof v!=='string'))throw error('PACK','\u5099\u4efd\u8cc7\u6599\u4e0d\u5b8c\u6574\u3002');
   const changes=[];
   for(const key of new Set([...Object.keys(current),...Object.keys(incoming)])){
-   if(key===DEVICE_CLOCK||key===SHADOW_IDX)continue;
-   if(key==='fb5_active_role_sessions_v1'||key==='fb5_tab_ver_v1' ||/^afk_diag_/.test(key)||key==='lineage_admin_receipts_v1')continue;   
+   if(deviceOnly(key))continue;
+   if(key==='lineage_admin_receipts_v1')continue;
    
    const before=bridge.own(current,key)?current[key]:null,after=key==='lineage_growth_transaction_backup_v1'?null:(bridge.own(incoming,key)?incoming[key]:null);
    if(before!==after)changes.push({key,before,after,reason:'FULL_RESTORE'});
@@ -169,5 +171,5 @@
    events:events.slice(-40).map(e=>({type:e.type,source:String(e.source||'').split(/[\\/]/).pop().split('?')[0],line:Number(e.line)||0})),
    includesSaveData:false};
  }
- return Object.freeze({DEVICE_CLOCK,SHADOW_IDX,capture,scan,transact,undoPlan,fullRestorePlan,report,ID,quarantinePlan,quarantineData,QUARANTINE});
+ return Object.freeze({DEVICE_CLOCK,SHADOW_IDX,deviceOnly,capture,scan,transact,undoPlan,fullRestorePlan,report,ID,quarantinePlan,quarantineData,QUARANTINE});
 });

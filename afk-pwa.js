@@ -58,7 +58,7 @@
   var KEEP = '\u79fb\u9664 APP \u6642\u5b58\u6a94\u53ef\u80fd\u4e00\u8d77\u88ab\u6e05\u6389\uff0c\u79fb\u9664\u524d\u8acb\u5148\u532f\u51fa\u5b58\u6a94\u3002';
   var SPLIT = 'APP \u8b80\u4e0d\u5230\u9019\u88e1\u7684\u5b58\u6a94\uff1a\u8acb\u5148\u532f\u51fa\u5b58\u6a94\uff0c\u518d\u5230 APP \u88e1\u532f\u5165\u3002';
   var GUIDE = {
-    ios: ['\u9ede\u300c\u5206\u4eab\u300d\u9215\uff0c\u9078\u300c\u52a0\u5165\u4e3b\u756b\u9762\u300d\u3002', SPLIT],
+    ios: ['\u5728\u5206\u4eab\u9078\u55ae\u9078\u300c\u52a0\u5165\u4e3b\u756b\u9762\u300d\u3002', '\u9078\u55ae\u88e1\u6c92\u6709\u7684\u8a71\uff0c\u6309\u700f\u89bd\u5668\u7684\u300c\u5206\u4eab\u300d\u9215\uff08\u53ef\u80fd\u6536\u5728\u300c\u22ef\u300d\u88e1\uff09\u518d\u9078\u3002' + SPLIT],
     'inapp-ios': ['\u9019\u88e1\u4e0d\u80fd\u5b89\u88dd\u3002\u8acb\u5148\u7528 Safari \u958b\u555f\u9019\u500b\u7db2\u5740\uff0c\u518d\u9ede\u300c\u5206\u4eab\u300d\u9215\u9078\u300c\u52a0\u5165\u4e3b\u756b\u9762\u300d\u3002', SPLIT],
     inapp: ['\u9019\u88e1\u4e0d\u80fd\u5b89\u88dd\u3002\u8acb\u5148\u9ede\u53f3\u4e0a\u89d2\u9078\u55ae\uff0c\u7528 Chrome \u958b\u555f\u9019\u500b\u7db2\u5740\uff0c\u518d\u6309\u4e00\u6b21\u300c\u5b89\u88dd\u6210 APP\u300d\u3002', '\u9019\u88e1\u7684\u5b58\u6a94\u4e0d\u6703\u8ddf\u904e\u53bb\uff1a\u8acb\u5148\u532f\u51fa\u5b58\u6a94\uff0c\u518d\u5230 Chrome \u532f\u5165\u3002'],
     mac: ['\u9ede\u4e0a\u65b9\u9078\u55ae\u300c\u6a94\u6848\u300d\uff0c\u9078\u300c\u52a0\u5165 Dock\u300d\u3002', SPLIT],
@@ -69,6 +69,9 @@
   function onInstallClick() {
     if (document.getElementById('afk-pwa-notice')) return;
     var ev = deferredPrompt, g = ev ? ['\u5b89\u88dd\u5f8c\u5f9e\u684c\u9762\u5716\u793a\u958b\u555f\uff0c\u5b58\u6a94\u8ddf\u73fe\u5728\u5171\u7528\u3002', KEEP] : GUIDE[plat()];
+    var share = !ev && plat() === 'ios' && typeof navigator.share === 'function';
+    
+    function openShare() { try { navigator.share({ title: document.title, url: new URL('./', location.href).href }).catch(function (e) { if (e && e.name !== 'AbortError') console.warn('[AFK-pwa] \u5206\u4eab\u9078\u55ae\u6c92\u958b\u6210\u529f\uff1a', e.message); }); } catch (e) {} }
     var m = document.createElement('div');
     m.id = 'afk-pwa-notice';
     m.setAttribute('role', 'dialog');
@@ -82,21 +85,23 @@
       '<div class="lm-install-body" style="line-height:1.8;font-size:14px;margin-bottom:16px;">' + g[0] +
       '<div style="color:#fbbf24;margin-top:10px;">' + g[1] + '</div></div>' +
       '<div style="display:flex;gap:10px;">' +
-      (ev ? '<button id="afk-pwa-ni-cancel" ' + B + 'border:1px solid #475569;background:#334155;color:#e2e8f0;">\u53d6\u6d88</button>' : '') +
-      '<button id="afk-pwa-ni-ok" ' + B + 'border:1px solid #16a34a;background:#15803d;color:#fff;">' + (ev ? '\u5b89\u88dd' : '\u77e5\u9053\u4e86') + '</button></div></div>';
+      (ev || share ? '<button id="afk-pwa-ni-cancel" ' + B + 'border:1px solid #475569;background:#334155;color:#e2e8f0;">' + (ev ? '\u53d6\u6d88' : '\u95dc\u9589') + '</button>' : '') +
+      '<button id="afk-pwa-ni-ok" ' + B + 'border:1px solid #16a34a;background:#15803d;color:#fff;">' + (ev ? '\u5b89\u88dd' : share ? '\u518d\u958b\u5206\u4eab\u9078\u55ae' : '\u77e5\u9053\u4e86') + '</button></div></div>';
     document.body.appendChild(m);
     function remove() { if (m.parentNode) m.parentNode.removeChild(m); }
     var layer = window.AFK_UI ? AFK_UI.openLayer(remove) : null, done = false;   
     function close() { if (done) return; done = true; if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else remove(); }
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
-    if (ev) m.querySelector('#afk-pwa-ni-cancel').addEventListener('click', close);
+    if (ev || share) m.querySelector('#afk-pwa-ni-cancel').addEventListener('click', close);
     m.querySelector('#afk-pwa-ni-ok').addEventListener('click', function () {
       if (done) return;                                    
+      if (share) { openShare(); return; }
       close();
       if (!ev || deferredPrompt !== ev) return;
       deferredPrompt = null;                               
       try { Promise.resolve(ev.prompt()).catch(function (e) { console.warn('[AFK-pwa] \u5b89\u88dd\u8996\u7a97\u6c92\u958b\u6210\u529f\uff1a', e && e.message); }); } catch (e) { console.warn('[AFK-pwa] \u5b89\u88dd\u8996\u7a97\u6c92\u958b\u6210\u529f\uff1a', e && e.message); }
     });
+    if (share) openShare();                                
   }
   
   

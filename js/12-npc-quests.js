@@ -426,7 +426,7 @@ function sortWarehouse(){
     let w = loadWarehouse();
     if(!w.items.length){ logSys('<span class="text-slate-400">\u5009\u5eab\u6c92\u6709\u7269\u54c1\u53ef\u6392\u5217\u3002</span>'); return; }
     w.items.sort(invSortCmp);
-    saveWarehouse(w);
+    if(!saveWarehouse(w)) return;
     logSys('<span class="text-cyan-300 font-bold">\u5009\u5eab\u5df2\u91cd\u65b0\u6392\u5217\u3002</span>');
     let el = document.getElementById('interaction-content'); if(el) renderWarehouseNPC(el);
 }

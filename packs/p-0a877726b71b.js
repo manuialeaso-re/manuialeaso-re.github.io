@@ -217,7 +217,7 @@
       if(!receipt?.verified||!receipt.id)throw Error('\u4ea4\u6613\u5099\u4efd\u672a\u9a57\u8b49\uff0c\u672a\u6263\u6b3e');
       if(P()!==p||currentSlot!==slot)throw Error('\u5099\u4efd\u671f\u9593\u89d2\u8272\u5df2\u5207\u63db\uff0c\u672a\u6263\u6b3e');
       if(stamp()!==roleBefore){const a=JSON.parse(roleBefore),b=JSON.parse(stamp()),changed=Object.keys(a).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]));throw Error('\u5099\u4efd\u671f\u9593\u89d2\u8272\u5df2\u8b8a\u66f4\uff08'+changed.join('\u3001')+'\uff09\uff0c\u672a\u6263\u6b3e');}
-      const after=snapshot();for(const k of new Set([...Object.keys(before),...Object.keys(after)]))if(k!=='fb5_active_role_sessions_v1'&&!/^afk_diag_/.test(k)&&before[k]!==after[k])throw Error('\u5099\u4efd\u671f\u9593\u8cc7\u6599\u5df2\u8b8a\u66f4\uff08'+k+'\uff09\uff0c\u672a\u6263\u6b3e');
+      const after=snapshot();for(const k of new Set([...Object.keys(before),...Object.keys(after)]))if(!W.LineageRecovery.deviceOnly(k)&&before[k]!==after[k])throw Error('\u5099\u4efd\u671f\u9593\u8cc7\u6599\u5df2\u8b8a\u66f4\uff08'+k+'\uff09\uff0c\u672a\u6263\u6b3e');
       prepared=receipt;return transaction(label,fn,verifySaved);
     }finally{prepared=null;preparing=false;if(P()===p)state.running=running;}
   }

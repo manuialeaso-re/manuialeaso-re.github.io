@@ -183,7 +183,7 @@ function _lzSet(key, jsonStr) {
 
 function _lzFreeRegenerable(keepKey) {
   if (_FS || typeof localStorage === 'undefined') return false;
-  var RE = /^(afk_hist_|afk_diag_|afk_return_probe|lineage_repair_quarantine|lineage_growth_transaction_backup|lineage_import_debug_v1)|_bak$/, freed = 0, ks = [];
+  var RE = /^(lineage_giran_journal_v1$|afk_hist_|afk_drate_|afk_diag_|afk_return_probe|lineage_repair_quarantine|lineage_growth_transaction_backup|lineage_import_debug_v1)|_bak$/, freed = 0, ks = [];
   try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k !== keepKey && RE.test(k) && !/^lineage_idle_warehouse/.test(k)) ks.push(k); } } catch (e) { return false; }
   ks.forEach(function (k) { try { freed += (localStorage.getItem(k) || '').length; localStorage.removeItem(k); } catch (e) {} });
   try { console.warn('[_lzSet] \u7a7a\u9593\u4e0d\u8db3\uff0c\u6e05\u6389\u53ef\u518d\u751f\u7d00\u9304', ks.length, '\u7b46', freed, '\u5b57'); } catch (e) {}

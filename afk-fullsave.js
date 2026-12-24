@@ -89,6 +89,14 @@
     });
   }
 
+  
+  function shareFile(text) { return new File([text], 'idle-lineage-backup-' + stamp() + '.txt', { type: 'text/plain' }); }
+  function canShare() { try { return matchMedia('(pointer:coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [shareFile('1')] }); } catch (e) { return false; } }
+  function doShare() {
+    var f; try { f = shareFile(JSON.stringify(buildPack())); } catch (e) { note('\u274c \u6253\u5305\u5931\u6557\uff0c\u8acb\u6539\u7528\u300c\u532f\u51fa\u5099\u4efd\u300d\u3002', true); return; }
+    navigator.share({ files: [f] }).catch(function (e) { if (e && e.name !== 'AbortError') note('\u274c \u9019\u53f0\u88dd\u7f6e\u50b3\u4e0d\u51fa\u53bb\uff0c\u8acb\u6539\u7528\u300c\u532f\u51fa\u5099\u4efd\u300d\u3002', true); });
+  }
+
   function validate(text) {
     var d;
     try { d = JSON.parse(String(text || "").replace(/^\ufeff/, "")); } catch (e) { d = null; }   
@@ -120,7 +128,7 @@
   function startRestore() {
     var input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.json,application/json';
+    input.accept = '.json,.txt,application/json,text/plain';
     input.onchange = function () {
       var f = input.files && input.files[0];
       if (!f) return;
@@ -257,9 +265,10 @@
       + '<div class="fsv-desc">\u628a\u5168\u90e8\u89d2\u8272\u7684\u9032\u5ea6\u5b58\u6210\u4e00\u500b\u6a94\u6848\uff0c\u63db\u624b\u6a5f\u6642\u4e00\u6b21\u642c\u5b8c\uff0c\u4e5f\u53ef\u4ee5\u50b3\u7d66\u4f5c\u8005\u67e5\u554f\u984c\u3002</div>'
       + '<div class="fsv-btns">'
       + '<button id="m-fsv-exp" class="fsv-b fsv-go">\ud83d\udce4 \u532f\u51fa\u5099\u4efd</button>'
+      + (canShare() ? '<button id="m-fsv-share" class="fsv-b fsv-go">\ud83d\udce8 \u50b3\u5230\u5176\u4ed6 App</button>' : '')
       + '<button id="m-fsv-imp" class="fsv-b fsv-danger">\ud83d\udce5 \u9084\u539f\u5099\u4efd</button>'
       + '</div>'
-      + '<div id="m-fsv-note" class="fsv-note"></div>';
+      + '<div id="m-fsv-xfer"></div><div id="m-fsv-note" class="fsv-note"></div>';
   }
 
   function openModal() {
@@ -272,8 +281,11 @@
     if (e1) e1.addEventListener('click', function () {
       doExport().then(function (b) { if (b) note('\u2705 \u5df2\u532f\u51fa\uff1a' + b.fname); });
     });
+    var es = document.getElementById('m-fsv-share');
+    if (es) es.addEventListener('click', doShare);
     var e2 = document.getElementById('m-fsv-imp');
     if (e2) e2.addEventListener('click', startRestore);
+    if (window.AFK_XFER) AFK_XFER.mount(document.getElementById('m-fsv-xfer'));   
     m.classList.add('open');
     _layer = window.AFK_UI ? AFK_UI.openLayer(hideModal) : null;
   }
@@ -333,6 +345,7 @@
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '\ud83d\udcbe \u5b8c\u6574\u8cc7\u6599\u5099\u4efd\u8207\u9084\u539f', onClick: openModal });
     window.__afkFullSaveOpen = openModal;
+    window.AFK_FULLSAVE = { build: buildPack, validate: validate, confirm: confirmAndApply, open: openModal, note: note };
     try { console.log('[AFK-fullsave] hooks OK'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

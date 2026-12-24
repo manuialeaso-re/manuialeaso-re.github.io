@@ -253,9 +253,25 @@ body.m-unified[data-mobile-page="adventure"] #map-view-panel>.panel-header{flex:
 body.m-unified[data-mobile-page="adventure"] #game-screen #lm-map-controls{padding-bottom:6px;gap:5px!important}
 body.m-unified[data-mobile-page="adventure"] #game-screen #lm-map-controls :is(select,button){min-height:40px!important;padding:4px 8px!important}
 body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar{order:3;position:relative!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;margin:0!important;padding:6px 9px!important}
-body.m-unified[data-mobile-page="adventure"] #afk-hotbar .hb-top{min-height:28px;height:28px;margin-bottom:4px}
-body.m-unified[data-mobile-page="adventure"] #afk-hotbar :is(.hb-row,.hb-names){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+body.m-unified[data-mobile-page="adventure"] #afk-hotbar .hb-top{min-height:28px;height:28px;margin-bottom:2px}
+body.m-unified #afk-hotbar .hb-pages{scrollbar-width:none!important}
+body.m-unified #afk-hotbar .hb-pages::-webkit-scrollbar{display:none!important;height:0!important}
 body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-slot{width:100%;height:auto!important;min-height:0!important;aspect-ratio:1}
+ 
+@media (orientation:portrait),(min-height:521px){
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar{display:grid!important;grid-template-columns:32px minmax(0,1fr) 32px;gap:0 6px;align-items:stretch;padding:4px 6px 0!important}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-top{display:contents!important}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-moon{grid-area:1/1}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-pages{grid-area:1/2}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-lock{grid-area:1/3}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar :is(.hb-moon,.hb-lock){width:32px;height:100%}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-pager{grid-area:2/1/3/4;height:16px}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-pager button{height:16px;min-height:0}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-names{display:none!important}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-slot{height:62px!important;aspect-ratio:auto}
+body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar .hb-slot img{width:88%;height:88%}
+}
  
 @media (orientation:landscape) and (max-height:520px){
 body.m-unified[data-mobile-page="adventure"] #game-screen #afk-hotbar{display:flex!important;align-items:center;justify-content:center;gap:10px;padding:3px 8px!important}
