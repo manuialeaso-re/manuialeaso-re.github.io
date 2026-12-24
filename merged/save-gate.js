@@ -7,7 +7,7 @@
  }
  
  const DBG_KEY='lineage_import_debug_v1';let T=null;
- const shortP=p=>p?((p.name||'?')+'／'+(p.cls||'?')+'／'+(p.rebirth||0)+'轉 Lv'+(p.lv||'?')):'（無）';
+ const shortP=p=>p?((p.name||'?')+'\uff0f'+(p.cls||'?')+'\uff0f'+(p.rebirth||0)+'\u8f49 Lv'+(p.lv||'?')):'\uff08\u7121\uff09';
  const trace={
   start(raw,slot){let head='';try{head=String(raw||'').replace(/^\uFEFF/,'').trimStart().slice(0,5);}catch(e){}
    T={at:new Date().toISOString(),slot,size:(raw||'').length,head,ver:(window.__afkCodeVersion||(typeof document!=='undefined'&&document.querySelector?(document.querySelector('script[src*="save-gate.js"]')||{}).src:'')||'').toString().slice(-20),ua:(typeof navigator!=='undefined'&&navigator.userAgent||'').replace(/\s+/g,' ').slice(0,120),steps:[],ok:null,msg:'',failStep:''};},
@@ -15,7 +15,7 @@
   end(ok,msg){if(!T)return;T.ok=ok;T.msg=String(msg||'').slice(0,500);if(!ok)T.failStep=(T.steps[T.steps.length-1]||{}).n||'';
    try{const a=JSON.parse(localStorage.getItem(DBG_KEY)||'[]');a.unshift(T);localStorage.setItem(DBG_KEY,JSON.stringify(a.slice(0,20)));}catch(e){}
    const r=T;T=null;return r;},
-  fail(e){const r=trace.end(false,e&&e.message||e);return '匯入已停止：'+(e&&e.message||e);}
+  fail(e){const r=trace.end(false,e&&e.message||e);return '\u532f\u5165\u5df2\u505c\u6b62\uff1a'+(e&&e.message||e);}
  };
  window.LineageImportDebug={key:DBG_KEY,list(){try{return JSON.parse(localStorage.getItem(DBG_KEY)||'[]');}catch(e){return [];}},clear(){try{localStorage.removeItem(DBG_KEY);}catch(e){}}};
  
@@ -30,13 +30,13 @@
  const markUsed=()=>{const m=usedMap();let ch=false;for(const k of ['lineage_idle_warehouse','lineage_idle_warehouse_classic','fb5_pet_roster','fb5_pet_roster_classic','fb5_pandora_relic_market_v1','fb5_clan_state_v1'])if(!m[k]&&localStorage.getItem(k)!==null&&filled(k)){m[k]=Date.now();ch=true;}if(ch)localStorage.setItem(USED,JSON.stringify(m));return m;};
  
  const sharedPlan=doc=>{const m=markUsed(),cl=!!doc.p.classicMode,out=[],skip=[];const add=(field,key,name,has)=>{if(!has)return;(m[key]||filled(key)?skip:out).push({field,key,name});};
-  add('wh',whKey(doc.p),'倉庫',record(doc.wh)&&Array.isArray(doc.wh.items)&&(doc.wh.items.length||Number(doc.wh.gold)>0));
-  add('pets',PET_ROSTER_KEY+modeSuffix(cl,false),'寵物',Array.isArray(doc.pets)&&doc.pets.length);
-  add('pandoraDiamonds','fb5_pandora_relic_market_v1','龍之鑽石',Number(doc.pandoraDiamonds)>0);
-  add('clanState','fb5_clan_state_v1','血盟',record(doc.clanState)&&record(doc.clanState.modes)&&record(doc.clanState.members)&&(doc.clanState.modes.normal||doc.clanState.modes.classic));return {out,skip};};
+  add('wh',whKey(doc.p),'\u5009\u5eab',record(doc.wh)&&Array.isArray(doc.wh.items)&&(doc.wh.items.length||Number(doc.wh.gold)>0));
+  add('pets',PET_ROSTER_KEY+modeSuffix(cl,false),'\u5bf5\u7269',Array.isArray(doc.pets)&&doc.pets.length);
+  add('pandoraDiamonds','fb5_pandora_relic_market_v1','\u9f8d\u4e4b\u947d\u77f3',Number(doc.pandoraDiamonds)>0);
+  add('clanState','fb5_clan_state_v1','\u8840\u76df',record(doc.clanState)&&record(doc.clanState.modes)&&record(doc.clanState.members)&&(doc.clanState.modes.normal||doc.clanState.modes.classic));return {out,skip};};
  const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
  const HOME='town_silver_knight';
- const SHARED_N=k=>/warehouse/.test(k)?'倉庫':/pet_roster/.test(k)?'寵物':/pandora/.test(k)?'龍之鑽石與布告欄':/clan/.test(k)?'血盟':/souls/.test(k)?'魂魄簿':k;
+ const SHARED_N=k=>/warehouse/.test(k)?'\u5009\u5eab':/pet_roster/.test(k)?'\u5bf5\u7269':/pandora/.test(k)?'\u9f8d\u4e4b\u947d\u77f3\u8207\u5e03\u544a\u6b04':/clan/.test(k)?'\u8840\u76df':/souls/.test(k)?'\u9b42\u9b44\u7c3f':k;
  const fnv=t=>{t=String(t==null?'':t);let h=0x811c9dc5,g=0x01000193;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h^=c;h=Math.imul(h,16777619)>>>0;g=(Math.imul(g^c,2654435761)>>>0);}return h.toString(36)+g.toString(36)+t.length.toString(36);};
  const chainOf=keys=>{try{const c=JSON.parse(keys[CHAIN]||'null');return c&&c.keys&&typeof c.keys==='object'?c:{keys:{}};}catch(e){return {keys:{}};}};
  const unionDex=(a,b)=>{try{const x=JSON.parse(a),y=JSON.parse(b);if(!x||!y||typeof x!=='object'||typeof y!=='object'||Array.isArray(x)||Array.isArray(y))return null;const flat=o=>Object.values(o).every(v=>v===true||v===false||typeof v==='number');if(!flat(x)||!flat(y))return null;const o={...x};for(const k of Object.keys(y))if(y[k]&&!o[k])o[k]=y[k];return JSON.stringify(o);}catch(e){return null;}};
@@ -66,23 +66,23 @@
    trace.start(raw,slot);
    try{
     let cur0=null;try{cur0=typeof _roleReadSavePlayer==='function'?_roleReadSavePlayer(slot):null;}catch(e){}
-    trace.step('讀取檔案','大小 '+(raw||'').length+' 字元、開頭「'+String(raw||'').replace(/^\uFEFF/,'').trimStart().slice(0,5)+'」；選的位置 '+slot+'：'+shortP(cur0));
+    trace.step('\u8b80\u53d6\u6a94\u6848','\u5927\u5c0f '+(raw||'').length+' \u5b57\u5143\u3001\u958b\u982d\u300c'+String(raw||'').replace(/^\uFEFF/,'').trimStart().slice(0,5)+'\u300d\uff1b\u9078\u7684\u4f4d\u7f6e '+slot+'\uff1a'+shortP(cur0));
     
-    let d0=null;try{d0=B.inspect(raw);}catch(e){trace.step('判斷檔案種類','解不開：'+(e.message||e));throw e;}
-    trace.step('判斷檔案種類',d0.kind==='full'?'完整備份（裡面有 '+(d0.roles||[]).length+' 個角色）':'單一角色存檔：'+shortP(d0.value&&d0.value.p)+(d0.signed?'，有簽章':'，沒有簽章')+(d0.compressed?'，壓縮過':''));
-    if(d0.kind==='full'){const pick=this.roleFromFull(d0,slot);trace.step('從完整備份挑角色',typeof pick==='string'?'找到這個位置的角色':pick.why);if(typeof pick!=='string')throw Error(pick.why);raw=pick;}
+    let d0=null;try{d0=B.inspect(raw);}catch(e){trace.step('\u5224\u65b7\u6a94\u6848\u7a2e\u985e','\u89e3\u4e0d\u958b\uff1a'+(e.message||e));throw e;}
+    trace.step('\u5224\u65b7\u6a94\u6848\u7a2e\u985e',d0.kind==='full'?'\u5b8c\u6574\u5099\u4efd\uff08\u88e1\u9762\u6709 '+(d0.roles||[]).length+' \u500b\u89d2\u8272\uff09':'\u55ae\u4e00\u89d2\u8272\u5b58\u6a94\uff1a'+shortP(d0.value&&d0.value.p)+(d0.signed?'\uff0c\u6709\u7c3d\u7ae0':'\uff0c\u6c92\u6709\u7c3d\u7ae0')+(d0.compressed?'\uff0c\u58d3\u7e2e\u904e':''));
+    if(d0.kind==='full'){const pick=this.roleFromFull(d0,slot);trace.step('\u5f9e\u5b8c\u6574\u5099\u4efd\u6311\u89d2\u8272',typeof pick==='string'?'\u627e\u5230\u9019\u500b\u4f4d\u7f6e\u7684\u89d2\u8272':pick.why);if(typeof pick!=='string')throw Error(pick.why);raw=pick;}
     if(!await this.beforeImport(raw,slot,true))return false;
     const decoded=B.decode(raw),doc=decoded.value;
-    if(!decoded.signed&&!confirm('此存檔沒有完整性簽章。仍要匯入舊版角色嗎？')){trace.step('玩家按了取消','');trace.end(false,'玩家取消');return false;}
+    if(!decoded.signed&&!confirm('\u6b64\u5b58\u6a94\u6c92\u6709\u5b8c\u6574\u6027\u7c3d\u7ae0\u3002\u4ecd\u8981\u532f\u5165\u820a\u7248\u89d2\u8272\u55ce\uff1f')){trace.step('\u73a9\u5bb6\u6309\u4e86\u53d6\u6d88','');trace.end(false,'\u73a9\u5bb6\u53d6\u6d88');return false;}
     const shared=['wh','pets','pandoraDiamonds','clanState'];
-    const hadRole=localStorage.getItem('lineage_idle_save_'+slot)!==null,plan=hadRole?{out:[],skip:[]}:sharedPlan(doc),done=B.adaptRole(doc,profile(doc.p),HOME),names=a=>a.map(x=>x.name).join('、');
-    if(plan.skip.length&&!confirm('這裡已經有'+names(plan.skip)+'的資料，會保留這裡的，不用檔案裡的。\n要繼續匯入角色嗎？')){trace.step('玩家按了取消','');trace.end(false,'玩家取消');return false;}
+    const hadRole=localStorage.getItem('lineage_idle_save_'+slot)!==null,plan=hadRole?{out:[],skip:[]}:sharedPlan(doc),done=B.adaptRole(doc,profile(doc.p),HOME),names=a=>a.map(x=>x.name).join('\u3001');
+    if(plan.skip.length&&!confirm('\u9019\u88e1\u5df2\u7d93\u6709'+names(plan.skip)+'\u7684\u8cc7\u6599\uff0c\u6703\u4fdd\u7559\u9019\u88e1\u7684\uff0c\u4e0d\u7528\u6a94\u6848\u88e1\u7684\u3002\n\u8981\u7e7c\u7e8c\u532f\u5165\u89d2\u8272\u55ce\uff1f')){trace.step('\u73a9\u5bb6\u6309\u4e86\u53d6\u6d88','');trace.end(false,'\u73a9\u5bb6\u53d6\u6d88');return false;}
     doc.p.enSeed=LineageIntegrityCore.seed(doc.p);doc.p._roleEpoch=_roleEpoch();doc.p.allies=[];
     const sharedIn=Object.fromEntries(plan.out.map(x=>[x.field,doc[x.field]]));for(const k of shared)delete doc[k];const srcMeta=doc.meta;delete doc.meta;
     const key='lineage_idle_save_'+slot;
     const cur=localStorage.getItem(key),reload=cur!==null;
-    trace.step(reload?'讀回舊進度檢查':'匯入到空位置',reload?'倉庫存入次數：存檔 '+(Number(doc.p.afkWhPut)||0)+'／帳本 '+(window.__afkReloadLedger?window.__afkReloadLedger.wh(doc.p):'?'):'位置 '+slot);
-    if(!reload){try{const IC=window.LineageIntegrityCore,q=Object.assign({},doc.p);q.enSeed=IC.seed(doc.p);const want=IC.identity(q);for(let n=1;n<=SAVE_SLOT_MAX;n++){if(n===slot)continue;const o=typeof _roleReadSavePlayer==='function'?_roleReadSavePlayer(n):null;if(!o)continue;const r=Object.assign({},o);r.enSeed=IC.seed(o);if(IC.identity(r)===want)throw Error('「'+(doc.p.name||'')+'」已經在第 '+n+' 格。要換成這份進度，請選第 '+n+' 格再匯入。');}}catch(e){if(/已經在第/.test(e.message))throw e;}}
+    trace.step(reload?'\u8b80\u56de\u820a\u9032\u5ea6\u6aa2\u67e5':'\u532f\u5165\u5230\u7a7a\u4f4d\u7f6e',reload?'\u5009\u5eab\u5b58\u5165\u6b21\u6578\uff1a\u5b58\u6a94 '+(Number(doc.p.afkWhPut)||0)+'\uff0f\u5e33\u672c '+(window.__afkReloadLedger?window.__afkReloadLedger.wh(doc.p):'?'):'\u4f4d\u7f6e '+slot);
+    if(!reload){try{const IC=window.LineageIntegrityCore,q=Object.assign({},doc.p);q.enSeed=IC.seed(doc.p);const want=IC.identity(q);for(let n=1;n<=SAVE_SLOT_MAX;n++){if(n===slot)continue;const o=typeof _roleReadSavePlayer==='function'?_roleReadSavePlayer(n):null;if(!o)continue;const r=Object.assign({},o);r.enSeed=IC.seed(o);if(IC.identity(r)===want)throw Error('\u300c'+(doc.p.name||'')+'\u300d\u5df2\u7d93\u5728\u7b2c '+n+' \u683c\u3002\u8981\u63db\u6210\u9019\u4efd\u9032\u5ea6\uff0c\u8acb\u9078\u7b2c '+n+' \u683c\u518d\u532f\u5165\u3002');}}catch(e){if(/\u5df2\u7d93\u5728\u7b2c/.test(e.message))throw e;}}
     const curSeq=(()=>{try{return Number(B.decode(cur).value.p._saveSeq)||0;}catch(e){return 0;}})(),inSeq=Number(doc.p._saveSeq)||0,newer=inSeq>curSeq;
     
     let rel2='device';
@@ -90,84 +90,84 @@
     if(reload&&(rel2==='backup'||rel2==='diverged')){
      const why=this.reloadWhy(doc.p,slot);if(why)throw Error(why);
      const cp=_roleReadSavePlayer(slot),IC=window.LineageIntegrityCore,q=Object.assign({},doc.p);q.enSeed=IC.seed(doc.p);let led=null;try{led=(await window.LineageIntegrityStore.read()).ledger;}catch(e){}
-     const S2=x=>{const r=roleSum(x);const t=r.at?new Date(r.at):null;return 'Lv'+r.lv+'・'+r.rb+' 轉，最後存檔 '+(t?(t.getMonth()+1)+'/'+t.getDate()+' '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2):'不明');};
-     const msg=rel2==='backup'?'這份是「'+(doc.p.name||'')+'」接著玩下去的進度。\n要換成這份進度嗎？這個位置目前的進度會被蓋掉（會先自動備份一份）。'
-      :'「'+(doc.p.name||'')+'」兩台各自玩過，分不出哪邊比較新：\n這台：'+S2(cp)+'\n這份：'+S2(doc.p)+'\n\n要換成這份嗎？這台這個角色目前的進度會被蓋掉（會先自動備份一份）。';
-     if(!confirm(msg)){trace.step('玩家按了取消','');trace.end(false,'玩家取消');return false;}
+     const S2=x=>{const r=roleSum(x);const t=r.at?new Date(r.at):null;return 'Lv'+r.lv+'\u30fb'+r.rb+' \u8f49\uff0c\u6700\u5f8c\u5b58\u6a94 '+(t?(t.getMonth()+1)+'/'+t.getDate()+' '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2):'\u4e0d\u660e');};
+     const msg=rel2==='backup'?'\u9019\u4efd\u662f\u300c'+(doc.p.name||'')+'\u300d\u63a5\u8457\u73a9\u4e0b\u53bb\u7684\u9032\u5ea6\u3002\n\u8981\u63db\u6210\u9019\u4efd\u9032\u5ea6\u55ce\uff1f\u9019\u500b\u4f4d\u7f6e\u76ee\u524d\u7684\u9032\u5ea6\u6703\u88ab\u84cb\u6389\uff08\u6703\u5148\u81ea\u52d5\u5099\u4efd\u4e00\u4efd\uff09\u3002'
+      :'\u300c'+(doc.p.name||'')+'\u300d\u5169\u53f0\u5404\u81ea\u73a9\u904e\uff0c\u5206\u4e0d\u51fa\u54ea\u908a\u6bd4\u8f03\u65b0\uff1a\n\u9019\u53f0\uff1a'+S2(cp)+'\n\u9019\u4efd\uff1a'+S2(doc.p)+'\n\n\u8981\u63db\u6210\u9019\u4efd\u55ce\uff1f\u9019\u53f0\u9019\u500b\u89d2\u8272\u76ee\u524d\u7684\u9032\u5ea6\u6703\u88ab\u84cb\u6389\uff08\u6703\u5148\u81ea\u52d5\u5099\u4efd\u4e00\u4efd\uff09\u3002';
+     if(!confirm(msg)){trace.step('\u73a9\u5bb6\u6309\u4e86\u53d6\u6d88','');trace.end(false,'\u73a9\u5bb6\u53d6\u6d88');return false;}
      const last=Math.max(Number(cp._saveSeq)||0,led&&led.seq?Number(led.seq[IC.identity(q)])||0:0);if(!((Number(doc.p._saveSeq)||0)>last))doc.p._saveSeq=last+1;
-     trace.step('換裝置進度',rel2==='backup'?'接著玩下去的進度':'兩台各自玩過，玩家選這份');
+     trace.step('\u63db\u88dd\u7f6e\u9032\u5ea6',rel2==='backup'?'\u63a5\u8457\u73a9\u4e0b\u53bb\u7684\u9032\u5ea6':'\u5169\u53f0\u5404\u81ea\u73a9\u904e\uff0c\u73a9\u5bb6\u9078\u9019\u4efd');
     }
-    else if(reload){const why=this.reloadWhy(doc.p,slot);if(why)throw Error(why);if(!confirm(newer?'這份是「'+(doc.p.name||'')+'」比較新的進度（第 '+inSeq+' 次存檔，這裡是第 '+curSeq+' 次）。\n要換成這份進度嗎？這個位置目前的進度會被蓋掉（會先自動備份一份）。':'這份是「'+(doc.p.name||'')+'」自己的舊存檔。\n要讀回這份舊進度嗎？這個位置目前的進度會被蓋掉（會先自動備份一份）。')){trace.step('玩家按了取消','');trace.end(false,'玩家取消');return false;}
+    else if(reload){const why=this.reloadWhy(doc.p,slot);if(why)throw Error(why);if(!confirm(newer?'\u9019\u4efd\u662f\u300c'+(doc.p.name||'')+'\u300d\u6bd4\u8f03\u65b0\u7684\u9032\u5ea6\uff08\u7b2c '+inSeq+' \u6b21\u5b58\u6a94\uff0c\u9019\u88e1\u662f\u7b2c '+curSeq+' \u6b21\uff09\u3002\n\u8981\u63db\u6210\u9019\u4efd\u9032\u5ea6\u55ce\uff1f\u9019\u500b\u4f4d\u7f6e\u76ee\u524d\u7684\u9032\u5ea6\u6703\u88ab\u84cb\u6389\uff08\u6703\u5148\u81ea\u52d5\u5099\u4efd\u4e00\u4efd\uff09\u3002':'\u9019\u4efd\u662f\u300c'+(doc.p.name||'')+'\u300d\u81ea\u5df1\u7684\u820a\u5b58\u6a94\u3002\n\u8981\u8b80\u56de\u9019\u4efd\u820a\u9032\u5ea6\u55ce\uff1f\u9019\u500b\u4f4d\u7f6e\u76ee\u524d\u7684\u9032\u5ea6\u6703\u88ab\u84cb\u6389\uff08\u6703\u5148\u81ea\u52d5\u5099\u4efd\u4e00\u4efd\uff09\u3002')){trace.step('\u73a9\u5bb6\u6309\u4e86\u53d6\u6d88','');trace.end(false,'\u73a9\u5bb6\u53d6\u6d88');return false;}
      const RL=window.__afkReloadLedger;if(RL)doc.p.afkReloadN=RL.count(doc.p)+1;}
     let acctCur=null;try{acctCur=reload&&typeof _roleReadSavePlayer==='function'?_roleReadSavePlayer(slot):null;}catch(e){}
     doc.p._mktRestoreAt=Date.now();   
     const apply=async()=>{
-     if(localStorage.getItem(key)!==cur)throw Error('目的位置的資料已變更，請重新操作');
+     if(localStorage.getItem(key)!==cur)throw Error('\u76ee\u7684\u4f4d\u7f6e\u7684\u8cc7\u6599\u5df2\u8b8a\u66f4\uff0c\u8acb\u91cd\u65b0\u64cd\u4f5c');
      const change={key,before:cur,after:LineageLegacyCodec.wrap(JSON.stringify(doc)),reason:reload?'ROLE_RELOAD':'ROLE_IMPORT'};
      const extra=[];const put=(k,v)=>extra.push({key:k,before:localStorage.getItem(k),after:v,reason:'ROLE_IMPORT'});
      for(const x of plan.out){if(x.field==='wh'){put(x.key,('LZ1:'+LZString.compressToUTF16(JSON.stringify({items:sharedIn.wh.items,gold:Math.max(0,Math.floor(Number(sharedIn.wh.gold)||0))}))));if(localStorage.getItem(x.key+'_rm')!==null)put(x.key+'_rm','{}');}
       if(x.field==='pets'){put(x.key,LineageLegacyCodec.wrap(JSON.stringify(portablePetRoster(sharedIn.pets))));if(localStorage.getItem(x.key+'_rm')!==null)put(x.key+'_rm',LineageLegacyCodec.wrap('{}'));}}
      await R.transact(localStorage,[change,...extra],s=>LineageBackups.save({...s,originalImport:raw,slot},reload?'role-reload':'role-import'),{integrity:reload?'reload':'import',canWrite:()=>!(typeof state!=='undefined'&&state.running)&&R.scan(R.capture(localStorage)).canRepair});
      if(plan.out.length){try{_petRoster=[];_petRosterKey=null;_petRosterDirty=false;_petReleasedUids={};_whLoadUids=null;_whLoadOk=true;}catch(e){}
-      for(const x of plan.out){const r=x.field==='pandoraDiamonds'?pandoraRestoreSharedDiamonds(Number(sharedIn.pandoraDiamonds)):x.field==='clanState'?clanRestoreSharedState(sharedIn.clanState):null;if(r&&!r.ok){x.failed=true;trace.step(x.name+'沒有帶入',r.error||'');}}
+      for(const x of plan.out){const r=x.field==='pandoraDiamonds'?pandoraRestoreSharedDiamonds(Number(sharedIn.pandoraDiamonds)):x.field==='clanState'?clanRestoreSharedState(sharedIn.clanState):null;if(r&&!r.ok){x.failed=true;trace.step(x.name+'\u6c92\u6709\u5e36\u5165',r.error||'');}}
       markUsed();}
      if(reload&&rel2==='device'&&window.__afkReloadLedger)window.__afkReloadLedger.bump(doc.p);
      if(reload&&rel2==='device'&&acctCur&&window.__afkAcctNet)try{window.__afkAcctNet.onReload(acctCur,doc.p);}catch(e){}   
      try{const IC=window.LineageIntegrityCore,q=Object.assign({},doc.p);q.enSeed=IC.seed(doc.p);const m=JSON.parse(localStorage.getItem('lineage_uid_imported_v1')||'{}');m[IC.identity(q)]=Date.now();localStorage.setItem('lineage_uid_imported_v1',JSON.stringify(m));}catch(e){}
     };
-    trace.step('寫入存檔（保護交易）','先自動備份再寫入');
+    trace.step('\u5beb\u5165\u5b58\u6a94\uff08\u4fdd\u8b77\u4ea4\u6613\uff09','\u5148\u81ea\u52d5\u5099\u4efd\u518d\u5beb\u5165');
     await (navigator.locks?navigator.locks.request('lineage-merged-save-write',{mode:'exclusive'},apply):apply());
     if(window.LineageImportLog)window.LineageImportLog.role({meta:srcMeta},slot,LineageLegacyCodec.wrap(JSON.stringify(doc)),raw);
-    trace.step('完成',reload?'讀回成功':'匯入成功');trace.end(true,'');
-    renderLoadSelect();alert(reload?(newer?'已換成「'+(doc.p.name||'')+'」比較新的進度；倉庫等共用資料維持原樣。':'已讀回「'+(doc.p.name||'')+'」的舊進度；倉庫等共用資料維持原樣。'):['「'+(doc.p.name||'')+'」已匯入。',plan.out.some(x=>!x.failed)?names(plan.out.filter(x=>!x.failed))+'也一起帶進來了。':'',plan.out.some(x=>x.failed)?names(plan.out.filter(x=>x.failed))+'沒有帶進來，請刪除這個角色後再匯入一次。':'',done.removed?done.removed+' 個已停用的舊寵物道具已清除。':'',done.collars?done.collars+' 個舊項圈進遊戲後會換成寵物。':'',done.items?done.items+' 種這一版還沒有的道具先幫你保留，之後支援會自動放回背包。':'',done.skills?done.skills+' 個這一版還沒有的技能先幫你保留。':'',done.capped?done.capped+' 件裝備超過這一版的強化上限，會降到上限。':''].filter(Boolean).join('\n'));return true;
+    trace.step('\u5b8c\u6210',reload?'\u8b80\u56de\u6210\u529f':'\u532f\u5165\u6210\u529f');trace.end(true,'');
+    renderLoadSelect();alert(reload?(newer?'\u5df2\u63db\u6210\u300c'+(doc.p.name||'')+'\u300d\u6bd4\u8f03\u65b0\u7684\u9032\u5ea6\uff1b\u5009\u5eab\u7b49\u5171\u7528\u8cc7\u6599\u7dad\u6301\u539f\u6a23\u3002':'\u5df2\u8b80\u56de\u300c'+(doc.p.name||'')+'\u300d\u7684\u820a\u9032\u5ea6\uff1b\u5009\u5eab\u7b49\u5171\u7528\u8cc7\u6599\u7dad\u6301\u539f\u6a23\u3002'):['\u300c'+(doc.p.name||'')+'\u300d\u5df2\u532f\u5165\u3002',plan.out.some(x=>!x.failed)?names(plan.out.filter(x=>!x.failed))+'\u4e5f\u4e00\u8d77\u5e36\u9032\u4f86\u4e86\u3002':'',plan.out.some(x=>x.failed)?names(plan.out.filter(x=>x.failed))+'\u6c92\u6709\u5e36\u9032\u4f86\uff0c\u8acb\u522a\u9664\u9019\u500b\u89d2\u8272\u5f8c\u518d\u532f\u5165\u4e00\u6b21\u3002':'',done.removed?done.removed+' \u500b\u5df2\u505c\u7528\u7684\u820a\u5bf5\u7269\u9053\u5177\u5df2\u6e05\u9664\u3002':'',done.collars?done.collars+' \u500b\u820a\u9805\u5708\u9032\u904a\u6232\u5f8c\u6703\u63db\u6210\u5bf5\u7269\u3002':'',done.items?done.items+' \u7a2e\u9019\u4e00\u7248\u9084\u6c92\u6709\u7684\u9053\u5177\u5148\u5e6b\u4f60\u4fdd\u7559\uff0c\u4e4b\u5f8c\u652f\u63f4\u6703\u81ea\u52d5\u653e\u56de\u80cc\u5305\u3002':'',done.skills?done.skills+' \u500b\u9019\u4e00\u7248\u9084\u6c92\u6709\u7684\u6280\u80fd\u5148\u5e6b\u4f60\u4fdd\u7559\u3002':'',done.capped?done.capped+' \u4ef6\u88dd\u5099\u8d85\u904e\u9019\u4e00\u7248\u7684\u5f37\u5316\u4e0a\u9650\uff0c\u6703\u964d\u5230\u4e0a\u9650\u3002':''].filter(Boolean).join('\n'));return true;
    }catch(e){alert(trace.fail(e));return false;}
   },
   roleFromFull(d0,slot){
    const cur=typeof _roleReadSavePlayer==='function'?_roleReadSavePlayer(slot):null,IC=window.LineageIntegrityCore;
-   if(!cur||!IC)return {why:'這是完整備份。要讀回某個角色的舊進度，請先選那個角色原本的存檔位置再匯入；要整個還原請到「存檔與修復」。'};
+   if(!cur||!IC)return {why:'\u9019\u662f\u5b8c\u6574\u5099\u4efd\u3002\u8981\u8b80\u56de\u67d0\u500b\u89d2\u8272\u7684\u820a\u9032\u5ea6\uff0c\u8acb\u5148\u9078\u90a3\u500b\u89d2\u8272\u539f\u672c\u7684\u5b58\u6a94\u4f4d\u7f6e\u518d\u532f\u5165\uff1b\u8981\u6574\u500b\u9084\u539f\u8acb\u5230\u300c\u5b58\u6a94\u8207\u4fee\u5fa9\u300d\u3002'};
    const want=IC.identity(cur);
    for(const k of d0.roles||[]){try{const v=d0.keys[k],p=B.decode(v).value.p;if(!p)continue;const q=Object.assign({},p);q.enSeed=IC.seed(p);if(IC.identity(q)===want)return v;}catch(e){}}
-   return {why:'這份完整備份裡沒有「'+(cur.name||'')+'」。只能讀回同一個角色自己的舊進度；要整個還原請到「存檔與修復」。'};
+   return {why:'\u9019\u4efd\u5b8c\u6574\u5099\u4efd\u88e1\u6c92\u6709\u300c'+(cur.name||'')+'\u300d\u3002\u53ea\u80fd\u8b80\u56de\u540c\u4e00\u500b\u89d2\u8272\u81ea\u5df1\u7684\u820a\u9032\u5ea6\uff1b\u8981\u6574\u500b\u9084\u539f\u8acb\u5230\u300c\u5b58\u6a94\u8207\u4fee\u5fa9\u300d\u3002'};
   },
   
   reloadWhy(p,slot){
    try{
     const cur=typeof _roleReadSavePlayer==='function'?_roleReadSavePlayer(slot):null;const IC=window.LineageIntegrityCore;
-    if(!cur||!IC)return '此位置已有角色，請選擇空的存檔位置。';
+    if(!cur||!IC)return '\u6b64\u4f4d\u7f6e\u5df2\u6709\u89d2\u8272\uff0c\u8acb\u9078\u64c7\u7a7a\u7684\u5b58\u6a94\u4f4d\u7f6e\u3002';
     const q=Object.assign({},p);q.enSeed=IC.seed(p);
-    if(IC.identity(q)!==IC.identity(cur))return '此位置已有別的角色。只能把同一個角色自己的舊存檔讀回它原本的位置；其他角色請選空的存檔位置。';
-    const RL=window.__afkReloadLedger;if(RL&&(Number(p.afkWhPut)||0)<RL.wh(cur))return '這份舊存檔之後，這個角色有把東西存進倉庫，不能讀回這份存檔（避免倉庫裡的東西變成兩份）。';
+    if(IC.identity(q)!==IC.identity(cur))return '\u6b64\u4f4d\u7f6e\u5df2\u6709\u5225\u7684\u89d2\u8272\u3002\u53ea\u80fd\u628a\u540c\u4e00\u500b\u89d2\u8272\u81ea\u5df1\u7684\u820a\u5b58\u6a94\u8b80\u56de\u5b83\u539f\u672c\u7684\u4f4d\u7f6e\uff1b\u5176\u4ed6\u89d2\u8272\u8acb\u9078\u7a7a\u7684\u5b58\u6a94\u4f4d\u7f6e\u3002';
+    const RL=window.__afkReloadLedger;if(RL&&(Number(p.afkWhPut)||0)<RL.wh(cur))return '\u9019\u4efd\u820a\u5b58\u6a94\u4e4b\u5f8c\uff0c\u9019\u500b\u89d2\u8272\u6709\u628a\u6771\u897f\u5b58\u9032\u5009\u5eab\uff0c\u4e0d\u80fd\u8b80\u56de\u9019\u4efd\u5b58\u6a94\uff08\u907f\u514d\u5009\u5eab\u88e1\u7684\u6771\u897f\u8b8a\u6210\u5169\u4efd\uff09\u3002';
     return '';
-   }catch(e){return '讀不到這個位置的角色：'+e.message;}
+   }catch(e){return '\u8b80\u4e0d\u5230\u9019\u500b\u4f4d\u7f6e\u7684\u89d2\u8272\uff1a'+e.message;}
   },
   async beforeImport(raw,slot,inner){
    const own=!T;if(own)trace.start(raw,slot);
    try{
-    trace.step('遊戲狀態',(typeof state!=='undefined'&&state.running)?'遊戲還在進行中':'在角色選擇畫面');
-    if(typeof player!=='undefined'&&player&&player.cls&&typeof state!=='undefined'&&state.running)throw Error('請先返回角色選擇畫面，再匯入存檔。');
+    trace.step('\u904a\u6232\u72c0\u614b',(typeof state!=='undefined'&&state.running)?'\u904a\u6232\u9084\u5728\u9032\u884c\u4e2d':'\u5728\u89d2\u8272\u9078\u64c7\u756b\u9762');
+    if(typeof player!=='undefined'&&player&&player.cls&&typeof state!=='undefined'&&state.running)throw Error('\u8acb\u5148\u8fd4\u56de\u89d2\u8272\u9078\u64c7\u756b\u9762\uff0c\u518d\u532f\u5165\u5b58\u6a94\u3002');
     const data=B.inspect(raw);
-    trace.step('檢查職業傳承資料',data.kind==='role'?shortP(data.value.p)+(data.value.p.classPath?'，有職業進化 '+data.value.p.classPath.route+' 第 '+data.value.p.classPath.stage+' 段':'，沒有職業進化'):'完整備份');
-    if(data.kind==='role'&&window.LineageClassCore&&!LineageClassCore.valid(data.value.p))throw Error('職業傳承資料與目前版本不相容，未修改原始存檔');if(data.kind!=='role')throw Error('這是完整備份，請到「存檔與修復」還原。');
-    trace.step('檢查存檔位置','位置 '+slot+'（上限 '+(typeof SAVE_SLOT_MAX!=='undefined'?SAVE_SLOT_MAX:'?')+'）'+(slotSummary(slot)?'，已有角色':'，空位置'));
-    if(!Number.isInteger(slot)||slot<1||slot>SAVE_SLOT_MAX)throw Error('請先選擇有效的存檔位置。');
-    if(slotSummary(slot)){trace.step('同一個角色檢查','備份：'+shortP(data.value.p));const why=this.reloadWhy(data.value.p,slot);if(why)throw Error(why);}
+    trace.step('\u6aa2\u67e5\u8077\u696d\u50b3\u627f\u8cc7\u6599',data.kind==='role'?shortP(data.value.p)+(data.value.p.classPath?'\uff0c\u6709\u8077\u696d\u9032\u5316 '+data.value.p.classPath.route+' \u7b2c '+data.value.p.classPath.stage+' \u6bb5':'\uff0c\u6c92\u6709\u8077\u696d\u9032\u5316'):'\u5b8c\u6574\u5099\u4efd');
+    if(data.kind==='role'&&window.LineageClassCore&&!LineageClassCore.valid(data.value.p))throw Error('\u8077\u696d\u50b3\u627f\u8cc7\u6599\u8207\u76ee\u524d\u7248\u672c\u4e0d\u76f8\u5bb9\uff0c\u672a\u4fee\u6539\u539f\u59cb\u5b58\u6a94');if(data.kind!=='role')throw Error('\u9019\u662f\u5b8c\u6574\u5099\u4efd\uff0c\u8acb\u5230\u300c\u5b58\u6a94\u8207\u4fee\u5fa9\u300d\u9084\u539f\u3002');
+    trace.step('\u6aa2\u67e5\u5b58\u6a94\u4f4d\u7f6e','\u4f4d\u7f6e '+slot+'\uff08\u4e0a\u9650 '+(typeof SAVE_SLOT_MAX!=='undefined'?SAVE_SLOT_MAX:'?')+'\uff09'+(slotSummary(slot)?'\uff0c\u5df2\u6709\u89d2\u8272':'\uff0c\u7a7a\u4f4d\u7f6e'));
+    if(!Number.isInteger(slot)||slot<1||slot>SAVE_SLOT_MAX)throw Error('\u8acb\u5148\u9078\u64c7\u6709\u6548\u7684\u5b58\u6a94\u4f4d\u7f6e\u3002');
+    if(slotSummary(slot)){trace.step('\u540c\u4e00\u500b\u89d2\u8272\u6aa2\u67e5','\u5099\u4efd\uff1a'+shortP(data.value.p));const why=this.reloadWhy(data.value.p,slot);if(why)throw Error(why);}
     const keys=R.capture(localStorage),status=R.scan(keys);
-    trace.step('其他分頁檢查',status.canRepair?'沒有其他分頁在用':'有其他遊戲分頁開著');
-    if(!status.canRepair)throw Error('其他遊戲分頁仍在使用資料，請先關閉後再匯入。');
-    trace.step('檢查席琳界約資料','');
-    if(window.LineageSherineCore&&!LineageSherineCore.valid(data.value.p))throw Error('席琳界約資料無法驗證');
+    trace.step('\u5176\u4ed6\u5206\u9801\u6aa2\u67e5',status.canRepair?'\u6c92\u6709\u5176\u4ed6\u5206\u9801\u5728\u7528':'\u6709\u5176\u4ed6\u904a\u6232\u5206\u9801\u958b\u8457');
+    if(!status.canRepair)throw Error('\u5176\u4ed6\u904a\u6232\u5206\u9801\u4ecd\u5728\u4f7f\u7528\u8cc7\u6599\uff0c\u8acb\u5148\u95dc\u9589\u5f8c\u518d\u532f\u5165\u3002');
+    trace.step('\u6aa2\u67e5\u5e2d\u7433\u754c\u7d04\u8cc7\u6599','');
+    if(window.LineageSherineCore&&!LineageSherineCore.valid(data.value.p))throw Error('\u5e2d\u7433\u754c\u7d04\u8cc7\u6599\u7121\u6cd5\u9a57\u8b49');
     const compatibility=B.analyzeCompatibility(data.value,profile(data.value.p),{import:true});
-    trace.step('版本相容檢查',compatibility.ok?'相容':(compatibility.blockers||[]).map(b=>b.message).join('；'));
-    if(!compatibility.ok)throw Error(compatibility.blockers[0].message+' 原始檔已保留，請使用對應版本。');
-    trace.step('匯入前自動備份','');
+    trace.step('\u7248\u672c\u76f8\u5bb9\u6aa2\u67e5',compatibility.ok?'\u76f8\u5bb9':(compatibility.blockers||[]).map(b=>b.message).join('\uff1b'));
+    if(!compatibility.ok)throw Error(compatibility.blockers[0].message+' \u539f\u59cb\u6a94\u5df2\u4fdd\u7559\uff0c\u8acb\u4f7f\u7528\u5c0d\u61c9\u7248\u672c\u3002');
+    trace.step('\u532f\u5165\u524d\u81ea\u52d5\u5099\u4efd','');
     const snapshot={format:R.ID,schema:1,createdAt:new Date().toISOString(),keys,changes:[],originalImport:raw,slot};
     await LineageBackups.save(snapshot,'before-import');
     const after=R.capture(localStorage);
-    if(!R.scan(after).canRepair)throw Error('備份期間有其他遊戲分頁啟動，請關閉後重新匯入。');
+    if(!R.scan(after).canRepair)throw Error('\u5099\u4efd\u671f\u9593\u6709\u5176\u4ed6\u904a\u6232\u5206\u9801\u555f\u52d5\uff0c\u8acb\u95dc\u9589\u5f8c\u91cd\u65b0\u532f\u5165\u3002');
     
-    const stable=k=>k!=='fb5_active_role_sessions_v1'&&!/^afk_diag_/.test(k);
-    for(const k of new Set([...Object.keys(keys),...Object.keys(after)]))if(stable(k)&&keys[k]!==after[k]){trace.step('備份期間資料變動','變動的資料：'+k);throw Error('備份期間資料已變更，請重新匯入。');}
-    if(own)trace.end(true,'檢查通過');
+    const stable=k=>k!=='fb5_active_role_sessions_v1'&&k!=='fb5_tab_ver_v1'&&k!==R.DEVICE_CLOCK&&k!==R.SHADOW_IDX&&!/^afk_diag_/.test(k);
+    for(const k of new Set([...Object.keys(keys),...Object.keys(after)]))if(stable(k)&&keys[k]!==after[k]){trace.step('\u5099\u4efd\u671f\u9593\u8cc7\u6599\u8b8a\u52d5','\u8b8a\u52d5\u7684\u8cc7\u6599\uff1a'+k);throw Error('\u5099\u4efd\u671f\u9593\u8cc7\u6599\u5df2\u8b8a\u66f4\uff0c\u8acb\u91cd\u65b0\u532f\u5165\u3002');}
+    if(own)trace.end(true,'\u6aa2\u67e5\u901a\u904e');
     return true;
    }catch(e){alert(trace.fail(e));return false;}
   },
@@ -186,23 +186,23 @@
   
   async restoreFull(pack,opt){
    opt=opt||{};
-   if(typeof state!=='undefined'&&state.running)throw Error('請先返回角色選擇畫面再還原。');
-   const data=B.inspect(JSON.stringify(pack));if(data.kind!=='full')throw Error('不是完整資料備份。');
+   if(typeof state!=='undefined'&&state.running)throw Error('\u8acb\u5148\u8fd4\u56de\u89d2\u8272\u9078\u64c7\u756b\u9762\u518d\u9084\u539f\u3002');
+   const data=B.inspect(JSON.stringify(pack));if(data.kind!=='full')throw Error('\u4e0d\u662f\u5b8c\u6574\u8cc7\u6599\u5099\u4efd\u3002');
    const qp=R.quarantinePlan(data.keys);
    if(qp.count){
-    if(!await confirm('備份有 '+qp.count+' 筆缺少物品 ID。是否完整備份後封存異常記錄，再還原其餘內容？不猜造或刪除原記錄。'))throw Error('已取消封存，原檔未更改');
+    if(!await confirm('\u5099\u4efd\u6709 '+qp.count+' \u7b46\u7f3a\u5c11\u7269\u54c1 ID\u3002\u662f\u5426\u5b8c\u6574\u5099\u4efd\u5f8c\u5c01\u5b58\u7570\u5e38\u8a18\u9304\uff0c\u518d\u9084\u539f\u5176\u9918\u5167\u5bb9\uff1f\u4e0d\u731c\u9020\u6216\u522a\u9664\u539f\u8a18\u9304\u3002'))throw Error('\u5df2\u53d6\u6d88\u5c01\u5b58\uff0c\u539f\u6a94\u672a\u66f4\u6539');
     await LineageBackups.save({format:R.ID,schema:1,keys:data.keys,changes:[],originalImport:JSON.stringify(pack)},'import-original');
     data.keys={...data.keys};for(const change of qp.changes)data.keys[change.key]=change.after;
    }
-   if(R.scan(data.keys).issues.some(x=>x.severity==='critical'))throw Error('備份含有毀損角色，沒有寫入任何資料。');
+   if(R.scan(data.keys).issues.some(x=>x.severity==='critical'))throw Error('\u5099\u4efd\u542b\u6709\u6bc0\u640d\u89d2\u8272\uff0c\u6c92\u6709\u5beb\u5165\u4efb\u4f55\u8cc7\u6599\u3002');
    for(const key of B.roleKeys(data.keys)){
     const role=B.decode(data.keys[key]).value;
-    if(window.LineageClassCore&&!LineageClassCore.valid(role.p))throw Error('備份中的職業傳承資料無法驗證');
-    if(window.LineageSherineCore&&!LineageSherineCore.valid(role.p))throw Error('席琳界約資料無法驗證');
-    const c=B.analyzeCompatibility(role,profile(role.p),{import:true});if(!c.ok)throw Error('第 '+(Number(key.replace(/\D+/g,''))||1)+' 格：'+c.blockers[0].message);
+    if(window.LineageClassCore&&!LineageClassCore.valid(role.p))throw Error('\u5099\u4efd\u4e2d\u7684\u8077\u696d\u50b3\u627f\u8cc7\u6599\u7121\u6cd5\u9a57\u8b49');
+    if(window.LineageSherineCore&&!LineageSherineCore.valid(role.p))throw Error('\u5e2d\u7433\u754c\u7d04\u8cc7\u6599\u7121\u6cd5\u9a57\u8b49');
+    const c=B.analyzeCompatibility(role,profile(role.p),{import:true});if(!c.ok)throw Error('\u7b2c '+(Number(key.replace(/\D+/g,''))||1)+' \u683c\uff1a'+c.blockers[0].message);
     if(c.warnings.some(w=>['UNKNOWN_ITEM','UNKNOWN_SKILL','UNKNOWN_MAP'].includes(w.code))){B.adaptRole(role,profile(role.p),HOME);data.keys={...data.keys,[key]:LineageLegacyCodec.wrap(JSON.stringify(role))};}
    }
-   const soulKey=window.LineageClasses?.KEY;if(soulKey&&data.keys[soulKey]&&!LineageClassCore.validVault(JSON.parse(data.keys[soulKey])))throw Error('備份中的魂魄簿無法驗證');
+   const soulKey=window.LineageClasses?.KEY;if(soulKey&&data.keys[soulKey]&&!LineageClassCore.validVault(JSON.parse(data.keys[soulKey])))throw Error('\u5099\u4efd\u4e2d\u7684\u9b42\u9b44\u7c3f\u7121\u6cd5\u9a57\u8b49');
    
    const importLog=window.LineageImportLog?window.LineageImportLog.full(pack,data.keys,JSON.stringify(pack),qp.count):null;
    const cur0=R.capture(localStorage),curRoles=B.roleKeys(cur0);let report=null;
@@ -212,11 +212,11 @@
     const IC=window.LineageIntegrityCore,idOf=p=>{const q=Object.assign({},p);q.enSeed=IC.seed(p);return IC.identity(q);},dec=raw=>{try{return B.decode(raw).value.p;}catch(e){return null;}};
     let led=null;try{led=(await window.LineageIntegrityStore.read()).ledger;}catch(e){}
     const mine={};for(const k of curRoles){const p=dec(cur0[k]);if(p)mine[idOf(p)]={key:k,p};}
-    report={replaced:[],kept:[],added:[],skipped:[],shared:{},mode:'replace'};const out={...data.keys},name=p=>(p&&p.name)||'（未命名）',slotN=k=>Number(String(k).replace(/\D+/g,''))||k;
+    report={replaced:[],kept:[],added:[],skipped:[],shared:{},mode:'replace'};const out={...data.keys},name=p=>(p&&p.name)||'\uff08\u672a\u547d\u540d\uff09',slotN=k=>Number(String(k).replace(/\D+/g,''))||k;
     for(const k of B.roleKeys(data.keys)){const p=dec(data.keys[k]);if(!p)continue;const id=idOf(p),m=mine[id],last=Math.max(m?(Number(m.p._saveSeq)||0):0,led&&led.seq?Number(led.seq[id])||0:0);
-     if(m&&roleRel(p,m.p,data.keys[k],cur0[m.key])==='device'){delete out[k];let dest=Object.prototype.hasOwnProperty.call(out,m.key)?null:m.key;if(!dest)for(let n=1;n<=(typeof SAVE_SLOT_MAX!=='undefined'?SAVE_SLOT_MAX:40);n++){const kk='lineage_idle_save_'+n;if(!Object.prototype.hasOwnProperty.call(out,kk)){dest=kk;break;}}if(dest)out[dest]=cur0[m.key];report.kept.push('第 '+slotN(dest||m.key)+' 格「'+name(m.p)+'」（備份是這個角色比較舊的進度）');continue;}
+     if(m&&roleRel(p,m.p,data.keys[k],cur0[m.key])==='device'){delete out[k];let dest=Object.prototype.hasOwnProperty.call(out,m.key)?null:m.key;if(!dest)for(let n=1;n<=(typeof SAVE_SLOT_MAX!=='undefined'?SAVE_SLOT_MAX:40);n++){const kk='lineage_idle_save_'+n;if(!Object.prototype.hasOwnProperty.call(out,kk)){dest=kk;break;}}if(dest)out[dest]=cur0[m.key];report.kept.push('\u7b2c '+slotN(dest||m.key)+' \u683c\u300c'+name(m.p)+'\u300d\uff08\u5099\u4efd\u662f\u9019\u500b\u89d2\u8272\u6bd4\u8f03\u820a\u7684\u9032\u5ea6\uff09');continue;}
      if((Number(p._saveSeq)||0)<=last)out[k]=bumpTo(data.keys[k],last+1);
-     report.replaced.push('第 '+slotN(k)+' 格「'+name(p)+'」');}
+     report.replaced.push('\u7b2c '+slotN(k)+' \u683c\u300c'+name(p)+'\u300d');}
     data.keys=out;
    }
    else if(curRoles.length){
@@ -225,18 +225,18 @@
     let led=null;try{led=(await window.LineageIntegrityStore.read()).ledger;}catch(e){}
     const mine={};for(const k of curRoles){const p=dec(cur0[k]);if(p)mine[idOf(p)]={key:k,p};}
     const impIds={};const out={...cur0};report={replaced:[],kept:[],added:[],skipped:[],shared:''};
-    const name=p=>(p&&p.name)||'（未命名）',slotN=k=>Number(String(k).replace(/\D+/g,''))||k;
+    const name=p=>(p&&p.name)||'\uff08\u672a\u547d\u540d\uff09',slotN=k=>Number(String(k).replace(/\D+/g,''))||k;
     for(const k of B.roleKeys(data.keys)){
      const p=dec(data.keys[k]);if(!p)continue;const id=idOf(p),m=mine[id];
      if(m){const rel=roleRel(p,m.p,data.keys[k],cur0[m.key]),useB=rel==='backup'||(rel==='diverged'&&(opt.pick&&opt.pick[id])==='backup');
-      if(useB){const last=Math.max(seqOf(m.p),led&&led.seq?Number(led.seq[id])||0:0);out[m.key]=seqOf(p)>last?data.keys[k]:bumpTo(data.keys[k],last+1);impIds[id]=Date.now();report.replaced.push('第 '+slotN(m.key)+' 格「'+name(p)+'」'+(rel==='diverged'?'（你選了備份）':'（備份比較新）'));}
-      else report.kept.push('第 '+slotN(m.key)+' 格「'+name(m.p)+'」'+(rel==='diverged'?'（你選了這台）':rel==='same'?'（兩邊一樣）':'（這台比較新）'));continue;}
+      if(useB){const last=Math.max(seqOf(m.p),led&&led.seq?Number(led.seq[id])||0:0);out[m.key]=seqOf(p)>last?data.keys[k]:bumpTo(data.keys[k],last+1);impIds[id]=Date.now();report.replaced.push('\u7b2c '+slotN(m.key)+' \u683c\u300c'+name(p)+'\u300d'+(rel==='diverged'?'\uff08\u4f60\u9078\u4e86\u5099\u4efd\uff09':'\uff08\u5099\u4efd\u6bd4\u8f03\u65b0\uff09'));}
+      else report.kept.push('\u7b2c '+slotN(m.key)+' \u683c\u300c'+name(m.p)+'\u300d'+(rel==='diverged'?'\uff08\u4f60\u9078\u4e86\u9019\u53f0\uff09':rel==='same'?'\uff08\u5169\u908a\u4e00\u6a23\uff09':'\uff08\u9019\u53f0\u6bd4\u8f03\u65b0\uff09'));continue;}
      const last=led&&led.seq?Number(led.seq[id])||0:0,seen=!!(led&&led.seen&&Object.prototype.hasOwnProperty.call(led.seen,id));
-     if(seen&&seqOf(p)<=last){report.skipped.push('「'+name(p)+'」（這台以前有過、這份比較舊）');continue;}
+     if(seen&&seqOf(p)<=last){report.skipped.push('\u300c'+name(p)+'\u300d\uff08\u9019\u53f0\u4ee5\u524d\u6709\u904e\u3001\u9019\u4efd\u6bd4\u8f03\u820a\uff09');continue;}
      let dest=Object.prototype.hasOwnProperty.call(out,k)?null:k;
      if(!dest)for(let n=1;n<=(typeof SAVE_SLOT_MAX!=='undefined'?SAVE_SLOT_MAX:40);n++){const kk='lineage_idle_save_'+n;if(!Object.prototype.hasOwnProperty.call(out,kk)){dest=kk;break;}}
-     if(!dest){report.skipped.push('「'+name(p)+'」（沒有空的存檔位置）');continue;}
-     out[dest]=data.keys[k];impIds[id]=Date.now();report.added.push('第 '+slotN(dest)+' 格「'+name(p)+'」');
+     if(!dest){report.skipped.push('\u300c'+name(p)+'\u300d\uff08\u6c92\u6709\u7a7a\u7684\u5b58\u6a94\u4f4d\u7f6e\uff09');continue;}
+     out[dest]=data.keys[k];impIds[id]=Date.now();report.added.push('\u7b2c '+slotN(dest)+' \u683c\u300c'+name(p)+'\u300d');
     }
     
     const cB=chainOf(data.keys),cD=chainOf(cur0),sh={};

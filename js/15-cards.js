@@ -7,53 +7,53 @@
 
 
 const CARD_TIERS = [
-    { t: 1, key: 'p', sfx: '普卡', col: 'c-card-common', img: 'assets/icons/items/普卡.png', price: 100, weight: 50 },
-    { t: 2, key: 's', sfx: '銀卡', col: 'c-card-silver', img: 'assets/icons/items/銀卡.png', price: 1000, weight: 10 },
-    { t: 3, key: 'g', sfx: '金卡', col: 'c-card-gold',   img: 'assets/icons/items/金卡.png', price: 10000, weight: 1 }
+    { t: 1, key: 'p', sfx: '\u666e\u5361', col: 'c-card-common', img: 'assets/icons/items/\u666e\u5361.png', price: 100, weight: 50 },
+    { t: 2, key: 's', sfx: '\u9280\u5361', col: 'c-card-silver', img: 'assets/icons/items/\u9280\u5361.png', price: 1000, weight: 10 },
+    { t: 3, key: 'g', sfx: '\u91d1\u5361', col: 'c-card-gold',   img: 'assets/icons/items/\u91d1\u5361.png', price: 10000, weight: 1 }
 ];
 function cardId(name, tier) { return 'card_' + CARD_TIERS[tier - 1].key + '_' + name; }
 
 
 
 const CARD_REGIONS = [
-    { key: 'silverknight', name: '銀騎士村',   stat: 'mhp',      vals: [3, 5, 10],  maps: ['silver_knight', 'training'] },
-    { key: 'fairyforest',  name: '妖精森林',   stat: 'mmp',      vals: [3, 5, 10],  maps: ['zone_01', 'zone_15', 'zone_16', 'zone_17'] },
-    { key: 'talkingisland',name: '說話之島',   stat: 'mpR',      vals: [1, 2, 3],   maps: ['talking_island_port', 'talking_island', 'zone_13', 'zone_14'] },
-    { key: 'burningwillow',name: '燃柳',       stat: 'hpR',      vals: [1, 2, 3],   maps: ['elf_forest', 'pirate_wild', 'pirate_dungeon', 'elf_grave', 'hidden_cave'] },
-    { key: 'gludin',       name: '古魯丁',     stat: 'dr',       vals: [1, 2, 3],   maps: ['gludio', 'zone_06', 'zone_07', 'zone_08', 'zone_09', 'zone_10', 'zone_11', 'zone_12'] },
-    { key: 'kent',         name: '肯特',       stat: 'mhp',      vals: [3, 5, 10],  maps: ['kent'] },
-    { key: 'windwood',     name: '風木',       stat: 'weight',   vals: [10, 30, 50],maps: ['windwood_dungeon', 'windwood', 'desert', 'zone_22', 'zone_23', 'zone_24', 'zone_25', 'zone_32', 'zone_33', 'hidden_antqueen'] },
-    { key: 'heine',        name: '海音',       stat: 'extraMp',  vals: [1, 2, 3],   maps: ['heine', 'mirror_forest', 'zone_34', 'zone_35', 'zone_36', 'eva_kingdom', 'fafurion_lair'] },
-    { key: 'giran',        name: '奇岩',       stat: 'weight',   vals: [10, 20, 30],maps: ['giran', 'zone_18', 'zone_19', 'zone_20', 'zone_21'] },
-    { key: 'dragonvalley', name: '龍之谷',     stat: 'extraDmg', vals: [1, 2, 3],   maps: ['dragon_valley', 'zone_26', 'zone_27', 'zone_28', 'zone_29', 'zone_30', 'zone_31', 'antaras_lair', 'silent_outer'] },
-    { key: 'witon',        name: '威頓',       stat: 'resFire',  vals: [1, 2, 3],   maps: ['fire_dragon', 'valakas_lair'] },
-    { key: 'oren',         name: '歐瑞',       stat: 'resWater', vals: [1, 2, 3],   maps: ['zone_02', 'zone_03', 'zone_04', 'zone_05', 'zone_37', 'zone_38', 'zone_39', 'zone_40', 'zone_41', 'hidden_lab_nolife', 'hidden_lab_darkmagic', 'hidden_seal_spirit', 'hidden_seal_monster', 'hidden_seal_demon', 'crystal_cave1', 'crystal_cave2', 'crystal_cave3', 'shadow_temple'] },
-    { key: 'aden',         name: '亞丁',       stat: 'resWind',  vals: [1, 2, 3],   maps: ['twilight_mt', 'dream_island'] },
-    { key: 'tower',        name: '傲慢之塔',   stat: 'extraHit', vals: [1, 2, 3],   maps: '__pride__' },
-    { key: 'rastabad',     name: '拉斯塔巴德', stat: 'mr',       vals: [1, 3, 5],   maps: ['rastabad_cave1', 'rastabad_cave2', 'rastabad_cave3', 'rastabad_gate', 'giant_tomb', 'demon_temple', 'rastabad_beast', 'dark_magic_lab', 'necro_training', 'elder_room', 'king_baranka_room', 'law_king_room', 'necro_king_room', 'assassin_king_room'] },
-    { key: 'rift',         name: '時空裂痕',   stat: 'resEarth', vals: [1, 2, 3],   maps: ['thebes_desert', 'thebes_pyramid', 'thebes_temple', 'tikal_area', 'tikal_deep', 'tikal_altar', 'sunrise_castle', 'sunrise_east', 'sunrise_west', 'sunrise_north'] },
+    { key: 'silverknight', name: '\u9280\u9a0e\u58eb\u6751',   stat: 'mhp',      vals: [3, 5, 10],  maps: ['silver_knight', 'training'] },
+    { key: 'fairyforest',  name: '\u5996\u7cbe\u68ee\u6797',   stat: 'mmp',      vals: [3, 5, 10],  maps: ['zone_01', 'zone_15', 'zone_16', 'zone_17'] },
+    { key: 'talkingisland',name: '\u8aaa\u8a71\u4e4b\u5cf6',   stat: 'mpR',      vals: [1, 2, 3],   maps: ['talking_island_port', 'talking_island', 'zone_13', 'zone_14'] },
+    { key: 'burningwillow',name: '\u71c3\u67f3',       stat: 'hpR',      vals: [1, 2, 3],   maps: ['elf_forest', 'pirate_wild', 'pirate_dungeon', 'elf_grave', 'hidden_cave'] },
+    { key: 'gludin',       name: '\u53e4\u9b6f\u4e01',     stat: 'dr',       vals: [1, 2, 3],   maps: ['gludio', 'zone_06', 'zone_07', 'zone_08', 'zone_09', 'zone_10', 'zone_11', 'zone_12'] },
+    { key: 'kent',         name: '\u80af\u7279',       stat: 'mhp',      vals: [3, 5, 10],  maps: ['kent'] },
+    { key: 'windwood',     name: '\u98a8\u6728',       stat: 'weight',   vals: [10, 30, 50],maps: ['windwood_dungeon', 'windwood', 'desert', 'zone_22', 'zone_23', 'zone_24', 'zone_25', 'zone_32', 'zone_33', 'hidden_antqueen'] },
+    { key: 'heine',        name: '\u6d77\u97f3',       stat: 'extraMp',  vals: [1, 2, 3],   maps: ['heine', 'mirror_forest', 'zone_34', 'zone_35', 'zone_36', 'eva_kingdom', 'fafurion_lair'] },
+    { key: 'giran',        name: '\u5947\u5ca9',       stat: 'weight',   vals: [10, 20, 30],maps: ['giran', 'zone_18', 'zone_19', 'zone_20', 'zone_21'] },
+    { key: 'dragonvalley', name: '\u9f8d\u4e4b\u8c37',     stat: 'extraDmg', vals: [1, 2, 3],   maps: ['dragon_valley', 'zone_26', 'zone_27', 'zone_28', 'zone_29', 'zone_30', 'zone_31', 'antaras_lair', 'silent_outer'] },
+    { key: 'witon',        name: '\u5a01\u9813',       stat: 'resFire',  vals: [1, 2, 3],   maps: ['fire_dragon', 'valakas_lair'] },
+    { key: 'oren',         name: '\u6b50\u745e',       stat: 'resWater', vals: [1, 2, 3],   maps: ['zone_02', 'zone_03', 'zone_04', 'zone_05', 'zone_37', 'zone_38', 'zone_39', 'zone_40', 'zone_41', 'hidden_lab_nolife', 'hidden_lab_darkmagic', 'hidden_seal_spirit', 'hidden_seal_monster', 'hidden_seal_demon', 'crystal_cave1', 'crystal_cave2', 'crystal_cave3', 'shadow_temple'] },
+    { key: 'aden',         name: '\u4e9e\u4e01',       stat: 'resWind',  vals: [1, 2, 3],   maps: ['twilight_mt', 'dream_island'] },
+    { key: 'tower',        name: '\u50b2\u6162\u4e4b\u5854',   stat: 'extraHit', vals: [1, 2, 3],   maps: '__pride__' },
+    { key: 'rastabad',     name: '\u62c9\u65af\u5854\u5df4\u5fb7', stat: 'mr',       vals: [1, 3, 5],   maps: ['rastabad_cave1', 'rastabad_cave2', 'rastabad_cave3', 'rastabad_gate', 'giant_tomb', 'demon_temple', 'rastabad_beast', 'dark_magic_lab', 'necro_training', 'elder_room', 'king_baranka_room', 'law_king_room', 'necro_king_room', 'assassin_king_room'] },
+    { key: 'rift',         name: '\u6642\u7a7a\u88c2\u75d5',   stat: 'resEarth', vals: [1, 2, 3],   maps: ['thebes_desert', 'thebes_pyramid', 'thebes_temple', 'tikal_area', 'tikal_deep', 'tikal_altar', 'sunrise_castle', 'sunrise_east', 'sunrise_west', 'sunrise_north'] },
     
     
     
-    { key: 'oblivion',     name: '遺忘之島',   stat: 'resWater', vals: [1, 2, 3],   maps: ['oblivion_travel', 'oblivion_island'] },
-    { key: 'sanctuary',    name: '黑暗妖精聖地', stat: 'mr',     vals: [1, 3, 5],   maps: ['dark_elf_sanctuary', 'cursed_dark_elf_sanctuary', 'collapsed_elder_council_hall'] },
+    { key: 'oblivion',     name: '\u907a\u5fd8\u4e4b\u5cf6',   stat: 'resWater', vals: [1, 2, 3],   maps: ['oblivion_travel', 'oblivion_island'] },
+    { key: 'sanctuary',    name: '\u9ed1\u6697\u5996\u7cbe\u8056\u5730', stat: 'mr',     vals: [1, 3, 5],   maps: ['dark_elf_sanctuary', 'cursed_dark_elf_sanctuary', 'collapsed_elder_council_hall'] },
     
     
-    { key: 'antharas',     name: '安塔瑞斯巢穴', stat: 'resEarth', vals: [1, 2, 3], maps: ['antharas_nest_1', 'antharas_nest_2', 'antharas_nest_3', 'antharas_lair'] }
+    { key: 'antharas',     name: '\u5b89\u5854\u745e\u65af\u5de2\u7a74', stat: 'resEarth', vals: [1, 2, 3], maps: ['antharas_nest_1', 'antharas_nest_2', 'antharas_nest_3', 'antharas_lair'] }
 ];
-const CARD_STAT_LABEL = { mhp: 'HP', mmp: 'MP', mpR: 'MP自動恢復量', hpR: 'HP自動恢復量', dr: '傷害減免', weight: '負重上限', extraMp: '額外魔法點數', extraDmg: '額外傷害', extraHit: '額外命中', mr: 'MR', resFire: '火屬性抗性', resWater: '水屬性抗性', resWind: '風屬性抗性', resEarth: '地屬性抗性' };
+const CARD_STAT_LABEL = { mhp: 'HP', mmp: 'MP', mpR: 'MP\u81ea\u52d5\u6062\u5fa9\u91cf', hpR: 'HP\u81ea\u52d5\u6062\u5fa9\u91cf', dr: '\u50b7\u5bb3\u6e1b\u514d', weight: '\u8ca0\u91cd\u4e0a\u9650', extraMp: '\u984d\u5916\u9b54\u6cd5\u9ede\u6578', extraDmg: '\u984d\u5916\u50b7\u5bb3', extraHit: '\u984d\u5916\u547d\u4e2d', mr: 'MR', resFire: '\u706b\u5c6c\u6027\u6297\u6027', resWater: '\u6c34\u5c6c\u6027\u6297\u6027', resWind: '\u98a8\u5c6c\u6027\u6297\u6027', resEarth: '\u5730\u5c6c\u6027\u6297\u6027' };
 
 
 
 
-const CARD_SPECIAL_MOBS = { lindvior: { region: 'aden', mapLabel: '野外（持有任意幼龍蛋時極低機率遭遇）' },
+const CARD_SPECIAL_MOBS = { lindvior: { region: 'aden', mapLabel: '\u91ce\u5916\uff08\u6301\u6709\u4efb\u610f\u5e7c\u9f8d\u86cb\u6642\u6975\u4f4e\u6a5f\u7387\u906d\u9047\uff09' },
     
     
     
-    ant_kama_flame_king:  { region: 'antharas', mapLabel: '侵蝕的安塔瑞斯巢穴入口（區域頭目）' },
-    ant_kama_nan_king:    { region: 'antharas', mapLabel: '侵蝕的安塔瑞斯巢穴通道（區域頭目）' },
-    ant_kama_king:        { region: 'antharas', mapLabel: '侵蝕的安塔瑞斯巢穴深處（區域頭目）' },
-    ant_antharas_eroded:  { region: 'antharas', mapLabel: '侵蝕的安塔瑞斯棲息地（最深處頭目）' },
+    ant_kama_flame_king:  { region: 'antharas', mapLabel: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u5165\u53e3\uff08\u5340\u57df\u982d\u76ee\uff09' },
+    ant_kama_nan_king:    { region: 'antharas', mapLabel: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u901a\u9053\uff08\u5340\u57df\u982d\u76ee\uff09' },
+    ant_kama_king:        { region: 'antharas', mapLabel: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u6df1\u8655\uff08\u5340\u57df\u982d\u76ee\uff09' },
+    ant_antharas_eroded:  { region: 'antharas', mapLabel: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u68f2\u606f\u5730\uff08\u6700\u6df1\u8655\u982d\u76ee\uff09' },
 };
 
 
@@ -63,17 +63,17 @@ const _CARD_MAP_NAMES = {};
     if (typeof HIDDEN_AREA_NAMES !== 'undefined') for (let k in HIDDEN_AREA_NAMES) _CARD_MAP_NAMES[k] = HIDDEN_AREA_NAMES[k];
     if (typeof SANCTUARY_MAP_NAMES !== 'undefined') for (let k in SANCTUARY_MAP_NAMES) _CARD_MAP_NAMES[k] = SANCTUARY_MAP_NAMES[k];   
     
-    if (!_CARD_MAP_NAMES['oblivion_travel']) _CARD_MAP_NAMES['oblivion_travel'] = '遺忘之島途中';
-    if (!_CARD_MAP_NAMES['oblivion_island']) _CARD_MAP_NAMES['oblivion_island'] = '遺忘之島';
-    _CARD_MAP_NAMES['windwood_dungeon'] = '風木地監';
+    if (!_CARD_MAP_NAMES['oblivion_travel']) _CARD_MAP_NAMES['oblivion_travel'] = '\u907a\u5fd8\u4e4b\u5cf6\u9014\u4e2d';
+    if (!_CARD_MAP_NAMES['oblivion_island']) _CARD_MAP_NAMES['oblivion_island'] = '\u907a\u5fd8\u4e4b\u5cf6';
+    _CARD_MAP_NAMES['windwood_dungeon'] = '\u98a8\u6728\u5730\u76e3';
     
     if (typeof ANTHARAS_AREA_NAMES !== 'undefined') for (let k in ANTHARAS_AREA_NAMES) _CARD_MAP_NAMES[k] = ANTHARAS_AREA_NAMES[k];
 })();
 function _cardMapName(k) {
     if (_CARD_MAP_NAMES[k]) return _CARD_MAP_NAMES[k];
     let sp = k.match(/^__special_(.+)$/); if (sp && CARD_SPECIAL_MOBS[sp[1]]) return CARD_SPECIAL_MOBS[sp[1]].mapLabel;   
-    let m = k.match(/^pride_f(\d+)$/); if (m) return '傲慢之塔' + m[1] + '樓';
-    m = k.match(/^pride_(\d+)_(\d+)$/); if (m) return '傲慢之塔' + m[1] + '~' + m[2] + '樓';
+    let m = k.match(/^pride_f(\d+)$/); if (m) return '\u50b2\u6162\u4e4b\u5854' + m[1] + '\u6a13';
+    m = k.match(/^pride_(\d+)_(\d+)$/); if (m) return '\u50b2\u6162\u4e4b\u5854' + m[1] + '~' + m[2] + '\u6a13';
     return k;
 }
 
@@ -100,7 +100,7 @@ const CARD_MOB_MAPS = {};
             let pool = DB.maps[mk]; if (!pool) return;
             pool.forEach(mid => {
                 let mob = DB.mobs[mid]; if (!mob || !mob.n) return;
-                if (mob.race === '血盟' || mob.race === '建築') return;   
+                if (mob.race === '\u8840\u76df' || mob.race === '\u5efa\u7bc9') return;   
                 regMob(mid, mob, mk);
                 
                 let seen = {}; seen[mid] = 1; let t = mob.transformTo;
@@ -119,9 +119,9 @@ const CARD_MOB_MAPS = {};
     Object.keys(CARD_MOB_INFO).forEach(nm => {
         CARD_TIERS.forEach(ct => {
             DB.items[cardId(nm, ct.t)] = {
-                n: nm + ' 的' + ct.sfx, type: 'misc', eff: 'card', cardTier: ct.t, cardMob: nm,
+                n: nm + ' \u7684' + ct.sfx, type: 'misc', eff: 'card', cardTier: ct.t, cardMob: nm,
                 c: ct.col, img: ct.img, p: ct.price, gachaWeight: ct.weight,
-                d: '怪物卡片。使用以在卡片收集冊中登錄「' + nm + '」（' + ct.sfx + '效果）。'
+                d: '\u602a\u7269\u5361\u7247\u3002\u4f7f\u7528\u4ee5\u5728\u5361\u7247\u6536\u96c6\u518a\u4e2d\u767b\u9304\u300c' + nm + '\u300d\uff08' + ct.sfx + '\u6548\u679c\uff09\u3002'
             };
         });
     });
@@ -178,7 +178,7 @@ const CARD_DROP_ALIAS = (() => {
     return m;
 })();
 function rollCardDrops(mob) {
-    if (!mob || mob.race === '血盟' || mob.race === '建築') return;
+    if (!mob || mob.race === '\u8840\u76df' || mob.race === '\u5efa\u7bc9') return;
     if (mob.transformTo) return;   
     const nm = CARD_DROP_ALIAS[mob.n] || mob.n;   
     if (!CARD_MOB_INFO[nm]) return;
@@ -197,7 +197,7 @@ function _cardRegister(name, tier, count) {
     if (overflow > 0) { let bS = Math.floor(overflow / 10), bP = overflow % 10; if (bS > 0) gainItem(cardId(name, 2), bS, true); if (bP > 0) gainItem(cardId(name, 1), bP, true); }   
     return { useN: useN, overflow: overflow };
 }
-function _cardRefundMsg(overflow) { if (overflow <= 0) return ''; let bS = Math.floor(overflow / 10), bP = overflow % 10; return [bS > 0 ? bS + ' 張銀卡' : '', bP > 0 ? bP + ' 張普卡' : ''].filter(Boolean).join('、'); }
+function _cardRefundMsg(overflow) { if (overflow <= 0) return ''; let bS = Math.floor(overflow / 10), bP = overflow % 10; return [bS > 0 ? bS + ' \u5f35\u9280\u5361' : '', bP > 0 ? bP + ' \u5f35\u666e\u5361' : ''].filter(Boolean).join('\u3001'); }
 
 function acquireCard(name, tier, count) {
     count = Math.max(1, count || 1);
@@ -208,7 +208,7 @@ function acquireCard(name, tier, count) {
     let r = _cardRegister(name, tier, count);
     if (count > r.useN) gainItem(cardId(name, tier), count - r.useN);   
     let rf = _cardRefundMsg(r.overflow);
-    logSys(`<span class="${ct.col} font-bold">🎴 自動登錄「${name}」</span>` + (r.useN > 1 ? `<span class="text-slate-400">（${r.useN} 張）</span>` : '') + (rf ? `<span class="text-amber-300">（開通退費 ${rf}）</span>` : ''));
+    logSys(`<span class="${ct.col} font-bold">\ud83c\udfb4 \u81ea\u52d5\u767b\u9304\u300c${name}\u300d</span>` + (r.useN > 1 ? `<span class="text-slate-400">\uff08${r.useN} \u5f35\uff09</span>` : '') + (rf ? `<span class="text-amber-300">\uff08\u958b\u901a\u9000\u8cbb ${rf}\uff09</span>` : ''));
     if (cardDexTier(name) > oldTier && typeof calcStats === 'function') calcStats();   
     if ((r.overflow > 0 || count > r.useN) && typeof renderTabs === 'function') renderTabs(true);   
     if (typeof _cardBookOpen !== 'undefined' && _cardBookOpen && typeof renderCardBook === 'function') renderCardBook();
@@ -226,7 +226,7 @@ function useCardItem(item) {
     let d = DB.items[item.id]; if (!d || !d.cardMob) return;
     let nm = d.cardMob, tier = d.cardTier, ct = CARD_TIERS[tier - 1];
     if (cardDexScore(nm) >= 100) {   
-        logSys(`<span class="${ct.col} font-bold">「${nm}」</span><span class="text-slate-400"> 的圖鑑已開通，無法使用。</span>`);
+        logSys(`<span class="${ct.col} font-bold">\u300c${nm}\u300d</span><span class="text-slate-400"> \u7684\u5716\u9451\u5df2\u958b\u901a\uff0c\u7121\u6cd5\u4f7f\u7528\u3002</span>`);
         if (typeof closeModal === 'function') closeModal();
         return;
     }
@@ -234,8 +234,8 @@ function useCardItem(item) {
     let have = item.cnt || 1;
     let r = _cardRegister(nm, tier, have);
     if (have > r.useN) item.cnt = have - r.useN; else player.inv = player.inv.filter(i => i.uid !== item.uid);
-    logSys(`<span class="${ct.col} font-bold">卡片收集冊登錄了「${nm}」！</span>` + (r.useN > 1 ? `<span class="text-slate-400">（自動使用 ${r.useN} 張）</span>` : ''));
-    if (r.overflow > 0) logSys(`<span class="text-amber-300 font-bold">🎴 開通退費：</span>「${nm}」溢出 ${r.overflow} 分，退還 ${_cardRefundMsg(r.overflow)}。`);
+    logSys(`<span class="${ct.col} font-bold">\u5361\u7247\u6536\u96c6\u518a\u767b\u9304\u4e86\u300c${nm}\u300d\uff01</span>` + (r.useN > 1 ? `<span class="text-slate-400">\uff08\u81ea\u52d5\u4f7f\u7528 ${r.useN} \u5f35\uff09</span>` : ''));
+    if (r.overflow > 0) logSys(`<span class="text-amber-300 font-bold">\ud83c\udfb4 \u958b\u901a\u9000\u8cbb\uff1a</span>\u300c${nm}\u300d\u6ea2\u51fa ${r.overflow} \u5206\uff0c\u9000\u9084 ${_cardRefundMsg(r.overflow)}\u3002`);
     if (typeof calcStats === 'function') calcStats();   
     if (typeof renderTabs === 'function') renderTabs(true);
     if (typeof updateUI === 'function') updateUI();
@@ -323,12 +323,12 @@ function magicDollSynth() {
     }
     let tot = made[2] + made[3];
     if (!tot) {
-        logSys('<span class="text-slate-400">魔法娃娃商人：你身上沒有可合成的卡片（需已開通圖鑑的同階卡合計滿 10 張）。</span>');
+        logSys('<span class="text-slate-400">\u9b54\u6cd5\u5a03\u5a03\u5546\u4eba\uff1a\u4f60\u8eab\u4e0a\u6c92\u6709\u53ef\u5408\u6210\u7684\u5361\u7247\uff08\u9700\u5df2\u958b\u901a\u5716\u9451\u7684\u540c\u968e\u5361\u5408\u8a08\u6eff 10 \u5f35\uff09\u3002</span>');
     } else {
         let parts = [];
-        if (made[2]) parts.push(`<span class="c-card-silver font-bold">銀卡 ×${made[2]}</span>`);
-        if (made[3]) parts.push(`<span class="c-card-gold font-bold">金卡 ×${made[3]}</span>`);
-        logSys(`<span class="text-amber-200">魔法娃娃商人為你合成了 ${parts.join('、')}！</span>`);
+        if (made[2]) parts.push(`<span class="c-card-silver font-bold">\u9280\u5361 ×${made[2]}</span>`);
+        if (made[3]) parts.push(`<span class="c-card-gold font-bold">\u91d1\u5361 ×${made[3]}</span>`);
+        logSys(`<span class="text-amber-200">\u9b54\u6cd5\u5a03\u5a03\u5546\u4eba\u70ba\u4f60\u5408\u6210\u4e86 ${parts.join('\u3001')}\uff01</span>`);
     }
     try { if (typeof autoSortInventory === 'function') autoSortInventory(); } catch (e) {}   
     if (typeof renderTabs === 'function') renderTabs(true);
@@ -338,7 +338,7 @@ function magicDollSynth() {
 
 
 
-const DOLL_BAG_POOL = [['doll_野狼寶寶',1175],['doll_史巴托',1175],['doll_奎斯坦修',1175],['doll_稻草人',1175],['doll_蛇女',1175],['doll_肥肥',1175],['doll_希爾黛斯',1175],['doll_石頭高崙',1175],['doll_長老',100],['doll_雪怪',100],['doll_亞力安',100],['doll_美人魚',100],['doll_小思克巴',100],['doll_巨人',100]];
+const DOLL_BAG_POOL = [['doll_\u91ce\u72fc\u5bf6\u5bf6',1175],['doll_\u53f2\u5df4\u6258',1175],['doll_\u594e\u65af\u5766\u4fee',1175],['doll_\u7a3b\u8349\u4eba',1175],['doll_\u86c7\u5973',1175],['doll_\u80a5\u80a5',1175],['doll_\u5e0c\u723e\u9edb\u65af',1175],['doll_\u77f3\u982d\u9ad8\u5d19',1175],['doll_\u9577\u8001',100],['doll_\u96ea\u602a',100],['doll_\u4e9e\u529b\u5b89',100],['doll_\u7f8e\u4eba\u9b5a',100],['doll_\u5c0f\u601d\u514b\u5df4',100],['doll_\u5de8\u4eba',100]];
 
 const DOLL_BY_TIER = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
 (function(){ for (let id in DB.items) { let d = DB.items[id]; if (d && d.doll && d.dollTier && DOLL_BY_TIER[d.dollTier]) DOLL_BY_TIER[d.dollTier].push(id); } })();
@@ -358,9 +358,9 @@ function _dollBoxOutcome(seq) {
 
 function openDollBag(item, all) {
     let bag = player.inv.find(i => i.id === 'doll_bag');
-    if (!bag) { logSys('<span class="text-slate-400">沒有魔法娃娃的袋子可開。</span>'); return; }
+    if (!bag) { logSys('<span class="text-slate-400">\u6c92\u6709\u9b54\u6cd5\u5a03\u5a03\u7684\u888b\u5b50\u53ef\u958b\u3002</span>'); return; }
     bag.cnt = bag.cnt || 1;
-    if (bag.cnt <= 0) { logSys('<span class="text-slate-400">沒有魔法娃娃的袋子可開。</span>'); return; }
+    if (bag.cnt <= 0) { logSys('<span class="text-slate-400">\u6c92\u6709\u9b54\u6cd5\u5a03\u5a03\u7684\u888b\u5b50\u53ef\u958b\u3002</span>'); return; }
     if (player.dollSeq == null) player.dollSeq = 0;
     let n = all ? bag.cnt : 1, got = {};
     for (let i = 0; i < n && bag.cnt > 0; i++) {
@@ -372,7 +372,7 @@ function openDollBag(item, all) {
     if (bag.cnt <= 0) player.inv = player.inv.filter(i => i.id !== 'doll_bag');
     try { if (typeof autoSortInventory === 'function') autoSortInventory(); } catch (e) {}   
     let parts = Object.keys(got).map(id => `<span class="${DB.items[id].c || 'text-pink-300'} font-bold">${DB.items[id].n}</span> ×${got[id]}`);
-    logSys(`🪆 打開魔法娃娃的袋子，獲得：${parts.join('、')}。`);
+    logSys(`\ud83e\ude86 \u6253\u958b\u9b54\u6cd5\u5a03\u5a03\u7684\u888b\u5b50\uff0c\u7372\u5f97\uff1a${parts.join('\u3001')}\u3002`);
     if (typeof calcStats === 'function') calcStats();
     if (typeof renderTabs === 'function') renderTabs(true);
     if (typeof updateUI === 'function') updateUI();
@@ -383,9 +383,9 @@ function openDollBag(item, all) {
 
 function openDollBox(item, all) {
     let box = player.inv.find(i => i.id === 'doll_box_high');
-    if (!box) { logSys('<span class="text-slate-400">沒有高級魔法娃娃的盒子可開。</span>'); return; }
+    if (!box) { logSys('<span class="text-slate-400">\u6c92\u6709\u9ad8\u7d1a\u9b54\u6cd5\u5a03\u5a03\u7684\u76d2\u5b50\u53ef\u958b\u3002</span>'); return; }
     box.cnt = box.cnt || 1;
-    if (box.cnt <= 0) { logSys('<span class="text-slate-400">沒有高級魔法娃娃的盒子可開。</span>'); return; }
+    if (box.cnt <= 0) { logSys('<span class="text-slate-400">\u6c92\u6709\u9ad8\u7d1a\u9b54\u6cd5\u5a03\u5a03\u7684\u76d2\u5b50\u53ef\u958b\u3002</span>'); return; }
     if (player.dollSeq == null) player.dollSeq = 0;
     let n = all ? box.cnt : 1, got = {};
     for (let i = 0; i < n && box.cnt > 0; i++) {
@@ -397,7 +397,7 @@ function openDollBox(item, all) {
     if (box.cnt <= 0) player.inv = player.inv.filter(i => i.id !== 'doll_box_high');
     try { if (typeof autoSortInventory === 'function') autoSortInventory(); } catch (e) {}   
     let parts = Object.keys(got).map(id => `<span class="${DB.items[id].c || 'text-pink-300'} font-bold">${DB.items[id].n}</span> ×${got[id]}`);
-    logSys(`🎁 打開高級魔法娃娃的盒子，獲得：${parts.join('、')}。`);
+    logSys(`\ud83c\udf81 \u6253\u958b\u9ad8\u7d1a\u9b54\u6cd5\u5a03\u5a03\u7684\u76d2\u5b50\uff0c\u7372\u5f97\uff1a${parts.join('\u3001')}\u3002`);
     if (typeof calcStats === 'function') calcStats();
     if (typeof renderTabs === 'function') renderTabs(true);
     if (typeof updateUI === 'function') updateUI();
@@ -446,19 +446,19 @@ function _dollCardExchange(pool, n, rewardId, whTier) {
 function exchangeSilverForBags(all) {
     let pool = dollExcessSilverCards();
     let total = pool.reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(2);   
-    if (total <= 0) { logSys('<span class="text-slate-400">沒有可兌換的多餘銀卡（需「圖鑑已開金階」的重複銀卡）。</span>'); return; }
+    if (total <= 0) { logSys('<span class="text-slate-400">\u6c92\u6709\u53ef\u514c\u63db\u7684\u591a\u9918\u9280\u5361\uff08\u9700\u300c\u5716\u9451\u5df2\u958b\u91d1\u968e\u300d\u7684\u91cd\u8907\u9280\u5361\uff09\u3002</span>'); return; }
     let n = all ? total : 1;
     let got = _dollCardExchange(pool, n, 'doll_bag', 2);
-    if (got > 0) logSys(`🎴 → 🪆 用 <span class="c-card-silver font-bold">${got} 張多餘銀卡</span> 兌換了 <span class="text-pink-300 font-bold">${got} 個魔法娃娃的袋子</span>。`);
+    if (got > 0) logSys(`\ud83c\udfb4 \u2192 \ud83e\ude86 \u7528 <span class="c-card-silver font-bold">${got} \u5f35\u591a\u9918\u9280\u5361</span> \u514c\u63db\u4e86 <span class="text-pink-300 font-bold">${got} \u500b\u9b54\u6cd5\u5a03\u5a03\u7684\u888b\u5b50</span>\u3002`);
 }
 
 function exchangeGoldForBoxes(all) {
     let pool = dollExcessGoldCards();
     let total = pool.reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(3);   
-    if (total <= 0) { logSys('<span class="text-slate-400">沒有可兌換的多餘金卡（需「圖鑑已開金階」的重複金卡）。</span>'); return; }
+    if (total <= 0) { logSys('<span class="text-slate-400">\u6c92\u6709\u53ef\u514c\u63db\u7684\u591a\u9918\u91d1\u5361\uff08\u9700\u300c\u5716\u9451\u5df2\u958b\u91d1\u968e\u300d\u7684\u91cd\u8907\u91d1\u5361\uff09\u3002</span>'); return; }
     let n = all ? total : 1;
     let got = _dollCardExchange(pool, n, 'doll_box_high', 3);
-    if (got > 0) logSys(`🎴 → 🎁 用 <span class="c-card-gold font-bold">${got} 張多餘金卡</span> 兌換了 <span class="text-amber-300 font-bold">${got} 個高級魔法娃娃的盒子</span>。`);
+    if (got > 0) logSys(`\ud83c\udfb4 \u2192 \ud83c\udf81 \u7528 <span class="c-card-gold font-bold">${got} \u5f35\u591a\u9918\u91d1\u5361</span> \u514c\u63db\u4e86 <span class="text-amber-300 font-bold">${got} \u500b\u9ad8\u7d1a\u9b54\u6cd5\u5a03\u5a03\u7684\u76d2\u5b50</span>\u3002`);
 }
 
 
@@ -475,8 +475,8 @@ function _dollCountListHtml(map, max) {
     let ids = Object.keys(map || {}).filter(id => map[id] > 0 && DB.items[id]);
     ids.sort((a, b) => (DB.items[a].dollTier || 0) - (DB.items[b].dollTier || 0) || (DB.items[a].n || '').localeCompare(DB.items[b].n || ''));
     let shown = ids.slice(0, max || 6).map(id => `<span class="${DB.items[id].c || ''} font-bold">${DB.items[id].n}</span>×${map[id]}`);
-    if (ids.length > shown.length) shown.push(`等 ${ids.length} 種`);
-    return shown.join('、');
+    if (ids.length > shown.length) shown.push(`\u7b49 ${ids.length} \u7a2e`);
+    return shown.join('\u3001');
 }
 
 function _dollBatchSnapshot(tier, groupSize) {
@@ -512,8 +512,8 @@ function _dollGrantBatchCounts(map) {
 
 function dollSynth(fromTier, count) {
     fromTier = +fromTier; count = +count;
-    if (!DOLL_SYNTH_RATES[fromTier] || !DOLL_SYNTH_RATES[fromTier][count]) { logSys('<span class="text-red-400">無效的合成設定。</span>'); return; }
-    if (dollTierCount(fromTier) < count) { logSys(`<span class="text-red-400 font-bold">第 ${fromTier} 階魔法娃娃不足 ${count} 個。</span>`); return; }
+    if (!DOLL_SYNTH_RATES[fromTier] || !DOLL_SYNTH_RATES[fromTier][count]) { logSys('<span class="text-red-400">\u7121\u6548\u7684\u5408\u6210\u8a2d\u5b9a\u3002</span>'); return; }
+    if (dollTierCount(fromTier) < count) { logSys(`<span class="text-red-400 font-bold">\u7b2c ${fromTier} \u968e\u9b54\u6cd5\u5a03\u5a03\u4e0d\u8db3 ${count} \u500b\u3002</span>`); return; }
     
     let consumed = [], need = count;
     for (let it of player.inv) {
@@ -537,20 +537,20 @@ function dollSynth(fromTier, count) {
         let pick = pool[Math.floor(_dollRng('synthR', seq) * pool.length)] || pool[0];
         gainItem(pick, 1, true, true);
         
-        logSys(`<span class="text-amber-200 font-bold">🪆 合成成功！</span>獲得 <span class="${DB.items[pick].c || ''} font-bold">${DB.items[pick].n}</span>。` + (guaranteed ? ' <span class="text-amber-300 text-xs">(保底達成)</span>' : ''));
+        logSys(`<span class="text-amber-200 font-bold">\ud83e\ude86 \u5408\u6210\u6210\u529f\uff01</span>\u7372\u5f97 <span class="${DB.items[pick].c || ''} font-bold">${DB.items[pick].n}</span>\u3002` + (guaranteed ? ' <span class="text-amber-300 text-xs">(\u4fdd\u5e95\u9054\u6210)</span>' : ''));
     } else {
         let back = consumed[Math.floor(_dollRng('synthF', seq) * consumed.length)] || consumed[0];
         gainItem(back, 1, true, true);
         if (count === 4) player.dollPity[fromTier] = (player.dollPity[fromTier] || 0) + 1;   
-        logSys(`<span class="text-slate-400">🪆 合成失敗…</span>退還 <span class="${DB.items[back].c || ''}">${DB.items[back].n}</span>。` + (count === 4 ? ` <span class="text-amber-300 text-xs">(第${fromTier}階保底 ${player.dollPity[fromTier]}/5)</span>` : ''));
+        logSys(`<span class="text-slate-400">\ud83e\ude86 \u5408\u6210\u5931\u6557\u2026</span>\u9000\u9084 <span class="${DB.items[back].c || ''}">${DB.items[back].n}</span>\u3002` + (count === 4 ? ` <span class="text-amber-300 text-xs">(\u7b2c${fromTier}\u968e\u4fdd\u5e95 ${player.dollPity[fromTier]}/5)</span>` : ''));
     }
     _dollAfterChange();
 }
 function dollSynthAll(fromTier, count) {
     fromTier = +fromTier; count = +count;
-    if (!DOLL_SYNTH_RATES[fromTier] || !DOLL_SYNTH_RATES[fromTier][count]) { logSys('<span class="text-red-400">無效的合成設定。</span>'); return; }
+    if (!DOLL_SYNTH_RATES[fromTier] || !DOLL_SYNTH_RATES[fromTier][count]) { logSys('<span class="text-red-400">\u7121\u6548\u7684\u5408\u6210\u8a2d\u5b9a\u3002</span>'); return; }
     let snapshot = _dollBatchSnapshot(fromTier, count);
-    if (!snapshot.groups.length) { logSys(`<span class="text-red-400 font-bold">第 ${fromTier} 階魔法娃娃不足 ${count} 個（未鎖定）。</span>`); return; }
+    if (!snapshot.groups.length) { logSys(`<span class="text-red-400 font-bold">\u7b2c ${fromTier} \u968e\u9b54\u6cd5\u5a03\u5a03\u4e0d\u8db3 ${count} \u500b\uff08\u672a\u9396\u5b9a\uff09\u3002</span>`); return; }
     let sum = { type: 'synth', tries: 0, success: 0, fail: 0, guaranteed: 0, made: {}, refunds: {} };
     let nextSeq = player.dollSeq == null ? 0 : player.dollSeq;
     let nextPity = Object.assign({}, player.dollPity || {});
@@ -582,16 +582,16 @@ function dollSynthAll(fromTier, count) {
     let details = [];
     let made = _dollCountListHtml(sum.made, 8);
     let refunds = _dollCountListHtml(sum.refunds, 5);
-    if (made) details.push(`獲得 ${made}`);
-    if (refunds) details.push(`失敗退還 ${refunds}`);
-    if (sum.guaranteed) details.push(`保底成功 ${sum.guaranteed} 次`);
-    logSys(`<span class="text-amber-200 font-bold">🪆 全部合成完成！</span><span class="text-slate-300">第 ${fromTier} 階每次消耗 ${count} 個，共嘗試 ${sum.tries} 次，成功 ${sum.success} 次，失敗 ${sum.fail} 次${details.length ? '；' + details.join('；') : ''}。</span>`);
+    if (made) details.push(`\u7372\u5f97 ${made}`);
+    if (refunds) details.push(`\u5931\u6557\u9000\u9084 ${refunds}`);
+    if (sum.guaranteed) details.push(`\u4fdd\u5e95\u6210\u529f ${sum.guaranteed} \u6b21`);
+    logSys(`<span class="text-amber-200 font-bold">\ud83e\ude86 \u5168\u90e8\u5408\u6210\u5b8c\u6210\uff01</span><span class="text-slate-300">\u7b2c ${fromTier} \u968e\u6bcf\u6b21\u6d88\u8017 ${count} \u500b\uff0c\u5171\u5617\u8a66 ${sum.tries} \u6b21\uff0c\u6210\u529f ${sum.success} \u6b21\uff0c\u5931\u6557 ${sum.fail} \u6b21${details.length ? '\uff1b' + details.join('\uff1b') : ''}\u3002</span>`);
     _dollAfterChange();
 }
 
 
 function dollRerollT6() {
-    if (dollTierCount(6) < 2) { logSys('<span class="text-red-400 font-bold">第 6 階魔法娃娃不足 2 個（未鎖定）。</span>'); return; }
+    if (dollTierCount(6) < 2) { logSys('<span class="text-red-400 font-bold">\u7b2c 6 \u968e\u9b54\u6cd5\u5a03\u5a03\u4e0d\u8db3 2 \u500b\uff08\u672a\u9396\u5b9a\uff09\u3002</span>'); return; }
     let consumed = [], need = 2;
     for (let it of player.inv) {   
         if (need <= 0) break;
@@ -608,12 +608,12 @@ function dollRerollT6() {
     if (!pool.length) pool = (DOLL_BY_TIER[6] || []).slice();           
     let pick = pool[Math.floor(_dollRng('t6re', seq) * pool.length)] || pool[0];
     gainItem(pick, 1, true, true);
-    logSys(`<span class="text-rose-300 font-bold">🔄 6 階重組完成！</span>消耗 2 個第 6 階，獲得 <span class="${DB.items[pick].c || ''} font-bold">${DB.items[pick].n}</span>。`);   
+    logSys(`<span class="text-rose-300 font-bold">\ud83d\udd04 6 \u968e\u91cd\u7d44\u5b8c\u6210\uff01</span>\u6d88\u8017 2 \u500b\u7b2c 6 \u968e\uff0c\u7372\u5f97 <span class="${DB.items[pick].c || ''} font-bold">${DB.items[pick].n}</span>\u3002`);   
     _dollAfterChange();
 }
 function dollRerollT6All() {
     let snapshot = _dollBatchSnapshot(6, 2);
-    if (!snapshot.groups.length) { logSys('<span class="text-red-400 font-bold">第 6 階魔法娃娃不足 2 個（未鎖定）。</span>'); return; }
+    if (!snapshot.groups.length) { logSys('<span class="text-red-400 font-bold">\u7b2c 6 \u968e\u9b54\u6cd5\u5a03\u5a03\u4e0d\u8db3 2 \u500b\uff08\u672a\u9396\u5b9a\uff09\u3002</span>'); return; }
     let sum = { type: 'reroll', tries: 0, made: {} };
     let nextSeq = player.dollSeq == null ? 0 : player.dollSeq;
     for (let consumed of snapshot.groups) {
@@ -629,7 +629,7 @@ function dollRerollT6All() {
     player.dollSeq = nextSeq;
     _dollGrantBatchCounts(sum.made);
     let made = _dollCountListHtml(sum.made, 8);
-    logSys(`<span class="text-rose-300 font-bold">🔄 全部重組完成！</span><span class="text-slate-300">共重組 ${sum.tries} 次${made ? '，獲得 ' + made : ''}。</span>`);
+    logSys(`<span class="text-rose-300 font-bold">\ud83d\udd04 \u5168\u90e8\u91cd\u7d44\u5b8c\u6210\uff01</span><span class="text-slate-300">\u5171\u91cd\u7d44 ${sum.tries} \u6b21${made ? '\uff0c\u7372\u5f97 ' + made : ''}\u3002</span>`);
     _dollAfterChange();
 }
 
@@ -640,46 +640,46 @@ function setDollSynthCount(n) { _dollSynthCount = +n; let _c = document.getEleme
 function renderCardSynth(div) {
     let made = _cardSynthPlan();
     let can = (made[2] + made[3]) > 0;
-    let h = `<div class="p-4 text-slate-300 leading-relaxed">魔法娃娃商人：把重複的卡片交給我吧。<br>
-        <b>任意 10 張已開通圖鑑的<span class="c-card-common font-bold">普卡</span></b> → 1 張 <span class="c-card-silver font-bold">銀卡</span>；
-        <b>任意 10 張<span class="c-card-silver font-bold">銀卡</span></b> → 1 張 <span class="c-card-gold font-bold">金卡</span>。<span class="text-slate-400 text-sm">（不同怪的卡也能湊）</span>
-        <br><span class="text-slate-400 text-sm">合成出的高階卡＝那 10 張材料中<b>「數量最多」的怪</b>。我會自動檢查你<b>身上攜帶</b>的所有卡片並一次合成（普卡合成出的銀卡會一起參與金卡合成；倉庫裡的卡不算）。</span></div>`;
+    let h = `<div class="p-4 text-slate-300 leading-relaxed">\u9b54\u6cd5\u5a03\u5a03\u5546\u4eba\uff1a\u628a\u91cd\u8907\u7684\u5361\u7247\u4ea4\u7d66\u6211\u5427\u3002<br>
+        <b>\u4efb\u610f 10 \u5f35\u5df2\u958b\u901a\u5716\u9451\u7684<span class="c-card-common font-bold">\u666e\u5361</span></b> \u2192 1 \u5f35 <span class="c-card-silver font-bold">\u9280\u5361</span>\uff1b
+        <b>\u4efb\u610f 10 \u5f35<span class="c-card-silver font-bold">\u9280\u5361</span></b> \u2192 1 \u5f35 <span class="c-card-gold font-bold">\u91d1\u5361</span>\u3002<span class="text-slate-400 text-sm">\uff08\u4e0d\u540c\u602a\u7684\u5361\u4e5f\u80fd\u6e4a\uff09</span>
+        <br><span class="text-slate-400 text-sm">\u5408\u6210\u51fa\u7684\u9ad8\u968e\u5361\uff1d\u90a3 10 \u5f35\u6750\u6599\u4e2d<b>\u300c\u6578\u91cf\u6700\u591a\u300d\u7684\u602a</b>\u3002\u6211\u6703\u81ea\u52d5\u6aa2\u67e5\u4f60<b>\u8eab\u4e0a\u651c\u5e36</b>\u7684\u6240\u6709\u5361\u7247\u4e26\u4e00\u6b21\u5408\u6210\uff08\u666e\u5361\u5408\u6210\u51fa\u7684\u9280\u5361\u6703\u4e00\u8d77\u53c3\u8207\u91d1\u5361\u5408\u6210\uff1b\u5009\u5eab\u88e1\u7684\u5361\u4e0d\u7b97\uff09\u3002</span></div>`;
     h += `<div class="px-4 pb-2"><div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm space-y-1">
-        <div class="flex justify-between"><span>可合成 <span class="c-card-silver font-bold">銀卡</span></span><span class="${made[2] ? 'text-green-400' : 'text-slate-500'} font-bold">${made[2]} 張</span></div>
-        <div class="flex justify-between"><span>可合成 <span class="c-card-gold font-bold">金卡</span></span><span class="${made[3] ? 'text-green-400' : 'text-slate-500'} font-bold">${made[3]} 張</span></div>
+        <div class="flex justify-between"><span>\u53ef\u5408\u6210 <span class="c-card-silver font-bold">\u9280\u5361</span></span><span class="${made[2] ? 'text-green-400' : 'text-slate-500'} font-bold">${made[2]} \u5f35</span></div>
+        <div class="flex justify-between"><span>\u53ef\u5408\u6210 <span class="c-card-gold font-bold">\u91d1\u5361</span></span><span class="${made[3] ? 'text-green-400' : 'text-slate-500'} font-bold">${made[3]} \u5f35</span></div>
     </div></div>`;
-    h += `<div class="p-4 pt-2"><button class="btn w-full ${can ? 'bg-purple-800 hover:bg-purple-700 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-3 text-lg font-bold" ${can ? '' : 'disabled'} onclick="magicDollSynth()">一鍵合成</button></div>`;
-    if (!can) h += `<div class="px-4 pb-2 text-slate-500 text-xs text-center">需要已開通圖鑑的同階卡合計滿 10 張才能合成。</div>`;
+    h += `<div class="p-4 pt-2"><button class="btn w-full ${can ? 'bg-purple-800 hover:bg-purple-700 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-3 text-lg font-bold" ${can ? '' : 'disabled'} onclick="magicDollSynth()">\u4e00\u9375\u5408\u6210</button></div>`;
+    if (!can) h += `<div class="px-4 pb-2 text-slate-500 text-xs text-center">\u9700\u8981\u5df2\u958b\u901a\u5716\u9451\u7684\u540c\u968e\u5361\u5408\u8a08\u6eff 10 \u5f35\u624d\u80fd\u5408\u6210\u3002</div>`;
     
     let _sc = dollExcessSilverCount(), _gc = dollExcessGoldCount();
     h += `<div class="px-4 pb-2 pt-2 border-t border-slate-700/60 space-y-2">
-        <div class="text-sm text-slate-300">🎴 <b>多餘卡片兌換</b> <span class="text-xs text-slate-400">（圖鑑已開金階的重複卡片・<b>含倉庫</b>存量，背包優先）</span></div>
+        <div class="text-sm text-slate-300">\ud83c\udfb4 <b>\u591a\u9918\u5361\u7247\u514c\u63db</b> <span class="text-xs text-slate-400">\uff08\u5716\u9451\u5df2\u958b\u91d1\u968e\u7684\u91cd\u8907\u5361\u7247\u30fb<b>\u542b\u5009\u5eab</b>\u5b58\u91cf\uff0c\u80cc\u5305\u512a\u5148\uff09</span></div>
         <div class="flex items-center justify-between bg-slate-900/50 border border-slate-700 rounded px-3 py-2">
-            <span class="text-sm">🪆 <span class="c-card-silver font-bold">銀卡</span> → 娃娃袋子（1:1）　可兌換：<span class="${_sc ? 'c-card-silver' : 'text-slate-500'} font-bold">${_sc} 張</span></span>
-            <button class="btn px-3 py-1 text-xs font-bold ${_sc ? 'bg-slate-600 hover:bg-slate-500 border-slate-400' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_sc ? '' : 'disabled'} onclick="exchangeSilverForBags(true)">全部兌換</button>
+            <span class="text-sm">\ud83e\ude86 <span class="c-card-silver font-bold">\u9280\u5361</span> \u2192 \u5a03\u5a03\u888b\u5b50\uff081:1\uff09\u3000\u53ef\u514c\u63db\uff1a<span class="${_sc ? 'c-card-silver' : 'text-slate-500'} font-bold">${_sc} \u5f35</span></span>
+            <button class="btn px-3 py-1 text-xs font-bold ${_sc ? 'bg-slate-600 hover:bg-slate-500 border-slate-400' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_sc ? '' : 'disabled'} onclick="exchangeSilverForBags(true)">\u5168\u90e8\u514c\u63db</button>
         </div>
         <div class="flex items-center justify-between bg-slate-900/50 border border-slate-700 rounded px-3 py-2">
-            <span class="text-sm">🎁 <span class="c-card-gold font-bold">金卡</span> → 高級盒子（1:1）　可兌換：<span class="${_gc ? 'c-card-gold' : 'text-slate-500'} font-bold">${_gc} 張</span></span>
-            <button class="btn px-3 py-1 text-xs font-bold ${_gc ? 'bg-amber-800 hover:bg-amber-700 border-amber-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_gc ? '' : 'disabled'} onclick="exchangeGoldForBoxes(true)">全部兌換</button>
+            <span class="text-sm">\ud83c\udf81 <span class="c-card-gold font-bold">\u91d1\u5361</span> \u2192 \u9ad8\u7d1a\u76d2\u5b50\uff081:1\uff09\u3000\u53ef\u514c\u63db\uff1a<span class="${_gc ? 'c-card-gold' : 'text-slate-500'} font-bold">${_gc} \u5f35</span></span>
+            <button class="btn px-3 py-1 text-xs font-bold ${_gc ? 'bg-amber-800 hover:bg-amber-700 border-amber-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_gc ? '' : 'disabled'} onclick="exchangeGoldForBoxes(true)">\u5168\u90e8\u514c\u63db</button>
         </div></div>`;
     
     let _bag = player.inv.find(i => i.id === 'doll_bag'); let _bagN = _bag ? (_bag.cnt || 1) : 0;
     h += `<div class="px-4 pb-2">
         <div class="flex items-center justify-between bg-slate-900/50 border border-slate-700 rounded px-3 py-2">
-            <span class="text-sm">🎁 魔法娃娃的袋子：<span class="${_bagN ? 'text-pink-300' : 'text-slate-500'} font-bold">${_bagN} 個</span></span>
+            <span class="text-sm">\ud83c\udf81 \u9b54\u6cd5\u5a03\u5a03\u7684\u888b\u5b50\uff1a<span class="${_bagN ? 'text-pink-300' : 'text-slate-500'} font-bold">${_bagN} \u500b</span></span>
             <div class="flex gap-2">
-              <button class="btn px-3 py-1 text-xs font-bold ${_bagN ? 'bg-pink-800 hover:bg-pink-700 border-pink-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_bagN ? '' : 'disabled'} onclick="openDollBag(null,false)">開 1 個</button>
-              <button class="btn px-3 py-1 text-xs font-bold ${_bagN ? 'bg-pink-900 hover:bg-pink-800 border-pink-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_bagN ? '' : 'disabled'} onclick="openDollBag(null,true)">全部開啟</button>
+              <button class="btn px-3 py-1 text-xs font-bold ${_bagN ? 'bg-pink-800 hover:bg-pink-700 border-pink-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_bagN ? '' : 'disabled'} onclick="openDollBag(null,false)">\u958b 1 \u500b</button>
+              <button class="btn px-3 py-1 text-xs font-bold ${_bagN ? 'bg-pink-900 hover:bg-pink-800 border-pink-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_bagN ? '' : 'disabled'} onclick="openDollBag(null,true)">\u5168\u90e8\u958b\u555f</button>
             </div>
         </div></div>`;
     
     let _box = player.inv.find(i => i.id === 'doll_box_high'); let _boxN = _box ? (_box.cnt || 1) : 0;
     h += `<div class="px-4 pb-2">
         <div class="flex items-center justify-between bg-slate-900/50 border border-slate-700 rounded px-3 py-2">
-            <span class="text-sm">🎁 高級魔法娃娃的盒子：<span class="${_boxN ? 'text-amber-300' : 'text-slate-500'} font-bold">${_boxN} 個</span></span>
+            <span class="text-sm">\ud83c\udf81 \u9ad8\u7d1a\u9b54\u6cd5\u5a03\u5a03\u7684\u76d2\u5b50\uff1a<span class="${_boxN ? 'text-amber-300' : 'text-slate-500'} font-bold">${_boxN} \u500b</span></span>
             <div class="flex gap-2">
-              <button class="btn px-3 py-1 text-xs font-bold ${_boxN ? 'bg-amber-800 hover:bg-amber-700 border-amber-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_boxN ? '' : 'disabled'} onclick="openDollBox(null,false)">開 1 個</button>
-              <button class="btn px-3 py-1 text-xs font-bold ${_boxN ? 'bg-amber-900 hover:bg-amber-800 border-amber-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_boxN ? '' : 'disabled'} onclick="openDollBox(null,true)">全部開啟</button>
+              <button class="btn px-3 py-1 text-xs font-bold ${_boxN ? 'bg-amber-800 hover:bg-amber-700 border-amber-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_boxN ? '' : 'disabled'} onclick="openDollBox(null,false)">\u958b 1 \u500b</button>
+              <button class="btn px-3 py-1 text-xs font-bold ${_boxN ? 'bg-amber-900 hover:bg-amber-800 border-amber-600' : 'bg-slate-700 border-slate-600 opacity-50 cursor-not-allowed'}" ${_boxN ? '' : 'disabled'} onclick="openDollBox(null,true)">\u5168\u90e8\u958b\u555f</button>
             </div>
         </div></div>`;
     
@@ -689,26 +689,26 @@ function renderCardSynth(div) {
     let _pity = (player.dollPity && player.dollPity[_ft]) || 0;
     let _canSyn = _have >= _cn;
     h += `<div class="px-4 pb-3 pt-2 border-t border-slate-700/60">
-        <div class="text-sm text-slate-300 mb-2">🪆 <b>魔法娃娃合成</b> <span class="text-xs text-slate-400">（放入 2~4 個相同階級→機率得 1 個高一階；失敗退還 1 個。放 4 個失敗累積保底，滿 5 必成）</span></div>
-        <div class="text-xs text-amber-300/90 mb-2">🔒 想保留的娃娃：在背包點該娃娃 →「鎖定」，合成時就<b>不會被消耗</b>；想合成哪些就把其餘鎖定起來即可（同階自動投入未鎖定的）。</div>
+        <div class="text-sm text-slate-300 mb-2">\ud83e\ude86 <b>\u9b54\u6cd5\u5a03\u5a03\u5408\u6210</b> <span class="text-xs text-slate-400">\uff08\u653e\u5165 2~4 \u500b\u76f8\u540c\u968e\u7d1a\u2192\u6a5f\u7387\u5f97 1 \u500b\u9ad8\u4e00\u968e\uff1b\u5931\u6557\u9000\u9084 1 \u500b\u3002\u653e 4 \u500b\u5931\u6557\u7d2f\u7a4d\u4fdd\u5e95\uff0c\u6eff 5 \u5fc5\u6210\uff09</span></div>
+        <div class="text-xs text-amber-300/90 mb-2">\ud83d\udd12 \u60f3\u4fdd\u7559\u7684\u5a03\u5a03\uff1a\u5728\u80cc\u5305\u9ede\u8a72\u5a03\u5a03 \u2192\u300c\u9396\u5b9a\u300d\uff0c\u5408\u6210\u6642\u5c31<b>\u4e0d\u6703\u88ab\u6d88\u8017</b>\uff1b\u60f3\u5408\u6210\u54ea\u4e9b\u5c31\u628a\u5176\u9918\u9396\u5b9a\u8d77\u4f86\u5373\u53ef\uff08\u540c\u968e\u81ea\u52d5\u6295\u5165\u672a\u9396\u5b9a\u7684\uff09\u3002</div>
         <div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm space-y-2">
-            <div>來源階級：<span class="inline-flex gap-1 ml-1">${[1,2,3,4,5].map(t => `<button class="btn px-2 py-0.5 text-xs ${_ft === t ? 'bg-sky-700 border-sky-400' : 'bg-slate-800 border-slate-600'}" onclick="setDollSynthTier(${t})">${t}階</button>`).join('')}</span></div>
-            <div>放入數量：<span class="inline-flex gap-1 ml-1">${[2,3,4].map(n => `<button class="btn px-2 py-0.5 text-xs ${_cn === n ? 'bg-sky-700 border-sky-400' : 'bg-slate-800 border-slate-600'}" onclick="setDollSynthCount(${n})">${n} 個</button>`).join('')}</span></div>
-            <div class="flex justify-between text-xs text-slate-400"><span>第 ${_ft} 階可合成：<span class="${_have >= _cn ? 'text-green-400' : 'text-red-400'} font-bold">${_have}</span> 個<span class="text-slate-500">（未鎖定）</span></span><span>成功率：<span class="text-amber-300 font-bold">${_rate}%</span></span><span>保底：<span class="text-amber-300 font-bold">${_pity}/5</span>${_cn === 4 && _pity >= 5 ? ' <span class="text-green-400 font-bold">必成</span>' : ''}</span></div>
+            <div>\u4f86\u6e90\u968e\u7d1a\uff1a<span class="inline-flex gap-1 ml-1">${[1,2,3,4,5].map(t => `<button class="btn px-2 py-0.5 text-xs ${_ft === t ? 'bg-sky-700 border-sky-400' : 'bg-slate-800 border-slate-600'}" onclick="setDollSynthTier(${t})">${t}\u968e</button>`).join('')}</span></div>
+            <div>\u653e\u5165\u6578\u91cf\uff1a<span class="inline-flex gap-1 ml-1">${[2,3,4].map(n => `<button class="btn px-2 py-0.5 text-xs ${_cn === n ? 'bg-sky-700 border-sky-400' : 'bg-slate-800 border-slate-600'}" onclick="setDollSynthCount(${n})">${n} \u500b</button>`).join('')}</span></div>
+            <div class="flex justify-between text-xs text-slate-400"><span>\u7b2c ${_ft} \u968e\u53ef\u5408\u6210\uff1a<span class="${_have >= _cn ? 'text-green-400' : 'text-red-400'} font-bold">${_have}</span> \u500b<span class="text-slate-500">\uff08\u672a\u9396\u5b9a\uff09</span></span><span>\u6210\u529f\u7387\uff1a<span class="text-amber-300 font-bold">${_rate}%</span></span><span>\u4fdd\u5e95\uff1a<span class="text-amber-300 font-bold">${_pity}/5</span>${_cn === 4 && _pity >= 5 ? ' <span class="text-green-400 font-bold">\u5fc5\u6210</span>' : ''}</span></div>
             <div class="grid grid-cols-2 gap-2">
-                <button class="btn w-full ${_canSyn ? 'bg-purple-800 hover:bg-purple-700 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canSyn ? '' : 'disabled'} onclick="dollSynth(${_ft},${_cn})">合成</button>
-                <button class="btn w-full ${_canSyn ? 'bg-purple-900 hover:bg-purple-800 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canSyn ? '' : 'disabled'} onclick="dollSynthAll(${_ft},${_cn})">全部合成</button>
+                <button class="btn w-full ${_canSyn ? 'bg-purple-800 hover:bg-purple-700 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canSyn ? '' : 'disabled'} onclick="dollSynth(${_ft},${_cn})">\u5408\u6210</button>
+                <button class="btn w-full ${_canSyn ? 'bg-purple-900 hover:bg-purple-800 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canSyn ? '' : 'disabled'} onclick="dollSynthAll(${_ft},${_cn})">\u5168\u90e8\u5408\u6210</button>
             </div>
         </div></div>`;
     
     let _t6 = dollTierCount(6), _canRe = _t6 >= 2;
     h += `<div class="px-4 pb-3 pt-0">
         <div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm space-y-2">
-            <div class="text-sm text-slate-300">🔄 <b>6 階重組</b> <span class="text-xs text-slate-400">（消耗 2 個第 6 階 → <b class="text-rose-300">必得</b> 1 個「與材料不同」的第 6 階；四隻六階娃娃互換用）</span></div>
-            <div class="flex justify-between text-xs text-slate-400"><span>第 6 階可重組：<span class="${_canRe ? 'text-green-400' : 'text-red-400'} font-bold">${_t6}</span> 個<span class="text-slate-500">（未鎖定）</span></span></div>
+            <div class="text-sm text-slate-300">\ud83d\udd04 <b>6 \u968e\u91cd\u7d44</b> <span class="text-xs text-slate-400">\uff08\u6d88\u8017 2 \u500b\u7b2c 6 \u968e \u2192 <b class="text-rose-300">\u5fc5\u5f97</b> 1 \u500b\u300c\u8207\u6750\u6599\u4e0d\u540c\u300d\u7684\u7b2c 6 \u968e\uff1b\u56db\u96bb\u516d\u968e\u5a03\u5a03\u4e92\u63db\u7528\uff09</span></div>
+            <div class="flex justify-between text-xs text-slate-400"><span>\u7b2c 6 \u968e\u53ef\u91cd\u7d44\uff1a<span class="${_canRe ? 'text-green-400' : 'text-red-400'} font-bold">${_t6}</span> \u500b<span class="text-slate-500">\uff08\u672a\u9396\u5b9a\uff09</span></span></div>
             <div class="grid grid-cols-2 gap-2">
-                <button class="btn w-full ${_canRe ? 'bg-rose-800 hover:bg-rose-700 border-rose-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canRe ? '' : 'disabled'} onclick="dollRerollT6()">重組</button>
-                <button class="btn w-full ${_canRe ? 'bg-rose-900 hover:bg-rose-800 border-rose-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canRe ? '' : 'disabled'} onclick="dollRerollT6All()">全部重組</button>
+                <button class="btn w-full ${_canRe ? 'bg-rose-800 hover:bg-rose-700 border-rose-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canRe ? '' : 'disabled'} onclick="dollRerollT6()">\u91cd\u7d44</button>
+                <button class="btn w-full ${_canRe ? 'bg-rose-900 hover:bg-rose-800 border-rose-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'} py-2 text-sm font-bold" ${_canRe ? '' : 'disabled'} onclick="dollRerollT6All()">\u5168\u90e8\u91cd\u7d44</button>
             </div>
         </div></div>`;
     div.innerHTML = h;
@@ -717,7 +717,7 @@ function renderCardSynth(div) {
 
 
 
-const _CARD_ELE = { fire: '火', water: '水', wind: '風', earth: '地', none: '無', holy: '聖', dark: '闇', undead: '不死', light: '光' };
+const _CARD_ELE = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', none: '\u7121', holy: '\u8056', dark: '\u95c7', undead: '\u4e0d\u6b7b', light: '\u5149' };
 let _cardBookOpen = false;
 let _cardBookRegion = CARD_REGIONS[0].key;
 
@@ -767,7 +767,7 @@ function renderCardBook() {
         tabHost.innerHTML = CARD_REGIONS.map(reg => {
             let t = cardRegionTier(reg.key);
             let active = (reg.key === _cardBookRegion);
-            let badge = t > 0 ? `<span class="${CARD_TIERS[t - 1].col}"> ●</span>` : '';
+            let badge = t > 0 ? `<span class="${CARD_TIERS[t - 1].col}"> \u25cf</span>` : '';
             return `<button onclick="cardBookTab('${reg.key}')" class="btn px-3 py-1.5 text-sm font-bold whitespace-nowrap ${active ? 'bg-amber-800 border-amber-500 text-amber-100' : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'}">${reg.name}${badge}</button>`;
         }).join('');
     }
@@ -782,12 +782,12 @@ function renderCardBook() {
     let lab = CARD_STAT_LABEL[reg.stat] || reg.stat;
     let bonusLine = CARD_TIERS.map(x => x.t).map(tt => {    
         let on = rt >= tt;
-        return `<span class="${on ? CARD_TIERS[tt - 1].col + ' font-bold' : 'text-slate-500'}">全${CARD_TIERS[tt - 1].sfx} ${lab}+${reg.vals[tt - 1]}${on ? ' ✓' : ''}</span>`;
+        return `<span class="${on ? CARD_TIERS[tt - 1].col + ' font-bold' : 'text-slate-500'}">\u5168${CARD_TIERS[tt - 1].sfx} ${lab}+${reg.vals[tt - 1]}${on ? ' \u2713' : ''}</span>`;
     }).join('<span class="text-slate-600 mx-1">/</span>');
 
     let head = `<div class="lm-book-heading flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <div class="text-xl font-bold text-amber-200">${reg.name}<span class="text-sm text-slate-400 font-normal ml-2">收集 普${cP} / 銀${cS} / 金${cG}${CARD_TIERS.length > 3 ? ' / 白金' + names.filter(n => cardDexTier(n) >= 4).length + ' / 鑽石' + names.filter(n => cardDexTier(n) >= 5).length : ''}　共 ${total} 種</span></div>
-        <div class="text-sm">完成加成（取最高）：${bonusLine}</div>
+        <div class="text-xl font-bold text-amber-200">${reg.name}<span class="text-sm text-slate-400 font-normal ml-2">\u6536\u96c6 \u666e${cP} / \u9280${cS} / \u91d1${cG}${CARD_TIERS.length > 3 ? ' / \u767d\u91d1' + names.filter(n => cardDexTier(n) >= 4).length + ' / \u947d\u77f3' + names.filter(n => cardDexTier(n) >= 5).length : ''}\u3000\u5171 ${total} \u7a2e</span></div>
+        <div class="text-sm">\u5b8c\u6210\u52a0\u6210\uff08\u53d6\u6700\u9ad8\uff09\uff1a${bonusLine}</div>
     </div>`;
 
     let cards = names.map(nm => {
@@ -797,19 +797,19 @@ function renderCardBook() {
         let silh = tier <= 0 ? ' card-silhouette' : '';
         let nameHtml = tier >= 1
             ? `<div class="text-sm font-bold text-white truncate" title="${nm}">${nm}</div><div class="text-[11px] text-slate-500">Lv ${mob.lv || '?'}</div>`
-            : `<div class="text-sm font-bold text-slate-500">？？？</div>`;
+            : `<div class="text-sm font-bold text-slate-500">\uff1f\uff1f\uff1f</div>`;
         let info2 = '';
         if (tier >= 2) {
-            let ele = _CARD_ELE[mob.e] || mob.e || '無';
-            info2 += `<div class="text-[11px] text-slate-300">HP ${mob.hp != null ? mob.hp : '?'}・屬性 ${ele}</div>`;
+            let ele = _CARD_ELE[mob.e] || mob.e || '\u7121';
+            info2 += `<div class="text-[11px] text-slate-300">HP ${mob.hp != null ? mob.hp : '?'}\u30fb\u5c6c\u6027 ${ele}</div>`;
         }
         if (tier >= 3) {
-            info2 += `<div class="text-[11px] text-slate-300">AC ${mob.ac != null ? mob.ac : '?'}・MR ${mob.mr != null ? mob.mr : '?'}</div>`;
+            info2 += `<div class="text-[11px] text-slate-300">AC ${mob.ac != null ? mob.ac : '?'}\u30fbMR ${mob.mr != null ? mob.mr : '?'}</div>`;
             let maps = (CARD_MOB_MAPS[nm] || []).map(_cardMapName);
             let seen = {}; maps = maps.filter(x => (seen[x] ? false : (seen[x] = true)));
-            let shown = maps.slice(0, 5).join('、') + (maps.length > 5 ? ' …' : '');
-            if (typeof window.__afkDgBossName === 'function' && window.__afkDgBossName(nm)) shown = '副本';   
-            info2 += `<div class="text-[11px] text-slate-400 leading-tight mt-0.5">出沒：${shown || '—'}</div>`;
+            let shown = maps.slice(0, 5).join('\u3001') + (maps.length > 5 ? ' \u2026' : '');
+            if (typeof window.__afkDgBossName === 'function' && window.__afkDgBossName(nm)) shown = '\u526f\u672c';   
+            info2 += `<div class="text-[11px] text-slate-400 leading-tight mt-0.5">\u51fa\u6c92\uff1a${shown || '\u2014'}</div>`;
         }
         let tierBadge = tier > 0 ? `<span class="absolute top-1 right-1 text-[10px] px-1 rounded ${CARD_TIERS[tier - 1].col} bg-black/50 font-bold">${CARD_TIERS[tier - 1].sfx}</span>` : '';
         return `<div class="lm-book-tile relative bg-slate-800/70 border ${tier > 0 ? 'border-slate-600' : 'border-slate-700/60'} rounded-lg p-2 flex flex-col items-center gap-1 w-[136px]">
@@ -819,5 +819,5 @@ function renderCardBook() {
         </div>`;
     }).join('');
 
-    host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cards || '<div class="text-slate-500 p-8">此地區暫無可收集的怪物。</div>'}</div>`;
+    host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cards || '<div class="text-slate-500 p-8">\u6b64\u5730\u5340\u66ab\u7121\u53ef\u6536\u96c6\u7684\u602a\u7269\u3002</div>'}</div>`;
 }

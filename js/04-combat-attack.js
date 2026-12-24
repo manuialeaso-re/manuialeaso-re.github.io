@@ -1,14 +1,14 @@
   window.__afkTakenPatched = true;
 function playerAttack() {
     if(!window.GiranCombat)return giranPlayerImpact();
-    return GiranCombat.strike(player,getTarget(),giranPlayerImpact,'普通攻擊');
+    return GiranCombat.strike(player,getTarget(),giranPlayerImpact,'\u666e\u901a\u653b\u64ca');
 }
 function giranPlayerImpact() {
     let target = getTarget();
     if(!target) return;
     player._faceTgtUid = target.uid;   
     delete player._faceTgt;
-    if (typeof _playerMorphTrigger === 'function') { try { _playerMorphTrigger('attack'); if(!window.GiranCombat?.pinned)window.__dimMapNative?.(player,'普通攻擊',target,'basic'); } catch (e) {} }   
+    if (typeof _playerMorphTrigger === 'function') { try { _playerMorphTrigger('attack'); if(!window.GiranCombat?.pinned)window.__dimMapNative?.(player,'\u666e\u901a\u653b\u64ca',target,'basic'); } catch (e) {} }   
     
     if (player.cls === 'illusion') {
         let _qw = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
@@ -19,7 +19,7 @@ function giranPlayerImpact() {
     let _sureCrit = !!player._darkEvadeCrit;   
     if (_sureHit || _sureCrit) { player._darkEvadeSure = false; player._darkEvadeCrit = false; }
     if (!_sureHit && target.er && roll(1, 100) <= target.er) {
-        logCombat(`<span class="${getMobColor(target.lv)}">${target.n}</span> 成功迴避攻擊。`, 'evade');
+        logCombat(`<span class="${getMobColor(target.lv)}">${target.n}</span> \u6210\u529f\u8ff4\u907f\u653b\u64ca\u3002`, 'evade');
         if (window.AFK_RELIC_WEAPON_BRIDGE) window.AFK_RELIC_WEAPON_BRIDGE.allyMiss(player,target,player.eq.wpn&&DB.items[player.eq.wpn.id]); wandLightArrowProc(target);  
         magicStrikeProc(target);
         weaponSpellProc(target, false);   
@@ -50,7 +50,7 @@ function giranPlayerImpact() {
     if (result.hit) {
         try { playSfx(result.crit ? 'crit' : 'attack'); } catch(e){}   
         
-        if (target.curHp === target.hp && target.beh === '被動' && result.ranged) {
+        if (target.curHp === target.hp && target.beh === '\u88ab\u52d5' && result.ranged) {
             target._delayTicks = 30;
         }
 
@@ -63,7 +63,7 @@ function giranPlayerImpact() {
             
             let diceIkParams = { p: 0.01, tag: null }; 
             
-            if (tryInstakill(target, diceIkParams, "骰子匕首", mapState.targetIdx)) {
+            if (tryInstakill(target, diceIkParams, "\u9ab0\u5b50\u5315\u9996", mapState.targetIdx)) {
                 
                 return;
             }
@@ -76,20 +76,20 @@ function giranPlayerImpact() {
                 if (_pk.healPct) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,Math.max(1, Math.floor(_thp * _pk.healPct)),wpn) : (player.hp = Math.min(player.mhp, player.hp + Math.max(1, Math.floor(_thp * _pk.healPct)))))  ; updateUI(); }   
                 if (_pk.hasteSec) {   
                     player._crushFuryUntil = state.ticks + _pk.hasteSec * 10; calcStats();
-                    logCombat(`<span class="text-orange-300 font-bold">【${wpn.n}】</span>粉碎的快感讓你揮舞得更快了！（攻擊速度 +20%，${_pk.hasteSec} 秒）`, 'player-special');
+                    logCombat(`<span class="text-orange-300 font-bold">\u3010${wpn.n}\u3011</span>\u7c89\u788e\u7684\u5feb\u611f\u8b93\u4f60\u63ee\u821e\u5f97\u66f4\u5feb\u4e86\uff01\uff08\u653b\u64ca\u901f\u5ea6 +20%\uff0c${_pk.hasteSec} \u79d2\uff09`, 'player-special');
                 }
                 return;
             }
         }
         
-        if (player.d.instakillFull && target.curHp === target.hp && tryInstakill(target, { p: player.d.instakillFull, tag: null }, '隱蔽的死亡草葉', mapState.targetIdx)) return;
-        if (wpn && wpn.stoneInstakill && target.st && target.st.stone > 0 && tryInstakill(target, { p: 1, tag: null }, '蛇妖的無慈悲尾刺', mapState.targetIdx)) return;   
+        if (player.d.instakillFull && target.curHp === target.hp && tryInstakill(target, { p: player.d.instakillFull, tag: null }, '\u96b1\u853d\u7684\u6b7b\u4ea1\u8349\u8449', mapState.targetIdx)) return;
+        if (wpn && wpn.stoneInstakill && target.st && target.st.stone > 0 && tryInstakill(target, { p: 1, tag: null }, '\u86c7\u5996\u7684\u7121\u6148\u60b2\u5c3e\u523a', mapState.targetIdx)) return;   
         
         if (wpn && wpn.crushInstakill && result.heavy && (target.lv || 0) < (player.lv || 1) && !target.boss && !target.trollPlayer && (player._scytheIkAt || 0) <= state.ticks) {
             let _ci = wpn.crushInstakill;
             if (tryInstakill(target, { p: 1, tag: null }, wpn.n, mapState.targetIdx)) {
                 player._scytheIkAt = state.ticks + (_ci.cdSec || 3) * 10;
-                if (_ci.healHp) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,_ci.healHp,wpn) : (player.hp = Math.min(player.mhp, player.hp + _ci.healHp)))  ; logCombat(`<span class="text-emerald-300 font-bold">【${wpn.n}】</span>收割的生命回流，恢復 ${_ci.healHp} 點 HP。`, 'heal'); updateUI(); }
+                if (_ci.healHp) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,_ci.healHp,wpn) : (player.hp = Math.min(player.mhp, player.hp + _ci.healHp)))  ; logCombat(`<span class="text-emerald-300 font-bold">\u3010${wpn.n}\u3011</span>\u6536\u5272\u7684\u751f\u547d\u56de\u6d41\uff0c\u6062\u5fa9 ${_ci.healHp} \u9ede HP\u3002`, 'heal'); updateUI(); }
                 return;
             }
         }
@@ -104,13 +104,13 @@ function giranPlayerImpact() {
             let slay = slayRate > 0 && (Math.random() * 100 < slayRate);
             if (insight && slay) {            
                 result.dmg *= 6;
-                killPrefix = '<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef,0 0 12px #a855f7;">【屠殺】你的意識已被戰鬥本能支配！</span> ';
+                killPrefix = '<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef,0 0 12px #a855f7;">\u3010\u5c60\u6bba\u3011\u4f60\u7684\u610f\u8b58\u5df2\u88ab\u6230\u9b25\u672c\u80fd\u652f\u914d\uff01</span> ';
             } else if (insight) {             
                 result.dmg *= 2;
-                killPrefix = '<span class="text-cyan-300 font-bold">【看破】你看穿敵人的破綻！</span> ';
+                killPrefix = '<span class="text-cyan-300 font-bold">\u3010\u770b\u7834\u3011\u4f60\u770b\u7a7f\u6575\u4eba\u7684\u7834\u7dbb\uff01</span> ';
             } else if (slay) {                
                 result.dmg *= 3;
-                killPrefix = '<span class="text-orange-400 font-bold">【殺戮】你戰鬥到渾然忘我！</span> ';
+                killPrefix = '<span class="text-orange-400 font-bold">\u3010\u6bba\u622e\u3011\u4f60\u6230\u9b25\u5230\u6e3e\u7136\u5fd8\u6211\uff01</span> ';
             }
         }
         
@@ -118,7 +118,7 @@ function giranPlayerImpact() {
             let _ir = Math.min(15, 5 + Math.floor(player.lv / 10));
             if (Math.random() * 100 < _ir) {
                 result.dmg *= 2;
-                killPrefix = '<span class="text-cyan-300 font-bold">【看破】你看穿敵人的破綻！</span> ';
+                killPrefix = '<span class="text-cyan-300 font-bold">\u3010\u770b\u7834\u3011\u4f60\u770b\u7a7f\u6575\u4eba\u7684\u7834\u7dbb\uff01</span> ';
             }
         }
         
@@ -126,7 +126,7 @@ function giranPlayerImpact() {
         if (player.buffs && player.buffs.sk_elf_attrfire > 0 && Math.random() < 0.30) result.dmg = Math.floor(result.dmg * 1.5);   
         if (player.buffs && player.buffs.sk_dark_double > 0) {
             let _dt = getWeaponTags(player.eq.wpn ? player.eq.wpn.id : '');
-            if (_dt.includes('雙刀') || _dt.includes('鋼爪')) {
+            if (_dt.includes('\u96d9\u5200') || _dt.includes('\u92fc\u722a')) {
                 let _dch = 10 + (player.lv >= 45 ? Math.floor((player.lv - 45) / 5) : 0);   
                 if (Math.random() * 100 < _dch) result.dmg *= 2;
             }
@@ -152,24 +152,24 @@ function giranPlayerImpact() {
         if (window.__afkRelicDmg) result.dmg = window.__afkRelicDmg(player, target, result.dmg, wpn, result);      
         target.curHp -= (result.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,result.dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(player),packet:result}):result.dmg));    
                
-        if (window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.boneBurst(target,result,wpn)) {} else if (wpn && wpn.bonespike && (target._bonespike || 0) > 0 && target.curHp > 0) {   let _bs = target._bonespike * 20; target._bonespike = 0; target.curHp -= (_bs=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_bs,{nativeRefund:null,kind:'true'}):_bs)); target._spellHurt = true; mobWake(target); logCombat(`<span class="font-bold" style="color:#e5e7eb;text-shadow:0 0 6px #6b7280;">【骨刺爆裂】</span>引爆目標身上的骨刺，額外造成 ${_bs} 點固定傷害。`, 'player-special'); }   
+        if (window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.boneBurst(target,result,wpn)) {} else if (wpn && wpn.bonespike && (target._bonespike || 0) > 0 && target.curHp > 0) {   let _bs = target._bonespike * 20; target._bonespike = 0; target.curHp -= (_bs=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_bs,{nativeRefund:null,kind:'true'}):_bs)); target._spellHurt = true; mobWake(target); logCombat(`<span class="font-bold" style="color:#e5e7eb;text-shadow:0 0 6px #6b7280;">\u3010\u9aa8\u523a\u7206\u88c2\u3011</span>\u5f15\u7206\u76ee\u6a19\u8eab\u4e0a\u7684\u9aa8\u523a\uff0c\u984d\u5916\u9020\u6210 ${_bs} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'player-special'); }   
         reflectWallOnDamage(target, result.dmg, result.ranged ? 'ranged' : 'melee', null);   
         if (player.dead) { player._flameSlashFire = false; return; }   
         if (window.__afkRelicHit) window.__afkRelicHit(player,target,result.dmg,wpn);
-        if (target.curHp > 0 && player._setIron5   && typeof ironGuardTaunt === 'function' && ironGuardTaunt(target, player)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">【鐵衛 5/5】</span>嘲諷 <span class="${getMobColor(target.lv)}">${target.n}</span>！（3 秒）`, 'player-special');
+        if (target.curHp > 0 && player._setIron5   && typeof ironGuardTaunt === 'function' && ironGuardTaunt(target, player)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">\u3010\u9435\u885b 5/5\u3011</span>\u5632\u8af7 <span class="${getMobColor(target.lv)}">${target.n}</span>\uff01\uff083 \u79d2\uff09`, 'player-special');
                                    
                                    
                                    
-        if (target.curHp > 0 && wpn && wpn.hitEchoMagic && Math.random() * 100 < (wpn.hitEchoMagic.rate || 0)) { let _he = wpn.hitEchoMagic; target.curHp -= (result.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,result.dmg,{nativeRefund:'terror',kind:'magic'}):result.dmg)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(target, result.dmg, 'magic'); target.justHit = _he.ele || 'magic'; target._spellHurt = true; mobWake(target); logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #dc2626;">【爆破】</span>烈焰爆開，額外造成 ${result.dmg} 點火屬性魔法傷害。`, 'player-special'); }   
+        if (target.curHp > 0 && wpn && wpn.hitEchoMagic && Math.random() * 100 < (wpn.hitEchoMagic.rate || 0)) { let _he = wpn.hitEchoMagic; target.curHp -= (result.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,result.dmg,{nativeRefund:'terror',kind:'magic'}):result.dmg)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(target, result.dmg, 'magic'); target.justHit = _he.ele || 'magic'; target._spellHurt = true; mobWake(target); logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #dc2626;">\u3010\u7206\u7834\u3011</span>\u70c8\u7130\u7206\u958b\uff0c\u984d\u5916\u9020\u6210 ${result.dmg} \u9ede\u706b\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'player-special'); }   
         if (target.curHp > 0) consumeStrawCurse(target);   
         if (result.dmg > 0) { try { playMobHurt(target); } catch(e){} }   
         if (player._setDragonblood2 && result.dmg > 0) player.hp = Math.min(player.mhp, player.hp + Math.max(1, Math.floor(result.dmg * (player.hp < player.mhp * 0.5 ? 0.05 : 0.01))));   
         if (wpn && wpn.vampPct && result.dmg > 0) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,Math.floor(result.dmg * wpn.vampPct),wpn) : (player.hp = Math.min(player.mhp, player.hp + Math.floor(result.dmg * wpn.vampPct))))  ;   
-        if (wpn && wpn.procHealFlat && result.dmg > 0 && Math.random() * 100 < wpn.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,wpn.procHealFlat.hp,wpn) : (player.hp = Math.min(player.mhp, player.hp + wpn.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">【${wpn.n}】</span>恢復了 ${wpn.procHealFlat.hp} 點 HP。`, 'heal'); }   
+        if (wpn && wpn.procHealFlat && result.dmg > 0 && Math.random() * 100 < wpn.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,wpn.procHealFlat.hp,wpn) : (player.hp = Math.min(player.mhp, player.hp + wpn.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">\u3010${wpn.n}\u3011</span>\u6062\u5fa9\u4e86 ${wpn.procHealFlat.hp} \u9ede HP\u3002`, 'heal'); }   
         if (wpn && wpn.procBurn && target.curHp > 0 && (wpn.procBurn.magicHit ? abnormalMagicHit(target) : (!wpn.procBurn.rate || Math.random() * 100 < wpn.procBurn.rate))) target._burnDot = { left: (wpn.procBurn.dur || 6) * 10, dmg: wpn.procBurn.dmg || 10, tick: (wpn.procBurn.tick || 1) * 10 };   
         if (wpn && wpn.procPoisonPct && target.curHp > 0 && result.dmg > 0 && (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(target))) {   if (!target.st) target.st = newMobStatus(); let _ppd = Math.max(1, Math.floor(result.dmg * (wpn.procPoisonPct.pct || 50) / 100)); target.st.poison = (wpn.procPoisonPct.dur || 6) * 10; target.st.poisonTick = 10; target.st.poisonStacks = 1; target.st.poisonUnit = _ppd; target.st.poisonDmg = _ppd; target.st.poisonSrc = 'player'; }   
-        if (wpn && wpn.windbladeProc && target.curHp > 0 && Math.random() * 100 < wpn.windbladeProc) { target.bleeds = target.bleeds || []; target._bleedCap = Math.max(target._bleedCap || 0, 5); while (target.bleeds.length >= target._bleedCap) target.bleeds.shift(); target.bleeds.push({ dmg: 10, ticksLeft: 60 }); target._bleedSrc = 'player'; logCombat(`<span class="font-bold text-emerald-300">【風刃】</span>疾風割裂目標，陷入出血（每秒 10 點·6 秒）。`, 'player-special'); }   
-        if (wpn && wpn.hardskinFireProc && target.curHp > 0 && _mainHardSkin > 0) { let _hf = Math.max(1, Math.floor(Math.max(1, target.curHp * 0.01) * elementCounterMult('fire', target.e))); if (target.boss) _hf = Math.min(_hf, Math.max(1, Math.floor(Number(result.dmg) || 0)));     target.curHp -= (_hf=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_hf,{nativeRefund:'terror',kind:'magic'}):_hf)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(target, _hf, 'magic'); target.justHit = 'fire'; target._spellHurt = true; logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #dc2626;">【業火】</span>業火灼穿硬皮，額外造成 ${_hf} 點火屬性魔法傷害。`, 'player-special'); if (target.curHp <= 0) { let _hfIdx = mapState.mobs.findIndex(x => x && x.uid === target.uid); if (_hfIdx !== -1) killMob(_hfIdx); } }   
+        if (wpn && wpn.windbladeProc && target.curHp > 0 && Math.random() * 100 < wpn.windbladeProc) { target.bleeds = target.bleeds || []; target._bleedCap = Math.max(target._bleedCap || 0, 5); while (target.bleeds.length >= target._bleedCap) target.bleeds.shift(); target.bleeds.push({ dmg: 10, ticksLeft: 60 }); target._bleedSrc = 'player'; logCombat(`<span class="font-bold text-emerald-300">\u3010\u98a8\u5203\u3011</span>\u75be\u98a8\u5272\u88c2\u76ee\u6a19\uff0c\u9677\u5165\u51fa\u8840\uff08\u6bcf\u79d2 10 \u9ede·6 \u79d2\uff09\u3002`, 'player-special'); }   
+        if (wpn && wpn.hardskinFireProc && target.curHp > 0 && _mainHardSkin > 0) { let _hf = Math.max(1, Math.floor(Math.max(1, target.curHp * 0.01) * elementCounterMult('fire', target.e))); if (target.boss) _hf = Math.min(_hf, Math.max(1, Math.floor(Number(result.dmg) || 0)));     target.curHp -= (_hf=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_hf,{nativeRefund:'terror',kind:'magic'}):_hf)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(target, _hf, 'magic'); target.justHit = 'fire'; target._spellHurt = true; logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #dc2626;">\u3010\u696d\u706b\u3011</span>\u696d\u706b\u707c\u7a7f\u786c\u76ae\uff0c\u984d\u5916\u9020\u6210 ${_hf} \u9ede\u706b\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'player-special'); if (target.curHp <= 0) { let _hfIdx = mapState.mobs.findIndex(x => x && x.uid === target.uid); if (_hfIdx !== -1) killMob(_hfIdx); } }   
         if (wpn && wpn.hpOnHit && result.dmg > 0) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,wpn.hpOnHit,wpn) : (player.hp = Math.min(player.mhp, player.hp + wpn.hpOnHit)))  ;   
         
         if (player.buffs && player.buffs.sk_dark_poison > 0 && target.curHp > 0 && Math.random() < (hasMastery('d_poison') ? 1 : 0.5) && (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(target))) {  
@@ -185,7 +185,7 @@ function giranPlayerImpact() {
             }
         }
         target.justHit = getWpnEle(player.eq.wpn, wpn);
-        if (player._flameSlashFire) { target.justHit = 'fire'; player._flameSlashFire = false; logCombat('<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">【燃燒擊砍】</span>烈焰隨刃迸發！', 'player'); }   
+        if (player._flameSlashFire) { target.justHit = 'fire'; player._flameSlashFire = false; logCombat('<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">\u3010\u71c3\u71d2\u64ca\u780d\u3011</span>\u70c8\u7130\u96a8\u5203\u8ff8\u767c\uff01', 'player'); }   
         if (player._setWhiteBird5 && target.curHp > 0) { if (!target.st) target.st = newMobStatus(); target.st.fragile = 30; }   
         if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, target, result.dmg);
         if (wpn && wpn.onHitEleVuln === 'fire' && target.curHp > 0) target._fireVulnUntil = state.ticks + 30;   
@@ -216,14 +216,14 @@ function giranPlayerImpact() {
                     if (arrowData) _exDice = (exT.s === 'L') ? (wpn.dmgL + arrowData.dmgL) : (wpn.dmgS + arrowData.dmgS);
                     if (!getPhysicalDmg(_exDice, exT, wpn, arrowData, false, false, false, false, null, false, true).hit) {
                         if (typeof vfxMiss === 'function') vfxMiss(exT);
-                        logCombat(`【穿透】對 <span class="${getMobColor(exT.lv)}">${exT.n}</span> 的攻擊未命中。`, 'miss');
+                        logCombat(`\u3010\u7a7f\u900f\u3011\u5c0d <span class="${getMobColor(exT.lv)}">${exT.n}</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss');
                         return;
                     }
                     let _cardPierce=_pierceDmg; if (window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.enabled()) window.AFK_RELIC_WEAPON_BRIDGE.pierceHit(exT,_pierceDmg,wpn,result); else { _cardPierce=window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,exT,_pierceDmg,{nativeRefund:null,kind:window.AFK_CARD_COMBAT.physicalKind(player),inherited:!!result.cardFirstApplied&&!wpn.pierceSubMult}):_pierceDmg; exT.curHp -= _cardPierce; }    
                     if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, exT, _cardPierce)  ;
                     exT.justHit = getWpnEle(player.eq.wpn, wpn);
                     mobWake(exT);
-                    logCombat(`【穿透】順勢命中 <span class="${getMobColor(exT.lv)}">${exT.n}</span>，造成 ${_cardPierce} 點傷害。`, 'player');  
+                    logCombat(`\u3010\u7a7f\u900f\u3011\u9806\u52e2\u547d\u4e2d <span class="${getMobColor(exT.lv)}">${exT.n}</span>\uff0c\u9020\u6210 ${_cardPierce} \u9ede\u50b7\u5bb3\u3002`, 'player');  
                     if (exT.curHp <= 0) killMob(exIdx);
                 });
             }
@@ -231,11 +231,11 @@ function giranPlayerImpact() {
 		
         let tag = 'player';
         let ext = '';
-        if(result.heavy && result.crit) { tag = 'player-crit'; ext = ' (會心一擊!)'; }
-        else if(result.crit) { tag = 'player-crit'; ext = ' (爆擊!)'; }
-        else if(result.heavy) { tag = 'player-heavy'; ext = result.crush ? ' (粉碎!)' : ' (重擊!)'; }
-        else if(result.graze) { tag = 'player-graze'; ext = ' (擦傷!)'; }
-        if(result.dualx2) ext += ' (雙刃×2!)';   
+        if(result.heavy && result.crit) { tag = 'player-crit'; ext = ' (\u6703\u5fc3\u4e00\u64ca!)'; }
+        else if(result.crit) { tag = 'player-crit'; ext = ' (\u7206\u64ca!)'; }
+        else if(result.heavy) { tag = 'player-heavy'; ext = result.crush ? ' (\u7c89\u788e!)' : ' (\u91cd\u64ca!)'; }
+        else if(result.graze) { tag = 'player-graze'; ext = ' (\u64e6\u50b7!)'; }
+        if(result.dualx2) ext += ' (\u96d9\u5203×2!)';   
 
         
         let _cleaveProc = false;
@@ -246,19 +246,19 @@ function giranPlayerImpact() {
         }
 
         
-        logCombat(`${killPrefix}命中 <span class="${getMobColor(target.lv)}">${target.n}</span>，造成 ${result.dmg} 點傷害。${ext}`, tag);
-        if(_cleaveProc) logCombat('<span class="text-teal-300 font-bold">流暢的手感，讓你更快砍出下一刀</span>', 'player');
+        logCombat(`${killPrefix}\u547d\u4e2d <span class="${getMobColor(target.lv)}">${target.n}</span>\uff0c\u9020\u6210 ${result.dmg} \u9ede\u50b7\u5bb3\u3002${ext}`, tag);
+        if(_cleaveProc) logCombat('<span class="text-teal-300 font-bold">\u6d41\u66a2\u7684\u624b\u611f\uff0c\u8b93\u4f60\u66f4\u5feb\u780d\u51fa\u4e0b\u4e00\u5200</span>', 'player');
         
         
         let _bleedWpnId = player.eq.wpn ? player.eq.wpn.id : '';
-        let _canBleed = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.ownsBleed(_bleedWpnId) ? false : weaponHasBleed(_bleedWpnId)) || (hasMastery('d_bleed') && getWeaponTags(_bleedWpnId).includes('雙刀'));
+        let _canBleed = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.ownsBleed(_bleedWpnId) ? false : weaponHasBleed(_bleedWpnId)) || (hasMastery('d_bleed') && getWeaponTags(_bleedWpnId).includes('\u96d9\u5200'));
         let _bleedChance = _canBleed ? (((DB.items[_bleedWpnId] || {}).relicPlus >= 10) ? 1 : ((player.d.str || 0) / 60)) : 0;    
         if (player.eq.wpn && target.curHp > 0 && !player.classicMode && Math.random() < _bleedChance) {   
             applyBleed(target, result.dmg * (20 + ((DB.items[_bleedWpnId] || {}).relicBleedBonus || 0)) / 20, ((DB.items[_bleedWpnId] || {}).relicPlus >= 10) ? 20 : (hasMastery('d_bleed') ? 10 : 5), hasMastery('d_bleed'));       
         }
         if (player.buffs.sk_warrior_throwaxe > 0 && !result.ranged && target.curHp > 0) { applyBleed(target, result.dmg, 5, hasMastery('k_dualaxe')); try { _vfxProjectile(_vfxSlotRect(target.uid), 'axe'); } catch(e){} }   
         
-        let _isBlunt1h = !player.classicMode && !!(player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('單手鈍器'));   
+        let _isBlunt1h = !player.classicMode && !!(player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('\u55ae\u624b\u920d\u5668'));   
         if (player.eq.wpn && target.curHp > 0 && _isBlunt1h) {
             target._bluntShow = state.ticks + 30;   
             if (!target._bluntDelayed) {
@@ -276,25 +276,25 @@ function giranPlayerImpact() {
         
         if (wpn && wpn.onHitCastSkill && target.curHp > 0 && state.ticks >= (player._onHitCastCd || 0)) { player._onHitCastCd = state.ticks + ((wpn.onHitCastSkill.cdSec || 5) * 10); procFreeMagicSkill(target, wpn.onHitCastSkill.skId, capWpnEn((player.eq.wpn && player.eq.wpn.en) || 0), false, wpn); }
         
-        if (target.curHp > 0 && wpn && wpn.onHitEleDmg && (!wpn.onHitEleDmg.rate || Math.random() * 100 < wpn.onHitEleDmg.rate)) { let _oh = wpn.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(player,target,_oh.dmg,_oh.ele,wpn)))target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_oh.dmg,{nativeRefund:null,kind:'magic'}):_oh.dmg);   target.justHit = _oh.ele; mobWake(target); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">附加 ${_oh.dmg} 點${RELIC_ELE_LABEL[_oh.ele] || ''}屬性傷害。</span>`, 'player-special'); }   
+        if (target.curHp > 0 && wpn && wpn.onHitEleDmg && (!wpn.onHitEleDmg.rate || Math.random() * 100 < wpn.onHitEleDmg.rate)) { let _oh = wpn.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(player,target,_oh.dmg,_oh.ele,wpn)))target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_oh.dmg,{nativeRefund:null,kind:'magic'}):_oh.dmg);   target.justHit = _oh.ele; mobWake(target); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">\u9644\u52a0 ${_oh.dmg} \u9ede${RELIC_ELE_LABEL[_oh.ele] || ''}\u5c6c\u6027\u50b7\u5bb3\u3002</span>`, 'player-special'); }   
         
-        if (target.curHp > 0 && wpn && wpn.frozenBonusDmg && target.st && target.st.freeze > 0) { target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,wpn.frozenBonusDmg,{nativeRefund:null,kind:'true'}):wpn.frozenBonusDmg); target.justHit = 'water'; mobWake(target); logCombat(`<span class="font-bold text-sky-300">【${wpn.n}】</span>寒氣共鳴，對冰凍目標追加 ${wpn.frozenBonusDmg} 點傷害。`, 'player-special'); }
+        if (target.curHp > 0 && wpn && wpn.frozenBonusDmg && target.st && target.st.freeze > 0) { target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,wpn.frozenBonusDmg,{nativeRefund:null,kind:'true'}):wpn.frozenBonusDmg); target.justHit = 'water'; mobWake(target); logCombat(`<span class="font-bold text-sky-300">\u3010${wpn.n}\u3011</span>\u5bd2\u6c23\u5171\u9cf4\uff0c\u5c0d\u51b0\u51cd\u76ee\u6a19\u8ffd\u52a0 ${wpn.frozenBonusDmg} \u9ede\u50b7\u5bb3\u3002`, 'player-special'); }
         
-        if (target.curHp > 0) { let _whb = _relicWeakHitBonus(player); if (_whb > 0) { let _we = getWpnEle(player.eq.wpn, wpn); if (_we && _we !== 'none' && wpnEleMult(elementCounterMult(_we, target.e), player, player.eq.wpn, target.e) > 1)   { target.curHp -= (_whb=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_whb,{nativeRefund:null,kind:'true'}):_whb)); target.justHit = _we; mobWake(target); logCombat(`<span class="font-bold text-amber-300">【弱點洞察】</span>擊中屬性弱點，額外造成 ${_whb} 點傷害。`, 'player-special'); } } }
+        if (target.curHp > 0) { let _whb = _relicWeakHitBonus(player); if (_whb > 0) { let _we = getWpnEle(player.eq.wpn, wpn); if (_we && _we !== 'none' && wpnEleMult(elementCounterMult(_we, target.e), player, player.eq.wpn, target.e) > 1)   { target.curHp -= (_whb=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_whb,{nativeRefund:null,kind:'true'}):_whb)); target.justHit = _we; mobWake(target); logCombat(`<span class="font-bold text-amber-300">\u3010\u5f31\u9ede\u6d1e\u5bdf\u3011</span>\u64ca\u4e2d\u5c6c\u6027\u5f31\u9ede\uff0c\u984d\u5916\u9020\u6210 ${_whb} \u9ede\u50b7\u5bb3\u3002`, 'player-special'); } } }
         
-        if (target.curHp > 0 && arrowData && arrowData.onHitEleDmg && (!arrowData.onHitEleDmg.rate || Math.random() * 100 < arrowData.onHitEleDmg.rate)) { let _ah = arrowData.onHitEleDmg; target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_ah.dmg,{nativeRefund:null,kind:'magic'}):_ah.dmg); target.justHit = _ah.ele; mobWake(target); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_ah.ele] || '#e2e8f0'};">【${arrowData.n}】</span>火藥炸裂，追加 ${_ah.dmg} 點${RELIC_ELE_LABEL[_ah.ele] || ''}屬性傷害。`, 'player-special'); }
+        if (target.curHp > 0 && arrowData && arrowData.onHitEleDmg && (!arrowData.onHitEleDmg.rate || Math.random() * 100 < arrowData.onHitEleDmg.rate)) { let _ah = arrowData.onHitEleDmg; target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_ah.dmg,{nativeRefund:null,kind:'magic'}):_ah.dmg); target.justHit = _ah.ele; mobWake(target); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_ah.ele] || '#e2e8f0'};">\u3010${arrowData.n}\u3011</span>\u706b\u85e5\u70b8\u88c2\uff0c\u8ffd\u52a0 ${_ah.dmg} \u9ede${RELIC_ELE_LABEL[_ah.ele] || ''}\u5c6c\u6027\u50b7\u5bb3\u3002`, 'player-special'); }
         
         if (target.curHp > 0 && wpn && wpn.traumaProc && Math.random() * 100 < wpn.traumaProc.pct) {
             let _tp = wpn.traumaProc, _cur = (target._trauma && target._trauma.until > state.ticks) ? target._trauma.s : 0;
             target._trauma = { s: Math.min(_tp.maxStacks || 2, _cur + 1), dmg: _tp.dmg || 5, until: state.ticks + (_tp.dur || 6) * 10 };
-            logCombat(`<span class="font-bold" style="color:#f87171;">【${wpn.n}】</span><span class="${getMobColor(target.lv)}">${target.n}</span> 陷入創傷！（受物理傷害 +${(_tp.dmg || 5) * target._trauma.s}·${_tp.dur || 6} 秒·${target._trauma.s} 層）`, 'player-special');
+            logCombat(`<span class="font-bold" style="color:#f87171;">\u3010${wpn.n}\u3011</span><span class="${getMobColor(target.lv)}">${target.n}</span> \u9677\u5165\u5275\u50b7\uff01\uff08\u53d7\u7269\u7406\u50b7\u5bb3 +${(_tp.dmg || 5) * target._trauma.s}·${_tp.dur || 6} \u79d2·${target._trauma.s} \u5c64\uff09`, 'player-special');
         }
         if (target.curHp > 0 && typeof relicCharmOnHit === 'function' && relicCharmOnHit(target)) return;
         if (target.curHp <= 0) killMob(mapState.targetIdx);
         else renderMobs();
     } else {
         if (typeof vfxMiss === 'function') vfxMiss(target);
-        logCombat(`對 <span class="${getMobColor(target.lv)}">${target.n}</span> 的攻擊未命中。`, 'miss');
+        logCombat(`\u5c0d <span class="${getMobColor(target.lv)}">${target.n}</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss');
     }
 
     
@@ -341,7 +341,7 @@ function dragonStrikeProc() {
     if (Math.random() * 100 >= wpn.dragonStrike) return;
     let targets = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead);
     if (!targets.length) return;
-    logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">【龍的一擊】</span>劍中的龍魂咆哮，衝擊貫穿了所有敵人！`, 'player-special');
+    logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">\u3010\u9f8d\u7684\u4e00\u64ca\u3011</span>\u528d\u4e2d\u7684\u9f8d\u9b42\u5486\u54ee\uff0c\u885d\u64ca\u8cab\u7a7f\u4e86\u6240\u6709\u6575\u4eba\uff01`, 'player-special');
     targets.forEach(m => {
         if (!m || m.curHp <= 0 || m._dead) return;
         let dmg = roll(3, Math.max(1, Math.floor(player.d.str || 1))) + 30;
@@ -354,7 +354,7 @@ function dragonStrikeProc() {
         m.justHit = true;
         window.__dmgDot&&window.__dmgDot(m,'true',dmg);    
         mobWake(m);
-        logCombat(`龍之衝擊命中 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${dmg} 點固定傷害。`, 'player');
+        logCombat(`\u9f8d\u4e4b\u885d\u64ca\u547d\u4e2d <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'player');
         if (m.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (ri !== -1) killMob(ri); }
     });
     renderMobs();
@@ -370,11 +370,11 @@ function dragonSlayStrikeProc() {
     let targets = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead);
     if (!targets.length) return;
     let statSum = Math.max(1, Math.floor((player.d.str || 0) + (player.d.dex || 0) + (player.d.con || 0)));
-    logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 8px #d97706;">【滅龍的一擊】</span>甦醒的龍魂發出咆哮，斬擊撕裂了戰場！`, 'player-special');
+    logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 8px #d97706;">\u3010\u6ec5\u9f8d\u7684\u4e00\u64ca\u3011</span>\u7526\u9192\u7684\u9f8d\u9b42\u767c\u51fa\u5486\u54ee\uff0c\u65ac\u64ca\u6495\u88c2\u4e86\u6230\u5834\uff01`, 'player-special');
     targets.forEach(m => {
         if (!m || m.curHp <= 0 || m._dead) return;
         let dmg = roll(cfg.dice || 5, statSum) + (cfg.flat || 60);
-        let _isDragon = (m.race || '') === '龍';
+        let _isDragon = (m.race || '') === '\u9f8d';
         if (_isDragon) dmg *= (cfg.dragonMult || 3);
         dmg = Math.max(1, Math.floor(dmg * fragileMult(m)));   
         dmg = Math.max(1, Math.floor(dmg * rlFuryMult()));   
@@ -384,7 +384,7 @@ function dragonSlayStrikeProc() {
         m.justHit = true;
         window.__dmgDot&&window.__dmgDot(m,'true',dmg);    
         mobWake(m);
-        logCombat(`滅龍斬擊命中 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${dmg} 點固定傷害${_isDragon ? '（屠龍 ×3!）' : ''}。`, 'player');
+        logCombat(`\u6ec5\u9f8d\u65ac\u64ca\u547d\u4e2d <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u56fa\u5b9a\u50b7\u5bb3${_isDragon ? '\uff08\u5c60\u9f8d ×3!\uff09' : ''}\u3002`, 'player');
         if (m.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (ri !== -1) killMob(ri); }
     });
     renderMobs();
@@ -398,7 +398,7 @@ function grantCritFuryHaste(p, wpn) {
     if (!wpn || !wpn.critFuryHaste) return;
     let _was = (p._fangFuryUntil || 0) > state.ticks;
     p._fangFuryUntil = state.ticks + critFuryDurationTicks(wpn.critFuryHaste.sec);
-    if (!_was) { calcStats(); logCombat(`<span class="font-bold" style="color:#c4b5fd;">【${wpn.n}】</span>嗜血的鋸齒興奮顫動，攻擊速度 +${wpn.critFuryHaste.pct || 30}%（${wpn.critFuryHaste.sec || 5} 秒）！`, 'player-special'); }
+    if (!_was) { calcStats(); logCombat(`<span class="font-bold" style="color:#c4b5fd;">\u3010${wpn.n}\u3011</span>\u55dc\u8840\u7684\u92f8\u9f52\u8208\u596e\u986b\u52d5\uff0c\u653b\u64ca\u901f\u5ea6 +${wpn.critFuryHaste.pct || 30}%\uff08${wpn.critFuryHaste.sec || 5} \u79d2\uff09\uff01`, 'player-special'); }
 }
 
 
@@ -428,11 +428,11 @@ function stormBuffTick(sk, noMageBonus) {
         let d = Math.floor(core * mrFactor);
         d = Math.max(1, Math.floor(Math.max(1, d) * elementCounterMult(sk.ele, t.e)));   
         d = Math.floor(d * mageDmgMult);
-        if (sk.n === '火牢' && player.eq && player.eq.armor && (DB.items[player.eq.armor.id] || {}).firePrisonMult) d = d * DB.items[player.eq.armor.id].firePrisonMult;   
+        if (sk.n === '\u706b\u7262' && player.eq && player.eq.armor && (DB.items[player.eq.armor.id] || {}).firePrisonMult) d = d * DB.items[player.eq.armor.id].firePrisonMult;   
         d = Math.max(1, Math.floor(d * rlFuryMult()));   
         d = Math.max(1, Math.floor(d * fragileMult(t) * wpnEnFinalMult(player.eq && player.eq.wpn)));    
         d = illusionMagicDmg(d, true, _illusionIdx === 0); t.curHp -= (d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,t,d,{kind:'dot'}):d));   t.justHit = (sk.ele && sk.ele !== 'none') ? sk.ele : 'magic'; if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, t, d); mobWake(t);   
-        dmgLog.push(`<span class="${getMobColor(t.lv)}">${t.n}</span> ${d}${isCrit ? '(爆)' : ''}`);
+        dmgLog.push(`<span class="${getMobColor(t.lv)}">${t.n}</span> ${d}${isCrit ? '(\u7206)' : ''}`);
         if (t.curHp <= 0) {
             let ri = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (ri !== -1) killMob(ri);
         } else if (canFreeze && !(t.boss && BOSS_IMMUNE.includes('freeze')) && abnormalMagicHit(t, 20, sk.freezeHitOff)) {   
@@ -441,14 +441,14 @@ function stormBuffTick(sk, noMageBonus) {
             frozeLog.push(`<span class="${getMobColor(t.lv)}">${t.n}</span>`);
         }
     });
-    if (dmgLog.length) logCombat(`<span class="font-bold" style="color:${glow};">【${sk.n}】</span>${dmgLog.join('、')}`, 'dot');   
-    if (frozeLog.length) logCombat(`<span class="text-sky-300 font-bold">${sk.n}</span> 冰凍了 ${frozeLog.join('、')}！`, 'magic');
+    if (dmgLog.length) logCombat(`<span class="font-bold" style="color:${glow};">\u3010${sk.n}\u3011</span>${dmgLog.join('\u3001')}`, 'dot');   
+    if (frozeLog.length) logCombat(`<span class="text-sky-300 font-bold">${sk.n}</span> \u51b0\u51cd\u4e86 ${frozeLog.join('\u3001')}\uff01`, 'magic');
     if (!state.ff) renderMobs();
 }
 
 
 
-const ELE_CN = { fire: '火', water: '水', wind: '風', earth: '地', none: '無' };
+const ELE_CN = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', none: '\u7121' };
 
 function applyWeaponProcPoison(target, pp, finalMult, src) {
     if (!pp) return;
@@ -480,7 +480,7 @@ function applyWeaponBurstPoison(target, cfg, en, finalMult, src) {
     let _bd = Math.max(1, Math.floor(100 * (finalMult || 1)));   
     t._burstPoison = { dmg: _bd, left: 50, src: src || 'player' };   
     mobWake(t);
-    logCombat(`<span class="font-bold" style="color:#a3e635;text-shadow:0 0 6px #65a30d;">【猛爆劇毒】</span><span class="${getMobColor(t.lv)}">${t.n}</span> 陷入猛爆劇毒（每秒 ${_bd} 真傷，5 秒）。`, 'player');
+    logCombat(`<span class="font-bold" style="color:#a3e635;text-shadow:0 0 6px #65a30d;">\u3010\u731b\u7206\u5287\u6bd2\u3011</span><span class="${getMobColor(t.lv)}">${t.n}</span> \u9677\u5165\u731b\u7206\u5287\u6bd2\uff08\u6bcf\u79d2 ${_bd} \u771f\u50b7\uff0c5 \u79d2\uff09\u3002`, 'player');
 }
 
 let _FIRE_PROC_POOL = null;
@@ -500,7 +500,7 @@ function applyAttrMagicBuff(owner, skId, sourceLabel) {
     else if (otherId) owner.buffs[otherId] = 0;
     owner.buffs[skId] = sk.dur || 1;
     if (owner === player && changed && typeof calcStats === 'function') calcStats();
-    if (changed) logCombat(`<span class="font-bold text-yellow-300">【${sourceLabel}·${sk.n}】</span>武器魔法發動。`, 'player-special');
+    if (changed) logCombat(`<span class="font-bold text-yellow-300">\u3010${sourceLabel}·${sk.n}\u3011</span>\u6b66\u5668\u9b54\u6cd5\u767c\u52d5\u3002`, 'player-special');
 }
 function playerAttrMagicProc(target, inst, wpn) {
     let proc = (typeof getAttrMagicProc === 'function') ? getAttrMagicProc(inst) : null;
@@ -565,9 +565,9 @@ function offhandDmgMods(def, target, dmg) {
 
 function offhandAfterHit(inst, def, target, dmg) {
     if (!def) return;
-    if (def.procHealFlat && dmg > 0 && Math.random() * 100 < def.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,def.procHealFlat.hp,def) : (player.hp = Math.min(player.mhp, player.hp + def.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">【${def.n}】</span>恢復了 ${def.procHealFlat.hp} 點 HP。`, 'heal'); }   
+    if (def.procHealFlat && dmg > 0 && Math.random() * 100 < def.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,def.procHealFlat.hp,def) : (player.hp = Math.min(player.mhp, player.hp + def.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">\u3010${def.n}\u3011</span>\u6062\u5fa9\u4e86 ${def.procHealFlat.hp} \u9ede HP\u3002`, 'heal'); }   
     if (def.procBurn && target.curHp > 0 && (def.procBurn.magicHit ? abnormalMagicHit(target) : (!def.procBurn.rate || Math.random() * 100 < def.procBurn.rate))) target._burnDot = { left: (def.procBurn.dur || 6) * 10, dmg: def.procBurn.dmg || 10, tick: (def.procBurn.tick || 1) * 10 };   
-    if (target.curHp > 0 && def.onHitEleDmg && (!def.onHitEleDmg.rate || Math.random() * 100 < def.onHitEleDmg.rate)) { let _oh = def.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(player,target,_oh.dmg,_oh.ele,def)))target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_oh.dmg,{kind:'magic'}):_oh.dmg);     target.justHit = _oh.ele; mobWake(target); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">附加 ${_oh.dmg} 點${RELIC_ELE_LABEL[_oh.ele] || ''}屬性傷害。</span>`, 'player-special'); }   
+    if (target.curHp > 0 && def.onHitEleDmg && (!def.onHitEleDmg.rate || Math.random() * 100 < def.onHitEleDmg.rate)) { let _oh = def.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(player,target,_oh.dmg,_oh.ele,def)))target.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_oh.dmg,{kind:'magic'}):_oh.dmg);     target.justHit = _oh.ele; mobWake(target); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">\u9644\u52a0 ${_oh.dmg} \u9ede${RELIC_ELE_LABEL[_oh.ele] || ''}\u5c6c\u6027\u50b7\u5bb3\u3002</span>`, 'player-special'); }   
 }
 
 
@@ -581,7 +581,7 @@ function weaponSpellProc(target, attackHit, instOverride) {
             if (_dl.procBonusDmg && target && target.curHp > 0 && Math.random() * 100 < _dl.procBonusDmg.rate) {
                 let _add = _dl.procBonusDmg.dmg;
                 target.curHp -= (_add=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,_add,{kind:'true'}):_add));   target.justHit = target.justHit || 'phys'; mobWake(target);
-                logCombat(`<span class="font-bold text-amber-300">【${_dl.n}】</span>額外造成 ${_add} 點傷害。`, 'player-special');
+                logCombat(`<span class="font-bold text-amber-300">\u3010${_dl.n}\u3011</span>\u984d\u5916\u9020\u6210 ${_add} \u9ede\u50b7\u5bb3\u3002`, 'player-special');
                 let _ri = mapState.mobs.findIndex(m => m && m.uid === target.uid);
                 if (target.curHp <= 0) { if (_ri !== -1) killMob(_ri); } else if (!state.ff) renderMobs();
             }
@@ -614,7 +614,7 @@ function weaponSpellProc(target, attackHit, instOverride) {
                 let _a = (typeof _supHp === 'function') ? _supHp(c) : (c === player ? player.hp : (c.curHp != null ? c.curHp : c.hp));
                 _ht += Math.max(0, _a - _b); _hn++;
             });
-            logCombat(`<span class="font-bold text-emerald-300">【${wpn.n}】</span>錫杖鳴響，觸發 ${_hs.n}！治癒全隊 ${_hn} 名成員，共恢復 ${_ht} 點 HP。`, 'heal');
+            logCombat(`<span class="font-bold text-emerald-300">\u3010${wpn.n}\u3011</span>\u932b\u6756\u9cf4\u97ff\uff0c\u89f8\u767c ${_hs.n}\uff01\u6cbb\u7652\u5168\u968a ${_hn} \u540d\u6210\u54e1\uff0c\u5171\u6062\u5fa9 ${_ht} \u9ede HP\u3002`, 'heal');
             updateUI();
         }
     }
@@ -633,8 +633,8 @@ function weaponSpellProc(target, attackHit, instOverride) {
                 _dd = Math.max(1, Math.floor(_dd * elementCounterMult(pt[2] || 'none', _dt.e)));
                 _tot += _dd;
             });
-            _tot = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? illusionMagicDmg(_tot, true) : _tot;     _dt.curHp -= (_tot=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,_dt,_tot,{kind:'magic'}):_tot)); _dt.justHit = 'fire'; mobWake(_dt); if (typeof playSpellFx === 'function') { try { playSpellFx(_pd.skn || '熾焰地裂術', _dt); } catch (e) {} }   
-            logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">【${_pd.skn}】</span>地火同崩，對 <span class="${getMobColor(_dt.lv)}">${_dt.n}</span> 造成 ${_tot} 點傷害。`, 'player-special');
+            _tot = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? illusionMagicDmg(_tot, true) : _tot;     _dt.curHp -= (_tot=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,_dt,_tot,{kind:'magic'}):_tot)); _dt.justHit = 'fire'; mobWake(_dt); if (typeof playSpellFx === 'function') { try { playSpellFx(_pd.skn || '\u71be\u7130\u5730\u88c2\u8853', _dt); } catch (e) {} }   
+            logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">\u3010${_pd.skn}\u3011</span>\u5730\u706b\u540c\u5d29\uff0c\u5c0d <span class="${getMobColor(_dt.lv)}">${_dt.n}</span> \u9020\u6210 ${_tot} \u9ede\u50b7\u5bb3\u3002`, 'player-special');
             let _di2 = mapState.mobs.findIndex(m => m && m.uid === _dt.uid);
             if (_dt.curHp <= 0) { if (_di2 !== -1) killMob(_di2); } else if (!state.ff) renderMobs();
             }  
@@ -663,7 +663,7 @@ function weaponSpellProc(target, attackHit, instOverride) {
                 let _hl = Math.floor(dmg * 0.10);
                 t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,t,dmg,{kind:'magic'}):dmg)); t.justHit = 'water'; mobWake(t);
                 player.hp = Math.min(player.mhp, player.hp + _hl);
-                logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">【紅惡靈逆襲】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點水屬性魔法傷害，恢復 ${_hl} 點 HP。`, 'player-special');
+                logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">\u3010\u7d05\u60e1\u9748\u9006\u8972\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u6c34\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\uff0c\u6062\u5fa9 ${_hl} \u9ede HP\u3002`, 'player-special');
                 let _ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
                 if (t.curHp <= 0) { if (_ri !== -1) killMob(_ri); } else if (!state.ff) renderMobs();
                 updateUI();
@@ -672,7 +672,7 @@ function weaponSpellProc(target, attackHit, instOverride) {
         if (wpn.blueSpecter && Math.random() * 100 < (4 + _en)) {
             let _mp = rollDice(3, 6);
             player.mp = Math.min(player.mmp, player.mp + _mp);
-            logCombat(`<span class="font-bold" style="color:#60a5fa;text-shadow:0 0 6px #2563eb;">【藍惡靈奪魔】</span>奪取魔力，恢復 ${_mp} 點 MP。`, 'player-special');
+            logCombat(`<span class="font-bold" style="color:#60a5fa;text-shadow:0 0 6px #2563eb;">\u3010\u85cd\u60e1\u9748\u596a\u9b54\u3011</span>\u596a\u53d6\u9b54\u529b\uff0c\u6062\u5fa9 ${_mp} \u9ede MP\u3002`, 'player-special');
             updateUI();
         }
     }
@@ -711,7 +711,7 @@ function consumeStrawCurse(m) {
     if (!m || m.curHp <= 0 || !m.st || !(m.st.strawCurse > 0)) return;
     m.st.strawCurse--;
     let _cardStraw=window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,80,{nativeRefund:'terror',kind:'magic'}):80; m.curHp -= _cardStraw; if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, _cardStraw, 'magic');     m.justHit = 'water'; mobWake(m);
-    logCombat(`<span class="font-bold" style="color:#60a5fa;">【詛咒稻草人】</span>對 <span class="${getMobColor(m.lv)}">${m.n}</span> 額外造成 80 點水屬性魔法傷害。`, 'player-special');
+    logCombat(`<span class="font-bold" style="color:#60a5fa;">\u3010\u8a5b\u5492\u7a3b\u8349\u4eba\u3011</span>\u5c0d <span class="${getMobColor(m.lv)}">${m.n}</span> \u984d\u5916\u9020\u6210 80 \u9ede\u6c34\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'player-special');
     if (m.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (ri !== -1) killMob(ri); }
 }
 
@@ -773,8 +773,8 @@ function procFreeMagicSkill(t, skId, en, areaHit, sourceItem, illusionRecoverMp)
         if (window.AFK_RELIC_RUNTIME) total=window.AFK_RELIC_RUNTIME.spellDamage(player,t,total,sk,{skillId:skId,origin:'proc'}); t.curHp -= (total=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,t,total,{nativeRefund:'terror',kind:'magic'}):total));     if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(t, total, 'magic'); t.justHit = (sk.ele && sk.ele !== 'none') ? sk.ele : 'magic'; t._spellHurt = true; mobWake(t); if(window.AFK_RELIC_WEAPON_BRIDGE)window.AFK_RELIC_WEAPON_BRIDGE.nativeSpellAfter(t,total,'magic'); if(player.dead){return;}     
         if(typeof playSpellFx === 'function') { try { playSpellFx(sk.n, t); } catch(e){} }   
         if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
-        logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">【${sk.n}】</span>額外施放，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 <span class="${isCrit ? 'text-yellow-500 font-bold' : 'text-cyan-300'}">${total}</span> 點傷害${isCrit ? '（爆擊!）' : ''}。`, 'player-special');
-        if (sk.lifesteal) { let _h = Math.min(total, player.mhp - player.hp); if (_h > 0) { if(window.AFK_RELIC_RUNTIME) _h=window.AFK_RELIC_RUNTIME.procHeal(player,_h);else player.hp+=_h;   logCombat(`你吸取了 ${_h} 點生命。`, 'heal'); } }   
+        logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">\u3010${sk.n}\u3011</span>\u984d\u5916\u65bd\u653e\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 <span class="${isCrit ? 'text-yellow-500 font-bold' : 'text-cyan-300'}">${total}</span> \u9ede\u50b7\u5bb3${isCrit ? '\uff08\u7206\u64ca!\uff09' : ''}\u3002`, 'player-special');
+        if (sk.lifesteal) { let _h = Math.min(total, player.mhp - player.hp); if (_h > 0) { if(window.AFK_RELIC_RUNTIME) _h=window.AFK_RELIC_RUNTIME.procHeal(player,_h);else player.hp+=_h;   logCombat(`\u4f60\u5438\u53d6\u4e86 ${_h} \u9ede\u751f\u547d\u3002`, 'heal'); } }   
     }
     if (t.curHp > 0 && sk.freeze) applyMobStatus(t, { kind: 'freeze', pbase: sk.freeze, dur: 6 }, sk.n);
     if (t.curHp > 0 && sk.status) applyMobStatus(t, sk.status, sk.n, spCoef);
@@ -868,7 +868,7 @@ function dollDamageReduced(dmg) {
         let before = dmg;
         dmg = dollDamageAfterReductionFromRoll(dmg, dd.procDmgReduce.rate, dd.procDmgReduce.amount, Math.random());
         let _r = before - dmg;
-        if (_r > 0) logCombat(`<span class="text-sky-300">【${dd.n}】減免了 ${_r} 點傷害。</span>`, 'magic');
+        if (_r > 0) logCombat(`<span class="text-sky-300">\u3010${dd.n}\u3011\u6e1b\u514d\u4e86 ${_r} \u9ede\u50b7\u5bb3\u3002</span>`, 'magic');
     }
     return dmg;
 }
@@ -879,7 +879,7 @@ function allyDollDamageReduced(ally, dmg) {
         let before = dmg;
         dmg = dollDamageAfterReductionFromRoll(dmg, dd.procDmgReduce.rate, dd.procDmgReduce.amount, Math.random());
         let _r = before - dmg;
-        if (_r > 0) logCombat(`<span class="text-sky-300">【協力·${ally._allyName}·${dd.n}】減免了 ${_r} 點傷害。</span>`, 'magic');
+        if (_r > 0) logCombat(`<span class="text-sky-300">\u3010\u5354\u529b·${ally._allyName}·${dd.n}\u3011\u6e1b\u514d\u4e86 ${_r} \u9ede\u50b7\u5bb3\u3002</span>`, 'magic');
     }
     return dmg;
 }
@@ -910,8 +910,8 @@ function _procWeaponSpellHit(t, sp, en, illusionRecoverMp) {
              : (sp.ele === 'water') ? '#93c5fd;text-shadow:0 0 6px #2563eb'
              : (sp.ele === 'earth') ? '#fcd34d;text-shadow:0 0 6px #b45309'
              : '#d8b4fe;text-shadow:0 0 6px #a855f7';
-    let counterTxt = (_cm > 1) ? ' <span class="text-emerald-300 font-bold">(剋屬性!)</span>' : (_cm < 1 ? ' <span class="text-rose-300 font-bold">(被剋!)</span>' : '');
-    logCombat(`<span class="font-bold" style="color:${glow};">【${sp.skn}】</span>武器之力爆發，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${d} 點${ELE_CN[sp.ele] || ''}屬性魔法傷害！${counterTxt}`, 'player-special');
+    let counterTxt = (_cm > 1) ? ' <span class="text-emerald-300 font-bold">(\u524b\u5c6c\u6027!)</span>' : (_cm < 1 ? ' <span class="text-rose-300 font-bold">(\u88ab\u524b!)</span>' : '');
+    logCombat(`<span class="font-bold" style="color:${glow};">\u3010${sp.skn}\u3011</span>\u6b66\u5668\u4e4b\u529b\u7206\u767c\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${d} \u9ede${ELE_CN[sp.ele] || ''}\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\uff01${counterTxt}`, 'player-special');
     
     if (t.curHp > 0 && sp.status && Math.random() * 100 < sp.status.pct) applyMobStatus(t, { kind: sp.status.kind, dur: sp.status.dur || 4, force: true }, sp.skn);
     
@@ -955,10 +955,10 @@ function laiaWandHitProc(t) {
     d = Math.max(1, Math.floor(d * rlFuryMult()));   
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
     t.curHp -= (d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,t,d,{nativeRefund:'terror',kind:'magic'}):d));     if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(t, d, 'magic'); t.justHit = sp.ele; t._spellHurt = true; mobWake(t);   
-    if(typeof playSpellFx === 'function') { try { playSpellFx(sp.skn || '冰裂術', t); } catch(e){} }   
-    logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">【${sp.skn || '冰裂術'}】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${d} 點水屬性魔法傷害${wasFrozen ? '（冰碎!）' : ''}。`, 'player-special');
+    if(typeof playSpellFx === 'function') { try { playSpellFx(sp.skn || '\u51b0\u88c2\u8853', t); } catch(e){} }   
+    logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">\u3010${sp.skn || '\u51b0\u88c2\u8853'}\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${d} \u9ede\u6c34\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3${wasFrozen ? '\uff08\u51b0\u788e!\uff09' : ''}\u3002`, 'player-special');
     if (t.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (ri !== -1) killMob(ri); return; }
-    applyMobStatus(t, { kind: 'freeze', pbase: sp.freezePbase, dur: 6 }, sp.skn || '冰裂術');   
+    applyMobStatus(t, { kind: 'freeze', pbase: sp.freezePbase, dur: 6 }, sp.skn || '\u51b0\u88c2\u8853');   
     if (!state.ff) renderMobs();
 }
 
@@ -1020,7 +1020,7 @@ function _relicOnDamageHeal() {
     let amt = rollHealingSpell(hsk, player.d, player, player);
     player.hp = Math.min(player.mhp, player.hp + amt);
     player._shellHealCd = state.ticks + (player.d.onDmgHealCd || 5) * 10;   
-    logCombat(`<span class="font-bold" style="color:#86efac;">【${player.d.onDmgHealName || '白螞蟻蛋殼'}】</span>受擊自癒，恢復 ${amt} 點 HP。`, 'heal');
+    logCombat(`<span class="font-bold" style="color:#86efac;">\u3010${player.d.onDmgHealName || '\u767d\u879e\u87fb\u86cb\u6bbc'}\u3011</span>\u53d7\u64ca\u81ea\u7652\uff0c\u6062\u5fa9 ${amt} \u9ede HP\u3002`, 'heal');
     updateUI();
 }
 
@@ -1036,7 +1036,7 @@ function _relicOnHurtCast(mob) {
     if (!t || t.curHp <= 0) { t = (mob && mob.curHp > 0) ? mob : (mapState.mobs.filter(m => m && m.curHp > 0)[0] || null); }
     if (!t) return;
     let en = capWpnEn((player.eq.wpn && player.eq.wpn.en) || 0);
-    logCombat(`<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #7c3aed;">【護身短刀】</span>受擊反擊，免費施放 <span class="text-violet-300">${sk.n}</span>。`, 'player-special');
+    logCombat(`<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #7c3aed;">\u3010\u8b77\u8eab\u77ed\u5200\u3011</span>\u53d7\u64ca\u53cd\u64ca\uff0c\u514d\u8cbb\u65bd\u653e <span class="text-violet-300">${sk.n}</span>\u3002`, 'player-special');
     procFreeMagicSkill(t, skId, en, false, w);
 }
 
@@ -1048,7 +1048,7 @@ function _allyRelicOnDamageHeal(ally) {
     let amt = rollHealingSpell(hsk, _d, ally, ally);
     ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + amt);
     ally._shellHealCd = state.ticks + (_d.onDmgHealCd || 5) * 10;
-    logCombat(`<span class="font-bold" style="color:#86efac;">【${_d.onDmgHealName || '白螞蟻蛋殼'}】</span>協力·${ally._allyName} 受擊自癒，恢復 ${amt} 點 HP。`, 'heal', 'mercenary');
+    logCombat(`<span class="font-bold" style="color:#86efac;">\u3010${_d.onDmgHealName || '\u767d\u879e\u87fb\u86cb\u6bbc'}\u3011</span>\u5354\u529b·${ally._allyName} \u53d7\u64ca\u81ea\u7652\uff0c\u6062\u5fa9 ${amt} \u9ede HP\u3002`, 'heal', 'mercenary');
 }
 
 
@@ -1069,7 +1069,7 @@ function bombFlowerExplode(who) {
         dd = Math.max(1, Math.floor(Math.max(1, dd) * fragileMult(t) * elementCounterMult('fire', t.e)));
         if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
         t.curHp -= (dd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(_w,t,dd,{kind:'magic'}):dd));   t.justHit = 'fire'; mobWake(t);
-        logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">【爆彈花蕊】</span>爆裂波及 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dd} 點火屬性魔法傷害。`, 'player-special');
+        logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">\u3010\u7206\u5f48\u82b1\u854a\u3011</span>\u7206\u88c2\u6ce2\u53ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 ${dd} \u9ede\u706b\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'player-special');
         if (t.curHp <= 0) { let ri = mapState.mobs.findIndex(m => m && m.uid === uid); if (ri !== -1) killMob(ri); }
         hitAny = true;
     });
@@ -1077,8 +1077,8 @@ function bombFlowerExplode(who) {
     let selfMrFactor = (window.mrMultTaken || mrMult)(_w.d.mr || 0);
     let selfFireFactor = Math.max(0, Math.min(1, 1 - effResistPct(_w.d.resFire || 0) / 100));
     let self = Math.max(1, Math.floor(base * coef * selfMrFactor * selfFireFactor));
-    if (_w === player) { player.hp -= self; logCombat(`<span class="font-bold" style="color:#fca5a5;">【爆彈花蕊】</span>爆裂反噬，你受到 ${self} 點火屬性魔法傷害。`, 'player'); }
-    else { _w.curHp -= self; logCombat(`<span class="font-bold" style="color:#fca5a5;">【爆彈花蕊】</span>爆裂反噬，協力·${_w._allyName} 受到 ${self} 點火屬性魔法傷害。`, 'enemy'); }   
+    if (_w === player) { player.hp -= self; logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u7206\u5f48\u82b1\u854a\u3011</span>\u7206\u88c2\u53cd\u566c\uff0c\u4f60\u53d7\u5230 ${self} \u9ede\u706b\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'player'); }
+    else { _w.curHp -= self; logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u7206\u5f48\u82b1\u854a\u3011</span>\u7206\u88c2\u53cd\u566c\uff0c\u5354\u529b·${_w._allyName} \u53d7\u5230 ${self} \u9ede\u706b\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'enemy'); }   
     if (hitAny && !state.ff) renderMobs();
 }
 
@@ -1111,7 +1111,7 @@ function _statusInflictHeal(beforeKeys) {
     for (let k in player.statuses) {
         if (player.statuses[k] > 0 && !beforeKeys[k]) {
             player.hp = Math.min(player.mhp, player.hp + heal);
-            logCombat(`<span class="text-emerald-300 font-bold">【牛鬼之子的黑戒】</span>異常狀態激發生機，恢復了 ${heal} 點 HP。`, 'heal');
+            logCombat(`<span class="text-emerald-300 font-bold">\u3010\u725b\u9b3c\u4e4b\u5b50\u7684\u9ed1\u6212\u3011</span>\u7570\u5e38\u72c0\u614b\u6fc0\u767c\u751f\u6a5f\uff0c\u6062\u5fa9\u4e86 ${heal} \u9ede HP\u3002`, 'heal');
             return;
         }
     }
@@ -1153,15 +1153,15 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
     let _stealthDodge = !!(player.buffs && player.buffs.sk_dark_stealth > 0);
     let _titanEr = (player.skills.includes('sk_warrior_titan_bullet') && player.hp < player.mhp * titanThreshold()) ? 50 : 0;   
     if (!mob.magicMelee && !_asleep && !(player.d && player.d.noEvade && !_stealthDodge) && (_stealthDodge || roll(1, 100) <= Math.min(window.__afkEvadeCap || 100, (effResistPct(player.d.er + _titanEr) + (window.GiranMagicMerchant?.arrowEvade(player,mob)||0)) * gangEvadeMul(mob, 'P'))  )) {   
-        logCombat(`${player.name || '你'} 成功迴避攻擊。`, 'evade');   if (typeof window.__afkOnEvade === 'function') { try { window.__afkOnEvade(player, mob); } catch (e) {} }    
+        logCombat(`${player.name || '\u4f60'} \u6210\u529f\u8ff4\u907f\u653b\u64ca\u3002`, 'evade');   if (typeof window.__afkOnEvade === 'function') { try { window.__afkOnEvade(player, mob); } catch (e) {} }    
         if (hasMastery('d_evade')) { let _s = player._darkEvadeStack || 0; player._darkEvadeStack = 0; if (player.d) player.d.er -= _s; player._darkEvadeSure = true; player._darkEvadeCrit = true; }   
         
         if (_stealthDodge) {
             player.buffs.sk_dark_stealth = 0; player._darkStealthCd = state.ticks + 50; calcStats();
-            logCombat('<span class="text-fuchsia-300">暗影隱蔽消散了。</span>', 'magic');
+            logCombat('<span class="text-fuchsia-300">\u6697\u5f71\u96b1\u853d\u6d88\u6563\u4e86\u3002</span>', 'magic');
         }
         
-        if (!player.dead && (!player.eq.shield || _isArmguard(player.eq.shield)) && mob.curHp > 0 && player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('武士刀') && (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.counterReady(player,'iai',false) : (hasMastery('k_counter') || Math.random() < 0.50))  ) {
+        if (!player.dead && (!player.eq.shield || _isArmguard(player.eq.shield)) && mob.curHp > 0 && player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('\u6b66\u58eb\u5200') && (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.counterReady(player,'iai',false) : (hasMastery('k_counter') || Math.random() < 0.50))  ) {
             procIai(mob);
         }
         if (!player.dead) { _combatSrc = 'mercenary'; allyReactIai(mob); _combatSrc = null; }   
@@ -1172,7 +1172,7 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
     if (hasMastery('d_evade')) { player._darkEvadeStack = (player._darkEvadeStack || 0) + 1; if (player.d) player.d.er += 1; }
 
     let st = mob.st || newMobStatus();
-    if (st.terror > 0 && !_asleep && Math.random() < 0.90) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 陷入恐懼，攻擊落空。`, 'miss'); return; }   
+    if (st.terror > 0 && !_asleep && Math.random() < 0.90) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9677\u5165\u6050\u61fc\uff0c\u653b\u64ca\u843d\u7a7a\u3002`, 'miss'); return; }   
     let mobHitBonus = mobRageHitBonus(mob) - (st.blindVal || 0) - (st.weaken > 0 ? 2 : 0) - (st.disease > 0 ? 4 : 0) + ((mob._siegeHitEnd > state.ticks) ? 2 : 0) + tamerAuraHit(mob);   
     let rawHitValue = mob.lv + mobHitBonus - player.lv + (player.d.ac - teamAcBonus(player)) + ((player.statuses && player.statuses.disease > 0) ? 8 : 0);   
     let hitValue = stretchHitValue(rawHitValue);
@@ -1190,19 +1190,19 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
             let _tsd = DB.items[player.eq.shield.id];
             if (_tsd && _tsd.undeadImmune && (player._tombImmuneAt || 0) <= state.ticks) {
                 player._tombImmuneAt = state.ticks + (_tsd.undeadImmune.cdSec || 5) * 10;
-                logCombat(`<span class="font-bold" style="color:#e7d2a7;">【${_tsd.n}】</span>十字聖印閃耀，<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的攻擊被完全無效化！`, 'player-special');
+                logCombat(`<span class="font-bold" style="color:#e7d2a7;">\u3010${_tsd.n}\u3011</span>\u5341\u5b57\u8056\u5370\u9583\u8000\uff0c<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u653b\u64ca\u88ab\u5b8c\u5168\u7121\u6548\u5316\uff01`, 'player-special');
                 return;
             }
         }
         
         if(player.buffs.sk_elf_earthshield > 0) {
-            logCombat(`大地屏障 抵擋了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的攻擊！`, 'magic');
+            logCombat(`\u5927\u5730\u5c4f\u969c \u62b5\u64cb\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u653b\u64ca\uff01`, 'magic');
             return;
         }
         
         if (mob.e === 'fire' && player.d.fireNullify && state.ticks >= (player._fireNullCd || 0)) {
             player._fireNullCd = state.ticks + (player.d.fireNullifyTicks || 100);
-            logCombat(`<span class="font-bold" style="color:#fca5a5;">【火熱愛意】</span>你化解了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的火屬性攻擊。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u706b\u71b1\u611b\u610f\u3011</span>\u4f60\u5316\u89e3\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u706b\u5c6c\u6027\u653b\u64ca\u3002`, 'magic');
             return;
         }
         let diceCount = (atkDmg ? atkDmg[0] : mob.dmg[0]) || 1;
@@ -1268,7 +1268,7 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
             let insightRate = Math.min(15, 5 + Math.floor((mob.lv || 1) / 10));
             if(Math.random() * 100 < insightRate) {
                 totalDmg *= 2;
-                mobInsightPrefix = `<span class="text-fuchsia-300 font-bold">【看破】${mob.n}看穿了你的破綻！</span> `;
+                mobInsightPrefix = `<span class="text-fuchsia-300 font-bold">\u3010\u770b\u7834\u3011${mob.n}\u770b\u7a7f\u4e86\u4f60\u7684\u7834\u7dbb\uff01</span> `;
             }
         }
         
@@ -1278,13 +1278,13 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
             let ddRate = (mob.lv >= 50) ? (_ddB + 1 + Math.floor((mob.lv - 50) / 5)) : _ddB;
             if(Math.random() * 100 < ddRate) {
                 totalDmg *= 2;
-                mobInsightPrefix += `<span class="text-fuchsia-400 font-bold">【雙重破壞】${mob.n}撕裂了你的防禦！</span> `;
+                mobInsightPrefix += `<span class="text-fuchsia-400 font-bold">\u3010\u96d9\u91cd\u7834\u58de\u3011${mob.n}\u6495\u88c2\u4e86\u4f60\u7684\u9632\u79a6\uff01</span> `;
             }
         }
         
         if(mob.atkDoubleChance && Math.random() < mob.atkDoubleChance) {
             totalDmg *= 2;
-            mobInsightPrefix += `<span class="text-rose-400 font-bold">【雙刀暴擊】${mob.n}的雙刀撕裂了你！</span> `;
+            mobInsightPrefix += `<span class="text-rose-400 font-bold">\u3010\u96d9\u5200\u66b4\u64ca\u3011${mob.n}\u7684\u96d9\u5200\u6495\u88c2\u4e86\u4f60\uff01</span> `;
         }
 
         
@@ -1311,7 +1311,7 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
         if (player.d.dmgReflect > 0 && totalDmg > 0 && mob && mob.curHp > 0 && Math.random() * 100 < player.d.dmgReflect) {
             let _rf = Math.max(1, Math.floor(totalDmg * fragileMult(mob)));
             mob.curHp -= _rf; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">【魅魔女皇的誘惑】</span>魅惑反噬！<span class="${getMobColor(mob.lv)}">${mob.n}</span> 承受了 ${_rf} 點傷害，你免疫了此次攻擊。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">\u3010\u9b45\u9b54\u5973\u7687\u7684\u8a98\u60d1\u3011</span>\u9b45\u60d1\u53cd\u566c\uff01<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u627f\u53d7\u4e86 ${_rf} \u9ede\u50b7\u5bb3\uff0c\u4f60\u514d\u75ab\u4e86\u6b64\u6b21\u653b\u64ca\u3002`, 'magic');
             if (mob.curHp <= 0) killMob(idx);
             updateUI();
             return;
@@ -1326,7 +1326,7 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
         if (heavy && player.hp > 0 && player.eq && player.eq.shield) {
             let _ctd = DB.items[player.eq.shield.id];
             if (_ctd && _ctd.crushTornado) {
-                logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">【${_ctd.n}】</span>球心風暴掙脫束縛，龍捲風席捲敵陣！`, 'player-special');
+                logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">\u3010${_ctd.n}\u3011</span>\u7403\u5fc3\u98a8\u66b4\u6399\u812b\u675f\u7e1b\uff0c\u9f8d\u6372\u98a8\u5e2d\u6372\u6575\u9663\uff01`, 'player-special');
                 let _ctm = mapState.mobs.find(m => m && m.curHp > 0 && !m._dead);
                 if (_ctm) procFreeMagicSkill(_ctm, 'sk_tornado', 0, false, _ctd);
             }
@@ -1337,7 +1337,7 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
             if (_gmd && _gmd.golemMarkDebuff) {
                 let _gmWas = (player._golemMrDebuffUntil || 0) > state.ticks;
                 player._golemMrDebuffUntil = state.ticks + golemMarkDurationTicks();
-                if (!_gmWas) { calcStats(); logCombat(`<span class="text-rose-300">【${_gmd.n}】重擊震裂了印記，MR-100（3 秒）！</span>`, 'enemy'); }
+                if (!_gmWas) { calcStats(); logCombat(`<span class="text-rose-300">\u3010${_gmd.n}\u3011\u91cd\u64ca\u9707\u88c2\u4e86\u5370\u8a18\uff0cMR-100\uff083 \u79d2\uff09\uff01</span>`, 'enemy'); }
             }
         }
         if (totalDmg > 0 && typeof applyPlayerHitstun === 'function') applyPlayerHitstun();   
@@ -1346,26 +1346,26 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
         if(player.buffs.sk_illu_pain > 0 && mob && mob.curHp > 0 && totalDmg > 0) {   
             let _rf = Math.max(1, Math.floor((window.__afkPainRf ? window.__afkPainRf(player, totalDmg, mob) : totalDmg) * fragileMult(mob)));  
             mob.curHp -= _rf; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#f472b6;text-shadow:0 0 6px #ec4899;">【疼痛的歡愉】</span>痛楚化為反擊，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_rf} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#f472b6;text-shadow:0 0 6px #ec4899;">\u3010\u75bc\u75db\u7684\u6b61\u6109\u3011</span>\u75db\u695a\u5316\u70ba\u53cd\u64ca\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_rf} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { killMob(idx); if(player.hp <= 0) killPlayer(); return; }   
         }
         if(player.buffs.sk_dragon_deadlybody > 0 && mob && mob.curHp > 0 && totalDmg > 0 && Math.random() < 0.23) {   
             let _rf = Math.max(1, Math.floor(totalDmg * fragileMult(mob)));
             mob.curHp -= _rf; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #d97706;">【致命身軀】</span>反射相同傷害，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_rf} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #d97706;">\u3010\u81f4\u547d\u8eab\u8ec0\u3011</span>\u53cd\u5c04\u76f8\u540c\u50b7\u5bb3\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_rf} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { killMob(idx); if(player.hp <= 0) killPlayer(); return; }
         }
         if(player.skills.includes('sk_warrior_titan_rock') && player.hp < player.mhp * titanThreshold() && mob && mob.curHp > 0 && totalDmg > 0) {   
             let _tr = Math.max(1, Math.floor(totalDmg * fragileMult(mob)));
             mob.curHp -= _tr; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#d6d3d1;text-shadow:0 0 6px #78716c;">【泰坦：岩石】</span>反射相同傷害，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_tr} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#d6d3d1;text-shadow:0 0 6px #78716c;">\u3010\u6cf0\u5766\uff1a\u5ca9\u77f3\u3011</span>\u53cd\u5c04\u76f8\u540c\u50b7\u5bb3\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_tr} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { killMob(idx); if(player.hp <= 0) killPlayer(); return; }
             if(hasMastery('k_rebound')) reboundExtraAttack(mob);   
         }
         if(player.d.thornsDmg > 0 && mob && mob.curHp > 0 && totalDmg > 0) {   
             let _th = player.d.thornsDmg;
             mob.curHp -= _th; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#a3a3a3;">【尖刺】</span>尖刺回擊，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_th} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#a3a3a3;">\u3010\u5c16\u523a\u3011</span>\u5c16\u523a\u56de\u64ca\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_th} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { killMob(idx); if(player.hp <= 0) killPlayer(); return; }
         }
         if(player.d.hurtExplode > 0 && totalDmg > 0) { bombFlowerExplode(); if(player.hp <= 0) { killPlayer(); return; } }   
@@ -1373,16 +1373,16 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
         if(totalDmg > 0) _relicOnHurtCast(mob);   
         if(totalDmg > 0 && player.hp > 0) hurtRapidfireProc();   
 
-        let atkMsg = `${mobInsightPrefix}<span class="${getMobColor(mob.lv)}">${mob.n}</span> 擊中你，造成 ${totalDmg} 點傷害。`;
-        if(heavy) atkMsg += " (重擊!)";
-        if(blocked) atkMsg += ` <span class="text-cyan-300 font-bold">(格檔！減少 ${blockReduced} 點傷害)</span>`;
+        let atkMsg = `${mobInsightPrefix}<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u64ca\u4e2d\u4f60\uff0c\u9020\u6210 ${totalDmg} \u9ede\u50b7\u5bb3\u3002`;
+        if(heavy) atkMsg += " (\u91cd\u64ca!)";
+        if(blocked) atkMsg += ` <span class="text-cyan-300 font-bold">(\u683c\u6a94\uff01\u6e1b\u5c11 ${blockReduced} \u9ede\u50b7\u5bb3)</span>`;
         logCombat(atkMsg, 'enemy');
-        if (_asleep && player.statuses.sleep > 0) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'sleep',0,mob):(player.statuses.sleep=0)); logCombat('<span class="text-sky-200">你從沉睡中驚醒！</span>', 'magic'); }   
+        if (_asleep && player.statuses.sleep > 0) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'sleep',0,mob):(player.statuses.sleep=0)); logCombat('<span class="text-sky-200">\u4f60\u5f9e\u6c89\u7761\u4e2d\u9a5a\u9192\uff01</span>', 'magic'); }   
 
         if (player.hp <= 0) killPlayer();
         else if (stunChance > 0 && Math.random() * 100 < stunChance) {   
-            if (playerStatusResisted('stun',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了暈眩！</span>', 'magic'); updateUI(); }
-            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stun',60,mob):(player.statuses.stun=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的衝擊使你暈眩了！`, 'enemy'); }
+            if (playerStatusResisted('stun',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u6688\u7729\uff01</span>', 'magic'); updateUI(); }
+            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stun',60,mob):(player.statuses.stun=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u885d\u64ca\u4f7f\u4f60\u6688\u7729\u4e86\uff01`, 'enemy'); }
         }
         else updateUI();
 
@@ -1391,27 +1391,27 @@ function _enemyPhysicalAttackInner(mob, idx, stunChance = 0, atkDmg = null, atkD
             let _ohp = mob.onHitPoison;
             let _ohc = Math.max(0, ((_ohp.pbase !== undefined ? _ohp.pbase : 150) - player.d.mr) / 2);
             if (Math.random() * 100 < _ohc) {
-                if (playerStatusResisted('poison',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了中毒！</span>', 'magic'); }
+                if (playerStatusResisted('poison',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u4e2d\u6bd2\uff01</span>', 'magic'); }
                 else {
                     let _ohD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * (_ohp.d || 10) * mobRageDmgMult(mob));   
                     (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'poison',(_ohp.dur || 20) * 10,mob):(player.statuses.poison=(_ohp.dur || 20) * 10));
                     player.statuses.poisonDmg = _ohD;
                     player.statuses.poisonTick = (_ohp.tick || 5) * 10;
-                    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的${_ohp.skn || '毒素'}使你中毒了！每 ${_ohp.tick || 5} 秒受到 ${_ohD} 點固定傷害。`, 'enemy');
+                    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684${_ohp.skn || '\u6bd2\u7d20'}\u4f7f\u4f60\u4e2d\u6bd2\u4e86\uff01\u6bcf ${_ohp.tick || 5} \u79d2\u53d7\u5230 ${_ohD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
                 }
             }
         }
 
         
         
-        if (!player.dead && mob.curHp > 0 && player.eq.wpn && (getWeaponTags(player.eq.wpn.id).includes('單手劍') || (player.buffs.sk_counter_barrier > 0 && DB.items[player.eq.wpn.id].w2h)) && !(getWeaponTags(player.eq.wpn.id).includes('武士刀') && !(player.eq.shield && !_isArmguard(player.eq.shield)))) {   
+        if (!player.dead && mob.curHp > 0 && player.eq.wpn && (getWeaponTags(player.eq.wpn.id).includes('\u55ae\u624b\u528d') || (player.buffs.sk_counter_barrier > 0 && DB.items[player.eq.wpn.id].w2h)) && !(getWeaponTags(player.eq.wpn.id).includes('\u6b66\u58eb\u5200') && !(player.eq.shield && !_isArmguard(player.eq.shield)))) {   
             if (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.counterReady(player,'counter',blocked) : (blocked || hasMastery('k_counter') || Math.random() < 0.50)  ) procCounter(mob);
         }
         if (!player.dead) { _combatSrc = 'mercenary'; allyReactCounter(mob, blocked); _combatSrc = null; }   
     } else {
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的攻擊未命中。`, 'miss', 'enemy');   
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss', 'enemy');   
         
-        if (!player.dead && (!player.eq.shield || _isArmguard(player.eq.shield)) && mob.curHp > 0 && player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('武士刀') && (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.counterReady(player,'iai',false) : (hasMastery('k_counter') || Math.random() < 0.50))  ) {
+        if (!player.dead && (!player.eq.shield || _isArmguard(player.eq.shield)) && mob.curHp > 0 && player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('\u6b66\u58eb\u5200') && (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.counterReady(player,'iai',false) : (hasMastery('k_counter') || Math.random() < 0.50))  ) {
             procIai(mob);
         }
         _combatSrc = 'mercenary'; allyReactIai(mob); _combatSrc = null;   
@@ -1439,7 +1439,7 @@ function stoneEssenceMr() { return ((player._stoneEssUntil || 0) > state.ticks) 
 function stoneEssenceDr() { return ((player._stoneEssUntil || 0) > state.ticks) ? 50 : 0; }
 function hasStoneEssenceHelm() { return !!(player.eq && player.eq.helm && (DB.items[player.eq.helm.id] || {}).stoneEssence); }
 
-const PET_AGGRO_OVERRIDE = { '杜賓狗': 3, '高等杜賓狗': 3, '狼': 3, '高等狼': 3, '災厄蜥蜴': 5 };   
+const PET_AGGRO_OVERRIDE = { '\u675c\u8cd3\u72d7': 3, '\u9ad8\u7b49\u675c\u8cd3\u72d7': 3, '\u72fc': 3, '\u9ad8\u7b49\u72fc': 3, '\u707d\u5384\u8725\u8734': 5 };   
 function petAggroWeight(p) { if (!p) return 2; if (PET_AGGRO_OVERRIDE[p.form] != null) return PET_AGGRO_OVERRIDE[p.form]; let d = (typeof PET_BOOK !== 'undefined') && PET_BOOK[p.form]; return (d && PET_KIND_WEIGHT[d.kind]) || 2; }
 
 function summonAggroWeight(s) { return (s && (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2')) ? 3 : 4; }
@@ -1557,39 +1557,39 @@ function _enemyAttackAllyInner(mob, ally, isBasicAttack = false) {
         let _evStack = allyHasMastery(ally, 'd_evade') ? (ally._darkEvadeStack || 0) : 0;   
         let _stealthDodge = !!(ally.buffs && ally.buffs.sk_dark_stealth > 0);   
         if (!(d.noEvade && !_stealthDodge) && (_stealthDodge || roll(1, 100) <= Math.min(window.__afkEvadeCap || 100, (effResistPct((d.er || 0) + _titanEr + _evStack) + (window.GiranMagicMerchant?.arrowEvade(ally,mob)||0)) * gangEvadeMul(mob, 'A:' + String(ally._slot || '')))  )) {   
-            logCombat(`<span class="text-sky-300 font-bold">協力·${ally._allyName}</span> 迴避了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的攻擊。`, 'evade', 'enemy');
+            logCombat(`<span class="text-sky-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u8ff4\u907f\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u653b\u64ca\u3002`, 'evade', 'enemy');
             if (allyHasMastery(ally, 'd_evade')) { ally._darkEvadeStack = 0; ally._darkEvadeSure = true; ally._darkEvadeCrit = true; }   
-            if (_stealthDodge) { ally.buffs.sk_dark_stealth = 0; ally._darkStealthCd = state.ticks + 50; logCombat(`<span class="text-fuchsia-300">協力·${ally._allyName} 的暗影隱蔽消散了。</span>`, 'magic', 'mercenary'); }   
+            if (_stealthDodge) { ally.buffs.sk_dark_stealth = 0; ally._darkStealthCd = state.ticks + 50; logCombat(`<span class="text-fuchsia-300">\u5354\u529b·${ally._allyName} \u7684\u6697\u5f71\u96b1\u853d\u6d88\u6563\u4e86\u3002</span>`, 'magic', 'mercenary'); }   
             return;
         }
         if (allyHasMastery(ally, 'd_evade')) ally._darkEvadeStack = (ally._darkEvadeStack || 0) + 1;   
     }
     let st = mob.st || newMobStatus();
-    if (st.terror > 0 && Math.random() < 0.90) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 陷入恐懼，攻擊落空。`, 'miss', 'enemy'); return; }
+    if (st.terror > 0 && Math.random() < 0.90) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9677\u5165\u6050\u61fc\uff0c\u653b\u64ca\u843d\u7a7a\u3002`, 'miss', 'enemy'); return; }
     let mobHitBonus = mobRageHitBonus(mob) - (st.blindVal || 0) - (st.weaken > 0 ? 2 : 0) - (st.disease > 0 ? 4 : 0) + ((mob._siegeHitEnd > state.ticks) ? 2 : 0) + tamerAuraHit(mob);
     let hitValue = stretchHitValue(mob.lv + mobHitBonus - (ally.lv || 1) + ((d.ac || 0) - teamAcBonus(ally)) + (ally.statuses.disease > 0 ? 8 : 0));   
     let rollHit = roll(1, 20), hit = false, heavy = false;
     if (rollHit === 20) { hit = true; heavy = true; }
     else if (rollHit !== 1 && hitValue >= rollHit) hit = true;
-    if (!hit) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 對 <span class="text-sky-300 font-bold">協力·${ally._allyName}</span> 的攻擊未命中。`, 'miss', 'enemy'); return; }
+    if (!hit) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c0d <span class="text-sky-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss', 'enemy'); return; }
     
     if (mob.un && ally.eq && ally.eq.shield) {
         let _tsd = DB.items[ally.eq.shield.id];
         if (_tsd && _tsd.undeadImmune && (ally._tombImmuneAt || 0) <= state.ticks) {
             ally._tombImmuneAt = state.ticks + (_tsd.undeadImmune.cdSec || 5) * 10;
-            logCombat(`<span class="font-bold" style="color:#e7d2a7;">【協力·${ally._allyName}·${_tsd.n}】</span>十字聖印閃耀，<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的攻擊被完全無效化！`, 'player-special', 'mercenary');
+            logCombat(`<span class="font-bold" style="color:#e7d2a7;">\u3010\u5354\u529b·${ally._allyName}·${_tsd.n}\u3011</span>\u5341\u5b57\u8056\u5370\u9583\u8000\uff0c<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u653b\u64ca\u88ab\u5b8c\u5168\u7121\u6548\u5316\uff01`, 'player-special', 'mercenary');
             return;
         }
     }
     
     if ((ally.buffs && ally.buffs.sk_elf_earthshield > 0)) {
-        logCombat(`大地屏障 抵擋了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 對 協力·${ally._allyName} 的攻擊！`, 'magic');
+        logCombat(`\u5927\u5730\u5c4f\u969c \u62b5\u64cb\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c0d \u5354\u529b·${ally._allyName} \u7684\u653b\u64ca\uff01`, 'magic');
         return;
     }
     
     if (mob.e === 'fire' && d.fireNullify && state.ticks >= (ally._fireNullCd || 0)) {
         ally._fireNullCd = state.ticks + (d.fireNullifyTicks || 100);
-        logCombat(`<span class="font-bold" style="color:#fca5a5;">【火熱愛意】</span>協力·${ally._allyName} 化解了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的火屬性攻擊。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u706b\u71b1\u611b\u610f\u3011</span>\u5354\u529b·${ally._allyName} \u5316\u89e3\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u706b\u5c6c\u6027\u653b\u64ca\u3002`, 'magic');
         return;
     }
     let dc = (mob.dmg && mob.dmg[0]) || 1, ds = (mob.dmg && mob.dmg[1]) || 1;
@@ -1632,7 +1632,7 @@ function _enemyAttackAllyInner(mob, ally, isBasicAttack = false) {
         let _rfBf = mob.curHp;
         mob.curHp -= _rf; mob.justHit = 'magic'; mobWake(mob);
         _dpsAllyReact(ally, _rfBf, _rf);   
-        logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">【魅魔女皇的誘惑】</span>魅惑反噬！<span class="${getMobColor(mob.lv)}">${mob.n}</span> 承受了 ${_rf} 點傷害，協力·${ally._allyName} 免疫了此次攻擊。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">\u3010\u9b45\u9b54\u5973\u7687\u7684\u8a98\u60d1\u3011</span>\u9b45\u60d1\u53cd\u566c\uff01<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u627f\u53d7\u4e86 ${_rf} \u9ede\u50b7\u5bb3\uff0c\u5354\u529b·${ally._allyName} \u514d\u75ab\u4e86\u6b64\u6b21\u653b\u64ca\u3002`, 'magic');
         if (mob.curHp <= 0) { let _mi = mapState.mobs.findIndex(m => m && m.uid === mob.uid); if (_mi !== -1) killMob(_mi); }
         return;
     }
@@ -1655,20 +1655,20 @@ function _enemyAttackAllyInner(mob, ally, isBasicAttack = false) {
     if (heavy && ally.curHp > 0 && ally.eq && ally.eq.shield) {
         let _ctd = DB.items[ally.eq.shield.id];
         if (_ctd && _ctd.crushTornado) {
-            logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">【協力·${ally._allyName}·${_ctd.n}】</span>球心風暴掙脫束縛，龍捲風席捲敵陣！`, 'player-special', 'mercenary');
+            logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">\u3010\u5354\u529b·${ally._allyName}·${_ctd.n}\u3011</span>\u7403\u5fc3\u98a8\u66b4\u6399\u812b\u675f\u7e1b\uff0c\u9f8d\u6372\u98a8\u5e2d\u6372\u6575\u9663\uff01`, 'player-special', 'mercenary');
             let _ctm = mapState.mobs.find(m => m && m.curHp > 0 && !m._dead);
             if (_ctm && typeof allyProcFreeMagicSkill === 'function') allyProcFreeMagicSkill(ally, _ctm, 'sk_tornado', 0, false, _ctd);
         }
     }
     if (totalDmg > 0 && !ally._stunCycle) { ally._atkCd = (ally._atkCd || 0) + (window.__afkHitstunFor ? window.__afkHitstunFor(ally) : ((ally.d && ally.d.hitstun) || 0)); ally._stunCycle = true; }       
-    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 攻擊 <span class="text-sky-300 font-bold">協力·${ally._allyName}</span>，造成 ${totalDmg} 點傷害。`, 'enemy', 'enemy');
+    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u653b\u64ca <span class="text-sky-300 font-bold">\u5354\u529b·${ally._allyName}</span>\uff0c\u9020\u6210 ${totalDmg} \u9ede\u50b7\u5bb3\u3002`, 'enemy', 'enemy');
     allyReflectOnHit(ally, mob, totalDmg, false);   
     if ((d.thornsDmg || 0) > 0 && mob.curHp > 0 && totalDmg > 0) {   
         let _th = d.thornsDmg;
         let _thBf = mob.curHp;
         mob.curHp -= _th; mob.justHit = 'magic'; mobWake(mob);
         _dpsAllyReact(ally, _thBf, _th);   
-        logCombat(`<span class="font-bold" style="color:#a3a3a3;">【尖刺】</span>協力·${ally._allyName} 的尖刺回擊，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_th} 點傷害。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#a3a3a3;">\u3010\u5c16\u523a\u3011</span>\u5354\u529b·${ally._allyName} \u7684\u5c16\u523a\u56de\u64ca\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_th} \u9ede\u50b7\u5bb3\u3002`, 'magic');
         if (mob.curHp <= 0) { let _mi = mapState.mobs.findIndex(m => m && m.uid === mob.uid); if (_mi !== -1) killMob(_mi); }
     }
     if ((d.hurtExplode || 0) > 0 && totalDmg > 0) _dpsAllyReactWrap(ally, () => bombFlowerExplode(ally));   
@@ -1678,18 +1678,18 @@ function _enemyAttackAllyInner(mob, ally, isBasicAttack = false) {
         let _ohp = mob.onHitPoison;
         let _ohc = Math.max(0, ((_ohp.pbase !== undefined ? _ohp.pbase : 150) - (d.mr || 0)) / 2);
         if (Math.random() * 100 < _ohc) {
-            if (allyStatusResisted(ally,'poison',mob)) logCombat(`<span class="text-sky-300 font-bold">協力·${ally._allyName} 抵抗了中毒！</span>`, 'magic');
+            if (allyStatusResisted(ally,'poison',mob)) logCombat(`<span class="text-sky-300 font-bold">\u5354\u529b·${ally._allyName} \u62b5\u6297\u4e86\u4e2d\u6bd2\uff01</span>`, 'magic');
             else {
                 let _ohD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * (_ohp.d || 10) * mobRageDmgMult(mob));
                 (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'poison',(_ohp.dur || 20) * 10,mob):(ally.statuses.poison=(_ohp.dur || 20) * 10));  
                 ally.statuses.poisonDmg = _ohD;
                 ally.statuses.poisonTick = (_ohp.tick || 5) * 10;
-                logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的${_ohp.skn || '毒素'}使協力·${ally._allyName}中毒了！每 ${_ohp.tick || 5} 秒受到 ${_ohD} 點固定傷害。`, 'enemy');
+                logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684${_ohp.skn || '\u6bd2\u7d20'}\u4f7f\u5354\u529b·${ally._allyName}\u4e2d\u6bd2\u4e86\uff01\u6bcf ${_ohp.tick || 5} \u79d2\u53d7\u5230 ${_ohD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
             }
         }
     }
     if (totalDmg > 0 && ally.curHp > 0 && typeof allyRapidfire === 'function') _dpsAllyReactWrap(ally, () => allyRapidfire(ally, true, true));   
-    if (ally.curHp <= 0) { ally.curHp = 0; ally._downed = true; ally._reviveCd = 150; logCombat(`<span class="text-amber-400 font-bold">協力傭兵 ${ally._allyName} 倒下了！（可用返生術立即復活，或 15 秒後自動使用復活卷軸，或回村免費復活）</span>`, 'enemy', 'enemy'); try { renderSquadPanel(); } catch (e) {} }
+    if (ally.curHp <= 0) { ally.curHp = 0; ally._downed = true; ally._reviveCd = 150; logCombat(`<span class="text-amber-400 font-bold">\u5354\u529b\u50ad\u5175 ${ally._allyName} \u5012\u4e0b\u4e86\uff01\uff08\u53ef\u7528\u8fd4\u751f\u8853\u7acb\u5373\u5fa9\u6d3b\uff0c\u6216 15 \u79d2\u5f8c\u81ea\u52d5\u4f7f\u7528\u5fa9\u6d3b\u5377\u8ef8\uff0c\u6216\u56de\u6751\u514d\u8cbb\u5fa9\u6d3b\uff09</span>`, 'enemy', 'enemy'); try { renderSquadPanel(); } catch (e) {} }
 }
 
  
@@ -1729,7 +1729,7 @@ function pvpChaoticDeathItemLoss() {
             else player.inv = player.inv.filter(it => it !== live);
         }
     }
-    logSys(`<span class="text-red-400 font-bold">邪惡值過低，死亡時遺失了 ${name}。</span>`);
+    logSys(`<span class="text-red-400 font-bold">\u90aa\u60e1\u503c\u904e\u4f4e\uff0c\u6b7b\u4ea1\u6642\u907a\u5931\u4e86 ${name}\u3002</span>`);
     try { calcStats(); renderTabs(true); updateUI(); } catch (e) {}
 }
 
@@ -1750,7 +1750,7 @@ function killPlayer() {
             if (_tn.length) {
                 let _n0 = player.trollPlayers.length;
                 player.trollPlayers = player.trollPlayers.filter(t => t && (t.pvpRevenge || t.noExpire || !_tn.includes(t.n)));
-                if (player.trollPlayers.length !== _n0) logSys("<span class=\"text-rose-300\">白目玩家心滿意足地離開了……</span>");
+                if (player.trollPlayers.length !== _n0) logSys("<span class=\"text-rose-300\">\u767d\u76ee\u73a9\u5bb6\u5fc3\u6eff\u610f\u8db3\u5730\u96e2\u958b\u4e86\u2026\u2026</span>");
             }
         }
     }
@@ -1768,8 +1768,8 @@ function killPlayer() {
     if(player.cls === 'illusion') player.skills.forEach(s => { let _d = DB.skills[s]; if(_d && (_d.cube || _d.illuSummon || _d.painReflect || _d.dmgTakenReduce)) player.buffs[s] = 0; });
     
     if (state.riftRun) {
-        logSys('<span class="text-red-500 font-bold text-lg">你在時空裂痕中力竭倒下……（時空裂痕：死亡不損失經驗）</span>');
-        logCombat('你的角色已經死亡。', 'enemy');
+        logSys('<span class="text-red-500 font-bold text-lg">\u4f60\u5728\u6642\u7a7a\u88c2\u75d5\u4e2d\u529b\u7aed\u5012\u4e0b\u2026\u2026\uff08\u6642\u7a7a\u88c2\u75d5\uff1a\u6b7b\u4ea1\u4e0d\u640d\u5931\u7d93\u9a57\uff09</span>');
+        logCombat('\u4f60\u7684\u89d2\u8272\u5df2\u7d93\u6b7b\u4ea1\u3002', 'enemy');
         riftEndRun();   
         player.dead = false;
         player.statuses = { stun: 0, freeze: 0, stone: 0, poison: 0, poisonDmg: 0, poisonTick: 0, burn: 0, burnDmg: 0, burnTick: 0, scald: 0, scaldDmg: 0, scaldTick: 0, bleed: 0, bleedDmg: 0, bleedTick: 0, sleep: 0, silence: 0, paralyze: 0, magicseal: 0, armorBreak: 0, slowAtk: 0, cleave: 0, evilAura: 0 };   
@@ -1782,16 +1782,16 @@ function killPlayer() {
         return;
     }
     if (!_duelDeath) pvpChaoticDeathItemLoss();   
-    let msg = "你的角色已經死亡。（死亡不損失經驗值。）";
+    let msg = "\u4f60\u7684\u89d2\u8272\u5df2\u7d93\u6b7b\u4ea1\u3002\uff08\u6b7b\u4ea1\u4e0d\u640d\u5931\u7d93\u9a57\u503c\u3002\uff09";
     let _siegeDeath = (typeof isSiegeArea === 'function' && typeof mapState !== 'undefined' && mapState && isSiegeArea(mapState.current));
     
     if (_duelDeath) {
-        msg = '你在決鬥中倒下了。<span class="text-emerald-300">（決鬥落敗：不損失經驗、不掉落裝備、不影響性向值）</span>';
+        msg = '\u4f60\u5728\u6c7a\u9b25\u4e2d\u5012\u4e0b\u4e86\u3002<span class="text-emerald-300">\uff08\u6c7a\u9b25\u843d\u6557\uff1a\u4e0d\u640d\u5931\u7d93\u9a57\u3001\u4e0d\u6389\u843d\u88dd\u5099\u3001\u4e0d\u5f71\u97ff\u6027\u5411\u503c\uff09</span>';
     } else if (player.classicMode && !_siegeDeath) {
         let _actualLoss;    
         if (typeof window.__afkClassicDeath === 'function') _actualLoss = window.__afkClassicDeath(player);
         else { let _lossCap = Math.floor((getExpReq(player.lv) || 0) * 0.05); let _before = player.exp; player.exp = Math.max(0, player.exp - _lossCap); _actualLoss = _before - player.exp; }
-        msg = `你的角色已經死亡。<span class="text-red-300">（經典模式：損失了 ${_actualLoss} 點經驗）</span>`;
+        msg = `\u4f60\u7684\u89d2\u8272\u5df2\u7d93\u6b7b\u4ea1\u3002<span class="text-red-300">\uff08\u7d93\u5178\u6a21\u5f0f\uff1a\u640d\u5931\u4e86 ${_actualLoss} \u9ede\u7d93\u9a57\uff09</span>`;
         
         if (_actualLoss > 0) {
             if (!Array.isArray(player.deathLog)) player.deathLog = [];
@@ -1799,12 +1799,12 @@ function killPlayer() {
             while (player.deathLog.length > 10) player.deathLog.shift();
         }
     } else if (player.classicMode && _siegeDeath) {
-        msg = '你的角色已經死亡。<span class="text-amber-300">（攻城區：死亡不損失經驗值。）</span>';
+        msg = '\u4f60\u7684\u89d2\u8272\u5df2\u7d93\u6b7b\u4ea1\u3002<span class="text-amber-300">\uff08\u653b\u57ce\u5340\uff1a\u6b7b\u4ea1\u4e0d\u640d\u5931\u7d93\u9a57\u503c\u3002\uff09</span>';
     }
 
     
     logSys(`<span class="text-red-500 font-bold text-lg">${msg}</span>`);
-    logCombat(`你的角色已經死亡。`, 'enemy');
+    logCombat(`\u4f60\u7684\u89d2\u8272\u5df2\u7d93\u6b7b\u4ea1\u3002`, 'enemy');
     
     
     if (!_duelDeath) {
@@ -1830,7 +1830,7 @@ function killPlayer() {
 function trollCounterBarrierOnDamage(mob, dmg, ally) {
     if (!mob || !(dmg > 0) || !((mob._counterBarrier || 0) > 0) || mob.curHp <= 0 || mob._dead) return;
     mob._counterBarrier = 0;
-    logCombat(`<span class="font-bold" style="color:#fbbf24;">【反擊屏障】</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> 的屏障回應了攻擊！`, 'enemy');
+    logCombat(`<span class="font-bold" style="color:#fbbf24;">\u3010\u53cd\u64ca\u5c4f\u969c\u3011</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u5c4f\u969c\u56de\u61c9\u4e86\u653b\u64ca\uff01`, 'enemy');
     if (ally) { if (typeof enemyAttackAlly === 'function') enemyAttackAlly(mob, ally); }
     else if (!player.dead) enemyPhysicalAttack(mob, mapState.mobs.indexOf(mob), 0);
 }
@@ -1849,23 +1849,23 @@ function reflectWallOnDamage(mob, dmg, kind, ally) {
         let _now = Date.now();
         if (!reflectWallOnDamage._blockLogAt || _now - reflectWallOnDamage._blockLogAt >= 1000) {
             reflectWallOnDamage._blockLogAt = _now;
-            logCombat(`<span class="font-bold" style="color:#a78bfa;">【恐怖的面貌】</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> 免疫了${{ melee: '近距離', ranged: '遠距離', magic: '魔法', phys: '物理' }[rw.kind] || rw.kind}傷害！`, 'enemy');
+            logCombat(`<span class="font-bold" style="color:#a78bfa;">\u3010\u6050\u6016\u7684\u9762\u8c8c\u3011</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> \u514d\u75ab\u4e86${{ melee: '\u8fd1\u8ddd\u96e2', ranged: '\u9060\u8ddd\u96e2', magic: '\u9b54\u6cd5', phys: '\u7269\u7406' }[rw.kind] || rw.kind}\u50b7\u5bb3\uff01`, 'enemy');
         }
         return;
     }
     if (mob.curHp <= 0) return;
-    let _k = { melee: '近距離', ranged: '遠距離', magic: '魔法', phys: '物理' }[rw.kind] || rw.kind;
+    let _k = { melee: '\u8fd1\u8ddd\u96e2', ranged: '\u9060\u8ddd\u96e2', magic: '\u9b54\u6cd5', phys: '\u7269\u7406' }[rw.kind] || rw.kind;
     if (ally) {
         if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.incoming(ally,dmg,mob,{kind:kind,origin:'reflection',main:false,direct:true});
         ally.curHp -= dmg;
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.afterIncoming(ally,dmg,mob);  
-        logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">【血壁空間】</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> 反彈了${_k}傷害，協力·${ally._allyName} 受到 ${dmg} 點傷害！`, 'enemy');
-        if (ally.curHp <= 0) { ally.curHp = 0; ally._downed = true; ally._reviveCd = 150; logCombat(`<span class="text-amber-400 font-bold">協力傭兵 ${ally._allyName} 倒下了！（可用返生術立即復活，或 15 秒後自動使用復活卷軸，或回村免費復活）</span>`, 'enemy'); try { renderSquadPanel(); } catch (e) {} }
+        logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">\u3010\u8840\u58c1\u7a7a\u9593\u3011</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> \u53cd\u5f48\u4e86${_k}\u50b7\u5bb3\uff0c\u5354\u529b·${ally._allyName} \u53d7\u5230 ${dmg} \u9ede\u50b7\u5bb3\uff01`, 'enemy');
+        if (ally.curHp <= 0) { ally.curHp = 0; ally._downed = true; ally._reviveCd = 150; logCombat(`<span class="text-amber-400 font-bold">\u5354\u529b\u50ad\u5175 ${ally._allyName} \u5012\u4e0b\u4e86\uff01\uff08\u53ef\u7528\u8fd4\u751f\u8853\u7acb\u5373\u5fa9\u6d3b\uff0c\u6216 15 \u79d2\u5f8c\u81ea\u52d5\u4f7f\u7528\u5fa9\u6d3b\u5377\u8ef8\uff0c\u6216\u56de\u6751\u514d\u8cbb\u5fa9\u6d3b\uff09</span>`, 'enemy'); try { renderSquadPanel(); } catch (e) {} }
     } else {
         if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.incoming(player,dmg,mob,{kind:kind,origin:'reflection',main:false,direct:true});
         player.hp -= dmg;
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.afterIncoming(player,dmg,mob);  
-        logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">【血壁空間】</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> 反彈了${_k}傷害，你受到 ${dmg} 點傷害！`, 'enemy');
+        logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">\u3010\u8840\u58c1\u7a7a\u9593\u3011</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> \u53cd\u5f48\u4e86${_k}\u50b7\u5bb3\uff0c\u4f60\u53d7\u5230 ${dmg} \u9ede\u50b7\u5bb3\uff01`, 'enemy');
         if (player.hp <= 0 && typeof killPlayer === 'function') killPlayer();
     }
 }
@@ -1884,13 +1884,13 @@ function shieldDmgReduceProc(who, dmg) {
     if (!d0 || !d0.dmgReduceProc) return dmg;
     let p = d0.dmgReduceProc, rate = (p.rate || 0) + (p.per || 0) * (it.en || 0);
     if (Math.random() * 100 >= rate) return dmg;
-    logCombat(`<span class="font-bold" style="color:#93c5fd;">【${d0.n}】</span>盾牌吸收了部分衝擊（傷害 -${p.amt || 50}）。`, 'player');
+    logCombat(`<span class="font-bold" style="color:#93c5fd;">\u3010${d0.n}\u3011</span>\u76fe\u724c\u5438\u6536\u4e86\u90e8\u5206\u885d\u64ca\uff08\u50b7\u5bb3 -${p.amt || 50}\uff09\u3002`, 'player');
     return Math.max(0, dmg - (p.amt || 50));
 }
 function animateMobCast(mob) {
     if (mob && mob.curHp > 0 && typeof _mobAnimTrigger === 'function') _mobAnimTrigger(mob, 'skill');   
     if (mob && mob.curHp > 0) { try { if (typeof playMobSkill === 'function') playMobSkill(mob); } catch (e) {} }   
-    if (mob && mob.curHp > 0 && (mob.n === '死亡騎士' || mob.n === '真‧死亡騎士 冥皇丹特斯')) { try { if (typeof vfxCastShake === 'function') vfxCastShake(); } catch (e) {} }   
+    if (mob && mob.curHp > 0 && (mob.n === '\u6b7b\u4ea1\u9a0e\u58eb' || mob.n === '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af')) { try { if (typeof vfxCastShake === 'function') vfxCastShake(); } catch (e) {} }   
 }
 function castMobMagic(mob, sk) {
     if (!sk || !mob || mob.curHp<=0) return;
@@ -1967,7 +1967,7 @@ function _allyStatusInflictHeal(ally, beforeKeys) {
     for (let k in ally.statuses) {
         if (ally.statuses[k] > 0 && !beforeKeys[k]) {
             ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + heal);
-            logCombat(`<span class="text-emerald-300 font-bold">【牛鬼之子的黑戒】</span>協力·${ally._allyName} 因異常狀態激發生機，恢復了 ${heal} 點 HP。`, 'heal', 'mercenary');
+            logCombat(`<span class="text-emerald-300 font-bold">\u3010\u725b\u9b3c\u4e4b\u5b50\u7684\u9ed1\u6212\u3011</span>\u5354\u529b·${ally._allyName} \u56e0\u7570\u5e38\u72c0\u614b\u6fc0\u767c\u751f\u6a5f\uff0c\u6062\u5fa9\u4e86 ${heal} \u9ede HP\u3002`, 'heal', 'mercenary');
             return;
         }
     }
@@ -1983,57 +1983,57 @@ function _applyMobMagicToAllyInner(mob, sk, ally) {
     if (!mob || mob.curHp <= 0 || !ally || ally._downed || (ally.curHp || 0) <= 0 || !sk) return;
     let d = ally.d || {};
     if (!ally.statuses) ally.statuses = {};
-    let st = ally.statuses, mr = d.mr || 0, nm = '協力·' + ally._allyName;
+    let st = ally.statuses, mr = d.mr || 0, nm = '\u5354\u529b·' + ally._allyName;
     
     if (mob.un && ally.eq && ally.eq.shield) {
         let _tsd = DB.items[ally.eq.shield.id];
         if (_tsd && _tsd.undeadImmune && (ally._tombImmuneAt || 0) <= state.ticks) {
             ally._tombImmuneAt = state.ticks + (_tsd.undeadImmune.cdSec || 5) * 10;
-            logCombat(`<span class="font-bold" style="color:#e7d2a7;">【協力·${ally._allyName}·${_tsd.n}】</span>十字聖印閃耀，<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的${sk.skn || '法術'}被完全無效化！`, 'player-special', 'mercenary');
+            logCombat(`<span class="font-bold" style="color:#e7d2a7;">\u3010\u5354\u529b·${ally._allyName}·${_tsd.n}\u3011</span>\u5341\u5b57\u8056\u5370\u9583\u8000\uff0c<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684${sk.skn || '\u6cd5\u8853'}\u88ab\u5b8c\u5168\u7121\u6548\u5316\uff01`, 'player-special', 'mercenary');
             return;
         }
     }
     let _shMul = (mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1);   
     let _ch = (base) => Math.max(0, ((sk.pbase !== undefined ? sk.pbase : base) - mr) / 2);
     { let _rk = { freeze: 'freeze', stun: 'stun', paralyze: 'paralyze', slowatk: 'slow', poison: 'poison' }[sk.type]; if (_rk && allyStatusResisted(ally,_rk,mob)) return; }   
-    if (sk.type === 'stone') { if (allyStatusResisted(ally,'stone',mob)) return;   if (Math.random() * 100 < _ch(100)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'stone',60,mob):(st.stone=60));   logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 被石化了！`, 'enemy'); } return; }
-    if (sk.type === 'paralyze') { if (d.immPoison) return; if (Math.random() * 100 < _ch(50)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'paralyze',60,mob):(st.paralyze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 被麻痺了！`, 'enemy'); } return; }
+    if (sk.type === 'stone') { if (allyStatusResisted(ally,'stone',mob)) return;   if (Math.random() * 100 < _ch(100)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'stone',60,mob):(st.stone=60));   logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u88ab\u77f3\u5316\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'paralyze') { if (d.immPoison) return; if (Math.random() * 100 < _ch(50)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'paralyze',60,mob):(st.paralyze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u88ab\u9ebb\u75fa\u4e86\uff01`, 'enemy'); } return; }
     
     
-    if (sk.type === 'silence') { if (allyStatusResisted(ally,'silence',mob))   { logCombat(`<span class="text-amber-300 font-bold">【被敲爛的半邊頭盔】</span>抵擋了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 對 ${nm} 的沉默！`, 'mercenary'); return; } if (Math.random() * 100 < _ch(60)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'silence',60,mob):(st.silence=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 被沉默了！`, 'enemy'); } return; }
-    if (sk.type === 'magicseal') { if (Math.random() * 100 < _ch(100)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'magicseal',60,mob):(st.magicseal=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 的魔法被封印了！`, 'enemy'); } return; }
-    if (sk.type === 'freeze') { if (Math.random() * 100 < _ch(200)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'freeze',60,mob):(st.freeze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 被冰凍了！`, 'enemy'); } return; }
-    if (sk.type === 'stun') { if (Math.random() * 100 < _ch(150)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'stun',60,mob):(st.stun=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 被暈眩了！`, 'enemy'); } return; }
-    if (sk.type === 'slowatk') { if (Math.random() * 100 < _ch(150)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'slowAtk',(sk.dur || 8) * 10,mob):(st.slowAtk=(sk.dur || 8) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 攻擊速度大幅減慢！`, 'enemy'); } return; }
-    if (sk.type === 'scald') { if (Math.random() * 100 < _ch(200)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'scald',(sk.dur || 15) * 10,mob):(st.scald=(sk.dur || 15) * 10)); st.scaldDmg = _shMul * (sk.d || 100); st.scaldTick = (sk.tick || 3) * 10; logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 被燙傷了！`, 'enemy'); } return; }
-    if (sk.type === 'poison') { if (d.immPoison) return; if (Math.random() * 100 < _ch(100)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'poison',sk.dur * 10,mob):(st.poison=sk.dur * 10)); st.poisonDmg = Math.floor(_shMul * sk.d * mobRageDmgMult(mob)); st.poisonTick = sk.tick * 10; logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 中毒了！`, 'enemy'); } return; }
-    if (sk.type === 'burn') { if (allyStatusResisted(ally,'burn',mob)) return; (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'burn',sk.dur * 10,mob):(st.burn=sk.dur * 10)); st.burnDmg = Math.floor(_shMul * sk.d * mobRageDmgMult(mob)); st.burnTick = sk.tick * 10; logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm} 陷入灼燒！`, 'enemy'); return; }   
+    if (sk.type === 'silence') { if (allyStatusResisted(ally,'silence',mob))   { logCombat(`<span class="text-amber-300 font-bold">\u3010\u88ab\u6572\u721b\u7684\u534a\u908a\u982d\u76d4\u3011</span>\u62b5\u64cb\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c0d ${nm} \u7684\u6c89\u9ed8\uff01`, 'mercenary'); return; } if (Math.random() * 100 < _ch(60)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'silence',60,mob):(st.silence=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u88ab\u6c89\u9ed8\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'magicseal') { if (Math.random() * 100 < _ch(100)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'magicseal',60,mob):(st.magicseal=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u7684\u9b54\u6cd5\u88ab\u5c01\u5370\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'freeze') { if (Math.random() * 100 < _ch(200)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'freeze',60,mob):(st.freeze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u88ab\u51b0\u51cd\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'stun') { if (Math.random() * 100 < _ch(150)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'stun',60,mob):(st.stun=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u88ab\u6688\u7729\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'slowatk') { if (Math.random() * 100 < _ch(150)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'slowAtk',(sk.dur || 8) * 10,mob):(st.slowAtk=(sk.dur || 8) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u653b\u64ca\u901f\u5ea6\u5927\u5e45\u6e1b\u6162\uff01`, 'enemy'); } return; }
+    if (sk.type === 'scald') { if (Math.random() * 100 < _ch(200)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'scald',(sk.dur || 15) * 10,mob):(st.scald=(sk.dur || 15) * 10)); st.scaldDmg = _shMul * (sk.d || 100); st.scaldTick = (sk.tick || 3) * 10; logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u88ab\u71d9\u50b7\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'poison') { if (d.immPoison) return; if (Math.random() * 100 < _ch(100)) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'poison',sk.dur * 10,mob):(st.poison=sk.dur * 10)); st.poisonDmg = Math.floor(_shMul * sk.d * mobRageDmgMult(mob)); st.poisonTick = sk.tick * 10; logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u4e2d\u6bd2\u4e86\uff01`, 'enemy'); } return; }
+    if (sk.type === 'burn') { if (allyStatusResisted(ally,'burn',mob)) return; (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'burn',sk.dur * 10,mob):(st.burn=sk.dur * 10)); st.burnDmg = Math.floor(_shMul * sk.d * mobRageDmgMult(mob)); st.burnTick = sk.tick * 10; logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm} \u9677\u5165\u707c\u71d2\uff01`, 'enemy'); return; }   
     
     if (sk.type === 'weaken') {
         if (Math.random() * 100 < _ch(150)) {
-            if (allyStatusResisted(ally,'weaken',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} 抵抗了弱化！</span>`, 'magic');
-            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'weaken',(sk.dur || 15) * 10,mob):(st.weaken=(sk.dur || 15) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '弱化術'}，${nm} 陷入弱化！（攻擊傷害與命中下降·持續 ${sk.dur || 15} 秒）`, 'enemy'); }
+            if (allyStatusResisted(ally,'weaken',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} \u62b5\u6297\u4e86\u5f31\u5316\uff01</span>`, 'magic');
+            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'weaken',(sk.dur || 15) * 10,mob):(st.weaken=(sk.dur || 15) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u5f31\u5316\u8853'}\uff0c${nm} \u9677\u5165\u5f31\u5316\uff01\uff08\u653b\u64ca\u50b7\u5bb3\u8207\u547d\u4e2d\u4e0b\u964d·\u6301\u7e8c ${sk.dur || 15} \u79d2\uff09`, 'enemy'); }
         }
         return;
     }
     if (sk.type === 'disease') {
         if (Math.random() * 100 < _ch(150)) {
-            if (allyStatusResisted(ally,'disease',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} 抵抗了疾病！</span>`, 'magic');
-            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'disease',(sk.dur || 20) * 10,mob):(st.disease=(sk.dur || 20) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '疾病術'}，${nm} 陷入疾病！（防禦與命中下降·持續 ${sk.dur || 20} 秒）`, 'enemy'); }
+            if (allyStatusResisted(ally,'disease',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} \u62b5\u6297\u4e86\u75be\u75c5\uff01</span>`, 'magic');
+            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'disease',(sk.dur || 20) * 10,mob):(st.disease=(sk.dur || 20) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u75be\u75c5\u8853'}\uff0c${nm} \u9677\u5165\u75be\u75c5\uff01\uff08\u9632\u79a6\u8207\u547d\u4e2d\u4e0b\u964d·\u6301\u7e8c ${sk.dur || 20} \u79d2\uff09`, 'enemy'); }
         }
         return;
     }
     if (sk.type === 'potionfrost') {
         if (Math.random() * 100 < _ch(150)) {
-            if (allyStatusResisted(ally,'potionFrost',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} 抵抗了藥水霜化！</span>`, 'magic');
-            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'potionFrost',(sk.dur || 8) * 10,mob):(st.potionFrost=(sk.dur || 8) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '枯竭詛咒'}，${nm} 陷入藥水霜化！（治癒藥水恢復量減少 50%·持續 ${sk.dur || 8} 秒）`, 'enemy'); }
+            if (allyStatusResisted(ally,'potionFrost',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} \u62b5\u6297\u4e86\u85e5\u6c34\u971c\u5316\uff01</span>`, 'magic');
+            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'potionFrost',(sk.dur || 8) * 10,mob):(st.potionFrost=(sk.dur || 8) * 10)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u67af\u7aed\u8a5b\u5492'}\uff0c${nm} \u9677\u5165\u85e5\u6c34\u971c\u5316\uff01\uff08\u6cbb\u7652\u85e5\u6c34\u6062\u5fa9\u91cf\u6e1b\u5c11 50%·\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy'); }
         }
         return;
     }
     
     if (sk.type === 'foulwater') {
         (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'foulWater',(sk.dur || 8) * 10,mob):(st.foulWater=(sk.dur || 8) * 10));
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '汙濁之水'}，${nm} 陷入汙濁之水！（受到的治癒效果減半·持續 ${sk.dur || 8} 秒）`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u6c59\u6fc1\u4e4b\u6c34'}\uff0c${nm} \u9677\u5165\u6c59\u6fc1\u4e4b\u6c34\uff01\uff08\u53d7\u5230\u7684\u6cbb\u7652\u6548\u679c\u6e1b\u534a·\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy');
         return;
     }
     
@@ -2044,13 +2044,13 @@ function _applyMobMagicToAllyInner(mob, sk, ally) {
             let _slowed = !allyStatusResisted(ally,'slow',mob);
             if (_slowed) (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'slowAtk',(sk.dur || 8) * 10,mob):(st.slowAtk=(sk.dur || 8) * 10));
             if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(ally);   
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '寒冰吐息'}，驅散了 ${nm} 的增益狀態${_slowed ? '，並使其攻擊速度大幅減慢！' : '。'}`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u5bd2\u51b0\u5410\u606f'}\uff0c\u9a45\u6563\u4e86 ${nm} \u7684\u589e\u76ca\u72c0\u614b${_slowed ? '\uff0c\u4e26\u4f7f\u5176\u653b\u64ca\u901f\u5ea6\u5927\u5e45\u6e1b\u6162\uff01' : '\u3002'}`, 'enemy');
         }
         return;
     }
     if (sk.dmg) {
         let _asleepA = st.sleep > 0;   
-        if (!_asleepA && ally.buffs && ally.buffs.sk_dark_dodge > 0 && sk.alwaysHit && Math.random() < 0.5) { logCombat(`<span class="font-bold" style="color:#c4b5fd;">【暗影閃避】</span>協力·${ally._allyName} 看穿並閃過了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的 ${sk.skn || '魔法'}。`, 'evade', 'enemy'); return; }   
+        if (!_asleepA && ally.buffs && ally.buffs.sk_dark_dodge > 0 && sk.alwaysHit && Math.random() < 0.5) { logCombat(`<span class="font-bold" style="color:#c4b5fd;">\u3010\u6697\u5f71\u9583\u907f\u3011</span>\u5354\u529b·${ally._allyName} \u770b\u7a7f\u4e26\u9583\u904e\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684 ${sk.skn || '\u9b54\u6cd5'}\u3002`, 'evade', 'enemy'); return; }   
         let baseM = roll(sk.dmg[0], sk.dmg[1]);
         let extra = (sk.db || 0) + (sk.dbLv ? (mob.lv || 0) * (sk.dbLvMult || 1) : 0);
         let resF = 1.0;
@@ -2064,7 +2064,7 @@ function _applyMobMagicToAllyInner(mob, sk, ally) {
         
         if (sk.ele === 'fire' && d.fireNullify && state.ticks >= (ally._fireNullCd || 0)) {
             ally._fireNullCd = state.ticks + (d.fireNullifyTicks || 100);
-            logCombat(`<span class="font-bold" style="color:#fca5a5;">【火熱愛意】</span>協力·${ally._allyName} 化解了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的火屬性傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u706b\u71b1\u611b\u610f\u3011</span>\u5354\u529b·${ally._allyName} \u5316\u89e3\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u706b\u5c6c\u6027\u50b7\u5bb3\u3002`, 'magic');
             return;
         }
         if (window.__afkPetTankRaw) { let __ptm = window.__afkPetTankRaw(ally, baseM + extra, mob, sk.fixedDmg ? 'fixed' : 'magic', sk); baseM *= __ptm; extra *= __ptm; }    
@@ -2086,13 +2086,13 @@ function _applyMobMagicToAllyInner(mob, sk, ally) {
         ally.curHp -= dmg;
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.afterIncoming(ally,dmg,mob);  
         if (dmg > 0 && !ally._stunCycle) { ally._atkCd = (ally._atkCd || 0) + (window.__afkHitstunFor ? window.__afkHitstunFor(ally) : ((ally.d && ally.d.hitstun) || 0)); ally._stunCycle = true; }       
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，對 ${nm} 造成 ${dmg} 點魔法傷害。`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u5c0d ${nm} \u9020\u6210 ${dmg} \u9ede\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'enemy');
         if (sk.vamp || sk.vampFull) { let heal = sk.vampFull ? dmg : roll(sk.vamp[0], sk.vamp[1]); mob.curHp = Math.min(mob.hp, mob.curHp + heal); }
         if (sk.sec) {   
             let s = sk.sec, _sc = (b) => Math.random() * 100 < Math.max(0, ((s.pbase !== undefined ? s.pbase : b) - mr) / 2);
             if (s.type === 'blind' && _sc(200)) {
-                if (allyStatusResisted(ally,'blind',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} 抵抗了目盲！</span>`, 'magic');
-                else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'blind',(s.dur || 15) * 10,mob):(st.blind=(s.dur || 15) * 10)); logCombat(`${nm} 陷入目盲！（命中大幅下降·持續 ${s.dur || 15} 秒）`, 'enemy'); }
+                if (allyStatusResisted(ally,'blind',mob)) logCombat(`<span class="text-sky-300 font-bold">${nm} \u62b5\u6297\u4e86\u76ee\u76f2\uff01</span>`, 'magic');
+                else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'blind',(s.dur || 15) * 10,mob):(st.blind=(s.dur || 15) * 10)); logCombat(`${nm} \u9677\u5165\u76ee\u76f2\uff01\uff08\u547d\u4e2d\u5927\u5e45\u4e0b\u964d·\u6301\u7e8c ${s.dur || 15} \u79d2\uff09`, 'enemy'); }
             }
             else if (s.type === 'freeze') { if (_sc(200) && !allyStatusResisted(ally,'freeze',mob)  ) (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'freeze',60,mob):(st.freeze=60)); }
             else if (s.type === 'stun') { if (_sc(150) && !allyStatusResisted(ally,'stun',mob)  ) (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(ally,'stun',(s.dur || 6) * 10,mob):(st.stun=(s.dur || 6) * 10)); }
@@ -2107,7 +2107,7 @@ function _applyMobMagicToAllyInner(mob, sk, ally) {
         if ((d.hurtExplode || 0) > 0 && dmg > 0) bombFlowerExplode(ally);   
         if (dmg > 0) _allyRelicOnDamageHeal(ally);   
         if (dmg > 0 && ally.curHp > 0 && typeof allyRapidfire === 'function') allyRapidfire(ally, true, true);   
-        if (ally.curHp <= 0) { ally.curHp = 0; ally._downed = true; ally._reviveCd = 150; logCombat(`<span class="text-amber-400 font-bold">協力傭兵 ${ally._allyName} 倒下了！（可用返生術立即復活，或 15 秒後自動使用復活卷軸，或回村免費復活）</span>`, 'enemy'); try { renderSquadPanel(); } catch (e) {} }
+        if (ally.curHp <= 0) { ally.curHp = 0; ally._downed = true; ally._reviveCd = 150; logCombat(`<span class="text-amber-400 font-bold">\u5354\u529b\u50ad\u5175 ${ally._allyName} \u5012\u4e0b\u4e86\uff01\uff08\u53ef\u7528\u8fd4\u751f\u8853\u7acb\u5373\u5fa9\u6d3b\uff0c\u6216 15 \u79d2\u5f8c\u81ea\u52d5\u4f7f\u7528\u5fa9\u6d3b\u5377\u8ef8\uff0c\u6216\u56de\u6751\u514d\u8cbb\u5fa9\u6d3b\uff09</span>`, 'enemy'); try { renderSquadPanel(); } catch (e) {} }
         return;
     }
 }
@@ -2125,7 +2125,7 @@ function _applyMobMagicInner(mob, sk) {
         let _tsd = DB.items[player.eq.shield.id];
         if (_tsd && _tsd.undeadImmune && (player._tombImmuneAt || 0) <= state.ticks) {
             player._tombImmuneAt = state.ticks + (_tsd.undeadImmune.cdSec || 5) * 10;
-            logCombat(`<span class="font-bold" style="color:#e7d2a7;">【${_tsd.n}】</span>十字聖印閃耀，<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的${sk.skn || '法術'}被完全無效化！`, 'player-special');
+            logCombat(`<span class="font-bold" style="color:#e7d2a7;">\u3010${_tsd.n}\u3011</span>\u5341\u5b57\u8056\u5370\u9583\u8000\uff0c<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684${sk.skn || '\u6cd5\u8853'}\u88ab\u5b8c\u5168\u7121\u6548\u5316\uff01`, 'player-special');
             return;
         }
     }
@@ -2135,7 +2135,7 @@ function _applyMobMagicInner(mob, sk) {
         let _kinds = ['melee', 'ranged', 'magic'];
         let _k = _kinds[Math.floor(Math.random() * _kinds.length)];
         mob._reflectWall = { kind: _k, until: state.ticks + (sk.dur || 10) * 10 };
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放 ${sk.skn || '血壁空間'}，獲得了<span class="font-bold" style="color:#f87171;">${{ melee: '近距離', ranged: '遠距離', magic: '魔法', phys: '物理' }[_k]}反射</span>（10 秒）！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e ${sk.skn || '\u8840\u58c1\u7a7a\u9593'}\uff0c\u7372\u5f97\u4e86<span class="font-bold" style="color:#f87171;">${{ melee: '\u8fd1\u8ddd\u96e2', ranged: '\u9060\u8ddd\u96e2', magic: '\u9b54\u6cd5', phys: '\u7269\u7406' }[_k]}\u53cd\u5c04</span>\uff0810 \u79d2\uff09\uff01`, 'enemy');
         return;
     }
     
@@ -2144,7 +2144,7 @@ function _applyMobMagicInner(mob, sk) {
         let _kinds = ['melee', 'ranged', 'magic'];
         let _k = _kinds[Math.floor(Math.random() * _kinds.length)];
         mob._reflectWall = { kind: _k, until: state.ticks + (sk.dur || 10) * 10, block: true };
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 展露 ${sk.skn || '恐怖的面貌'}，<span class="font-bold" style="color:#a78bfa;">免疫${{ melee: '近距離', ranged: '遠距離', magic: '魔法', phys: '物理' }[_k]}傷害</span>（${sk.dur || 10} 秒）！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c55\u9732 ${sk.skn || '\u6050\u6016\u7684\u9762\u8c8c'}\uff0c<span class="font-bold" style="color:#a78bfa;">\u514d\u75ab${{ melee: '\u8fd1\u8ddd\u96e2', ranged: '\u9060\u8ddd\u96e2', magic: '\u9b54\u6cd5', phys: '\u7269\u7406' }[_k]}\u50b7\u5bb3</span>\uff08${sk.dur || 10} \u79d2\uff09\uff01`, 'enemy');
         return;
     }
     
@@ -2153,18 +2153,18 @@ function _applyMobMagicInner(mob, sk) {
         if(!mob || mob.curHp <= 0) return;
         if((mob._counterBarrier || 0) > 0) return;   
         mob._counterBarrier = 1;
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 展開 ${sk.skn || '反擊屏障'}，<span class="font-bold" style="color:#fbbf24;">受到傷害時將立即反擊</span>！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c55\u958b ${sk.skn || '\u53cd\u64ca\u5c4f\u969c'}\uff0c<span class="font-bold" style="color:#fbbf24;">\u53d7\u5230\u50b7\u5bb3\u6642\u5c07\u7acb\u5373\u53cd\u64ca</span>\uff01`, 'enemy');
         return;
     }
     if(inAbsBarrier()) return;   
     if(!mob || mob.curHp <= 0) return;   
-    if(mob.st && mob.st.confuse > 0) {     logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 思緒混亂，無法施放技能。`, 'magic'); return; }   
+    if(mob.st && mob.st.confuse > 0) {     logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u601d\u7dd2\u6df7\u4e82\uff0c\u7121\u6cd5\u65bd\u653e\u6280\u80fd\u3002`, 'magic'); return; }   
     
     
     if(sk.type === 'extra_attack') {
         if(player.dead) return;
         let idx = mapState.mobs.indexOf(mob);
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '衝擊之暈'}，追加一次攻擊！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u885d\u64ca\u4e4b\u6688'}\uff0c\u8ffd\u52a0\u4e00\u6b21\u653b\u64ca\uff01`, 'enemy');
         enemyPhysicalAttack(mob, idx, sk.stunChance || 0, sk.atkDmg || null, (sk.atkDb != null ? sk.atkDb : null));
         return;
     }
@@ -2172,7 +2172,7 @@ function _applyMobMagicInner(mob, sk) {
     if(sk.type === 'multi_attack') {
         if(player.dead) return;
         let idx = mapState.mobs.indexOf(mob);
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '三重矢'}，連續攻擊！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u4e09\u91cd\u77e2'}\uff0c\u9023\u7e8c\u653b\u64ca\uff01`, 'enemy');
         let times = sk.times || 3;
         for(let t = 0; t < times; t++) { if(player.dead || mob.curHp <= 0) break; enemyPhysicalAttack(mob, idx, 0, sk.atkDmg || null, (sk.atkDb != null ? sk.atkDb : null)); }   
         return;
@@ -2182,7 +2182,7 @@ function _applyMobMagicInner(mob, sk) {
         if(player.dead) return;
         if(mapState.mobs.filter(x => x).length >= 3) return;
         let idx = mapState.mobs.indexOf(mob);
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '呼喚盟友'}，追加一次攻擊！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u547c\u559a\u76df\u53cb'}\uff0c\u8ffd\u52a0\u4e00\u6b21\u653b\u64ca\uff01`, 'enemy');
         enemyPhysicalAttack(mob, idx, sk.stunChance || 0);
         return;
     }
@@ -2193,14 +2193,14 @@ function _applyMobMagicInner(mob, sk) {
             let _gB = sk.drBase || 1, _gB50 = (sk.dr50 != null ? sk.dr50 : _gB + 1), _gStep = sk.drStep || 1;
             mob._siegeDrVal = (mob.lv >= 50) ? (_gB50 + _gStep * Math.floor((mob.lv - 50) / 10)) : _gB;
             mob._siegeDrEnd = state.ticks + 150;
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '堅固防護'}，傷害減免提升了！`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u5805\u56fa\u9632\u8b77'}\uff0c\u50b7\u5bb3\u6e1b\u514d\u63d0\u5347\u4e86\uff01`, 'enemy');
         } else if(sk.buffKind === 'volley') {
             mob._siegeDmgEnd = state.ticks + 120; mob._siegeHitEnd = state.ticks + 120;
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '暴風神射'}，攻勢更猛了！`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u66b4\u98a8\u795e\u5c04'}\uff0c\u653b\u52e2\u66f4\u731b\u4e86\uff01`, 'enemy');
         } else if(sk.buffKind === 'acguard') {   
             mob._acGuardVal = sk.acDown || 7;
             mob._acGuardEnd = state.ticks + (sk.dur || 30) * 10;
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '鋼鐵防護'}，防護大幅提升！（AC-${mob._acGuardVal}，持續 ${sk.dur || 30} 秒）`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u92fc\u9435\u9632\u8b77'}\uff0c\u9632\u8b77\u5927\u5e45\u63d0\u5347\uff01\uff08AC-${mob._acGuardVal}\uff0c\u6301\u7e8c ${sk.dur || 30} \u79d2\uff09`, 'enemy');
         }
         return;
     }
@@ -2209,7 +2209,7 @@ function _applyMobMagicInner(mob, sk) {
         if(player.dead) return;
         (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'armorBreak',(sk.dur || 8) * 10,mob):(player.statuses.armorBreak=(sk.dur || 8) * 10));  
         player.statuses.armorBreakPct = sk.pct || 50;   
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 使出 ${sk.skn || '破壞盔甲'}，破壞了你的防禦！（一般攻擊受傷 +${sk.pct || 50}%，持續 ${sk.dur || 8} 秒）`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u4f7f\u51fa ${sk.skn || '\u7834\u58de\u76d4\u7532'}\uff0c\u7834\u58de\u4e86\u4f60\u7684\u9632\u79a6\uff01\uff08\u4e00\u822c\u653b\u64ca\u53d7\u50b7 +${sk.pct || 50}%\uff0c\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy');
         return;
     }
     
@@ -2217,7 +2217,7 @@ function _applyMobMagicInner(mob, sk) {
         if(player.dead) return;
         (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'evilAura',(sk.dur || 6) * 10,mob):(player.statuses.evilAura=(sk.dur || 6) * 10));
         calcStats();   
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放 ${sk.skn || '邪靈之氣'}，邪氣纏身！（AC+${sk.acUp || 10}、ER−${sk.erDown || 10}，持續 ${sk.dur || 6} 秒）`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e ${sk.skn || '\u90aa\u9748\u4e4b\u6c23'}\uff0c\u90aa\u6c23\u7e8f\u8eab\uff01\uff08AC+${sk.acUp || 10}\u3001ER\u2212${sk.erDown || 10}\uff0c\u6301\u7e8c ${sk.dur || 6} \u79d2\uff09`, 'enemy');
         return;
     }
     
@@ -2230,7 +2230,7 @@ function _applyMobMagicInner(mob, sk) {
         else if (sk.heal) _h = roll(sk.heal[0], sk.heal[1]);
         else _h = 30 + Math.floor(Math.random() * 31);
         mob.curHp = Math.min(mob.hp, mob.curHp + _h);
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放 ${sk.skn || "初級治癒術"}，恢復了 ${_h} 點 HP。`, "enemy");
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e ${sk.skn || "\u521d\u7d1a\u6cbb\u7652\u8853"}\uff0c\u6062\u5fa9\u4e86 ${_h} \u9ede HP\u3002`, "enemy");
         renderMobs();
         return;
     }
@@ -2243,7 +2243,7 @@ function _applyMobMagicInner(mob, sk) {
             dice: sk.healDice || [1, 20],
             bonus: Math.floor((mob.lv || 1) / 3)
         };
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放 ${sk.skn || '生命的祝福'}，血盟同伴開始恢復生命！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e ${sk.skn || '\u751f\u547d\u7684\u795d\u798f'}\uff0c\u8840\u76df\u540c\u4f34\u958b\u59cb\u6062\u5fa9\u751f\u547d\uff01`, 'enemy');
         return;
     }
     
@@ -2256,7 +2256,7 @@ function _applyMobMagicInner(mob, sk) {
             }
         });
         if(_tbHealed) {
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放 ${sk.skn || '生命的祝福'}，治癒了場上的玩家們！`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e ${sk.skn || '\u751f\u547d\u7684\u795d\u798f'}\uff0c\u6cbb\u7652\u4e86\u5834\u4e0a\u7684\u73a9\u5bb6\u5011\uff01`, 'enemy');
             renderMobs();
         }
         return;
@@ -2273,8 +2273,8 @@ function _applyMobMagicInner(mob, sk) {
         if(Math.random() * 100 < chance && !player.dead) {
             
             let _sd = 60;
-            if (hasStoneEssenceHelm()) { _sd = 30; player._stoneEssUntil = state.ticks + 100; logCombat('<span class="font-bold text-stone-300">【石化精髓】</span>石化魔法被淬鍊為守護之力！（傷害減免 +50、MR +50，10 秒）', 'player-special'); }
-            (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stone',_sd,mob):(player.statuses.stone=_sd)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你被石化了！`, 'enemy');
+            if (hasStoneEssenceHelm()) { _sd = 30; player._stoneEssUntil = state.ticks + 100; logCombat('<span class="font-bold text-stone-300">\u3010\u77f3\u5316\u7cbe\u9ad3\u3011</span>\u77f3\u5316\u9b54\u6cd5\u88ab\u6dec\u934a\u70ba\u5b88\u8b77\u4e4b\u529b\uff01\uff08\u50b7\u5bb3\u6e1b\u514d +50\u3001MR +50\uff0c10 \u79d2\uff09', 'player-special'); }
+            (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stone',_sd,mob):(player.statuses.stone=_sd)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u88ab\u77f3\u5316\u4e86\uff01`, 'enemy');
             if (typeof antEyeTryTrigger === 'function') antEyeTryTrigger();   
         }
         return;
@@ -2282,44 +2282,44 @@ function _applyMobMagicInner(mob, sk) {
     if(sk.type === 'paralyze') {
         if(window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.knownImmune(player,sk.type,player.d.immPoison,mob):player.d.immPoison) return;   
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 50) - player.d.mr) / 2);
-        if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('paralyze',mob) || player.d.immPoison)   { logCombat('<span class="text-sky-300 font-bold">你抵抗了麻痺！</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'paralyze',60,mob):(player.statuses.paralyze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你被麻痺了！`, 'enemy'); } }
+        if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('paralyze',mob) || player.d.immPoison)   { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u9ebb\u75fa\uff01</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'paralyze',60,mob):(player.statuses.paralyze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u88ab\u9ebb\u75fa\u4e86\uff01`, 'enemy'); } }
         return;
     }
     if(sk.type === 'silence') {
         let base = (sk.pbase !== undefined ? sk.pbase : 60);
-        if(sk.cd === 100 && mob.n === "卡司特王") base = 100;
+        if(sk.cd === 100 && mob.n === "\u5361\u53f8\u7279\u738b") base = 100;
         let chance = Math.max(0, (base - player.d.mr) / 2);
         if(Math.random() * 100 < chance && !player.dead) {
-            if (playerStatusResisted('silence',mob))   { logCombat(`<span class="text-amber-300 font-bold">【被敲爛的半邊頭盔】</span>抵擋了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的沉默！`, 'player-special'); }   
-            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'silence',60,mob):(player.statuses.silence=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你被沉默了！`, 'enemy'); }
+            if (playerStatusResisted('silence',mob))   { logCombat(`<span class="text-amber-300 font-bold">\u3010\u88ab\u6572\u721b\u7684\u534a\u908a\u982d\u76d4\u3011</span>\u62b5\u64cb\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u6c89\u9ed8\uff01`, 'player-special'); }   
+            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'silence',60,mob):(player.statuses.silence=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u88ab\u6c89\u9ed8\u4e86\uff01`, 'enemy'); }
         }
         return;
     }
     if(sk.type === 'magicseal') {
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 100) - player.d.mr) / 2);
-        if(Math.random() * 100 < chance && !player.dead) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'magicseal',60,mob):(player.statuses.magicseal=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你的魔法遭到封印了！`, 'enemy'); }
+        if(Math.random() * 100 < chance && !player.dead) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'magicseal',60,mob):(player.statuses.magicseal=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u7684\u9b54\u6cd5\u906d\u5230\u5c01\u5370\u4e86\uff01`, 'enemy'); }
         return;
     }
     if(sk.type === 'freeze') {
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 200) - player.d.mr) / 2);
-        if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('freeze',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了冰凍！</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'freeze',60,mob):(player.statuses.freeze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你被冰凍了！`, 'enemy'); } }
+        if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('freeze',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u51b0\u51cd\uff01</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'freeze',60,mob):(player.statuses.freeze=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u88ab\u51b0\u51cd\u4e86\uff01`, 'enemy'); } }
         return;
     }
     if(sk.type === 'scald') {
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 200) - player.d.mr) / 2);
         if(Math.random() * 100 < chance && !player.dead) {
-            if(playerStatusResisted('scald',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了燙傷！</span>', 'magic'); return; }   
+            if(playerStatusResisted('scald',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u71d9\u50b7\uff01</span>', 'magic'); return; }   
             let _scD = ((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * (sk.d||100);   
             (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'scald',(sk.dur||15) * 10,mob):(player.statuses.scald=(sk.dur||15) * 10)); player.statuses.scaldDmg = _scD; player.statuses.scaldTick = (sk.tick||3) * 10;
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你被燙傷了！每 ${sk.tick||3} 秒受到 ${_scD} 點固定傷害。`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u88ab\u71d9\u50b7\u4e86\uff01\u6bcf ${sk.tick||3} \u79d2\u53d7\u5230 ${_scD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
         }
         return;
     }
     if(sk.type === 'stun') {
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 150) - player.d.mr) / 2);
         if(Math.random() * 100 < chance && !player.dead) {
-            if(playerStatusResisted('stun',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了暈眩！</span>', 'magic'); }
-            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stun',60,mob):(player.statuses.stun=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你被暈眩了！`, 'enemy'); }
+            if(playerStatusResisted('stun',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u6688\u7729\uff01</span>', 'magic'); }
+            else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stun',60,mob):(player.statuses.stun=60)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u88ab\u6688\u7729\u4e86\uff01`, 'enemy'); }
         }
         return;
     }
@@ -2329,11 +2329,11 @@ function _applyMobMagicInner(mob, sk) {
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 150) - player.d.mr) / 2);
         if(Math.random() * 100 < chance) {
             if (playerStatusResisted('slow',mob)) {
-                logCombat('<span class="text-sky-300 font-bold">你抵抗了緩速！</span>', 'magic');
+                logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u7de9\u901f\uff01</span>', 'magic');
             } else {
                 (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'slowAtk',(sk.dur || 8) * 10,mob):(player.statuses.slowAtk=(sk.dur || 8) * 10));
                 calcStats();
-                logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '緩速'}，使你的攻擊速度大幅減慢！（持續 ${sk.dur || 8} 秒）`, 'enemy');
+                logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u7de9\u901f'}\uff0c\u4f7f\u4f60\u7684\u653b\u64ca\u901f\u5ea6\u5927\u5e45\u6e1b\u6162\uff01\uff08\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy');
                 updateUI();
             }
         }
@@ -2344,9 +2344,9 @@ function _applyMobMagicInner(mob, sk) {
         if(player.dead) return;
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 150) - player.d.mr) / 2);
         if(Math.random() * 100 < chance) {
-            if(playerStatusResisted('weaken',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了弱化！</span>', 'magic'); return; }   
+            if(playerStatusResisted('weaken',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u5f31\u5316\uff01</span>', 'magic'); return; }   
             (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'weaken',(sk.dur || 15) * 10,mob):(player.statuses.weaken=(sk.dur || 15) * 10));
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '弱化術'}，你陷入了<span class="font-bold" style="color:#fbbf24;">弱化</span>！（攻擊傷害與命中下降·持續 ${sk.dur || 15} 秒）`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u5f31\u5316\u8853'}\uff0c\u4f60\u9677\u5165\u4e86<span class="font-bold" style="color:#fbbf24;">\u5f31\u5316</span>\uff01\uff08\u653b\u64ca\u50b7\u5bb3\u8207\u547d\u4e2d\u4e0b\u964d·\u6301\u7e8c ${sk.dur || 15} \u79d2\uff09`, 'enemy');
         }
         return;
     }
@@ -2355,9 +2355,9 @@ function _applyMobMagicInner(mob, sk) {
         if(player.dead) return;
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 150) - player.d.mr) / 2);
         if(Math.random() * 100 < chance) {
-            if(playerStatusResisted('disease',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了疾病！</span>', 'magic'); return; }
+            if(playerStatusResisted('disease',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u75be\u75c5\uff01</span>', 'magic'); return; }
             (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'disease',(sk.dur || 20) * 10,mob):(player.statuses.disease=(sk.dur || 20) * 10));
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '疾病術'}，你陷入了<span class="font-bold" style="color:#a3e635;">疾病</span>！（防禦與命中下降·持續 ${sk.dur || 20} 秒）`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u75be\u75c5\u8853'}\uff0c\u4f60\u9677\u5165\u4e86<span class="font-bold" style="color:#a3e635;">\u75be\u75c5</span>\uff01\uff08\u9632\u79a6\u8207\u547d\u4e2d\u4e0b\u964d·\u6301\u7e8c ${sk.dur || 20} \u79d2\uff09`, 'enemy');
         }
         return;
     }
@@ -2366,9 +2366,9 @@ function _applyMobMagicInner(mob, sk) {
         if(player.dead) return;
         let chance = Math.max(0, ((sk.pbase !== undefined ? sk.pbase : 150) - player.d.mr) / 2);
         if(Math.random() * 100 < chance) {
-            if(playerStatusResisted('potionFrost',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了藥水霜化！</span>', 'magic'); return; }
+            if(playerStatusResisted('potionFrost',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u85e5\u6c34\u971c\u5316\uff01</span>', 'magic'); return; }
             (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'potionFrost',(sk.dur || 8) * 10,mob):(player.statuses.potionFrost=(sk.dur || 8) * 10));
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '枯竭詛咒'}，你陷入了<span class="font-bold" style="color:#93c5fd;">藥水霜化</span>！（治癒藥水恢復量減少 50%·持續 ${sk.dur || 8} 秒）`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u67af\u7aed\u8a5b\u5492'}\uff0c\u4f60\u9677\u5165\u4e86<span class="font-bold" style="color:#93c5fd;">\u85e5\u6c34\u971c\u5316</span>\uff01\uff08\u6cbb\u7652\u85e5\u6c34\u6062\u5fa9\u91cf\u6e1b\u5c11 50%·\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy');
         }
         return;
     }
@@ -2376,7 +2376,7 @@ function _applyMobMagicInner(mob, sk) {
     if(sk.type === 'foulwater') {
         if(player.dead) return;
         (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'foulWater',(sk.dur || 8) * 10,mob):(player.statuses.foulWater=(sk.dur || 8) * 10));
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '汙濁之水'}，你陷入了<span class="font-bold" style="color:#67e8f9;">汙濁之水</span>！（受到的治癒效果減半·持續 ${sk.dur || 8} 秒）`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u6c59\u6fc1\u4e4b\u6c34'}\uff0c\u4f60\u9677\u5165\u4e86<span class="font-bold" style="color:#67e8f9;">\u6c59\u6fc1\u4e4b\u6c34</span>\uff01\uff08\u53d7\u5230\u7684\u6cbb\u7652\u6548\u679c\u6e1b\u534a·\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy');
         return;
     }
     if(sk.type === 'self_haste') {
@@ -2384,33 +2384,33 @@ function _applyMobMagicInner(mob, sk) {
         mob.atkSpd = sk.spd;
         mob._hasteTicks = (sk.dur || 8) * 10;   
         mob._atkCd = Math.max(1, Math.floor(mob.atkSpd * 10));
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 對自己施放了 ${sk.skn || '加速術'}，攻擊速度提升！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c0d\u81ea\u5df1\u65bd\u653e\u4e86 ${sk.skn || '\u52a0\u901f\u8853'}\uff0c\u653b\u64ca\u901f\u5ea6\u63d0\u5347\uff01`, 'enemy');
         return;
     }
     
     if(sk.type === 'poison') {
         if(window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.knownImmune(player,sk.type,player.d.immPoison,mob):player.d.immPoison) return;   
         let base = (sk.pbase !== undefined ? sk.pbase : 100);
-        if(sk.pbase === undefined && (mob.n === "妖魔殭屍" || mob.n === "蟑螂人")) base = 60;
+        if(sk.pbase === undefined && (mob.n === "\u5996\u9b54\u6bad\u5c4d" || mob.n === "\u87d1\u8782\u4eba")) base = 60;
         let chance = Math.max(0, (base - player.d.mr) / 2);
         if(Math.random() * 100 < chance && !player.dead) {
-            if(playerStatusResisted('poison',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了中毒！</span>', 'magic'); return; }   
+            if(playerStatusResisted('poison',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u4e2d\u6bd2\uff01</span>', 'magic'); return; }   
             let _poD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * sk.d * mobRageDmgMult(mob));   
             (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'poison',sk.dur * 10,mob):(player.statuses.poison=sk.dur * 10));
             player.statuses.poisonDmg = _poD;
             player.statuses.poisonTick = sk.tick * 10;
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你中毒了！每 ${sk.tick} 秒受到 ${_poD} 點固定傷害。`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u4e2d\u6bd2\u4e86\uff01\u6bcf ${sk.tick} \u79d2\u53d7\u5230 ${_poD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
         }
         return;
     }
     
     if(sk.type === 'burn') {
-        if(playerStatusResisted('burn',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了灼燒！</span>', 'magic'); return; }   
+        if(playerStatusResisted('burn',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u707c\u71d2\uff01</span>', 'magic'); return; }   
         let _buD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * sk.d * mobRageDmgMult(mob));   
         (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'burn',sk.dur * 10,mob):(player.statuses.burn=sk.dur * 10));
         player.statuses.burnDmg = _buD;
         player.statuses.burnTick = sk.tick * 10;
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，你陷入了火牢灼燒！每 ${sk.tick} 秒受到 ${_buD} 點固定傷害。`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u4f60\u9677\u5165\u4e86\u706b\u7262\u707c\u71d2\uff01\u6bcf ${sk.tick} \u79d2\u53d7\u5230 ${_buD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
         return;
     }
 
@@ -2427,9 +2427,9 @@ function _applyMobMagicInner(mob, sk) {
             player.buffs = kept;
             let _frostSlowed = !playerStatusResisted('slow',mob);   
             if (_frostSlowed) (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'slowAtk',(sk.dur || 8) * 10,mob):(player.statuses.slowAtk=(sk.dur || 8) * 10));
-            else logCombat('<span class="text-sky-300 font-bold">你抵抗了緩速！</span>', 'magic');
+            else logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u7de9\u901f\uff01</span>', 'magic');
             calcStats();
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '寒冰吐息'}，驅散了你的增益狀態${_frostSlowed ? '，並使你的攻擊速度大幅減慢！（持續 ' + (sk.dur || 8) + ' 秒）' : '。'}`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u5bd2\u51b0\u5410\u606f'}\uff0c\u9a45\u6563\u4e86\u4f60\u7684\u589e\u76ca\u72c0\u614b${_frostSlowed ? '\uff0c\u4e26\u4f7f\u4f60\u7684\u653b\u64ca\u901f\u5ea6\u5927\u5e45\u6e1b\u6162\uff01\uff08\u6301\u7e8c ' + (sk.dur || 8) + ' \u79d2\uff09' : '\u3002'}`, 'enemy');
             updateUI();
         }
         return;
@@ -2445,7 +2445,7 @@ function _applyMobMagicInner(mob, sk) {
         }
         player.buffs = kept;
         calcStats();
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '集體相消'}，驅散了你身上的增益狀態！`, 'enemy');
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u96c6\u9ad4\u76f8\u6d88'}\uff0c\u9a45\u6563\u4e86\u4f60\u8eab\u4e0a\u7684\u589e\u76ca\u72c0\u614b\uff01`, 'enemy');
         updateUI();
         return;
     }
@@ -2455,7 +2455,7 @@ function _applyMobMagicInner(mob, sk) {
         let heal = roll(sk.healDice[0], sk.healDice[1]);
         let any = false;
         mapState.mobs.forEach(m => { if(m && m.curHp > 0 && !m._dead) { m.curHp = Math.min(m.hp, m.curHp + heal); any = true; } });
-        if(any) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '治癒術'}，為場上怪物各恢復 ${heal} HP！`, 'enemy'); if(!state.ff) renderMobs(); }
+        if(any) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u6cbb\u7652\u8853'}\uff0c\u70ba\u5834\u4e0a\u602a\u7269\u5404\u6062\u5fa9 ${heal} HP\uff01`, 'enemy'); if(!state.ff) renderMobs(); }
         return;
     }
 
@@ -2464,11 +2464,11 @@ function _applyMobMagicInner(mob, sk) {
         
         if (!_asleepM && player.buffs && player.buffs.sk_dark_dodge > 0 && sk.alwaysHit && Math.random() < 0.5) {
             player.buffs.sk_dark_dodge = 0; player._darkDodgeCd = state.ticks + 50; calcStats();
-            logCombat(`<span class="font-bold" style="color:#c4b5fd;">【暗影閃避】</span>你看穿並閃過了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的 ${sk.skn || '魔法'}。`, 'evade');
+            logCombat(`<span class="font-bold" style="color:#c4b5fd;">\u3010\u6697\u5f71\u9583\u907f\u3011</span>\u4f60\u770b\u7a7f\u4e26\u9583\u904e\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684 ${sk.skn || '\u9b54\u6cd5'}\u3002`, 'evade');
             return;
         }
         
-        if(player.buffs.sk_magic_shield > 0) { player.buffs.sk_magic_shield = 0; player.magicShieldCd = 3; logCombat(`魔法屏障吸收了攻擊！（3 秒內無法再次施展魔法屏障）`, 'magic'); return; }
+        if(player.buffs.sk_magic_shield > 0) { player.buffs.sk_magic_shield = 0; player.magicShieldCd = 3; logCombat(`\u9b54\u6cd5\u5c4f\u969c\u5438\u6536\u4e86\u653b\u64ca\uff01\uff083 \u79d2\u5167\u7121\u6cd5\u518d\u6b21\u65bd\u5c55\u9b54\u6cd5\u5c4f\u969c\uff09`, 'magic'); return; }
         let baseMagicDmg = roll(sk.dmg[0], sk.dmg[1]);
         let extraMagicDmg = (sk.db || 0) + (sk.dbLv ? (mob.lv || 0) * (sk.dbLvMult || 1) : 0);   
         
@@ -2484,7 +2484,7 @@ function _applyMobMagicInner(mob, sk) {
         
         if (sk.ele === 'fire' && player.d.fireNullify && state.ticks >= (player._fireNullCd || 0)) {
             player._fireNullCd = state.ticks + (player.d.fireNullifyTicks || 100);   
-            logCombat(`<span class="font-bold" style="color:#fca5a5;">【火熱愛意】</span>你化解了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的火屬性傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u706b\u71b1\u611b\u610f\u3011</span>\u4f60\u5316\u89e3\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u706b\u5c6c\u6027\u50b7\u5bb3\u3002`, 'magic');
             return;
         }
 
@@ -2527,13 +2527,13 @@ function _applyMobMagicInner(mob, sk) {
         if (dmg > 0) _relicOnHurtCast(mob);   
         if (dmg > 0 && typeof applyPlayerHitstun === 'function') applyPlayerHitstun();   
         if (dmg > 0) { try { playSfx('hurt'); } catch(e){} }   
-        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，對你造成 ${dmg} 點魔法傷害。`, 'enemy');
-        if (_asleepM && player.statuses.sleep > 0) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'sleep',0,mob):(player.statuses.sleep=0)); logCombat('<span class="text-sky-200">你從沉睡中驚醒！</span>', 'magic'); }   
+        logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u5c0d\u4f60\u9020\u6210 ${dmg} \u9ede\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'enemy');
+        if (_asleepM && player.statuses.sleep > 0) { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'sleep',0,mob):(player.statuses.sleep=0)); logCombat('<span class="text-sky-200">\u4f60\u5f9e\u6c89\u7761\u4e2d\u9a5a\u9192\uff01</span>', 'magic'); }   
         
         if(sk.vamp || sk.vampFull) {
             let heal = sk.vampFull ? dmg : roll(sk.vamp[0], sk.vamp[1]);   
             mob.curHp = Math.min(mob.hp, mob.curHp + heal);
-            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 吸取了生命，恢復 ${heal} HP！`, 'enemy');
+            logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5438\u53d6\u4e86\u751f\u547d\uff0c\u6062\u5fa9 ${heal} HP\uff01`, 'enemy');
         }
         
         if(sk.sec) {
@@ -2541,91 +2541,91 @@ function _applyMobMagicInner(mob, sk) {
             if(sk.sec.type === 'blind') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 200) - player.d.mr) / 2);
                 if(Math.random() * 100 < chance && !player.dead) {
-                    if(playerStatusResisted('blind',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了目盲！</span>', 'magic'); }
+                    if(playerStatusResisted('blind',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u76ee\u76f2\uff01</span>', 'magic'); }
                     else {
                         (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'blind',(sk.sec.dur || 15) * 10,mob):(player.statuses.blind=(sk.sec.dur || 15) * 10));
-                        logCombat(`你陷入了<span class="font-bold" style="color:#c084fc;">目盲</span>！（命中大幅下降·持續 ${sk.sec.dur || 15} 秒）`, 'enemy');
+                        logCombat(`\u4f60\u9677\u5165\u4e86<span class="font-bold" style="color:#c084fc;">\u76ee\u76f2</span>\uff01\uff08\u547d\u4e2d\u5927\u5e45\u4e0b\u964d·\u6301\u7e8c ${sk.sec.dur || 15} \u79d2\uff09`, 'enemy');
                     }
                 }
             }
             if(sk.sec.type === 'freeze') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 200) - player.d.mr) / 2);
-                if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('freeze',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了冰凍！</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'freeze',60,mob):(player.statuses.freeze=60)); logCombat(`你被冰凍了！`, 'enemy'); } }
+                if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('freeze',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u51b0\u51cd\uff01</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'freeze',60,mob):(player.statuses.freeze=60)); logCombat(`\u4f60\u88ab\u51b0\u51cd\u4e86\uff01`, 'enemy'); } }
             }
             if(sk.sec.type === 'burn') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 100) - player.d.mr) / 2);
                 if(Math.random() * 100 < chance && !player.dead) {
-                    if(playerStatusResisted('burn',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了灼燒！</span>', 'magic'); } else {   
+                    if(playerStatusResisted('burn',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u707c\u71d2\uff01</span>', 'magic'); } else {   
                     let _sbD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * sk.sec.d * mobRageDmgMult(mob));   
                     (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'burn',sk.sec.dur * 10,mob):(player.statuses.burn=sk.sec.dur * 10)); player.statuses.burnDmg = _sbD; player.statuses.burnTick = sk.sec.tick * 10;
-                    logCombat(`你陷入了灼燒！每 ${sk.sec.tick} 秒受到 ${_sbD} 點固定傷害。`, 'enemy');
+                    logCombat(`\u4f60\u9677\u5165\u4e86\u707c\u71d2\uff01\u6bcf ${sk.sec.tick} \u79d2\u53d7\u5230 ${_sbD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
                     }
                 }
             }
             if(sk.sec.type === 'scald') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 200) - player.d.mr) / 2);
                 if(Math.random() * 100 < chance && !player.dead) {
-                    if(playerStatusResisted('scald',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了燙傷！</span>', 'magic'); } else {   
+                    if(playerStatusResisted('scald',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u71d9\u50b7\uff01</span>', 'magic'); } else {   
                     let _ssD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * sk.sec.d * mobRageDmgMult(mob));   
                     (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'scald',sk.sec.dur * 10,mob):(player.statuses.scald=sk.sec.dur * 10)); player.statuses.scaldDmg = _ssD; player.statuses.scaldTick = sk.sec.tick * 10;
-                    logCombat(`你被燙傷了！每 ${sk.sec.tick} 秒受到 ${_ssD} 點固定傷害。`, 'enemy');
+                    logCombat(`\u4f60\u88ab\u71d9\u50b7\u4e86\uff01\u6bcf ${sk.sec.tick} \u79d2\u53d7\u5230 ${_ssD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
                     }
                 }
             }
             if(sk.sec.type === 'bleed') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 200) - player.d.mr) / 2);
                 if(Math.random() * 100 < chance && !player.dead) {
-                    if(playerStatusResisted('bleed',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了出血！</span>', 'magic'); } else {   
+                    if(playerStatusResisted('bleed',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u51fa\u8840\uff01</span>', 'magic'); } else {   
                     let _sbD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * sk.sec.d * mobRageDmgMult(mob));   
                     (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'bleed',sk.sec.dur * 10,mob):(player.statuses.bleed=sk.sec.dur * 10)); player.statuses.bleedDmg = _sbD; player.statuses.bleedTick = sk.sec.tick * 10;
-                    logCombat(`你陷入了出血！每 ${sk.sec.tick} 秒受到 ${_sbD} 點固定傷害。`, 'enemy');
+                    logCombat(`\u4f60\u9677\u5165\u4e86\u51fa\u8840\uff01\u6bcf ${sk.sec.tick} \u79d2\u53d7\u5230 ${_sbD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
                     }
                 }
             }
             if(sk.sec.type === 'poison')   {   
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 100) - player.d.mr) / 2);
                 if(Math.random() * 100 < chance && !player.dead) {
-                    if(playerStatusResisted('poison',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了中毒！</span>', 'magic'); } else {   
+                    if(playerStatusResisted('poison',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u4e2d\u6bd2\uff01</span>', 'magic'); } else {   
                     let _spD = Math.floor(((mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1)) * sk.sec.d * mobRageDmgMult(mob));   
                     (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'poison',sk.sec.dur * 10,mob):(player.statuses.poison=sk.sec.dur * 10)); player.statuses.poisonDmg = _spD; player.statuses.poisonTick = sk.sec.tick * 10;
-                    logCombat(`你中毒了！每 ${sk.sec.tick} 秒受到 ${_spD} 點固定傷害。`, 'enemy');
+                    logCombat(`\u4f60\u4e2d\u6bd2\u4e86\uff01\u6bcf ${sk.sec.tick} \u79d2\u53d7\u5230 ${_spD} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy');
                     }
                 }
             }
             if(sk.sec.type === 'stun') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 150) - player.d.mr) / 2);
                 if(Math.random() * 100 < chance && !player.dead) {
-                    if(playerStatusResisted('stun',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了暈眩！</span>', 'magic'); }
-                    else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stun',(sk.sec.dur || 6) * 10,mob):(player.statuses.stun=(sk.sec.dur || 6) * 10)); logCombat(`你被暈眩了！`, 'enemy'); }
+                    if(playerStatusResisted('stun',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u6688\u7729\uff01</span>', 'magic'); }
+                    else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'stun',(sk.sec.dur || 6) * 10,mob):(player.statuses.stun=(sk.sec.dur || 6) * 10)); logCombat(`\u4f60\u88ab\u6688\u7729\u4e86\uff01`, 'enemy'); }
                 }
             }
             if(sk.sec.type === 'sleep') {
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 150) - player.d.mr) / 2);
-                if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('sleep',mob)) { logCombat('<span class="text-sky-300 font-bold">你抵抗了沉睡！</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'sleep',(sk.sec.dur || 6) * 10,mob):(player.statuses.sleep=(sk.sec.dur || 6) * 10)); logCombat(`你陷入了沉睡！`, 'enemy'); } }
+                if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('sleep',mob)) { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u6c89\u7761\uff01</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'sleep',(sk.sec.dur || 6) * 10,mob):(player.statuses.sleep=(sk.sec.dur || 6) * 10)); logCombat(`\u4f60\u9677\u5165\u4e86\u6c89\u7761\uff01`, 'enemy'); } }
             }
             if(sk.sec.type === 'paralyze')   {   
                 let chance = Math.max(0, ((sk.sec.pbase !== undefined ? sk.sec.pbase : 50) - player.d.mr) / 2);
-                if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('paralyze',mob) || player.d.immPoison)   { logCombat('<span class="text-sky-300 font-bold">你抵抗了麻痺！</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'paralyze',(sk.sec.dur || 6) * 10,mob):(player.statuses.paralyze=(sk.sec.dur || 6) * 10)); logCombat(`你被麻痺了！`, 'enemy'); } }
+                if(Math.random() * 100 < chance && !player.dead) { if(playerStatusResisted('paralyze',mob) || player.d.immPoison)   { logCombat('<span class="text-sky-300 font-bold">\u4f60\u62b5\u6297\u4e86\u9ebb\u75fa\uff01</span>', 'magic'); } else { (window.AFK_RELIC_DEFENSE_BRIDGE?window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(player,'paralyze',(sk.sec.dur || 6) * 10,mob):(player.statuses.paralyze=(sk.sec.dur || 6) * 10)); logCombat(`\u4f60\u88ab\u9ebb\u75fa\u4e86\uff01`, 'enemy'); } }
             }
         }
 
         
         if(player.buffs && player.buffs.sk_elf_mirror > 0 && dmg > 0 && mob.curHp > 0 && (Math.random() * 100 < (player.d.wis || 0))) {
             mob.curHp -= dmg;
-            logCombat(`<span class="font-bold" style="color:#a5f3fc;text-shadow:0 0 8px #22d3ee;">【鏡反射】</span>你將 ${dmg} 點傷害原樣返還給 <span class="${getMobColor(mob.lv)}">${mob.n}</span>！`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#a5f3fc;text-shadow:0 0 8px #22d3ee;">\u3010\u93e1\u53cd\u5c04\u3011</span>\u4f60\u5c07 ${dmg} \u9ede\u50b7\u5bb3\u539f\u6a23\u8fd4\u9084\u7d66 <span class="${getMobColor(mob.lv)}">${mob.n}</span>\uff01`, 'magic');
             if(mob.curHp <= 0) { let _ri = mapState.mobs.findIndex(m => m && m.uid === mob.uid); if(_ri !== -1) killMob(_ri); }
         }
         
         if(player.buffs.sk_illu_pain > 0 && dmg > 0 && mob.curHp > 0) {
             let _rf = Math.max(1, Math.floor((window.__afkPainRf ? window.__afkPainRf(player, dmg, mob) : dmg) * fragileMult(mob)));  
             mob.curHp -= _rf; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#f472b6;text-shadow:0 0 6px #ec4899;">【疼痛的歡愉】</span>痛楚化為反擊，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_rf} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#f472b6;text-shadow:0 0 6px #ec4899;">\u3010\u75bc\u75db\u7684\u6b61\u6109\u3011</span>\u75db\u695a\u5316\u70ba\u53cd\u64ca\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_rf} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { let _ri = mapState.mobs.findIndex(m => m && m.uid === mob.uid); if(_ri !== -1) killMob(_ri); }
         }
         if(player.skills.includes('sk_warrior_titan_magic') && player.hp < player.mhp * titanThreshold() && dmg > 0 && mob.curHp > 0) {   
             let _tm = Math.max(1, Math.floor(dmg * fragileMult(mob)));
             mob.curHp -= _tm; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#d6d3d1;text-shadow:0 0 6px #78716c;">【泰坦：魔法】</span>反射相同傷害，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_tm} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#d6d3d1;text-shadow:0 0 6px #78716c;">\u3010\u6cf0\u5766\uff1a\u9b54\u6cd5\u3011</span>\u53cd\u5c04\u76f8\u540c\u50b7\u5bb3\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_tm} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { let _ri = mapState.mobs.findIndex(m => m && m.uid === mob.uid); if(_ri !== -1) killMob(_ri); }
             else if(hasMastery('k_rebound')) reboundExtraAttack(mob);   
         }
@@ -2633,7 +2633,7 @@ function _applyMobMagicInner(mob, sk) {
         if(player.buffs.sk_dragon_deadlybody > 0 && dmg > 0 && mob.curHp > 0 && Math.random() < 0.23) {
             let _rf = Math.max(1, Math.floor(dmg * fragileMult(mob)));
             mob.curHp -= _rf; mob.justHit = 'magic'; mobWake(mob);
-            logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #d97706;">【致命身軀】</span>反射相同傷害，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_rf} 點傷害。`, 'magic');
+            logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #d97706;">\u3010\u81f4\u547d\u8eab\u8ec0\u3011</span>\u53cd\u5c04\u76f8\u540c\u50b7\u5bb3\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_rf} \u9ede\u50b7\u5bb3\u3002`, 'magic');
             if(mob.curHp <= 0) { let _ri = mapState.mobs.findIndex(m => m && m.uid === mob.uid); if(_ri !== -1) killMob(_ri); }
         }
 
@@ -2695,7 +2695,7 @@ function pledgeBonusDrop(mob, rate) {
     let fullName = getItemFullName(item);
     let colorClass = getItemColor(item);
     if (!_privateChatGift)
-        logSys(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 攜帶的 <span class="${colorClass} font-bold">${fullName}</span> 掉落了！`, (DB.items[item.id] && DB.items[item.id].relic) ? 'relic' : ((DB.items[item.id] && DB.items[item.id].legend) ? 'legend' : ''));   
+        logSys(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u651c\u5e36\u7684 <span class="${colorClass} font-bold">${fullName}</span> \u6389\u843d\u4e86\uff01`, (DB.items[item.id] && DB.items[item.id].relic) ? 'relic' : ((DB.items[item.id] && DB.items[item.id].legend) ? 'legend' : ''));   
     return { item:item, fullName:fullName, colorClass:colorClass };
 }
 
@@ -2737,7 +2737,7 @@ function playerNpcRelicDrop(mob) {
     let info = gainItem(id, 1, true, false);   
     let item = info || { id: id, en: 0, bless: false, anc: false, attr: false, cnt: 1 };
     try { if (typeof vfxRareDrop === 'function') vfxRareDrop(DB.items[id].n); } catch (e) {}   
-    logSys(`<span class="text-amber-300 font-bold">✦ 極稀有！</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> 掉落了遺物 <span class="${getItemColor(item)} font-bold">${getItemFullName(item)}</span>！`, 'relic');   
+    logSys(`<span class="text-amber-300 font-bold">\u2726 \u6975\u7a00\u6709\uff01</span><span class="${getMobColor(mob.lv)}">${mob.n}</span> \u6389\u843d\u4e86\u907a\u7269 <span class="${getItemColor(item)} font-bold">${getItemFullName(item)}</span>\uff01`, 'relic');   
 }
 
 

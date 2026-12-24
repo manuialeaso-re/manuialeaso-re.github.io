@@ -4,34 +4,408 @@
 
 (function () {
   'use strict';
+  var T = window.AFK_TOGGLES;
+  if (T && !T.enabled('rebirth')) return;
+  if (typeof window.recomputeStats !== 'function') { console.warn('[AFK-rebirth] \u627e\u4e0d\u5230 recomputeStats\uff0c\u7565\u904e'); return; }
+
+  var reborn = function () { return !!(typeof player !== 'undefined' && player && player.rebirth > 0); };
+  
+  
+  function potionMultiplier(actor) { return actor && actor.rebirth > 0 ? 3 : 1; }
+  if (typeof window.potionHealBase === 'function') {
+    var originalPotionHealBase = window.potionHealBase;
+    window.potionHealBase = function (def, actor) {
+      return originalPotionHealBase.call(this, def) * potionMultiplier(actor || (typeof player !== 'undefined' ? player : null));
+    };
+  }
+  window.__afkAttrCap = function () { return reborn() ? 200 : 100; };
+  window.__afkAllocCap = function () { return reborn() ? 200 : 60; };
+
+  
+  if (typeof window.lookupStep === 'function') {
+    var oLook = window.lookupStep;
+    window.lookupStep = function (val, table, def) {
+      if (!(val > 100) || !reborn()) return oLook.apply(this, arguments);
+      var v100 = oLook(100, table, def), v80 = oLook(80, table, def);
+      if (typeof v100 !== 'number' || typeof v80 !== 'number') return v100;
+      return v100 + Math.floor((v100 - v80) / 20 * (val - 100));
+    };
+  }
+
+  
+  ['getStrMeleeCrit', 'getDexRangedCrit', 'getIntMagicCrit', 'getConPotionPct'].forEach(function (fn) {
+    var o = window[fn]; if (typeof o !== 'function') return;
+    window[fn] = function (v) {
+      if (!(v > 100) || !reborn()) return o.apply(this, arguments);
+      var a = o.call(this, 100), b = o.call(this, 80);
+      return a + Math.floor((a - b) / 20 * (v - 100));
+    };
+  });
+
+  
+  
+  
+  
+  var recRaw = function (oB) {
+    return function (p, d) {
+      var r; if (typeof oB === 'function') r = oB.apply(this, arguments);
+      try { d._raw = { str: d.str, dex: d.dex, int: d.int, con: d.con, wis: d.wis, cha: d.cha }; } catch (e) {}
+      return r;
+    };
+  };
+  window.__afkAttrBoost = recRaw(window.__afkAttrBoost);
+  var outerRaw = function () { window.__afkAttrBoost = recRaw(window.__afkAttrBoost); };
+  if (document.readyState === 'complete') setTimeout(outerRaw, 0); else window.addEventListener('load', outerRaw);
+  
+  
+  window.__afkStatTotal = function (k) {
+    var d = player && player.d; if (!d) return 0;
+    var raw = d._raw, cap = window.__afkAttrCap(), v = Number(d[k]) || 0;
+    if (!raw || player.classicMode || typeof raw[k] !== 'number') return v;
+    return raw[k] + (v - Math.min(cap, raw[k]));
+  };
+  var useRaw = function (fn, key) {
+    var o = window[fn]; if (typeof o !== 'function') return;
+    window[fn] = function (v) {
+      try { var d = player && player.d, raw = d && d._raw && d._raw[key]; if (raw > v && v === d[key] && v >= window.__afkAttrCap()) return o.call(this, raw); } catch (e) {}
+      return o.apply(this, arguments);
+    };
+  };
+  [['getStrMeleeDmg', 'str'], ['getStrMeleeHit', 'str'], ['getStrMeleeCrit', 'str'], ['getDexRangedDmg', 'dex'], ['getDexRangedHit', 'dex'], ['getDexRangedCrit', 'dex'],
+   ['getIntMagicDmg', 'int'], ['getIntMagicHit', 'int'], ['getIntMagicCrit', 'int'], ['getIntExtraMp', 'int'],
+   
+   ['getDexAC', 'dex'], ['getIntMpReduce', 'int'], ['getConHpRegenMax', 'con'], ['getConPotionPct', 'con'],
+   ['getWisMpRegen', 'wis'], ['getWisBlueBonus', 'wis'], ['getWisGrowth', 'wis'], ['wisMpRegenIntervalTicks', 'wis']].forEach(function (a) { useRaw(a[0], a[1]); });
+  
+  
+  var rawOf = function (v, key) { try { var d = player && player.d, raw = d && d._raw && d._raw[key]; if (raw > v && v === d[key] && v >= window.__afkAttrCap()) return raw; } catch (e) {} return v; };
+  var HALFK = 0.5;
+  (function () {
+    var oG = window.getConGrowth;
+    if (typeof oG === 'function') window.getConGrowth = function (con, cls) {
+      if (!reborn()) return oG.apply(this, arguments);
+      var v = rawOf(con, 'con'); if (!(v > 100)) return oG.call(this, v, cls);
+      var top = oG.call(this, 100, cls), rate = (top - oG.call(this, 96, cls)) / 4;   
+      return top + (v - 100) * rate * HALFK;
+    };
+    var oM = window.getWisMR;
+    if (typeof oM === 'function') window.getWisMR = function (wis) {
+      if (!reborn()) return oM.apply(this, arguments);
+      var v = rawOf(wis, 'wis'); if (!(v > 60)) return oM.call(this, v);
+      return oM.call(this, 60) + Math.floor((v - 60) * 4 * 0.3);   
+    };
+    var oE = window.getDexER;
+    if (typeof oE === 'function') window.getDexER = function (dex) {
+      if (!reborn()) return oE.apply(this, arguments);
+      var v = rawOf(dex, 'dex'); if (!(v > 60)) return oE.call(this, v);
+      return oE.call(this, 60) + Math.floor((v - 60) * 0.5 * HALFK);   
+    };
+  })();
+  
+  window.__afkStatOf = function (a, k) { try { if (a && a === player && typeof window.__afkStatTotal === 'function') return window.__afkStatTotal(k); } catch (e) {} return (a && a.d && Number(a.d[k])) || 0; };
+
+  
+  if (typeof window._updateUIImpl === 'function') {
+    var oUI = window._updateUIImpl;
+    window._updateUIImpl = function () {
+      var r = oUI.apply(this, arguments);
+      try {
+        var d = player && player.d, raw = d && d._raw, cap = window.__afkAttrCap();
+        if (raw && reborn() && !(typeof _respec !== 'undefined' && _respec)) ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) {
+          var el = document.getElementById('dt-' + k); if (!el) return;
+          var over = window.__afkStatTotal(k) - cap;
+          if (over > 0 && d[k] >= cap) { var t = cap + '(+' + over + ')'; if (el.textContent !== t) el.textContent = t; }
+        });
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  
+  var oRe = window.recomputeStats;
+  window.recomputeStats = function () {
+    var r = oRe.apply(this, arguments);
+    try {
+      if (reborn() && player.d) {
+        var d = player.d;
+        ['meleeDmg', 'meleeHit', 'rangedDmg', 'rangedHit', 'magicDmg', 'magicHit', 'extraMp', 'resFire', 'resWater', 'resWind', 'resEarth', 'mr', 'er']
+          .forEach(function (k) { d[k] = (Number(d[k]) || 0) + 50; });
+        d.ac = (Number(d.ac) || 0) - 50;
+        if (player.devResist > 0) ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'].forEach(function (k) { d[k] = (Number(d[k]) || 0) + player.devResist; });   
+        
+        
+        d.itemSp = (Number(d.itemSp) || 0) + 50;
+        try { var rawInt = Math.max(0, getIntExtraMp(d.int)); if (rawInt > 35) d.intSp = 33 + (rawInt - 35); } catch (e) {}
+      }
+    } catch (e) {}
+    return r;
+  };
+
+  
+  
+  var maxAdds = [];
+  window.__afkMaxAdd = function (p) { for (var i = 0; i < maxAdds.length; i++) maxAdds[i](p); };
+  window.__afkMaxAdd.add = function (fn) { maxAdds.push(fn); };
+  window.__afkMaxAdd.add(function (p) {
+    if (!p || !(p.rebirth > 0)) return;
+    if (p.rebirthHpKeep) p.mhp = (Number(p.mhp) || 0) + p.rebirthHpKeep;
+    if (p.rebirthMpKeep) p.mmp = (Number(p.mmp) || 0) + p.rebirthMpKeep;
+  });
+
+  
+  window._afkM = function (p, id) {
+    if (!p) return false;
+    if (p.mastery === id) return true;
+    try { return !!(p.rebirth > 0 && typeof MASTERY_DATA !== 'undefined' && MASTERY_DATA[p.cls] && MASTERY_DATA[p.cls].list[id]); } catch (e) { return false; }
+  };
+  if (typeof window.hasMastery === 'function') window.hasMastery = function (id) { return window._afkM(player, id); };
+  if (typeof window.allyHasMastery === 'function') window.allyHasMastery = function (ally, id) { return window._afkM(ally, id); };
+
+  
+  
+  
+  window.__afkLvCap = function (p) { var r = (p && Number(p.rebirth)) || 0; return r >= 2 ? 200 : r > 0 ? 150 : 100; };
+  
+  var fixLv2 = function () {
+    try {
+      var p = (typeof player !== 'undefined' && player && player.cls) ? player : null;
+      if (!p || p.classicMode || !(Number(p.rebirth) >= 2) || p.lv !== 150) return;
+      var g = p.growth, m = g && Math.floor(Number(g.maxLevel) || 0);
+      if (!(m > 150)) return;
+      p.lv = Math.min(200, m); p.exp = 0;
+      try { recomputeStats(); } catch (e) {}
+      try { logSys('<span class="text-amber-300">\u7b49\u7d1a\u4fee\u6b63\uff1a\u4e8c\u8f49\u89d2\u8272\u66fe\u88ab\u8aa4\u58d3\u56de Lv150\uff0c\u5df2\u88dc\u56de Lv' + p.lv + '\u3002</span>'); } catch (e) {}
+      try { saveGame(); } catch (e) {}
+    } catch (e) {}
+  };
+  if (typeof window.loadGame === 'function') { var oLoadFx = window.loadGame; window.loadGame = function () { var r = oLoadFx.apply(this, arguments); setTimeout(fixLv2, 1500); return r; }; try { (0, eval)('loadGame = window.loadGame'); } catch (e) {} }
+  window.addEventListener('load', function () { setTimeout(fixLv2, 4000); });
+  window.__afkFixLv2 = fixLv2;
+  
+  if (typeof window.checkLvUp === 'function') {
+    var oLvUp = window.checkLvUp;
+    window.checkLvUp = function () {
+      var r = oLvUp.apply(this, arguments);
+      try { var p = player; if (p && p.cls && !p.classicMode && (p.lv || 1) >= window.__afkLvCap(p) && p.exp > 0) p.exp = 0; } catch (e) {}
+      return r;
+    };
+  }
+  if (typeof window.getExpReq === 'function') {
+    var oReq = window.getExpReq;
+    window.getExpReq = function (lv) {
+      if (lv >= 100 && lv < 150) {   
+        var b = oReq(99); return isFinite(b) ? Math.floor(b * (1 + 0.1 * (lv - 99))) : b; }
+      return oReq.apply(this, arguments);
+    };
+  }
+  if (typeof window.getExpGainMult === 'function') {
+    var oGain = window.getExpGainMult;
+    window.getExpGainMult = function (lv) { if (lv >= 100 && lv < 150) return 1; return oGain.apply(this, arguments); };   
+  }
+
+  
+  
+  var dropIllegalOff = function () {
+    try {
+      var p = player; if (!p || !p.eq || !p.eq.offwpn) return;
+      var ok = typeof window.dualWieldOffhandOk === 'function' ? window.dualWieldOffhandOk() : false;
+      var wOk = typeof window.warriorDualWieldWpnOk === 'function' ? window.warriorDualWieldWpnOk(p.eq.offwpn.id) : false;
+      if (ok && wOk) return;
+      if (typeof unequipItem === 'function') { unequipItem('offwpn'); logSys('<span class="text-amber-300">\u8f49\u751f\u4e0d\u518d\u80fd\u4efb\u610f\u96d9\u6301\uff1a\u526f\u624b\u6b66\u5668\u5df2\u5378\u4e0b\u653e\u56de\u80cc\u5305\u3002</span>'); }
+    } catch (e) {}
+  };
+  if (typeof window.loadGame === 'function') { var oLoadDW = window.loadGame; window.loadGame = function () { var r = oLoadDW.apply(this, arguments); setTimeout(dropIllegalOff, 0); return r; }; }
+
+  
+  var LV_PTS = 51, ATTR6 = ['str', 'dex', 'con', 'int', 'wis', 'cha'], ATTR_N = { str: '\u529b\u91cf', dex: '\u654f\u6377', con: '\u9ad4\u8cea', int: '\u667a\u529b', wis: '\u7cbe\u795e', cha: '\u9b45\u529b' };
+  
+  var refundPts = function (p, n) {
+    var out = { bonus: 0 }; p.alloc = p.alloc || {};
+    var b = Math.min(n, Math.max(0, Math.floor(Number(p.bonus) || 0))); p.bonus = (Math.floor(Number(p.bonus) || 0)) - b; out.bonus = b; n -= b;
+    var tot = ATTR6.reduce(function (t, k) { return t + Math.max(0, Number(p.alloc[k]) || 0); }, 0);
+    if (n <= 0 || tot <= 0) return out;
+    if (n >= tot) { ATTR6.forEach(function (k) { var v = Math.max(0, Number(p.alloc[k]) || 0); if (v) { out[k] = v; p.alloc[k] = 0; } }); return out; }
+    var cut = {}, rest = n, fr = [];
+    ATTR6.forEach(function (k) { var v = Math.max(0, Number(p.alloc[k]) || 0), x = v * n / tot; cut[k] = Math.floor(x); rest -= cut[k]; fr.push([k, x - cut[k], v]); });
+    fr.sort(function (a, b) { return (b[1] - a[1]) || (b[2] - a[2]); });
+    for (var i = 0; i < fr.length && rest > 0; i++) { if (cut[fr[i][0]] < fr[i][2]) { cut[fr[i][0]]++; rest--; } }
+    ATTR6.forEach(function (k) { if (cut[k]) { p.alloc[k] = (Number(p.alloc[k]) || 0) - cut[k]; out[k] = cut[k]; } });
+    return out;
+  };
+  var rfText = function (rf) {
+    var parts = []; if (rf.bonus) parts.push('\u672a\u5206\u914d ' + rf.bonus);
+    ATTR6.forEach(function (k) { if (rf[k]) parts.push(ATTR_N[k] + ' \u2212' + rf[k]); });
+    return parts.length ? '\uff08' + parts.join('\u3001') + '\uff09' : '';
+  };
+  var fixNeeded = function (p) { return !!(p && p.cls && p.rebirth > 0 && !p.classicMode && !p._afkRebirthPtsFix); };
+  var respecced = function (p) { try { var b = createBase[p.cls]; return !!(b && p.base && ATTR6.every(function (k) { return (Number(p.base[k]) || 0) === (Number(b[k]) || 0); })); } catch (e) { return false; } };
+  
+  var fixPts = function (leveled) {
+    var p = player; if (!fixNeeded(p)) return null;
+    var res;
+    if (!leveled) res = { kind: 'stay', msg: '\u7b49\u7d1a\u6c92\u6709\u56de\u5230 1\uff0cLv50\uff5e100 \u7684\u9ede\u6578\u53ea\u62ff\u904e\u4e00\u6b21\uff0c\u4e0d\u7528\u6263\u3002\u4e4b\u5f8c\u5347\u7d1a\u7167\u5e38\u62ff\u9ede\u6578\u3002' };
+    else if (respecced(p)) res = { kind: 'respec', msg: '\u8f49\u751f\u5f8c\u7528\u904e\u56de\u61b6\u881f\u71ed\u91cd\u65b0\u914d\u9ede\uff08\u5275\u89d2\u9ede\u6578\uff0b(\u7b49\u7d1a\u221249)\uff09\uff0c\u9ede\u6578\u5df2\u7d93\u6b63\u78ba\uff0c\u4e0d\u7528\u6263\u3002' };
+    else { var rf = refundPts(p, LV_PTS); p._afkRebirthRefund = rf; res = { kind: 'refund', rf: rf, msg: '\u6536\u56de\u8f49\u751f\u524d Lv50\uff5e100 \u7684 ' + LV_PTS + ' \u9ede\u5347\u7d1a\u9ede\u6578' + rfText(rf) + '\u3002' }; }
+    p._afkRebirthPtsFix = 1;
+    try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
+    try { logSys('<span class="text-amber-200">\u8f49\u751f\u9ede\u6578\u6821\u6b63\uff1a' + res.msg + '</span>'); } catch (e) {}
+    return res;
+  };
+  var fixHtml = function () {
+    var p = player;
+    if (!fixNeeded(p)) return '';
+    var held = ATTR6.reduce(function (t, k) { return t + (Number(p.alloc && p.alloc[k]) || 0); }, 0) + (Math.floor(Number(p.bonus) || 0));
+    return '<div id="afk-rb-fix" style="margin-top:10px;border:1px solid #92400e;border-radius:8px;padding:10px;background:#1c140c;color:#fde68a;font-size:13px;line-height:1.7">'
+      + '<div style="font-weight:700;font-size:14px;margin-bottom:4px">\u8f49\u751f\u9ede\u6578\u6821\u6b63</div>'
+      + '<div style="color:#e7d3a8">\u8f49\u751f\u7684\u898f\u5247\u6539\u6210\uff1a\u8f49\u751f\u6642\u6536\u56de Lv50\uff5e100 \u62ff\u5230\u7684 ' + LV_PTS + ' \u9ede\u5347\u7d1a\u9ede\u6578\uff0c\u7df4\u56de Lv50 \u4ee5\u5f8c\u518d\u62ff\u56de\u4f86\uff08\u4e0d\u91cd\u8907\u62ff\uff09\u3002\u9019\u500b\u89d2\u8272\u662f\u5728\u6539\u898f\u5247\u4e4b\u524d\u8f49\u751f\u7684\uff0c\u8acb\u9078\u4e00\u500b\u7b26\u5408\u7684\u60c5\u6cc1\uff08\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u6821\u6b63\u4e00\u6b21\uff09\uff1a</div>'
+      + '<div style="color:#94a3b8;font-size:12px;margin:4px 0">\u76ee\u524d\uff1aLv' + (p.lv || 1) + '\uff0c\u914d\u9ede\uff0b\u672a\u5206\u914d\u5171 ' + held + ' \u9ede\u3002</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'
+      + '<button type="button" class="btn" data-rbfix="1" style="flex:1 1 220px;padding:6px 10px;border-radius:6px;border:1px solid #f59e0b;background:#78350f;color:#fff;font-weight:700">\u8f49\u751f\u5f8c\u56de\u5230 Lv1 \u91cd\u65b0\u7df4\uff08\u6536\u56de ' + LV_PTS + ' \u9ede\uff09</button>'
+      + '<button type="button" class="btn" data-rbfix="0" style="flex:1 1 220px;padding:6px 10px;border-radius:6px;border:1px solid #64748b;background:#1e293b;color:#e2e8f0;font-weight:700">\u8f49\u751f\u5f8c\u9084\u662f Lv100\uff08\u88ab\u96c7\u7528\u6642\u8f49\u751f\uff09</button>'
+      + '</div></div>';
+  };
+  
+  window.__afkRebirthFixMount = function (div) {
+    try {
+      if (!div || !fixNeeded(player) || div.querySelector('#afk-rb-fix')) return;
+      var w = document.createElement('div'); w.innerHTML = fixHtml(); var box = w.firstChild; if (!box) return;
+      div.appendChild(box);
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-rbfix]'); if (!b) return;
+        var leveled = b.getAttribute('data-rbfix') === '1';
+        var go = function () { var res = fixPts(leveled); if (res) box.innerHTML = '<div style="font-weight:700">\u8f49\u751f\u9ede\u6578\u6821\u6b63\u5b8c\u6210</div><div>' + res.msg + '</div>'; };
+        var msg = leveled ? '\u6536\u56de\u8f49\u751f\u524d Lv50\uff5e100 \u7684 ' + LV_PTS + ' \u9ede\u5347\u7d1a\u9ede\u6578\uff08\u5148\u6263\u672a\u5206\u914d\u7684\uff0c\u518d\u7167\u5404\u5c6c\u6027\u914d\u9ede\u7684\u6bd4\u4f8b\u6263\uff09\u3002\n\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u6821\u6b63\u4e00\u6b21\uff0c\u78ba\u5b9a\u55ce\uff1f' : '\u78ba\u8a8d\u9019\u500b\u89d2\u8272\u8f49\u751f\u5f8c\u7b49\u7d1a\u4e00\u76f4\u662f Lv100\u3001\u6c92\u6709\u56de\u5230 Lv1\uff1f\n\uff08\u4e0d\u6263\u9ede\u6578\uff0c\u53ea\u8a18\u9304\u5df2\u6821\u6b63\uff09';
+        if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u8f49\u751f\u9ede\u6578\u6821\u6b63', message: msg, okText: '\u78ba\u5b9a', cancelText: '\u53d6\u6d88', onOk: go }); else if (confirm(msg)) go();
+      });
+    } catch (e) { console.warn('[AFK-rebirth] \u9ede\u6578\u6821\u6b63', e); }
+  };
+
+  
+  window.doRebirth = function (force) {
+    if (!player) return { ok: false, msg: '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002' };
+    if (reborn()) return { ok: false, msg: '\u9019\u500b\u89d2\u8272\u5df2\u7d93\u8f2a\u8ff4\u8f49\u751f\u904e\u4e86\u3002' };
+    if ((player.lv || 1) < 100) return { ok: false, msg: '\u9700\u8981 Lv100 \u624d\u80fd\u8f2a\u8ff4\u8f49\u751f\u3002' };
+    var go = function () {
+      
+      var hp100 = 0, mp100 = 0, hp1 = 0, mp1 = 0;
+      try { player.rebirthHpKeep = 0; player.rebirthMpKeep = 0; player.lv = 100; calcStats(); hp100 = player.mhp; mp100 = player.mmp; player.lv = 1; calcStats(); hp1 = player.mhp; mp1 = player.mmp; } catch (e) {}
+      player.rebirth = 1;
+      player.rebirthHpKeep = Math.max(0, Math.round(hp100 - hp1));
+      player.rebirthMpKeep = Math.max(0, Math.round(mp100 - mp1));
+      player.lv = 1; player.exp = 0;
+      try { var rf = refundPts(player, LV_PTS); player._afkRebirthRefund = rf; player._afkRebirthPtsFix = 2;
+        logSys('<span class="text-amber-200">Lv50\uff5e100 \u62ff\u5230\u7684 ' + LV_PTS + ' \u9ede\u5347\u7d1a\u9ede\u6578\u6536\u56de\u4e86' + rfText(rf) + '\u2014\u2014\u7df4\u56de Lv50 \u4ee5\u5f8c\u6bcf\u5347\u4e00\u7d1a\u518d\u62ff\u56de\u4f86\u3002</span>'); } catch (e) {}
+      try { calcStats(); } catch (e) {}
+      player.hp = player.mhp; player.mp = player.mmp;
+      try { logSys('<span class="c-sherine font-bold">\u8f2a\u8ff4\u5df2\u7562\u3002</span><span class="text-fuchsia-200">\u4f60\u8d70\u904e\u4e86\u6b7b\u8207\u751f\u7684\u908a\u754c\uff0c\u518d\u555f\u65b0\u751f\u2014\u2014\u56de\u5230 Lv1\uff0c\u4fdd\u7559\u5c6c\u6027\uff08Lv50\uff5e100 \u7684\u5347\u7d1a\u9ede\u6578\u6536\u56de\uff0c\u7df4\u56de\u4f86\u518d\u62ff\uff09\uff1b\u5c6c\u6027\u4e0a\u9650\u63d0\u5347\u81f3 200\u3001\u88dd\u5099\u4e0d\u9650\u8077\u696d\u3001\u9762\u677f\u80fd\u529b +50\uff0c\u6cbb\u7642\u85e5\u6c34\u7684\u57fa\u790e\u88dc\u91cf\u8b8a\u70ba 3 \u500d\u3002</span>'); } catch (e) {}
+      try { updateUI(); renderTabs(true); saveGame(); } catch (e) {}
+    };
+    if (force) { go(); return { ok: true }; }
+    var msg = '\u8f2a\u8ff4\u8f49\u751f\u5f8c\u7b49\u7d1a\u56de\u5230 1\u3001\u7d93\u9a57\u6b78\u96f6\uff08\u5c6c\u6027\u3001\u6280\u80fd\u3001\u88dd\u5099\u3001\u80cc\u5305\u90fd\u4fdd\u7559\uff1bLv50\uff5e100 \u62ff\u5230\u7684 51 \u9ede\u5347\u7d1a\u9ede\u6578\u6536\u56de\uff0c\u7df4\u56de Lv50 \u4ee5\u5f8c\u518d\u62ff\u56de\u4f86\uff09\u3002\n\u7372\u5f97\uff1a\u5c6c\u6027\u4e0a\u9650 200\u3001\u88dd\u5099\u4e0d\u9650\u8077\u696d\u3001\u9762\u677f\u80fd\u529b +50\uff1b\u6cbb\u7642\u85e5\u6c34\u57fa\u790e\u88dc\u91cf\u8b8a\u70ba 3 \u500d\uff08\u4f8b\u5982 5\uff5e80 \u2192 15\uff5e240\uff09\u3002\n\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u8f49\u751f\u4e00\u6b21\uff0c\u78ba\u5b9a\u55ce\uff1f';
+    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u8f2a\u8ff4\u8f49\u751f', message: msg, okText: '\u8f49\u751f', cancelText: '\u53d6\u6d88', danger: true, onOk: go });
+    else if (confirm(msg)) go();
+    return { ok: true, pending: true };
+  };
+  
+  var HEAL_SK = ['sk_heal1', 'sk_heal_mid', 'sk_heal2', 'sk_full_heal', 'sk_regen', 'sk_elf_lifespring', 'sk_elf_lifebless'];
+  if (typeof window.rollHealingSpell === 'function') {
+    var oRoll = window.rollHealingSpell;
+    window.rollHealingSpell = function (sk, dS, caster, target) {
+      var v = oRoll.apply(this, arguments);
+      try {
+        if (v > 0 && caster && caster.rebirth > 0 && sk && HEAL_SK.some(function (id) { return DB.skills[id] === sk; })) {
+          var mx = (typeof healingSpellTargetMhp === 'function') ? healingSpellTargetMhp(target) : (target && target.mhp) || 0;
+          v += Math.floor((Number(mx) || 0) * (sk.groupHeal ? 0.10 : 0.20));
+        }
+      } catch (e) {}
+      return v;
+    };
+  }
+  
+  if (typeof window.renderHanNPC === 'function') {
+    var oHan = window.renderHanNPC;
+    window.renderHanNPC = function (div) {
+      if (!reborn() || !div || typeof MASTERY_DATA === 'undefined' || !MASTERY_DATA[player.cls]) return oHan.apply(this, arguments);
+      var md = MASTERY_DATA[player.cls];
+      var cards = Object.keys(md.list).map(function (k) {
+        var m = md.list[k];
+        return '<div class="bg-slate-800/70 border-2 border-yellow-500/70 rounded p-3 text-left"><div class="font-bold text-yellow-300">\u2605 ' + m.n + '</div><div class="text-xs text-slate-300 mt-1 leading-relaxed">' + (m.d || m.msg || '') + '</div></div>';
+      }).join('');
+      div.innerHTML = '<div class="flex flex-col gap-3 p-2 items-center">'
+        + '<div class="text-amber-200 font-bold text-lg tracking-widest">\u2014\u2014 \u7cbe \u901a \u4e4b \u9053 \u2014\u2014</div>'
+        + '<div class="text-sm text-slate-300">\u76ee\u524d\u7cbe\u901a\uff1a<span class="text-yellow-300 font-bold">\u523b\u82e6\u4fee\u884c\u5b8c\u5168\u7cbe\u901a</span></div>'
+        + '<div class="text-slate-400 text-xs">\u6f22\uff1a\u8d70\u904e\u8f2a\u8ff4\u7684\u4eba\uff0c\u5df2\u7d93\u628a\u56db\u689d\u8def\u90fd\u8d70\u5b8c\u4e86\u3002\u56db\u7a2e\u7cbe\u901a\u540c\u6642\u751f\u6548\uff0c\u4e0d\u5fc5\u518d\u9078\u3002</div>'
+        + '<div class="grid gap-2 w-full max-w-[560px]" style="grid-template-columns:1fr 1fr;">' + cards + '</div></div>';
+    };
+  }
+  
+  (function () {
+    var tag = function () {
+      try {
+        var host = document.getElementById('equipment-window-slots'); if (!host || typeof player === 'undefined' || !player || !player.eq) return;
+        var w = player.eq.wpn, o = player.eq.offwpn;
+        [[w, '\u4e3b\u624b'], [o, '\u526f\u624b']].forEach(function (x) {
+          if (!x[0] || !o) return;
+          var el = host.querySelector('[data-tip-uid="' + x[0].uid + '"]'); if (!el || el.querySelector('.afk-hand-tag')) return;
+          var t = document.createElement('span'); t.className = 'afk-hand-tag'; t.textContent = x[1]; el.appendChild(t);
+          var d = DB.items[x[0].id]; if (d) el.setAttribute('aria-label', x[1] + '\uff1a' + d.n);
+        });
+      } catch (e) {}
+    };
+    var st = document.createElement('style');
+    st.textContent = '.afk-hand-tag{position:absolute;z-index:10;left:50%;top:-1px;transform:translate(-50%,-60%);padding:0 4px;font-size:10px;line-height:14px;border-radius:3px;background:#211e22;border:1px solid #a97a50;color:#e8c48a;white-space:nowrap;pointer-events:none}';
+    var root = document.head || document.documentElement; if (root && root.appendChild) root.appendChild(st);
+    var hook = function () {
+      var host = document.getElementById && document.getElementById('equipment-window-slots'); if (!host || typeof MutationObserver === 'undefined') return false;
+      new MutationObserver(tag).observe(host, { childList: true }); tag(); return true;
+    };
+    try { if (!hook() && document.addEventListener) document.addEventListener('DOMContentLoaded', hook); } catch (e) {}
+  })();
+  
+  var chaBase = function () { try { var p = player; if (!p || p.classicMode) return 0; return (Number(p.base && p.base.cha) || 0) + (Number(p.alloc && p.alloc.cha) || 0); } catch (e) { return 0; } };
+  (function () {
+    var o = window.shopPrice; if (typeof o !== 'function' || o.__afkCha) return;
+    var f = function (base) { var v = o.apply(this, arguments); try { if (chaBase() >= 200 && v > 0) return Math.max(1, Math.floor(v * 0.1)); } catch (e) {} return v; };
+    f.__afkCha = true; window.shopPrice = f; try { (0, eval)('shopPrice = window.shopPrice'); } catch (e) {}
+  })();
+  window.__afkRebirth = { reborn: reborn, potionMultiplier: potionMultiplier, LV_PTS: LV_PTS, refundPts: refundPts, fixPts: fixPts, fixNeeded: fixNeeded };
+  console.log('[AFK-rebirth] \u5df2\u555f\u7528\uff1a\u8f2a\u8ff4\u8f49\u751f');
+})();
+
+}catch(e){try{console.error("[pack] afk-rebirth.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
+;try{ 
+
+
+(function () {
+  'use strict';
   if (typeof DB === 'undefined' || !DB.items) return;
   var POTS = [
-    ['potion_heal_anc1', '古代體力恢復劑', 100, 160, 2000, 'text-rose-300', '古代體力恢復劑.png', '古代人以失傳的鍊金術調配的治癒藥水，玻璃瓶上刻著已經沒人讀得懂的文字。'],
-    ['potion_heal_anc2', '古代強力體力恢復劑', 160, 480, 6000, 'text-amber-300', '古代強力體力恢復劑.png', '古代戰士出征前一定會帶上的濃縮藥劑，喝下時能聽見遠方戰鼓的回音。'],
-    ['potion_heal_anc3', '古代終極體力恢復劑', 480, 540, 20000, 'text-sky-200', '古代終極體力恢復劑.png', '據說是殷海薩的神官為聖戰調製的秘藥。瓶底沉著一點點不會溶解的光。']
+    ['potion_heal_anc1', '\u53e4\u4ee3\u9ad4\u529b\u6062\u5fa9\u5291', 100, 160, 2000, 'text-rose-300', '\u53e4\u4ee3\u9ad4\u529b\u6062\u5fa9\u5291.png', '\u53e4\u4ee3\u4eba\u4ee5\u5931\u50b3\u7684\u934a\u91d1\u8853\u8abf\u914d\u7684\u6cbb\u7652\u85e5\u6c34\uff0c\u73bb\u7483\u74f6\u4e0a\u523b\u8457\u5df2\u7d93\u6c92\u4eba\u8b80\u5f97\u61c2\u7684\u6587\u5b57\u3002'],
+    ['potion_heal_anc2', '\u53e4\u4ee3\u5f37\u529b\u9ad4\u529b\u6062\u5fa9\u5291', 160, 480, 6000, 'text-amber-300', '\u53e4\u4ee3\u5f37\u529b\u9ad4\u529b\u6062\u5fa9\u5291.png', '\u53e4\u4ee3\u6230\u58eb\u51fa\u5f81\u524d\u4e00\u5b9a\u6703\u5e36\u4e0a\u7684\u6fc3\u7e2e\u85e5\u5291\uff0c\u559d\u4e0b\u6642\u80fd\u807d\u898b\u9060\u65b9\u6230\u9f13\u7684\u56de\u97f3\u3002'],
+    ['potion_heal_anc3', '\u53e4\u4ee3\u7d42\u6975\u9ad4\u529b\u6062\u5fa9\u5291', 480, 540, 20000, 'text-sky-200', '\u53e4\u4ee3\u7d42\u6975\u9ad4\u529b\u6062\u5fa9\u5291.png', '\u64da\u8aaa\u662f\u6bb7\u6d77\u85a9\u7684\u795e\u5b98\u70ba\u8056\u6230\u8abf\u88fd\u7684\u79d8\u85e5\u3002\u74f6\u5e95\u6c89\u8457\u4e00\u9ede\u9ede\u4e0d\u6703\u6eb6\u89e3\u7684\u5149\u3002']
   ];
   POTS.forEach(function (x) {
     if (DB.items[x[0]]) return;
     DB.items[x[0]] = { n: x[1], type: 'pot', req: 'all', p: x[4], c: x[5], val: Math.round((x[2] + x[3]) / 2), valMin: x[2], valMax: x[3], gachaWeight: 0,
-      img: 'assets/icons/items/' + x[6], d: x[7] + '恢復 ' + x[2] + '～' + x[3] + ' 點體力（天堂透視鏡：古代體力恢復劑系列）。席琳夢域鏡中基礎補量 ×1.5。' };
+      img: 'assets/icons/items/' + x[6], d: x[7] + '\u6062\u5fa9 ' + x[2] + '\uff5e' + x[3] + ' \u9ede\u9ad4\u529b\uff08\u5929\u5802\u900f\u8996\u93e1\uff1a\u53e4\u4ee3\u9ad4\u529b\u6062\u5fa9\u5291\u7cfb\u5217\uff09\u3002\u5e2d\u7433\u5922\u57df\u93e1\u4e2d\u57fa\u790e\u88dc\u91cf ×1.5\u3002' };
   });
   
   var CPOTS = [
-    ['potion_heal_canc1', '濃縮古代體力恢復劑', 'potion_heal_anc1', 'text-rose-300', 'assets/icons/ttmi/i158.png'],
-    ['potion_heal_canc2', '濃縮古代強力體力恢復劑', 'potion_heal_anc2', 'text-amber-300', 'assets/icons/items/食人巨魔的血.png'],
-    ['potion_heal_canc3', '濃縮古代終極體力恢復劑', 'potion_heal_anc3', 'text-sky-200', 'assets/icons/ttmi/i159.png']
+    ['potion_heal_canc1', '\u6fc3\u7e2e\u53e4\u4ee3\u9ad4\u529b\u6062\u5fa9\u5291', 'potion_heal_anc1', 'text-rose-300', 'assets/icons/ttmi/i158.png'],
+    ['potion_heal_canc2', '\u6fc3\u7e2e\u53e4\u4ee3\u5f37\u529b\u9ad4\u529b\u6062\u5fa9\u5291', 'potion_heal_anc2', 'text-amber-300', 'assets/icons/items/\u98df\u4eba\u5de8\u9b54\u7684\u8840.png'],
+    ['potion_heal_canc3', '\u6fc3\u7e2e\u53e4\u4ee3\u7d42\u6975\u9ad4\u529b\u6062\u5fa9\u5291', 'potion_heal_anc3', 'text-sky-200', 'assets/icons/ttmi/i159.png']
   ];
   CPOTS.forEach(function (x) {
     var b = DB.items[x[2]]; if (!b || DB.items[x[0]]) return;
     var lo = b.valMin * 3, hi = b.valMax * 3;
     DB.items[x[0]] = { n: x[1], type: 'pot', req: 'all', p: b.p * 3, c: x[3], val: Math.round((lo + hi) / 2), valMin: lo, valMax: hi, gachaWeight: 0, img: x[4], afkCondensed: x[2],
-      d: '把三罐' + b.n + '濃縮成一罐。恢復 ' + lo + '～' + hi + ' 點體力（＝' + b.n + ' ×3）。奇岩的工匠 薩克用' + b.n + ' ×3 製作。' };
+      d: '\u628a\u4e09\u7f50' + b.n + '\u6fc3\u7e2e\u6210\u4e00\u7f50\u3002\u6062\u5fa9 ' + lo + '\uff5e' + hi + ' \u9ede\u9ad4\u529b\uff08\uff1d' + b.n + ' ×3\uff09\u3002\u5947\u5ca9\u7684\u5de5\u5320 \u85a9\u514b\u7528' + b.n + ' ×3 \u88fd\u4f5c\u3002' };
   });
   var PACKS = [['potion_anc_pack2_30', 'potion_heal_anc2', 30], ['potion_anc_pack3_30', 'potion_heal_anc3', 30], ['potion_anc_pack2_45', 'potion_heal_anc2', 45], ['potion_anc_pack3_45', 'potion_heal_anc3', 45], ['potion_anc_pack2_300', 'potion_heal_anc2', 300], ['potion_anc_pack3_300', 'potion_heal_anc3', 300]];
   PACKS.forEach(function (x) {
     var t = DB.items[x[1]]; if (!t || DB.items[x[0]]) return;
-    DB.items[x[0]] = { n: t.n + x[2] + '個包', type: 'etc', p: Math.round(t.p * x[2] * 0.95), c: t.c, gachaWeight: 0, eff: 'afk_pack', afkPack: { id: x[1], n: x[2] }, img: t.img,
-      d: '用皮繩捆好的一包' + t.n + '。開啟能獲得' + t.n + ' ' + x[2] + ' 個。' };
+    DB.items[x[0]] = { n: t.n + x[2] + '\u500b\u5305', type: 'etc', p: Math.round(t.p * x[2] * 0.95), c: t.c, gachaWeight: 0, eff: 'afk_pack', afkPack: { id: x[1], n: x[2] }, img: t.img,
+      d: '\u7528\u76ae\u7e69\u6346\u597d\u7684\u4e00\u5305' + t.n + '\u3002\u958b\u555f\u80fd\u7372\u5f97' + t.n + ' ' + x[2] + ' \u500b\u3002' };
   });
   if (typeof window.useItem === 'function') {
     var oUse = window.useItem;
@@ -42,7 +416,7 @@
           it.cnt = (it.cnt || 1) - 1;
           if (it.cnt <= 0) player.inv = player.inv.filter(function (i) { return i.uid !== u; });
           gainItem(d.afkPack.id, d.afkPack.n, true, true);
-          logSys('你解開了' + d.n + '，得到 ' + DB.items[d.afkPack.id].n + ' ×' + d.afkPack.n + '。');
+          logSys('\u4f60\u89e3\u958b\u4e86' + d.n + '\uff0c\u5f97\u5230 ' + DB.items[d.afkPack.id].n + ' ×' + d.afkPack.n + '\u3002');
           try { if (typeof closeModal === 'function') closeModal(); renderTabs(); updateUI(); saveGame(); } catch (e) {}
           return;
         }
@@ -79,13 +453,13 @@
       try {
         var el = document.getElementById('dt-potion'); if (!el) return r;
         var base = (player.rebirth > 0 ? 3 : 1) * (dreamOn() ? DREAM_POT : 1);
-        if (base > 1) { var t = String(el.textContent).replace(/\s*·.*$/, '') + ' · 基礎 ×' + base + (dreamOn() ? '（夢域）' : ''); if (el.textContent !== t) el.textContent = t; }
+        if (base > 1) { var t = String(el.textContent).replace(/\s*·.*$/, '') + ' · \u57fa\u790e ×' + base + (dreamOn() ? '\uff08\u5922\u57df\uff09' : ''); if (el.textContent !== t) el.textContent = t; }
       } catch (e) {}
       return r;
     };
   }
   window.__afkAncient = { CPOTS: CPOTS.map(function (x) { return x[0]; }), CBASE: CPOTS.map(function (x) { return x[2]; }), POTS: POTS.map(function (x) { return x[0]; }), PACKS: PACKS.map(function (x) { return x[0]; }), DREAM_POT: DREAM_POT };
-  console.log('[AFK-ancient] 已啟用：古代藥水系列、席琳夢域鏡藥水 ×1.5');
+  console.log('[AFK-ancient] \u5df2\u555f\u7528\uff1a\u53e4\u4ee3\u85e5\u6c34\u7cfb\u5217\u3001\u5e2d\u7433\u5922\u57df\u93e1\u85e5\u6c34 ×1.5');
 })();
 
 }catch(e){try{console.error("[pack] afk-ancient.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -96,7 +470,7 @@
   'use strict';
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('arts')) return;
-  if (typeof window.recomputeStats !== 'function') { console.warn('[AFK-arts] 找不到 recomputeStats，略過'); return; }
+  if (typeof window.recomputeStats !== 'function') { console.warn('[AFK-arts] \u627e\u4e0d\u5230 recomputeStats\uff0c\u7565\u904e'); return; }
 
   
   
@@ -144,29 +518,29 @@
   var tk = function () { return S().ticks || 0; };
   var MS = function () { return (typeof mapState !== 'undefined' && mapState) ? mapState : null; };
   var log = function (h, c) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, c || 'player-special'); } catch (e) {} };
-  var tag = function (n, c) { return '<span class="font-bold" style="color:' + (c || '#f0abfc') + ';text-shadow:0 0 6px ' + (c || '#a21caf') + '">【' + n + '】</span>'; };
-  var nm = function (p) { return p === P() ? '你' : (p._allyName || '傭兵'); };
+  var tag = function (n, c) { return '<span class="font-bold" style="color:' + (c || '#f0abfc') + ';text-shadow:0 0 6px ' + (c || '#a21caf') + '">\u3010' + n + '\u3011</span>'; };
+  var nm = function (p) { return p === P() ? '\u4f60' : (p._allyName || '\u50ad\u5175'); };
 
   
   
-  var ARTS_LORE = {"r_sword": "亞丁王族代代相傳的劍誓：以血起誓，以血還血。劍刃每飲一次敵人的血，持劍者的意志便更熾烈一分。", "r_rally": "王者振臂一呼，血盟的旗幟便在戰場上揚起，所有同伴的刀鋒都指向同一個方向。", "w_fate": "命運越是將他推向死亡，他的劍便迴響得越響亮。倒下又站起，正是騎士的宿命。", "w_arms": "歷經百戰的騎士，早已把每一種兵器都練成了自己的手臂；連屠龍劍的鋒芒，也在他手中重現。", "m_shilen": "受死亡女神席琳垂青的術士。從冥界召回的僕從早已死過一次，再也不知何謂死亡。", "m_atheist": "不再向殷海薩、也不再向任何神祇祈禱的法師。他只相信自己掌中的魔力——連諸神都得為此付出代價。", "e_einhasad": "受光明女神殷海薩祝福的妖精，跟隨她的屬性精靈化為元素之神。", "e_ruler": "以一己之身統御地、水、火、風的妖精。世界樹下的四大精靈，都聽從她的號令。", "d_time": "沐浴於時之流的暗殺者。你眨一次眼，他的刀已落下兩次。", "d_magic": "以魔力為血的黑暗妖精，每一道咒文都會在回音中再響一次。", "i_sorc": "把幻象磨成利刃的幻術士，真與假的界線在他手中消失。", "i_life": "將傷痛編織成生命的幻術士，越是受傷，越是頑強。", "k_dark": "向闇之龍獻上血肉的龍騎士。血契換來足以焚盡一切的力量，也讓自己的血一點一點流乾。", "k_doom": "捨棄兵刃、只以絕望為武器的龍騎士，在夢的盡頭等著屠龍。", "n_fafurion": "狂戰士的斧刃上沒有退路。他把自己的血也算進了這場殺戮，越痛，砍得越深。", "n_heine": "世代守望海音的戰士，日夜面向深海。他守著這片土地，也等著水龍法利昂浮出海面的那一天。"};
+  var ARTS_LORE = {"r_sword": "\u4e9e\u4e01\u738b\u65cf\u4ee3\u4ee3\u76f8\u50b3\u7684\u528d\u8a93\uff1a\u4ee5\u8840\u8d77\u8a93\uff0c\u4ee5\u8840\u9084\u8840\u3002\u528d\u5203\u6bcf\u98f2\u4e00\u6b21\u6575\u4eba\u7684\u8840\uff0c\u6301\u528d\u8005\u7684\u610f\u5fd7\u4fbf\u66f4\u71be\u70c8\u4e00\u5206\u3002", "r_rally": "\u738b\u8005\u632f\u81c2\u4e00\u547c\uff0c\u8840\u76df\u7684\u65d7\u5e5f\u4fbf\u5728\u6230\u5834\u4e0a\u63da\u8d77\uff0c\u6240\u6709\u540c\u4f34\u7684\u5200\u92d2\u90fd\u6307\u5411\u540c\u4e00\u500b\u65b9\u5411\u3002", "w_fate": "\u547d\u904b\u8d8a\u662f\u5c07\u4ed6\u63a8\u5411\u6b7b\u4ea1\uff0c\u4ed6\u7684\u528d\u4fbf\u8ff4\u97ff\u5f97\u8d8a\u97ff\u4eae\u3002\u5012\u4e0b\u53c8\u7ad9\u8d77\uff0c\u6b63\u662f\u9a0e\u58eb\u7684\u5bbf\u547d\u3002", "w_arms": "\u6b77\u7d93\u767e\u6230\u7684\u9a0e\u58eb\uff0c\u65e9\u5df2\u628a\u6bcf\u4e00\u7a2e\u5175\u5668\u90fd\u7df4\u6210\u4e86\u81ea\u5df1\u7684\u624b\u81c2\uff1b\u9023\u5c60\u9f8d\u528d\u7684\u92d2\u8292\uff0c\u4e5f\u5728\u4ed6\u624b\u4e2d\u91cd\u73fe\u3002", "m_shilen": "\u53d7\u6b7b\u4ea1\u5973\u795e\u5e2d\u7433\u5782\u9752\u7684\u8853\u58eb\u3002\u5f9e\u51a5\u754c\u53ec\u56de\u7684\u50d5\u5f9e\u65e9\u5df2\u6b7b\u904e\u4e00\u6b21\uff0c\u518d\u4e5f\u4e0d\u77e5\u4f55\u8b02\u6b7b\u4ea1\u3002", "m_atheist": "\u4e0d\u518d\u5411\u6bb7\u6d77\u85a9\u3001\u4e5f\u4e0d\u518d\u5411\u4efb\u4f55\u795e\u7947\u7948\u79b1\u7684\u6cd5\u5e2b\u3002\u4ed6\u53ea\u76f8\u4fe1\u81ea\u5df1\u638c\u4e2d\u7684\u9b54\u529b\u2014\u2014\u9023\u8af8\u795e\u90fd\u5f97\u70ba\u6b64\u4ed8\u51fa\u4ee3\u50f9\u3002", "e_einhasad": "\u53d7\u5149\u660e\u5973\u795e\u6bb7\u6d77\u85a9\u795d\u798f\u7684\u5996\u7cbe\uff0c\u8ddf\u96a8\u5979\u7684\u5c6c\u6027\u7cbe\u9748\u5316\u70ba\u5143\u7d20\u4e4b\u795e\u3002", "e_ruler": "\u4ee5\u4e00\u5df1\u4e4b\u8eab\u7d71\u5fa1\u5730\u3001\u6c34\u3001\u706b\u3001\u98a8\u7684\u5996\u7cbe\u3002\u4e16\u754c\u6a39\u4e0b\u7684\u56db\u5927\u7cbe\u9748\uff0c\u90fd\u807d\u5f9e\u5979\u7684\u865f\u4ee4\u3002", "d_time": "\u6c90\u6d74\u65bc\u6642\u4e4b\u6d41\u7684\u6697\u6bba\u8005\u3002\u4f60\u7728\u4e00\u6b21\u773c\uff0c\u4ed6\u7684\u5200\u5df2\u843d\u4e0b\u5169\u6b21\u3002", "d_magic": "\u4ee5\u9b54\u529b\u70ba\u8840\u7684\u9ed1\u6697\u5996\u7cbe\uff0c\u6bcf\u4e00\u9053\u5492\u6587\u90fd\u6703\u5728\u56de\u97f3\u4e2d\u518d\u97ff\u4e00\u6b21\u3002", "i_sorc": "\u628a\u5e7b\u8c61\u78e8\u6210\u5229\u5203\u7684\u5e7b\u8853\u58eb\uff0c\u771f\u8207\u5047\u7684\u754c\u7dda\u5728\u4ed6\u624b\u4e2d\u6d88\u5931\u3002", "i_life": "\u5c07\u50b7\u75db\u7de8\u7e54\u6210\u751f\u547d\u7684\u5e7b\u8853\u58eb\uff0c\u8d8a\u662f\u53d7\u50b7\uff0c\u8d8a\u662f\u9811\u5f37\u3002", "k_dark": "\u5411\u95c7\u4e4b\u9f8d\u737b\u4e0a\u8840\u8089\u7684\u9f8d\u9a0e\u58eb\u3002\u8840\u5951\u63db\u4f86\u8db3\u4ee5\u711a\u76e1\u4e00\u5207\u7684\u529b\u91cf\uff0c\u4e5f\u8b93\u81ea\u5df1\u7684\u8840\u4e00\u9ede\u4e00\u9ede\u6d41\u4e7e\u3002", "k_doom": "\u6368\u68c4\u5175\u5203\u3001\u53ea\u4ee5\u7d55\u671b\u70ba\u6b66\u5668\u7684\u9f8d\u9a0e\u58eb\uff0c\u5728\u5922\u7684\u76e1\u982d\u7b49\u8457\u5c60\u9f8d\u3002", "n_fafurion": "\u72c2\u6230\u58eb\u7684\u65a7\u5203\u4e0a\u6c92\u6709\u9000\u8def\u3002\u4ed6\u628a\u81ea\u5df1\u7684\u8840\u4e5f\u7b97\u9032\u4e86\u9019\u5834\u6bba\u622e\uff0c\u8d8a\u75db\uff0c\u780d\u5f97\u8d8a\u6df1\u3002", "n_heine": "\u4e16\u4ee3\u5b88\u671b\u6d77\u97f3\u7684\u6230\u58eb\uff0c\u65e5\u591c\u9762\u5411\u6df1\u6d77\u3002\u4ed6\u5b88\u8457\u9019\u7247\u571f\u5730\uff0c\u4e5f\u7b49\u8457\u6c34\u9f8d\u6cd5\u5229\u6602\u6d6e\u51fa\u6d77\u9762\u7684\u90a3\u4e00\u5929\u3002"};
   var ARTS = {
-    r_sword:     { cls: 'royal',    n: '血誓王劍',   d: '勇猛意志的發動率提升到 50%（傷害 ×1.5 不變），發動時同時施放吸血鬼之吻（效果 ×2）。一般攻擊吸取 30% 傷害轉為 HP；一般攻擊追加 1 次。' },
-    r_rally:     { cls: 'royal',    n: '王者號令',   d: '你每次一般攻擊，自己追加 1 次，寵物與召喚物各追加 1 次攻擊。號令之下，全隊（玩家、傭兵、寵物、召喚物、護衛）受到的物理傷害 −50%（可與聖結界疊加，合計上限 75%，屬性傷害不算）。發號令的王者本人在所有減傷算完後再 −50%。' },
-    w_fate:      { cls: 'knight',   n: '命運迴響',   d: '造成的傷害 ×4.5。所有回復 +100%、HP 自然恢復 ×10 且每 4 秒一次、HP +5000、傷害減免 +50、五種屬性抗性 +200；每 5 秒一次，受到的傷害減半（真傷、物理、魔法、屬性都算）。HP<50% 觸發不屈命運：HP 全滿、效果 ×2；HP<30% 觸發絕望身軀：HP 全滿、效果 ×3，並獲得每場戰鬥一次的免死。騎士挺身在前：敵人優先攻擊你，你額外減傷 10%，之後再扣 500 點最終減傷（真實減傷）。身為傭兵時，代為承受其他傭兵受到的攻擊與魔法傷害 50%（王的 10% 真實傷害不轉；最多扛到自己剩 1 HP）。領域：對頭目的傷害 +10%。' },
-    w_arms:      { cls: 'knight',   n: '萬兵之道',   d: '造成的傷害 ×3.5。百戰之軀：受到的傷害 −30%，一般攻擊造成傷害的 5% 轉為 HP。破甲：無視目標的硬皮。龍的一擊（屠龍劍的力量）：一般攻擊 80% 機率對全場敵人造成 3D(力量)+30 必中固定傷害。粉身碎骨：目標沒有硬皮時，重擊傷害 ×2。致命創傷：命中後目標 5 秒內受到的物理傷害 +20%；近距離命中 +50。首擊：對每個敵人的第一擊，武器骰改用最大值 ×10（跟神話變身的首擊加成各算各的）；穿雙子座聖衣時，首擊變成前五擊傷害 ×30；穿金牛座聖衣 AC −100、魔防 +100、五屬性抗性 +100、傷害減免 +10。領域：一般攻擊傷害 +15%。' },
-    m_shilen:    { cls: 'mage',     n: '席琳眷屬',   d: '召喚術一口氣召喚 20 隻（召喚儀式的魔術布的召喚上限加成另外加上去）；寵物與召喚物的命中、魔防、每次攻擊的傷害、每次受擊的減免都 +(WIS+INT)×0.8，而且不會死亡（HP 最低 1）。召喚後立刻融合成一隻融合魔獸（生命是全部加總，傷害 ×4.5；超過 20 隻時傷害再照隻數 ÷ 20 提高），每 3 秒隨機施放雷霆風暴／龍捲風／極光雷電／燃燒的火球（傷害照法師魔法計算）。領域：在席琳夢域鏡造成的傷害 +15%；寵物與召喚物的傷害 +15%。' },
-    m_atheist:   { cls: 'mage',     n: '背神者',   d: '背神狀態中：魔法傷害 +50、魔法命中 +100，每 5 秒自動施放一次屬性魔法武器效果（四屬性輪流，威力 ×2，不耗 MP；傭兵 10 秒一次、效果 ×0.8）。進入戰鬥 1 分鐘時否定諸神：所有敵人扣最大 HP 20%（死亡女神席琳只扣 5%），之後陷入虛弱 5 分鐘（沒有背神狀態的加成，造成的傷害 −15%），5 分鐘後再次進入背神狀態。領域：魔法傷害 +30%；自己施放時 MP 消耗 +50%，範圍攻擊魔法沒有 3 秒冷卻。' },
-    e_einhasad:  { cls: 'elf',      n: '殷海薩眷屬', d: '寵物、召喚物與屬性精靈的命中、魔防、每次攻擊的傷害、每次受擊的減免都 +(WIS+INT)×1.2，而且不會死亡（HP 最低 1）；屬性精靈化為元素神：傷害與 HP ×5；穿召喚儀式的魔術布多召喚的屬性精靈會一起融合成一尊融合元素神（生命加總、傷害 ×隻數）。殷海薩的光芒：一般攻擊傷害 ×7。領域：寵物與召喚物的傷害 +25%。' },
-    e_ruler:     { cls: 'elf',      n: '四元素主宰',     d: '自動學會四種屬性的精靈魔法（換掉這門技藝也不會遺忘，只是不同屬性的不能施放）；四元素融合：全部精靈魔法增益加總 ×3 常駐。HP<50% 觸發不屈命運（HP 全滿）。面板能力 +50、近／遠／魔法爆擊 +15%；每次一般攻擊以近戰＋遠攻＋魔法三種一起計算，再受四元素加持（傷害 ×8）。' },
-    d_time:      { cls: 'dark',     n: '時流暗殺者',     d: '會心一擊的 HP／MP 消耗減半；一般攻擊再多算 1.6 倍必定爆擊的傷害（傷害 ×2.6）。爆擊傷害 +50%、近距離爆擊率 +50%。HP<30% 觸發絕望身軀（HP 全滿）。一般攻擊造成傷害的 1% 轉為 HP。' },
-    d_magic:     { cls: 'dark',     n: '魔血咒者',     d: '學會十階魔法；施放攻擊魔法後，咒文的回音會免費再施放一次，每次額外 +(WIS+INT)×1.5 傷害。MP 自然恢復 ×6、MP 恢復 +50、MP +500；黑暗妖精魔法 MP 消耗減半。HP<30% 時自動施放一輪四屬性五階五星魔法（每場戰鬥一次）。魔血護身：造成的傷害 +250%、受到的傷害 −20%，造成傷害的 5% 轉為 HP。' },
-    i_sorc:      { cls: 'illusion', n: '幻刃術士',     d: '所有傷害 ×4.5；攻擊速度提升到每秒 2 次。幻象替身：受到的傷害 −15%，造成傷害的 2% 轉為 HP。領域：自己以外的隊友、寵物、守護者受到的傷害 −10%。' },
-    i_life:      { cls: 'illusion', n: '織命術士',     d: '受到傷害的 50% 轉為治療（等於只受一半傷害）；治療減益效果減半，汙濁之水完全無效。生命之線：所有傷害 ×4.5，造成傷害的 2% 轉為 HP。領域：受到的治療、對隊友施放的治療 +25%。' },
-    k_dark:      { cls: 'dragon',   n: '闇龍血契', d: '所有傷害 ×4，對四大龍再 +50%。血契的代價：每秒損失 100 HP（真實傷害，不會因此死亡）、受到的治療 −50%、四屬性抗性 −50。' },
-    k_doom:      { cls: 'dragon',   n: '絕望屠龍者', d: '所有傷害 +30%。不能裝備武器。每秒攻擊一次，每一擊傷害 ×10；每次攻擊附加四屬性真實傷害各 100（對四大龍 1000）。吸血 100%、受到的治療 +500%、HP −1000。HP<50% 不屈命運：屬性傷害變 200；HP<30% 絕望身軀：變 500。暗夢星迴（單人）中效果 ×2、減傷 50%，不屈命運時四屬性抗性 +100、絕望身軀時 +200。' },
-    n_fafurion:  { cls: 'warrior',   n: '血怒狂斧',   d: '狂戰士之道：整體基礎傷害 +50%；面板的近／遠距離與魔法的傷害、命中、額外傷害、額外命中都 ×1.5，近距離爆擊傷害 +100%（近距離爆擊率不變）；五種屬性抗性 +100、魔防 +100，但 AC +200（變差）。裝備斧系（鈍器）武器時，一般攻擊在左右手各一擊之外再追加一輪左右手（第二輪傷害 70%）。一般攻擊造成傷害的 5% 吸血。戰鬥開始後陷入「王的狂暴」：傷害、近距離命中 +20%，但每 10 秒失去最大 HP 20%（最低剩 1）；HP 自然恢復與喝藥水完全無效（吸血、別人的治療魔法照常）。' },
-    n_heine:     { cls: 'warrior',   n: '海音守望者', d: '在海音地區：一般攻擊 50% 機率即死（頭目也算）、傷害 +100%、追加 1 次攻擊；HP 自然恢復 ×5、AC −1000、魔防 +1000。對法利昂：每秒攻擊一次、每一擊傷害 ×10、追加 5 次攻擊；吸血 30% 治療全隊（5 秒一次）；受到法利昂的傷害 −90%。敵人優先攻擊你，你額外減傷 10%。' }
+    r_sword:     { cls: 'royal',    n: '\u8840\u8a93\u738b\u528d',   d: '\u52c7\u731b\u610f\u5fd7\u7684\u767c\u52d5\u7387\u63d0\u5347\u5230 50%\uff08\u50b7\u5bb3 ×1.5 \u4e0d\u8b8a\uff09\uff0c\u767c\u52d5\u6642\u540c\u6642\u65bd\u653e\u5438\u8840\u9b3c\u4e4b\u543b\uff08\u6548\u679c ×2\uff09\u3002\u4e00\u822c\u653b\u64ca\u5438\u53d6 30% \u50b7\u5bb3\u8f49\u70ba HP\uff1b\u4e00\u822c\u653b\u64ca\u8ffd\u52a0 1 \u6b21\u3002' },
+    r_rally:     { cls: 'royal',    n: '\u738b\u8005\u865f\u4ee4',   d: '\u4f60\u6bcf\u6b21\u4e00\u822c\u653b\u64ca\uff0c\u81ea\u5df1\u8ffd\u52a0 1 \u6b21\uff0c\u5bf5\u7269\u8207\u53ec\u559a\u7269\u5404\u8ffd\u52a0 1 \u6b21\u653b\u64ca\u3002\u865f\u4ee4\u4e4b\u4e0b\uff0c\u5168\u968a\uff08\u73a9\u5bb6\u3001\u50ad\u5175\u3001\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u8b77\u885b\uff09\u53d7\u5230\u7684\u7269\u7406\u50b7\u5bb3 \u221250%\uff08\u53ef\u8207\u8056\u7d50\u754c\u758a\u52a0\uff0c\u5408\u8a08\u4e0a\u9650 75%\uff0c\u5c6c\u6027\u50b7\u5bb3\u4e0d\u7b97\uff09\u3002\u767c\u865f\u4ee4\u7684\u738b\u8005\u672c\u4eba\u5728\u6240\u6709\u6e1b\u50b7\u7b97\u5b8c\u5f8c\u518d \u221250%\u3002' },
+    w_fate:      { cls: 'knight',   n: '\u547d\u904b\u8ff4\u97ff',   d: '\u9020\u6210\u7684\u50b7\u5bb3 ×4.5\u3002\u6240\u6709\u56de\u5fa9 +100%\u3001HP \u81ea\u7136\u6062\u5fa9 ×10 \u4e14\u6bcf 4 \u79d2\u4e00\u6b21\u3001HP +5000\u3001\u50b7\u5bb3\u6e1b\u514d +50\u3001\u4e94\u7a2e\u5c6c\u6027\u6297\u6027 +200\uff1b\u6bcf 5 \u79d2\u4e00\u6b21\uff0c\u53d7\u5230\u7684\u50b7\u5bb3\u6e1b\u534a\uff08\u771f\u50b7\u3001\u7269\u7406\u3001\u9b54\u6cd5\u3001\u5c6c\u6027\u90fd\u7b97\uff09\u3002HP<50% \u89f8\u767c\u4e0d\u5c48\u547d\u904b\uff1aHP \u5168\u6eff\u3001\u6548\u679c ×2\uff1bHP<30% \u89f8\u767c\u7d55\u671b\u8eab\u8ec0\uff1aHP \u5168\u6eff\u3001\u6548\u679c ×3\uff0c\u4e26\u7372\u5f97\u6bcf\u5834\u6230\u9b25\u4e00\u6b21\u7684\u514d\u6b7b\u3002\u9a0e\u58eb\u633a\u8eab\u5728\u524d\uff1a\u6575\u4eba\u512a\u5148\u653b\u64ca\u4f60\uff0c\u4f60\u984d\u5916\u6e1b\u50b7 10%\uff0c\u4e4b\u5f8c\u518d\u6263 500 \u9ede\u6700\u7d42\u6e1b\u50b7\uff08\u771f\u5be6\u6e1b\u50b7\uff09\u3002\u8eab\u70ba\u50ad\u5175\u6642\uff0c\u4ee3\u70ba\u627f\u53d7\u5176\u4ed6\u50ad\u5175\u53d7\u5230\u7684\u653b\u64ca\u8207\u9b54\u6cd5\u50b7\u5bb3 50%\uff08\u738b\u7684 10% \u771f\u5be6\u50b7\u5bb3\u4e0d\u8f49\uff1b\u6700\u591a\u625b\u5230\u81ea\u5df1\u5269 1 HP\uff09\u3002\u9818\u57df\uff1a\u5c0d\u982d\u76ee\u7684\u50b7\u5bb3 +10%\u3002' },
+    w_arms:      { cls: 'knight',   n: '\u842c\u5175\u4e4b\u9053',   d: '\u9020\u6210\u7684\u50b7\u5bb3 ×3.5\u3002\u767e\u6230\u4e4b\u8ec0\uff1a\u53d7\u5230\u7684\u50b7\u5bb3 \u221230%\uff0c\u4e00\u822c\u653b\u64ca\u9020\u6210\u50b7\u5bb3\u7684 5% \u8f49\u70ba HP\u3002\u7834\u7532\uff1a\u7121\u8996\u76ee\u6a19\u7684\u786c\u76ae\u3002\u9f8d\u7684\u4e00\u64ca\uff08\u5c60\u9f8d\u528d\u7684\u529b\u91cf\uff09\uff1a\u4e00\u822c\u653b\u64ca 80% \u6a5f\u7387\u5c0d\u5168\u5834\u6575\u4eba\u9020\u6210 3D(\u529b\u91cf)+30 \u5fc5\u4e2d\u56fa\u5b9a\u50b7\u5bb3\u3002\u7c89\u8eab\u788e\u9aa8\uff1a\u76ee\u6a19\u6c92\u6709\u786c\u76ae\u6642\uff0c\u91cd\u64ca\u50b7\u5bb3 ×2\u3002\u81f4\u547d\u5275\u50b7\uff1a\u547d\u4e2d\u5f8c\u76ee\u6a19 5 \u79d2\u5167\u53d7\u5230\u7684\u7269\u7406\u50b7\u5bb3 +20%\uff1b\u8fd1\u8ddd\u96e2\u547d\u4e2d +50\u3002\u9996\u64ca\uff1a\u5c0d\u6bcf\u500b\u6575\u4eba\u7684\u7b2c\u4e00\u64ca\uff0c\u6b66\u5668\u9ab0\u6539\u7528\u6700\u5927\u503c ×10\uff08\u8ddf\u795e\u8a71\u8b8a\u8eab\u7684\u9996\u64ca\u52a0\u6210\u5404\u7b97\u5404\u7684\uff09\uff1b\u7a7f\u96d9\u5b50\u5ea7\u8056\u8863\u6642\uff0c\u9996\u64ca\u8b8a\u6210\u524d\u4e94\u64ca\u50b7\u5bb3 ×30\uff1b\u7a7f\u91d1\u725b\u5ea7\u8056\u8863 AC \u2212100\u3001\u9b54\u9632 +100\u3001\u4e94\u5c6c\u6027\u6297\u6027 +100\u3001\u50b7\u5bb3\u6e1b\u514d +10\u3002\u9818\u57df\uff1a\u4e00\u822c\u653b\u64ca\u50b7\u5bb3 +15%\u3002' },
+    m_shilen:    { cls: 'mage',     n: '\u5e2d\u7433\u7737\u5c6c',   d: '\u53ec\u559a\u8853\u4e00\u53e3\u6c23\u53ec\u559a 20 \u96bb\uff08\u53ec\u559a\u5100\u5f0f\u7684\u9b54\u8853\u5e03\u7684\u53ec\u559a\u4e0a\u9650\u52a0\u6210\u53e6\u5916\u52a0\u4e0a\u53bb\uff09\uff1b\u5bf5\u7269\u8207\u53ec\u559a\u7269\u7684\u547d\u4e2d\u3001\u9b54\u9632\u3001\u6bcf\u6b21\u653b\u64ca\u7684\u50b7\u5bb3\u3001\u6bcf\u6b21\u53d7\u64ca\u7684\u6e1b\u514d\u90fd +(WIS+INT)×0.8\uff0c\u800c\u4e14\u4e0d\u6703\u6b7b\u4ea1\uff08HP \u6700\u4f4e 1\uff09\u3002\u53ec\u559a\u5f8c\u7acb\u523b\u878d\u5408\u6210\u4e00\u96bb\u878d\u5408\u9b54\u7378\uff08\u751f\u547d\u662f\u5168\u90e8\u52a0\u7e3d\uff0c\u50b7\u5bb3 ×4.5\uff1b\u8d85\u904e 20 \u96bb\u6642\u50b7\u5bb3\u518d\u7167\u96bb\u6578 ÷ 20 \u63d0\u9ad8\uff09\uff0c\u6bcf 3 \u79d2\u96a8\u6a5f\u65bd\u653e\u96f7\u9706\u98a8\u66b4\uff0f\u9f8d\u6372\u98a8\uff0f\u6975\u5149\u96f7\u96fb\uff0f\u71c3\u71d2\u7684\u706b\u7403\uff08\u50b7\u5bb3\u7167\u6cd5\u5e2b\u9b54\u6cd5\u8a08\u7b97\uff09\u3002\u9818\u57df\uff1a\u5728\u5e2d\u7433\u5922\u57df\u93e1\u9020\u6210\u7684\u50b7\u5bb3 +15%\uff1b\u5bf5\u7269\u8207\u53ec\u559a\u7269\u7684\u50b7\u5bb3 +15%\u3002' },
+    m_atheist:   { cls: 'mage',     n: '\u80cc\u795e\u8005',   d: '\u80cc\u795e\u72c0\u614b\u4e2d\uff1a\u9b54\u6cd5\u50b7\u5bb3 +50\u3001\u9b54\u6cd5\u547d\u4e2d +100\uff0c\u6bcf 5 \u79d2\u81ea\u52d5\u65bd\u653e\u4e00\u6b21\u5c6c\u6027\u9b54\u6cd5\u6b66\u5668\u6548\u679c\uff08\u56db\u5c6c\u6027\u8f2a\u6d41\uff0c\u5a01\u529b ×2\uff0c\u4e0d\u8017 MP\uff1b\u50ad\u5175 10 \u79d2\u4e00\u6b21\u3001\u6548\u679c ×0.8\uff09\u3002\u9032\u5165\u6230\u9b25 1 \u5206\u9418\u6642\u5426\u5b9a\u8af8\u795e\uff1a\u6240\u6709\u6575\u4eba\u6263\u6700\u5927 HP 20%\uff08\u6b7b\u4ea1\u5973\u795e\u5e2d\u7433\u53ea\u6263 5%\uff09\uff0c\u4e4b\u5f8c\u9677\u5165\u865b\u5f31 5 \u5206\u9418\uff08\u6c92\u6709\u80cc\u795e\u72c0\u614b\u7684\u52a0\u6210\uff0c\u9020\u6210\u7684\u50b7\u5bb3 \u221215%\uff09\uff0c5 \u5206\u9418\u5f8c\u518d\u6b21\u9032\u5165\u80cc\u795e\u72c0\u614b\u3002\u9818\u57df\uff1a\u9b54\u6cd5\u50b7\u5bb3 +30%\uff1b\u81ea\u5df1\u65bd\u653e\u6642 MP \u6d88\u8017 +50%\uff0c\u7bc4\u570d\u653b\u64ca\u9b54\u6cd5\u6c92\u6709 3 \u79d2\u51b7\u537b\u3002' },
+    e_einhasad:  { cls: 'elf',      n: '\u6bb7\u6d77\u85a9\u7737\u5c6c', d: '\u5bf5\u7269\u3001\u53ec\u559a\u7269\u8207\u5c6c\u6027\u7cbe\u9748\u7684\u547d\u4e2d\u3001\u9b54\u9632\u3001\u6bcf\u6b21\u653b\u64ca\u7684\u50b7\u5bb3\u3001\u6bcf\u6b21\u53d7\u64ca\u7684\u6e1b\u514d\u90fd +(WIS+INT)×1.2\uff0c\u800c\u4e14\u4e0d\u6703\u6b7b\u4ea1\uff08HP \u6700\u4f4e 1\uff09\uff1b\u5c6c\u6027\u7cbe\u9748\u5316\u70ba\u5143\u7d20\u795e\uff1a\u50b7\u5bb3\u8207 HP ×5\uff1b\u7a7f\u53ec\u559a\u5100\u5f0f\u7684\u9b54\u8853\u5e03\u591a\u53ec\u559a\u7684\u5c6c\u6027\u7cbe\u9748\u6703\u4e00\u8d77\u878d\u5408\u6210\u4e00\u5c0a\u878d\u5408\u5143\u7d20\u795e\uff08\u751f\u547d\u52a0\u7e3d\u3001\u50b7\u5bb3 ×\u96bb\u6578\uff09\u3002\u6bb7\u6d77\u85a9\u7684\u5149\u8292\uff1a\u4e00\u822c\u653b\u64ca\u50b7\u5bb3 ×7\u3002\u9818\u57df\uff1a\u5bf5\u7269\u8207\u53ec\u559a\u7269\u7684\u50b7\u5bb3 +25%\u3002' },
+    e_ruler:     { cls: 'elf',      n: '\u56db\u5143\u7d20\u4e3b\u5bb0',     d: '\u81ea\u52d5\u5b78\u6703\u56db\u7a2e\u5c6c\u6027\u7684\u7cbe\u9748\u9b54\u6cd5\uff08\u63db\u6389\u9019\u9580\u6280\u85dd\u4e5f\u4e0d\u6703\u907a\u5fd8\uff0c\u53ea\u662f\u4e0d\u540c\u5c6c\u6027\u7684\u4e0d\u80fd\u65bd\u653e\uff09\uff1b\u56db\u5143\u7d20\u878d\u5408\uff1a\u5168\u90e8\u7cbe\u9748\u9b54\u6cd5\u589e\u76ca\u52a0\u7e3d ×3 \u5e38\u99d0\u3002HP<50% \u89f8\u767c\u4e0d\u5c48\u547d\u904b\uff08HP \u5168\u6eff\uff09\u3002\u9762\u677f\u80fd\u529b +50\u3001\u8fd1\uff0f\u9060\uff0f\u9b54\u6cd5\u7206\u64ca +15%\uff1b\u6bcf\u6b21\u4e00\u822c\u653b\u64ca\u4ee5\u8fd1\u6230\uff0b\u9060\u653b\uff0b\u9b54\u6cd5\u4e09\u7a2e\u4e00\u8d77\u8a08\u7b97\uff0c\u518d\u53d7\u56db\u5143\u7d20\u52a0\u6301\uff08\u50b7\u5bb3 ×8\uff09\u3002' },
+    d_time:      { cls: 'dark',     n: '\u6642\u6d41\u6697\u6bba\u8005',     d: '\u6703\u5fc3\u4e00\u64ca\u7684 HP\uff0fMP \u6d88\u8017\u6e1b\u534a\uff1b\u4e00\u822c\u653b\u64ca\u518d\u591a\u7b97 1.6 \u500d\u5fc5\u5b9a\u7206\u64ca\u7684\u50b7\u5bb3\uff08\u50b7\u5bb3 ×2.6\uff09\u3002\u7206\u64ca\u50b7\u5bb3 +50%\u3001\u8fd1\u8ddd\u96e2\u7206\u64ca\u7387 +50%\u3002HP<30% \u89f8\u767c\u7d55\u671b\u8eab\u8ec0\uff08HP \u5168\u6eff\uff09\u3002\u4e00\u822c\u653b\u64ca\u9020\u6210\u50b7\u5bb3\u7684 1% \u8f49\u70ba HP\u3002' },
+    d_magic:     { cls: 'dark',     n: '\u9b54\u8840\u5492\u8005',     d: '\u5b78\u6703\u5341\u968e\u9b54\u6cd5\uff1b\u65bd\u653e\u653b\u64ca\u9b54\u6cd5\u5f8c\uff0c\u5492\u6587\u7684\u56de\u97f3\u6703\u514d\u8cbb\u518d\u65bd\u653e\u4e00\u6b21\uff0c\u6bcf\u6b21\u984d\u5916 +(WIS+INT)×1.5 \u50b7\u5bb3\u3002MP \u81ea\u7136\u6062\u5fa9 ×6\u3001MP \u6062\u5fa9 +50\u3001MP +500\uff1b\u9ed1\u6697\u5996\u7cbe\u9b54\u6cd5 MP \u6d88\u8017\u6e1b\u534a\u3002HP<30% \u6642\u81ea\u52d5\u65bd\u653e\u4e00\u8f2a\u56db\u5c6c\u6027\u4e94\u968e\u4e94\u661f\u9b54\u6cd5\uff08\u6bcf\u5834\u6230\u9b25\u4e00\u6b21\uff09\u3002\u9b54\u8840\u8b77\u8eab\uff1a\u9020\u6210\u7684\u50b7\u5bb3 +250%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u221220%\uff0c\u9020\u6210\u50b7\u5bb3\u7684 5% \u8f49\u70ba HP\u3002' },
+    i_sorc:      { cls: 'illusion', n: '\u5e7b\u5203\u8853\u58eb',     d: '\u6240\u6709\u50b7\u5bb3 ×4.5\uff1b\u653b\u64ca\u901f\u5ea6\u63d0\u5347\u5230\u6bcf\u79d2 2 \u6b21\u3002\u5e7b\u8c61\u66ff\u8eab\uff1a\u53d7\u5230\u7684\u50b7\u5bb3 \u221215%\uff0c\u9020\u6210\u50b7\u5bb3\u7684 2% \u8f49\u70ba HP\u3002\u9818\u57df\uff1a\u81ea\u5df1\u4ee5\u5916\u7684\u968a\u53cb\u3001\u5bf5\u7269\u3001\u5b88\u8b77\u8005\u53d7\u5230\u7684\u50b7\u5bb3 \u221210%\u3002' },
+    i_life:      { cls: 'illusion', n: '\u7e54\u547d\u8853\u58eb',     d: '\u53d7\u5230\u50b7\u5bb3\u7684 50% \u8f49\u70ba\u6cbb\u7642\uff08\u7b49\u65bc\u53ea\u53d7\u4e00\u534a\u50b7\u5bb3\uff09\uff1b\u6cbb\u7642\u6e1b\u76ca\u6548\u679c\u6e1b\u534a\uff0c\u6c59\u6fc1\u4e4b\u6c34\u5b8c\u5168\u7121\u6548\u3002\u751f\u547d\u4e4b\u7dda\uff1a\u6240\u6709\u50b7\u5bb3 ×4.5\uff0c\u9020\u6210\u50b7\u5bb3\u7684 2% \u8f49\u70ba HP\u3002\u9818\u57df\uff1a\u53d7\u5230\u7684\u6cbb\u7642\u3001\u5c0d\u968a\u53cb\u65bd\u653e\u7684\u6cbb\u7642 +25%\u3002' },
+    k_dark:      { cls: 'dragon',   n: '\u95c7\u9f8d\u8840\u5951', d: '\u6240\u6709\u50b7\u5bb3 ×4\uff0c\u5c0d\u56db\u5927\u9f8d\u518d +50%\u3002\u8840\u5951\u7684\u4ee3\u50f9\uff1a\u6bcf\u79d2\u640d\u5931 100 HP\uff08\u771f\u5be6\u50b7\u5bb3\uff0c\u4e0d\u6703\u56e0\u6b64\u6b7b\u4ea1\uff09\u3001\u53d7\u5230\u7684\u6cbb\u7642 \u221250%\u3001\u56db\u5c6c\u6027\u6297\u6027 \u221250\u3002' },
+    k_doom:      { cls: 'dragon',   n: '\u7d55\u671b\u5c60\u9f8d\u8005', d: '\u6240\u6709\u50b7\u5bb3 +30%\u3002\u4e0d\u80fd\u88dd\u5099\u6b66\u5668\u3002\u6bcf\u79d2\u653b\u64ca\u4e00\u6b21\uff0c\u6bcf\u4e00\u64ca\u50b7\u5bb3 ×10\uff1b\u6bcf\u6b21\u653b\u64ca\u9644\u52a0\u56db\u5c6c\u6027\u771f\u5be6\u50b7\u5bb3\u5404 100\uff08\u5c0d\u56db\u5927\u9f8d 1000\uff09\u3002\u5438\u8840 100%\u3001\u53d7\u5230\u7684\u6cbb\u7642 +500%\u3001HP \u22121000\u3002HP<50% \u4e0d\u5c48\u547d\u904b\uff1a\u5c6c\u6027\u50b7\u5bb3\u8b8a 200\uff1bHP<30% \u7d55\u671b\u8eab\u8ec0\uff1a\u8b8a 500\u3002\u6697\u5922\u661f\u8ff4\uff08\u55ae\u4eba\uff09\u4e2d\u6548\u679c ×2\u3001\u6e1b\u50b7 50%\uff0c\u4e0d\u5c48\u547d\u904b\u6642\u56db\u5c6c\u6027\u6297\u6027 +100\u3001\u7d55\u671b\u8eab\u8ec0\u6642 +200\u3002' },
+    n_fafurion:  { cls: 'warrior',   n: '\u8840\u6012\u72c2\u65a7',   d: '\u72c2\u6230\u58eb\u4e4b\u9053\uff1a\u6574\u9ad4\u57fa\u790e\u50b7\u5bb3 +50%\uff1b\u9762\u677f\u7684\u8fd1\uff0f\u9060\u8ddd\u96e2\u8207\u9b54\u6cd5\u7684\u50b7\u5bb3\u3001\u547d\u4e2d\u3001\u984d\u5916\u50b7\u5bb3\u3001\u984d\u5916\u547d\u4e2d\u90fd ×1.5\uff0c\u8fd1\u8ddd\u96e2\u7206\u64ca\u50b7\u5bb3 +100%\uff08\u8fd1\u8ddd\u96e2\u7206\u64ca\u7387\u4e0d\u8b8a\uff09\uff1b\u4e94\u7a2e\u5c6c\u6027\u6297\u6027 +100\u3001\u9b54\u9632 +100\uff0c\u4f46 AC +200\uff08\u8b8a\u5dee\uff09\u3002\u88dd\u5099\u65a7\u7cfb\uff08\u920d\u5668\uff09\u6b66\u5668\u6642\uff0c\u4e00\u822c\u653b\u64ca\u5728\u5de6\u53f3\u624b\u5404\u4e00\u64ca\u4e4b\u5916\u518d\u8ffd\u52a0\u4e00\u8f2a\u5de6\u53f3\u624b\uff08\u7b2c\u4e8c\u8f2a\u50b7\u5bb3 70%\uff09\u3002\u4e00\u822c\u653b\u64ca\u9020\u6210\u50b7\u5bb3\u7684 5% \u5438\u8840\u3002\u6230\u9b25\u958b\u59cb\u5f8c\u9677\u5165\u300c\u738b\u7684\u72c2\u66b4\u300d\uff1a\u50b7\u5bb3\u3001\u8fd1\u8ddd\u96e2\u547d\u4e2d +20%\uff0c\u4f46\u6bcf 10 \u79d2\u5931\u53bb\u6700\u5927 HP 20%\uff08\u6700\u4f4e\u5269 1\uff09\uff1bHP \u81ea\u7136\u6062\u5fa9\u8207\u559d\u85e5\u6c34\u5b8c\u5168\u7121\u6548\uff08\u5438\u8840\u3001\u5225\u4eba\u7684\u6cbb\u7642\u9b54\u6cd5\u7167\u5e38\uff09\u3002' },
+    n_heine:     { cls: 'warrior',   n: '\u6d77\u97f3\u5b88\u671b\u8005', d: '\u5728\u6d77\u97f3\u5730\u5340\uff1a\u4e00\u822c\u653b\u64ca 50% \u6a5f\u7387\u5373\u6b7b\uff08\u982d\u76ee\u4e5f\u7b97\uff09\u3001\u50b7\u5bb3 +100%\u3001\u8ffd\u52a0 1 \u6b21\u653b\u64ca\uff1bHP \u81ea\u7136\u6062\u5fa9 ×5\u3001AC \u22121000\u3001\u9b54\u9632 +1000\u3002\u5c0d\u6cd5\u5229\u6602\uff1a\u6bcf\u79d2\u653b\u64ca\u4e00\u6b21\u3001\u6bcf\u4e00\u64ca\u50b7\u5bb3 ×10\u3001\u8ffd\u52a0 5 \u6b21\u653b\u64ca\uff1b\u5438\u8840 30% \u6cbb\u7642\u5168\u968a\uff085 \u79d2\u4e00\u6b21\uff09\uff1b\u53d7\u5230\u6cd5\u5229\u6602\u7684\u50b7\u5bb3 \u221290%\u3002\u6575\u4eba\u512a\u5148\u653b\u64ca\u4f60\uff0c\u4f60\u984d\u5916\u6e1b\u50b7 10%\u3002' }
   };
   var SAVES = { w_fate: { fate: 1, desp: 1 }, e_ruler: { fate: 1 }, d_time: { desp: 1 }, k_doom: { fate: 1, desp: 1 } };
   var ATTR5 = [['sk_meteor'], ['sk_fire_storm', 'sk_blizzard'], ['sk_thunder_storm', 'sk_tornado'], ['sk_earthquake', 'sk_blaze']];
@@ -212,11 +586,11 @@
   var heal = function (p, v) { if (!(v > 0) || !p) return; var h = hpOf(p) || 0; setHp(p, Math.min(p.mhp || h, h + Math.floor(v))); };
   var dreamOn = function () { try { return !!(window.__afkDreamStar && window.__afkDreamStar.on()); } catch (e) { return false; } };
   var inHeine = function () { try { var m = MS(); return !!(m && typeof mapRegionOf === 'function' && mapRegionOf(m.current) === 'heine'); } catch (e) { return false; } };
-  var isFaf = function (m) { return !!m && (/法利昂/.test(m.n || '') || (S().antharas && S()._afkDragon === 'fafurion')); };
-  var isDragon = function (m) { return !!m && (/安塔瑞斯|法利昂|巴拉卡斯|林德拜爾/.test(m.n || '') || !!S().antharas); };
+  var isFaf = function (m) { return !!m && (/\u6cd5\u5229\u6602/.test(m.n || '') || (S().antharas && S()._afkDragon === 'fafurion')); };
+  var isDragon = function (m) { return !!m && (/\u5b89\u5854\u745e\u65af|\u6cd5\u5229\u6602|\u5df4\u62c9\u5361\u65af|\u6797\u5fb7\u62dc\u723e/.test(m.n || '') || !!S().antharas); };
   
-  var AXE_TAGS = ['單手鈍器', '雙手鈍器'];
-  var axeOf = function (p) { var e = p && p.eq && p.eq.wpn, d = e && DB.items[e.id]; if (!d) return false; var tg = (typeof getWeaponTags === 'function') ? getWeaponTags(e.id) : []; return AXE_TAGS.some(function (x) { return tg.indexOf(x) >= 0; }) || /斧/.test(d.n || ''); };
+  var AXE_TAGS = ['\u55ae\u624b\u920d\u5668', '\u96d9\u624b\u920d\u5668'];
+  var axeOf = function (p) { var e = p && p.eq && p.eq.wpn, d = e && DB.items[e.id]; if (!d) return false; var tg = (typeof getWeaponTags === 'function') ? getWeaponTags(e.id) : []; return AXE_TAGS.some(function (x) { return tg.indexOf(x) >= 0; }) || /\u65a7/.test(d.n || ''); };
   var ragey = function (p) { return bfaf(p) && inBattle(); };
   var leaderReborn = function () { var p = P(); return !!(p && p.rebirth > 0); };
   var kings = function () { if (!leaderReborn()) return 0; return Math.min(5, Math.floor(partyN / 4) + (partyN >= 16 ? 1 : 0)); };
@@ -265,17 +639,17 @@
     var sv = SAVES[a], s = st(p), hp = hpOf(p) || 0, mx = p.mhp || 1;
     if (sv && sv.fate && !s.fate && hp < mx * 0.5) {
       s.fate = true; s.mode = Math.max(s.mode, 2); refresh(p); setHp(p, p.mhp);
-      log(tag('不屈命運', '#fbbf24') + nm(p) + '的命運拒絕在此終結——生命重新灌滿全身。');
+      log(tag('\u4e0d\u5c48\u547d\u904b', '#fbbf24') + nm(p) + '\u7684\u547d\u904b\u62d2\u7d55\u5728\u6b64\u7d42\u7d50\u2014\u2014\u751f\u547d\u91cd\u65b0\u704c\u6eff\u5168\u8eab\u3002');
       return true;
     }
     if (sv && sv.desp && !s.desp && hp < mx * 0.3) {
       s.desp = true; s.mode = 3; refresh(p); setHp(p, p.mhp);
-      log(tag('絕望身軀', '#f87171') + nm(p) + '自絕望的深淵中站起——生命重新灌滿全身。');
+      log(tag('\u7d55\u671b\u8eab\u8ec0', '#f87171') + nm(p) + '\u81ea\u7d55\u671b\u7684\u6df1\u6df5\u4e2d\u7ad9\u8d77\u2014\u2014\u751f\u547d\u91cd\u65b0\u704c\u6eff\u5168\u8eab\u3002');
       return true;
     }
     if (lethal && a === 'w_fate' && s.desp && !s.imm && tk() >= (s.cdAt || 0)) {
       s.imm = true; s.cdAt = tk() + 300; setHp(p, 1);
-      log(tag('命運迴響', '#fbbf24') + nm(p) + '咬牙撐住了致命的一擊。（每場戰鬥一次）');
+      log(tag('\u547d\u904b\u8ff4\u97ff', '#fbbf24') + nm(p) + '\u54ac\u7259\u6490\u4f4f\u4e86\u81f4\u547d\u7684\u4e00\u64ca\u3002\uff08\u6bcf\u5834\u6230\u9b25\u4e00\u6b21\uff09');
       return true;
     }
     return false;
@@ -394,7 +768,7 @@
     };
   }
   var potLogAt = -1e9;
-  var potNote = function (p) { if (tk() - potLogAt < 300) return; potLogAt = tk(); log(tag('血怒狂斧', '#ef4444') + nm(p) + '的血在沸騰，藥水灌下去也毫無作用。', 'enemy'); };
+  var potNote = function (p) { if (tk() - potLogAt < 300) return; potLogAt = tk(); log(tag('\u8840\u6012\u72c2\u65a7', '#ef4444') + nm(p) + '\u7684\u8840\u5728\u6cb8\u9a30\uff0c\u85e5\u6c34\u704c\u4e0b\u53bb\u4e5f\u6beb\u7121\u4f5c\u7528\u3002', 'enemy'); };
   
   var hookRegen = function () {
     var R = window.AFK_RELIC_COMPANIONS; if (!R || typeof R.regenAmount !== 'function' || R._afkArtsRegen) return;
@@ -503,7 +877,7 @@
     if (mult < DR_FLOOR) mult = DR_FLOOR;
     var v = dmg * mult;
     var fdr = finalDR(e, et); if (fdr > 0) v -= Math.min(v, fdr);
-    if (v < dmg && art(e) === 'i_life' && Math.random() < 0.1) log(tag('織命術士', '#a78bfa') + nm(e) + '把傷害化為生命之力。', 'heal');
+    if (v < dmg && art(e) === 'i_life' && Math.random() < 0.1) log(tag('\u7e54\u547d\u8853\u58eb', '#a78bfa') + nm(e) + '\u628a\u50b7\u5bb3\u5316\u70ba\u751f\u547d\u4e4b\u529b\u3002', 'heal');
     if (et === 'ally' && v > 0) v -= fateShare(e, v);
     return v;
   };
@@ -519,7 +893,7 @@
     if (cost > room) { part = Math.floor(room / 0.9); cost = Math.min(room, Math.ceil(part * 0.9)); }
     if (!(part > 0)) return 0;
     g.curHp -= cost;
-    if (tk() - lastShareLog >= 100) { lastShareLog = tk(); log(tag('命運迴響', '#fbbf24') + nm(g) + '替' + nm(e) + '擋下了 ' + part + ' 點傷害。'); }
+    if (tk() - lastShareLog >= 100) { lastShareLog = tk(); log(tag('\u547d\u904b\u8ff4\u97ff', '#fbbf24') + nm(g) + '\u66ff' + nm(e) + '\u64cb\u4e0b\u4e86 ' + part + ' \u9ede\u50b7\u5bb3\u3002'); }
     return part;
   };
   var PRE = { enemyPhysicalAttack: 1, enemyAttackAlly: 1, applyMobMagic: 1, applyMobMagicToAlly: 1 };
@@ -540,7 +914,7 @@
         if (et === 'player') e.hp += back;
         else if (et === 'ally') { e.curHp += back; if (e.curHp > 0 && e._downed) { e._downed = false; e._reviveCd = 0; } }
         else { e.hp += back; if (e.hp > 0 && e._downed) { e._downed = false; e._reviveCd = 0; delete e._diedAt; } }
-        if (art(e) === 'i_life' && Math.random() < 0.1) log(tag('織命術士', '#a78bfa') + nm(e) + '把傷害化為生命之力。', 'heal');
+        if (art(e) === 'i_life' && Math.random() < 0.1) log(tag('\u7e54\u547d\u8853\u58eb', '#a78bfa') + nm(e) + '\u628a\u50b7\u5bb3\u5316\u70ba\u751f\u547d\u4e4b\u529b\u3002', 'heal');
       }
       if ((et === 'pet' || et === 'summon') && g && (e.hp || 0) <= 0) { e.hp = 1; e._downed = false; e._reviveCd = 0; delete e._diedAt; }
       if (et === 'ally') {
@@ -711,7 +1085,7 @@
       var k = kings();
       if (k > 0) { var kv = wpnMax(actor) * k * 5; hurtMob(prim, kv, actor)  ; }   
       if (a && actor.cls === 'royal' && prim.curHp > 0 && !prim._dead) hurtMob(prim, pl, actor)  ;   
-      if (a === 'n_heine' && inHeine() && prim.curHp > 0 && Math.random() < 0.5 * f) { prim.curHp = 0; log(tag('海音守望者', '#38bdf8') + nm(actor) + '喚來海音的潮聲，' + (prim.n || '敵人') + ' 被一擊吞沒。'); }
+      if (a === 'n_heine' && inHeine() && prim.curHp > 0 && Math.random() < 0.5 * f) { prim.curHp = 0; log(tag('\u6d77\u97f3\u5b88\u671b\u8005', '#38bdf8') + nm(actor) + '\u559a\u4f86\u6d77\u97f3\u7684\u6f6e\u8072\uff0c' + (prim.n || '\u6575\u4eba') + ' \u88ab\u4e00\u64ca\u541e\u6c92\u3002'); }
       if (bfaf(actor) && normal) {   
         heal(actor, total * (bx2(actor) ? 0.10 : 0.05) * f);   
         if (bx2(actor) && prim && pl > 0) { try { (mapState.mobs || []).forEach(function (m2) { if (m2 && m2 !== prim && !m2._dead && m2.curHp > 0 && !m2._isAlly && !m2._allyName) hurtMob(m2, pl * 0.1, actor); }); } catch (e) {} }   
@@ -734,7 +1108,7 @@
   var dragonStrike = function (actor) {
     var ms = MS(); if (!ms) return;
     var str = Math.max(1, Math.floor((actor.d && actor.d.str) || 1)), r3 = function () { return 1 + Math.floor(Math.random() * str); };
-    log(tag('龍的一擊', '#fca5a5') + nm(actor) + '劍中的龍魂咆哮而出，衝擊貫穿了所有敵人。');
+    log(tag('\u9f8d\u7684\u4e00\u64ca', '#fca5a5') + nm(actor) + '\u528d\u4e2d\u7684\u9f8d\u9b42\u5486\u54ee\u800c\u51fa\uff0c\u885d\u64ca\u8cab\u7a7f\u4e86\u6240\u6709\u6575\u4eba\u3002');
     ms.mobs.forEach(function (m) { if (m && m.curHp > 0 && !m._dead) hurtMob(m, (r3() + r3() + r3() + 30) * (1 + F(actor)) * (typeof fragileMult === 'function' ? fragileMult(m) : 1), actor)  ; });   
   };
   var rallyMinions = function () {
@@ -766,7 +1140,7 @@
   var doomMsgAt = 0;
   var doomNote = function (ally) {
     var now = Date.now(); if (now - doomMsgAt < 5000) return; doomMsgAt = now;
-    try { logSys('<span class="text-amber-300">' + nm(ally) + ' 的技藝「絕望屠龍者」在暗夢星迴戰鬥 5 分鐘後命運斷絕，離開暗夢星迴前無法復活（不消耗復活卷軸／返生術）。</span>'); } catch (e) {}
+    try { logSys('<span class="text-amber-300">' + nm(ally) + ' \u7684\u6280\u85dd\u300c\u7d55\u671b\u5c60\u9f8d\u8005\u300d\u5728\u6697\u5922\u661f\u8ff4\u6230\u9b25 5 \u5206\u9418\u5f8c\u547d\u904b\u65b7\u7d55\uff0c\u96e2\u958b\u6697\u5922\u661f\u8ff4\u524d\u7121\u6cd5\u5fa9\u6d3b\uff08\u4e0d\u6d88\u8017\u5fa9\u6d3b\u5377\u8ef8\uff0f\u8fd4\u751f\u8853\uff09\u3002</span>'); } catch (e) {}
   };
   if (typeof window.reviveMercenary === 'function') {
     var oRevM = window.reviveMercenary;
@@ -872,7 +1246,7 @@
   if (typeof window.equipItem === 'function') {
     var oEq = window.equipItem;
     window.equipItem = function (item) {
-      try { var d = item && DB.items[item.id]; if (d && d.type === 'wpn' && art(P()) === 'k_doom' && !P().afkDoomWield) { logSys('<span class="text-amber-300">絕望屠龍者的雙手已不再握劍。</span>'); return; } } catch (e) {}
+      try { var d = item && DB.items[item.id]; if (d && d.type === 'wpn' && art(P()) === 'k_doom' && !P().afkDoomWield) { logSys('<span class="text-amber-300">\u7d55\u671b\u5c60\u9f8d\u8005\u7684\u96d9\u624b\u5df2\u4e0d\u518d\u63e1\u528d\u3002</span>'); return; } } catch (e) {}
       return oEq.apply(this, arguments);
     };
   }
@@ -893,18 +1267,18 @@
           var hp = 0; L.forEach(function (s) { hp += s.mhp || s.hp || 0; });
           var one = Object.assign({}, L[0], { hp: hp, mhp: hp, _afkFuse: L.length, _atkCd: 5 });
           p.summonsV2 = [one];
-          log(tag('融合魔獸', '#c084fc') + L.length + ' 隻' + (one.form || '召喚物') + '的血肉交纏，化為一頭融合魔獸。');
+          log(tag('\u878d\u5408\u9b54\u7378', '#c084fc') + L.length + ' \u96bb' + (one.form || '\u53ec\u559a\u7269') + '\u7684\u8840\u8089\u4ea4\u7e8f\uff0c\u5316\u70ba\u4e00\u982d\u878d\u5408\u9b54\u7378\u3002');
           try { if (typeof renderSummonPanel === 'function') renderSummonPanel(true); } catch (e) {}
         }
         if (r && a === 'e_einhasad' && (skId === 'sk_elf_summon' || skId === 'sk_elf_summon2')) {
           L.forEach(function (s) { s.hp = (s.hp || 0) * 5; s.mhp = (s.mhp || 0) * 5; s._afkGod = 1; });
-          log(tag('元素神', '#fde047') + '殷海薩的光芒落下，精靈升格為元素神。');
+          log(tag('\u5143\u7d20\u795e', '#fde047') + '\u6bb7\u6d77\u85a9\u7684\u5149\u8292\u843d\u4e0b\uff0c\u7cbe\u9748\u5347\u683c\u70ba\u5143\u7d20\u795e\u3002');
           
           if (L.length > 1 && W.__afkSummonCloth && W.__afkSummonCloth.extraSpirit(p) > 0) {
             var ehp = 0; L.forEach(function (s) { ehp += s.mhp || s.hp || 0; });
             var god = Object.assign({}, L[0], { hp: ehp, mhp: ehp, _afkFuseE: L.length, _afkGod: 1 });
             p.summonsV2 = [god];
-            log(tag('融合元素神', '#fde047') + L.length + ' 隻元素神的光交融在一起，化為一尊融合元素神。');
+            log(tag('\u878d\u5408\u5143\u7d20\u795e', '#fde047') + L.length + ' \u96bb\u5143\u7d20\u795e\u7684\u5149\u4ea4\u878d\u5728\u4e00\u8d77\uff0c\u5316\u70ba\u4e00\u5c0a\u878d\u5408\u5143\u7d20\u795e\u3002');
             try { if (typeof renderSummonPanel === 'function') renderSummonPanel(true); } catch (e) {}
           }
         }
@@ -972,7 +1346,7 @@
       if (doomDead(p)) {
         if (isLeader) { if (p.hp > 1) p.hp = 1; }
         else { p.curHp = 0; p._downed = true; p._reviveCd = Math.max(p._reviveCd || 0, 150); }
-        if (!s.doomLog) { s.doomLog = 1; log(tag('絕望屠龍者', '#f87171') + nm(p) + '的命運在此斷絕……（離開暗夢星迴方能復原）', 'enemy'); }
+        if (!s.doomLog) { s.doomLog = 1; log(tag('\u7d55\u671b\u5c60\u9f8d\u8005', '#f87171') + nm(p) + '\u7684\u547d\u904b\u5728\u6b64\u65b7\u7d55\u2026\u2026\uff08\u96e2\u958b\u6697\u5922\u661f\u8ff4\u65b9\u80fd\u5fa9\u539f\uff09', 'enemy'); }
       } else s.doomLog = 0;
       if (isLeader && !p.afkDoomWield && p.eq && (p.eq.wpn || p.eq.offwpn) && !S().ff) stripWeapons(p);
     }
@@ -989,7 +1363,7 @@
     if (a === 'k_dark' && t % 10 === 0 && inBattle()) setHp(p, Math.max(1, (hpOf(p) || 0) - 100));
     
     if (bfaf(p) && inBattle()) {
-      if (s.furyB !== B.id) { s.furyB = B.id; s.furyAt = t; log(tag('血怒狂斧', '#ef4444') + nm(p) + '陷入王的狂暴——傷害與命中提升，生命卻一點一點燒盡。', 'enemy'); }
+      if (s.furyB !== B.id) { s.furyB = B.id; s.furyAt = t; log(tag('\u8840\u6012\u72c2\u65a7', '#ef4444') + nm(p) + '\u9677\u5165\u738b\u7684\u72c2\u66b4\u2014\u2014\u50b7\u5bb3\u8207\u547d\u4e2d\u63d0\u5347\uff0c\u751f\u547d\u537b\u4e00\u9ede\u4e00\u9ede\u71d2\u76e1\u3002', 'enemy'); }
       else if (t - s.furyAt >= 100) { s.furyAt = t; setHp(p, Math.max(1, (hpOf(p) || 0) - Math.floor((p.mhp || 0) * (bx2(p) ? 0.3 : 0.2)))); }
     }
     
@@ -1001,13 +1375,13 @@
           s.athFired = true;
           var ms = MS();
           (ms.mobs || []).forEach(function (m) { if (m && m.curHp > 0 && !m._dead) hurtMob(m, (m.hp || m.curHp) * (m._afkFinal ? 0.05 : 0.2), p)    ; });
-          log(tag('背神者', '#e879f9') + nm(p) + '否定了諸神——敵人失去兩成生命（席琳只有半成），代價是之後 5 分鐘的虛弱。');
+          log(tag('\u80cc\u795e\u8005', '#e879f9') + nm(p) + '\u5426\u5b9a\u4e86\u8af8\u795e\u2014\u2014\u6575\u4eba\u5931\u53bb\u5169\u6210\u751f\u547d\uff08\u5e2d\u7433\u53ea\u6709\u534a\u6210\uff09\uff0c\u4ee3\u50f9\u662f\u4e4b\u5f8c 5 \u5206\u9418\u7684\u865b\u5f31\u3002');
           s.athOff = t + 3000; s.athSince = null; reap(); refresh(p);
         }
       }
     }
     
-    if (a === 'd_magic' && !s.lowCast && inBattle() && (hpOf(p) || 0) < (p.mhp || 1) * 0.3) { s.lowCast = true; log(tag('魔血咒者', '#818cf8') + nm(p) + '在瀕死之際，地水火風四道咒文同時迸發。'); castAttr5(p, 1, ELE_ORDER); }
+    if (a === 'd_magic' && !s.lowCast && inBattle() && (hpOf(p) || 0) < (p.mhp || 1) * 0.3) { s.lowCast = true; log(tag('\u9b54\u8840\u5492\u8005', '#818cf8') + nm(p) + '\u5728\u7015\u6b7b\u4e4b\u969b\uff0c\u5730\u6c34\u706b\u98a8\u56db\u9053\u5492\u6587\u540c\u6642\u8ff8\u767c\u3002'); castAttr5(p, 1, ELE_ORDER); }
     
     if (!isLeader) { var fs = fast(p); if (fs) { var gone = p._afkFastAt == null ? fs.t : t - p._afkFastAt, cdv = Math.max(1, fs.t - gone); p._atkCd = fs.min ? Math.min(Number(p._atkCd) || cdv, cdv) : cdv; } }   
   };
@@ -1045,8 +1419,8 @@
   try {
     var town = DB.towns && DB.towns.town_gludio;
     if (town && Array.isArray(town.npcs) && !town.npcs.some(function (x) { return x.id === NPC_ID; })) {
-      town.npcs.push({ id: NPC_ID, n: '奧拉奇里亞', title: '轉生技藝', type: 'rebirtharts',
-        d: '光龍奧拉奇里亞化成人形的模樣。她看過無數次輪迴，只為走過冥王域、重新開始的人傳授失落的技藝——每種職業兩門，只能擇一修習。' });
+      town.npcs.push({ id: NPC_ID, n: '\u5967\u62c9\u5947\u91cc\u4e9e', title: '\u8f49\u751f\u6280\u85dd', type: 'rebirtharts',
+        d: '\u5149\u9f8d\u5967\u62c9\u5947\u91cc\u4e9e\u5316\u6210\u4eba\u5f62\u7684\u6a21\u6a23\u3002\u5979\u770b\u904e\u7121\u6578\u6b21\u8f2a\u8ff4\uff0c\u53ea\u70ba\u8d70\u904e\u51a5\u738b\u57df\u3001\u91cd\u65b0\u958b\u59cb\u7684\u4eba\u50b3\u6388\u5931\u843d\u7684\u6280\u85dd\u2014\u2014\u6bcf\u7a2e\u8077\u696d\u5169\u9580\uff0c\u53ea\u80fd\u64c7\u4e00\u4fee\u7fd2\u3002' });
     }
     if (typeof NPC_SPR_FIXED !== 'undefined' && !NPC_SPR_FIXED[NPC_ID]) NPC_SPR_FIXED[NPC_ID] = '949';
   } catch (e) {}
@@ -1075,29 +1449,29 @@
   var renderInto = function (box) {
     if (!box) return;
     var embedded = !!box.closest('.afk-arts-embed');
-    var p = P(), h = embedded ? '' : '<h3>✨ 奧拉奇里亞・轉生技藝</h3>';
-    if (!p || !(p.rebirth > 0)) h += '<p class="afk-lore">「你的靈魂還沒走過冥王域。等你在輪迴中重生，再來找我吧。」</p>';
+    var p = P(), h = embedded ? '' : '<h3>\u2728 \u5967\u62c9\u5947\u91cc\u4e9e\u30fb\u8f49\u751f\u6280\u85dd</h3>';
+    if (!p || !(p.rebirth > 0)) h += '<p class="afk-lore">\u300c\u4f60\u7684\u9748\u9b42\u9084\u6c92\u8d70\u904e\u51a5\u738b\u57df\u3002\u7b49\u4f60\u5728\u8f2a\u8ff4\u4e2d\u91cd\u751f\uff0c\u518d\u4f86\u627e\u6211\u5427\u3002\u300d</p>';
     else {
-      h += '<p class="afk-lore">「輪迴洗去了你的等級，卻洗不去刻在靈魂上的技藝。選吧，孩子。」</p><p class="note">每個職業兩門技藝，只能修習其中一門（不收費，可以回來改選）。同一門技藝全隊最多 4 人生效（你優先，再依傭兵招募順序），第 5 人起沒有技藝效果。</p>';
+      h += '<p class="afk-lore">\u300c\u8f2a\u8ff4\u6d17\u53bb\u4e86\u4f60\u7684\u7b49\u7d1a\uff0c\u537b\u6d17\u4e0d\u53bb\u523b\u5728\u9748\u9b42\u4e0a\u7684\u6280\u85dd\u3002\u9078\u5427\uff0c\u5b69\u5b50\u3002\u300d</p><p class="note">\u6bcf\u500b\u8077\u696d\u5169\u9580\u6280\u85dd\uff0c\u53ea\u80fd\u4fee\u7fd2\u5176\u4e2d\u4e00\u9580\uff08\u4e0d\u6536\u8cbb\uff0c\u53ef\u4ee5\u56de\u4f86\u6539\u9078\uff09\u3002\u540c\u4e00\u9580\u6280\u85dd\u5168\u968a\u6700\u591a 4 \u4eba\u751f\u6548\uff08\u4f60\u512a\u5148\uff0c\u518d\u4f9d\u50ad\u5175\u62db\u52df\u9806\u5e8f\uff09\uff0c\u7b2c 5 \u4eba\u8d77\u6c92\u6709\u6280\u85dd\u6548\u679c\u3002</p>';
       Object.keys(ARTS).forEach(function (id) {
         var A = ARTS[id]; if (A.cls !== p.cls) return;
         var on = p.rebirthArt === id;
-        h += '<div class="card' + (on ? ' on' : '') + '"><b>' + A.n + (on ? '（修習中）' : '') + '</b>' + (ARTS_LORE[id] ? '<p class="afk-lore">' + ARTS_LORE[id] + '</p>' : '') + '<p>' + A.d + '</p>' +
-          '<button type="button" data-art="' + id + '"' + (on ? ' disabled' : '') + '>' + (on ? '已修習' : '修習這門技藝') + '</button></div>';
+        h += '<div class="card' + (on ? ' on' : '') + '"><b>' + A.n + (on ? '\uff08\u4fee\u7fd2\u4e2d\uff09' : '') + '</b>' + (ARTS_LORE[id] ? '<p class="afk-lore">' + ARTS_LORE[id] + '</p>' : '') + '<p>' + A.d + '</p>' +
+          '<button type="button" data-art="' + id + '"' + (on ? ' disabled' : '') + '>' + (on ? '\u5df2\u4fee\u7fd2' : '\u4fee\u7fd2\u9019\u9580\u6280\u85dd') + '</button></div>';
       });
       var k = kings();
-      h += '<p class="note">同袍戰陣：目前上場 ' + partyN + ' 人，全隊一般攻擊追加 ' + k + ' 次（每 4 人 +1，16 人＝5 次）。' + '同一門技藝 3 人起這門的技藝傷害 −15%、4 人 −35%' + (partyN >= 16 ? '；現在 16 人上場，加倍為 −30%／−70%。' : '（16 人上場時加倍）。') + '</p>';
+      h += '<p class="note">\u540c\u888d\u6230\u9663\uff1a\u76ee\u524d\u4e0a\u5834 ' + partyN + ' \u4eba\uff0c\u5168\u968a\u4e00\u822c\u653b\u64ca\u8ffd\u52a0 ' + k + ' \u6b21\uff08\u6bcf 4 \u4eba +1\uff0c16 \u4eba\uff1d5 \u6b21\uff09\u3002' + '\u540c\u4e00\u9580\u6280\u85dd 3 \u4eba\u8d77\u9019\u9580\u7684\u6280\u85dd\u50b7\u5bb3 \u221215%\u30014 \u4eba \u221235%' + (partyN >= 16 ? '\uff1b\u73fe\u5728 16 \u4eba\u4e0a\u5834\uff0c\u52a0\u500d\u70ba \u221230%\uff0f\u221270%\u3002' : '\uff0816 \u4eba\u4e0a\u5834\u6642\u52a0\u500d\uff09\u3002') + '</p>';
     }
     
-    if (!embedded) h += '<div style="text-align:right"><button type="button" data-close="1">關閉</button></div>';
+    if (!embedded) h += '<div style="text-align:right"><button type="button" data-close="1">\u95dc\u9589</button></div>';
     box.innerHTML = h;
   };
   var learn = function (id) {
-    var p = P(); if (!p || !(p.rebirth > 0) || !ARTS[id] || ARTS[id].cls !== p.cls) return { ok: false, msg: '無法修習。' };
+    var p = P(); if (!p || !(p.rebirth > 0) || !ARTS[id] || ARTS[id].cls !== p.cls) return { ok: false, msg: '\u7121\u6cd5\u4fee\u7fd2\u3002' };
     p.rebirthArt = id;
     if (id === 'k_doom' && !p.afkDoomWield) stripWeapons(p);
     try { calcStats(); } catch (e) {}
-    try { logSys('<span class="text-fuchsia-300 font-bold">奧拉奇里亞將「' + ARTS[id].n + '」刻進了你的靈魂。</span>'); } catch (e) {}
+    try { logSys('<span class="text-fuchsia-300 font-bold">\u5967\u62c9\u5947\u91cc\u4e9e\u5c07\u300c' + ARTS[id].n + '\u300d\u523b\u9032\u4e86\u4f60\u7684\u9748\u9b42\u3002</span>'); } catch (e) {}
     try { if (typeof saveGame === 'function') saveGame(); if (typeof renderTabs === 'function') renderTabs(true); } catch (e) {}
     active = true;
     return { ok: true };
@@ -1152,8 +1526,8 @@
   };
   window.afkDevRebirthAll = function () {
     
-    try { if (!(window.__afkAcAdminOk && window.__afkAcAdminOk())) { if (window.__afkAcNoteTamper) window.__afkAcNoteTamper('devRebirth', ''); return { ok: false, msg: '炸雞勇者' }; } } catch (e) { return { ok: false, msg: '炸雞勇者' }; }
-    var me = P(); if (!me) return { ok: false, msg: '請先進入遊戲。' };
+    try { if (!(window.__afkAcAdminOk && window.__afkAcAdminOk())) { if (window.__afkAcNoteTamper) window.__afkAcNoteTamper('devRebirth', ''); return { ok: false, msg: '\u70b8\u96de\u52c7\u8005' }; } } catch (e) { return { ok: false, msg: '\u70b8\u96de\u52c7\u8005' }; }
+    var me = P(); if (!me) return { ok: false, msg: '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002' };
     var done = [], max = (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : 16;
     for (var n = 1; n <= max; n++) {
       if (String(n) === String(currentSlot)) continue;
@@ -1163,14 +1537,14 @@
       var p = data && data.p; if (!p || !p.cls) continue;
       p.cardDex = me.cardDex; p.equipDex = me.equipDex; p.miscDex = me.miscDex;
       var save = player; player = p; _recomputingAlly = true;
-      try { devOne(p); } catch (e) { console.warn('[AFK-arts] 轉生失敗 slot ' + n, e); }
+      try { devOne(p); } catch (e) { console.warn('[AFK-arts] \u8f49\u751f\u5931\u6557 slot ' + n, e); }
       finally { _recomputingAlly = false; player = save; delete p.cardDex; delete p.equipDex; delete p.miscDex; delete p.relicDex; }
       _lzSet(key, _saveWrap(JSON.stringify(data)));
       done.push(n + ':' + (p.name || p.cls));
     }
     devDex(me); devOne(me); try { calcStats(); me.hp = me.mhp; me.mp = me.mmp; updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     done.push(currentSlot + ':' + (me.name || me.cls));
-    try { logSys('<span class="text-fuchsia-300 font-bold">🧪 測試：' + done.length + ' 個角色已轉生、Lv150、六項屬性 200、五屬性抗性 +100、全變身開啟，並取得 GM 專屬裝備。</span>'); } catch (e) {}
+    try { logSys('<span class="text-fuchsia-300 font-bold">\ud83e\uddea \u6e2c\u8a66\uff1a' + done.length + ' \u500b\u89d2\u8272\u5df2\u8f49\u751f\u3001Lv150\u3001\u516d\u9805\u5c6c\u6027 200\u3001\u4e94\u5c6c\u6027\u6297\u6027 +100\u3001\u5168\u8b8a\u8eab\u958b\u555f\uff0c\u4e26\u53d6\u5f97 GM \u5c08\u5c6c\u88dd\u5099\u3002</span>'); } catch (e) {}
     return { ok: true, slots: done };
   };
 
@@ -1201,7 +1575,7 @@
     battle: function () { return B; }, partyN: function () { return partyN; }, _setParty: function (n) { partyN = n; }, _setActive: function (v) { active = v; }, isActive: function () { return active; } };
   
   try { var ss = DB.skills.sk_shock_stun; if (ss && !ss._afk500) { ss.skillAddDmg = (ss.skillAddDmg || 0) + 500; ss._afk500 = true; } } catch (e) {}
-  console.log('[AFK-arts] 已啟用：轉生技藝（奧拉奇里亞）');
+  console.log('[AFK-arts] \u5df2\u555f\u7528\uff1a\u8f49\u751f\u6280\u85dd\uff08\u5967\u62c9\u5947\u91cc\u4e9e\uff09');
 })();
 
 }catch(e){try{console.error("[pack] afk-arts.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1211,8 +1585,8 @@
 (function () {
   'use strict';
   var __T = window.AFK_TOGGLES;
-  if (__T && __T.register) __T.register({ id: 'knightshock', name: '轉生騎士衝擊之暈打全畫面', desc: '轉生騎士的衝擊之暈打畫面上全部的怪，力量加傷害、敏捷加暈眩率，頭目也會暈', group: '遊戲玩法' });
-  if (__T && !__T.enabled('knightshock')) { console.log('[AFK] 外掛開關「轉生騎士衝擊之暈打全畫面」已關閉'); return; }
+  if (__T && __T.register) __T.register({ id: 'knightshock', name: '\u8f49\u751f\u9a0e\u58eb\u885d\u64ca\u4e4b\u6688\u6253\u5168\u756b\u9762', desc: '\u8f49\u751f\u9a0e\u58eb\u7684\u885d\u64ca\u4e4b\u6688\u6253\u756b\u9762\u4e0a\u5168\u90e8\u7684\u602a\uff0c\u529b\u91cf\u52a0\u50b7\u5bb3\u3001\u654f\u6377\u52a0\u6688\u7729\u7387\uff0c\u982d\u76ee\u4e5f\u6703\u6688', group: '\u904a\u6232\u73a9\u6cd5' });
+  if (__T && !__T.enabled('knightshock')) { console.log('[AFK] \u5916\u639b\u958b\u95dc\u300c\u8f49\u751f\u9a0e\u58eb\u885d\u64ca\u4e4b\u6688\u6253\u5168\u756b\u9762\u300d\u5df2\u95dc\u9589'); return; }
   var W = window, SK = 'sk_shock_stun';
   var MS = function () { return (typeof mapState !== 'undefined' && mapState) ? mapState : null; };
   var ok = function (p) { return !!(p && p.cls === 'knight' && p.rebirth > 0); };
@@ -1252,10 +1626,10 @@
       if (!m || m === main || m._dead || !(m.curHp > 0)) return;
       var r = strike(m); if (!r || !r.hit) return;
       var v = hurt(actor, m, (r.dmg || 0) + (sk.skillAddDmg || 0) + str);
-      parts.push(nm(m) + ' ' + v + (r.crit ? '(爆)' : ''));
+      parts.push(nm(m) + ' ' + v + (r.crit ? '(\u7206)' : ''));
       stun(m, actor, wpn, p);
     });
-    if (parts.length) clog('<span style="font-weight:700;color:#7dd3fc">衝擊之暈</span>的震波擴散到全畫面：' + parts.join('、') + '。');
+    if (parts.length) clog('<span style="font-weight:700;color:#7dd3fc">\u885d\u64ca\u4e4b\u6688</span>\u7684\u9707\u6ce2\u64f4\u6563\u5230\u5168\u756b\u9762\uff1a' + parts.join('\u3001') + '\u3002');
   };
 
   
@@ -1271,7 +1645,7 @@
     if (main.st) main.st.armorbreak = Math.max(main.st.armorbreak || 0, 50);
     if (typeof W.__afkAcDebuff === 'function') W.__afkAcDebuff(main, 'kshock', 50, 50);
     main._afkKsVuln = ((typeof state !== 'undefined' && state && state.ticks) || 0) + 50;
-    clog('<span style="font-weight:700;color:#7dd3fc">衝擊之暈</span>集中在 ' + nm(main) + ' 身上，撕裂了牠的護甲。');
+    clog('<span style="font-weight:700;color:#7dd3fc">\u885d\u64ca\u4e4b\u6688</span>\u96c6\u4e2d\u5728 ' + nm(main) + ' \u8eab\u4e0a\uff0c\u6495\u88c2\u4e86\u7260\u7684\u8b77\u7532\u3002');
   };
 
   if (typeof W.castSkill === 'function') {
@@ -1311,7 +1685,7 @@
     };
   }
   W.AFK_KNIGHT_SHOCK = { stunChance: stunP, single: single, soloBonus: soloBonus };
-  console.log('[AFK-knight-shock] 已啟用：轉生騎士的衝擊之暈打全畫面（力量加傷害、敏捷加暈眩率，頭目也會暈）');
+  console.log('[AFK-knight-shock] \u5df2\u555f\u7528\uff1a\u8f49\u751f\u9a0e\u58eb\u7684\u885d\u64ca\u4e4b\u6688\u6253\u5168\u756b\u9762\uff08\u529b\u91cf\u52a0\u50b7\u5bb3\u3001\u654f\u6377\u52a0\u6688\u7729\u7387\uff0c\u982d\u76ee\u4e5f\u6703\u6688\uff09');
 })();
 
 }catch(e){try{console.error("[pack] afk-knight-shock.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1365,7 +1739,7 @@
     };
   }
 
-  console.log('[AFK-uifix] 已啟用：切換地區優先到安全區');
+  console.log('[AFK-uifix] \u5df2\u555f\u7528\uff1a\u5207\u63db\u5730\u5340\u512a\u5148\u5230\u5b89\u5168\u5340');
 })();
 
 }catch(e){try{console.error("[pack] afk-uifix.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1378,8 +1752,8 @@
   
   
   
-  if (T && T.register) T.register({ id: 'newbiepvp', name: '新手 PVP 保護', group: '遊戲玩法', def: true,
-    desc: '未轉生、50 級以下的角色不會被 NPC 血盟的宣戰拖進 PVP（不會遇到敵對血盟的玩家）' });
+  if (T && T.register) T.register({ id: 'newbiepvp', name: '\u65b0\u624b PVP \u4fdd\u8b77', group: '\u904a\u6232\u73a9\u6cd5', def: true,
+    desc: '\u672a\u8f49\u751f\u300150 \u7d1a\u4ee5\u4e0b\u7684\u89d2\u8272\u4e0d\u6703\u88ab NPC \u8840\u76df\u7684\u5ba3\u6230\u62d6\u9032 PVP\uff08\u4e0d\u6703\u9047\u5230\u6575\u5c0d\u8840\u76df\u7684\u73a9\u5bb6\uff09' });
   var newbieOn = function () { return !T || T.enabled('newbiepvp'); };
   var newbie = function (p) { return !!p && !p.classicMode && newbieOn() && !(Number(p.rebirth) > 0) && (Number(p.lv) || 1) < 50; };
   window.__afkPvpNewbie = newbie;
@@ -1399,7 +1773,7 @@
     try { (0, eval)('npcClanEncounterProfile = window.npcClanEncounterProfile'); } catch (e) {}
   }
   if (T && !T.enabled('castlewar')) return;
-  if (typeof SIEGE_CITY === 'undefined' || typeof CLAN_CASTLE_NAMES === 'undefined' || typeof window.clanSetCastle !== 'function') { console.warn('[AFK-castlewar] 找不到攻城／血盟系統，略過'); return; }
+  if (typeof SIEGE_CITY === 'undefined' || typeof CLAN_CASTLE_NAMES === 'undefined' || typeof window.clanSetCastle !== 'function') { console.warn('[AFK-castlewar] \u627e\u4e0d\u5230\u653b\u57ce\uff0f\u8840\u76df\u7cfb\u7d71\uff0c\u7565\u904e'); return; }
 
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
@@ -1407,10 +1781,10 @@
 
   
   var NEW = {
-    giran:        { name: '奇岩城', short: '奇岩',   tpl: 'kent',     hp: 1.2, bg: ['奇岩外門區', '奇岩內城', '奇岩城'] },
-    orc_fortress: { name: '妖魔堡', short: '妖魔堡', tpl: 'windwood', hp: 1.2, bg: ['妖魔堡外門區', '妖魔堡內城', '妖魔堡'] },
-    dwarf_castle: { name: '侏儒城', short: '侏儒城', tpl: 'kent',     hp: 1.3, bg: ['侏儒城外門區', '侏儒城內城', '侏儒城'] },
-    aden:         { name: '亞丁城', short: '亞丁',   tpl: 'heine',    hp: 1.6, bg: ['亞丁外門區', '亞丁內城', '亞丁城'] }
+    giran:        { name: '\u5947\u5ca9\u57ce', short: '\u5947\u5ca9',   tpl: 'kent',     hp: 1.2, bg: ['\u5947\u5ca9\u5916\u9580\u5340', '\u5947\u5ca9\u5167\u57ce', '\u5947\u5ca9\u57ce'] },
+    orc_fortress: { name: '\u5996\u9b54\u5821', short: '\u5996\u9b54\u5821', tpl: 'windwood', hp: 1.2, bg: ['\u5996\u9b54\u5821\u5916\u9580\u5340', '\u5996\u9b54\u5821\u5167\u57ce', '\u5996\u9b54\u5821'] },
+    dwarf_castle: { name: '\u4f8f\u5112\u57ce', short: '\u4f8f\u5112\u57ce', tpl: 'kent',     hp: 1.3, bg: ['\u4f8f\u5112\u57ce\u5916\u9580\u5340', '\u4f8f\u5112\u57ce\u5167\u57ce', '\u4f8f\u5112\u57ce'] },
+    aden:         { name: '\u4e9e\u4e01\u57ce', short: '\u4e9e\u4e01',   tpl: 'heine',    hp: 1.6, bg: ['\u4e9e\u4e01\u5916\u9580\u5340', '\u4e9e\u4e01\u5167\u57ce', '\u4e9e\u4e01\u57ce'] }
   };
   var ALL_CITIES = ['kent', 'windwood', 'heine', 'giran', 'orc_fortress', 'dwarf_castle', 'aden'];
   var GATE_TPL = { kent: 'siege_gate_kent', windwood: 'siege_gate_ww', heine: 'siege_gate_heine' };
@@ -1420,8 +1794,8 @@
     Object.keys(NEW).forEach(function (key) {
       var C = NEW[key], tpl = SIEGE_CITY[C.tpl];
       var outer = key + '_outer', inner = key + '_inner', castle = 'town_' + key + '_castle';
-      var gate = C.short + '城門', tower = C.short + '守護塔';
-      if (key === 'dwarf_castle' || key === 'orc_fortress') { gate = C.name + '城門'; tower = C.name + '守護塔'; }
+      var gate = C.short + '\u57ce\u9580', tower = C.short + '\u5b88\u8b77\u5854';
+      if (key === 'dwarf_castle' || key === 'orc_fortress') { gate = C.name + '\u57ce\u9580'; tower = C.name + '\u5b88\u8b77\u5854'; }
       SIEGE_CITY[key] = { key: key, name: C.name, outer: outer, outerName: C.bg[0], inner: inner, innerName: C.bg[1], castle: castle, castleName: C.name, gate: gate, tower: tower };
       CLAN_CASTLE_NAMES[key] = C.name;
       
@@ -1438,17 +1812,17 @@
       
       if (!DB.towns[castle]) {
         DB.towns[castle] = { n: C.name, npcs: [
-          { id: 'npc_wh_' + key, n: '城堡管家', title: '倉庫', type: 'warehouse', d: C.name + '的管家替你存放物品與金幣，存檔角色共用。' },
-          { id: 'npc_ally_' + key + 'c', n: '傭兵公會', title: '協力', type: 'ally', d: '傭兵公會替你牽起命運的絲線，召喚其他存檔位的角色一起作戰。' },
-          { id: 'npc_esti', n: '伊席蘿蒂', title: '血盟', type: 'pledge', d: '伊席蘿蒂低聲訴說著血盟的古老誓言，為你尋找以血為盟的夥伴。' },
-          { id: 'npc_tros', n: '特羅斯', title: '血盟', type: 'pledge', d: '特羅斯握劍而立，為你尋找以血為盟的夥伴。' }
+          { id: 'npc_wh_' + key, n: '\u57ce\u5821\u7ba1\u5bb6', title: '\u5009\u5eab', type: 'warehouse', d: C.name + '\u7684\u7ba1\u5bb6\u66ff\u4f60\u5b58\u653e\u7269\u54c1\u8207\u91d1\u5e63\uff0c\u5b58\u6a94\u89d2\u8272\u5171\u7528\u3002' },
+          { id: 'npc_ally_' + key + 'c', n: '\u50ad\u5175\u516c\u6703', title: '\u5354\u529b', type: 'ally', d: '\u50ad\u5175\u516c\u6703\u66ff\u4f60\u727d\u8d77\u547d\u904b\u7684\u7d72\u7dda\uff0c\u53ec\u559a\u5176\u4ed6\u5b58\u6a94\u4f4d\u7684\u89d2\u8272\u4e00\u8d77\u4f5c\u6230\u3002' },
+          { id: 'npc_esti', n: '\u4f0a\u5e2d\u863f\u8482', title: '\u8840\u76df', type: 'pledge', d: '\u4f0a\u5e2d\u863f\u8482\u4f4e\u8072\u8a34\u8aaa\u8457\u8840\u76df\u7684\u53e4\u8001\u8a93\u8a00\uff0c\u70ba\u4f60\u5c0b\u627e\u4ee5\u8840\u70ba\u76df\u7684\u5925\u4f34\u3002' },
+          { id: 'npc_tros', n: '\u7279\u7f85\u65af', title: '\u8840\u76df', type: 'pledge', d: '\u7279\u7f85\u65af\u63e1\u528d\u800c\u7acb\uff0c\u70ba\u4f60\u5c0b\u627e\u4ee5\u8840\u70ba\u76df\u7684\u5925\u4f34\u3002' }
         ] };
       }
       
-      var TRK = { giran: ['卡斯汀', '卡斯汀追著魔物留下的足跡走遍奇岩，花費金幣追蹤指定地區的特定魔物。'], aden: ['羅德瑞克', '羅德瑞克替亞丁王室偵察各地的魔物，花費金幣追蹤指定地區的特定魔物。'],
-        orc_fortress: ['格魯卡', '格魯卡是妖魔堡的老斥候，嗅得出魔物的氣味，花費金幣追蹤指定地區的特定魔物。'], dwarf_castle: ['布倫丁', '布倫丁帶著侏儒的地圖與羅盤，花費金幣追蹤指定地區的特定魔物。'] };
+      var TRK = { giran: ['\u5361\u65af\u6c40', '\u5361\u65af\u6c40\u8ffd\u8457\u9b54\u7269\u7559\u4e0b\u7684\u8db3\u8de1\u8d70\u904d\u5947\u5ca9\uff0c\u82b1\u8cbb\u91d1\u5e63\u8ffd\u8e64\u6307\u5b9a\u5730\u5340\u7684\u7279\u5b9a\u9b54\u7269\u3002'], aden: ['\u7f85\u5fb7\u745e\u514b', '\u7f85\u5fb7\u745e\u514b\u66ff\u4e9e\u4e01\u738b\u5ba4\u5075\u5bdf\u5404\u5730\u7684\u9b54\u7269\uff0c\u82b1\u8cbb\u91d1\u5e63\u8ffd\u8e64\u6307\u5b9a\u5730\u5340\u7684\u7279\u5b9a\u9b54\u7269\u3002'],
+        orc_fortress: ['\u683c\u9b6f\u5361', '\u683c\u9b6f\u5361\u662f\u5996\u9b54\u5821\u7684\u8001\u65a5\u5019\uff0c\u55c5\u5f97\u51fa\u9b54\u7269\u7684\u6c23\u5473\uff0c\u82b1\u8cbb\u91d1\u5e63\u8ffd\u8e64\u6307\u5b9a\u5730\u5340\u7684\u7279\u5b9a\u9b54\u7269\u3002'], dwarf_castle: ['\u5e03\u502b\u4e01', '\u5e03\u502b\u4e01\u5e36\u8457\u4f8f\u5112\u7684\u5730\u5716\u8207\u7f85\u76e4\uff0c\u82b1\u8cbb\u91d1\u5e63\u8ffd\u8e64\u6307\u5b9a\u5730\u5340\u7684\u7279\u5b9a\u9b54\u7269\u3002'] };
       if (TRK[key] && DB.towns[castle] && !DB.towns[castle].npcs.some(function (x) { return x.id === 'npc_track_' + key; }))
-        DB.towns[castle].npcs.push({ id: 'npc_track_' + key, n: TRK[key][0], title: '魔物追蹤', type: 'exchange', d: TRK[key][1] });
+        DB.towns[castle].npcs.push({ id: 'npc_track_' + key, n: TRK[key][0], title: '\u9b54\u7269\u8ffd\u8e64', type: 'exchange', d: TRK[key][1] });
       try { if (typeof NPC_SPR_FIXED !== 'undefined' && !NPC_SPR_FIXED['npc_track_' + key]) NPC_SPR_FIXED['npc_track_' + key] = '1049'; } catch (e) {}
     });
     
@@ -1465,7 +1839,7 @@
     
     window.__afkLegacyCastles = new Set(Object.keys(NEW));
     if (window.SiegeV2 && Array.isArray(SiegeV2.castles)) SiegeV2.castles.forEach(function (c) { if (NEW[c.id]) { c.enabled = true; c.legacy = true; } });
-  } catch (e) { console.warn('[AFK-castlewar] 新城建立失敗', e); }
+  } catch (e) { console.warn('[AFK-castlewar] \u65b0\u57ce\u5efa\u7acb\u5931\u6557', e); }
 
   
   var KEY = 'afk_castlewar_v1';
@@ -1504,8 +1878,8 @@
         save(d);
         var n = d.castles.length;
         if (n >= 7 && !d.everUnified) { d.everUnified = true; save(d); }
-        if (n >= 7 && d.allWarDone) sys('<span class="text-yellow-300 font-bold">天下再度歸一。反賊早已投降，這一次沒有人再舉旗反抗。</span>');
-        sys('<span class="text-yellow-300 font-bold">血盟的旗幟飄揚在 ' + n + ' 座城堡之上' + (n >= 7 ? '——天下歸一。' : '。') + '</span>' + (n >= 2 && n < 7 ? '（' + ((n - 1) * 2) + ' 個血盟向你宣戰）' : ''));
+        if (n >= 7 && d.allWarDone) sys('<span class="text-yellow-300 font-bold">\u5929\u4e0b\u518d\u5ea6\u6b78\u4e00\u3002\u53cd\u8cca\u65e9\u5df2\u6295\u964d\uff0c\u9019\u4e00\u6b21\u6c92\u6709\u4eba\u518d\u8209\u65d7\u53cd\u6297\u3002</span>');
+        sys('<span class="text-yellow-300 font-bold">\u8840\u76df\u7684\u65d7\u5e5f\u98c4\u63da\u5728 ' + n + ' \u5ea7\u57ce\u5821\u4e4b\u4e0a' + (n >= 7 ? '\u2014\u2014\u5929\u4e0b\u6b78\u4e00\u3002' : '\u3002') + '</span>' + (n >= 2 && n < 7 ? '\uff08' + ((n - 1) * 2) + ' \u500b\u8840\u76df\u5411\u4f60\u5ba3\u6230\uff09' : ''));
         if (r.previous && r.previous !== city) r.previous = null;   
         syncWar(true);
       }
@@ -1516,7 +1890,7 @@
   if (typeof window.startSiege === 'function') {
     var oStart = window.startSiege;
     window.startSiege = function (faction, city) {
-      try { if (city && held().indexOf(city) >= 0) { alert('你的血盟已經持有' + (SIEGE_CITY[city] ? SIEGE_CITY[city].name : '這座城') + '。'); return; } } catch (e) {}
+      try { if (city && held().indexOf(city) >= 0) { alert('\u4f60\u7684\u8840\u76df\u5df2\u7d93\u6301\u6709' + (SIEGE_CITY[city] ? SIEGE_CITY[city].name : '\u9019\u5ea7\u57ce') + '\u3002'); return; } } catch (e) {}
       return oStart.apply(this, arguments);
     };
   }
@@ -1550,7 +1924,7 @@
       try {
         if (rk === 'windwood' && P() && held().indexOf('windwood') >= 0 && !out.some(function (m) { return m && m.v === 'windwood_dungeon'; })) {
           var at = out.findIndex(function (m) { return m && m.v === 'town_windwood_castle'; });
-          out = out.slice(); out.splice(at + 1, 0, { v: 'windwood_dungeon', t: '風木地監', c: '#34d399' });
+          out = out.slice(); out.splice(at + 1, 0, { v: 'windwood_dungeon', t: '\u98a8\u6728\u5730\u76e3', c: '#34d399' });
         }
       } catch (e) {}
       return out;
@@ -1593,7 +1967,7 @@
         var sel = document.getElementById('map-select'), v = sel ? sel.value : '';
         if (P() && badTarget(v) && typeof setMapSelectors === 'function') {
           var home = homeSafe(v);
-          if (home && home !== v) { setMapSelectors(home); if (castleTownOf(v)) sys('<span class="text-amber-300">血盟已經不再持有' + (SIEGE_CITY[castleTownOf(v)] ? SIEGE_CITY[castleTownOf(v)].castleName : '這座城堡') + '，改回村莊。</span>'); }
+          if (home && home !== v) { setMapSelectors(home); if (castleTownOf(v)) sys('<span class="text-amber-300">\u8840\u76df\u5df2\u7d93\u4e0d\u518d\u6301\u6709' + (SIEGE_CITY[castleTownOf(v)] ? SIEGE_CITY[castleTownOf(v)].castleName : '\u9019\u5ea7\u57ce\u5821') + '\uff0c\u6539\u56de\u6751\u838a\u3002</span>'); }
         }
       } catch (e) {}
       return oChange.apply(this, arguments);
@@ -1605,7 +1979,7 @@
       var cur = mapState.current, c = castleTownOf(cur);
       if (badTarget(cur)) {
         var home = homeSafe(cur); if (!home || home === cur) return;
-        if (c) sys('<span class="text-amber-300 font-bold">血盟已經不再持有' + SIEGE_CITY[c].castleName + '，你被送回村莊。</span>');
+        if (c) sys('<span class="text-amber-300 font-bold">\u8840\u76df\u5df2\u7d93\u4e0d\u518d\u6301\u6709' + SIEGE_CITY[c].castleName + '\uff0c\u4f60\u88ab\u9001\u56de\u6751\u838a\u3002</span>');
         setMapSelectors(home); changeMap(true); try { updateUI(); saveGame(); } catch (e) {}
       }
     } catch (e) {}
@@ -1661,9 +2035,9 @@
 
   
   var TIERS = [
-    [9000, 1.00, 0.30, '昇華支配 +5（你的影子）'], [8000, 0.93, 0.30, '昇華支配 +0'], [7000, 0.85, 0.30, '遺物 +15・減傷 30%'],
-    [6000, 0.85, 0.20, '遺物 +15・減傷 20%'], [5000, 0.85, 0.10, '遺物 +15・減傷 10%'], [4000, 0.85, 0, '遺物 +15'],
-    [3000, 0.75, 0, '遺物 +10'], [2000, 0.65, 0, '遺物 +5'], [1000, 0.55, 0, '遺物 +0'], [100, 0.40, 0, '全身 +3']
+    [9000, 1.00, 0.30, '\u6607\u83ef\u652f\u914d +5\uff08\u4f60\u7684\u5f71\u5b50\uff09'], [8000, 0.93, 0.30, '\u6607\u83ef\u652f\u914d +0'], [7000, 0.85, 0.30, '\u907a\u7269 +15\u30fb\u6e1b\u50b7 30%'],
+    [6000, 0.85, 0.20, '\u907a\u7269 +15\u30fb\u6e1b\u50b7 20%'], [5000, 0.85, 0.10, '\u907a\u7269 +15\u30fb\u6e1b\u50b7 10%'], [4000, 0.85, 0, '\u907a\u7269 +15'],
+    [3000, 0.75, 0, '\u907a\u7269 +10'], [2000, 0.65, 0, '\u907a\u7269 +5'], [1000, 0.55, 0, '\u907a\u7269 +0'], [100, 0.40, 0, '\u5168\u8eab +3']
   ];
   var tierOf = function (k) { for (var i = 0; i < TIERS.length; i++) if (k >= TIERS[i][0]) return TIERS[i]; return null; };
   var groupSize = function (k) { return k >= 1500 ? 3 : (k >= 500 ? 2 : 1); };
@@ -1774,7 +2148,7 @@
               var slots = (typeof backSlotsActive === 'function' && backSlotsActive()) ? 5 : 3, made = 0;
               for (var i = 0; i < slots && made < 2; i++) { var x = mapState.mobs[i]; if (x && live(x) && (x.boss || x.trollPlayer)) continue; forceNext = 1; mapState.mobs[i] = null; spawnMob(i); if (mapState.mobs[i] && mapState.mobs[i].trollPlayer) made++; }
               forceNext = 0;
-              if (made) sys('<span class="text-red-400 font-bold">王的咆哮引來了「' + (forced() || {}).name + '」的 ' + made + ' 名成員。</span>');
+              if (made) sys('<span class="text-red-400 font-bold">\u738b\u7684\u5486\u54ee\u5f15\u4f86\u4e86\u300c' + (forced() || {}).name + '\u300d\u7684 ' + made + ' \u540d\u6210\u54e1\u3002</span>');
               if (!S().ff && typeof renderMobs === 'function') renderMobs();
             } catch (e) { forceNext = 0; }
           }, 0);
@@ -1784,9 +2158,9 @@
           var d = data();
           shadowScale(m, d.kills);
           
-          if ((m._pvpAvatar === '王子' || m._pvpAvatar === '公主') && !window.__afkHostileCall() && Math.random() < 0.05) {
+          if ((m._pvpAvatar === '\u738b\u5b50' || m._pvpAvatar === '\u516c\u4e3b') && !window.__afkHostileCall() && Math.random() < 0.05) {
             call = { map: mapState.current, need: dream() ? 4 : 5, filled: false };
-            sys('<span class="text-red-400 font-bold">' + m.n + ' 吹響號角，敵對血盟的成員蜂擁而至。</span>');
+            sys('<span class="text-red-400 font-bold">' + m.n + ' \u5439\u97ff\u865f\u89d2\uff0c\u6575\u5c0d\u8840\u76df\u7684\u6210\u54e1\u8702\u64c1\u800c\u81f3\u3002</span>');
             setTimeout(fillCall, 0);
           }
         }
@@ -1823,14 +2197,14 @@
         if (ids.length && typeof _clanWithLock === 'function') {
           try { _clanWithLock(function (st) { var w = st.npcWorlds && st.npcWorlds[modeKey()]; var ch = false; (w && w.clans || []).forEach(function (c) { if (c && c.hostile && ids.indexOf(c.id) >= 0) { c.hostile = false; ch = true; } }); return ch ? {} : { commit: false }; }); } catch (e) {}
         }
-        sys('<span class="text-emerald-300 font-bold">🕊 你沒有加入血盟，敵對血盟的宣戰已經解除，回到和平。</span>');
+        sys('<span class="text-emerald-300 font-bold">\ud83d\udd4a \u4f60\u6c92\u6709\u52a0\u5165\u8840\u76df\uff0c\u6575\u5c0d\u8840\u76df\u7684\u5ba3\u6230\u5df2\u7d93\u89e3\u9664\uff0c\u56de\u5230\u548c\u5e73\u3002</span>');
         d.forced = null; d.warIds = []; changed = true;
       }
       if (!d.fwNext || now >= d.fwNext) { d.fwNext = now + FW_EVERY; changed = true; }
       if (changed) save(d);
       return;
     }
-    if (d.forced && d.forced.until <= now) { sys('<span class="text-slate-300">「' + (d.forced.name || '敵對血盟') + '」的宣戰期限已過，他們收兵回城了。</span>'); d.forced = null; changed = true; }
+    if (d.forced && d.forced.until <= now) { sys('<span class="text-slate-300">\u300c' + (d.forced.name || '\u6575\u5c0d\u8840\u76df') + '\u300d\u7684\u5ba3\u6230\u671f\u9650\u5df2\u904e\uff0c\u4ed6\u5011\u6536\u5175\u56de\u57ce\u4e86\u3002</span>'); d.forced = null; changed = true; }
     if (!d.fwNext) { d.fwNext = now + FW_EVERY; changed = true; }
     else if (now >= d.fwNext) {
       var steps = Math.floor((now - d.fwNext) / FW_EVERY) + 1, start = d.fwNext + (steps - 1) * FW_EVERY;
@@ -1841,7 +2215,7 @@
         if (pool.length) {
           var c = pool[Math.floor(Math.random() * pool.length)];
           d.forced = { clanId: c.id, name: c.name, until: start + FW_DUR };
-          sys('<span class="text-red-400 font-bold">⚔ 血盟「' + c.name + '」撕毀和約，強制對你宣戰！（4 小時內狩獵 5% 遇到他們的成員；用傳送控制戒指找王必定引來 2 名）</span>');
+          sys('<span class="text-red-400 font-bold">\u2694 \u8840\u76df\u300c' + c.name + '\u300d\u6495\u6bc0\u548c\u7d04\uff0c\u5f37\u5236\u5c0d\u4f60\u5ba3\u6230\uff01\uff084 \u5c0f\u6642\u5167\u72e9\u7375 5% \u9047\u5230\u4ed6\u5011\u7684\u6210\u54e1\uff1b\u7528\u50b3\u9001\u63a7\u5236\u6212\u6307\u627e\u738b\u5fc5\u5b9a\u5f15\u4f86 2 \u540d\uff09</span>');
         }
       }
     }
@@ -1862,7 +2236,7 @@
     var e = Math.max(1, Math.round(a.atk + pn.hit * 0.3));
     m.dmg = [1, Math.max(1, Math.round(e * 0.4))]; m.db = Math.max(0, Math.round(e * 0.8));
     m.ac = Math.round(a.ac + pn.ac * 0.3); m.mr = Math.round(a.mr + pn.mr * 0.3); m.hit = Math.round(a.hit + pn.acc * 0.3);
-    m._afkForcedWar = true; m._afkShadow = '強制宣戰';
+    m._afkForcedWar = true; m._afkShadow = '\u5f37\u5236\u5ba3\u6230';
   };
   var isForcedMob = function (m) { var f = forced(); return !!(f && m && m.trollPlayer && m._npcClanId === f.clanId); };
   if (typeof window.doTeleport === 'function') {
@@ -1880,11 +2254,11 @@
         if (war && m._dead) {
           var d = data(); d.kills++;
           var t0 = tierOf(d.kills - 1), t1 = tierOf(d.kills);
-          if (t1 && (!t0 || t0[0] !== t1[0])) sys('<span class="text-red-300 font-bold">敵對血盟磨利了刀鋒：' + t1[3] + '（你已斬殺 ' + d.kills + ' 名）</span>');
-          if (d.kills === 500 || d.kills === 1500) sys('<span class="text-red-300 font-bold">敵對血盟不再單打獨鬥——此後一次 ' + groupSize(d.kills) + ' 人出擊。</span>');
+          if (t1 && (!t0 || t0[0] !== t1[0])) sys('<span class="text-red-300 font-bold">\u6575\u5c0d\u8840\u76df\u78e8\u5229\u4e86\u5200\u92d2\uff1a' + t1[3] + '\uff08\u4f60\u5df2\u65ac\u6bba ' + d.kills + ' \u540d\uff09</span>');
+          if (d.kills === 500 || d.kills === 1500) sys('<span class="text-red-300 font-bold">\u6575\u5c0d\u8840\u76df\u4e0d\u518d\u55ae\u6253\u7368\u9b25\u2014\u2014\u6b64\u5f8c\u4e00\u6b21 ' + groupSize(d.kills) + ' \u4eba\u51fa\u64ca\u3002</span>');
           if (unified() && d.kills >= 10000 && !d.surrendered) {
             d.surrendered = true; d.allWarDone = true; save(d); syncWar(true);
-            sys('<span class="text-yellow-300 font-bold">第一萬名敵人倒下時，各血盟的旗幟紛紛垂落——全伺服器向你投降，戰火平息。</span>');
+            sys('<span class="text-yellow-300 font-bold">\u7b2c\u4e00\u842c\u540d\u6575\u4eba\u5012\u4e0b\u6642\uff0c\u5404\u8840\u76df\u7684\u65d7\u5e5f\u7d1b\u7d1b\u5782\u843d\u2014\u2014\u5168\u4f3a\u670d\u5668\u5411\u4f60\u6295\u964d\uff0c\u6230\u706b\u5e73\u606f\u3002</span>');
           } else save(d);
         }
       } catch (e) {}
@@ -1900,7 +2274,7 @@
       try {
         if (p && p.dead && !was) {
           var d = data();
-          if (d.kills > 0 && !d.surrendered) { var k = d.kills; d.kills = 0; save(d); sys('<span class="text-red-400">你倒下了。連斬 ' + k.toLocaleString() + ' 名敵對血盟的戰績，隨你的鮮血一同流盡。</span>'); }
+          if (d.kills > 0 && !d.surrendered) { var k = d.kills; d.kills = 0; save(d); sys('<span class="text-red-400">\u4f60\u5012\u4e0b\u4e86\u3002\u9023\u65ac ' + k.toLocaleString() + ' \u540d\u6575\u5c0d\u8840\u76df\u7684\u6230\u7e3e\uff0c\u96a8\u4f60\u7684\u9bae\u8840\u4e00\u540c\u6d41\u76e1\u3002</span>'); }
         }
       } catch (e) {}
       return r;
@@ -1934,7 +2308,7 @@
     if (dia) { try { window.pandoraAdjustSharedDiamonds(dia); } catch (e) {} }
     if (cry && DB.items.sherine_crystal) { try { gainItem('sherine_crystal', cry, true, true); } catch (e) {} }
     d.lastPay += hrs * 3600000; save(d);
-    sys('<span class="text-yellow-300 font-bold">城堡的管家呈上了 ' + hrs + ' 小時的收成（' + n + ' 座城）：</span>' + [gold ? gold.toLocaleString() + ' 金幣' : '', dia ? dia + ' 龍之鑽石' : '', cry ? cry + ' 席琳結晶' : ''].filter(Boolean).join('、'));
+    sys('<span class="text-yellow-300 font-bold">\u57ce\u5821\u7684\u7ba1\u5bb6\u5448\u4e0a\u4e86 ' + hrs + ' \u5c0f\u6642\u7684\u6536\u6210\uff08' + n + ' \u5ea7\u57ce\uff09\uff1a</span>' + [gold ? gold.toLocaleString() + ' \u91d1\u5e63' : '', dia ? dia + ' \u9f8d\u4e4b\u947d\u77f3' : '', cry ? cry + ' \u5e2d\u7433\u7d50\u6676' : ''].filter(Boolean).join('\u3001'));
     try { updateUI(); } catch (e) {}
   };
 
@@ -1974,13 +2348,13 @@
   var LOSE_KEY = 'afk_siege_lose_until', LOSE_MS = 30 * 60 * 1000, lastLoseEnd = 0;
   var loseUntil = function () { try { return Number(localStorage.getItem(LOSE_KEY)) || 0; } catch (e) { return 0; } };
   var loseLeft = function () { return Math.max(0, loseUntil() - Date.now()); };
-  var loseText = function () { var m = Math.ceil(loseLeft() / 60000); return '戰敗後 30 分鐘內，帳號裡所有角色都不能宣戰（還要 ' + m + ' 分鐘）。'; };
+  var loseText = function () { var m = Math.ceil(loseLeft() / 60000); return '\u6230\u6557\u5f8c 30 \u5206\u9418\u5167\uff0c\u5e33\u865f\u88e1\u6240\u6709\u89d2\u8272\u90fd\u4e0d\u80fd\u5ba3\u6230\uff08\u9084\u8981 ' + m + ' \u5206\u9418\uff09\u3002'; };
   var watchLose = function () {   
     var p = P(), sg = p && p.siege; if (!sg || sg.active || sg.result !== 'lose') return;
     var end = Number(sg.endTime) || 0; if (!end || end === lastLoseEnd || Date.now() - end > 5000) { lastLoseEnd = end || lastLoseEnd; return; }
     lastLoseEnd = end;
     try { localStorage.setItem(LOSE_KEY, String(end + LOSE_MS)); } catch (e) {}
-    sys('<span class="text-red-300 font-bold">攻城戰敗。</span><span class="text-slate-300">30 分鐘內，帳號裡所有角色都不能宣戰。</span>');
+    sys('<span class="text-red-300 font-bold">\u653b\u57ce\u6230\u6557\u3002</span><span class="text-slate-300">30 \u5206\u9418\u5167\uff0c\u5e33\u865f\u88e1\u6240\u6709\u89d2\u8272\u90fd\u4e0d\u80fd\u5ba3\u6230\u3002</span>');
   };
   var lockGuard = function (fn, msgOnly) {
     return function () {
@@ -1995,17 +2369,17 @@
   
   var panel = function () {
     var d = data(), h = held(), n = h.length, t = tierOf(d.kills);
-    var inc = n >= 7 ? '每小時 100 龍鑽＋1,000 萬金幣＋100 席琳結晶' : (n >= 5 ? '每小時 500 萬金幣＋100 龍鑽' : (n >= 3 ? '每小時 500 萬金幣' : '3 座以上才有收成'));
-    var war = (n >= 7 && d.allWarDone) ? '天下太平，沒有血盟敢宣戰' : (d.warIds.length ? d.warIds.length + ' 個血盟對你宣戰' : (n <= 1 ? '只有 1 座城，沒人對你宣戰' : '—'));
+    var inc = n >= 7 ? '\u6bcf\u5c0f\u6642 100 \u9f8d\u947d\uff0b1,000 \u842c\u91d1\u5e63\uff0b100 \u5e2d\u7433\u7d50\u6676' : (n >= 5 ? '\u6bcf\u5c0f\u6642 500 \u842c\u91d1\u5e63\uff0b100 \u9f8d\u947d' : (n >= 3 ? '\u6bcf\u5c0f\u6642 500 \u842c\u91d1\u5e63' : '3 \u5ea7\u4ee5\u4e0a\u624d\u6709\u6536\u6210'));
+    var war = (n >= 7 && d.allWarDone) ? '\u5929\u4e0b\u592a\u5e73\uff0c\u6c92\u6709\u8840\u76df\u6562\u5ba3\u6230' : (d.warIds.length ? d.warIds.length + ' \u500b\u8840\u76df\u5c0d\u4f60\u5ba3\u6230' : (n <= 1 ? '\u53ea\u6709 1 \u5ea7\u57ce\uff0c\u6c92\u4eba\u5c0d\u4f60\u5ba3\u6230' : '\u2014'));
     return '<div class="bg-slate-900/70 border border-amber-700/60 rounded p-3 text-sm text-slate-200 leading-relaxed">' +
-      '<div class="afk-lore">「城牆會倒，旗幟會換；唯有統一天下的名字，會被刻進亞丁的歷史。」</div><div class="font-bold text-amber-200 mb-1">🏰 持有城堡 ' + n + '／7' + (n >= 7 ? '（' + unifyTitle() + '）' : '') + '</div>' +
-      '<div>' + (h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }).join('、') || '尚未持有') + '</div>' +
-      '<div class="mt-1">收成：' + inc + '</div>' +
-      (loseLeft() > 0 ? '<div class="mt-1 text-red-300">⛔ ' + loseText() + '</div>' : '') +
-      '<div>宣戰：' + war + '</div>' +
-      (forced() ? '<div class="text-red-300">強制宣戰：「' + forced().name + '」（剩 ' + Math.max(1, Math.ceil((forced().until - Date.now()) / 60000)) + ' 分鐘；狩獵 5% 遇敵、傳送戒指找王必定 2 名）</div>' : '<div class="text-slate-400 text-xs">每 8 小時有 30% 機率被隨機一個血盟強制宣戰 4 小時。</div>') +
-      '<div>攻城難度：多 ' + ((n >= 1 ? 1 : 0) + (n >= 3 ? 1 : 0) + (n >= 5 ? 1 : 0)) + ' 波守軍（每波 5 名；1 座城起門口、3 座起進內城、5 座起搶塔）；守軍傷害、命中 +' + (n * 10) + '%、受傷 −' + Math.min(70, n * 10) + '%。' + '打下來的城會一直留著。</div>' +
-      '<div>已擊殺敵對血盟 ' + d.kills.toLocaleString() + ' 名（目前強度：' + (t ? t[3] : '一般') + '；一次 ' + groupSize(d.kills) + ' 人）' + (n >= 7 && !d.allWarDone ? '・連續擊殺 10,000 名後全體投降（死亡歸零；只有第一次統一會發生）' : '') + '</div></div>';
+      '<div class="afk-lore">\u300c\u57ce\u7246\u6703\u5012\uff0c\u65d7\u5e5f\u6703\u63db\uff1b\u552f\u6709\u7d71\u4e00\u5929\u4e0b\u7684\u540d\u5b57\uff0c\u6703\u88ab\u523b\u9032\u4e9e\u4e01\u7684\u6b77\u53f2\u3002\u300d</div><div class="font-bold text-amber-200 mb-1">\ud83c\udff0 \u6301\u6709\u57ce\u5821 ' + n + '\uff0f7' + (n >= 7 ? '\uff08' + unifyTitle() + '\uff09' : '') + '</div>' +
+      '<div>' + (h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }).join('\u3001') || '\u5c1a\u672a\u6301\u6709') + '</div>' +
+      '<div class="mt-1">\u6536\u6210\uff1a' + inc + '</div>' +
+      (loseLeft() > 0 ? '<div class="mt-1 text-red-300">\u26d4 ' + loseText() + '</div>' : '') +
+      '<div>\u5ba3\u6230\uff1a' + war + '</div>' +
+      (forced() ? '<div class="text-red-300">\u5f37\u5236\u5ba3\u6230\uff1a\u300c' + forced().name + '\u300d\uff08\u5269 ' + Math.max(1, Math.ceil((forced().until - Date.now()) / 60000)) + ' \u5206\u9418\uff1b\u72e9\u7375 5% \u9047\u6575\u3001\u50b3\u9001\u6212\u6307\u627e\u738b\u5fc5\u5b9a 2 \u540d\uff09</div>' : '<div class="text-slate-400 text-xs">\u6bcf 8 \u5c0f\u6642\u6709 30% \u6a5f\u7387\u88ab\u96a8\u6a5f\u4e00\u500b\u8840\u76df\u5f37\u5236\u5ba3\u6230 4 \u5c0f\u6642\u3002</div>') +
+      '<div>\u653b\u57ce\u96e3\u5ea6\uff1a\u591a ' + ((n >= 1 ? 1 : 0) + (n >= 3 ? 1 : 0) + (n >= 5 ? 1 : 0)) + ' \u6ce2\u5b88\u8ecd\uff08\u6bcf\u6ce2 5 \u540d\uff1b1 \u5ea7\u57ce\u8d77\u9580\u53e3\u30013 \u5ea7\u8d77\u9032\u5167\u57ce\u30015 \u5ea7\u8d77\u6436\u5854\uff09\uff1b\u5b88\u8ecd\u50b7\u5bb3\u3001\u547d\u4e2d +' + (n * 10) + '%\u3001\u53d7\u50b7 \u2212' + Math.min(70, n * 10) + '%\u3002' + '\u6253\u4e0b\u4f86\u7684\u57ce\u6703\u4e00\u76f4\u7559\u8457\u3002</div>' +
+      '<div>\u5df2\u64ca\u6bba\u6575\u5c0d\u8840\u76df ' + d.kills.toLocaleString() + ' \u540d\uff08\u76ee\u524d\u5f37\u5ea6\uff1a' + (t ? t[3] : '\u4e00\u822c') + '\uff1b\u4e00\u6b21 ' + groupSize(d.kills) + ' \u4eba\uff09' + (n >= 7 && !d.allWarDone ? '\u30fb\u9023\u7e8c\u64ca\u6bba 10,000 \u540d\u5f8c\u5168\u9ad4\u6295\u964d\uff08\u6b7b\u4ea1\u6b78\u96f6\uff1b\u53ea\u6709\u7b2c\u4e00\u6b21\u7d71\u4e00\u6703\u767c\u751f\uff09' : '') + '</div></div>';
   };
   
   
@@ -2048,9 +2422,9 @@
           var h = held();
           grid.querySelectorAll('[data-castle]').forEach(function (b) {
             var c = b.getAttribute('data-castle');
-            if (h.indexOf(c) >= 0) { b.disabled = true; b.removeAttribute('onclick'); b.classList.remove('is-open'); b.classList.add('is-locked'); var st = b.querySelector('.siege-castle-status'); if (st) st.textContent = '目前持有'; }
+            if (h.indexOf(c) >= 0) { b.disabled = true; b.removeAttribute('onclick'); b.classList.remove('is-open'); b.classList.add('is-locked'); var st = b.querySelector('.siege-castle-status'); if (st) st.textContent = '\u76ee\u524d\u6301\u6709'; }
           });
-          var note = el.querySelector('.border-t.border-slate-700'); if (note) note.textContent = '七座城都可以宣戰，最多持有 7 座，打下來的城會一直留著。持有越多城，攻城越難。3 座以上每小時有收成；持有 2 座以上會有血盟對你宣戰。';
+          var note = el.querySelector('.border-t.border-slate-700'); if (note) note.textContent = '\u4e03\u5ea7\u57ce\u90fd\u53ef\u4ee5\u5ba3\u6230\uff0c\u6700\u591a\u6301\u6709 7 \u5ea7\uff0c\u6253\u4e0b\u4f86\u7684\u57ce\u6703\u4e00\u76f4\u7559\u8457\u3002\u6301\u6709\u8d8a\u591a\u57ce\uff0c\u653b\u57ce\u8d8a\u96e3\u30023 \u5ea7\u4ee5\u4e0a\u6bcf\u5c0f\u6642\u6709\u6536\u6210\uff1b\u6301\u6709 2 \u5ea7\u4ee5\u4e0a\u6703\u6709\u8840\u76df\u5c0d\u4f60\u5ba3\u6230\u3002';
         }
       } catch (e) {}
       return r;
@@ -2064,7 +2438,7 @@
   var renameText = function (div) {
     if (!trkNm || !div || !document.createTreeWalker) return;
     var w = document.createTreeWalker(div, NodeFilter.SHOW_TEXT, null), n;
-    while ((n = w.nextNode())) if (n.nodeValue.indexOf('奧貝勒') >= 0) n.nodeValue = n.nodeValue.replace(/奧貝勒/g, trkNm);
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf('\u5967\u8c9d\u52d2') >= 0) n.nodeValue = n.nodeValue.replace(/\u5967\u8c9d\u52d2/g, trkNm);
   };
   if (typeof window.renderObelNPC === 'function') {
     var oRO = window.renderObelNPC;
@@ -2081,7 +2455,7 @@
     };
   }
   
-  var unifyTitle = function () { if (!unified()) return ''; return data().allWarDone ? '統一天下' : '統一天下 肅清反賊中'; };
+  var unifyTitle = function () { if (!unified()) return ''; return data().allWarDone ? '\u7d71\u4e00\u5929\u4e0b' : '\u7d71\u4e00\u5929\u4e0b \u8085\u6e05\u53cd\u8cca\u4e2d'; };
 
   
   var CLAN_MAX = 20;
@@ -2162,8 +2536,8 @@
     window._clanBuffText = function (buff) {
       if (!buff) return oBT.apply(this, arguments);
       var b = buff.castleMult ? buff : scaleBuff(buff), t = oBT.call(this, b);
-      if (b.allStat) t += '、全屬性 +' + b.allStat + '、火水風地抗性 +' + b.res4;
-      if (b.castleMult > 1) t += '<div class="text-xs text-amber-300 mt-1">🏰 持有 ' + b.castleMult + ' 座城堡：Buff 數值 ×' + b.castleMult + '</div>';
+      if (b.allStat) t += '\u3001\u5168\u5c6c\u6027 +' + b.allStat + '\u3001\u706b\u6c34\u98a8\u5730\u6297\u6027 +' + b.res4;
+      if (b.castleMult > 1) t += '<div class="text-xs text-amber-300 mt-1">\ud83c\udff0 \u6301\u6709 ' + b.castleMult + ' \u5ea7\u57ce\u5821\uff1aBuff \u6578\u503c ×' + b.castleMult + '</div>';
       return t;
     };
   }
@@ -2175,19 +2549,19 @@
         var div = document.getElementById('tab-clan'); if (!div) return r;
         var st = _clanReadState(), li = st ? window.clanLevelInfo(st.xp) : null;
         if (li) div.querySelectorAll('.text-cyan-200.font-bold').forEach(function (el) {
-          if (!/^血盟 Lv\./.test(el.textContent)) return;
-          el.textContent = '血盟 Lv.' + li.level + '／' + CLAN_MAX;
-          var x = el.nextElementSibling; if (x) x.textContent = '經驗 ' + (li.level >= CLAN_MAX ? st.xp.toLocaleString() + '（最高等級）' : li.current.toLocaleString() + ' / ' + li.next.toLocaleString());
+          if (!/^\u8840\u76df Lv\./.test(el.textContent)) return;
+          el.textContent = '\u8840\u76df Lv.' + li.level + '\uff0f' + CLAN_MAX;
+          var x = el.nextElementSibling; if (x) x.textContent = '\u7d93\u9a57 ' + (li.level >= CLAN_MAX ? st.xp.toLocaleString() + '\uff08\u6700\u9ad8\u7b49\u7d1a\uff09' : li.current.toLocaleString() + ' / ' + li.next.toLocaleString());
         });
         var title = unifyTitle(), h = held();
         div.querySelectorAll('.text-sm.text-slate-400.mt-1').forEach(function (el) {
-          if (el.textContent.indexOf('城堡：') < 0) return;
+          if (el.textContent.indexOf('\u57ce\u5821\uff1a') < 0) return;
           
           var names = h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; });
-          var short = !h.length ? '' : (title ? '統一' : (h.length === 1 ? names[0] : h.length + '城'));
-          var tip = h.length ? ('血盟持有 ' + h.length + ' 座城堡' + (title ? '（' + title + '）' : '') + '：' + names.join('、')) : '';
+          var short = !h.length ? '' : (title ? '\u7d71\u4e00' : (h.length === 1 ? names[0] : h.length + '\u57ce'));
+          var tip = h.length ? ('\u8840\u76df\u6301\u6709 ' + h.length + ' \u5ea7\u57ce\u5821' + (title ? '\uff08' + title + '\uff09' : '') + '\uff1a' + names.join('\u3001')) : '';
           var txt = short ? '<span class="' + (title ? 'text-yellow-300 font-bold' : 'text-amber-200 font-bold') + '" style="white-space:nowrap" title="' + tip + '">' + short + '</span>' : '';
-          if (txt) el.innerHTML = el.innerHTML.replace(/城堡：[\s\S]*$/, '城堡：' + txt);
+          if (txt) el.innerHTML = el.innerHTML.replace(/\u57ce\u5821\uff1a[\s\S]*$/, '\u57ce\u5821\uff1a' + txt);
         });
       } catch (e) {}
       return r;
@@ -2204,7 +2578,7 @@
   var setHome = function (city) {
     var d = data(); if (held().indexOf(city) < 0) return false;
     d.home = city; save(d); titleCache.at = -1e9;
-    sys('<span class="text-amber-200">地圖選單的自選城堡已設為' + (SIEGE_CITY[city] ? SIEGE_CITY[city].castleName : city) + '。</span>');
+    sys('<span class="text-amber-200">\u5730\u5716\u9078\u55ae\u7684\u81ea\u9078\u57ce\u5821\u5df2\u8a2d\u70ba' + (SIEGE_CITY[city] ? SIEGE_CITY[city].castleName : city) + '\u3002</span>');
     return true;
   };
   
@@ -2213,8 +2587,8 @@
     var p = P(); if (!p) return ''; var now = Date.now();
     if (now - badgeCache.at > 1000) { badgeCache.at = now; try { badgeCache.n = held().length; } catch (e) { badgeCache.n = 0; } }
     var n = badgeCache.n; if (!n) return '';
-    if (n >= 7) return '統一';
-    return n + '城' + (p.cls === 'royal' ? '主' : '');
+    if (n >= 7) return '\u7d71\u4e00';
+    return n + '\u57ce' + (p.cls === 'royal' ? '\u4e3b' : '');
   };
   var titleCache = { at: -1e9, t: '' };
   window.__afkCastleBadgeTitle = function () {
@@ -2223,8 +2597,8 @@
   };
   var badgeTitle = function () {
     var h = held(); if (!h.length) return '';
-    var names = h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }).join('、'), hc = homeCity();
-    return '血盟持有 ' + h.length + ' 座城堡' + (h.length >= 7 ? '（' + unifyTitle() + '）' : '') + '：' + names + '。自選城堡：' + (SIEGE_CITY[hc] ? SIEGE_CITY[hc].castleName : '') + '。全商店 8 折、開放城堡';
+    var names = h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }).join('\u3001'), hc = homeCity();
+    return '\u8840\u76df\u6301\u6709 ' + h.length + ' \u5ea7\u57ce\u5821' + (h.length >= 7 ? '\uff08' + unifyTitle() + '\uff09' : '') + '\uff1a' + names + '\u3002\u81ea\u9078\u57ce\u5821\uff1a' + (SIEGE_CITY[hc] ? SIEGE_CITY[hc].castleName : '') + '\u3002\u5168\u5546\u5e97 8 \u6298\u3001\u958b\u653e\u57ce\u5821';
   };
 
 
@@ -2243,7 +2617,7 @@
   var areaNow = function () { try { var s = curSiege(), c = s && SIEGE_CITY[s.city]; if (!c || !mapState) return null; return mapState.current === c.outer ? 'outer' : mapState.current === c.inner ? 'inner' : null; } catch (e) { return null; } };
   var outerNow = function () { return areaNow() === 'outer'; };
   var sieged = function () { try { return typeof isSiegeArea === 'function' && isSiegeArea(mapState.current); } catch (e) { return false; } };
-  var isBuilding = function (m) { return !!(m && m.siegeEnemy && m.boss && (m.race === '建築' || m.noAttack)); };   
+  var isBuilding = function (m) { return !!(m && m.siegeEnemy && m.boss && (m.race === '\u5efa\u7bc9' || m.noAttack)); };   
   var towerUp = function () { try { return (mapState.mobs || []).some(function (m) { return m && !m._dead && isBuilding(m); }); } catch (e) { return false; } };
   var stageOf = function (s) {   
     var a = areaNow(); if (!s || !s._afkWave) return null;
@@ -2253,14 +2627,14 @@
     if (a === 'inner' && towerUp() && w.towerKills < w.tower) return 'tower';
     return null;
   };
-  var STAGE_N = { gate: '門口', enter: '內城入口', tower: '守護塔前' };
+  var STAGE_N = { gate: '\u9580\u53e3', enter: '\u5167\u57ce\u5165\u53e3', tower: '\u5b88\u8b77\u5854\u524d' };
   if (typeof window.startSiege === 'function') {
     var oStart2 = window.startSiege;
     window.startSiege = function (faction, city) {
       var r = oStart2.apply(this, arguments);
       try { var s = curSiege(); if (s && !s._afkWave) { var w = wavePlan(); s._afkWave = { gate: w.gate, enter: w.enter, tower: w.tower, gateKills: 0, enterKills: 0, towerKills: 0 }; s._afkNeed = waveNeed(); s._afkKills = 0; s._afkMult = 1 + SIEGE_STEP * siegeHeld();
         var waves = (w.gate ? 1 : 0) + (w.enter ? 1 : 0) + (w.tower ? 1 : 0);
-        if (waves) sys('<span class="text-red-300 font-bold">你的血盟已持有 ' + siegeHeld() + ' 座城，各方勢力聯手守城：多 ' + waves + ' 波守軍（每波 ' + WAVE_SIZE + ' 名：' + [w.gate ? '門口' : '', w.enter ? '進內城' : '', w.tower ? '搶塔' : ''].filter(Boolean).join('、') + '，打完才回到原本的城門／守護塔出現規則）；守軍傷害、命中 +' + Math.round(SIEGE_STEP * siegeHeld() * 100) + '%、受到的傷害 −' + Math.min(70, Math.round(SIEGE_STEP * siegeHeld() * 100)) + '%。</span>'); } } catch (e) {}
+        if (waves) sys('<span class="text-red-300 font-bold">\u4f60\u7684\u8840\u76df\u5df2\u6301\u6709 ' + siegeHeld() + ' \u5ea7\u57ce\uff0c\u5404\u65b9\u52e2\u529b\u806f\u624b\u5b88\u57ce\uff1a\u591a ' + waves + ' \u6ce2\u5b88\u8ecd\uff08\u6bcf\u6ce2 ' + WAVE_SIZE + ' \u540d\uff1a' + [w.gate ? '\u9580\u53e3' : '', w.enter ? '\u9032\u5167\u57ce' : '', w.tower ? '\u6436\u5854' : ''].filter(Boolean).join('\u3001') + '\uff0c\u6253\u5b8c\u624d\u56de\u5230\u539f\u672c\u7684\u57ce\u9580\uff0f\u5b88\u8b77\u5854\u51fa\u73fe\u898f\u5247\uff09\uff1b\u5b88\u8ecd\u50b7\u5bb3\u3001\u547d\u4e2d +' + Math.round(SIEGE_STEP * siegeHeld() * 100) + '%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + Math.min(70, Math.round(SIEGE_STEP * siegeHeld() * 100)) + '%\u3002</span>'); } } catch (e) {}
       return r;
     };
   }
@@ -2305,7 +2679,7 @@
         var p = P(), pn = panelOf(); if (!mob || !p || !pn || p.classicMode) return r;
         var sg = mob.siege || {};
         if (sg.fixed) {
-          var k = mob.race === '建築' && /守護塔/.test(String(mob.n || '')) ? SIEGE_PANEL.tower : SIEGE_PANEL.gate;
+          var k = mob.race === '\u5efa\u7bc9' && /\u5b88\u8b77\u5854/.test(String(mob.n || '')) ? SIEGE_PANEL.tower : SIEGE_PANEL.gate;
           var hp = Math.round(pn.hp * k * partyF()); if (hp > (mob.hp || 0)) { mob.hp = hp; mob.curHp = hp; }
         }
       } catch (e) {}
@@ -2315,7 +2689,7 @@
   }
   
   var siegeDefenderScale = function (mob) {
-    var p = P(), pn = panelOf(); if (!mob || !p || !pn || p.classicMode || isBuilding(mob) || mob.race === '建築') return;
+    var p = P(), pn = panelOf(); if (!mob || !p || !pn || p.classicMode || isBuilding(mob) || mob.race === '\u5efa\u7bc9') return;
     var rr = SIEGE_PANEL.r, e = Math.max(1, Math.round(pn.hit * 2 * rr));
     mob.hp = mob.curHp = Math.max(mob.hp || 1, Math.round(pn.hp * 2 * rr * partyF()));
     mob.dmg = [1, Math.max(1, Math.round(e * 0.4))]; mob.db = Math.max(Number(mob.db) || 0, Math.round(e * 0.8));
@@ -2349,7 +2723,7 @@
         var left = s._afkWave.tower - s._afkWave.towerKills;
         m.curHp = Math.max(1, Math.floor((m.hp || 1) * 0.05));
         shiftOffTower();
-        if (!s._afkTowerMsgAt || (S().ticks || 0) - s._afkTowerMsgAt > 50) { s._afkTowerMsgAt = S().ticks || 0; sys('<span class="text-amber-300">護塔守軍拚死擋在塔前——再擊退 ' + left + ' 名才能攻下守護塔！</span>'); }
+        if (!s._afkTowerMsgAt || (S().ticks || 0) - s._afkTowerMsgAt > 50) { s._afkTowerMsgAt = S().ticks || 0; sys('<span class="text-amber-300">\u8b77\u5854\u5b88\u8ecd\u62da\u6b7b\u64cb\u5728\u5854\u524d\u2014\u2014\u518d\u64ca\u9000 ' + left + ' \u540d\u624d\u80fd\u653b\u4e0b\u5b88\u8b77\u5854\uff01</span>'); }
         return;
       }
       var cnt = !!(st && m && !m._dead && m.siegeEnemy && !isBuilding(m));
@@ -2358,7 +2732,7 @@
         if (cnt && m._dead) {
           var w = s._afkWave, key = st + 'Kills'; w[key] = (w[key] || 0) + 1; s._afkKills = w.gateKills + w.enterKills + w.towerKills;
           if (w[key] >= w[st]) {
-            sys('<span class="text-amber-300">擊退' + STAGE_N[st] + '的守軍。' + (st === 'gate' ? '城門隨時會出現。' : st === 'enter' ? '守護塔隨時會現身。' : '<b>守護塔失去了守護，現在可以攻下了！</b>') + '</span>');
+            sys('<span class="text-amber-300">\u64ca\u9000' + STAGE_N[st] + '\u7684\u5b88\u8ecd\u3002' + (st === 'gate' ? '\u57ce\u9580\u96a8\u6642\u6703\u51fa\u73fe\u3002' : st === 'enter' ? '\u5b88\u8b77\u5854\u96a8\u6642\u6703\u73fe\u8eab\u3002' : '<b>\u5b88\u8b77\u5854\u5931\u53bb\u4e86\u5b88\u8b77\uff0c\u73fe\u5728\u53ef\u4ee5\u653b\u4e0b\u4e86\uff01</b>') + '</span>');
             if (st !== 'tower') { try { mapState.suppressSiegeBoss = false; mapState.forceBoss = false; } catch (e) {} }   
           }
         }
@@ -2415,8 +2789,8 @@
   };
   var discountable = function (d) {
     if (!d) return false; var n = String(d.n || '');
-    if (d.type === 'pot' || d.type === 'scroll' || /卷軸|捲軸/.test(n)) return true;
-    return d.ttmiBuffFamily === 'food' || /料理|餅乾|麵包|蛋糕|湯|肉|魚|水果|果汁/.test(n) && d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc';
+    if (d.type === 'pot' || d.type === 'scroll' || /\u5377\u8ef8|\u6372\u8ef8/.test(n)) return true;
+    return d.ttmiBuffFamily === 'food' || /\u6599\u7406|\u9905\u4e7e|\u9eb5\u5305|\u86cb\u7cd5|\u6e6f|\u8089|\u9b5a|\u6c34\u679c|\u679c\u6c41/.test(n) && d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc';
   };
   var priceCtx = null;
   if (typeof window.shopPrice === 'function') {
@@ -2439,14 +2813,14 @@
       try { var r = oRSI.apply(this, arguments); } finally { rendering = false; priceCtx = sv; }
       try {
         var c = terrCity(), list = document.getElementById('shop-items-list');
-        if (c && list && !list.querySelector('.afk-terr-note')) { var n = document.createElement('div'); n.className = 'afk-terr-note text-amber-300 text-sm mb-2'; n.textContent = '🏰 這裡是你持有的' + (SIEGE_CITY[c] ? SIEGE_CITY[c].name : c) + '領地：藥水、卷軸、食物再打 8 折（已算進價格）。'; list.insertBefore(n, list.firstChild); }
+        if (c && list && !list.querySelector('.afk-terr-note')) { var n = document.createElement('div'); n.className = 'afk-terr-note text-amber-300 text-sm mb-2'; n.textContent = '\ud83c\udff0 \u9019\u88e1\u662f\u4f60\u6301\u6709\u7684' + (SIEGE_CITY[c] ? SIEGE_CITY[c].name : c) + '\u9818\u5730\uff1a\u85e5\u6c34\u3001\u5377\u8ef8\u3001\u98df\u7269\u518d\u6253 8 \u6298\uff08\u5df2\u7b97\u9032\u50f9\u683c\uff09\u3002'; list.insertBefore(n, list.firstChild); }
       } catch (e) {}
       return r;
     };
   }
   window.__afkCastleWar = { repairMain: repairMain, forced: forced, forcedTick: forcedTick, forcedScale: forcedScale, homeCity: homeCity, setHome: setHome, unifyTitle: unifyTitle, held: held, data: data, save: save, syncWar: syncWar, tierOf: tierOf, groupSize: groupSize, payIncome: payIncome, shadowScale: shadowScale, NEW: NEW, need: need, unified: unified,
     _setCall: function (c) { call = c; }, fillCall: fillCall };
-  console.log('[AFK-castlewar] 已啟用：七城攻城、城堡收成、宣戰與統一天下');
+  console.log('[AFK-castlewar] \u5df2\u555f\u7528\uff1a\u4e03\u57ce\u653b\u57ce\u3001\u57ce\u5821\u6536\u6210\u3001\u5ba3\u6230\u8207\u7d71\u4e00\u5929\u4e0b');
 })();
 
 }catch(e){try{console.error("[pack] afk-castlewar.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -2455,7 +2829,7 @@
 
 (function () {
   'use strict';
-  if (typeof CASTLE_GUARD_BOOK === 'undefined' || typeof window.castleGuardSync !== 'function' || typeof window.guardDerive !== 'function') { console.warn('[AFK-castle-guards] 找不到城堡護衛系統，略過'); return; }
+  if (typeof CASTLE_GUARD_BOOK === 'undefined' || typeof window.castleGuardSync !== 'function' || typeof window.guardDerive !== 'function') { console.warn('[AFK-castle-guards] \u627e\u4e0d\u5230\u57ce\u5821\u8b77\u885b\u7cfb\u7d71\uff0c\u7565\u904e'); return; }
 
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var CW = function () { return window.__afkCastleWar || null; };
@@ -2471,27 +2845,27 @@
 
   
   var orig = { kent: 1, windwood: 1, heine: 1 };
-  CASTLE_GUARD_BOOK.kent.gfx = '藍色鯊魚'; CASTLE_GUARD_BOOK.windwood.gfx = '暴風之刃'; CASTLE_GUARD_BOOK.heine.gfx = '毒蛇之牙';
-  CASTLE_GUARD_BOOK.kent.captain = '肯特守衛隊長'; CASTLE_GUARD_BOOK.windwood.captain = '風木傭兵隊長'; CASTLE_GUARD_BOOK.heine.captain = '海音神官隊長'; CASTLE_GUARD_BOOK.heine.d = '海音神官隊長麾下的毒蛇之牙部隊：攻守均衡（魔法防禦與迴避兼具），神官出身，戰鬥中每 5 秒替 HP 最低的隊友施放治癒（最大 HP 8%）。';
+  CASTLE_GUARD_BOOK.kent.gfx = '\u85cd\u8272\u9bca\u9b5a'; CASTLE_GUARD_BOOK.windwood.gfx = '\u66b4\u98a8\u4e4b\u5203'; CASTLE_GUARD_BOOK.heine.gfx = '\u6bd2\u86c7\u4e4b\u7259';
+  CASTLE_GUARD_BOOK.kent.captain = '\u80af\u7279\u5b88\u885b\u968a\u9577'; CASTLE_GUARD_BOOK.windwood.captain = '\u98a8\u6728\u50ad\u5175\u968a\u9577'; CASTLE_GUARD_BOOK.heine.captain = '\u6d77\u97f3\u795e\u5b98\u968a\u9577'; CASTLE_GUARD_BOOK.heine.d = '\u6d77\u97f3\u795e\u5b98\u968a\u9577\u9ebe\u4e0b\u7684\u6bd2\u86c7\u4e4b\u7259\u90e8\u968a\uff1a\u653b\u5b88\u5747\u8861\uff08\u9b54\u6cd5\u9632\u79a6\u8207\u8ff4\u907f\u517c\u5177\uff09\uff0c\u795e\u5b98\u51fa\u8eab\uff0c\u6230\u9b25\u4e2d\u6bcf 5 \u79d2\u66ff HP \u6700\u4f4e\u7684\u968a\u53cb\u65bd\u653e\u6cbb\u7652\uff08\u6700\u5927 HP 8%\uff09\u3002';
   Object.assign(CASTLE_GUARD_BOOK, {
-    giran: { form: '黃金之鷹', gfx: '黃金龍', city: 'giran', label: '奇岩', captain: '奇岩騎士團長',
+    giran: { form: '\u9ec3\u91d1\u4e4b\u9df9', gfx: '\u9ec3\u91d1\u9f8d', city: 'giran', label: '\u5947\u5ca9', captain: '\u5947\u5ca9\u9a0e\u58eb\u5718\u9577',
       hpPerLv: 11, dpsRatio: 0.65, aspdSec: 0.6, hitBonus: 36, acBase: -12, acLvDiv: 4, mrBase: 20, mrLvDiv: 3, aggroWeight: 3, threat: 2,
-      d: '奇岩騎士團長麾下的黃金之鷹：振翼掠過戰場的游擊手，出手精準、命中最高。' },
-    orc_fortress: { form: '妖魔傭兵', gfx: '妖魔巡守', city: 'orc_fortress', label: '妖魔堡', captain: '妖魔堡督軍',
+      d: '\u5947\u5ca9\u9a0e\u58eb\u5718\u9577\u9ebe\u4e0b\u7684\u9ec3\u91d1\u4e4b\u9df9\uff1a\u632f\u7ffc\u63a0\u904e\u6230\u5834\u7684\u6e38\u64ca\u624b\uff0c\u51fa\u624b\u7cbe\u6e96\u3001\u547d\u4e2d\u6700\u9ad8\u3002' },
+    orc_fortress: { form: '\u5996\u9b54\u50ad\u5175', gfx: '\u5996\u9b54\u5de1\u5b88', city: 'orc_fortress', label: '\u5996\u9b54\u5821', captain: '\u5996\u9b54\u5821\u7763\u8ecd',
       hpPerLv: 18, dpsRatio: 0.45, aspdSec: 1.1, hitBonus: 28, acBase: -8, acLvDiv: 4, mrBase: 10, mrLvDiv: 5, aggroWeight: 6, threat: 6,
-      d: '妖魔堡督軍以金幣買來的妖魔傭兵：皮糙肉厚、最會吸引仇恨的肉盾。' },
-    dwarf_castle: { form: '鐵斧護衛', gfx: '巨大牛人', city: 'dwarf_castle', label: '侏儒城', captain: '侏儒城鐵衛長',
+      d: '\u5996\u9b54\u5821\u7763\u8ecd\u4ee5\u91d1\u5e63\u8cb7\u4f86\u7684\u5996\u9b54\u50ad\u5175\uff1a\u76ae\u7cd9\u8089\u539a\u3001\u6700\u6703\u5438\u5f15\u4ec7\u6068\u7684\u8089\u76fe\u3002' },
+    dwarf_castle: { form: '\u9435\u65a7\u8b77\u885b', gfx: '\u5de8\u5927\u725b\u4eba', city: 'dwarf_castle', label: '\u4f8f\u5112\u57ce', captain: '\u4f8f\u5112\u57ce\u9435\u885b\u9577',
       hpPerLv: 15, dpsRatio: 0.55, aspdSec: 0.9, hitBonus: 30, acBase: -18, acLvDiv: 3, mrBase: 12, mrLvDiv: 4, aggroWeight: 5, threat: 4,
-      d: '侏儒城鐵衛長親手鍛造重甲的鐵斧護衛：AC 最硬的重裝前排。' },
-    aden: { form: '亞丁白虎衛', gfx: '真‧虎男', city: 'aden', label: '亞丁', captain: '亞丁禁衛長',
+      d: '\u4f8f\u5112\u57ce\u9435\u885b\u9577\u89aa\u624b\u935b\u9020\u91cd\u7532\u7684\u9435\u65a7\u8b77\u885b\uff1aAC \u6700\u786c\u7684\u91cd\u88dd\u524d\u6392\u3002' },
+    aden: { form: '\u4e9e\u4e01\u767d\u864e\u885b', gfx: '\u771f\u2027\u864e\u7537', city: 'aden', label: '\u4e9e\u4e01', captain: '\u4e9e\u4e01\u7981\u885b\u9577',
       hpPerLv: 14, dpsRatio: 0.65, aspdSec: 0.8, hitBonus: 34, acBase: -14, acLvDiv: 4, mrBase: 25, mrLvDiv: 3, aggroWeight: 4, threat: 3,
-      d: '亞丁禁衛長豢養的白虎衛：王都的精銳，攻守與魔防都屬上乘。' },
-    aden_elite: { form: '聖十字近衛', gfx: '毒蛇之牙', city: 'aden_elite', home: 'aden', label: '亞丁', captain: '亞丁禁衛長', elite: true,
+      d: '\u4e9e\u4e01\u7981\u885b\u9577\u8c62\u990a\u7684\u767d\u864e\u885b\uff1a\u738b\u90fd\u7684\u7cbe\u92b3\uff0c\u653b\u5b88\u8207\u9b54\u9632\u90fd\u5c6c\u4e0a\u4e58\u3002' },
+    aden_elite: { form: '\u8056\u5341\u5b57\u8fd1\u885b', gfx: '\u6bd2\u86c7\u4e4b\u7259', city: 'aden_elite', home: 'aden', label: '\u4e9e\u4e01', captain: '\u4e9e\u4e01\u7981\u885b\u9577', elite: true,
       hpPerLv: 0, dpsRatio: 0, aspdSec: 0.5, hitBonus: 0, acBase: 0, acLvDiv: 4, mrBase: 0, mrLvDiv: 4, aggroWeight: 6, threat: 6,
-      d: '七城旗幟同時升起之日，亞丁王座下的聖十字近衛才肯向一位君主屈膝。七支部隊的武藝集於一身。' },
-    aden_fused: { form: '聖十字禁衛軍', gfx: '毒蛇之牙', city: 'aden_elite', home: 'aden', label: '亞丁', captain: '亞丁禁衛長', elite: true, fused: true,
+      d: '\u4e03\u57ce\u65d7\u5e5f\u540c\u6642\u5347\u8d77\u4e4b\u65e5\uff0c\u4e9e\u4e01\u738b\u5ea7\u4e0b\u7684\u8056\u5341\u5b57\u8fd1\u885b\u624d\u80af\u5411\u4e00\u4f4d\u541b\u4e3b\u5c48\u819d\u3002\u4e03\u652f\u90e8\u968a\u7684\u6b66\u85dd\u96c6\u65bc\u4e00\u8eab\u3002' },
+    aden_fused: { form: '\u8056\u5341\u5b57\u7981\u885b\u8ecd', gfx: '\u6bd2\u86c7\u4e4b\u7259', city: 'aden_elite', home: 'aden', label: '\u4e9e\u4e01', captain: '\u4e9e\u4e01\u7981\u885b\u9577', elite: true, fused: true,
       hpPerLv: 0, dpsRatio: 0, aspdSec: 0.5, hitBonus: 0, acBase: 0, acLvDiv: 4, mrBase: 0, mrLvDiv: 4, aggroWeight: 10, threat: 10,
-      d: '三名近衛以聖十字之誓合為一體——七城的武藝再疊三重，成為聖十字禁衛軍；它會擋在君主身前，替你承受一切傷害（承受的量加倍），每 5 秒以聖十字之光讓全隊恢復最大 HP 5%。' }
+      d: '\u4e09\u540d\u8fd1\u885b\u4ee5\u8056\u5341\u5b57\u4e4b\u8a93\u5408\u70ba\u4e00\u9ad4\u2014\u2014\u4e03\u57ce\u7684\u6b66\u85dd\u518d\u758a\u4e09\u91cd\uff0c\u6210\u70ba\u8056\u5341\u5b57\u7981\u885b\u8ecd\uff1b\u5b83\u6703\u64cb\u5728\u541b\u4e3b\u8eab\u524d\uff0c\u66ff\u4f60\u627f\u53d7\u4e00\u5207\u50b7\u5bb3\uff08\u627f\u53d7\u7684\u91cf\u52a0\u500d\uff09\uff0c\u6bcf 5 \u79d2\u4ee5\u8056\u5341\u5b57\u4e4b\u5149\u8b93\u5168\u968a\u6062\u5fa9\u6700\u5927 HP 5%\u3002' }
   });
   BASE_KEYS.forEach(function (k) { CASTLE_GUARD_BOOK.aden_elite.hpPerLv += CASTLE_GUARD_BOOK[k].hpPerLv; });
   CASTLE_GUARD_BOOK.aden_fused.hpPerLv = CASTLE_GUARD_BOOK.aden_elite.hpPerLv * FUSE_N;
@@ -2680,7 +3054,7 @@
           if (g) {
             g.hp = 0; g._guSac = true; try { _guardDown(g); } catch (e) { g._downed = true; g._reviveAt = Date.now() + 30000; } g._guSac = false;
             p.hp = Math.max(1, Math.min(p.mhp || 1, lastHp > 0 ? lastHp : Math.floor((p.mhp || 1) * 0.3)));
-            try { logCombat('<span class="font-bold" style="color:#fcd34d">【禁衛軍代死】</span>' + g.form + ' 撲上來替你擋下了致命一擊，倒了下去。', 'magic', 'summon'); } catch (e) {}
+            try { logCombat('<span class="font-bold" style="color:#fcd34d">\u3010\u7981\u885b\u8ecd\u4ee3\u6b7b\u3011</span>' + g.form + ' \u64b2\u4e0a\u4f86\u66ff\u4f60\u64cb\u4e0b\u4e86\u81f4\u547d\u4e00\u64ca\uff0c\u5012\u4e86\u4e0b\u53bb\u3002', 'magic', 'summon'); } catch (e) {}
             try { renderGuardPanel(true); updateUI(); } catch (e) {}
             return;
           }
@@ -2701,7 +3075,7 @@
       var d = s && !s._downed && guardDerive(s);
       if (d && d.eva && mob && mob.curHp > 0 && Math.random() < d.eva) {
         if (typeof _mobAnimTrigger === 'function') _mobAnimTrigger(mob, 'attack');
-        logCombat('<span class="' + getMobColor(mob.lv) + '">' + mob.n + '</span> 的攻擊被 <span class="text-amber-300">' + s.form + '</span> 以聖十字盾架開了。', 'miss', 'enemy');
+        logCombat('<span class="' + getMobColor(mob.lv) + '">' + mob.n + '</span> \u7684\u653b\u64ca\u88ab <span class="text-amber-300">' + s.form + '</span> \u4ee5\u8056\u5341\u5b57\u76fe\u67b6\u958b\u4e86\u3002', 'miss', 'enemy');
         return;
       }
     } catch (e) {}
@@ -2747,15 +3121,15 @@
     var r = fn(info) || {};
     if (r.commit === false) return { ok: false, error: r.error };
     all[m] = info;
-    try { localStorage.setItem(LKEY, JSON.stringify(all)); } catch (e) { return { ok: false, error: '名冊寫入失敗。' }; }
+    try { localStorage.setItem(LKEY, JSON.stringify(all)); } catch (e) { return { ok: false, error: '\u540d\u518a\u5beb\u5165\u5931\u6557\u3002' }; }
     return Object.assign({ ok: true }, r);
   };
   var red = function (t) { logSys('<span class="text-red-400">' + t + '</span>'); };
   var refresh = function (key) { try { saveGame(); } catch (e) {} castleGuardSync(true); try { updateUI(); } catch (e) {} var el = document.getElementById('interaction-content'); if (el && el.dataset.afkGuard) renderCastleGuard(el, key); else if (el && el.querySelector('.afk-vil') && window.__afkVillage) { try { window.__afkVillage.panel(el); } catch (e) {} } };
   var canHire = function (spec) {
-    if (!held().length) { red('攻城獲勝（擁有城堡）期間才能招募城堡護衛。'); return false; }
-    if (held().indexOf(homeOf(spec)) < 0) { red('你的血盟並未持有' + spec.label + '城，無法招募' + spec.form + '。'); return false; }
-    if (spec.elite && !unified()) { red('聖十字近衛只向統一七城的君主效忠。'); return false; }
+    if (!held().length) { red('\u653b\u57ce\u7372\u52dd\uff08\u64c1\u6709\u57ce\u5821\uff09\u671f\u9593\u624d\u80fd\u62db\u52df\u57ce\u5821\u8b77\u885b\u3002'); return false; }
+    if (held().indexOf(homeOf(spec)) < 0) { red('\u4f60\u7684\u8840\u76df\u4e26\u672a\u6301\u6709' + spec.label + '\u57ce\uff0c\u7121\u6cd5\u62db\u52df' + spec.form + '\u3002'); return false; }
+    if (spec.elite && !unified()) { red('\u8056\u5341\u5b57\u8fd1\u885b\u53ea\u5411\u7d71\u4e00\u4e03\u57ce\u7684\u541b\u4e3b\u6548\u5fe0\u3002'); return false; }
     return true;
   };
   window.hireCastleGuard = function (key, n) {
@@ -2765,17 +3139,17 @@
     var info = rosterInfo(p), cost = CASTLE_GUARD_COST * n;
     if (spec.elite) {
       var e = info.elite || { count: 0, fused: false };
-      if (e.fused) { red('聖十字禁衛軍已經融合；要改帶近衛請先遣散禁衛軍。'); return; }
-      if ((e.count || 0) + n > FUSE_N) { logSys('<span class="text-amber-300">聖十字近衛最多帶 ' + FUSE_N + ' 名。</span>'); return; }
+      if (e.fused) { red('\u8056\u5341\u5b57\u7981\u885b\u8ecd\u5df2\u7d93\u878d\u5408\uff1b\u8981\u6539\u5e36\u8fd1\u885b\u8acb\u5148\u9063\u6563\u7981\u885b\u8ecd\u3002'); return; }
+      if ((e.count || 0) + n > FUSE_N) { logSys('<span class="text-amber-300">\u8056\u5341\u5b57\u8fd1\u885b\u6700\u591a\u5e36 ' + FUSE_N + ' \u540d\u3002</span>'); return; }
     } else {
       var cap = castleGuardCapacity();
-      if (cap <= 0) { red('盟主魅力不足（需魅力 15 以上才能攜帶 1 名護衛）。'); return; }
+      if (cap <= 0) { red('\u76df\u4e3b\u9b45\u529b\u4e0d\u8db3\uff08\u9700\u9b45\u529b 15 \u4ee5\u4e0a\u624d\u80fd\u651c\u5e36 1 \u540d\u8b77\u885b\uff09\u3002'); return; }
       var total = squadsOf(info).filter(function (x) { return held().indexOf(x.key) >= 0; }).reduce(function (t, x) { return t + x.count; }, 0);
       if (info.elite) total = 0;   
-      if (!info.squads[key] && squadsOf(info).filter(function (x) { return held().indexOf(x.key) >= 0; }).length >= MAX_TYPES) { red('最多同時帶 ' + MAX_TYPES + ' 種城堡護衛；請先遣散其中一種。'); return; }
-      if (total + n > cap) { logSys('<span class="text-amber-300">城堡護衛已達可攜帶上限（全部合計 ' + cap + ' 名）；請先遣散一些再招。</span>'); return; }
+      if (!info.squads[key] && squadsOf(info).filter(function (x) { return held().indexOf(x.key) >= 0; }).length >= MAX_TYPES) { red('\u6700\u591a\u540c\u6642\u5e36 ' + MAX_TYPES + ' \u7a2e\u57ce\u5821\u8b77\u885b\uff1b\u8acb\u5148\u9063\u6563\u5176\u4e2d\u4e00\u7a2e\u3002'); return; }
+      if (total + n > cap) { logSys('<span class="text-amber-300">\u57ce\u5821\u8b77\u885b\u5df2\u9054\u53ef\u651c\u5e36\u4e0a\u9650\uff08\u5168\u90e8\u5408\u8a08 ' + cap + ' \u540d\uff09\uff1b\u8acb\u5148\u9063\u6563\u4e00\u4e9b\u518d\u62db\u3002</span>'); return; }
     }
-    if ((p.gold || 0) < cost) { red('金幣不足，招募 ' + n + ' 名' + spec.form + '需要 ' + cost.toLocaleString() + ' 金幣。'); return; }
+    if ((p.gold || 0) < cost) { red('\u91d1\u5e63\u4e0d\u8db3\uff0c\u62db\u52df ' + n + ' \u540d' + spec.form + '\u9700\u8981 ' + cost.toLocaleString() + ' \u91d1\u5e63\u3002'); return; }
     var res = writeRoster(function (i) {
       if (spec.elite) { i.squads = {}; i.elite = { count: ((i.elite && i.elite.count) || 0) + n, fused: false }; return { count: i.elite.count }; }
       i.elite = null;
@@ -2783,7 +3157,7 @@
     });
     if (!res.ok) { if (res.error) red(res.error); return; }
     p.gold -= cost;
-    logSys('<span class="text-emerald-300 font-bold">' + spec.captain + '派出了 ' + n + ' 名' + spec.form + '（現有 ' + res.count + ' 名·' + spec.label + '）。</span>同盟同模式的角色都將獲得其跟隨。');
+    logSys('<span class="text-emerald-300 font-bold">' + spec.captain + '\u6d3e\u51fa\u4e86 ' + n + ' \u540d' + spec.form + '\uff08\u73fe\u6709 ' + res.count + ' \u540d·' + spec.label + '\uff09\u3002</span>\u540c\u76df\u540c\u6a21\u5f0f\u7684\u89d2\u8272\u90fd\u5c07\u7372\u5f97\u5176\u8ddf\u96a8\u3002');
     refresh(key);
   };
   
@@ -2791,13 +3165,13 @@
     var spec = CASTLE_GUARD_BOOK.aden_elite, p = P();
     if (!p || !canHire(spec)) return;
     var e = rosterInfo(p).elite || { count: 0 };
-    if (e.fused) { logSys('<span class="text-amber-300">近衛早已合而為一。</span>'); return; }
+    if (e.fused) { logSys('<span class="text-amber-300">\u8fd1\u885b\u65e9\u5df2\u5408\u800c\u70ba\u4e00\u3002</span>'); return; }
     var need = FUSE_N - (e.count || 0), cost = CASTLE_GUARD_COST * Math.max(0, need);
-    if ((p.gold || 0) < cost) { red('金幣不足，補滿 ' + FUSE_N + ' 名近衛還需要 ' + cost.toLocaleString() + ' 金幣。'); return; }
+    if ((p.gold || 0) < cost) { red('\u91d1\u5e63\u4e0d\u8db3\uff0c\u88dc\u6eff ' + FUSE_N + ' \u540d\u8fd1\u885b\u9084\u9700\u8981 ' + cost.toLocaleString() + ' \u91d1\u5e63\u3002'); return; }
     var res = writeRoster(function (i) { i.squads = {}; i.elite = { count: FUSE_N, fused: true }; return {}; });
     if (!res.ok) { if (res.error) red(res.error); return; }
     p.gold -= cost;
-    logSys('<span class="text-amber-300 font-bold">三名聖十字近衛舉劍立誓，身影在聖光中重疊——聖十字禁衛軍誕生了。它將以身為盾，替你承受傷害（承受的量 ×2）。</span>');
+    logSys('<span class="text-amber-300 font-bold">\u4e09\u540d\u8056\u5341\u5b57\u8fd1\u885b\u8209\u528d\u7acb\u8a93\uff0c\u8eab\u5f71\u5728\u8056\u5149\u4e2d\u91cd\u758a\u2014\u2014\u8056\u5341\u5b57\u7981\u885b\u8ecd\u8a95\u751f\u4e86\u3002\u5b83\u5c07\u4ee5\u8eab\u70ba\u76fe\uff0c\u66ff\u4f60\u627f\u53d7\u50b7\u5bb3\uff08\u627f\u53d7\u7684\u91cf ×2\uff09\u3002</span>');
     refresh('aden_elite');
   };
   window.disbandCastleGuards = function (key) {
@@ -2808,7 +3182,7 @@
       if (key === 'aden_elite' || key === 'aden_fused') { if (!i.elite) return { commit: false }; i.elite = null; return {}; }
       if (!i.squads[key]) return { commit: false }; delete i.squads[key]; return {};
     });
-    if (res.ok) logSys('<span class="text-slate-300">' + (all ? '護衛們收起兵刃，返回了各自的城堡。' : (CASTLE_GUARD_BOOK[key] ? CASTLE_GUARD_BOOK[key].form : '護衛') + '收起兵刃，返回了城堡。') + '</span>');
+    if (res.ok) logSys('<span class="text-slate-300">' + (all ? '\u8b77\u885b\u5011\u6536\u8d77\u5175\u5203\uff0c\u8fd4\u56de\u4e86\u5404\u81ea\u7684\u57ce\u5821\u3002' : (CASTLE_GUARD_BOOK[key] ? CASTLE_GUARD_BOOK[key].form : '\u8b77\u885b') + '\u6536\u8d77\u5175\u5203\uff0c\u8fd4\u56de\u4e86\u57ce\u5821\u3002') + '</span>');
     refresh(all ? 'aden_elite' : key);
   };
 
@@ -2816,25 +3190,25 @@
   window.hireHiddenGuard = function () {
     var p = P(), hc = hiddenCap(p); if (!p || hc <= 0) return;
     var hd = rosterInfo(p).hidden || { count: 0, fused: false };
-    if (hd.fused) { logSys('<span class="text-amber-300">這一組近衛已經融合成禁衛軍了。</span>'); return; }
-    if ((hd.count || 0) >= hc) { logSys('<span class="text-amber-300">禁衛長只肯再借你 ' + hc + ' 名近衛。</span>'); return; }
-    if ((p.gold || 0) < CASTLE_GUARD_COST) { red('金幣不足，招募 1 名聖十字近衛需要 ' + CASTLE_GUARD_COST.toLocaleString() + ' 金幣。'); return; }
+    if (hd.fused) { logSys('<span class="text-amber-300">\u9019\u4e00\u7d44\u8fd1\u885b\u5df2\u7d93\u878d\u5408\u6210\u7981\u885b\u8ecd\u4e86\u3002</span>'); return; }
+    if ((hd.count || 0) >= hc) { logSys('<span class="text-amber-300">\u7981\u885b\u9577\u53ea\u80af\u518d\u501f\u4f60 ' + hc + ' \u540d\u8fd1\u885b\u3002</span>'); return; }
+    if ((p.gold || 0) < CASTLE_GUARD_COST) { red('\u91d1\u5e63\u4e0d\u8db3\uff0c\u62db\u52df 1 \u540d\u8056\u5341\u5b57\u8fd1\u885b\u9700\u8981 ' + CASTLE_GUARD_COST.toLocaleString() + ' \u91d1\u5e63\u3002'); return; }
     var res = writeRoster(function (i) { i.hidden = { count: ((i.hidden && i.hidden.count) || 0) + 1, fused: false }; return { count: i.hidden.count }; });
     if (!res.ok) { if (res.error) red(res.error); return; }
     p.gold -= CASTLE_GUARD_COST;
-    logSys('<span class="text-emerald-300 font-bold">亞丁禁衛長看著你，點了點頭，另外派出 1 名聖十字近衛（這一組 ' + res.count + ' 名）。</span>');
+    logSys('<span class="text-emerald-300 font-bold">\u4e9e\u4e01\u7981\u885b\u9577\u770b\u8457\u4f60\uff0c\u9ede\u4e86\u9ede\u982d\uff0c\u53e6\u5916\u6d3e\u51fa 1 \u540d\u8056\u5341\u5b57\u8fd1\u885b\uff08\u9019\u4e00\u7d44 ' + res.count + ' \u540d\uff09\u3002</span>');
     refresh('aden_elite');
   };
   window.fuseHiddenGuards = function () {
     var p = P(), hc = hiddenCap(p); if (!p || hc < FUSE_N) return;
     var hd = rosterInfo(p).hidden || { count: 0 };
-    if (hd.fused) { logSys('<span class="text-amber-300">近衛早已合而為一。</span>'); return; }
+    if (hd.fused) { logSys('<span class="text-amber-300">\u8fd1\u885b\u65e9\u5df2\u5408\u800c\u70ba\u4e00\u3002</span>'); return; }
     var cost = CASTLE_GUARD_COST * Math.max(0, FUSE_N - (hd.count || 0));
-    if ((p.gold || 0) < cost) { red('金幣不足，補滿 ' + FUSE_N + ' 名近衛還需要 ' + cost.toLocaleString() + ' 金幣。'); return; }
+    if ((p.gold || 0) < cost) { red('\u91d1\u5e63\u4e0d\u8db3\uff0c\u88dc\u6eff ' + FUSE_N + ' \u540d\u8fd1\u885b\u9084\u9700\u8981 ' + cost.toLocaleString() + ' \u91d1\u5e63\u3002'); return; }
     var res = writeRoster(function (i) { i.hidden = { count: FUSE_N, fused: true }; return {}; });
     if (!res.ok) { if (res.error) red(res.error); return; }
     p.gold -= cost;
-    logSys('<span class="text-amber-300 font-bold">三名聖十字近衛舉劍立誓，身影在聖光中重疊——又一名聖十字禁衛軍誕生了。</span>');
+    logSys('<span class="text-amber-300 font-bold">\u4e09\u540d\u8056\u5341\u5b57\u8fd1\u885b\u8209\u528d\u7acb\u8a93\uff0c\u8eab\u5f71\u5728\u8056\u5149\u4e2d\u91cd\u758a\u2014\u2014\u53c8\u4e00\u540d\u8056\u5341\u5b57\u7981\u885b\u8ecd\u8a95\u751f\u4e86\u3002</span>');
     refresh('aden_elite');
   };
   window.__afkHiddenGuards = {
@@ -2843,12 +3217,12 @@
       var p = P(), hc = hiddenCap(p); if (!p || hc <= 0) return '';
       var hd = rosterInfo(p).hidden || { count: 0, fused: false }, gold = p.gold || 0, ec = hd.fused ? 0 : (hd.count || 0);
       var btn = function (ok, cls, click, text) { return '<button ' + (ok ? '' : 'disabled') + ' onclick="' + click + '" class="btn w-full py-2 text-sm font-bold ' + (ok ? cls : 'bg-slate-700 border-slate-600 text-slate-500 cursor-not-allowed') + '">' + text + '</button>'; };
-      var h = '<div class="bg-slate-800/70 border border-amber-700 rounded p-2 text-sm flex flex-col gap-1 mt-2"><div class="text-amber-200 font-bold">禁衛長的密令</div>'
-        + '<div class="text-slate-300 text-xs">「你的名聲已經傳進王都。」禁衛長另外撥給你一組聖十字近衛：最多 ' + hc + ' 名' + (hc >= FUSE_N ? '，湊滿 ' + FUSE_N + ' 名可以融合成聖十字禁衛軍' : '') + '。這一組跟其他護衛一起上場。</div>'
-        + '<div class="text-xs text-cyan-300">' + (hd.fused ? '這一組：聖十字禁衛軍 ×1' : '這一組：聖十字近衛 ×' + ec + '／' + hc) + '</div>';
-      h += btn(!hd.fused && ec < hc && gold >= CASTLE_GUARD_COST, 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600 text-emerald-100', 'hireHiddenGuard()', hd.fused ? '已融合' : ec >= hc ? '已帶滿' : '招募 1 名聖十字近衛（' + (CASTLE_GUARD_COST / 10000) + ' 萬金幣）');
-      if (hc >= FUSE_N) { var fc = Math.max(0, FUSE_N - ec) * CASTLE_GUARD_COST; h += btn(!hd.fused && gold >= fc, 'bg-amber-800 hover:bg-amber-700 border-amber-500 text-amber-100', 'fuseHiddenGuards()', hd.fused ? '已融合' : '湊滿 ' + FUSE_N + ' 名並融合成聖十字禁衛軍（' + (fc / 10000) + ' 萬金幣）'); }
-      if (hd.count || hd.fused) h += btn(true, 'bg-slate-700 border-slate-500 text-slate-200', "disbandCastleGuards('aden_hidden')", '遣散這一組');
+      var h = '<div class="bg-slate-800/70 border border-amber-700 rounded p-2 text-sm flex flex-col gap-1 mt-2"><div class="text-amber-200 font-bold">\u7981\u885b\u9577\u7684\u5bc6\u4ee4</div>'
+        + '<div class="text-slate-300 text-xs">\u300c\u4f60\u7684\u540d\u8072\u5df2\u7d93\u50b3\u9032\u738b\u90fd\u3002\u300d\u7981\u885b\u9577\u53e6\u5916\u64a5\u7d66\u4f60\u4e00\u7d44\u8056\u5341\u5b57\u8fd1\u885b\uff1a\u6700\u591a ' + hc + ' \u540d' + (hc >= FUSE_N ? '\uff0c\u6e4a\u6eff ' + FUSE_N + ' \u540d\u53ef\u4ee5\u878d\u5408\u6210\u8056\u5341\u5b57\u7981\u885b\u8ecd' : '') + '\u3002\u9019\u4e00\u7d44\u8ddf\u5176\u4ed6\u8b77\u885b\u4e00\u8d77\u4e0a\u5834\u3002</div>'
+        + '<div class="text-xs text-cyan-300">' + (hd.fused ? '\u9019\u4e00\u7d44\uff1a\u8056\u5341\u5b57\u7981\u885b\u8ecd ×1' : '\u9019\u4e00\u7d44\uff1a\u8056\u5341\u5b57\u8fd1\u885b ×' + ec + '\uff0f' + hc) + '</div>';
+      h += btn(!hd.fused && ec < hc && gold >= CASTLE_GUARD_COST, 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600 text-emerald-100', 'hireHiddenGuard()', hd.fused ? '\u5df2\u878d\u5408' : ec >= hc ? '\u5df2\u5e36\u6eff' : '\u62db\u52df 1 \u540d\u8056\u5341\u5b57\u8fd1\u885b\uff08' + (CASTLE_GUARD_COST / 10000) + ' \u842c\u91d1\u5e63\uff09');
+      if (hc >= FUSE_N) { var fc = Math.max(0, FUSE_N - ec) * CASTLE_GUARD_COST; h += btn(!hd.fused && gold >= fc, 'bg-amber-800 hover:bg-amber-700 border-amber-500 text-amber-100', 'fuseHiddenGuards()', hd.fused ? '\u5df2\u878d\u5408' : '\u6e4a\u6eff ' + FUSE_N + ' \u540d\u4e26\u878d\u5408\u6210\u8056\u5341\u5b57\u7981\u885b\u8ecd\uff08' + (fc / 10000) + ' \u842c\u91d1\u5e63\uff09'); }
+      if (hd.count || hd.fused) h += btn(true, 'bg-slate-700 border-slate-500 text-slate-200', "disbandCastleGuards('aden_hidden')", '\u9063\u6563\u9019\u4e00\u7d44');
       return h + '</div>';
     }
   };
@@ -2863,14 +3237,14 @@
     var tabs = BASE_KEYS.concat(['aden_elite']).map(function (k) {
       var sp = CASTLE_GUARD_BOOK[k], own = sp.elite ? uni : h.indexOf(k) >= 0;
       var on = k === key;
-      return '<button onclick="renderCastleGuard(document.getElementById(\'interaction-content\'),\'' + k + '\')" class="btn px-2 py-1 text-xs ' + (on ? 'bg-amber-800 border-amber-500 text-amber-100' : own ? '' : 'opacity-50') + '" title="' + (own ? '可招募' : (sp.elite ? '需統一七城' : '未持有此城')) + '">' + (sp.elite ? '✠ 近衛' : sp.label) + '</button>';
+      return '<button onclick="renderCastleGuard(document.getElementById(\'interaction-content\'),\'' + k + '\')" class="btn px-2 py-1 text-xs ' + (on ? 'bg-amber-800 border-amber-500 text-amber-100' : own ? '' : 'opacity-50') + '" title="' + (own ? '\u53ef\u62db\u52df' : (sp.elite ? '\u9700\u7d71\u4e00\u4e03\u57ce' : '\u672a\u6301\u6709\u6b64\u57ce')) + '">' + (sp.elite ? '\u2720 \u8fd1\u885b' : sp.label) + '</button>';
     }).join('');
     var info = rosterInfo(p), act = activeSquads();
     var lv = Math.max(1, (p && p.lv) || 1);
     var d = guardDerive({ form: spec.form, lv: lv });
     var line = function (sp, dd) {
-      return 'Lv.' + lv + '　HP ' + hpOf(sp, lv).toLocaleString() + '　攻 1D' + dd.dice + '+' + dd.flat + '／' + (dd.aspd / 10) + 's　AC ' + dd.ac + '　魔防 ' + dd.mr + '　減傷 ' + dd.dr
-        + (dd.eva ? '　迴避 ' + Math.round(dd.eva * 100) + '%　抗性 ' + Math.round(dd.res * 100) + '%' : '');
+      return 'Lv.' + lv + '\u3000HP ' + hpOf(sp, lv).toLocaleString() + '\u3000\u653b 1D' + dd.dice + '+' + dd.flat + '\uff0f' + (dd.aspd / 10) + 's\u3000AC ' + dd.ac + '\u3000\u9b54\u9632 ' + dd.mr + '\u3000\u6e1b\u50b7 ' + dd.dr
+        + (dd.eva ? '\u3000\u8ff4\u907f ' + Math.round(dd.eva * 100) + '%\u3000\u6297\u6027 ' + Math.round(dd.res * 100) + '%' : '');
     };
     var html = '<div class="flex flex-col gap-2 p-1">'
       + '<div class="flex flex-wrap gap-1">' + tabs + '</div>'
@@ -2878,34 +3252,34 @@
       + '<div class="text-slate-300 text-xs">' + line(spec, d) + '</div>';
     if (spec.elite) {
       var f = CASTLE_GUARD_BOOK.aden_fused, fd = guardDerive({ form: f.form, lv: lv });
-      html += '<div class="text-amber-200 text-xs">聖十字禁衛軍：' + line(f, fd) + '</div>'
-        + '<div class="text-slate-400 text-xs">需持有七座城。一名聖十字近衛＝七座城各一名守衛合併成一隻，上限 ' + FUSE_N + ' 名；或 ' + FUSE_N + ' 名融合成 1 名「聖十字禁衛軍」（只有 1 名）：HP、傷害、減傷、抗性、AC、魔防、迴避 ×3（上限：魔防 1000、AC −200、迴避 80%、抗性 90%）。'
-        + '<b class="text-amber-200">只有禁衛軍有「聖十字之盾」</b>：你受到的傷害改由禁衛軍承擔，承受的量 ×2（本來 50 → 禁衛軍扣 100）；禁衛軍倒下時多出來的部分才算你的。帶近衛或禁衛軍時不能同時帶其他城堡護衛（招募會取代目前的部隊）。</div>';
+      html += '<div class="text-amber-200 text-xs">\u8056\u5341\u5b57\u7981\u885b\u8ecd\uff1a' + line(f, fd) + '</div>'
+        + '<div class="text-slate-400 text-xs">\u9700\u6301\u6709\u4e03\u5ea7\u57ce\u3002\u4e00\u540d\u8056\u5341\u5b57\u8fd1\u885b\uff1d\u4e03\u5ea7\u57ce\u5404\u4e00\u540d\u5b88\u885b\u5408\u4f75\u6210\u4e00\u96bb\uff0c\u4e0a\u9650 ' + FUSE_N + ' \u540d\uff1b\u6216 ' + FUSE_N + ' \u540d\u878d\u5408\u6210 1 \u540d\u300c\u8056\u5341\u5b57\u7981\u885b\u8ecd\u300d\uff08\u53ea\u6709 1 \u540d\uff09\uff1aHP\u3001\u50b7\u5bb3\u3001\u6e1b\u50b7\u3001\u6297\u6027\u3001AC\u3001\u9b54\u9632\u3001\u8ff4\u907f ×3\uff08\u4e0a\u9650\uff1a\u9b54\u9632 1000\u3001AC \u2212200\u3001\u8ff4\u907f 80%\u3001\u6297\u6027 90%\uff09\u3002'
+        + '<b class="text-amber-200">\u53ea\u6709\u7981\u885b\u8ecd\u6709\u300c\u8056\u5341\u5b57\u4e4b\u76fe\u300d</b>\uff1a\u4f60\u53d7\u5230\u7684\u50b7\u5bb3\u6539\u7531\u7981\u885b\u8ecd\u627f\u64d4\uff0c\u627f\u53d7\u7684\u91cf ×2\uff08\u672c\u4f86 50 \u2192 \u7981\u885b\u8ecd\u6263 100\uff09\uff1b\u7981\u885b\u8ecd\u5012\u4e0b\u6642\u591a\u51fa\u4f86\u7684\u90e8\u5206\u624d\u7b97\u4f60\u7684\u3002\u5e36\u8fd1\u885b\u6216\u7981\u885b\u8ecd\u6642\u4e0d\u80fd\u540c\u6642\u5e36\u5176\u4ed6\u57ce\u5821\u8b77\u885b\uff08\u62db\u52df\u6703\u53d6\u4ee3\u76ee\u524d\u7684\u90e8\u968a\uff09\u3002</div>';
     } else {
-      html += '<div class="text-slate-400 text-xs">持有幾座城就能混帶幾種城堡護衛（最多 ' + MAX_TYPES + ' 種）；全部合計可攜帶＝盟主魅力 ÷ 15（沒有血盟時看你自己的魅力；最多 ' + CASTLE_GUARD_MAX + ' 名·目前 ' + castleGuardCapacity() + ' 名）；每名 ' + (CASTLE_GUARD_COST / 10000) + ' 萬金幣。死亡 30 秒自動歸隊（不耗卷軸）。</div>';
+      html += '<div class="text-slate-400 text-xs">\u6301\u6709\u5e7e\u5ea7\u57ce\u5c31\u80fd\u6df7\u5e36\u5e7e\u7a2e\u57ce\u5821\u8b77\u885b\uff08\u6700\u591a ' + MAX_TYPES + ' \u7a2e\uff09\uff1b\u5168\u90e8\u5408\u8a08\u53ef\u651c\u5e36\uff1d\u76df\u4e3b\u9b45\u529b ÷ 15\uff08\u6c92\u6709\u8840\u76df\u6642\u770b\u4f60\u81ea\u5df1\u7684\u9b45\u529b\uff1b\u6700\u591a ' + CASTLE_GUARD_MAX + ' \u540d·\u76ee\u524d ' + castleGuardCapacity() + ' \u540d\uff09\uff1b\u6bcf\u540d ' + (CASTLE_GUARD_COST / 10000) + ' \u842c\u91d1\u5e63\u3002\u6b7b\u4ea1 30 \u79d2\u81ea\u52d5\u6b78\u968a\uff08\u4e0d\u8017\u5377\u8ef8\uff09\u3002</div>';
     }
-    if (act.length) html += '<div class="bg-slate-800/70 border border-cyan-700 rounded p-2 text-sm flex flex-col gap-1"><div class="flex items-center justify-between gap-2"><span class="text-cyan-300 font-bold">目前上場（' + act.filter(function (x) { return !x.spec.elite; }).length + '／' + MAX_TYPES + ' 種）</span>'
-      + '<button onclick="disbandCastleGuards(\'*\')" class="btn px-3 py-1 text-xs bg-red-900 hover:bg-red-800 border-red-600 text-red-200 font-bold">遣散全部</button></div>'
-      + act.map(function (x) { return '<div class="flex items-center justify-between gap-2 text-xs"><span>' + x.spec.form + ' ×' + x.count + '（' + x.spec.label + '）</span><button onclick="disbandCastleGuards(\'' + x.key + '\')" class="btn px-2 py-0.5 text-xs bg-slate-700 border-slate-500">遣散</button></div>'; }).join('') + '</div>';
+    if (act.length) html += '<div class="bg-slate-800/70 border border-cyan-700 rounded p-2 text-sm flex flex-col gap-1"><div class="flex items-center justify-between gap-2"><span class="text-cyan-300 font-bold">\u76ee\u524d\u4e0a\u5834\uff08' + act.filter(function (x) { return !x.spec.elite; }).length + '\uff0f' + MAX_TYPES + ' \u7a2e\uff09</span>'
+      + '<button onclick="disbandCastleGuards(\'*\')" class="btn px-3 py-1 text-xs bg-red-900 hover:bg-red-800 border-red-600 text-red-200 font-bold">\u9063\u6563\u5168\u90e8</button></div>'
+      + act.map(function (x) { return '<div class="flex items-center justify-between gap-2 text-xs"><span>' + x.spec.form + ' ×' + x.count + '\uff08' + x.spec.label + '\uff09</span><button onclick="disbandCastleGuards(\'' + x.key + '\')" class="btn px-2 py-0.5 text-xs bg-slate-700 border-slate-500">\u9063\u6563</button></div>'; }).join('') + '</div>';
     var ok = spec.elite ? uni : h.indexOf(key) >= 0;
     if (!ok) {
-      html += '<div class="bg-slate-800/70 border border-slate-600 rounded p-3 text-sm text-amber-300">' + (spec.elite ? '統一七座城堡後，亞丁禁衛長才會交出聖十字近衛的指揮權（目前 ' + h.length + '/7）。' : '血盟持有【' + spec.label + '城】時才能招募此部隊。') + '</div>';
+      html += '<div class="bg-slate-800/70 border border-slate-600 rounded p-3 text-sm text-amber-300">' + (spec.elite ? '\u7d71\u4e00\u4e03\u5ea7\u57ce\u5821\u5f8c\uff0c\u4e9e\u4e01\u7981\u885b\u9577\u624d\u6703\u4ea4\u51fa\u8056\u5341\u5b57\u8fd1\u885b\u7684\u6307\u63ee\u6b0a\uff08\u76ee\u524d ' + h.length + '/7\uff09\u3002' : '\u8840\u76df\u6301\u6709\u3010' + spec.label + '\u57ce\u3011\u6642\u624d\u80fd\u62db\u52df\u6b64\u90e8\u968a\u3002') + '</div>';
     } else {
       var gold = (p && p.gold) || 0;
       var btn = function (on, cls, click, text) { return '<button ' + (on ? '' : 'disabled') + ' onclick="' + click + '" class="btn w-full py-2 text-sm font-bold ' + (on ? cls : 'bg-slate-700 border-slate-600 text-slate-500 cursor-not-allowed') + '">' + text + '</button>'; };
       if (spec.elite) {
         var e = info.elite || { count: 0, fused: false }, ec = e.fused ? 0 : (e.count || 0);
-        if (!info.elite && squadsOf(info).length) html += '<div class="text-amber-300 text-xs">招募聖十字近衛會取代目前的城堡護衛。</div>';
-        html += btn(!e.fused && ec < FUSE_N && gold >= CASTLE_GUARD_COST, 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600 text-emerald-100', "hireCastleGuard('aden_elite',1)", e.fused ? '已融合成禁衛軍' : ec >= FUSE_N ? '近衛已滿（' + FUSE_N + '）' : '招募 1 名聖十字近衛（' + (CASTLE_GUARD_COST / 10000) + ' 萬金幣；目前 ' + ec + '／' + FUSE_N + '）');
+        if (!info.elite && squadsOf(info).length) html += '<div class="text-amber-300 text-xs">\u62db\u52df\u8056\u5341\u5b57\u8fd1\u885b\u6703\u53d6\u4ee3\u76ee\u524d\u7684\u57ce\u5821\u8b77\u885b\u3002</div>';
+        html += btn(!e.fused && ec < FUSE_N && gold >= CASTLE_GUARD_COST, 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600 text-emerald-100', "hireCastleGuard('aden_elite',1)", e.fused ? '\u5df2\u878d\u5408\u6210\u7981\u885b\u8ecd' : ec >= FUSE_N ? '\u8fd1\u885b\u5df2\u6eff\uff08' + FUSE_N + '\uff09' : '\u62db\u52df 1 \u540d\u8056\u5341\u5b57\u8fd1\u885b\uff08' + (CASTLE_GUARD_COST / 10000) + ' \u842c\u91d1\u5e63\uff1b\u76ee\u524d ' + ec + '\uff0f' + FUSE_N + '\uff09');
         var fc = Math.max(0, FUSE_N - ec) * CASTLE_GUARD_COST;
-        html += btn(!e.fused && gold >= fc, 'bg-amber-800 hover:bg-amber-700 border-amber-500 text-amber-100', 'fuseAdenGuards()', e.fused ? '已融合' : '湊滿 ' + FUSE_N + ' 名並融合成聖十字禁衛軍（' + (fc / 10000) + ' 萬金幣）');
+        html += btn(!e.fused && gold >= fc, 'bg-amber-800 hover:bg-amber-700 border-amber-500 text-amber-100', 'fuseAdenGuards()', e.fused ? '\u5df2\u878d\u5408' : '\u6e4a\u6eff ' + FUSE_N + ' \u540d\u4e26\u878d\u5408\u6210\u8056\u5341\u5b57\u7981\u885b\u8ecd\uff08' + (fc / 10000) + ' \u842c\u91d1\u5e63\uff09');
       } else {
         var cap = castleGuardCapacity(), eliteOn = !!(info.elite && uni);
         var tot = eliteOn ? 0 : squadsOf(info).filter(function (x) { return h.indexOf(x.key) >= 0; }).reduce(function (t, x) { return t + x.count; }, 0);
         var types = squadsOf(info).filter(function (x) { return h.indexOf(x.key) >= 0; }).length, full = !eliteOn && !info.squads[key] && types >= MAX_TYPES;
         var dis = cap <= 0 || tot >= cap || gold < CASTLE_GUARD_COST || full;
-        if (eliteOn) html += '<div class="text-amber-300 text-xs">招募城堡護衛會取代目前的聖十字近衛／禁衛軍。</div>';
-        var lab = cap <= 0 ? '盟主魅力不足' : full ? '已帶滿 ' + MAX_TYPES + ' 種護衛' : tot >= cap ? '已達上限（全部合計 ' + cap + ' 名）' : gold < CASTLE_GUARD_COST ? '金幣不足' : '招募 1 名' + spec.form + '（' + (CASTLE_GUARD_COST / 10000) + ' 萬金幣；目前合計 ' + tot + '／' + cap + '）';
+        if (eliteOn) html += '<div class="text-amber-300 text-xs">\u62db\u52df\u57ce\u5821\u8b77\u885b\u6703\u53d6\u4ee3\u76ee\u524d\u7684\u8056\u5341\u5b57\u8fd1\u885b\uff0f\u7981\u885b\u8ecd\u3002</div>';
+        var lab = cap <= 0 ? '\u76df\u4e3b\u9b45\u529b\u4e0d\u8db3' : full ? '\u5df2\u5e36\u6eff ' + MAX_TYPES + ' \u7a2e\u8b77\u885b' : tot >= cap ? '\u5df2\u9054\u4e0a\u9650\uff08\u5168\u90e8\u5408\u8a08 ' + cap + ' \u540d\uff09' : gold < CASTLE_GUARD_COST ? '\u91d1\u5e63\u4e0d\u8db3' : '\u62db\u52df 1 \u540d' + spec.form + '\uff08' + (CASTLE_GUARD_COST / 10000) + ' \u842c\u91d1\u5e63\uff1b\u76ee\u524d\u5408\u8a08 ' + tot + '\uff0f' + cap + '\uff09';
         html += btn(!dis, 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600 text-emerald-100', "hireCastleGuard('" + key + "',1)", lab);
       }
     }
@@ -2919,7 +3293,7 @@
     Object.keys(NPC).forEach(function (id) {
       var k = NPC[id], sp = CASTLE_GUARD_BOOK[k], town = DB.towns['town_' + k + '_castle'];
       if (!town || town.npcs.some(function (n) { return n.id === id; })) return;
-      town.npcs.splice(2, 0, { id: id, n: sp.captain, title: '城堡護衛', type: 'castleguard', d: sp.d + (k === 'aden' ? '統一七城之後，他也替你召集聖十字近衛。' : '') });
+      town.npcs.splice(2, 0, { id: id, n: sp.captain, title: '\u57ce\u5821\u8b77\u885b', type: 'castleguard', d: sp.d + (k === 'aden' ? '\u7d71\u4e00\u4e03\u57ce\u4e4b\u5f8c\uff0c\u4ed6\u4e5f\u66ff\u4f60\u53ec\u96c6\u8056\u5341\u5b57\u8fd1\u885b\u3002' : '') });
     });
   } catch (e) {}
   if (typeof window.interactNPC === 'function') {
@@ -2946,8 +3320,8 @@
   var healTargets = function () {
     var p = P(), out = [];
     if (!p || p.dead) return out;
-    out.push({ o: p, get: function () { return p.hp; }, set: function (v) { p.hp = v; }, max: p.mhp, n: '你' });
-    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push({ o: a, get: function () { return a.curHp; }, set: function (v) { a.curHp = v; }, max: a.mhp, n: a._allyName || a.name || '傭兵' }); });
+    out.push({ o: p, get: function () { return p.hp; }, set: function (v) { p.hp = v; }, max: p.mhp, n: '\u4f60' });
+    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push({ o: a, get: function () { return a.curHp; }, set: function (v) { a.curHp = v; }, max: a.mhp, n: a._allyName || a.name || '\u50ad\u5175' }); });
     (p.guardsV2 || []).forEach(function (g) { if (g && !g._downed && (g.hp || 0) > 0) out.push({ o: g, get: function () { return g.hp; }, set: function (v) { g.hp = v; }, max: g.mhp, n: g.form }); });
     return out.filter(function (t) { return t.max > 0; });
   };
@@ -2958,7 +3332,7 @@
     if (typeof _petInWild === 'function' && !_petInWild()) return;
     (p.guardsV2 || []).forEach(function (g) {
       if (!g || g._downed || !((g.hp || 0) > 0) || shaken(g)) return;
-      var kind = g.form === '毒蛇之牙' ? 'heine' : (g.form === '聖十字禁衛軍' ? 'fused' : null);
+      var kind = g.form === '\u6bd2\u86c7\u4e4b\u7259' ? 'heine' : (g.form === '\u8056\u5341\u5b57\u7981\u885b\u8ecd' ? 'fused' : null);
       if (!kind) return;
       g._healCd = (g._healCd == null ? 20 : g._healCd) - 1;
       if (g._healCd > 0) return;
@@ -2970,11 +3344,11 @@
         if (!low) return;
         got = healOne(low, Math.max(low.max * HEAL.heine.pct, (g.lv || 1) * 10)); who = low.n;
       } else {
-        ts.forEach(function (t) { got += healOne(t, t.max * HEAL.fused.pct); }); who = '全隊';
+        ts.forEach(function (t) { got += healOne(t, t.max * HEAL.fused.pct); }); who = '\u5168\u968a';
       }
       if (got > 0 && Date.now() - lastHealLog > 4000) {
         lastHealLog = Date.now();
-        try { logCombat('<span class="text-cyan-300">' + g.form + '</span> ' + (kind === 'heine' ? '施放治癒術，' + who + '恢復了 ' + Math.round(got) + ' 點 HP。' : '舉起聖十字，聖光灑落，全隊共恢復 ' + Math.round(got) + ' 點 HP。'), 'heal', 'summon'); } catch (e) {}
+        try { logCombat('<span class="text-cyan-300">' + g.form + '</span> ' + (kind === 'heine' ? '\u65bd\u653e\u6cbb\u7652\u8853\uff0c' + who + '\u6062\u5fa9\u4e86 ' + Math.round(got) + ' \u9ede HP\u3002' : '\u8209\u8d77\u8056\u5341\u5b57\uff0c\u8056\u5149\u7051\u843d\uff0c\u5168\u968a\u5171\u6062\u5fa9 ' + Math.round(got) + ' \u9ede HP\u3002'), 'heal', 'summon'); } catch (e) {}
       }
     });
   };
@@ -2987,7 +3361,7 @@
   if (typeof window.guardAttackOnce === 'function') { var oGAO = window.guardAttackOnce; window.guardAttackOnce = function (s) { if (shaken(s)) return; return oGAO.apply(this, arguments); }; }
   window.__afkCastleGuards = { activeSquads: activeSquads, rosterInfo: rosterInfo, coverGuard: function () { return coverGuard(); }, coverSettle: function (h0) { return coverSettle(h0); }, DRAIN_THROUGH: DRAIN_THROUGH, held: held, unified: unified, specOfRoster: specOfRoster, eliteDerive: eliteDerive, followOf: followOf, CAP: CAP };
   try { castleGuardSync(true); } catch (e) {}
-  console.log('[AFK-castle-guards] 已啟用：七城護衛、聖十字近衛與融合');
+  console.log('[AFK-castle-guards] \u5df2\u555f\u7528\uff1a\u4e03\u57ce\u8b77\u885b\u3001\u8056\u5341\u5b57\u8fd1\u885b\u8207\u878d\u5408');
 })();
 
 }catch(e){try{console.error("[pack] afk-castle-guards.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -3000,8 +3374,8 @@
   var HINT_ID = 'afk-bm-hint';
 
   if (window.AFK_TOGGLES) AFK_TOGGLES.register({
-    id: 'bmprice', name: '黑市收購價提示', group: '遊戲介面', def: true,
-    desc: '潘朵拉收購欄顯示成交價區間與命中機率；小百科／掉落查詢的物品也標成交價'
+    id: 'bmprice', name: '\u9ed1\u5e02\u6536\u8cfc\u50f9\u63d0\u793a', group: '\u904a\u6232\u4ecb\u9762', def: true,
+    desc: '\u6f58\u6735\u62c9\u6536\u8cfc\u6b04\u986f\u793a\u6210\u4ea4\u50f9\u5340\u9593\u8207\u547d\u4e2d\u6a5f\u7387\uff1b\u5c0f\u767e\u79d1\uff0f\u6389\u843d\u67e5\u8a62\u7684\u7269\u54c1\u4e5f\u6a19\u6210\u4ea4\u50f9'
   });
 
   function enabled() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('bmprice'); }
@@ -3012,7 +3386,7 @@
   var ROTATE_FROM_CORE = false;
   var ROTATE_MIN = (function () {
     try {
-      var m = String(window.pandoraRenderMarket).match(/每\s*(\d+)\s*分鐘輪換/);
+      var m = String(window.pandoraRenderMarket).match(/\u6bcf\s*(\d+)\s*\u5206\u9418\u8f2a\u63db/);
       if (m) { ROTATE_FROM_CORE = true; return Number(m[1]); }
     } catch (e) {}
     return 10;
@@ -3066,14 +3440,14 @@
 
   function fmtPct(p) {
     var v = p * 100;
-    if (v > 0 && v < 0.1) return '不到 0.1%';
+    if (v > 0 && v < 0.1) return '\u4e0d\u5230 0.1%';
     return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%';
   }
   function fmtWait(p) {
     var mins = Math.round(ROTATE_MIN / p);
-    if (mins >= 1440) return '約 ' + Math.round(mins / 1440) + ' 天';
-    if (mins >= 60) return '約 ' + Math.round(mins / 60) + ' 小時';
-    return '約 ' + mins + ' 分鐘';
+    if (mins >= 1440) return '\u7d04 ' + Math.round(mins / 1440) + ' \u5929';
+    if (mins >= 60) return '\u7d04 ' + Math.round(mins / 60) + ' \u5c0f\u6642';
+    return '\u7d04 ' + mins + ' \u5206\u9418';
   }
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -3089,26 +3463,26 @@
     if (!hit) return '';   
     if (!hit.ok) {
       return hit.d.relic
-        ? '<span class="afk-bm-no">遺物不能指定收購，只會隨機上架</span>'
-        : '<span class="afk-bm-no">這件不能指定收購</span>';
+        ? '<span class="afk-bm-no">\u907a\u7269\u4e0d\u80fd\u6307\u5b9a\u6536\u8cfc\uff0c\u53ea\u6703\u96a8\u6a5f\u4e0a\u67b6</span>'
+        : '<span class="afk-bm-no">\u9019\u4ef6\u4e0d\u80fd\u6307\u5b9a\u6536\u8cfc</span>';
     }
     var r = rangeOf(hit.id);
     if (!r) return '';
     
     var seg = function (html, cls) { return '<span class="afk-bm-seg' + (cls ? ' ' + cls : '') + '">' + html + '</span>'; };
-    var out = seg('黑市成交價 <b>' + r.min.toLocaleString() + ' ~ ' + r.max.toLocaleString() + '</b> 金幣');
+    var out = seg('\u9ed1\u5e02\u6210\u4ea4\u50f9 <b>' + r.min.toLocaleString() + ' ~ ' + r.max.toLocaleString() + '</b> \u91d1\u5e63');
 
     var priceEl = document.getElementById('pandora-buy-price');
-    var offer = Number(String((priceEl && priceEl.value) || '').replace(/[,\s，]/g, ''));
+    var offer = Number(String((priceEl && priceEl.value) || '').replace(/[,\s\uff0c]/g, ''));
     if (!Number.isSafeInteger(offer) || offer <= 0) return out;
 
     var p = hitChance(r, offer);
-    if (offer >= r.max) out += seg('下次輪換必定上架' + (offer > r.max ? '，多出的是白付的' : ''));
-    else if (offer < r.min) out += seg('出價低於下限，永遠不會上架');
-    else out += seg('你出的價 ' + fmtPct(p) + ' 命中，平均等 ' + fmtWait(p));
+    if (offer >= r.max) out += seg('\u4e0b\u6b21\u8f2a\u63db\u5fc5\u5b9a\u4e0a\u67b6' + (offer > r.max ? '\uff0c\u591a\u51fa\u7684\u662f\u767d\u4ed8\u7684' : ''));
+    else if (offer < r.min) out += seg('\u51fa\u50f9\u4f4e\u65bc\u4e0b\u9650\uff0c\u6c38\u9060\u4e0d\u6703\u4e0a\u67b6');
+    else out += seg('\u4f60\u51fa\u7684\u50f9 ' + fmtPct(p) + ' \u547d\u4e2d\uff0c\u5e73\u5747\u7b49 ' + fmtWait(p));
 
     var gold = (typeof player !== 'undefined' && player) ? (player.gold || 0) : 0;
-    if (offer > gold) out += seg('金幣不夠，命中了也買不起', 'afk-bm-warn');
+    if (offer > gold) out += seg('\u91d1\u5e63\u4e0d\u5920\uff0c\u547d\u4e2d\u4e86\u4e5f\u8cb7\u4e0d\u8d77', 'afk-bm-warn');
     return out;
   }
 
@@ -3206,9 +3580,9 @@
 
   var okPanel = wrap('pandoraRenderMarket', function () { bindInputs(); update(); })
     && wrap('pandoraChooseBuyItem', update);   
-  if (!okPanel) console.warn('[AFK-bmprice] 找不到潘朵拉黑市面板函式，收購欄提示停用（小百科／掉落查詢的標價照常）。');
+  if (!okPanel) console.warn('[AFK-bmprice] \u627e\u4e0d\u5230\u6f58\u6735\u62c9\u9ed1\u5e02\u9762\u677f\u51fd\u5f0f\uff0c\u6536\u8cfc\u6b04\u63d0\u793a\u505c\u7528\uff08\u5c0f\u767e\u79d1\uff0f\u6389\u843d\u67e5\u8a62\u7684\u6a19\u50f9\u7167\u5e38\uff09\u3002');
   if (typeof pandoraBuyOrderPriceProfile !== 'function' || typeof pandoraBuyOrderAllowed !== 'function') {
-    console.warn('[AFK-bmprice] 找不到核心收購價函式，成交價全面停用（遊戲照常運作）。');
+    console.warn('[AFK-bmprice] \u627e\u4e0d\u5230\u6838\u5fc3\u6536\u8cfc\u50f9\u51fd\u5f0f\uff0c\u6210\u4ea4\u50f9\u5168\u9762\u505c\u7528\uff08\u904a\u6232\u7167\u5e38\u904b\u4f5c\uff09\u3002');
   }
   console.log('[AFK-bmprice] hooks OK');
 })();
@@ -3222,7 +3596,7 @@
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('bossavoid')) return;   
 
   if (typeof window.autoActions !== 'function' || typeof DB === 'undefined' || !DB.maps || !DB.mobs) {
-    try { console.warn('[AFK-bossavoid] 缺核心 autoActions / DB，只迴避指定頭目停用。'); } catch (e) {}
+    try { console.warn('[AFK-bossavoid] \u7f3a\u6838\u5fc3 autoActions / DB\uff0c\u53ea\u8ff4\u907f\u6307\u5b9a\u982d\u76ee\u505c\u7528\u3002'); } catch (e) {}
     return;
   }
 
@@ -3358,7 +3732,7 @@
     var box = document.getElementById('m-bav-list');
     if (!box) return;
     var list = bossesOf(_panelMap);
-    if (!list.length) { box.innerHTML = '<div class="m-bav-empty">這張地圖沒有頭目。</div>'; return; }
+    if (!list.length) { box.innerHTML = '<div class="m-bav-empty">\u9019\u5f35\u5730\u5716\u6c92\u6709\u982d\u76ee\u3002</div>'; return; }
     var pick = {};
     AFK_BOSSAVOID.picked(_panelMap).forEach(function (id) { pick[id] = 1; });
     var html = '';
@@ -3389,9 +3763,9 @@
     wrap.id = 'm-bav-modal';
     wrap.innerHTML =
       '<div class="m-bav-box">'
-      + '<div class="m-bav-head"><span id="m-bav-title">迴避哪些頭目</span><button type="button" id="m-bav-x">✕</button></div>'
+      + '<div class="m-bav-head"><span id="m-bav-title">\u8ff4\u907f\u54ea\u4e9b\u982d\u76ee</span><button type="button" id="m-bav-x">\u2715</button></div>'
       + '<div id="m-bav-list"></div>'
-      + '<div class="m-bav-foot"><button type="button" class="m-bav-btn" id="m-bav-clear">全部迴避</button></div>'
+      + '<div class="m-bav-foot"><button type="button" class="m-bav-btn" id="m-bav-clear">\u5168\u90e8\u8ff4\u907f</button></div>'
       + '</div>';
     document.body.appendChild(wrap);
     wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
@@ -3410,7 +3784,7 @@
     _panelMap = curMap();
     var t = document.getElementById('m-bav-title');
     var lab = mapLabel(_panelMap);
-    if (t) t.textContent = '迴避哪些頭目' + (lab ? ' · ' + lab : '');
+    if (t) t.textContent = '\u8ff4\u907f\u54ea\u4e9b\u982d\u76ee' + (lab ? ' · ' + lab : '');
     renderRows();
     document.getElementById('m-bav-modal').style.display = 'flex';
     layer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(doClose) : null;   
@@ -3430,10 +3804,10 @@
     var map = curMap();
     var ids = AFK_BOSSAVOID.picked(map);
     var txt;
-    if (!bossesOf(map).length) txt = '迴避對象：這張圖沒有頭目';
-    else if (!ids.length) txt = '迴避對象：全部';
-    else if (ids.length === 1 && DB.mobs[ids[0]]) txt = '迴避對象：' + DB.mobs[ids[0]].n;
-    else txt = '迴避對象：' + ids.length + ' 隻';
+    if (!bossesOf(map).length) txt = '\u8ff4\u907f\u5c0d\u8c61\uff1a\u9019\u5f35\u5716\u6c92\u6709\u982d\u76ee';
+    else if (!ids.length) txt = '\u8ff4\u907f\u5c0d\u8c61\uff1a\u5168\u90e8';
+    else if (ids.length === 1 && DB.mobs[ids[0]]) txt = '\u8ff4\u907f\u5c0d\u8c61\uff1a' + DB.mobs[ids[0]].n;
+    else txt = '\u8ff4\u907f\u5c0d\u8c61\uff1a' + ids.length + ' \u96bb';
     if (b.textContent !== txt) b.textContent = txt;
   }
 
@@ -3473,7 +3847,7 @@
       '.m-bav-row.on{background:#3b2a08;}',
       '.m-bav-cb{flex:none;width:17px;height:17px;border:1px solid #64748b;border-radius:4px;background:#0f172a;position:relative;}',
       '.m-bav-row.on .m-bav-cb{background:#b45309;border-color:#d97706;}',
-      '.m-bav-row.on .m-bav-cb::after{content:"✓";position:absolute;left:2px;top:-2px;font-size:14px;color:#fff;font-weight:bold;}',
+      '.m-bav-row.on .m-bav-cb::after{content:"\u2713";position:absolute;left:2px;top:-2px;font-size:14px;color:#fff;font-weight:bold;}',
       '.m-bav-nm{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
       '.m-bav-lv{color:#64748b;font-size:11px;margin-left:6px;}',
       '.m-bav-empty{padding:26px 14px;text-align:center;color:#64748b;font-size:13px;}',
@@ -3490,7 +3864,7 @@
     injectEntry();
     
     setInterval(function () { if (document.hidden) return; if (!injectEntry()) return; syncButton(); }, 1500);   
-    try { console.log('[AFK-bossavoid] hooks OK — 只迴避指定頭目已啟用。'); } catch (e) {}
+    try { console.log('[AFK-bossavoid] hooks OK \u2014 \u53ea\u8ff4\u907f\u6307\u5b9a\u982d\u76ee\u5df2\u555f\u7528\u3002'); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -3505,7 +3879,7 @@
     'use strict';
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('bossring')) return;   
     if (typeof useItem !== 'function' || typeof hasTeleportRing !== 'function') {
-        try { console.warn('[AFK-bossring] 缺核心 useItem / hasTeleportRing，自動找 BOSS 停用。'); } catch (e) {}
+        try { console.warn('[AFK-bossring] \u7f3a\u6838\u5fc3 useItem / hasTeleportRing\uff0c\u81ea\u52d5\u627e BOSS \u505c\u7528\u3002'); } catch (e) {}
         return;
     }
 
@@ -3566,7 +3940,7 @@
         }
         var lbl = document.createElement('label');
         lbl.className = 'cursor-pointer flex items-center gap-2';
-        lbl.innerHTML = '<input type="checkbox" id="set-teleport-boss" class="w-4 h-4"><span class="text-rose-300">傳戒自動找BOSS</span><span class="text-xs text-slate-500">離線不套用</span>';
+        lbl.innerHTML = '<input type="checkbox" id="set-teleport-boss" class="w-4 h-4"><span class="text-rose-300">\u50b3\u6212\u81ea\u52d5\u627eBOSS</span><span class="text-xs text-slate-500">\u96e2\u7dda\u4e0d\u5957\u7528</span>';
         var barrier = document.getElementById('set-auto-buy-magicbarrier');
         var abBox = barrier && barrier.closest('#afk-autobuy-box');
         if (abBox) {
@@ -3693,7 +4067,7 @@
     }
     setInterval(tick, 1000);
 
-    try { console.log('[AFK-bossring] hooks OK — 傳送控制戒指自動找 BOSS 已啟用。'); } catch (e) {}
+    try { console.log('[AFK-bossring] hooks OK \u2014 \u50b3\u9001\u63a7\u5236\u6212\u6307\u81ea\u52d5\u627e BOSS \u5df2\u555f\u7528\u3002'); } catch (e) {}
 })();
 
 }catch(e){try{console.error("[pack] afk-bossring.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

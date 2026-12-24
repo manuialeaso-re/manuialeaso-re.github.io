@@ -431,7 +431,7 @@
     try {
       if (m && m._dead && !m._afkDreamPaid) {
         m._afkDreamPaid = true;
-        if (m.n === (window.__afkAntFinal || '被侵蝕的瘋狂安塔瑞斯') && !(typeof window.__afkDimRiftOn === 'function' && window.__afkDimRiftOn())) gainItem('afk_contempt_earth', 1);
+        if (m.n === (window.__afkAntFinal || '被侵蝕的瘋狂安塔瑞斯')) gainItem('afk_contempt_earth', 1);
         
         if (CORRUPT_MAPS.indexOf(mapState.current) >= 0 && m._sherineMad && Math.random() < (dream ? 0.01 : 0.0001)) {
           var keepInfo = (typeof _lootMobInfo !== 'undefined') ? _lootMobInfo : null;
@@ -443,13 +443,10 @@
           try { _lootMobInfo = { n: m.n, lv: m.lv, boss: !!m.boss }; } catch (e) {}
           try {
             
-            var inRift = typeof window.__afkDimRiftOn === 'function' && window.__afkDimRiftOn();
-            if (!inRift) {
             if (m.boss) { gainItem('afk_dream_crystal', 3); gainItem('afk_hell_essence', 1); }
             else if (Math.random() < 0.10) gainItem('afk_dream_crystal', 1);
             if (m.boss && (m.lv || 0) >= 80) gainItem(CONTEMPT[Math.floor(Math.random() * 4)], 1);
-            if (!m.boss && Math.random() < 0.01) gainItem('afk_contempt_shard', 1);
-            }   
+            if (!m.boss && Math.random() < 0.01) gainItem('afk_contempt_shard', 1);   
             if (window.__afkCardPlus && window.__afkCardPlus.platFull()) {   
               if (Math.random() < 0.0005) gainItem(['afk_asc_stone_wpn', 'afk_asc_stone_arm', 'afk_asc_stone_acc'][Math.floor(Math.random() * 3)], 1);
               if (Math.random() < 0.001) gainItem('afk_asc_shard', 1);
@@ -494,7 +491,7 @@
           '<div id="afk-dream-card" class="bg-slate-950/80 border ' + (on ? 'border-fuchsia-500' : 'border-slate-700') + ' rounded p-3 text-sm leading-relaxed">'
           + '<div class="font-bold mb-1 ' + (on ? 'text-fuchsia-300' : 'text-fuchsia-200') + '">🌙 席琳夢域鏡：目前 ' + (on ? '<span class="text-fuchsia-300">開啟</span>' : '<span class="text-slate-400">關閉</span>') + '</div>'
           + '<div class="afk-lore">「再深一點……讓你的夢，也染上我的顏色。」——席琳</div><div class="text-slate-200 text-xs">全部怪物處於恩賜狀態（HP 共 ×50）、隨時狂暴、AC/魔防再提高、命中 ×3、減傷 +15、迴避率 +20%、傷害（一般怪 ×2／頭目 ×5）、持續傷害 ×5、會回血；'
-          + '一般怪出生 10 秒隨機免疫物理或魔法。經驗 ×10、金幣 ×3，每殺 0.1% 掉龍之鑽石；掉落 ×7、裝備 50% 祝福、席琳結晶是瘋狂席琳的 2 倍（時空裂縫裡再 ×3），'
+          + '一般怪出生 10 秒隨機免疫物理或魔法。經驗 ×10、金幣 ×3，每殺 0.1% 掉龍之鑽石；掉落 ×7、裝備 50% 祝福，席琳結晶不加倍，'
           + '並掉落<span class="text-fuchsia-300 font-bold">夢艷結晶</span>、<span class="text-red-300 font-bold">地獄精華</span>、<span class="text-amber-300 font-bold">滅魔蔑視水晶</span>與碎片（昇華支配材料）。</div></div>'
           + '<button type="button" class="btn py-3 text-base font-bold ' + (!lvOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : (on ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-fuchsia-950 hover:bg-fuchsia-900 border-fuchsia-600'))
           + '" ' + (!lvOk ? 'disabled' : '') + ' onclick="toggleSherineDream()">' + (!lvOk ? '等級不足（需 Lv80）' : (on ? '🙏 祈禱：關閉席琳夢域鏡' : '🌙 祈禱：開啟席琳夢域鏡')) + '</button>');
@@ -548,16 +545,11 @@
   }
   
   
-  var CRYSTAL = { mad: 3, dream: 2, rift: 3, partyCap: 16 };
+  var CRYSTAL = { world: 3, dream: 1, partyCap: 16 };
   window.__afkCrystalRate = function (mob, rate) {
     try {
       if (!mob || !mob._sherine) return rate;
-      var base = (mob.boss ? 0.0001 : 0.00001) * (mob.lv || 1), mult = mob._sherineMad ? CRYSTAL.mad : 1;
-      if (mob._dream) {
-        mult = CRYSTAL.mad * CRYSTAL.dream;
-        var inRift = typeof state !== 'undefined' && state && state.riftRun && typeof mapState !== 'undefined' && mapState.current === 'rift_battle';
-        if (inRift) mult *= CRYSTAL.rift;
-      }
+      var base = (mob.boss ? 0.0001 : 0.00001) * (mob.lv || 1), mult = mob._dream ? CRYSTAL.dream : CRYSTAL.world;
       var r = base * mult;
       var core = typeof partyRewardMult === 'function' ? Math.max(1, Number(partyRewardMult()) || 1) : 1;
       var n = Math.min(CRYSTAL.partyCap, 1 + ((typeof player !== 'undefined' && player && player.allies) || []).filter(function (a) { return a && !a._downed; }).length);

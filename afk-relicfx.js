@@ -76,8 +76,8 @@
     },
     relic_earthshatter_sword: function (d, n, asc) {   
       if (n >= 10) R4(d, 10); else if (n >= 5) R4(d, 5);
-      if (A5(asc)) hit(d, { t: 'cast', rate: 25, skId: 'sk_rock_prison', label: '陷陣岩崩' });
-      else if (A(asc)) hit(d, { t: 'cast', rate: 15, skId: 'sk_rock_prison', label: '陷陣岩崩' });
+      if (A5(asc)) hit(d, { t: 'cast', rate: 25, skId: 'sk_rock_prison', label: '\u9677\u9663\u5ca9\u5d29' });
+      else if (A(asc)) hit(d, { t: 'cast', rate: 15, skId: 'sk_rock_prison', label: '\u9677\u9663\u5ca9\u5d29' });
     },
     relic_sparto_shard: function (d, n, asc) {   
       if (n >= 10) R4(d, 10); else if (n >= 5) R4(d, 5);
@@ -96,10 +96,10 @@
     },
     relic_husky_bone: function (d, n, asc) {   
       var v = A(asc) ? 30 : n >= 10 ? 15 : n >= 5 ? 10 : 6;
-      d.partnerHit = { '哈士奇': v };
-      if (n >= 5) d.partnerDmg = { '哈士奇': v };
+      d.partnerHit = { '\u54c8\u58eb\u5947': v };
+      if (n >= 5) d.partnerDmg = { '\u54c8\u58eb\u5947': v };
       fx(d).bluntSec = n >= 10 ? 1.5 : n >= 5 ? 1.2 : null;
-      if (A(asc)) fx(d).petBuff = [{ only: '哈士奇', hit: 30, dmg: 30, dr: 30, hp: 1000 }].concat(A5(asc) ? [{ hit: 30, dmg: 30, dr: 30, hp: 1000 }] : []);
+      if (A(asc)) fx(d).petBuff = [{ only: '\u54c8\u58eb\u5947', hit: 30, dmg: 30, dr: 30, hp: 1000 }].concat(A5(asc) ? [{ hit: 30, dmg: 30, dr: 30, hp: 1000 }] : []);
     },
     relic_summoner_whip: function (d, n, asc) {   
       if (n >= 10 || A(asc)) { d.petDmgAll = 30; d.petHitAll = 30; d.summonDmg = 30; d.summonHit = 30; }
@@ -122,7 +122,7 @@
     relic_dark_metal_club: function (d, n, asc) {   
       if (d.eleBonusDmg) d.eleBonusDmg.add = n >= 10 ? 100 : n >= 5 ? 50 : 10;
       fx(d).bluntSec = A5(asc) ? 2 : A(asc) ? 1.5 : null;
-      if (A5(asc)) { hit(d, { t: 'cast', rate: 30, skId: 'sk_elf_muddywater' }); hit(d, { t: 'status', rate: 30, kind: 'slow', dur: 8, label: '風之枷鎖' }); }
+      if (A5(asc)) { hit(d, { t: 'cast', rate: 30, skId: 'sk_elf_muddywater' }); hit(d, { t: 'status', rate: 30, kind: 'slow', dur: 8, label: '\u98a8\u4e4b\u67b7\u9396' }); }
       else if (A(asc)) hit(d, { t: 'cast', rate: 15, skId: 'sk_elf_muddywater' });
     },
     relic_hellfire_hammer: function (d, n, asc) {   
@@ -138,7 +138,7 @@
       fx(d).dmg.unDice = n >= 10 ? [3, 20] : n >= 5 ? [2, 20] : null;
       if (d.procBurn) d.procBurn.dmg = A(asc) ? 500 : n >= 10 ? 100 : n >= 5 ? 50 : 20;
       if (A(asc)) { fx(d).fixedAspd = 0.5; fx(d).selfBurn = 100; }
-      if (A5(asc)) hit(d, { t: 'status', rate: 100, kind: 'muddywater', dur: 10, label: '回血降低' });
+      if (A5(asc)) hit(d, { t: 'status', rate: 100, kind: 'muddywater', dur: 10, label: '\u56de\u8840\u964d\u4f4e' });
     },
     relic_ash_fist: function (d, n, asc) {   
       d.atkSpdPct = n >= 10 ? 80 : n >= 5 ? 50 : 30;
@@ -150,7 +150,7 @@
     relic_minotaur_flail: function (d, n, asc) {   
       if (n >= 10) d.atkSpdPct = (Number(d.atkSpdPct) || 0) - 100; else if (n >= 5) d.atkSpdPct = (Number(d.atkSpdPct) || 0) - 50;
       fx(d).bluntSec = n >= 10 ? 5 : n >= 5 ? 3 : null;
-      if (A(asc)) hit(d, { t: 'status', rate: A5(asc) ? 15 : 5, kind: 'stun', dur: 1, label: '鈍擊' });
+      if (A(asc)) hit(d, { t: 'status', rate: A5(asc) ? 15 : 5, kind: 'stun', dur: 1, label: '\u920d\u64ca' });
     },
     relic_werewolf_mace: function (d, n, asc) {   
       d.str = n >= 10 ? 10 : n >= 5 ? 5 : 1;
@@ -178,7 +178,7 @@
     relic_medusa_stinger: function (d, n, asc) {   
       if (n >= 5) hit(d, { t: 'cast', rate: 100, skId: 'sk_mummy_curse', cd: 30 });
       if (n >= 10) fx(d).stoneKillHeal = 200;
-      if (A(asc)) { hit(d, { t: 'extra', rate: 30, mult: 1, label: '連擊' }); hit(d, { t: 'cleave', rate: 20 }); }
+      if (A(asc)) { hit(d, { t: 'extra', rate: 30, mult: 1, label: '\u9023\u64ca' }); hit(d, { t: 'cleave', rate: 20 }); }
       if (A5(asc)) fx(d).killSessho = true;
     },
     relic_aruba_haste: function (d, n, asc) {   
@@ -212,43 +212,43 @@
     var r = d.rfx, s = [];
     (r.hit || []).forEach(function (h) {
       var p = h.rate < 100 ? h.rate + '% ' : '';
-      if (h.t === 'bleed') s.push(p + (h.all ? '全體' : '') + '出血 ' + h.layers + ' 層（每秒 ' + Math.round(h.pct * 100) + '%' + (h.forever ? '，直到死亡' : h.dur ? '，' + h.dur / 10 + ' 秒' : '') + '）');
-      else if (h.t === 'poison') s.push(p + '中毒（每秒 ' + Math.round(h.pct * 100) + '%，' + h.dur / 10 + ' 秒）');
-      else if (h.t === 'poisonStack') s.push('中毒可疊 ' + h.max + ' 層');
-      else if (h.t === 'extra') s.push(p + (h.all ? '全體' : '') + '追加一次攻擊（' + Math.round(h.mult * 100) + '% 傷害）');
-      else if (h.t === 'cast') s.push(p + '觸發' + (h.label || ((DB.skills[h.skId] || {}).n || h.skId)) + (h.count ? ' ×' + (h.count + 1) : ''));
-      else if (h.t === 'castAuto') s.push('追加免費施放自動攻擊法術（×' + h.mult + '）');
-      else if (h.t === 'flat') s.push(p + '追加 ' + h.dmg + ' 點火焰傷害');
-      else if (h.t === 'burn') s.push('灼燒每秒 ' + h.dmg + (h.forever ? '（直到死亡）' : ''));
+      if (h.t === 'bleed') s.push(p + (h.all ? '\u5168\u9ad4' : '') + '\u51fa\u8840 ' + h.layers + ' \u5c64\uff08\u6bcf\u79d2 ' + Math.round(h.pct * 100) + '%' + (h.forever ? '\uff0c\u76f4\u5230\u6b7b\u4ea1' : h.dur ? '\uff0c' + h.dur / 10 + ' \u79d2' : '') + '\uff09');
+      else if (h.t === 'poison') s.push(p + '\u4e2d\u6bd2\uff08\u6bcf\u79d2 ' + Math.round(h.pct * 100) + '%\uff0c' + h.dur / 10 + ' \u79d2\uff09');
+      else if (h.t === 'poisonStack') s.push('\u4e2d\u6bd2\u53ef\u758a ' + h.max + ' \u5c64');
+      else if (h.t === 'extra') s.push(p + (h.all ? '\u5168\u9ad4' : '') + '\u8ffd\u52a0\u4e00\u6b21\u653b\u64ca\uff08' + Math.round(h.mult * 100) + '% \u50b7\u5bb3\uff09');
+      else if (h.t === 'cast') s.push(p + '\u89f8\u767c' + (h.label || ((DB.skills[h.skId] || {}).n || h.skId)) + (h.count ? ' ×' + (h.count + 1) : ''));
+      else if (h.t === 'castAuto') s.push('\u8ffd\u52a0\u514d\u8cbb\u65bd\u653e\u81ea\u52d5\u653b\u64ca\u6cd5\u8853\uff08×' + h.mult + '\uff09');
+      else if (h.t === 'flat') s.push(p + '\u8ffd\u52a0 ' + h.dmg + ' \u9ede\u706b\u7130\u50b7\u5bb3');
+      else if (h.t === 'burn') s.push('\u707c\u71d2\u6bcf\u79d2 ' + h.dmg + (h.forever ? '\uff08\u76f4\u5230\u6b7b\u4ea1\uff09' : ''));
       else if (h.t === 'status') s.push(p + (h.label || h.kind));
-      else if (h.t === 'trueRand') s.push('千變萬化：追加 1～999 真實傷害');
-      else if (h.t === 'cleave') s.push(p + '切割（攻速 +20%，2 秒）');
-      else if (h.t === 'groupHeal') s.push('攻擊時團體治癒 ×2（' + h.count + ' 次）' + (h.spring ? '＋生命之泉' : ''));
+      else if (h.t === 'trueRand') s.push('\u5343\u8b8a\u842c\u5316\uff1a\u8ffd\u52a0 1\uff5e999 \u771f\u5be6\u50b7\u5bb3');
+      else if (h.t === 'cleave') s.push(p + '\u5207\u5272\uff08\u653b\u901f +20%\uff0c2 \u79d2\uff09');
+      else if (h.t === 'groupHeal') s.push('\u653b\u64ca\u6642\u5718\u9ad4\u6cbb\u7652 ×2\uff08' + h.count + ' \u6b21\uff09' + (h.spring ? '\uff0b\u751f\u547d\u4e4b\u6cc9' : ''));
     });
     var g = r.dmg || {};
-    if (g.weak) s.push('對弱點' + ({ water: '水', fire: '火', wind: '風', earth: '地' })[g.weak.ele] + '屬性的敵人傷害 ×' + g.weak.mult);
-    if (g.eleMult) s.push('對' + ({ water: '水', fire: '火', wind: '風', earth: '地' })[g.eleMult.ele] + '屬性敵人傷害 ×' + g.eleMult.mult);
-    if (g.vsBleed) s.push('對出血目標傷害 +' + Math.round(g.vsBleed * 100) + '%');
-    if (g.vsPoison) s.push('對中毒目標傷害 +' + Math.round(g.vsPoison * 100) + '%');
-    if (g.heavyMax) s.push('重擊必發' + (g.heavyMax > 1 ? '，最大傷害 ×' + g.heavyMax : ''));
-    if (g.mult) s.push('一般攻擊傷害 ×' + g.mult);
-    if (g.lvAdd) s.push('每 1 級傷害 +' + g.lvAdd);
-    if (r.counter) s.push('反擊 ' + (r.counter.always ? '100%' : r.counter.rate + '%') + (r.counter.count > 1 ? '，連續 ' + r.counter.count + ' 次' : '') + (r.counter.trueDmg ? '（真實傷害）' : ''));
-    if (r.castEvery) s.push('每 ' + r.castEvery / 10 + ' 秒觸發護身反擊');
-    if (r.fixedAspd) s.push('攻擊間隔固定 ' + r.fixedAspd + ' 秒' + (r.selfBurn ? '，自身每秒受 ' + r.selfBurn + ' 火焰傷害' : ''));
-    if (r.deathSave) s.push('免疫一次致死攻擊');
-    if (r.trueDice) s.push('武器傷害改為真實傷害');
-    if (r.selfBuffs) s.push('對自己施放狂暴術＋強力加速術');
-    if (r.killSessho) s.push('對殺生石 100% 秒殺');
-    if (r.castMult) s.push('護身反擊傷害 ×' + r.castMult);
-    if (r.bluntSec) s.push('鈍擊暈眩 ' + r.bluntSec + ' 秒');
-    (r.petBuff || []).forEach(function (b) { s.push((b.only ? b.only : '全體寵物') + '：命中 +' + b.hit + '、傷害 +' + b.dmg + '、減傷 +' + b.dr + '、HP +' + b.hp); });
-    if (r.petDmgMult) s.push('寵物與召喚物傷害 ×' + r.petDmgMult);
-    if (r.petImmortal) s.push('寵物與召喚物不會倒下（離開戰鬥前）');
-    if (r.qiguMagicStrike) s.push(r.qiguMagicStrike + '% 觸發魔擊');
-    if (g.heavyFire) s.push('重擊的最大傷害以火焰計算');
-    if (r.stoneKillHeal) s.push('斬殺石化敵人時全隊恢復 200 HP');
-    return s.length ? '〔強化特效：' + s.join('／') + '〕' : '';
+    if (g.weak) s.push('\u5c0d\u5f31\u9ede' + ({ water: '\u6c34', fire: '\u706b', wind: '\u98a8', earth: '\u5730' })[g.weak.ele] + '\u5c6c\u6027\u7684\u6575\u4eba\u50b7\u5bb3 ×' + g.weak.mult);
+    if (g.eleMult) s.push('\u5c0d' + ({ water: '\u6c34', fire: '\u706b', wind: '\u98a8', earth: '\u5730' })[g.eleMult.ele] + '\u5c6c\u6027\u6575\u4eba\u50b7\u5bb3 ×' + g.eleMult.mult);
+    if (g.vsBleed) s.push('\u5c0d\u51fa\u8840\u76ee\u6a19\u50b7\u5bb3 +' + Math.round(g.vsBleed * 100) + '%');
+    if (g.vsPoison) s.push('\u5c0d\u4e2d\u6bd2\u76ee\u6a19\u50b7\u5bb3 +' + Math.round(g.vsPoison * 100) + '%');
+    if (g.heavyMax) s.push('\u91cd\u64ca\u5fc5\u767c' + (g.heavyMax > 1 ? '\uff0c\u6700\u5927\u50b7\u5bb3 ×' + g.heavyMax : ''));
+    if (g.mult) s.push('\u4e00\u822c\u653b\u64ca\u50b7\u5bb3 ×' + g.mult);
+    if (g.lvAdd) s.push('\u6bcf 1 \u7d1a\u50b7\u5bb3 +' + g.lvAdd);
+    if (r.counter) s.push('\u53cd\u64ca ' + (r.counter.always ? '100%' : r.counter.rate + '%') + (r.counter.count > 1 ? '\uff0c\u9023\u7e8c ' + r.counter.count + ' \u6b21' : '') + (r.counter.trueDmg ? '\uff08\u771f\u5be6\u50b7\u5bb3\uff09' : ''));
+    if (r.castEvery) s.push('\u6bcf ' + r.castEvery / 10 + ' \u79d2\u89f8\u767c\u8b77\u8eab\u53cd\u64ca');
+    if (r.fixedAspd) s.push('\u653b\u64ca\u9593\u9694\u56fa\u5b9a ' + r.fixedAspd + ' \u79d2' + (r.selfBurn ? '\uff0c\u81ea\u8eab\u6bcf\u79d2\u53d7 ' + r.selfBurn + ' \u706b\u7130\u50b7\u5bb3' : ''));
+    if (r.deathSave) s.push('\u514d\u75ab\u4e00\u6b21\u81f4\u6b7b\u653b\u64ca');
+    if (r.trueDice) s.push('\u6b66\u5668\u50b7\u5bb3\u6539\u70ba\u771f\u5be6\u50b7\u5bb3');
+    if (r.selfBuffs) s.push('\u5c0d\u81ea\u5df1\u65bd\u653e\u72c2\u66b4\u8853\uff0b\u5f37\u529b\u52a0\u901f\u8853');
+    if (r.killSessho) s.push('\u5c0d\u6bba\u751f\u77f3 100% \u79d2\u6bba');
+    if (r.castMult) s.push('\u8b77\u8eab\u53cd\u64ca\u50b7\u5bb3 ×' + r.castMult);
+    if (r.bluntSec) s.push('\u920d\u64ca\u6688\u7729 ' + r.bluntSec + ' \u79d2');
+    (r.petBuff || []).forEach(function (b) { s.push((b.only ? b.only : '\u5168\u9ad4\u5bf5\u7269') + '\uff1a\u547d\u4e2d +' + b.hit + '\u3001\u50b7\u5bb3 +' + b.dmg + '\u3001\u6e1b\u50b7 +' + b.dr + '\u3001HP +' + b.hp); });
+    if (r.petDmgMult) s.push('\u5bf5\u7269\u8207\u53ec\u559a\u7269\u50b7\u5bb3 ×' + r.petDmgMult);
+    if (r.petImmortal) s.push('\u5bf5\u7269\u8207\u53ec\u559a\u7269\u4e0d\u6703\u5012\u4e0b\uff08\u96e2\u958b\u6230\u9b25\u524d\uff09');
+    if (r.qiguMagicStrike) s.push(r.qiguMagicStrike + '% \u89f8\u767c\u9b54\u64ca');
+    if (g.heavyFire) s.push('\u91cd\u64ca\u7684\u6700\u5927\u50b7\u5bb3\u4ee5\u706b\u7130\u8a08\u7b97');
+    if (r.stoneKillHeal) s.push('\u65ac\u6bba\u77f3\u5316\u6575\u4eba\u6642\u5168\u968a\u6062\u5fa9 200 HP');
+    return s.length ? '\u3014\u5f37\u5316\u7279\u6548\uff1a' + s.join('\uff0f') + '\u3015' : '';
   };
 
   
@@ -273,7 +273,7 @@
     var g = r.dmg || {};
     try {
       if (g.unDice && (t.un || t.isWolf)) dmg += Math.max(0, roll(g.unDice[0], g.unDice[1]) - 10);
-      if (g.giantDice && t.race === '巨人') dmg += Math.max(0, roll(g.giantDice[0], g.giantDice[1]) - 10);
+      if (g.giantDice && t.race === '\u5de8\u4eba') dmg += Math.max(0, roll(g.giantDice[0], g.giantDice[1]) - 10);
       if (g.hasteAdd && actor.buffs && actor.buffs.haste > 0) dmg += g.hasteAdd;
       if (g.lvAdd) dmg += (actor.lv || 1) * g.lvAdd; else if (g.lv5Add) dmg += Math.floor((actor.lv || 1) / 5) * g.lv5Add;
       if (wpn.relicAsc != null) t._afkAscDot = true;   
@@ -298,7 +298,7 @@
   };
   var post = function (actor, t, dmg, wpn) {
     var r = wpn && wpn.rfx; if (!r || !t) return;
-    var who = isPlayer(actor) ? '' : (actor._allyName ? '協力·' + actor._allyName + '·' : '');
+    var who = isPlayer(actor) ? '' : (actor._allyName ? '\u5354\u529b·' + actor._allyName + '·' : '');
     try {
       if (r.keepHaste && actor._afkHasteKeep > 0) { actor.buffs.haste = actor._afkHasteKeep; actor._afkHasteKeep = 0; }
       if (r.trueDice) { var td = roll(1, Math.max(1, t.s === 'L' ? r.trueDice[1] : r.trueDice[0])); t.curHp -= td; }
@@ -328,7 +328,7 @@
       });
       if (wpn.relicAsc != null) t._afkAscDot = true;
       if (r.stoneKillHeal && t.curHp <= 0 && t.st && t.st.stone > 0) { player.hp = Math.min(player.mhp, player.hp + r.stoneKillHeal); GiranPartyView.combatAllies().forEach(function (a) { if (a && !a._downed) a.curHp = Math.min(a.mhp || 1, (a.curHp || 0) + r.stoneKillHeal); }); }
-      if (r.killSessho && t.curHp > 0 && /殺生石/.test(t.n || '')) t.curHp = 0;
+      if (r.killSessho && t.curHp > 0 && /\u6bba\u751f\u77f3/.test(t.n || '')) t.curHp = 0;
     } catch (e) {}
   };
 
@@ -336,7 +336,7 @@
   
   
   
-  var MARK = { fire: { k: '_afkScorch', n: '灼熱', by: 'water' }, earth: { k: '_afkMud', n: '泥濘', by: 'fire' }, wind: { k: '_afkErode', n: '風化', by: 'earth' }, none: { k: '_afkExpose', n: '蝕刻', by: '*' } };
+  var MARK = { fire: { k: '_afkScorch', n: '\u707c\u71b1', by: 'water' }, earth: { k: '_afkMud', n: '\u6ce5\u6fd8', by: 'fire' }, wind: { k: '_afkErode', n: '\u98a8\u5316', by: 'earth' }, none: { k: '_afkExpose', n: '\u8755\u523b', by: '*' } };
   window.__afkMarks = MARK;
   var applyMark = function (t, wpn) {
     if (!wpn || !wpn.relic || wpn.onHitWet || !t || t.curHp <= 0) return;
@@ -353,7 +353,7 @@
         var now = S().ticks;
         Object.keys(MARK).forEach(function (src) {
           var m = MARK[src]; if ((t[m.k] || 0) <= now) return;
-          if (m.by === ele) { t[m.k] = 0; r *= 2; log('<span class="font-bold" style="color:#fbbf24;">【' + m.n + '】</span>' + t.n + ' 受到' + ({ water: '水', fire: '火', wind: '風', earth: '地' })[ele] + '屬性傷害 ×2！'); }
+          if (m.by === ele) { t[m.k] = 0; r *= 2; log('<span class="font-bold" style="color:#fbbf24;">\u3010' + m.n + '\u3011</span>' + t.n + ' \u53d7\u5230' + ({ water: '\u6c34', fire: '\u706b', wind: '\u98a8', earth: '\u5730' })[ele] + '\u5c6c\u6027\u50b7\u5bb3 ×2\uff01'); }
           else if (m.by === '*') { t[m.k] = 0; r *= 1.5; }
         });
       } catch (e) {}
@@ -385,7 +385,7 @@
   var petBuffs = function (p) {
     var w = wpnOf(player), out = { hit: 0, dmg: 0, dr: 0, hp: 0 }; if (!w || !w.rfx || !w.rfx.petBuff) return out;
     var form = String((p && p.form) || '');
-    w.rfx.petBuff.forEach(function (b) { if (b.only && form.replace(/^高等/, '') !== b.only) return; out.hit += b.hit || 0; out.dmg += b.dmg || 0; out.dr += b.dr || 0; out.hp += b.hp || 0; });
+    w.rfx.petBuff.forEach(function (b) { if (b.only && form.replace(/^\u9ad8\u7b49/, '') !== b.only) return; out.hit += b.hit || 0; out.dmg += b.dmg || 0; out.dr += b.dr || 0; out.hp += b.hp || 0; });
     return out;
   };
   var playerRfx = function () { var w = wpnOf(player); return (w && w.rfx) || {}; };
@@ -486,7 +486,7 @@
     window.killPlayer = function () {
       try {
         var w = wpnOf(player);
-        if (w && w.rfx && w.rfx.deathSave && !player._afkDeathSaved) { player._afkDeathSaved = true; player.hp = 1; player.dead = false; logCombat('<span class="text-yellow-300 font-bold">【強韌的大腿骨】</span>你撐過了致命的一擊！（回村後重置）', 'heal'); return; }
+        if (w && w.rfx && w.rfx.deathSave && !player._afkDeathSaved) { player._afkDeathSaved = true; player.hp = 1; player.dead = false; logCombat('<span class="text-yellow-300 font-bold">\u3010\u5f37\u97cc\u7684\u5927\u817f\u9aa8\u3011</span>\u4f60\u6490\u904e\u4e86\u81f4\u547d\u7684\u4e00\u64ca\uff01\uff08\u56de\u6751\u5f8c\u91cd\u7f6e\uff09', 'heal'); return; }
       } catch (e) {}
       return oKP.apply(this, arguments);
     };
@@ -515,5 +515,5 @@
   };
 
   window.__afkRelicFx = { TIERS: TIERS };
-  console.log('[AFK-relicfx] 已啟用：' + Object.keys(TIERS).length + ' 件遺物的強化特效');
+  console.log('[AFK-relicfx] \u5df2\u555f\u7528\uff1a' + Object.keys(TIERS).length + ' \u4ef6\u907a\u7269\u7684\u5f37\u5316\u7279\u6548');
 })();

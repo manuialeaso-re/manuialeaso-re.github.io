@@ -4,28 +4,28 @@
 
 
 (function (W) {
-  var CLS = { knight: '騎士', royal: '王族', elf: '妖精', mage: '法師', dark: '黑暗妖精', warrior: '戰士', dragon: '龍騎士', illusion: '幻術士' };
-  var SLOT = { helm: '頭盔', armor: '盔甲', shin: '脛甲', tshirt: '內衣', boots: '長靴', gloves: '手套', shield: '盾牌', cloak: '斗篷', belt: '腰帶', ring: '戒指', amulet: '項鍊', ear: '耳環', ear1: '耳環', ear2: '耳環', petarm: '寵物裝備', doll: '魔法娃娃', guard: '臂甲' };
+  var CLS = { knight: '\u9a0e\u58eb', royal: '\u738b\u65cf', elf: '\u5996\u7cbe', mage: '\u6cd5\u5e2b', dark: '\u9ed1\u6697\u5996\u7cbe', warrior: '\u6230\u58eb', dragon: '\u9f8d\u9a0e\u58eb', illusion: '\u5e7b\u8853\u58eb' };
+  var SLOT = { helm: '\u982d\u76d4', armor: '\u76d4\u7532', shin: '\u811b\u7532', tshirt: '\u5167\u8863', boots: '\u9577\u9774', gloves: '\u624b\u5957', shield: '\u76fe\u724c', cloak: '\u6597\u7bf7', belt: '\u8170\u5e36', ring: '\u6212\u6307', amulet: '\u9805\u934a', ear: '\u8033\u74b0', ear1: '\u8033\u74b0', ear2: '\u8033\u74b0', petarm: '\u5bf5\u7269\u88dd\u5099', doll: '\u9b54\u6cd5\u5a03\u5a03', guard: '\u81c2\u7532' };
   var RENAME = {
-    ttmi_14314: '堅硬的雪球（妖精用）',
-    ttmi_14315: '堅硬的雪球（騎士、王族、戰士、龍騎士用）',
-    ttmi_14316: '堅硬的雪球（法師、黑暗妖精、幻術士用）',
-    afk_qw40_knight: '見習的雙手劍（騎士）', afk_qw40_dragon: '見習的雙手劍（龍騎士）',
-    afk_qw60_knight: '試煉的雙手劍（騎士）', afk_qw60_dragon: '試煉的雙手劍（龍騎士）',
-    afk_qw40_mage: '見習的魔杖（法師）', afk_qw40_illusion: '見習的魔杖（幻術士）',
-    afk_qw60_mage: '試煉的魔杖（法師）', afk_qw60_illusion: '試煉的魔杖（幻術士）'
+    ttmi_14314: '\u5805\u786c\u7684\u96ea\u7403\uff08\u5996\u7cbe\u7528\uff09',
+    ttmi_14315: '\u5805\u786c\u7684\u96ea\u7403\uff08\u9a0e\u58eb\u3001\u738b\u65cf\u3001\u6230\u58eb\u3001\u9f8d\u9a0e\u58eb\u7528\uff09',
+    ttmi_14316: '\u5805\u786c\u7684\u96ea\u7403\uff08\u6cd5\u5e2b\u3001\u9ed1\u6697\u5996\u7cbe\u3001\u5e7b\u8853\u58eb\u7528\uff09',
+    afk_qw40_knight: '\u898b\u7fd2\u7684\u96d9\u624b\u528d\uff08\u9a0e\u58eb\uff09', afk_qw40_dragon: '\u898b\u7fd2\u7684\u96d9\u624b\u528d\uff08\u9f8d\u9a0e\u58eb\uff09',
+    afk_qw60_knight: '\u8a66\u7149\u7684\u96d9\u624b\u528d\uff08\u9a0e\u58eb\uff09', afk_qw60_dragon: '\u8a66\u7149\u7684\u96d9\u624b\u528d\uff08\u9f8d\u9a0e\u58eb\uff09',
+    afk_qw40_mage: '\u898b\u7fd2\u7684\u9b54\u6756\uff08\u6cd5\u5e2b\uff09', afk_qw40_illusion: '\u898b\u7fd2\u7684\u9b54\u6756\uff08\u5e7b\u8853\u58eb\uff09',
+    afk_qw60_mage: '\u8a66\u7149\u7684\u9b54\u6756\uff08\u6cd5\u5e2b\uff09', afk_qw60_illusion: '\u8a66\u7149\u7684\u9b54\u6756\uff08\u5e7b\u8853\u58eb\uff09'
   };
   function reqText(req) {
-    if (!req || req === 'all') return '所有職業';
+    if (!req || req === 'all') return '\u6240\u6709\u8077\u696d';
     var a = String(req).split(',').map(function (k) { return CLS[k.trim()]; }).filter(Boolean);
-    return a.length ? a.join('、') : '';
+    return a.length ? a.join('\u3001') : '';
   }
   function wpnKind(d) {
     var t = (d.ttmiTags && d.ttmiTags[0]) || '';
     if (t) return t;
-    if (d.isBow) return '弓';
-    if (d.isWand) return '魔杖';
-    return '武器';
+    if (d.isBow) return '\u5f13';
+    if (d.isWand) return '\u9b54\u6756';
+    return '\u6b66\u5668';
   }
   function usesOf(id) {
     var out = [];
@@ -42,29 +42,29 @@
   }
   function usedLine(id) {
     var u = usesOf(id); if (!u.length) return '';
-    return '可用來製作：' + u.slice(0, 4).join('、') + (u.length > 4 ? '等 ' + u.length + ' 種' : '') + '。';
+    return '\u53ef\u7528\u4f86\u88fd\u4f5c\uff1a' + u.slice(0, 4).join('\u3001') + (u.length > 4 ? '\u7b49 ' + u.length + ' \u7a2e' : '') + '\u3002';
   }
   function make(id, d) {
     var who = reqText(d.req);
     if (d.type === 'skillbk') {
       var s = d.sk && DB.skills && DB.skills[d.sk];
-      var nm = s && s.n || String(d.n || '').replace(/^魔法書\(|\)$/g, '');
-      var t = '魔法書。使用後學會魔法「' + nm + '」';
-      t += who && who !== '所有職業' ? '（' + who + '可學）。' : '。';
+      var nm = s && s.n || String(d.n || '').replace(/^\u9b54\u6cd5\u66f8\(|\)$/g, '');
+      var t = '\u9b54\u6cd5\u66f8\u3002\u4f7f\u7528\u5f8c\u5b78\u6703\u9b54\u6cd5\u300c' + nm + '\u300d';
+      t += who && who !== '\u6240\u6709\u8077\u696d' ? '\uff08' + who + '\u53ef\u5b78\uff09\u3002' : '\u3002';
       if (s && s.desc) t += String(s.desc).replace(/<[^>]*>/g, '');
       return t;
     }
     if (d.type === 'wpn') {
-      var hand = (typeof isTwoHandedWpn === 'function' && isTwoHandedWpn(d)) ? '雙手' : '單手';
-      return (who ? who + '可用的' : '') + hand + wpnKind(d) + '。' + (d.safe && !d.noEnhance ? '安定值 +' + d.safe + '，超過後強化可能失敗。' : '') + usedLine(id);
+      var hand = (typeof isTwoHandedWpn === 'function' && isTwoHandedWpn(d)) ? '\u96d9\u624b' : '\u55ae\u624b';
+      return (who ? who + '\u53ef\u7528\u7684' : '') + hand + wpnKind(d) + '\u3002' + (d.safe && !d.noEnhance ? '\u5b89\u5b9a\u503c +' + d.safe + '\uff0c\u8d85\u904e\u5f8c\u5f37\u5316\u53ef\u80fd\u5931\u6557\u3002' : '') + usedLine(id);
     }
     if (d.type === 'arm' || d.type === 'acc') {
-      var part = (d.armguard ? '臂甲' : SLOT[d.slot]) || (d.type === 'acc' ? '飾品' : '防具');
-      return (who ? who + '可用的' : '') + part + '。' + (d.safe && !d.noEnhance ? '安定值 +' + d.safe + '，超過後強化可能失敗。' : '') + usedLine(id);
+      var part = (d.armguard ? '\u81c2\u7532' : SLOT[d.slot]) || (d.type === 'acc' ? '\u98fe\u54c1' : '\u9632\u5177');
+      return (who ? who + '\u53ef\u7528\u7684' : '') + part + '\u3002' + (d.safe && !d.noEnhance ? '\u5b89\u5b9a\u503c +' + d.safe + '\uff0c\u8d85\u904e\u5f8c\u5f37\u5316\u53ef\u80fd\u5931\u6557\u3002' : '') + usedLine(id);
     }
     if (!d.type) {
       var u = usedLine(id);
-      return u ? '製作材料。' + u : '可以賣給商店換金幣的素材。';
+      return u ? '\u88fd\u4f5c\u6750\u6599\u3002' + u : '\u53ef\u4ee5\u8ce3\u7d66\u5546\u5e97\u63db\u91d1\u5e63\u7684\u7d20\u6750\u3002';
     }
     return '';
   }
@@ -78,14 +78,14 @@
     });
   }
   
-  var TIERS = /。(偉特|托特|馬賽|淵源|起源|創世)：/g;
+  var TIERS = /\u3002(\u5049\u7279|\u6258\u7279|\u99ac\u8cfd|\u6df5\u6e90|\u8d77\u6e90|\u5275\u4e16)\uff1a/g;
   function lines(s) {
     s = String(s || '');
-    if (!s || /^【遺物】/.test(s) && s.indexOf('<') < 0) return s;   
+    if (!s || /^\u3010\u907a\u7269\u3011/.test(s) && s.indexOf('<') < 0) return s;   
     s = s.replace(/\n/g, '<br>');
-    s = s.replace(/\s*(【\+\d+】)/g, function (m, t, off) { return off > 0 ? '<br>' + t : t; });
-    s = s.replace(TIERS, '。<br>$1：').replace(/。(沒裝著的點亮卡)/g, '。<br>$1');
-    s = s.replace(/。(原本效果：|可組成的符文之語：|符文之語跟著|符文之語不跟|次元升星：|一般升星：|取得：)/g, '。<br>$1');
+    s = s.replace(/\s*(\u3010\+\d+\u3011)/g, function (m, t, off) { return off > 0 ? '<br>' + t : t; });
+    s = s.replace(TIERS, '\u3002<br>$1\uff1a').replace(/\u3002(\u6c92\u88dd\u8457\u7684\u9ede\u4eae\u5361)/g, '\u3002<br>$1');
+    s = s.replace(/\u3002(\u539f\u672c\u6548\u679c\uff1a|\u53ef\u7d44\u6210\u7684\u7b26\u6587\u4e4b\u8a9e\uff1a|\u7b26\u6587\u4e4b\u8a9e\u8ddf\u8457|\u7b26\u6587\u4e4b\u8a9e\u4e0d\u8ddf|\u6b21\u5143\u5347\u661f\uff1a|\u4e00\u822c\u5347\u661f\uff1a|\u53d6\u5f97\uff1a)/g, '\u3002<br>$1');
     return s;
   }
   function wrapTip() {

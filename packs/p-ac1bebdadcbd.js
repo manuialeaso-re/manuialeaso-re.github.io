@@ -5,16 +5,16 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'dropcut', name: '掉落整理（任務與製作材料保留）', group: '遊戲內容', seal: true,
-    desc: '依既有名單整理額外掉落，保留任務及仍開放配方的完整材料鏈；寵物盔甲改成製作' });
+  if (T && T.register) T.register({ id: 'dropcut', name: '\u6389\u843d\u6574\u7406\uff08\u4efb\u52d9\u8207\u88fd\u4f5c\u6750\u6599\u4fdd\u7559\uff09', group: '\u904a\u6232\u5167\u5bb9', seal: true,
+    desc: '\u4f9d\u65e2\u6709\u540d\u55ae\u6574\u7406\u984d\u5916\u6389\u843d\uff0c\u4fdd\u7559\u4efb\u52d9\u53ca\u4ecd\u958b\u653e\u914d\u65b9\u7684\u5b8c\u6574\u6750\u6599\u93c8\uff1b\u5bf5\u7269\u76d4\u7532\u6539\u6210\u88fd\u4f5c' });
   if (T && !T.enabled('dropcut')) return;
-  var DATA = {"del":["ttmi_10018","ttmi_10028","ttmi_10029","ttmi_10032","ttmi_10034","ttmi_10035","ttmi_10036","ttmi_10037","ttmi_10038","ttmi_10051","ttmi_10052","ttmi_10105","ttmi_10106","ttmi_10150","ttmi_10193","ttmi_10194","ttmi_10195","ttmi_10196","ttmi_10197","ttmi_10198","ttmi_10240","ttmi_10376","ttmi_10377","ttmi_10378","ttmi_10380","ttmi_10390","ttmi_10391","ttmi_10392","ttmi_10484","ttmi_10485","ttmi_10486","ttmi_10487","ttmi_10495","ttmi_10497","ttmi_10499","ttmi_10504","ttmi_10516","ttmi_10517","ttmi_10520","ttmi_10526","ttmi_10528","ttmi_10529","ttmi_10538","ttmi_10539","ttmi_10540","ttmi_10541","ttmi_10543","ttmi_10544","ttmi_10545","ttmi_10546","ttmi_10547","ttmi_10565","ttmi_10600","ttmi_10602","ttmi_10604","ttmi_10621","ttmi_10676","ttmi_10740","ttmi_10760","ttmi_10761","ttmi_10762","ttmi_10763","ttmi_10764","ttmi_10783","ttmi_10849","ttmi_10850","ttmi_10851","ttmi_10852","ttmi_10853","ttmi_10854","ttmi_10855","ttmi_10856","ttmi_10857","ttmi_10858","ttmi_10859","ttmi_10860","ttmi_10861","ttmi_10862","ttmi_10863","ttmi_10864","ttmi_10865","ttmi_10866","ttmi_10886","ttmi_10887","ttmi_10888","ttmi_10890","ttmi_10892","ttmi_10893","ttmi_10894","ttmi_10895","ttmi_10911","ttmi_10912","ttmi_10914","ttmi_10948","ttmi_10949","ttmi_10950","ttmi_10952","ttmi_10953","ttmi_10954","ttmi_10955","ttmi_10956","ttmi_10957","ttmi_10958","ttmi_10959","ttmi_10960","ttmi_11100","ttmi_11101","ttmi_11102","ttmi_11103","ttmi_11104","ttmi_11105","ttmi_11106","ttmi_11107","ttmi_11108","ttmi_11109","ttmi_11110","ttmi_11111","ttmi_11112","ttmi_11113","ttmi_11114","ttmi_11115","ttmi_11379","ttmi_11380","ttmi_11381","ttmi_11382","ttmi_11383","ttmi_11384","ttmi_11385","ttmi_11386","ttmi_11387","ttmi_11388","ttmi_11407","ttmi_11408","ttmi_11409","ttmi_11424","ttmi_11428","ttmi_11429","ttmi_11446","ttmi_11482","ttmi_11486","ttmi_11487","ttmi_11488","ttmi_11489","ttmi_11490","ttmi_11507","ttmi_11555","ttmi_11557","ttmi_11653","ttmi_11679","ttmi_11681","ttmi_11682","ttmi_11781","ttmi_11782","ttmi_11783","ttmi_11784","ttmi_11785","ttmi_11786","ttmi_11787","ttmi_11788","ttmi_11789","ttmi_11790","ttmi_11791","ttmi_11792","ttmi_11849","ttmi_11850","ttmi_11886","ttmi_11887","ttmi_11889","ttmi_11890","ttmi_11892","ttmi_11893","ttmi_11937","ttmi_12109","ttmi_12110","ttmi_12111","ttmi_12112","ttmi_12113","ttmi_12114","ttmi_12115","ttmi_12116","ttmi_12117","ttmi_12121","ttmi_12122","ttmi_12123","ttmi_12124","ttmi_12125","ttmi_12126","ttmi_12441","ttmi_12460","ttmi_12461","ttmi_12462","ttmi_12463","ttmi_12464","ttmi_12465","ttmi_12466","ttmi_12467","ttmi_12468","ttmi_12469","ttmi_12470","ttmi_12471","ttmi_12520","ttmi_12521","ttmi_12906","ttmi_12909","ttmi_12910","ttmi_12912","ttmi_12913","ttmi_12914","ttmi_12915","ttmi_12916","ttmi_12989","ttmi_12990","ttmi_13003","ttmi_13004","ttmi_13005","ttmi_13007","ttmi_13008","ttmi_13011","ttmi_13013","ttmi_13014","ttmi_13017","ttmi_13018","ttmi_13019","ttmi_13021","ttmi_13023","ttmi_13024","ttmi_13027","ttmi_13028","ttmi_13030","ttmi_13090","ttmi_13133","ttmi_13134","ttmi_13135","ttmi_13136","ttmi_13139","ttmi_13141","ttmi_13142","ttmi_13143","ttmi_13144","ttmi_13145","ttmi_13146","ttmi_13149","ttmi_13151","ttmi_13153","ttmi_13154","ttmi_13156","ttmi_13159","ttmi_13162","ttmi_13163","ttmi_13164","ttmi_13165","ttmi_13166","ttmi_13167","ttmi_13168","ttmi_13171","ttmi_13258","ttmi_13261","ttmi_13262","ttmi_13265","ttmi_13266","ttmi_13268","ttmi_13270","ttmi_13271","ttmi_13272","ttmi_13275","ttmi_13276","ttmi_13280","ttmi_13281","ttmi_13282","ttmi_13285","ttmi_13286","ttmi_13290","ttmi_13292","ttmi_13294","ttmi_13295","ttmi_13296","ttmi_13297","ttmi_13298","ttmi_13299","ttmi_13300","ttmi_13445","ttmi_13579","ttmi_13582","ttmi_13592","ttmi_13593","ttmi_13594","ttmi_13595","ttmi_13596","ttmi_13597","ttmi_13599","ttmi_13668","ttmi_13676","ttmi_13826","ttmi_13829","ttmi_13830","ttmi_13864","ttmi_13888","ttmi_13889","ttmi_13898","ttmi_13921","ttmi_13922","ttmi_13923","ttmi_13924","ttmi_13925","ttmi_13943","ttmi_13945","ttmi_13946","ttmi_1396","ttmi_13977","ttmi_13978","ttmi_1398","ttmi_13980","ttmi_13983","ttmi_13986","ttmi_13989","ttmi_13992","ttmi_13995","ttmi_13998","ttmi_14001","ttmi_14004","ttmi_14057","ttmi_14060","ttmi_14061","ttmi_14063","ttmi_14064","ttmi_14117","ttmi_14293","ttmi_14294","ttmi_14295","ttmi_14296","ttmi_14297","ttmi_14298","ttmi_14299","ttmi_14300","ttmi_14301","ttmi_14320","ttmi_14321","ttmi_14323","ttmi_14328","ttmi_14329","ttmi_14330","ttmi_14331","ttmi_14340","ttmi_14460","ttmi_14461","ttmi_14462","ttmi_14463","ttmi_14481","ttmi_14483","ttmi_14486","ttmi_14488","ttmi_14501","ttmi_14502","ttmi_14535","ttmi_14580","ttmi_14586","ttmi_14631","ttmi_14672","ttmi_14689","ttmi_14741","ttmi_14742","ttmi_14773","ttmi_14774","ttmi_14775","ttmi_14776","ttmi_14779","ttmi_14781","ttmi_14794","ttmi_14797","ttmi_1518","ttmi_1543","ttmi_1588","ttmi_1739","ttmi_1747","ttmi_1781","ttmi_1845","ttmi_1943","ttmi_2044","ttmi_2307","ttmi_2329","ttmi_2393","ttmi_2447","ttmi_2481","ttmi_2546","ttmi_2702","ttmi_2720","ttmi_2789","ttmi_4190","ttmi_4191","ttmi_4192","ttmi_4193","ttmi_4194","ttmi_4198","ttmi_4202","ttmi_4206","ttmi_4207","ttmi_4208","ttmi_4209","ttmi_4210","ttmi_4214","ttmi_4215","ttmi_4218","ttmi_4219","ttmi_4382","ttmi_4396","ttmi_4440","ttmi_4441","ttmi_4442","ttmi_4443","ttmi_4444","ttmi_4445","ttmi_4446","ttmi_4447","ttmi_4507","ttmi_4512","ttmi_473","ttmi_495","ttmi_497","ttmi_5114","ttmi_5117","ttmi_5186","ttmi_5187","ttmi_5188","ttmi_5189","ttmi_5194","ttmi_5195","ttmi_5196","ttmi_5197","ttmi_5202","ttmi_5203","ttmi_5204","ttmi_5205","ttmi_5317","ttmi_5318","ttmi_5319","ttmi_5411","ttmi_5450","ttmi_7042","ttmi_7043","ttmi_710","ttmi_7121","ttmi_7122","ttmi_7123","ttmi_7135","ttmi_7155","ttmi_7156","ttmi_7157","ttmi_7158","ttmi_7159","ttmi_7160","ttmi_7161","ttmi_7163","ttmi_7204","ttmi_7205","ttmi_7206","ttmi_7207","ttmi_7208","ttmi_7209","ttmi_7210","ttmi_7211","ttmi_7212","ttmi_7213","ttmi_7214","ttmi_7215","ttmi_8110","ttmi_8111","ttmi_9057","ttmi_9058","ttmi_9059","ttmi_9102","ttmi_9118","ttmi_9120","ttmi_9122","ttmi_9123","ttmi_9197","ttmi_9324","ttmi_9371","ttmi_9372","ttmi_9373","ttmi_9374","ttmi_9375","ttmi_9376","ttmi_9377","ttmi_9378","ttmi_9379","ttmi_9411","ttmi_9414","ttmi_9424","ttmi_9459","ttmi_9460","ttmi_9461","ttmi_9462","ttmi_9463","ttmi_9466","ttmi_9467","ttmi_9468","ttmi_9469","ttmi_9470","ttmi_9473","ttmi_9474","ttmi_9475","ttmi_9476","ttmi_9568","ttmi_9587","ttmi_9588","ttmi_9631","ttmi_9715","ttmi_9784","ttmi_9786","ttmi_9787","ttmi_9824","ttmi_9891","ttmi_9903","ttmi_9907","ttmi_9908","ttmi_9925","ttmi_9926"],"red":["afk_aq_mask","afk_cs_d1","afk_cs_d3","afk_cs_d4","afk_cs_e1","afk_cs_e2","afk_cs_e3","afk_cs_g1","afk_cs_g3","afk_cs_i1","afk_cs_i3","afk_cs_k2","afk_cs_k3","afk_cs_m1","afk_cs_w3","afk_cs_w4","afk_mat_yh_head","afk_mat_yh_nail","afk_mat_yh_rib","afk_mat_yh_spine","afk_mat_yh_tail","afk_mat_yh_wing","afk_q_hd_echo","afk_q_hd_note","afk_q_hd_ord_earth","afk_q_hd_ord_fire","afk_q_hd_ord_water","afk_q_hd_ord_wind","afk_q_hd_resid","afk_q_hd_seal","afk_q_hp_m_ant","afk_q_hp_m_faf","afk_q_hp_m_lin","afk_q_hp_m_val","afk_q_lion_crest","afk_q_lion_letter","afk_q_lion_list","afk_q_lion_petal","afk_set_old_bone_armor","afk_set_old_bone_helm","afk_set_old_bone_shield","afk_set_old_gnome_cloak","afk_set_old_gnome_helm","afk_set_old_gnome_shield","afk_set_old_oasis_armor","afk_set_old_oasis_cloak","afk_set_old_oasis_helm","afk_set_old_oasis_shield","afk_set_sh_armor","afk_set_sh_boots","afk_set_sh_cloak","afk_set_sh_gloves","afk_set_sh_helm","afk_set_wet_armor","afk_set_wet_boots","afk_set_wet_cloak","afk_set_wet_gloves","afk_set_wet_hat","afk_set_wet_headgear","afk_set_wet_hood","potion_heal_ttmi_125","potion_heal_ttmi_127","potion_heal_ttmi_129","potion_heal_ttmi_149","potion_heal_ttmi_4422","potion_heal_ttmi_9400","potion_heal_ttmi_9935","relic_priest_collar","relic_priest_gloves","relic_priest_hood","relic_priest_robe","relic_priest_sandals","ttmi_1001","ttmi_10045","ttmi_10046","ttmi_1005","ttmi_10063","ttmi_1009","ttmi_10103","ttmi_10104","ttmi_10110","ttmi_10111","ttmi_1019","ttmi_10277","ttmi_10279","ttmi_10281","ttmi_10285","ttmi_10297","ttmi_10298","ttmi_10333","ttmi_10389","ttmi_1041","ttmi_1043","ttmi_10462","ttmi_10463","ttmi_1047","ttmi_1049","ttmi_10490","ttmi_10491","ttmi_10503","ttmi_1051","ttmi_10514","ttmi_10531","ttmi_10532","ttmi_10550","ttmi_10551","ttmi_10568","ttmi_10569","ttmi_10570","ttmi_10580","ttmi_1063","ttmi_10638","ttmi_10640","ttmi_10641","ttmi_10642","ttmi_10643","ttmi_10644","ttmi_10656","ttmi_1067","ttmi_10678","ttmi_10709","ttmi_10712","ttmi_10720","ttmi_10767","ttmi_10769","ttmi_10771","ttmi_10772","ttmi_10773","ttmi_10775","ttmi_10778","ttmi_10779","ttmi_10780","ttmi_10889","ttmi_10891","ttmi_10903","ttmi_10907","ttmi_10946","ttmi_10947","ttmi_10980","ttmi_10981","ttmi_11090","ttmi_11417","ttmi_11425","ttmi_11441","ttmi_11442","ttmi_11443","ttmi_11444","ttmi_11445","ttmi_11447","ttmi_11448","ttmi_11477","ttmi_11479","ttmi_11480","ttmi_11498","ttmi_11502","ttmi_11503","ttmi_11506","ttmi_11518","ttmi_11577","ttmi_11578","ttmi_11606","ttmi_11608","ttmi_11637","ttmi_11638","ttmi_11639","ttmi_11640","ttmi_11641","ttmi_11642","ttmi_11643","ttmi_11696","ttmi_11697","ttmi_11698","ttmi_11699","ttmi_11721","ttmi_11722","ttmi_11794","ttmi_11795","ttmi_11822","ttmi_11825","ttmi_11829","ttmi_11830","ttmi_11851","ttmi_11852","ttmi_11863","ttmi_11866","ttmi_11878","ttmi_11882","ttmi_11883","ttmi_11884","ttmi_11898","ttmi_11936","ttmi_11938","ttmi_11980","ttmi_12027","ttmi_12060","ttmi_12061","ttmi_12064","ttmi_12065","ttmi_12473","ttmi_12474","ttmi_12476","ttmi_12477","ttmi_12478","ttmi_12479","ttmi_12480","ttmi_12481","ttmi_12482","ttmi_12483","ttmi_12485","ttmi_12486","ttmi_12487","ttmi_12513","ttmi_12894","ttmi_12895","ttmi_12922","ttmi_12925","ttmi_12927","ttmi_12941","ttmi_13002","ttmi_13012","ttmi_13022","ttmi_13051","ttmi_13057","ttmi_13076","ttmi_13081","ttmi_13085","ttmi_13129","ttmi_13130","ttmi_13131","ttmi_13186","ttmi_13188","ttmi_13189","ttmi_13191","ttmi_13192","ttmi_13194","ttmi_13195","ttmi_13323","ttmi_13324","ttmi_13340","ttmi_13341","ttmi_13342","ttmi_13343","ttmi_13403","ttmi_13416","ttmi_13417","ttmi_13418","ttmi_13419","ttmi_13422","ttmi_13423","ttmi_13428","ttmi_13430","ttmi_13431","ttmi_13432","ttmi_13591","ttmi_13631","ttmi_13636","ttmi_13652","ttmi_13660","ttmi_13679","ttmi_1368","ttmi_13710","ttmi_13712","ttmi_13713","ttmi_13714","ttmi_13715","ttmi_13716","ttmi_13717","ttmi_13718","ttmi_13719","ttmi_13720","ttmi_13721","ttmi_13722","ttmi_13723","ttmi_13724","ttmi_13725","ttmi_13726","ttmi_13728","ttmi_13729","ttmi_1373","ttmi_1375","ttmi_13859","ttmi_13893","ttmi_13894","ttmi_13895","ttmi_13900","ttmi_13901","ttmi_13902","ttmi_13903","ttmi_13928","ttmi_13948","ttmi_13949","ttmi_13950","ttmi_13951","ttmi_13957","ttmi_14051","ttmi_14054","ttmi_14081","ttmi_14082","ttmi_14083","ttmi_14084","ttmi_14118","ttmi_14119","ttmi_14120","ttmi_14121","ttmi_1414","ttmi_14190","ttmi_14223","ttmi_14268","ttmi_14314","ttmi_14315","ttmi_14316","ttmi_14322","ttmi_14336","ttmi_14337","ttmi_14434","ttmi_14444","ttmi_14445","ttmi_14452","ttmi_14468","ttmi_14471","ttmi_14472","ttmi_14482","ttmi_14485","ttmi_14516","ttmi_14527","ttmi_14528","ttmi_14530","ttmi_14548","ttmi_14549","ttmi_14550","ttmi_14552","ttmi_14553","ttmi_14560","ttmi_14564","ttmi_14565","ttmi_14566","ttmi_14567","ttmi_14568","ttmi_14570","ttmi_14572","ttmi_14576","ttmi_14584","ttmi_14610","ttmi_14611","ttmi_14612","ttmi_14613","ttmi_14614","ttmi_14617","ttmi_14627","ttmi_14628","ttmi_14629","ttmi_14630","ttmi_14648","ttmi_14664","ttmi_14665","ttmi_14666","ttmi_14693","ttmi_14716","ttmi_14722","ttmi_14724","ttmi_14730","ttmi_14772","ttmi_14802","ttmi_14807","ttmi_14808","ttmi_14810","ttmi_14812","ttmi_14813","ttmi_14814","ttmi_14815","ttmi_14816","ttmi_14817","ttmi_14818","ttmi_14819","ttmi_14820","ttmi_14821","ttmi_14822","ttmi_14825","ttmi_14826","ttmi_14827","ttmi_14828","ttmi_14829","ttmi_14830","ttmi_14831","ttmi_14832","ttmi_14833","ttmi_14834","ttmi_14835","ttmi_14836","ttmi_14837","ttmi_14838","ttmi_14839","ttmi_14840","ttmi_14842","ttmi_14843","ttmi_14844","ttmi_14845","ttmi_14846","ttmi_14847","ttmi_14848","ttmi_14849","ttmi_14850","ttmi_14852","ttmi_14853","ttmi_14854","ttmi_14855","ttmi_14856","ttmi_14857","ttmi_14858","ttmi_14859","ttmi_14860","ttmi_14862","ttmi_14863","ttmi_14864","ttmi_14865","ttmi_14868","ttmi_14869","ttmi_14870","ttmi_14871","ttmi_14873","ttmi_14874","ttmi_14876","ttmi_14877","ttmi_14878","ttmi_14879","ttmi_14880","ttmi_14881","ttmi_14882","ttmi_14883","ttmi_14884","ttmi_14885","ttmi_14886","ttmi_14887","ttmi_14914","ttmi_14916","ttmi_1526","ttmi_1562","ttmi_1573","ttmi_1581","ttmi_1623","ttmi_1626","ttmi_1636","ttmi_1640","ttmi_1643","ttmi_1647","ttmi_1649","ttmi_1676","ttmi_1689","ttmi_175","ttmi_1763","ttmi_1769","ttmi_1814","ttmi_185","ttmi_1884","ttmi_190","ttmi_196","ttmi_2014","ttmi_206","ttmi_2127","ttmi_2129","ttmi_2158","ttmi_2168","ttmi_2188","ttmi_2190","ttmi_2199","ttmi_2201","ttmi_2203","ttmi_2215","ttmi_2273","ttmi_2292","ttmi_2331","ttmi_2340","ttmi_2423","ttmi_2425","ttmi_2443","ttmi_2445","ttmi_2486","ttmi_2518","ttmi_2520","ttmi_2522","ttmi_2548","ttmi_2550","ttmi_2554","ttmi_2557","ttmi_2650","ttmi_2654","ttmi_2737","ttmi_2791","ttmi_4064","ttmi_410","ttmi_412","ttmi_414","ttmi_416","ttmi_418","ttmi_420","ttmi_422","ttmi_4222","ttmi_4223","ttmi_4268","ttmi_4279","ttmi_4320","ttmi_4323","ttmi_4336","ttmi_4345","ttmi_4380","ttmi_4381","ttmi_4397","ttmi_4434","ttmi_4508","ttmi_4511","ttmi_452","ttmi_5030","ttmi_5031","ttmi_5084","ttmi_5086","ttmi_5087","ttmi_5088","ttmi_5090","ttmi_5097","ttmi_5109","ttmi_5112","ttmi_5113","ttmi_5115","ttmi_5116","ttmi_5118","ttmi_5119","ttmi_5178","ttmi_5179","ttmi_5180","ttmi_5181","ttmi_5247","ttmi_5250","ttmi_5251","ttmi_5252","ttmi_5253","ttmi_5254","ttmi_5320","ttmi_5335","ttmi_5410","ttmi_5413","ttmi_5422","ttmi_5423","ttmi_5424","ttmi_5425","ttmi_5426","ttmi_5427","ttmi_5428","ttmi_5449","ttmi_588","ttmi_596","ttmi_6001","ttmi_608","ttmi_61","ttmi_612","ttmi_622","ttmi_624","ttmi_626","ttmi_628","ttmi_63","ttmi_630","ttmi_65","ttmi_674","ttmi_7006","ttmi_7016","ttmi_7018","ttmi_7019","ttmi_7020","ttmi_7044","ttmi_7093","ttmi_7102","ttmi_7112","ttmi_7113","ttmi_7114","ttmi_7115","ttmi_7137","ttmi_7149","ttmi_719","ttmi_725","ttmi_731","ttmi_733","ttmi_735","ttmi_737","ttmi_761","ttmi_773","ttmi_775","ttmi_779","ttmi_781","ttmi_783","ttmi_797","ttmi_8001","ttmi_8002","ttmi_8003","ttmi_8004","ttmi_8006","ttmi_8007","ttmi_8008","ttmi_8009","ttmi_8010","ttmi_8011","ttmi_8012","ttmi_8013","ttmi_8014","ttmi_8015","ttmi_8016","ttmi_8017","ttmi_8018","ttmi_8019","ttmi_8020","ttmi_8021","ttmi_8022","ttmi_8025","ttmi_8026","ttmi_8027","ttmi_8028","ttmi_8029","ttmi_8030","ttmi_8031","ttmi_8032","ttmi_8033","ttmi_8034","ttmi_8035","ttmi_8036","ttmi_8039","ttmi_8041","ttmi_8042","ttmi_8044","ttmi_8047","ttmi_8050","ttmi_8051","ttmi_8054","ttmi_8055","ttmi_8057","ttmi_8058","ttmi_8059","ttmi_8060","ttmi_8061","ttmi_8062","ttmi_8063","ttmi_8066","ttmi_8067","ttmi_8068","ttmi_8069","ttmi_8070","ttmi_8071","ttmi_8072","ttmi_8073","ttmi_8074","ttmi_8078","ttmi_8079","ttmi_8088","ttmi_8089","ttmi_8090","ttmi_8112","ttmi_8127","ttmi_8129","ttmi_8133","ttmi_8137","ttmi_8138","ttmi_827","ttmi_829","ttmi_831","ttmi_833","ttmi_9044","ttmi_9053","ttmi_9077","ttmi_9081","ttmi_9083","ttmi_9090","ttmi_9092","ttmi_9093","ttmi_9094","ttmi_9095","ttmi_9096","ttmi_9097","ttmi_9098","ttmi_9116","ttmi_9179","ttmi_9187","ttmi_9196","ttmi_9215","ttmi_9218","ttmi_9219","ttmi_9220","ttmi_9221","ttmi_9223","ttmi_927","ttmi_9304","ttmi_9417","ttmi_9418","ttmi_9490","ttmi_9491","ttmi_9492","ttmi_9493","ttmi_9494","ttmi_9499","ttmi_9500","ttmi_9510","ttmi_9511","ttmi_9521","ttmi_9522","ttmi_9523","ttmi_9524","ttmi_9526","ttmi_9564","ttmi_9565","ttmi_9566","ttmi_9567","ttmi_9585","ttmi_9586","ttmi_9611","ttmi_9612","ttmi_9628","ttmi_9635","ttmi_9637","ttmi_9641","ttmi_9642","ttmi_9644","ttmi_9657","ttmi_9658","ttmi_9659","ttmi_9675","ttmi_9677","ttmi_9678","ttmi_9679","ttmi_9680","ttmi_9705","ttmi_9711","ttmi_9761","ttmi_9779","ttmi_9780","ttmi_9781","ttmi_9782","ttmi_9783","ttmi_9820","ttmi_9821","ttmi_9822","ttmi_9823","ttmi_9825","ttmi_9827","ttmi_9855","ttmi_9856","ttmi_9857","ttmi_9858","ttmi_9859","ttmi_9860","ttmi_9861","ttmi_9862","ttmi_9863","ttmi_9865","ttmi_9866","ttmi_9867","ttmi_9868","ttmi_9869","ttmi_9870","ttmi_9871","ttmi_9872","ttmi_9873","ttmi_9881","ttmi_9882","ttmi_9883","ttmi_9884","ttmi_9885","ttmi_9887","ttmi_9888","ttmi_9902","ttmi_9909","ttmi_9932","ttmi_9943","ttmi_9945","ttmi_9947","ttmi_9950","ttmi_9953","ttmi_9954","ttmi_9955"],"notes":{"ttmi_2443":"mark","ttmi_14482":"mark","ttmi_11448":"engrave","ttmi_11606":"engrave","ttmi_61":"engrave","ttmi_11447":"engrave","ttmi_2518":"mark","ttmi_797":"engrave","ttmi_775":"engrave","ttmi_13636":"engrave"},"hidden":["ttmi_5413"],"craft":{"寵物光明盔甲":["ttmi_2491"],"寵物幻魔甲 (30天)":["ttmi_13585"],"寵物幻魔甲 (7天)":["ttmi_13584"],"寵物戰甲 (30天)":["ttmi_13587"],"寵物戰甲 (7天)":["ttmi_13586"],"寵物祝福盔甲":["ttmi_2497"],"寵物靈甲 (7天)":["ttmi_13588"]}};
+  var DATA = {"del":["ttmi_10018","ttmi_10028","ttmi_10029","ttmi_10032","ttmi_10034","ttmi_10035","ttmi_10036","ttmi_10037","ttmi_10038","ttmi_10051","ttmi_10052","ttmi_10105","ttmi_10106","ttmi_10150","ttmi_10193","ttmi_10194","ttmi_10195","ttmi_10196","ttmi_10197","ttmi_10198","ttmi_10240","ttmi_10376","ttmi_10377","ttmi_10378","ttmi_10380","ttmi_10390","ttmi_10391","ttmi_10392","ttmi_10484","ttmi_10485","ttmi_10486","ttmi_10487","ttmi_10495","ttmi_10497","ttmi_10499","ttmi_10504","ttmi_10516","ttmi_10517","ttmi_10520","ttmi_10526","ttmi_10528","ttmi_10529","ttmi_10538","ttmi_10539","ttmi_10540","ttmi_10541","ttmi_10543","ttmi_10544","ttmi_10545","ttmi_10546","ttmi_10547","ttmi_10565","ttmi_10600","ttmi_10602","ttmi_10604","ttmi_10621","ttmi_10676","ttmi_10740","ttmi_10760","ttmi_10761","ttmi_10762","ttmi_10763","ttmi_10764","ttmi_10783","ttmi_10849","ttmi_10850","ttmi_10851","ttmi_10852","ttmi_10853","ttmi_10854","ttmi_10855","ttmi_10856","ttmi_10857","ttmi_10858","ttmi_10859","ttmi_10860","ttmi_10861","ttmi_10862","ttmi_10863","ttmi_10864","ttmi_10865","ttmi_10866","ttmi_10886","ttmi_10887","ttmi_10888","ttmi_10890","ttmi_10892","ttmi_10893","ttmi_10894","ttmi_10895","ttmi_10911","ttmi_10912","ttmi_10914","ttmi_10948","ttmi_10949","ttmi_10950","ttmi_10952","ttmi_10953","ttmi_10954","ttmi_10955","ttmi_10956","ttmi_10957","ttmi_10958","ttmi_10959","ttmi_10960","ttmi_11100","ttmi_11101","ttmi_11102","ttmi_11103","ttmi_11104","ttmi_11105","ttmi_11106","ttmi_11107","ttmi_11108","ttmi_11109","ttmi_11110","ttmi_11111","ttmi_11112","ttmi_11113","ttmi_11114","ttmi_11115","ttmi_11379","ttmi_11380","ttmi_11381","ttmi_11382","ttmi_11383","ttmi_11384","ttmi_11385","ttmi_11386","ttmi_11387","ttmi_11388","ttmi_11407","ttmi_11408","ttmi_11409","ttmi_11424","ttmi_11428","ttmi_11429","ttmi_11446","ttmi_11482","ttmi_11486","ttmi_11487","ttmi_11488","ttmi_11489","ttmi_11490","ttmi_11507","ttmi_11555","ttmi_11557","ttmi_11653","ttmi_11679","ttmi_11681","ttmi_11682","ttmi_11781","ttmi_11782","ttmi_11783","ttmi_11784","ttmi_11785","ttmi_11786","ttmi_11787","ttmi_11788","ttmi_11789","ttmi_11790","ttmi_11791","ttmi_11792","ttmi_11849","ttmi_11850","ttmi_11886","ttmi_11887","ttmi_11889","ttmi_11890","ttmi_11892","ttmi_11893","ttmi_11937","ttmi_12109","ttmi_12110","ttmi_12111","ttmi_12112","ttmi_12113","ttmi_12114","ttmi_12115","ttmi_12116","ttmi_12117","ttmi_12121","ttmi_12122","ttmi_12123","ttmi_12124","ttmi_12125","ttmi_12126","ttmi_12441","ttmi_12460","ttmi_12461","ttmi_12462","ttmi_12463","ttmi_12464","ttmi_12465","ttmi_12466","ttmi_12467","ttmi_12468","ttmi_12469","ttmi_12470","ttmi_12471","ttmi_12520","ttmi_12521","ttmi_12906","ttmi_12909","ttmi_12910","ttmi_12912","ttmi_12913","ttmi_12914","ttmi_12915","ttmi_12916","ttmi_12989","ttmi_12990","ttmi_13003","ttmi_13004","ttmi_13005","ttmi_13007","ttmi_13008","ttmi_13011","ttmi_13013","ttmi_13014","ttmi_13017","ttmi_13018","ttmi_13019","ttmi_13021","ttmi_13023","ttmi_13024","ttmi_13027","ttmi_13028","ttmi_13030","ttmi_13090","ttmi_13133","ttmi_13134","ttmi_13135","ttmi_13136","ttmi_13139","ttmi_13141","ttmi_13142","ttmi_13143","ttmi_13144","ttmi_13145","ttmi_13146","ttmi_13149","ttmi_13151","ttmi_13153","ttmi_13154","ttmi_13156","ttmi_13159","ttmi_13162","ttmi_13163","ttmi_13164","ttmi_13165","ttmi_13166","ttmi_13167","ttmi_13168","ttmi_13171","ttmi_13258","ttmi_13261","ttmi_13262","ttmi_13265","ttmi_13266","ttmi_13268","ttmi_13270","ttmi_13271","ttmi_13272","ttmi_13275","ttmi_13276","ttmi_13280","ttmi_13281","ttmi_13282","ttmi_13285","ttmi_13286","ttmi_13290","ttmi_13292","ttmi_13294","ttmi_13295","ttmi_13296","ttmi_13297","ttmi_13298","ttmi_13299","ttmi_13300","ttmi_13445","ttmi_13579","ttmi_13582","ttmi_13592","ttmi_13593","ttmi_13594","ttmi_13595","ttmi_13596","ttmi_13597","ttmi_13599","ttmi_13668","ttmi_13676","ttmi_13826","ttmi_13829","ttmi_13830","ttmi_13864","ttmi_13888","ttmi_13889","ttmi_13898","ttmi_13921","ttmi_13922","ttmi_13923","ttmi_13924","ttmi_13925","ttmi_13943","ttmi_13945","ttmi_13946","ttmi_1396","ttmi_13977","ttmi_13978","ttmi_1398","ttmi_13980","ttmi_13983","ttmi_13986","ttmi_13989","ttmi_13992","ttmi_13995","ttmi_13998","ttmi_14001","ttmi_14004","ttmi_14057","ttmi_14060","ttmi_14061","ttmi_14063","ttmi_14064","ttmi_14117","ttmi_14293","ttmi_14294","ttmi_14295","ttmi_14296","ttmi_14297","ttmi_14298","ttmi_14299","ttmi_14300","ttmi_14301","ttmi_14320","ttmi_14321","ttmi_14323","ttmi_14328","ttmi_14329","ttmi_14330","ttmi_14331","ttmi_14340","ttmi_14460","ttmi_14461","ttmi_14462","ttmi_14463","ttmi_14481","ttmi_14483","ttmi_14486","ttmi_14488","ttmi_14501","ttmi_14502","ttmi_14535","ttmi_14580","ttmi_14586","ttmi_14631","ttmi_14672","ttmi_14689","ttmi_14741","ttmi_14742","ttmi_14773","ttmi_14774","ttmi_14775","ttmi_14776","ttmi_14779","ttmi_14781","ttmi_14794","ttmi_14797","ttmi_1518","ttmi_1543","ttmi_1588","ttmi_1739","ttmi_1747","ttmi_1781","ttmi_1845","ttmi_1943","ttmi_2044","ttmi_2307","ttmi_2329","ttmi_2393","ttmi_2447","ttmi_2481","ttmi_2546","ttmi_2702","ttmi_2720","ttmi_2789","ttmi_4190","ttmi_4191","ttmi_4192","ttmi_4193","ttmi_4194","ttmi_4198","ttmi_4202","ttmi_4206","ttmi_4207","ttmi_4208","ttmi_4209","ttmi_4210","ttmi_4214","ttmi_4215","ttmi_4218","ttmi_4219","ttmi_4382","ttmi_4396","ttmi_4440","ttmi_4441","ttmi_4442","ttmi_4443","ttmi_4444","ttmi_4445","ttmi_4446","ttmi_4447","ttmi_4507","ttmi_4512","ttmi_473","ttmi_495","ttmi_497","ttmi_5114","ttmi_5117","ttmi_5186","ttmi_5187","ttmi_5188","ttmi_5189","ttmi_5194","ttmi_5195","ttmi_5196","ttmi_5197","ttmi_5202","ttmi_5203","ttmi_5204","ttmi_5205","ttmi_5317","ttmi_5318","ttmi_5319","ttmi_5411","ttmi_5450","ttmi_7042","ttmi_7043","ttmi_710","ttmi_7121","ttmi_7122","ttmi_7123","ttmi_7135","ttmi_7155","ttmi_7156","ttmi_7157","ttmi_7158","ttmi_7159","ttmi_7160","ttmi_7161","ttmi_7163","ttmi_7204","ttmi_7205","ttmi_7206","ttmi_7207","ttmi_7208","ttmi_7209","ttmi_7210","ttmi_7211","ttmi_7212","ttmi_7213","ttmi_7214","ttmi_7215","ttmi_8110","ttmi_8111","ttmi_9057","ttmi_9058","ttmi_9059","ttmi_9102","ttmi_9118","ttmi_9120","ttmi_9122","ttmi_9123","ttmi_9197","ttmi_9324","ttmi_9371","ttmi_9372","ttmi_9373","ttmi_9374","ttmi_9375","ttmi_9376","ttmi_9377","ttmi_9378","ttmi_9379","ttmi_9411","ttmi_9414","ttmi_9424","ttmi_9459","ttmi_9460","ttmi_9461","ttmi_9462","ttmi_9463","ttmi_9466","ttmi_9467","ttmi_9468","ttmi_9469","ttmi_9470","ttmi_9473","ttmi_9474","ttmi_9475","ttmi_9476","ttmi_9568","ttmi_9587","ttmi_9588","ttmi_9631","ttmi_9715","ttmi_9784","ttmi_9786","ttmi_9787","ttmi_9824","ttmi_9891","ttmi_9903","ttmi_9907","ttmi_9908","ttmi_9925","ttmi_9926"],"red":["afk_aq_mask","afk_cs_d1","afk_cs_d3","afk_cs_d4","afk_cs_e1","afk_cs_e2","afk_cs_e3","afk_cs_g1","afk_cs_g3","afk_cs_i1","afk_cs_i3","afk_cs_k2","afk_cs_k3","afk_cs_m1","afk_cs_w3","afk_cs_w4","afk_mat_yh_head","afk_mat_yh_nail","afk_mat_yh_rib","afk_mat_yh_spine","afk_mat_yh_tail","afk_mat_yh_wing","afk_q_hd_echo","afk_q_hd_note","afk_q_hd_ord_earth","afk_q_hd_ord_fire","afk_q_hd_ord_water","afk_q_hd_ord_wind","afk_q_hd_resid","afk_q_hd_seal","afk_q_hp_m_ant","afk_q_hp_m_faf","afk_q_hp_m_lin","afk_q_hp_m_val","afk_q_lion_crest","afk_q_lion_letter","afk_q_lion_list","afk_q_lion_petal","afk_set_old_bone_armor","afk_set_old_bone_helm","afk_set_old_bone_shield","afk_set_old_gnome_cloak","afk_set_old_gnome_helm","afk_set_old_gnome_shield","afk_set_old_oasis_armor","afk_set_old_oasis_cloak","afk_set_old_oasis_helm","afk_set_old_oasis_shield","afk_set_sh_armor","afk_set_sh_boots","afk_set_sh_cloak","afk_set_sh_gloves","afk_set_sh_helm","afk_set_wet_armor","afk_set_wet_boots","afk_set_wet_cloak","afk_set_wet_gloves","afk_set_wet_hat","afk_set_wet_headgear","afk_set_wet_hood","potion_heal_ttmi_125","potion_heal_ttmi_127","potion_heal_ttmi_129","potion_heal_ttmi_149","potion_heal_ttmi_4422","potion_heal_ttmi_9400","potion_heal_ttmi_9935","relic_priest_collar","relic_priest_gloves","relic_priest_hood","relic_priest_robe","relic_priest_sandals","ttmi_1001","ttmi_10045","ttmi_10046","ttmi_1005","ttmi_10063","ttmi_1009","ttmi_10103","ttmi_10104","ttmi_10110","ttmi_10111","ttmi_1019","ttmi_10277","ttmi_10279","ttmi_10281","ttmi_10285","ttmi_10297","ttmi_10298","ttmi_10333","ttmi_10389","ttmi_1041","ttmi_1043","ttmi_10462","ttmi_10463","ttmi_1047","ttmi_1049","ttmi_10490","ttmi_10491","ttmi_10503","ttmi_1051","ttmi_10514","ttmi_10531","ttmi_10532","ttmi_10550","ttmi_10551","ttmi_10568","ttmi_10569","ttmi_10570","ttmi_10580","ttmi_1063","ttmi_10638","ttmi_10640","ttmi_10641","ttmi_10642","ttmi_10643","ttmi_10644","ttmi_10656","ttmi_1067","ttmi_10678","ttmi_10709","ttmi_10712","ttmi_10720","ttmi_10767","ttmi_10769","ttmi_10771","ttmi_10772","ttmi_10773","ttmi_10775","ttmi_10778","ttmi_10779","ttmi_10780","ttmi_10889","ttmi_10891","ttmi_10903","ttmi_10907","ttmi_10946","ttmi_10947","ttmi_10980","ttmi_10981","ttmi_11090","ttmi_11417","ttmi_11425","ttmi_11441","ttmi_11442","ttmi_11443","ttmi_11444","ttmi_11445","ttmi_11447","ttmi_11448","ttmi_11477","ttmi_11479","ttmi_11480","ttmi_11498","ttmi_11502","ttmi_11503","ttmi_11506","ttmi_11518","ttmi_11577","ttmi_11578","ttmi_11606","ttmi_11608","ttmi_11637","ttmi_11638","ttmi_11639","ttmi_11640","ttmi_11641","ttmi_11642","ttmi_11643","ttmi_11696","ttmi_11697","ttmi_11698","ttmi_11699","ttmi_11721","ttmi_11722","ttmi_11794","ttmi_11795","ttmi_11822","ttmi_11825","ttmi_11829","ttmi_11830","ttmi_11851","ttmi_11852","ttmi_11863","ttmi_11866","ttmi_11878","ttmi_11882","ttmi_11883","ttmi_11884","ttmi_11898","ttmi_11936","ttmi_11938","ttmi_11980","ttmi_12027","ttmi_12060","ttmi_12061","ttmi_12064","ttmi_12065","ttmi_12473","ttmi_12474","ttmi_12476","ttmi_12477","ttmi_12478","ttmi_12479","ttmi_12480","ttmi_12481","ttmi_12482","ttmi_12483","ttmi_12485","ttmi_12486","ttmi_12487","ttmi_12513","ttmi_12894","ttmi_12895","ttmi_12922","ttmi_12925","ttmi_12927","ttmi_12941","ttmi_13002","ttmi_13012","ttmi_13022","ttmi_13051","ttmi_13057","ttmi_13076","ttmi_13081","ttmi_13085","ttmi_13129","ttmi_13130","ttmi_13131","ttmi_13186","ttmi_13188","ttmi_13189","ttmi_13191","ttmi_13192","ttmi_13194","ttmi_13195","ttmi_13323","ttmi_13324","ttmi_13340","ttmi_13341","ttmi_13342","ttmi_13343","ttmi_13403","ttmi_13416","ttmi_13417","ttmi_13418","ttmi_13419","ttmi_13422","ttmi_13423","ttmi_13428","ttmi_13430","ttmi_13431","ttmi_13432","ttmi_13591","ttmi_13631","ttmi_13636","ttmi_13652","ttmi_13660","ttmi_13679","ttmi_1368","ttmi_13710","ttmi_13712","ttmi_13713","ttmi_13714","ttmi_13715","ttmi_13716","ttmi_13717","ttmi_13718","ttmi_13719","ttmi_13720","ttmi_13721","ttmi_13722","ttmi_13723","ttmi_13724","ttmi_13725","ttmi_13726","ttmi_13728","ttmi_13729","ttmi_1373","ttmi_1375","ttmi_13859","ttmi_13893","ttmi_13894","ttmi_13895","ttmi_13900","ttmi_13901","ttmi_13902","ttmi_13903","ttmi_13928","ttmi_13948","ttmi_13949","ttmi_13950","ttmi_13951","ttmi_13957","ttmi_14051","ttmi_14054","ttmi_14081","ttmi_14082","ttmi_14083","ttmi_14084","ttmi_14118","ttmi_14119","ttmi_14120","ttmi_14121","ttmi_1414","ttmi_14190","ttmi_14223","ttmi_14268","ttmi_14314","ttmi_14315","ttmi_14316","ttmi_14322","ttmi_14336","ttmi_14337","ttmi_14434","ttmi_14444","ttmi_14445","ttmi_14452","ttmi_14468","ttmi_14471","ttmi_14472","ttmi_14482","ttmi_14485","ttmi_14516","ttmi_14527","ttmi_14528","ttmi_14530","ttmi_14548","ttmi_14549","ttmi_14550","ttmi_14552","ttmi_14553","ttmi_14560","ttmi_14564","ttmi_14565","ttmi_14566","ttmi_14567","ttmi_14568","ttmi_14570","ttmi_14572","ttmi_14576","ttmi_14584","ttmi_14610","ttmi_14611","ttmi_14612","ttmi_14613","ttmi_14614","ttmi_14617","ttmi_14627","ttmi_14628","ttmi_14629","ttmi_14630","ttmi_14648","ttmi_14664","ttmi_14665","ttmi_14666","ttmi_14693","ttmi_14716","ttmi_14722","ttmi_14724","ttmi_14730","ttmi_14772","ttmi_14802","ttmi_14807","ttmi_14808","ttmi_14810","ttmi_14812","ttmi_14813","ttmi_14814","ttmi_14815","ttmi_14816","ttmi_14817","ttmi_14818","ttmi_14819","ttmi_14820","ttmi_14821","ttmi_14822","ttmi_14825","ttmi_14826","ttmi_14827","ttmi_14828","ttmi_14829","ttmi_14830","ttmi_14831","ttmi_14832","ttmi_14833","ttmi_14834","ttmi_14835","ttmi_14836","ttmi_14837","ttmi_14838","ttmi_14839","ttmi_14840","ttmi_14842","ttmi_14843","ttmi_14844","ttmi_14845","ttmi_14846","ttmi_14847","ttmi_14848","ttmi_14849","ttmi_14850","ttmi_14852","ttmi_14853","ttmi_14854","ttmi_14855","ttmi_14856","ttmi_14857","ttmi_14858","ttmi_14859","ttmi_14860","ttmi_14862","ttmi_14863","ttmi_14864","ttmi_14865","ttmi_14868","ttmi_14869","ttmi_14870","ttmi_14871","ttmi_14873","ttmi_14874","ttmi_14876","ttmi_14877","ttmi_14878","ttmi_14879","ttmi_14880","ttmi_14881","ttmi_14882","ttmi_14883","ttmi_14884","ttmi_14885","ttmi_14886","ttmi_14887","ttmi_14914","ttmi_14916","ttmi_1526","ttmi_1562","ttmi_1573","ttmi_1581","ttmi_1623","ttmi_1626","ttmi_1636","ttmi_1640","ttmi_1643","ttmi_1647","ttmi_1649","ttmi_1676","ttmi_1689","ttmi_175","ttmi_1763","ttmi_1769","ttmi_1814","ttmi_185","ttmi_1884","ttmi_190","ttmi_196","ttmi_2014","ttmi_206","ttmi_2127","ttmi_2129","ttmi_2158","ttmi_2168","ttmi_2188","ttmi_2190","ttmi_2199","ttmi_2201","ttmi_2203","ttmi_2215","ttmi_2273","ttmi_2292","ttmi_2331","ttmi_2340","ttmi_2423","ttmi_2425","ttmi_2443","ttmi_2445","ttmi_2486","ttmi_2518","ttmi_2520","ttmi_2522","ttmi_2548","ttmi_2550","ttmi_2554","ttmi_2557","ttmi_2650","ttmi_2654","ttmi_2737","ttmi_2791","ttmi_4064","ttmi_410","ttmi_412","ttmi_414","ttmi_416","ttmi_418","ttmi_420","ttmi_422","ttmi_4222","ttmi_4223","ttmi_4268","ttmi_4279","ttmi_4320","ttmi_4323","ttmi_4336","ttmi_4345","ttmi_4380","ttmi_4381","ttmi_4397","ttmi_4434","ttmi_4508","ttmi_4511","ttmi_452","ttmi_5030","ttmi_5031","ttmi_5084","ttmi_5086","ttmi_5087","ttmi_5088","ttmi_5090","ttmi_5097","ttmi_5109","ttmi_5112","ttmi_5113","ttmi_5115","ttmi_5116","ttmi_5118","ttmi_5119","ttmi_5178","ttmi_5179","ttmi_5180","ttmi_5181","ttmi_5247","ttmi_5250","ttmi_5251","ttmi_5252","ttmi_5253","ttmi_5254","ttmi_5320","ttmi_5335","ttmi_5410","ttmi_5413","ttmi_5422","ttmi_5423","ttmi_5424","ttmi_5425","ttmi_5426","ttmi_5427","ttmi_5428","ttmi_5449","ttmi_588","ttmi_596","ttmi_6001","ttmi_608","ttmi_61","ttmi_612","ttmi_622","ttmi_624","ttmi_626","ttmi_628","ttmi_63","ttmi_630","ttmi_65","ttmi_674","ttmi_7006","ttmi_7016","ttmi_7018","ttmi_7019","ttmi_7020","ttmi_7044","ttmi_7093","ttmi_7102","ttmi_7112","ttmi_7113","ttmi_7114","ttmi_7115","ttmi_7137","ttmi_7149","ttmi_719","ttmi_725","ttmi_731","ttmi_733","ttmi_735","ttmi_737","ttmi_761","ttmi_773","ttmi_775","ttmi_779","ttmi_781","ttmi_783","ttmi_797","ttmi_8001","ttmi_8002","ttmi_8003","ttmi_8004","ttmi_8006","ttmi_8007","ttmi_8008","ttmi_8009","ttmi_8010","ttmi_8011","ttmi_8012","ttmi_8013","ttmi_8014","ttmi_8015","ttmi_8016","ttmi_8017","ttmi_8018","ttmi_8019","ttmi_8020","ttmi_8021","ttmi_8022","ttmi_8025","ttmi_8026","ttmi_8027","ttmi_8028","ttmi_8029","ttmi_8030","ttmi_8031","ttmi_8032","ttmi_8033","ttmi_8034","ttmi_8035","ttmi_8036","ttmi_8039","ttmi_8041","ttmi_8042","ttmi_8044","ttmi_8047","ttmi_8050","ttmi_8051","ttmi_8054","ttmi_8055","ttmi_8057","ttmi_8058","ttmi_8059","ttmi_8060","ttmi_8061","ttmi_8062","ttmi_8063","ttmi_8066","ttmi_8067","ttmi_8068","ttmi_8069","ttmi_8070","ttmi_8071","ttmi_8072","ttmi_8073","ttmi_8074","ttmi_8078","ttmi_8079","ttmi_8088","ttmi_8089","ttmi_8090","ttmi_8112","ttmi_8127","ttmi_8129","ttmi_8133","ttmi_8137","ttmi_8138","ttmi_827","ttmi_829","ttmi_831","ttmi_833","ttmi_9044","ttmi_9053","ttmi_9077","ttmi_9081","ttmi_9083","ttmi_9090","ttmi_9092","ttmi_9093","ttmi_9094","ttmi_9095","ttmi_9096","ttmi_9097","ttmi_9098","ttmi_9116","ttmi_9179","ttmi_9187","ttmi_9196","ttmi_9215","ttmi_9218","ttmi_9219","ttmi_9220","ttmi_9221","ttmi_9223","ttmi_927","ttmi_9304","ttmi_9417","ttmi_9418","ttmi_9490","ttmi_9491","ttmi_9492","ttmi_9493","ttmi_9494","ttmi_9499","ttmi_9500","ttmi_9510","ttmi_9511","ttmi_9521","ttmi_9522","ttmi_9523","ttmi_9524","ttmi_9526","ttmi_9564","ttmi_9565","ttmi_9566","ttmi_9567","ttmi_9585","ttmi_9586","ttmi_9611","ttmi_9612","ttmi_9628","ttmi_9635","ttmi_9637","ttmi_9641","ttmi_9642","ttmi_9644","ttmi_9657","ttmi_9658","ttmi_9659","ttmi_9675","ttmi_9677","ttmi_9678","ttmi_9679","ttmi_9680","ttmi_9705","ttmi_9711","ttmi_9761","ttmi_9779","ttmi_9780","ttmi_9781","ttmi_9782","ttmi_9783","ttmi_9820","ttmi_9821","ttmi_9822","ttmi_9823","ttmi_9825","ttmi_9827","ttmi_9855","ttmi_9856","ttmi_9857","ttmi_9858","ttmi_9859","ttmi_9860","ttmi_9861","ttmi_9862","ttmi_9863","ttmi_9865","ttmi_9866","ttmi_9867","ttmi_9868","ttmi_9869","ttmi_9870","ttmi_9871","ttmi_9872","ttmi_9873","ttmi_9881","ttmi_9882","ttmi_9883","ttmi_9884","ttmi_9885","ttmi_9887","ttmi_9888","ttmi_9902","ttmi_9909","ttmi_9932","ttmi_9943","ttmi_9945","ttmi_9947","ttmi_9950","ttmi_9953","ttmi_9954","ttmi_9955"],"notes":{"ttmi_2443":"mark","ttmi_14482":"mark","ttmi_11448":"engrave","ttmi_11606":"engrave","ttmi_61":"engrave","ttmi_11447":"engrave","ttmi_2518":"mark","ttmi_797":"engrave","ttmi_775":"engrave","ttmi_13636":"engrave"},"hidden":["ttmi_5413"],"craft":{"\u5bf5\u7269\u5149\u660e\u76d4\u7532":["ttmi_2491"],"\u5bf5\u7269\u5e7b\u9b54\u7532 (30\u5929)":["ttmi_13585"],"\u5bf5\u7269\u5e7b\u9b54\u7532 (7\u5929)":["ttmi_13584"],"\u5bf5\u7269\u6230\u7532 (30\u5929)":["ttmi_13587"],"\u5bf5\u7269\u6230\u7532 (7\u5929)":["ttmi_13586"],"\u5bf5\u7269\u795d\u798f\u76d4\u7532":["ttmi_2497"],"\u5bf5\u7269\u9748\u7532 (7\u5929)":["ttmi_13588"]}};
   var K = 0.3;
   var toSet = function (a) { var o = Object.create(null); (a || []).forEach(function (x) { o[x] = 1; }); return o; };
   var DEL = toSet(DATA.del), RED = toSet(DATA.red), PET = Object.create(null);
   
   
-  var EXTRA = /^失去氣息的 ?(封印的傲慢之塔\d+樓傳送符|魔法書|技術書|戰士的印記|精靈水晶|黑暗精靈水晶|死亡騎士的烈炎之劍)/;
+  var EXTRA = /^\u5931\u53bb\u6c23\u606f\u7684 ?(\u5c01\u5370\u7684\u50b2\u6162\u4e4b\u5854\d+\u6a13\u50b3\u9001\u7b26|\u9b54\u6cd5\u66f8|\u6280\u8853\u66f8|\u6230\u58eb\u7684\u5370\u8a18|\u7cbe\u9748\u6c34\u6676|\u9ed1\u6697\u7cbe\u9748\u6c34\u6676|\u6b7b\u4ea1\u9a0e\u58eb\u7684\u70c8\u708e\u4e4b\u528d)/;
   var extra = []; Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && EXTRA.test(String(d.n || '')) && !DEL[id]) { DEL[id] = 1; extra.push(id); } });
   
   
@@ -26,18 +26,18 @@
   
   ['ttmi_12487', 'ttmi_12488'].forEach(function (id) { if (DB.items[id] && !DEL[id]) { DEL[id] = 1; extra.push(id); } });
   
-  Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && /^純白的沙：/.test(String(d.n || '')) && !DEL[id]) { DEL[id] = 1; extra.push(id); } });
+  Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && /^\u7d14\u767d\u7684\u6c99\uff1a/.test(String(d.n || '')) && !DEL[id]) { DEL[id] = 1; extra.push(id); } });
   
   
   var QUEST_KEEP = Object.create(null);
   var keepQuest = function (id, reason) { if (typeof id !== 'string' || !DB.items[id]) return; var a = QUEST_KEEP[id] || (QUEST_KEEP[id] = []); if (a.indexOf(reason) < 0) a.push(reason); };
   if (typeof TRIAL_Q !== 'undefined') Object.keys(TRIAL_Q).forEach(function (key) {
-    var q = TRIAL_Q[key]; (q.reqs || []).forEach(function (r) { keepQuest(r[0], '任務需求：' + key); });
-    (q.rewards || []).forEach(function (id) { keepQuest(id, '固定任務獎勵：' + key); });
+    var q = TRIAL_Q[key]; (q.reqs || []).forEach(function (r) { keepQuest(r[0], '\u4efb\u52d9\u9700\u6c42\uff1a' + key); });
+    (q.rewards || []).forEach(function (id) { keepQuest(id, '\u56fa\u5b9a\u4efb\u52d9\u734e\u52f5\uff1a' + key); });
   });
-  Object.keys(DB.items).forEach(function (id) { if (DB.items[id].questItem) keepQuest(id, '任務道具'); });
+  Object.keys(DB.items).forEach(function (id) { if (DB.items[id].questItem) keepQuest(id, '\u4efb\u52d9\u9053\u5177'); });
   if (W.AFK_JUNKQ && W.AFK_JUNKQ.tiers) W.AFK_JUNKQ.tiers().slice(1).forEach(function (list, i) {
-    list.forEach(function (id) { keepQuest(id, '古物劇情／常駐委託：' + (i + 1)); });
+    list.forEach(function (id) { keepQuest(id, '\u53e4\u7269\u5287\u60c5\uff0f\u5e38\u99d0\u59d4\u8a17\uff1a' + (i + 1)); });
   });
   var restoredQuests = Object.keys(DEL).filter(function (id) { return !!QUEST_KEEP[id]; });
   restoredQuests.forEach(function (id) { delete DEL[id]; });
@@ -73,7 +73,7 @@
   extra = extra.filter(function (id) { return !CRAFT_KEEP[id]; });
   
   
-  Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (!d || QUEST_KEEP[id] || !/^失去氣息的 ?封印的傲慢之塔([2-9]|10)樓傳送符/.test(String(d.n || ''))) return; delete CRAFT_KEEP[id]; if (!DEL[id]) { DEL[id] = 1; extra.push(id); } });
+  Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (!d || QUEST_KEEP[id] || !/^\u5931\u53bb\u6c23\u606f\u7684 ?\u5c01\u5370\u7684\u50b2\u6162\u4e4b\u5854([2-9]|10)\u6a13\u50b3\u9001\u7b26/.test(String(d.n || ''))) return; delete CRAFT_KEEP[id]; if (!DEL[id]) { DEL[id] = 1; extra.push(id); } });
   Object.keys(DATA.craft).forEach(function (n) { DATA.craft[n].forEach(function (id) { PET[id] = 1; }); });
   var TABLES = ['MOB_DROPS', 'DARK_WEAPON_DROPS', 'DARK_CRYSTAL_DROPS', 'DRAGON_DROPS', 'WARRIOR_DROPS', 'MEM_DROPS'];
   var tbl = function (n) { try { return (0, eval)('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } };
@@ -127,7 +127,7 @@
   
   var PET_BASE = 'pet_arm_steel', CRYSTAL = 'ttmi_7102';
   var pets = function () {
-    Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && d.slot === 'petarm' && /\s*\((\d+)天\)\s*$/.test(d.n || '')) d.n = String(d.n).replace(/\s*\((\d+)天\)\s*$/, ''); });
+    Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && d.slot === 'petarm' && /\s*\((\d+)\u5929\)\s*$/.test(d.n || '')) d.n = String(d.n).replace(/\s*\((\d+)\u5929\)\s*$/, ''); });
     var A = W.AFK_TTMI_ITEMS, R = A && A.recipes; if (!R || !DB.items[PET_BASE] || !DB.items[CRYSTAL]) return;
     var made = Object.create(null);
     Object.keys(DATA.craft).forEach(function (n) {
@@ -135,18 +135,18 @@
       if (made[d.n] || R.some(function (r) { return r && r.result === id && r.afkPetCraft; })) { made[d.n] = 1; return; }
       made[d.n] = 1;
       R.push({ result: id, req: [{ id: PET_BASE, cnt: 1 }, { id: CRYSTAL, cnt: 50 }, { id: 'gold', cnt: Math.max(10000, Math.round((Number(d.p) || 50000) * 2)) }], yield: 1, afkPetCraft: true });
-      d.d = String(d.d || '').replace(/\n?【製作】[^\n]*/, '') + '\n【製作】古物與材料工坊：寵物鋼鐵盔甲 ×1＋魔法結晶體 ×50＋金幣。';
+      d.d = String(d.d || '').replace(/\n?\u3010\u88fd\u4f5c\u3011[^\n]*/, '') + '\n\u3010\u88fd\u4f5c\u3011\u53e4\u7269\u8207\u6750\u6599\u5de5\u574a\uff1a\u5bf5\u7269\u92fc\u9435\u76d4\u7532 ×1\uff0b\u9b54\u6cd5\u7d50\u6676\u9ad4 ×50\uff0b\u91d1\u5e63\u3002';
     });
   };
   
-  var NOTE = { engrave: '【刻印】使用刻印所需的材料（刻印系統尚未開放）。', mark: '【印記】開啟印記系統的必備材料（印記系統尚未開放）。' };
+  var NOTE = { engrave: '\u3010\u523b\u5370\u3011\u4f7f\u7528\u523b\u5370\u6240\u9700\u7684\u6750\u6599\uff08\u523b\u5370\u7cfb\u7d71\u5c1a\u672a\u958b\u653e\uff09\u3002', mark: '\u3010\u5370\u8a18\u3011\u958b\u555f\u5370\u8a18\u7cfb\u7d71\u7684\u5fc5\u5099\u6750\u6599\uff08\u5370\u8a18\u7cfb\u7d71\u5c1a\u672a\u958b\u653e\uff09\u3002' };
   var notes = function () {
     Object.keys(DATA.notes).forEach(function (id) { var d = DB.items[id], t = NOTE[DATA.notes[id]]; if (!d || !t || String(d.d || '').indexOf(t) >= 0) return; d.d = String(d.d || '') + '\n' + t; });
     (DATA.hidden || []).forEach(function (id) { if (DB.items[id]) DB.items[id].afkRebirthHidden = true; });   
   };
   
   
-  var ADD_1120 = [["克特", "ttmi_1814", 0.3], ["克特", "ttmi_13188", 0.3], ["克特", "ttmi_13186", 0.3], ["強盜", "ttmi_13859", 0.003], ["強盜頭目", "ttmi_13859", 0.003], ["克特", "ttmi_13191", 0.3], ["克特", "ttmi_13189", 0.3], ["惡魔", "ttmi_1769", 0.3], ["克特", "ttmi_13192", 0.3], ["曼波兔", "ttmi_10045", 0.003], ["曼波兔", "ttmi_10046", 0.003], ["安塔瑞斯", "ttmi_14612", 0.3], ["克特", "ttmi_13195", 0.3], ["克特", "ttmi_13194", 0.3], ["林德拜爾", "ttmi_14614", 0.3], ["克特", "ttmi_2203", 0.3], ["法利昂", "ttmi_14613", 0.3], ["水靈之主", "ttmi_11851", 0.003], ["深淵水靈", "ttmi_11851", 0.003], ["水精靈王", "ttmi_11851", 0.003], ["骷髏", "ttmi_2486", 0.003], ["骷髏弓箭手", "ttmi_2486", 0.003], ["骷髏斧手", "ttmi_2486", 0.003], ["骷髏槍兵", "ttmi_2486", 0.003], ["骷髏神射手", "ttmi_2486", 0.003], ["骷髏警衛", "ttmi_2486", 0.003], ["骷髏鬥士", "ttmi_2486", 0.003], ["深淵火靈", "ttmi_14444", 0.003], ["火精靈王", "ttmi_14444", 0.003], ["深淵風靈", "ttmi_14445", 0.003], ["風精靈王", "ttmi_14445", 0.003], ["妖魔", "ttmi_11938", 0.003], ["妖魔弓箭手", "ttmi_11938", 0.003], ["妖魔鬥士", "ttmi_11938", 0.003], ["妖魔法師", "ttmi_11938", 0.003], ["妖魔巡守", "ttmi_11938", 0.003], ["火靈之主", "ttmi_11852", 0.003], ["深淵火靈", "ttmi_11852", 0.003], ["火精靈王", "ttmi_11852", 0.003], ["惡魔", "ttmi_13900", 0.3]];
+  var ADD_1120 = [["\u514b\u7279", "ttmi_1814", 0.3], ["\u514b\u7279", "ttmi_13188", 0.3], ["\u514b\u7279", "ttmi_13186", 0.3], ["\u5f37\u76dc", "ttmi_13859", 0.003], ["\u5f37\u76dc\u982d\u76ee", "ttmi_13859", 0.003], ["\u514b\u7279", "ttmi_13191", 0.3], ["\u514b\u7279", "ttmi_13189", 0.3], ["\u60e1\u9b54", "ttmi_1769", 0.3], ["\u514b\u7279", "ttmi_13192", 0.3], ["\u66fc\u6ce2\u5154", "ttmi_10045", 0.003], ["\u66fc\u6ce2\u5154", "ttmi_10046", 0.003], ["\u5b89\u5854\u745e\u65af", "ttmi_14612", 0.3], ["\u514b\u7279", "ttmi_13195", 0.3], ["\u514b\u7279", "ttmi_13194", 0.3], ["\u6797\u5fb7\u62dc\u723e", "ttmi_14614", 0.3], ["\u514b\u7279", "ttmi_2203", 0.3], ["\u6cd5\u5229\u6602", "ttmi_14613", 0.3], ["\u6c34\u9748\u4e4b\u4e3b", "ttmi_11851", 0.003], ["\u6df1\u6df5\u6c34\u9748", "ttmi_11851", 0.003], ["\u6c34\u7cbe\u9748\u738b", "ttmi_11851", 0.003], ["\u9ab7\u9acf", "ttmi_2486", 0.003], ["\u9ab7\u9acf\u5f13\u7bad\u624b", "ttmi_2486", 0.003], ["\u9ab7\u9acf\u65a7\u624b", "ttmi_2486", 0.003], ["\u9ab7\u9acf\u69cd\u5175", "ttmi_2486", 0.003], ["\u9ab7\u9acf\u795e\u5c04\u624b", "ttmi_2486", 0.003], ["\u9ab7\u9acf\u8b66\u885b", "ttmi_2486", 0.003], ["\u9ab7\u9acf\u9b25\u58eb", "ttmi_2486", 0.003], ["\u6df1\u6df5\u706b\u9748", "ttmi_14444", 0.003], ["\u706b\u7cbe\u9748\u738b", "ttmi_14444", 0.003], ["\u6df1\u6df5\u98a8\u9748", "ttmi_14445", 0.003], ["\u98a8\u7cbe\u9748\u738b", "ttmi_14445", 0.003], ["\u5996\u9b54", "ttmi_11938", 0.003], ["\u5996\u9b54\u5f13\u7bad\u624b", "ttmi_11938", 0.003], ["\u5996\u9b54\u9b25\u58eb", "ttmi_11938", 0.003], ["\u5996\u9b54\u6cd5\u5e2b", "ttmi_11938", 0.003], ["\u5996\u9b54\u5de1\u5b88", "ttmi_11938", 0.003], ["\u706b\u9748\u4e4b\u4e3b", "ttmi_11852", 0.003], ["\u6df1\u6df5\u706b\u9748", "ttmi_11852", 0.003], ["\u706b\u7cbe\u9748\u738b", "ttmi_11852", 0.003], ["\u60e1\u9b54", "ttmi_13900", 0.3]];
   var addDrops = function () {
     try {
       if (typeof MOB_DROPS === 'undefined' || (typeof player !== 'undefined' && player && player.classicMode)) return;
@@ -196,8 +196,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'fix1102', name: '11/02 調整（滿等不給經驗、掉寶人數 ×16、多魯嘉給龍鑽、濃縮古代藥水、收藏冊、NPC 站位）', group: '遊戲玩法', seal: true,
-    desc: '滿等不再累積經驗；隊伍人數掉寶倍率上限 ×16；夢域鏡掉寶 ×7；多魯嘉傳家之寶改給龍之鑽石；濃縮配方改做濃縮古代藥水；拿不到的道具移出收藏冊；村莊 NPC 不再擠在一起' });
+  if (T && T.register) T.register({ id: 'fix1102', name: '11/02 \u8abf\u6574\uff08\u6eff\u7b49\u4e0d\u7d66\u7d93\u9a57\u3001\u6389\u5bf6\u4eba\u6578 ×16\u3001\u591a\u9b6f\u5609\u7d66\u9f8d\u947d\u3001\u6fc3\u7e2e\u53e4\u4ee3\u85e5\u6c34\u3001\u6536\u85cf\u518a\u3001NPC \u7ad9\u4f4d\uff09', group: '\u904a\u6232\u73a9\u6cd5', seal: true,
+    desc: '\u6eff\u7b49\u4e0d\u518d\u7d2f\u7a4d\u7d93\u9a57\uff1b\u968a\u4f0d\u4eba\u6578\u6389\u5bf6\u500d\u7387\u4e0a\u9650 ×16\uff1b\u5922\u57df\u93e1\u6389\u5bf6 ×7\uff1b\u591a\u9b6f\u5609\u50b3\u5bb6\u4e4b\u5bf6\u6539\u7d66\u9f8d\u4e4b\u947d\u77f3\uff1b\u6fc3\u7e2e\u914d\u65b9\u6539\u505a\u6fc3\u7e2e\u53e4\u4ee3\u85e5\u6c34\uff1b\u62ff\u4e0d\u5230\u7684\u9053\u5177\u79fb\u51fa\u6536\u85cf\u518a\uff1b\u6751\u838a NPC \u4e0d\u518d\u64e0\u5728\u4e00\u8d77' });
   var on = function () { return !T || T.enabled('fix1102'); };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var classic = function () { var p = P(); return !!(p && p.classicMode); };
@@ -226,7 +226,7 @@
   var DOLU = { ttmi_410: 50, ttmi_412: 1000, ttmi_414: 1500, ttmi_416: 2000, ttmi_418: 2500, ttmi_420: 3000, ttmi_422: 50000 };
   var addDia = function (n) { try { var r = W.pandoraAdjustSharedDiamonds(n) || {}; return !!r.ok; } catch (e) { return false; } };
   var doluText = function () {
-    Object.keys(DOLU).forEach(function (id) { var d = DB.items[id]; if (!d) return; if (d._afkDoluOrig == null) d._afkDoluOrig = d.d; d.d = on() ? '打開後得到龍之鑽石 ' + DOLU[id].toLocaleString() + ' 顆。' : d._afkDoluOrig; });
+    Object.keys(DOLU).forEach(function (id) { var d = DB.items[id]; if (!d) return; if (d._afkDoluOrig == null) d._afkDoluOrig = d.d; d.d = on() ? '\u6253\u958b\u5f8c\u5f97\u5230\u9f8d\u4e4b\u947d\u77f3 ' + DOLU[id].toLocaleString() + ' \u9846\u3002' : d._afkDoluOrig; });
   };
   wrapG('useItem', function (o) {
     return function (u, silent) {
@@ -235,9 +235,9 @@
         if (it && DOLU[it.id] && on() && !p.classicMode) {
           if (it.lock || !(it.cnt > 0)) return false;
           var n = DOLU[it.id];
-          if (!addDia(n)) { if (typeof logSys === 'function') logSys('<span class="text-red-400">龍之鑽石帳戶暫時無法寫入，傳家之寶沒有打開。</span>'); return false; }
+          if (!addDia(n)) { if (typeof logSys === 'function') logSys('<span class="text-red-400">\u9f8d\u4e4b\u947d\u77f3\u5e33\u6236\u66ab\u6642\u7121\u6cd5\u5beb\u5165\uff0c\u50b3\u5bb6\u4e4b\u5bf6\u6c92\u6709\u6253\u958b\u3002</span>'); return false; }
           it.cnt = (it.cnt || 1) - 1; if (it.cnt <= 0) p.inv.splice(p.inv.indexOf(it), 1);
-          if (typeof logSys === 'function') logSys('<span class="text-cyan-300">你打開了' + esc(DB.items[it.id].n) + '，得到龍之鑽石 ' + n.toLocaleString() + ' 顆。</span>');
+          if (typeof logSys === 'function') logSys('<span class="text-cyan-300">\u4f60\u6253\u958b\u4e86' + esc(DB.items[it.id].n) + '\uff0c\u5f97\u5230\u9f8d\u4e4b\u947d\u77f3 ' + n.toLocaleString() + ' \u9846\u3002</span>');
           try { if (typeof renderTabs === 'function') renderTabs(); if (typeof updateUI === 'function') updateUI(); if (typeof saveGame === 'function') saveGame(); } catch (e) {}
           return true;
         }
@@ -364,8 +364,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'soulstone', name: '靈魂石系統（扎爾）', group: '遊戲內容', seal: true,
-    desc: '席琳神殿的扎爾：每隻頭目各有一種靈魂石，使用後在訓練所單獨挑戰那隻頭目（掉落物相同）；Lv60 以上怪物、頭目會掉靈魂石與碎片，碎片 150 個或失去光芒的傳說裝備 10 件可做一顆隨機靈魂石' });
+  if (T && T.register) T.register({ id: 'soulstone', name: '\u9748\u9b42\u77f3\u7cfb\u7d71\uff08\u624e\u723e\uff09', group: '\u904a\u6232\u5167\u5bb9', seal: true,
+    desc: '\u5e2d\u7433\u795e\u6bbf\u7684\u624e\u723e\uff1a\u6bcf\u96bb\u982d\u76ee\u5404\u6709\u4e00\u7a2e\u9748\u9b42\u77f3\uff0c\u4f7f\u7528\u5f8c\u5728\u8a13\u7df4\u6240\u55ae\u7368\u6311\u6230\u90a3\u96bb\u982d\u76ee\uff08\u6389\u843d\u7269\u76f8\u540c\uff09\uff1bLv60 \u4ee5\u4e0a\u602a\u7269\u3001\u982d\u76ee\u6703\u6389\u9748\u9b42\u77f3\u8207\u788e\u7247\uff0c\u788e\u7247 150 \u500b\u6216\u5931\u53bb\u5149\u8292\u7684\u50b3\u8aaa\u88dd\u5099 10 \u4ef6\u53ef\u505a\u4e00\u9846\u96a8\u6a5f\u9748\u9b42\u77f3' });
   var on = function () { return !T || T.enabled('soulstone'); };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
@@ -374,10 +374,10 @@
   var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
   var ok = function () { var p = P(); return !!(p && on() && !p.classicMode); };
 
-  var PREFIX = 'afk_soul_', SHARD = 'mat_soulstone_shard', ROOM = 'afk_soul_room', ROOM_N = '靈魂石訓練所', HOME = 'town_sherine';
-  var NPC_ID = 'npc_afk_zal', NPC_N = '扎爾';
+  var PREFIX = 'afk_soul_', SHARD = 'mat_soulstone_shard', ROOM = 'afk_soul_room', ROOM_N = '\u9748\u9b42\u77f3\u8a13\u7df4\u6240', HOME = 'town_sherine';
+  var NPC_ID = 'npc_afk_zal', NPC_N = '\u624e\u723e';
   var RATE = { stone: 0.0002, shard: 0.02, boss: 0.05, minLv: 60 }, COST = { shard: 150, legend: 10 }, BACK_MS = 3000;
-  var ICON = 'assets/icons/items/靈魂之球.png';
+  var ICON = 'assets/icons/items/\u9748\u9b42\u4e4b\u7403.png';
 
   
   
@@ -388,7 +388,7 @@
   var PLUGIN_OK = /^afk_boss_(kenrauhel|cerenis)$|^afk_traitor_|^afk_hd_/;
   var bossLike = function (id) {
     var m = DB.mobs[id];
-    return !!(m && m.boss && (m.lv || 0) > 1 && m.n && !m.siegeEnemy && !m.noAttack && !m.pledgeEnemy && m.race !== '血盟' && !/^siege_/.test(id) && !EXCL[id]);
+    return !!(m && m.boss && (m.lv || 0) > 1 && m.n && !m.siegeEnemy && !m.noAttack && !m.pledgeEnemy && m.race !== '\u8840\u76df' && !/^siege_/.test(id) && !EXCL[id]);
   };
   
   
@@ -408,10 +408,10 @@
   var BOSSES = [];
   var mkStone = function (id, legacy) {
     var m = DB.mobs[id], sid = PREFIX + id; if (DB.items[sid]) return;
-    DB.items[sid] = { n: '靈魂石：' + m.n, type: 'etc', eff: 'afk_soulstone', soulBoss: id, req: 'all', p: 500, gachaWeight: 0, noJunk: true,
+    DB.items[sid] = { n: '\u9748\u9b42\u77f3\uff1a' + m.n, type: 'etc', eff: 'afk_soulstone', soulBoss: id, req: 'all', p: 500, gachaWeight: 0, noJunk: true,
       c: 'text-fuchsia-300', img: ICON, soulLegacy: !!legacy,
-      d: legacy ? '這顆靈魂石已經停用。讀檔時扎爾會把它換成一顆隨機的靈魂石。'
-        : '封著「' + m.n + '」（Lv' + m.lv + '）魂魄的石頭。使用後進入靈魂石訓練所，自己一個人（傭兵留在外面）挑戰這隻頭目；頭目的能力與掉落物跟原本相同。' };
+      d: legacy ? '\u9019\u9846\u9748\u9b42\u77f3\u5df2\u7d93\u505c\u7528\u3002\u8b80\u6a94\u6642\u624e\u723e\u6703\u628a\u5b83\u63db\u6210\u4e00\u9846\u96a8\u6a5f\u7684\u9748\u9b42\u77f3\u3002'
+        : '\u5c01\u8457\u300c' + m.n + '\u300d\uff08Lv' + m.lv + '\uff09\u9b42\u9b44\u7684\u77f3\u982d\u3002\u4f7f\u7528\u5f8c\u9032\u5165\u9748\u9b42\u77f3\u8a13\u7df4\u6240\uff0c\u81ea\u5df1\u4e00\u500b\u4eba\uff08\u50ad\u5175\u7559\u5728\u5916\u9762\uff09\u6311\u6230\u9019\u96bb\u982d\u76ee\uff1b\u982d\u76ee\u7684\u80fd\u529b\u8207\u6389\u843d\u7269\u8ddf\u539f\u672c\u76f8\u540c\u3002' };
     try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[sid].n] == null) ITEM_WEIGHTS[DB.items[sid].n] = 5; } catch (e) {}
   };
   var indexedMapBosses;
@@ -427,7 +427,7 @@
   };
   build();
   W.addEventListener('load', build);
-  try { if (DB.items[SHARD]) DB.items[SHARD].d = '製作材料。席琳神殿的扎爾收 150 個，換一顆隨機的靈魂石。'; } catch (e) {}
+  try { if (DB.items[SHARD]) DB.items[SHARD].d = '\u88fd\u4f5c\u6750\u6599\u3002\u5e2d\u7433\u795e\u6bbf\u7684\u624e\u723e\u6536 150 \u500b\uff0c\u63db\u4e00\u9846\u96a8\u6a5f\u7684\u9748\u9b42\u77f3\u3002'; } catch (e) {}
   var isStone = function (id) { var d = id && DB.items[id]; return !!(d && d.eff === 'afk_soulstone' && d.soulBoss && !d.soulLegacy); };
   var isLegacy = function (id) { var d = id && DB.items[id]; return !!(d && d.eff === 'afk_soulstone' && d.soulLegacy); };
   
@@ -451,31 +451,31 @@
     return true;
   };
   var give = function (id, n) { try { return gainItem(id, n || 1, true, true) !== null; } catch (e) { return false; } };   
-  var stoneLine = function (id, how) { var d = DB.items[id]; return '<span class="font-bold" style="color:#e879f9">' + esc(d ? d.n : id) + '</span>' + (how ? '（' + how + '）' : ''); };
+  var stoneLine = function (id, how) { var d = DB.items[id]; return '<span class="font-bold" style="color:#e879f9">' + esc(d ? d.n : id) + '</span>' + (how ? '\uff08' + how + '\uff09' : ''); };
 
   
   DB.maps[ROOM] = [];
   try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([ROOM]); } catch (e) {}
-  try { SPECIAL_AREA_BG[ROOM] = 'assets/area/1920x1080/新兵修練場.jpg'; } catch (e) {}
-  try { if (typeof MAP_DESC !== 'undefined' && !MAP_DESC[ROOM]) MAP_DESC[ROOM] = '扎爾用靈魂石叫出頭目的訓練所。只容得下你一個人。'; } catch (e) {}
+  try { SPECIAL_AREA_BG[ROOM] = 'assets/area/1920x1080/\u65b0\u5175\u4fee\u7df4\u5834.jpg'; } catch (e) {}
+  try { if (typeof MAP_DESC !== 'undefined' && !MAP_DESC[ROOM]) MAP_DESC[ROOM] = '\u624e\u723e\u7528\u9748\u9b42\u77f3\u53eb\u51fa\u982d\u76ee\u7684\u8a13\u7df4\u6240\u3002\u53ea\u5bb9\u5f97\u4e0b\u4f60\u4e00\u500b\u4eba\u3002'; } catch (e) {}
   try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[ROOM] = ROOM_N; } catch (e) {}
   var run = null;   
   var inRoom = function () { return typeof mapState !== 'undefined' && mapState && mapState.current === ROOM; };
   var busy = function () {
     var s = S(), p = P(), cur = (typeof mapState !== 'undefined' && mapState) ? mapState.current || '' : '';
-    if (!p) return '請先進入遊戲。';
-    if (p.classicMode) return '經典模式不能使用靈魂石。';
-    if (!on()) return '靈魂石系統已關閉（外掛開關）。';
-    if (p.dead) return '倒下的狀態不能使用。';
-    if (cur === ROOM) return '已經在訓練所裡了。';
-    if (s.riftRun || s.dreamStar || s.prideClimb || s.oblivion || s.antharas || s._afkFinal || s.pvpDuel) return '正在進行副本或挑戰，先結束再使用。';
-    try { if (typeof isSiegeArea === 'function' && isSiegeArea(cur)) return '攻城中不能使用。'; } catch (e) {}
-    try { if (typeof KING_ROOMS !== 'undefined' && KING_ROOMS[cur]) return '軍王之室裡不能使用。'; } catch (e) {}
-    try { if (typeof PURE_BOSS_MAPS !== 'undefined' && PURE_BOSS_MAPS.indexOf(cur) >= 0) return '頭目房裡不能使用。'; } catch (e) {}
-    try { var C = W.AFK_CARD_COMBAT; if (C && C.inDungeon && C.inDungeon()) return '副本裡不能使用。'; } catch (e) {}
-    if (/^(afk_traitor_whisper|afk_hardin_time|afk_giltas_altar|afk_flame_depth|afk_halpas_nest|afk_final_sea|rift_battle)$/.test(cur)) return '副本裡不能使用。';
+    if (!p) return '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u4e0d\u80fd\u4f7f\u7528\u9748\u9b42\u77f3\u3002';
+    if (!on()) return '\u9748\u9b42\u77f3\u7cfb\u7d71\u5df2\u95dc\u9589\uff08\u5916\u639b\u958b\u95dc\uff09\u3002';
+    if (p.dead) return '\u5012\u4e0b\u7684\u72c0\u614b\u4e0d\u80fd\u4f7f\u7528\u3002';
+    if (cur === ROOM) return '\u5df2\u7d93\u5728\u8a13\u7df4\u6240\u88e1\u4e86\u3002';
+    if (s.riftRun || s.dreamStar || s.prideClimb || s.oblivion || s.antharas || s._afkFinal || s.pvpDuel) return '\u6b63\u5728\u9032\u884c\u526f\u672c\u6216\u6311\u6230\uff0c\u5148\u7d50\u675f\u518d\u4f7f\u7528\u3002';
+    try { if (typeof isSiegeArea === 'function' && isSiegeArea(cur)) return '\u653b\u57ce\u4e2d\u4e0d\u80fd\u4f7f\u7528\u3002'; } catch (e) {}
+    try { if (typeof KING_ROOMS !== 'undefined' && KING_ROOMS[cur]) return '\u8ecd\u738b\u4e4b\u5ba4\u88e1\u4e0d\u80fd\u4f7f\u7528\u3002'; } catch (e) {}
+    try { if (typeof PURE_BOSS_MAPS !== 'undefined' && PURE_BOSS_MAPS.indexOf(cur) >= 0) return '\u982d\u76ee\u623f\u88e1\u4e0d\u80fd\u4f7f\u7528\u3002'; } catch (e) {}
+    try { var C = W.AFK_CARD_COMBAT; if (C && C.inDungeon && C.inDungeon()) return '\u526f\u672c\u88e1\u4e0d\u80fd\u4f7f\u7528\u3002'; } catch (e) {}
+    if (/^(afk_traitor_whisper|afk_hardin_time|afk_giltas_altar|afk_flame_depth|afk_halpas_nest|afk_final_sea|rift_battle)$/.test(cur)) return '\u526f\u672c\u88e1\u4e0d\u80fd\u4f7f\u7528\u3002';
     var ps = p.statuses || {};
-    if (ps.stone > 0 || ps.paralyze > 0 || ps.freeze > 0 || ps.stun > 0 || ps.sleep > 0) return '目前無法行動。';
+    if (ps.stone > 0 || ps.paralyze > 0 || ps.freeze > 0 || ps.stun > 0 || ps.sleep > 0) return '\u76ee\u524d\u7121\u6cd5\u884c\u52d5\u3002';
     return null;
   };
   var bench = function () { var p = P(); if (!p || p._afkSoulBench) return; p._afkSoulBench = (p.allies || []).slice(); p.allies = []; };
@@ -484,7 +484,7 @@
     var back = p._afkSoulBench; delete p._afkSoulBench;
     p.allies = back.concat((p.allies || []).filter(function (a) { return back.indexOf(a) < 0; }));
     try { recomputeStats(); } catch (e) {}
-    if (!quiet && back.length) sys('<span class="text-sky-300">傭兵回到了隊伍（' + back.length + ' 人）。</span>');
+    if (!quiet && back.length) sys('<span class="text-sky-300">\u50ad\u5175\u56de\u5230\u4e86\u968a\u4f0d\uff08' + back.length + ' \u4eba\uff09\u3002</span>');
     return true;
   };
   
@@ -520,7 +520,7 @@
   var enter = function (bossId, want) {
     var p = P(), why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     var sid = PREFIX + bossId, n = Math.max(1, Math.min(5, Math.floor(Number(want) || soulN()), countOf(sid)));
-    if (!DB.mobs[bossId] || !take(sid, n)) { sys('<span class="text-amber-300">背包裡沒有這顆靈魂石。</span>'); return false; }
+    if (!DB.mobs[bossId] || !take(sid, n)) { sys('<span class="text-amber-300">\u80cc\u5305\u88e1\u6c92\u6709\u9019\u9846\u9748\u9b42\u77f3\u3002</span>'); return false; }
     try { if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(ROOM)) { give(sid, n); return false; } } catch (e) {}
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeWarehouseWindow === 'function') closeWarehouseWindow(); } catch (e) {}
@@ -534,8 +534,8 @@
     run = { boss: bossId, from: from, uid: m && m.uid, n: n, done: false, t0: tk() };
     p._afkSoulRun = { boss: bossId, from: from, n: n };
     p.afkSoulStats = p.afkSoulStats || { used: 0, won: 0 }; p.afkSoulStats.used += n;
-    if (n > 1) sys('<span class="font-bold" style="color:#e879f9">' + n + ' 顆靈魂石一起碎成了紫色的煙。煙散去的時候，' + n + ' 隻' + esc(DB.mobs[bossId].n) + '（Lv' + DB.mobs[bossId].lv + '）把你團團圍住。</span>');
-    else sys('<span class="font-bold" style="color:#e879f9">靈魂石碎成了紫色的煙。煙散去的時候，' + esc(DB.mobs[bossId].n) + '（Lv' + DB.mobs[bossId].lv + '）就站在你面前——這裡只有你們兩個。</span>');
+    if (n > 1) sys('<span class="font-bold" style="color:#e879f9">' + n + ' \u9846\u9748\u9b42\u77f3\u4e00\u8d77\u788e\u6210\u4e86\u7d2b\u8272\u7684\u7159\u3002\u7159\u6563\u53bb\u7684\u6642\u5019\uff0c' + n + ' \u96bb' + esc(DB.mobs[bossId].n) + '\uff08Lv' + DB.mobs[bossId].lv + '\uff09\u628a\u4f60\u5718\u5718\u570d\u4f4f\u3002</span>');
+    else sys('<span class="font-bold" style="color:#e879f9">\u9748\u9b42\u77f3\u788e\u6210\u4e86\u7d2b\u8272\u7684\u7159\u3002\u7159\u6563\u53bb\u7684\u6642\u5019\uff0c' + esc(DB.mobs[bossId].n) + '\uff08Lv' + DB.mobs[bossId].lv + '\uff09\u5c31\u7ad9\u5728\u4f60\u9762\u524d\u2014\u2014\u9019\u88e1\u53ea\u6709\u4f60\u5011\u5169\u500b\u3002</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { if (typeof auditReset === 'function') auditReset(); } catch (e) {}
     showBattle();
@@ -564,7 +564,7 @@
     p.afkSoulStats = p.afkSoulStats || { used: 0, won: 0 }; p.afkSoulStats.won += run.n || 1;
     var sid = PREFIX + run.boss, left = run.boss ? countOf(sid) : 0, r0 = run;
     if (chainOn() && left > 0 && DB.mobs[run.boss]) {
-      sys('<span class="text-yellow-300 font-bold">🏆 ' + esc(DB.mobs[run.boss].n) + ' 的魂魄散成了紫色的煙。</span>還有 ' + left + ' 顆它的靈魂石——3 秒後再叫' + (Math.min(r0.n || 1, left) > 1 ? ' ' + Math.min(r0.n || 1, left) + ' 隻' : '') + '出來。');
+      sys('<span class="text-yellow-300 font-bold">\ud83c\udfc6 ' + esc(DB.mobs[run.boss].n) + ' \u7684\u9b42\u9b44\u6563\u6210\u4e86\u7d2b\u8272\u7684\u7159\u3002</span>\u9084\u6709 ' + left + ' \u9846\u5b83\u7684\u9748\u9b42\u77f3\u2014\u20143 \u79d2\u5f8c\u518d\u53eb' + (Math.min(r0.n || 1, left) > 1 ? ' ' + Math.min(r0.n || 1, left) + ' \u96bb' : '') + '\u51fa\u4f86\u3002');
       
       r0.nextAt = tk() + 30;
       r0.again = function () {
@@ -575,14 +575,14 @@
           mapState.mobs = [null, null, null, null, null]; mapState.spawnAt = [null, null, null, null, null]; mapState.targetIdx = -1;
           var m = placeMany(r0.boss, k); r0.uid = m && m.uid; r0.n = k; r0.done = false;
           var q = P(); q.afkSoulStats = q.afkSoulStats || { used: 0, won: 0 }; q.afkSoulStats.used += k; if (q._afkSoulRun) q._afkSoulRun.n = k;
-          sys('<span class="font-bold" style="color:#e879f9">' + (k > 1 ? '又有 ' + k + ' 顆靈魂石碎成紫煙——' + k + ' 隻' : '又一顆靈魂石碎成紫煙——') + esc(DB.mobs[r0.boss].n) + '再次站在你面前。（還剩 ' + countOf(sid) + ' 顆）</span>');
+          sys('<span class="font-bold" style="color:#e879f9">' + (k > 1 ? '\u53c8\u6709 ' + k + ' \u9846\u9748\u9b42\u77f3\u788e\u6210\u7d2b\u7159\u2014\u2014' + k + ' \u96bb' : '\u53c8\u4e00\u9846\u9748\u9b42\u77f3\u788e\u6210\u7d2b\u7159\u2014\u2014') + esc(DB.mobs[r0.boss].n) + '\u518d\u6b21\u7ad9\u5728\u4f60\u9762\u524d\u3002\uff08\u9084\u5269 ' + countOf(sid) + ' \u9846\uff09</span>');
           try { if (m && typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(m); } catch (e) {}
           try { renderMobs(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
         } catch (e) { console.warn('[AFK-soulstone] chain', e); }
       };
       return;
     }
-    sys('<span class="text-yellow-300 font-bold">🏆 ' + esc((DB.mobs[run.boss] || {}).n || '頭目') + ' 的魂魄散成了紫色的煙。3 秒後回到原本的地方。</span>');
+    sys('<span class="text-yellow-300 font-bold">\ud83c\udfc6 ' + esc((DB.mobs[run.boss] || {}).n || '\u982d\u76ee') + ' \u7684\u9b42\u9b44\u6563\u6210\u4e86\u7d2b\u8272\u7684\u7159\u30023 \u79d2\u5f8c\u56de\u5230\u539f\u672c\u7684\u5730\u65b9\u3002</span>');
     setTimeout(function () { try { if (inRoom() && run === r0) leave(r0.from); } catch (e) {} }, BACK_MS);
   };
   
@@ -606,7 +606,7 @@
         var p = P(); run = null;
         if (p && (p._afkSoulBench || p._afkSoulRun || inRoom())) {
           delete p._afkSoulRun; unbench(true);
-          if (inRoom()) setTimeout(function () { try { if (inRoom()) { setMapSelectors(HOME); changeMap(true); sys('<span class="text-slate-300">訓練所的門在你離開時關上了。傭兵都回到了隊伍。</span>'); } } catch (e) {} }, 0);
+          if (inRoom()) setTimeout(function () { try { if (inRoom()) { setMapSelectors(HOME); changeMap(true); sys('<span class="text-slate-300">\u8a13\u7df4\u6240\u7684\u9580\u5728\u4f60\u96e2\u958b\u6642\u95dc\u4e0a\u4e86\u3002\u50ad\u5175\u90fd\u56de\u5230\u4e86\u968a\u4f0d\u3002</span>'); } } catch (e) {} }, 0);
         }
       } catch (e) {}
       return r;
@@ -621,7 +621,7 @@
     p.inv.slice().forEach(function (it) { if (it && isLegacy(it.id)) { var c = Math.max(1, Number(it.cnt) || 1); n += c; var i = p.inv.indexOf(it); if (i >= 0) p.inv.splice(i, 1); } });
     if (!n) return 0;
     var got = []; for (var k = 0; k < n; k++) { var sid = randomStone(); give(sid, 1); got.push(sid); }
-    sys('<span class="text-fuchsia-300">扎爾：「有些頭目的魂魄我已經不收了。」——' + n + ' 顆停用的靈魂石換成了 ' + got.map(function (x) { return stoneLine(x); }).join('、') + '。</span>');
+    sys('<span class="text-fuchsia-300">\u624e\u723e\uff1a\u300c\u6709\u4e9b\u982d\u76ee\u7684\u9b42\u9b44\u6211\u5df2\u7d93\u4e0d\u6536\u4e86\u3002\u300d\u2014\u2014' + n + ' \u9846\u505c\u7528\u7684\u9748\u9b42\u77f3\u63db\u6210\u4e86 ' + got.map(function (x) { return stoneLine(x); }).join('\u3001') + '\u3002</span>');
     return n;
   };
 
@@ -631,11 +631,11 @@
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return; }
     var p = P(), nAl = (p.allies || []).length;
     var n = Math.min(soulN(), countOf(it.id));
-    var msg = '使用「' + d.n + '」' + (n > 1 ? '×' + n : '') + '？\n\n進入靈魂石訓練所，自己一個人挑戰 ' + (n > 1 ? n + ' 隻' : '') + m.n + '（Lv' + m.lv + '，每隻 HP ' + Number(m.hp || 0).toLocaleString() + '）。'
-      + '\n一次叫幾隻（1～5）可以在扎爾的「我的靈魂石」裡設定，現在是 ' + soulN() + ' 隻' + (n < soulN() ? '（你只有 ' + n + ' 顆）' : '') + '。'
-      + (nAl ? '\n傭兵 ' + nAl + ' 人留在外面，打完或離開時回到隊伍。' : '') + '\n頭目的能力與掉落物跟原本相同，每隻各自掉落；倒下或離開＝這次挑戰結束（這次扣的靈魂石都會用掉）。'
-      + (chainOn() && countOf(it.id) > n ? '\n\n你有 ' + countOf(it.id) + ' 顆：全部打倒後會自動再扣 ' + n + ' 顆再打，直到用完（在扎爾那裡可以關掉連續挑戰）。' : '');
-    if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '靈魂石', message: msg, align: 'left', okText: '進入訓練所', cancelText: '取消', onOk: function () { enter(bid, n); } });
+    var msg = '\u4f7f\u7528\u300c' + d.n + '\u300d' + (n > 1 ? '×' + n : '') + '\uff1f\n\n\u9032\u5165\u9748\u9b42\u77f3\u8a13\u7df4\u6240\uff0c\u81ea\u5df1\u4e00\u500b\u4eba\u6311\u6230 ' + (n > 1 ? n + ' \u96bb' : '') + m.n + '\uff08Lv' + m.lv + '\uff0c\u6bcf\u96bb HP ' + Number(m.hp || 0).toLocaleString() + '\uff09\u3002'
+      + '\n\u4e00\u6b21\u53eb\u5e7e\u96bb\uff081\uff5e5\uff09\u53ef\u4ee5\u5728\u624e\u723e\u7684\u300c\u6211\u7684\u9748\u9b42\u77f3\u300d\u88e1\u8a2d\u5b9a\uff0c\u73fe\u5728\u662f ' + soulN() + ' \u96bb' + (n < soulN() ? '\uff08\u4f60\u53ea\u6709 ' + n + ' \u9846\uff09' : '') + '\u3002'
+      + (nAl ? '\n\u50ad\u5175 ' + nAl + ' \u4eba\u7559\u5728\u5916\u9762\uff0c\u6253\u5b8c\u6216\u96e2\u958b\u6642\u56de\u5230\u968a\u4f0d\u3002' : '') + '\n\u982d\u76ee\u7684\u80fd\u529b\u8207\u6389\u843d\u7269\u8ddf\u539f\u672c\u76f8\u540c\uff0c\u6bcf\u96bb\u5404\u81ea\u6389\u843d\uff1b\u5012\u4e0b\u6216\u96e2\u958b\uff1d\u9019\u6b21\u6311\u6230\u7d50\u675f\uff08\u9019\u6b21\u6263\u7684\u9748\u9b42\u77f3\u90fd\u6703\u7528\u6389\uff09\u3002'
+      + (chainOn() && countOf(it.id) > n ? '\n\n\u4f60\u6709 ' + countOf(it.id) + ' \u9846\uff1a\u5168\u90e8\u6253\u5012\u5f8c\u6703\u81ea\u52d5\u518d\u6263 ' + n + ' \u9846\u518d\u6253\uff0c\u76f4\u5230\u7528\u5b8c\uff08\u5728\u624e\u723e\u90a3\u88e1\u53ef\u4ee5\u95dc\u6389\u9023\u7e8c\u6311\u6230\uff09\u3002' : '');
+    if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u9748\u9b42\u77f3', message: msg, align: 'left', okText: '\u9032\u5165\u8a13\u7df4\u6240', cancelText: '\u53d6\u6d88', onOk: function () { enter(bid, n); } });
     else if (W.confirm(msg)) enter(bid, n);
   };
   if (typeof W.useItem === 'function') {
@@ -659,14 +659,14 @@
     if (/^town_/.test(cur) || s.riftRun || s.dreamStar) return;
     var cat = 'wild'; try { if (typeof mapCategoryOf === 'function') cat = mapCategoryOf(cur); } catch (e) {}
     if (m.boss) {
-      if (BAD_CAT[cat] || m.siegeEnemy || m.noAttack || m.race === '建築') return;   
+      if (BAD_CAT[cat] || m.siegeEnemy || m.noAttack || m.race === '\u5efa\u7bc9') return;   
       currentPool();
       var mbId = m._afkMb ? 'afk_mb_' + m._afkMb : m.mobId, own = mbId && MB.test(mbId) && DB.items[PREFIX + mbId] ? PREFIX + mbId : null;   
-      if (Math.random() < RATE.boss) { var sid = own || randomStone(); if (give(sid, 1)) sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid) + '！'); }
+      if (Math.random() < RATE.boss) { var sid = own || randomStone(); if (give(sid, 1)) sys(esc(m.n) + ' \u7684\u8eab\u4e0a\u6389\u51fa\u4e86 ' + stoneLine(sid) + '\uff01'); }
       return;
     }
-    if ((m.lv || 0) < RATE.minLv || BAD_CAT[cat] || m.race === '血盟' || m.trollPlayer) return;
-    if (Math.random() < RATE.stone) { var sid2 = randomStone(); if (give(sid2, 1)) sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid2) + '！'); }
+    if ((m.lv || 0) < RATE.minLv || BAD_CAT[cat] || m.race === '\u8840\u76df' || m.trollPlayer) return;
+    if (Math.random() < RATE.stone) { var sid2 = randomStone(); if (give(sid2, 1)) sys(esc(m.n) + ' \u7684\u8eab\u4e0a\u6389\u51fa\u4e86 ' + stoneLine(sid2) + '\uff01'); }
     if (Math.random() < RATE.shard) give(SHARD, 1);
   };
   
@@ -679,8 +679,8 @@
     Object.keys(DB.items).forEach(function (id) {
       var d = DB.items[id]; if (!isLegendGear(d) || DB.items[DULL + id]) return;
       var img = d.img; try { if (!img && typeof getIconUrl === 'function') img = getIconUrl(d); } catch (e) {}
-      DB.items[DULL + id] = { n: '失去光芒的' + d.n, type: 'etc', req: 'all', p: 100, gachaWeight: 0, noUse: true, afkDullOf: id, c: 'text-slate-400', img: img || ICON,
-        d: '光芒褪盡的「' + d.n + '」，已經不能裝備。席琳神殿的扎爾收 ' + COST.legend + ' 件（哪一種都可以），換一顆隨機的靈魂石。' };
+      DB.items[DULL + id] = { n: '\u5931\u53bb\u5149\u8292\u7684' + d.n, type: 'etc', req: 'all', p: 100, gachaWeight: 0, noUse: true, afkDullOf: id, c: 'text-slate-400', img: img || ICON,
+        d: '\u5149\u8292\u892a\u76e1\u7684\u300c' + d.n + '\u300d\uff0c\u5df2\u7d93\u4e0d\u80fd\u88dd\u5099\u3002\u5e2d\u7433\u795e\u6bbf\u7684\u624e\u723e\u6536 ' + COST.legend + ' \u4ef6\uff08\u54ea\u4e00\u7a2e\u90fd\u53ef\u4ee5\uff09\uff0c\u63db\u4e00\u9846\u96a8\u6a5f\u7684\u9748\u9b42\u77f3\u3002' };
       try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[DULL + id].n] == null) ITEM_WEIGHTS[DB.items[DULL + id].n] = 1; } catch (e) {}
     });
     dullSrc = {};
@@ -701,7 +701,7 @@
     m._afkDullRolled = true;
     var list = dullSrc && dullSrc[m.n]; if (!list) return;
     list.forEach(function (x) {
-      if (Math.random() * 100 < x[1] && give(x[0], 1)) { sys(esc(m.n) + ' 的身上掉出了 <span class="text-slate-300 font-bold">' + esc(DB.items[x[0]].n) + '</span>。'); }
+      if (Math.random() * 100 < x[1] && give(x[0], 1)) { sys(esc(m.n) + ' \u7684\u8eab\u4e0a\u6389\u51fa\u4e86 <span class="text-slate-300 font-bold">' + esc(DB.items[x[0]].n) + '</span>\u3002'); }
     });
   };
   if (typeof W.killMob === 'function') {
@@ -746,7 +746,7 @@
     if (!ok()) return 0;
     var made = [];
     for (var i = 0; i < n; i++) { if (!take(SHARD, COST.shard)) break; var sid = randomStone(); give(sid, 1); made.push(sid); }
-    if (made.length) { sys('扎爾把 ' + (COST.shard * made.length) + ' 個靈魂石碎片揉成了 ' + made.map(function (x) { return stoneLine(x); }).join('、') + '。'); try { saveGame(); } catch (e) {} }
+    if (made.length) { sys('\u624e\u723e\u628a ' + (COST.shard * made.length) + ' \u500b\u9748\u9b42\u77f3\u788e\u7247\u63c9\u6210\u4e86 ' + made.map(function (x) { return stoneLine(x); }).join('\u3001') + '\u3002'); try { saveGame(); } catch (e) {} }
     return made.length;
   };
   
@@ -761,14 +761,14 @@
       for (var j = 0; j < list.length && need > 0; j++) { var c = Math.max(1, Number(list[j].cnt) || 1), u = Math.min(c, need); take(list[j].id, u); need -= u; }
       var sid = randomStone(); give(sid, 1); made.push(sid);
     }
-    if (made.length) { sys('扎爾把 ' + (COST.legend * made.length) + ' 件失去光芒的傳說裝備熔成了 ' + made.map(function (x) { return stoneLine(x); }).join('、') + '。'); try { saveGame(); } catch (e) {} }
+    if (made.length) { sys('\u624e\u723e\u628a ' + (COST.legend * made.length) + ' \u4ef6\u5931\u53bb\u5149\u8292\u7684\u50b3\u8aaa\u88dd\u5099\u7194\u6210\u4e86 ' + made.map(function (x) { return stoneLine(x); }).join('\u3001') + '\u3002'); try { saveGame(); } catch (e) {} }
     return made.length;
   };
 
   
   try { if (typeof NPC_SPR !== 'undefined') NPC_SPR.afk_zal = { g: 'afk_zal', f: 8, w: 8 }; } catch (e) {}
-  if (W.__afkLore && W.__afkLore.addNpc) W.__afkLore.addNpc(HOME, { id: NPC_ID, n: NPC_N, title: '靈魂石', type: 'afk', classicHide: true,
-    d: '把頭目的魂魄封進石頭裡的惡魔。拿靈魂石來，他就替你打開訓練所的門。' }, 'afk_zal', [76, 68]);   
+  if (W.__afkLore && W.__afkLore.addNpc) W.__afkLore.addNpc(HOME, { id: NPC_ID, n: NPC_N, title: '\u9748\u9b42\u77f3', type: 'afk', classicHide: true,
+    d: '\u628a\u982d\u76ee\u7684\u9b42\u9b44\u5c01\u9032\u77f3\u982d\u88e1\u7684\u60e1\u9b54\u3002\u62ff\u9748\u9b42\u77f3\u4f86\uff0c\u4ed6\u5c31\u66ff\u4f60\u6253\u958b\u8a13\u7df4\u6240\u7684\u9580\u3002' }, 'afk_zal', [76, 68]);   
   var ui = { tab: 'mine' };
   var CSS_ID = 'afk-zal-css';
   var css = function () {
@@ -798,42 +798,42 @@
   var render = function (div) {
     currentPool();
     var p = P(); if (!div || !p) return;
-    if (!ok()) { div.innerHTML = '<div class="text-sm text-slate-300">「……今天不做生意。」</div>'; return; }
+    if (!ok()) { div.innerHTML = '<div class="text-sm text-slate-300">\u300c\u2026\u2026\u4eca\u5929\u4e0d\u505a\u751f\u610f\u3002\u300d</div>'; return; }
     css();
-    var h = '<div id="afk-zal"><div class="zs-say">「頭目死了，魂魄還會在世上徘徊。我把它們封進石頭裡——想再打一次，拿石頭來。訓練所只容得下一個人，你的傭兵就在外面等著吧。」</div>'
-      + '<div class="zs-tabs"><button type="button" class="btn zs-tab' + (ui.tab === 'mine' ? ' on' : '') + '" data-zs="tab:mine">我的靈魂石</button>'
-      + '<button type="button" class="btn zs-tab' + (ui.tab === 'craft' ? ' on' : '') + '" data-zs="tab:craft">製作</button>'
-      + '<button type="button" class="btn zs-tab' + (ui.tab === 'info' ? ' on' : '') + '" data-zs="tab:info">說明</button>'
-      + (W.LineageClassUI ? '<button type="button" class="btn zs-tab" data-zs="souls:open" aria-haspopup="dialog">角色封魂・八格魂魄</button>' : '') + '</div>';
+    var h = '<div id="afk-zal"><div class="zs-say">\u300c\u982d\u76ee\u6b7b\u4e86\uff0c\u9b42\u9b44\u9084\u6703\u5728\u4e16\u4e0a\u5f98\u5f8a\u3002\u6211\u628a\u5b83\u5011\u5c01\u9032\u77f3\u982d\u88e1\u2014\u2014\u60f3\u518d\u6253\u4e00\u6b21\uff0c\u62ff\u77f3\u982d\u4f86\u3002\u8a13\u7df4\u6240\u53ea\u5bb9\u5f97\u4e0b\u4e00\u500b\u4eba\uff0c\u4f60\u7684\u50ad\u5175\u5c31\u5728\u5916\u9762\u7b49\u8457\u5427\u3002\u300d</div>'
+      + '<div class="zs-tabs"><button type="button" class="btn zs-tab' + (ui.tab === 'mine' ? ' on' : '') + '" data-zs="tab:mine">\u6211\u7684\u9748\u9b42\u77f3</button>'
+      + '<button type="button" class="btn zs-tab' + (ui.tab === 'craft' ? ' on' : '') + '" data-zs="tab:craft">\u88fd\u4f5c</button>'
+      + '<button type="button" class="btn zs-tab' + (ui.tab === 'info' ? ' on' : '') + '" data-zs="tab:info">\u8aaa\u660e</button>'
+      + (W.LineageClassUI ? '<button type="button" class="btn zs-tab" data-zs="souls:open" aria-haspopup="dialog">\u89d2\u8272\u5c01\u9b42\u30fb\u516b\u683c\u9b42\u9b44</button>' : '') + '</div>';
     var why = busy();
-    if (ui.tab === 'mine') h += '<div class="zs-say" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>連續挑戰：打倒後自動用下一顆同一個王的靈魂石，直到用完。</span>'
-      + '<button type="button" class="btn zs-tab' + (chainOn() ? ' on' : '') + '" data-zs="chain:1">' + (chainOn() ? '開' : '關') + '</button></div>';
-    if (ui.tab === 'mine') { var sn = soulN(); h += '<div class="zs-say" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>一次叫幾隻：一次扣幾顆同一個王的靈魂石，同時叫出那麼多隻。</span><span style="display:flex;gap:4px">';
+    if (ui.tab === 'mine') h += '<div class="zs-say" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>\u9023\u7e8c\u6311\u6230\uff1a\u6253\u5012\u5f8c\u81ea\u52d5\u7528\u4e0b\u4e00\u9846\u540c\u4e00\u500b\u738b\u7684\u9748\u9b42\u77f3\uff0c\u76f4\u5230\u7528\u5b8c\u3002</span>'
+      + '<button type="button" class="btn zs-tab' + (chainOn() ? ' on' : '') + '" data-zs="chain:1">' + (chainOn() ? '\u958b' : '\u95dc') + '</button></div>';
+    if (ui.tab === 'mine') { var sn = soulN(); h += '<div class="zs-say" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>\u4e00\u6b21\u53eb\u5e7e\u96bb\uff1a\u4e00\u6b21\u6263\u5e7e\u9846\u540c\u4e00\u500b\u738b\u7684\u9748\u9b42\u77f3\uff0c\u540c\u6642\u53eb\u51fa\u90a3\u9ebc\u591a\u96bb\u3002</span><span style="display:flex;gap:4px">';
       for (var qn = 1; qn <= 5; qn++) h += '<button type="button" class="btn zs-tab' + (sn === qn ? ' on' : '') + '" data-zs="num:' + qn + '">' + qn + '</button>';
       h += '</span></div>'; }
     if (ui.tab === 'mine') {
       var list = mine();
-      if (!list.length) h += '<div class="zs-empty">背包裡沒有靈魂石。Lv60 以上的怪物與頭目偶爾會掉，也可以在「製作」用碎片或失去光芒的傳說裝備換。</div>';
+      if (!list.length) h += '<div class="zs-empty">\u80cc\u5305\u88e1\u6c92\u6709\u9748\u9b42\u77f3\u3002Lv60 \u4ee5\u4e0a\u7684\u602a\u7269\u8207\u982d\u76ee\u5076\u723e\u6703\u6389\uff0c\u4e5f\u53ef\u4ee5\u5728\u300c\u88fd\u4f5c\u300d\u7528\u788e\u7247\u6216\u5931\u53bb\u5149\u8292\u7684\u50b3\u8aaa\u88dd\u5099\u63db\u3002</div>';
       list.forEach(function (r) {
         h += '<div class="zs-row"><img src="' + esc(ICON) + '" alt=""><span class="zs-n">' + esc(r.m ? r.m.n : r.id) + ' ×' + r.cnt + '</span><span class="zs-lv">Lv' + (r.m ? r.m.lv : '?') + '</span>'
-          + '<button type="button" class="btn zs-go" data-zs="use:' + esc(r.uid) + '"' + (why ? ' disabled title="' + esc(why) + '"' : '') + '>召喚</button></div>';
+          + '<button type="button" class="btn zs-go" data-zs="use:' + esc(r.uid) + '"' + (why ? ' disabled title="' + esc(why) + '"' : '') + '>\u53ec\u559a</button></div>';
       });
     } else if (ui.tab === 'craft') {
       var sh = countOf(SHARD), lg = dullCount();
-      h += '<div class="zs-card"><b>靈魂石碎片 ×' + COST.shard + ' → 隨機靈魂石 ×1</b><div class="zs-note">你有 ' + sh.toLocaleString() + ' 個碎片。</div>'
-        + '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn zs-go" data-zs="shard:1"' + (sh < COST.shard ? ' disabled' : '') + '>做 1 顆</button>'
-        + '<button type="button" class="btn zs-go" data-zs="shard:10"' + (sh < COST.shard * 10 ? ' disabled' : '') + '>做 10 顆</button></div></div>';
-      h += '<div class="zs-card"><b>失去光芒的傳說裝備 ×' + COST.legend + ' → 隨機靈魂石 ×1</b><div class="zs-note">你有 ' + lg + ' 件（哪一種都可以）。打倒會掉傳說裝備的怪物時，另外會掉它「失去光芒的」版本。</div>'
-        + '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn zs-go" data-zs="dull:1"' + (lg < COST.legend ? ' disabled' : '') + '>做 1 顆</button>'
-        + '<button type="button" class="btn zs-go" data-zs="dull:10"' + (lg < COST.legend * 10 ? ' disabled' : '') + '>做 10 顆</button></div></div>';
+      h += '<div class="zs-card"><b>\u9748\u9b42\u77f3\u788e\u7247 ×' + COST.shard + ' \u2192 \u96a8\u6a5f\u9748\u9b42\u77f3 ×1</b><div class="zs-note">\u4f60\u6709 ' + sh.toLocaleString() + ' \u500b\u788e\u7247\u3002</div>'
+        + '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn zs-go" data-zs="shard:1"' + (sh < COST.shard ? ' disabled' : '') + '>\u505a 1 \u9846</button>'
+        + '<button type="button" class="btn zs-go" data-zs="shard:10"' + (sh < COST.shard * 10 ? ' disabled' : '') + '>\u505a 10 \u9846</button></div></div>';
+      h += '<div class="zs-card"><b>\u5931\u53bb\u5149\u8292\u7684\u50b3\u8aaa\u88dd\u5099 ×' + COST.legend + ' \u2192 \u96a8\u6a5f\u9748\u9b42\u77f3 ×1</b><div class="zs-note">\u4f60\u6709 ' + lg + ' \u4ef6\uff08\u54ea\u4e00\u7a2e\u90fd\u53ef\u4ee5\uff09\u3002\u6253\u5012\u6703\u6389\u50b3\u8aaa\u88dd\u5099\u7684\u602a\u7269\u6642\uff0c\u53e6\u5916\u6703\u6389\u5b83\u300c\u5931\u53bb\u5149\u8292\u7684\u300d\u7248\u672c\u3002</div>'
+        + '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn zs-go" data-zs="dull:1"' + (lg < COST.legend ? ' disabled' : '') + '>\u505a 1 \u9846</button>'
+        + '<button type="button" class="btn zs-go" data-zs="dull:10"' + (lg < COST.legend * 10 ? ' disabled' : '') + '>\u505a 10 \u9846</button></div></div>';
     } else {
       h += '<div class="zs-card zs-note">'
-        + '‧遊戲原本的頭目（野外王、軍王、傲慢之塔與支配者、冰之女王、底比斯、提卡爾、日出之國…）與謀叛者的低語、哈汀的時空的頭目，以及王者系列（地圖王、副本王），各有一種靈魂石，共 <b>' + BOSSES.length + '</b> 種（四龍、世界王、多人討伐、世界事件、地區霸主沒有）。<br>'
-        + '‧使用＝進入<b>' + ROOM_N + '</b>，自己一個人挑戰那隻頭目（「我的靈魂石」可以設定一次扣 1～5 顆、同時叫出 1～5 隻）；傭兵留在外面，打完或離開就歸隊。頭目的能力、掉落物跟原本一樣（訓練所裡不會再掉靈魂石）。<br>'
-        + '‧打倒後 3 秒回到原本的地方；倒下或自己換地圖＝挑戰結束。<br>'
-        + '‧取得：Lv' + RATE.minLv + ' 以上的怪物 ' + (RATE.stone * 100) + '% 掉隨機靈魂石、' + (RATE.shard * 100) + '% 掉靈魂石碎片；頭目 ' + (RATE.boss * 100) + '% 掉隨機靈魂石；王者系列（地圖王、副本王）' + (RATE.boss * 100) + '% 掉牠自己的靈魂石（攻城、時空裂痕、暗夢星迴、世界王、多人討伐不掉）。<br>'
-        + '‧製作：碎片 ×' + COST.shard + '，或失去光芒的傳說裝備 ×' + COST.legend + '，各換一顆隨機靈魂石（全部 ' + BOSSES.length + ' 種平均抽，王者系列也抽得到）。'
-        + (p.afkSoulStats ? '<br>‧你已經用過 ' + p.afkSoulStats.used + ' 顆，打倒 ' + p.afkSoulStats.won + ' 次。' : '') + '</div>';
+        + '\u2027\u904a\u6232\u539f\u672c\u7684\u982d\u76ee\uff08\u91ce\u5916\u738b\u3001\u8ecd\u738b\u3001\u50b2\u6162\u4e4b\u5854\u8207\u652f\u914d\u8005\u3001\u51b0\u4e4b\u5973\u738b\u3001\u5e95\u6bd4\u65af\u3001\u63d0\u5361\u723e\u3001\u65e5\u51fa\u4e4b\u570b\u2026\uff09\u8207\u8b00\u53db\u8005\u7684\u4f4e\u8a9e\u3001\u54c8\u6c40\u7684\u6642\u7a7a\u7684\u982d\u76ee\uff0c\u4ee5\u53ca\u738b\u8005\u7cfb\u5217\uff08\u5730\u5716\u738b\u3001\u526f\u672c\u738b\uff09\uff0c\u5404\u6709\u4e00\u7a2e\u9748\u9b42\u77f3\uff0c\u5171 <b>' + BOSSES.length + '</b> \u7a2e\uff08\u56db\u9f8d\u3001\u4e16\u754c\u738b\u3001\u591a\u4eba\u8a0e\u4f10\u3001\u4e16\u754c\u4e8b\u4ef6\u3001\u5730\u5340\u9738\u4e3b\u6c92\u6709\uff09\u3002<br>'
+        + '\u2027\u4f7f\u7528\uff1d\u9032\u5165<b>' + ROOM_N + '</b>\uff0c\u81ea\u5df1\u4e00\u500b\u4eba\u6311\u6230\u90a3\u96bb\u982d\u76ee\uff08\u300c\u6211\u7684\u9748\u9b42\u77f3\u300d\u53ef\u4ee5\u8a2d\u5b9a\u4e00\u6b21\u6263 1\uff5e5 \u9846\u3001\u540c\u6642\u53eb\u51fa 1\uff5e5 \u96bb\uff09\uff1b\u50ad\u5175\u7559\u5728\u5916\u9762\uff0c\u6253\u5b8c\u6216\u96e2\u958b\u5c31\u6b78\u968a\u3002\u982d\u76ee\u7684\u80fd\u529b\u3001\u6389\u843d\u7269\u8ddf\u539f\u672c\u4e00\u6a23\uff08\u8a13\u7df4\u6240\u88e1\u4e0d\u6703\u518d\u6389\u9748\u9b42\u77f3\uff09\u3002<br>'
+        + '\u2027\u6253\u5012\u5f8c 3 \u79d2\u56de\u5230\u539f\u672c\u7684\u5730\u65b9\uff1b\u5012\u4e0b\u6216\u81ea\u5df1\u63db\u5730\u5716\uff1d\u6311\u6230\u7d50\u675f\u3002<br>'
+        + '\u2027\u53d6\u5f97\uff1aLv' + RATE.minLv + ' \u4ee5\u4e0a\u7684\u602a\u7269 ' + (RATE.stone * 100) + '% \u6389\u96a8\u6a5f\u9748\u9b42\u77f3\u3001' + (RATE.shard * 100) + '% \u6389\u9748\u9b42\u77f3\u788e\u7247\uff1b\u982d\u76ee ' + (RATE.boss * 100) + '% \u6389\u96a8\u6a5f\u9748\u9b42\u77f3\uff1b\u738b\u8005\u7cfb\u5217\uff08\u5730\u5716\u738b\u3001\u526f\u672c\u738b\uff09' + (RATE.boss * 100) + '% \u6389\u7260\u81ea\u5df1\u7684\u9748\u9b42\u77f3\uff08\u653b\u57ce\u3001\u6642\u7a7a\u88c2\u75d5\u3001\u6697\u5922\u661f\u8ff4\u3001\u4e16\u754c\u738b\u3001\u591a\u4eba\u8a0e\u4f10\u4e0d\u6389\uff09\u3002<br>'
+        + '\u2027\u88fd\u4f5c\uff1a\u788e\u7247 ×' + COST.shard + '\uff0c\u6216\u5931\u53bb\u5149\u8292\u7684\u50b3\u8aaa\u88dd\u5099 ×' + COST.legend + '\uff0c\u5404\u63db\u4e00\u9846\u96a8\u6a5f\u9748\u9b42\u77f3\uff08\u5168\u90e8 ' + BOSSES.length + ' \u7a2e\u5e73\u5747\u62bd\uff0c\u738b\u8005\u7cfb\u5217\u4e5f\u62bd\u5f97\u5230\uff09\u3002'
+        + (p.afkSoulStats ? '<br>\u2027\u4f60\u5df2\u7d93\u7528\u904e ' + p.afkSoulStats.used + ' \u9846\uff0c\u6253\u5012 ' + p.afkSoulStats.won + ' \u6b21\u3002' : '') + '</div>';
     }
     h += '</div>';
     div.innerHTML = h;
@@ -870,8 +870,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'guardup', name: '佐姆格守衛強化', group: '遊戲內容', seal: true,
-    desc: '亞丁的佐姆格用靈魂石強化城堡護衛：堅韌體魄、鐵壁、魔法護符、戰地急救、不屈意志、迅速歸隊，各 10 階' });
+  if (T && T.register) T.register({ id: 'guardup', name: '\u4f50\u59c6\u683c\u5b88\u885b\u5f37\u5316', group: '\u904a\u6232\u5167\u5bb9', seal: true,
+    desc: '\u4e9e\u4e01\u7684\u4f50\u59c6\u683c\u7528\u9748\u9b42\u77f3\u5f37\u5316\u57ce\u5821\u8b77\u885b\uff1a\u5805\u97cc\u9ad4\u9b44\u3001\u9435\u58c1\u3001\u9b54\u6cd5\u8b77\u7b26\u3001\u6230\u5730\u6025\u6551\u3001\u4e0d\u5c48\u610f\u5fd7\u3001\u8fc5\u901f\u6b78\u968a\uff0c\u5404 10 \u968e' });
   var on = function () { var p = P(); return (!T || T.enabled('guardup')) && !!(p && !p.classicMode); };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -880,16 +880,16 @@
 
   var MAX = 10, NPC = 'npc_zomg';
   var ABIL = [
-    { k: 'hp', n: '堅韌體魄', per: 5, unit: '%', d: function (l) { return '最大 HP +' + (5 * l) + '%'; } },
-    { k: 'phys', n: '鐵壁', per: 2, d: function (l) { return '受到的物理傷害 −' + (2 * l) + '%'; } },
-    { k: 'magic', n: '魔法護符', per: 2, d: function (l) { return '受到的魔法傷害 −' + (2 * l) + '%'; } },
-    { k: 'heal', n: '戰地急救', per: 1, d: function (l) { return '每 5 秒回復最大 HP ' + l + '%'; } },
-    { k: 'undying', n: '不屈意志', d: function (l, st) { return '受到致命傷害時留下 1 HP（冷卻 ' + undyCdS(l, st) + ' 秒）'; } },
-    { k: 'rally', n: '迅速歸隊', d: function (l) { return '倒下後 ' + rallySec(l) + ' 秒回來（滿血）'; } }
+    { k: 'hp', n: '\u5805\u97cc\u9ad4\u9b44', per: 5, unit: '%', d: function (l) { return '\u6700\u5927 HP +' + (5 * l) + '%'; } },
+    { k: 'phys', n: '\u9435\u58c1', per: 2, d: function (l) { return '\u53d7\u5230\u7684\u7269\u7406\u50b7\u5bb3 \u2212' + (2 * l) + '%'; } },
+    { k: 'magic', n: '\u9b54\u6cd5\u8b77\u7b26', per: 2, d: function (l) { return '\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3 \u2212' + (2 * l) + '%'; } },
+    { k: 'heal', n: '\u6230\u5730\u6025\u6551', per: 1, d: function (l) { return '\u6bcf 5 \u79d2\u56de\u5fa9\u6700\u5927 HP ' + l + '%'; } },
+    { k: 'undying', n: '\u4e0d\u5c48\u610f\u5fd7', d: function (l, st) { return '\u53d7\u5230\u81f4\u547d\u50b7\u5bb3\u6642\u7559\u4e0b 1 HP\uff08\u51b7\u537b ' + undyCdS(l, st) + ' \u79d2\uff09'; } },
+    { k: 'rally', n: '\u8fc5\u901f\u6b78\u968a', d: function (l) { return '\u5012\u4e0b\u5f8c ' + rallySec(l) + ' \u79d2\u56de\u4f86\uff08\u6eff\u8840\uff09'; } }
   ];
   var undyCd = function (l) { return 65 - 5 * l; };
   
-  var STAGE = [null, { n: '不屈意志', k: 1 }, { n: '無妄意志', k: 3, cost: [['afk_void_stone', 5], ['afk_fate_unlock', 5]] }, { n: '星途意志', k: 5, cost: [['afk_einhasad_hate', 1]], star: true }];
+  var STAGE = [null, { n: '\u4e0d\u5c48\u610f\u5fd7', k: 1 }, { n: '\u7121\u5984\u610f\u5fd7', k: 3, cost: [['afk_void_stone', 5], ['afk_fate_unlock', 5]] }, { n: '\u661f\u9014\u610f\u5fd7', k: 5, cost: [['afk_einhasad_hate', 1]], star: true }];
   var HATE = 'afk_einhasad_hate';
   var stageOf = function (p) { p = p || P(); if (!p || !on()) return 1; var v = Math.floor(Number(p.afkGuardUp && p.afkGuardUp.undyStage) || 1); return Math.max(1, Math.min(3, v)); };
   var undyCdS = function (l, st) { var k = STAGE[st || stageOf()].k; return Math.round(undyCd(l) / k * 10) / 10; };
@@ -928,19 +928,19 @@
     return used;
   };
   var upgrade = function (k) {
-    var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
-    if (!on()) return { ok: false, msg: p.classicMode ? '經典模式不開放守衛強化。' : '守衛強化目前關閉。' };
-    var a = ABIL.filter(function (x) { return x.k === k; })[0]; if (!a) return { ok: false, msg: '沒有這項能力。' };
+    var p = P(); if (!p) return { ok: false, msg: '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002' };
+    if (!on()) return { ok: false, msg: p.classicMode ? '\u7d93\u5178\u6a21\u5f0f\u4e0d\u958b\u653e\u5b88\u885b\u5f37\u5316\u3002' : '\u5b88\u885b\u5f37\u5316\u76ee\u524d\u95dc\u9589\u3002' };
+    var a = ABIL.filter(function (x) { return x.k === k; })[0]; if (!a) return { ok: false, msg: '\u6c92\u6709\u9019\u9805\u80fd\u529b\u3002' };
     var s = store(p), lv = s[k];
-    if (lv >= MAX) return { ok: false, msg: a.n + '已經是 ' + MAX + ' 階（最高）。' };
+    if (lv >= MAX) return { ok: false, msg: a.n + '\u5df2\u7d93\u662f ' + MAX + ' \u968e\uff08\u6700\u9ad8\uff09\u3002' };
     var c = costOf(lv);
-    if (stoneTotal() < c) return { ok: false, msg: '靈魂石不夠：升 ' + (lv + 1) + ' 階要 ' + c + ' 顆（目前 ' + stoneTotal() + ' 顆，上鎖的不算）。' };
-    var used = takeStones(c); if (!used) return { ok: false, msg: '靈魂石不夠。' };
+    if (stoneTotal() < c) return { ok: false, msg: '\u9748\u9b42\u77f3\u4e0d\u5920\uff1a\u5347 ' + (lv + 1) + ' \u968e\u8981 ' + c + ' \u9846\uff08\u76ee\u524d ' + stoneTotal() + ' \u9846\uff0c\u4e0a\u9396\u7684\u4e0d\u7b97\uff09\u3002' };
+    var used = takeStones(c); if (!used) return { ok: false, msg: '\u9748\u9b42\u77f3\u4e0d\u5920\u3002' };
     s[k] = lv + 1;
     try { if (typeof castleGuardSync === 'function') castleGuardSync(true); } catch (e) {}
     try { saveGame(); } catch (e) {}
-    var what = Object.keys(used).map(function (id) { return esc((DB.items[id] || {}).n || id) + ' ×' + used[id]; }).join('、');
-    var msg = '佐姆格把靈魂石熔進護衛的盔甲：' + a.n + ' 升到 ' + (lv + 1) + ' 階（' + a.d(lv + 1) + '）。用掉 ' + what + '。';
+    var what = Object.keys(used).map(function (id) { return esc((DB.items[id] || {}).n || id) + ' ×' + used[id]; }).join('\u3001');
+    var msg = '\u4f50\u59c6\u683c\u628a\u9748\u9b42\u77f3\u7194\u9032\u8b77\u885b\u7684\u76d4\u7532\uff1a' + a.n + ' \u5347\u5230 ' + (lv + 1) + ' \u968e\uff08' + a.d(lv + 1) + '\uff09\u3002\u7528\u6389 ' + what + '\u3002';
     sys('<span class="text-amber-300 font-bold">' + msg + '</span>');
     return { ok: true, msg: msg, lv: lv + 1 };
   };
@@ -955,13 +955,13 @@
   var statsMax = function (p) { var SR = W.__afkStarRoad; try { return !!(SR && SR.noDrop && SR.noDrop(p || P())); } catch (e) { return false; } };
   var starDone = function (p) { var s = starInfo(p); return !!(s && s.cap > 0 && s.used >= s.cap) || statsMax(p); };
   var stageWhy = function (p) {
-    p = p || P(); if (!p) return '請先進入遊戲。';
-    if (!on()) return p.classicMode ? '經典模式不開放守衛強化。' : '守衛強化目前關閉。';
-    var st = stageOf(p), nx = STAGE[st + 1]; if (!nx) return '已經是最後一段。';
-    if (!(store(p).undying >= 1)) return '不屈意志至少要 1 階。';
-    if (nx.star && !starDone(p)) { var si = starInfo(p); return '要先用完星途遠征的星門次數' + (si ? '（目前 ' + si.used + '／' + si.cap + '）' : '') + '，或兩項基本能力已達 200。'; }
-    var miss = nx.cost.filter(function (c) { return bagCnt(c[0]) < c[1]; }).map(function (c) { return nmOf(c[0]) + '還差 ' + (c[1] - bagCnt(c[0])); });
-    return miss.length ? miss.join('、') + '。' : '';
+    p = p || P(); if (!p) return '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002';
+    if (!on()) return p.classicMode ? '\u7d93\u5178\u6a21\u5f0f\u4e0d\u958b\u653e\u5b88\u885b\u5f37\u5316\u3002' : '\u5b88\u885b\u5f37\u5316\u76ee\u524d\u95dc\u9589\u3002';
+    var st = stageOf(p), nx = STAGE[st + 1]; if (!nx) return '\u5df2\u7d93\u662f\u6700\u5f8c\u4e00\u6bb5\u3002';
+    if (!(store(p).undying >= 1)) return '\u4e0d\u5c48\u610f\u5fd7\u81f3\u5c11\u8981 1 \u968e\u3002';
+    if (nx.star && !starDone(p)) { var si = starInfo(p); return '\u8981\u5148\u7528\u5b8c\u661f\u9014\u9060\u5f81\u7684\u661f\u9580\u6b21\u6578' + (si ? '\uff08\u76ee\u524d ' + si.used + '\uff0f' + si.cap + '\uff09' : '') + '\uff0c\u6216\u5169\u9805\u57fa\u672c\u80fd\u529b\u5df2\u9054 200\u3002'; }
+    var miss = nx.cost.filter(function (c) { return bagCnt(c[0]) < c[1]; }).map(function (c) { return nmOf(c[0]) + '\u9084\u5dee ' + (c[1] - bagCnt(c[0])); });
+    return miss.length ? miss.join('\u3001') + '\u3002' : '';
   };
   var upStage = function () {
     var p = P(), why = stageWhy(p); if (why) return { ok: false, msg: why };
@@ -969,20 +969,20 @@
     nx.cost.forEach(function (c) { bagTake(c[0], c[1]); });
     store(p).undyStage = st + 1;
     try { saveGame(); } catch (e) {}
-    var msg = '佐姆格把' + nx.cost.map(function (c) { return nmOf(c[0]) + ' ×' + c[1]; }).join('、') + '熔進護衛的意志：不屈意志進到第 ' + (st + 1) + ' 段「' + nx.n + '」（效果 ×' + nx.k + '）。';
+    var msg = '\u4f50\u59c6\u683c\u628a' + nx.cost.map(function (c) { return nmOf(c[0]) + ' ×' + c[1]; }).join('\u3001') + '\u7194\u9032\u8b77\u885b\u7684\u610f\u5fd7\uff1a\u4e0d\u5c48\u610f\u5fd7\u9032\u5230\u7b2c ' + (st + 1) + ' \u6bb5\u300c' + nx.n + '\u300d\uff08\u6548\u679c ×' + nx.k + '\uff09\u3002';
     sys('<span class="text-amber-300 font-bold">' + msg + '</span>');
     return { ok: true, msg: msg, stage: st + 1 };
   };
   
-  if (typeof DB !== 'undefined' && DB.items && !DB.items[HATE]) DB.items[HATE] = { n: '殷海薩的憎恨', type: 'etc', p: 0, gachaWeight: 0, weight: 0, c: 'text-rose-300', noUse: true, noSell: true, img: 'assets/icons/items/失去光明的靈魂.png',
-    d: '光之女神殷海薩對長女席琳的恨意，在席琳倒下的那一刻從死亡之海浮了上來，握在手裡是冰冷的光。二轉決戰打倒死亡女神 席琳時必定得到。亞丁的佐姆格用它把護衛的不屈意志推到最後一段「星途意志」。' };
-  try { if (W.AFK_DEX_EXTRA) { W.AFK_DEX_EXTRA.drop('死亡女神 席琳', HATE, 100, '二轉決戰才掉', true); W.AFK_DEX_EXTRA.acq(HATE, '二轉決戰（席琳神殿，席琳夢域鏡的世界）打倒死亡女神 席琳時必掉 1 個。用途：亞丁的佐姆格把守衛強化「不屈意志」推到第三段「星途意志」。'); } } catch (e) {}
+  if (typeof DB !== 'undefined' && DB.items && !DB.items[HATE]) DB.items[HATE] = { n: '\u6bb7\u6d77\u85a9\u7684\u618e\u6068', type: 'etc', p: 0, gachaWeight: 0, weight: 0, c: 'text-rose-300', noUse: true, noSell: true, img: 'assets/icons/items/\u5931\u53bb\u5149\u660e\u7684\u9748\u9b42.png',
+    d: '\u5149\u4e4b\u5973\u795e\u6bb7\u6d77\u85a9\u5c0d\u9577\u5973\u5e2d\u7433\u7684\u6068\u610f\uff0c\u5728\u5e2d\u7433\u5012\u4e0b\u7684\u90a3\u4e00\u523b\u5f9e\u6b7b\u4ea1\u4e4b\u6d77\u6d6e\u4e86\u4e0a\u4f86\uff0c\u63e1\u5728\u624b\u88e1\u662f\u51b0\u51b7\u7684\u5149\u3002\u4e8c\u8f49\u6c7a\u6230\u6253\u5012\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\u6642\u5fc5\u5b9a\u5f97\u5230\u3002\u4e9e\u4e01\u7684\u4f50\u59c6\u683c\u7528\u5b83\u628a\u8b77\u885b\u7684\u4e0d\u5c48\u610f\u5fd7\u63a8\u5230\u6700\u5f8c\u4e00\u6bb5\u300c\u661f\u9014\u610f\u5fd7\u300d\u3002' };
+  try { if (W.AFK_DEX_EXTRA) { W.AFK_DEX_EXTRA.drop('\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433', HATE, 100, '\u4e8c\u8f49\u6c7a\u6230\u624d\u6389', true); W.AFK_DEX_EXTRA.acq(HATE, '\u4e8c\u8f49\u6c7a\u6230\uff08\u5e2d\u7433\u795e\u6bbf\uff0c\u5e2d\u7433\u5922\u57df\u93e1\u7684\u4e16\u754c\uff09\u6253\u5012\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\u6642\u5fc5\u6389 1 \u500b\u3002\u7528\u9014\uff1a\u4e9e\u4e01\u7684\u4f50\u59c6\u683c\u628a\u5b88\u885b\u5f37\u5316\u300c\u4e0d\u5c48\u610f\u5fd7\u300d\u63a8\u5230\u7b2c\u4e09\u6bb5\u300c\u661f\u9014\u610f\u5fd7\u300d\u3002'); } } catch (e) {}
   var hookHate = function () {
     var R2 = W.__afkRebirth2; if (!R2 || typeof R2.finish !== 'function' || R2.finish.__afkHate) return;
     var oF = R2.finish;
     R2.finish = function (md, result) {
       var r = oF.apply(this, arguments);
-      try { if (md === 'second' && result === 'win' && P() && DB.items[HATE]) { gainItem(HATE, 1, true, true); sys('<span class="font-bold text-rose-300">席琳倒下的地方浮起了一團冰冷的光——你得到「殷海薩的憎恨」。</span>'); } } catch (e) { console.warn('[AFK-guardup] hate', e); }
+      try { if (md === 'second' && result === 'win' && P() && DB.items[HATE]) { gainItem(HATE, 1, true, true); sys('<span class="font-bold text-rose-300">\u5e2d\u7433\u5012\u4e0b\u7684\u5730\u65b9\u6d6e\u8d77\u4e86\u4e00\u5718\u51b0\u51b7\u7684\u5149\u2014\u2014\u4f60\u5f97\u5230\u300c\u6bb7\u6d77\u85a9\u7684\u618e\u6068\u300d\u3002</span>'); } } catch (e) { console.warn('[AFK-guardup] hate', e); }
       return r;
     };
     R2.finish.__afkHate = true;
@@ -1011,7 +1011,7 @@
     var l = lvOf('undying'); if (!l || !g || g._guSac) return false;
     var now = Date.now(); if (g._guUndyAt && now < g._guUndyAt) return false;
     g._guUndyAt = now + undyCdS(l) * 1000;
-    clog('<span class="font-bold" style="color:#fcd34d">【' + STAGE[stageOf()].n + '】</span>' + esc(g.form) + ' 咬牙撐住了致命一擊。');
+    clog('<span class="font-bold" style="color:#fcd34d">\u3010' + STAGE[stageOf()].n + '\u3011</span>' + esc(g.form) + ' \u54ac\u7259\u6490\u4f4f\u4e86\u81f4\u547d\u4e00\u64ca\u3002');
     return true;
   };
   
@@ -1025,7 +1025,7 @@
       var sec = rallySec(l);
       s.hp = 0; s._downed = true; s._diedAt = Date.now(); s._reviveAt = Date.now() + sec * 1000;
       try { if (typeof _petAnimAct === 'function') _petAnimAct(s, 'death'); } catch (e) {}
-      clog('<span class="text-cyan-300">' + esc(s.form) + '</span> 倒下了，將於 ' + sec + ' 秒後自動歸隊。');
+      clog('<span class="text-cyan-300">' + esc(s.form) + '</span> \u5012\u4e0b\u4e86\uff0c\u5c07\u65bc ' + sec + ' \u79d2\u5f8c\u81ea\u52d5\u6b78\u968a\u3002');
     };
     try { (0, eval)('_guardDown = window._guardDown'); } catch (e) {}
   }
@@ -1059,19 +1059,19 @@
   var html = function () {
     var p = P(); if (!p || !on()) return '';
     var s = store(p), have = stoneTotal();
-    var h = '<div id="afk-gu"><div class="hd">守衛強化</div><div class="sub">「把靈魂石熔進盔甲裡，你的護衛就不會那麼容易倒下。哪一隻頭目的靈魂石都行。」<br>持有靈魂石 <b class="text-amber-200">' + have + '</b> 顆（上鎖的不算；先用數量最多的那一種）。強化對你所有城堡護衛有效，每個角色各自記錄。</div>';
+    var h = '<div id="afk-gu"><div class="hd">\u5b88\u885b\u5f37\u5316</div><div class="sub">\u300c\u628a\u9748\u9b42\u77f3\u7194\u9032\u76d4\u7532\u88e1\uff0c\u4f60\u7684\u8b77\u885b\u5c31\u4e0d\u6703\u90a3\u9ebc\u5bb9\u6613\u5012\u4e0b\u3002\u54ea\u4e00\u96bb\u982d\u76ee\u7684\u9748\u9b42\u77f3\u90fd\u884c\u3002\u300d<br>\u6301\u6709\u9748\u9b42\u77f3 <b class="text-amber-200">' + have + '</b> \u9846\uff08\u4e0a\u9396\u7684\u4e0d\u7b97\uff1b\u5148\u7528\u6578\u91cf\u6700\u591a\u7684\u90a3\u4e00\u7a2e\uff09\u3002\u5f37\u5316\u5c0d\u4f60\u6240\u6709\u57ce\u5821\u8b77\u885b\u6709\u6548\uff0c\u6bcf\u500b\u89d2\u8272\u5404\u81ea\u8a18\u9304\u3002</div>';
     ABIL.forEach(function (a) {
       var l = s[a.k], c = costOf(l), und = a.k === 'undying', st = und ? stageOf(p) : 1;
-      h += '<div class="row"><div><span class="nm">' + (und ? STAGE[st].n : a.n) + '</span><span class="lv">' + l + ' 階' + (und ? '・第 ' + st + ' 段' : '') + '</span>' + pips(l)
-        + '<div class="ef">' + (l ? '目前：' + a.d(l) : '尚未強化') + '</div>'
-        + (l < MAX ? '<div class="nx">下一階：' + a.d(l + 1) + '（靈魂石 ' + c + ' 顆）</div>' : '<div class="nx">已達最高階</div>') + '</div>'
-        + '<button data-gu="' + a.k + '"' + (l < MAX && have >= c ? '' : ' disabled') + '>' + (l < MAX ? '強化' : '已滿') + '</button></div>';
+      h += '<div class="row"><div><span class="nm">' + (und ? STAGE[st].n : a.n) + '</span><span class="lv">' + l + ' \u968e' + (und ? '\u30fb\u7b2c ' + st + ' \u6bb5' : '') + '</span>' + pips(l)
+        + '<div class="ef">' + (l ? '\u76ee\u524d\uff1a' + a.d(l) : '\u5c1a\u672a\u5f37\u5316') + '</div>'
+        + (l < MAX ? '<div class="nx">\u4e0b\u4e00\u968e\uff1a' + a.d(l + 1) + '\uff08\u9748\u9b42\u77f3 ' + c + ' \u9846\uff09</div>' : '<div class="nx">\u5df2\u9054\u6700\u9ad8\u968e</div>') + '</div>'
+        + '<button data-gu="' + a.k + '"' + (l < MAX && have >= c ? '' : ' disabled') + '>' + (l < MAX ? '\u5f37\u5316' : '\u5df2\u6eff') + '</button></div>';
       if (und) {
         var nx = STAGE[st + 1], why = stageWhy(p);
-        h += '<div class="row"><div><span class="nm">意志進段</span><span class="lv">' + STAGE.slice(1).map(function (x, i) { return (i + 1 === st ? '<b>' : '') + x.n + '（×' + x.k + '）' + (i + 1 === st ? '</b>' : ''); }).join(' → ') + '</span>'
-          + (nx ? '<div class="nx">下一段「' + nx.n + '」：效果 ×' + nx.k + '（' + (l ? '冷卻 ' + undyCdS(l, st + 1) + ' 秒' : '冷卻變成原本的 1／' + nx.k) + '）；需要 ' + nx.cost.map(function (c2) { return nmOf(c2[0]) + ' ×' + c2[1] + '（持有 ' + bagCnt(c2[0]) + '）'; }).join('、') + (nx.star ? (function () { var si = starInfo(P()); return '，並用完星門次數' + (si ? '（' + si.used + '／' + si.cap + '）' : '') + '，或兩項基本能力已達 200' + (starDone(P()) ? '（已達成）' : ''); })() : '') + '</div>'
-            + (why ? '<div class="nx" style="color:#fca5a5">' + esc(why) + '</div>' : '') : '<div class="nx">已是最後一段</div>') + '</div>'
-          + '<button data-gu-stage="1"' + (nx && !why ? '' : ' disabled') + '>' + (nx ? '進段' : '已滿') + '</button></div>';
+        h += '<div class="row"><div><span class="nm">\u610f\u5fd7\u9032\u6bb5</span><span class="lv">' + STAGE.slice(1).map(function (x, i) { return (i + 1 === st ? '<b>' : '') + x.n + '\uff08×' + x.k + '\uff09' + (i + 1 === st ? '</b>' : ''); }).join(' \u2192 ') + '</span>'
+          + (nx ? '<div class="nx">\u4e0b\u4e00\u6bb5\u300c' + nx.n + '\u300d\uff1a\u6548\u679c ×' + nx.k + '\uff08' + (l ? '\u51b7\u537b ' + undyCdS(l, st + 1) + ' \u79d2' : '\u51b7\u537b\u8b8a\u6210\u539f\u672c\u7684 1\uff0f' + nx.k) + '\uff09\uff1b\u9700\u8981 ' + nx.cost.map(function (c2) { return nmOf(c2[0]) + ' ×' + c2[1] + '\uff08\u6301\u6709 ' + bagCnt(c2[0]) + '\uff09'; }).join('\u3001') + (nx.star ? (function () { var si = starInfo(P()); return '\uff0c\u4e26\u7528\u5b8c\u661f\u9580\u6b21\u6578' + (si ? '\uff08' + si.used + '\uff0f' + si.cap + '\uff09' : '') + '\uff0c\u6216\u5169\u9805\u57fa\u672c\u80fd\u529b\u5df2\u9054 200' + (starDone(P()) ? '\uff08\u5df2\u9054\u6210\uff09' : ''); })() : '') + '</div>'
+            + (why ? '<div class="nx" style="color:#fca5a5">' + esc(why) + '</div>' : '') : '<div class="nx">\u5df2\u662f\u6700\u5f8c\u4e00\u6bb5</div>') + '</div>'
+          + '<button data-gu-stage="1"' + (nx && !why ? '' : ' disabled') + '>' + (nx ? '\u9032\u6bb5' : '\u5df2\u6eff') + '</button></div>';
       }
     });
     return h + '</div>';
@@ -1098,7 +1098,7 @@
     };
   }
   
-  try { Object.keys(DB.towns || {}).forEach(function (t) { (DB.towns[t].npcs || []).forEach(function (n) { if (n.id === NPC && String(n.d).indexOf('靈魂石') < 0) n.d += '也收靈魂石，替你強化城堡護衛的生存能力。'; }); }); } catch (e) {}
+  try { Object.keys(DB.towns || {}).forEach(function (t) { (DB.towns[t].npcs || []).forEach(function (n) { if (n.id === NPC && String(n.d).indexOf('\u9748\u9b42\u77f3') < 0) n.d += '\u4e5f\u6536\u9748\u9b42\u77f3\uff0c\u66ff\u4f60\u5f37\u5316\u57ce\u5821\u8b77\u885b\u7684\u751f\u5b58\u80fd\u529b\u3002'; }); }); } catch (e) {}
 
   W.__afkGuardUp = { ABIL: ABIL, MAX: MAX, costOf: costOf, upgrade: upgrade, store: store, lvOf: lvOf, stoneTotal: stoneTotal, takeStones: takeStones, render: render, undyCd: undyCd, rallySec: rallySec, STAGE: STAGE, HATE: HATE, stageOf: stageOf, undyCdS: undyCdS, upStage: upStage, stageWhy: stageWhy, starDone: starDone, starInfo: starInfo, statsMax: statsMax };
 })();
@@ -1110,9 +1110,9 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'nosell', name: '系統專屬道具不能賣', group: '遊戲介面', def: true,
-    desc: '聖紋、手環、密奧之卡、聖物、靈魂石、符文石、席琳遺骸和各系統的專屬材料不會被自動賣出，也不能販賣' });
-  if (typeof DB === 'undefined' || !DB.items) { console.warn('[AFK-nosell] 找不到 DB，停用'); return; }
+  if (T && T.register) T.register({ id: 'nosell', name: '\u7cfb\u7d71\u5c08\u5c6c\u9053\u5177\u4e0d\u80fd\u8ce3', group: '\u904a\u6232\u4ecb\u9762', def: true,
+    desc: '\u8056\u7d0b\u3001\u624b\u74b0\u3001\u5bc6\u5967\u4e4b\u5361\u3001\u8056\u7269\u3001\u9748\u9b42\u77f3\u3001\u7b26\u6587\u77f3\u3001\u5e2d\u7433\u907a\u9ab8\u548c\u5404\u7cfb\u7d71\u7684\u5c08\u5c6c\u6750\u6599\u4e0d\u6703\u88ab\u81ea\u52d5\u8ce3\u51fa\uff0c\u4e5f\u4e0d\u80fd\u8ca9\u8ce3' });
+  if (typeof DB === 'undefined' || !DB.items) { console.warn('[AFK-nosell] \u627e\u4e0d\u5230 DB\uff0c\u505c\u7528'); return; }
   var on = function () { return !T || T.enabled('nosell'); };
   
   try { if (DB.items.candle) DB.items.candle.noJunk = true; } catch (e) {}
@@ -1147,7 +1147,7 @@
     
     item_dk_book: 1, item_giltas_seal: 1, item_summonorb_full: 1, item_mastery_proof: 1, afk_hd_mark: 1, afk_hp_scale: 1, afk_hp_heart: 1, afk_hp_seed: 1, afk_kurt_guard: 1 };   
   var isQuest = function (id, d) { var s = String(id); return !!(d && (d.questItem || QX[s] || d.type === 'quest' || /^(quest_|afk_q_|afk_aq_)/.test(s))); };
-  try { Object.keys(QX).forEach(function (id) { var d = DB.items[id]; if (d && typeof d.d === 'string') d.d = d.d.replace(/（無法販售）/g, '').replace(/無法刪除、/g, ''); }); } catch (e) {}
+  try { Object.keys(QX).forEach(function (id) { var d = DB.items[id]; if (d && typeof d.d === 'string') d.d = d.d.replace(/\uff08\u7121\u6cd5\u8ca9\u552e\uff09/g, '').replace(/\u7121\u6cd5\u522a\u9664\u3001/g, ''); }); } catch (e) {}
   var openQuest = function () { var n = 0; Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (isQuest(id, d) && (d.noSell || d.noJunk) && !d.doll) { d.noSell = false; d.noJunk = false; d.afkQuestSell = true; n++; } }); return n; };
   openQuest(); W.addEventListener('load', function () { openQuest(); setTimeout(openQuest, 3000); setTimeout(openQuest, 10000); });
   var cache = {};
@@ -1175,7 +1175,7 @@
   unsellable.list = function () { return Object.keys(DB.items).filter(classify); };
   W.__afkUnsellable = unsellable;
   var say = function (h) { try { logSys(h); } catch (e) {} };
-  var MSG = '<span class="text-amber-300">這是系統給的專屬道具，不能販賣。</span>';
+  var MSG = '<span class="text-amber-300">\u9019\u662f\u7cfb\u7d71\u7d66\u7684\u5c08\u5c6c\u9053\u5177\uff0c\u4e0d\u80fd\u8ca9\u8ce3\u3002</span>';
   var clearJunk = function () {
     var p = P(); if (!p || !Array.isArray(p.inv)) return 0; var n = 0;
     p.inv.forEach(function (i) { if (i && (i.junk || i._ruleJunk) && unsellable(i)) { i.junk = false; delete i.junkSince; delete i._autoSellQty; i._ruleJunk = false; n++; } });
@@ -1203,15 +1203,15 @@
       try {
         if (item && unsellable(item)) {
           var m = document.getElementById('item-modal'), bs = m ? m.querySelectorAll('button[onclick^="sellItem("]') : [];
-          for (var k = 0; k < bs.length; k++) { var b = bs[k]; if (k > 0) { b.remove(); continue; } b.disabled = true; b.removeAttribute('onclick'); b.classList.add('opacity-50', 'cursor-not-allowed', 'col-span-2'); b.textContent = '不能販賣'; }
+          for (var k = 0; k < bs.length; k++) { var b = bs[k]; if (k > 0) { b.remove(); continue; } b.disabled = true; b.removeAttribute('onclick'); b.classList.add('opacity-50', 'cursor-not-allowed', 'col-span-2'); b.textContent = '\u4e0d\u80fd\u8ca9\u8ce3'; }
           
-          var dsc = document.getElementById('modal-item-desc'); if (dsc) { var ps = dsc.querySelectorAll('span.text-yellow-400'); for (var q = 0; q < ps.length; q++) if (/^販賣價格/.test(ps[q].textContent)) { ps[q].className = 'text-rose-300 mt-2 block'; ps[q].textContent = '不能販賣（金幣、龍鑽都不收）'; } }
+          var dsc = document.getElementById('modal-item-desc'); if (dsc) { var ps = dsc.querySelectorAll('span.text-yellow-400'); for (var q = 0; q < ps.length; q++) if (/^\u8ca9\u8ce3\u50f9\u683c/.test(ps[q].textContent)) { ps[q].className = 'text-rose-300 mt-2 block'; ps[q].textContent = '\u4e0d\u80fd\u8ca9\u8ce3\uff08\u91d1\u5e63\u3001\u9f8d\u947d\u90fd\u4e0d\u6536\uff09'; } }
         }
       } catch (e) {}
       return r;
     };
   });
-  console.log('[AFK-nosell] 已啟用：系統專屬道具不能賣');
+  console.log('[AFK-nosell] \u5df2\u555f\u7528\uff1a\u7cfb\u7d71\u5c08\u5c6c\u9053\u5177\u4e0d\u80fd\u8ce3');
 })();
 
 }catch(e){try{console.error("[pack] afk-nosell.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1221,13 +1221,13 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'blooddia', name: '貨幣交換所（潘朵拉黑市）', group: '遊戲內容', def: true,
-    desc: '潘朵拉黑市的貨幣交換所：龍之鑽石、血龍鑽、異界龍鑽互換' });
+  if (T && T.register) T.register({ id: 'blooddia', name: '\u8ca8\u5e63\u4ea4\u63db\u6240\uff08\u6f58\u6735\u62c9\u9ed1\u5e02\uff09', group: '\u904a\u6232\u5167\u5bb9', def: true,
+    desc: '\u6f58\u6735\u62c9\u9ed1\u5e02\u7684\u8ca8\u5e63\u4ea4\u63db\u6240\uff1a\u9f8d\u4e4b\u947d\u77f3\u3001\u8840\u9f8d\u947d\u3001\u7570\u754c\u9f8d\u947d\u4e92\u63db' });
   if (typeof DB === 'undefined' || !DB.items) return;
   var ID = 'afk_blood_dia', RATE = 50;
-  if (!DB.items[ID]) DB.items[ID] = { n: '血龍鑽', type: 'etc', req: 'all', p: 0, gachaWeight: 0, noSell: true, noJunk: true, c: 'text-rose-400',
-    img: (DB.items.diamond && DB.items.diamond.img) || 'assets/icons/items/龍之鑽石.png',
-    d: '浸過龍血的龍之鑽石。在潘朵拉黑市用龍之鑽石 50 顆換 1 顆。所有角色共用一份，數量顯示在潘朵拉黑市上方。' };
+  if (!DB.items[ID]) DB.items[ID] = { n: '\u8840\u9f8d\u947d', type: 'etc', req: 'all', p: 0, gachaWeight: 0, noSell: true, noJunk: true, c: 'text-rose-400',
+    img: (DB.items.diamond && DB.items.diamond.img) || 'assets/icons/items/\u9f8d\u4e4b\u947d\u77f3.png',
+    d: '\u6d78\u904e\u9f8d\u8840\u7684\u9f8d\u4e4b\u947d\u77f3\u3002\u5728\u6f58\u6735\u62c9\u9ed1\u5e02\u7528\u9f8d\u4e4b\u947d\u77f3 50 \u9846\u63db 1 \u9846\u3002\u6240\u6709\u89d2\u8272\u5171\u7528\u4e00\u4efd\uff0c\u6578\u91cf\u986f\u793a\u5728\u6f58\u6735\u62c9\u9ed1\u5e02\u4e0a\u65b9\u3002' };
   var on = function () { return !T || T.enabled('blooddia'); };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var act = function () { var p = P(); return on() && !!p && !p.classicMode; };
@@ -1238,14 +1238,14 @@
   var max = function () { return Math.floor(dia() / RATE); };
   var exchange = function (n) {
     n = Math.floor(Number(n));
-    if (!act()) return { ok: false, msg: '目前不能兌換。' };
-    if (!(n > 0)) return { ok: false, msg: '請輸入要換幾顆。' };
+    if (!act()) return { ok: false, msg: '\u76ee\u524d\u4e0d\u80fd\u514c\u63db\u3002' };
+    if (!(n > 0)) return { ok: false, msg: '\u8acb\u8f38\u5165\u8981\u63db\u5e7e\u9846\u3002' };
     var cost = n * RATE;
-    if (dia() < cost) return { ok: false, msg: '龍之鑽石不夠：換 ' + fmt(n) + ' 顆要 ' + fmt(cost) + ' 顆，你有 ' + fmt(dia()) + ' 顆。' };
+    if (dia() < cost) return { ok: false, msg: '\u9f8d\u4e4b\u947d\u77f3\u4e0d\u5920\uff1a\u63db ' + fmt(n) + ' \u9846\u8981 ' + fmt(cost) + ' \u9846\uff0c\u4f60\u6709 ' + fmt(dia()) + ' \u9846\u3002' };
     var r = null; try { r = W.pandoraAdjustSharedDiamonds(-cost) || {}; } catch (e) { r = {}; }
-    if (!r.ok) return { ok: false, msg: '龍之鑽石帳戶暫時無法寫入，沒有兌換。' };
+    if (!r.ok) return { ok: false, msg: '\u9f8d\u4e4b\u947d\u77f3\u5e33\u6236\u66ab\u6642\u7121\u6cd5\u5beb\u5165\uff0c\u6c92\u6709\u514c\u63db\u3002' };
     gainItem(ID, n, true, true);
-    try { logSys('<span class="text-rose-300 font-bold">用龍之鑽石 ' + fmt(cost) + ' 顆換到血龍鑽 ' + fmt(n) + ' 顆。</span>'); } catch (e) {}
+    try { logSys('<span class="text-rose-300 font-bold">\u7528\u9f8d\u4e4b\u947d\u77f3 ' + fmt(cost) + ' \u9846\u63db\u5230\u8840\u9f8d\u947d ' + fmt(n) + ' \u9846\u3002</span>'); } catch (e) {}
     try { if (typeof renderTabs === 'function') renderTabs(); if (typeof updateUI === 'function') updateUI(); if (typeof saveGame === 'function') saveGame(); } catch (e) {}
     return { ok: true, n: n, cost: cost };
   };
@@ -1259,35 +1259,35 @@
   var xHave = function () { try { return XM() ? XM().xdia.get() : 0; } catch (e) { return 0; } };
   var done = function (txt) { if (txt) try { logSys('<span class="text-rose-300 font-bold">' + txt + '</span>'); } catch (e) {} try { if (W.__afkBloodSync) W.__afkBloodSync(); if (typeof renderTabs === 'function') renderTabs(); if (typeof updateUI === 'function') updateUI(); if (typeof saveGame === 'function') saveGame(); } catch (e) {} };
   var b2d = function (n) {
-    n = Math.floor(Number(n)); if (!act()) return { ok: false, msg: '目前不能兌換。' };
-    if (!(n > 0)) return { ok: false, msg: '請輸入要換幾顆。' };
-    if (bAcct() < n) return { ok: false, msg: '血龍鑽不夠：你有 ' + fmt(bAcct()) + ' 顆。' };
+    n = Math.floor(Number(n)); if (!act()) return { ok: false, msg: '\u76ee\u524d\u4e0d\u80fd\u514c\u63db\u3002' };
+    if (!(n > 0)) return { ok: false, msg: '\u8acb\u8f38\u5165\u8981\u63db\u5e7e\u9846\u3002' };
+    if (bAcct() < n) return { ok: false, msg: '\u8840\u9f8d\u947d\u4e0d\u5920\uff1a\u4f60\u6709 ' + fmt(bAcct()) + ' \u9846\u3002' };
     W.__afkBloodAcct.adjust(-n);
     var r = trusted(function () { try { return W.pandoraAdjustSharedDiamonds(n * DOWN) || {}; } catch (e) { return {}; } });
-    if (!r.ok) { W.__afkBloodAcct.adjust(n); return { ok: false, msg: '龍之鑽石帳戶暫時無法寫入，沒有兌換。' }; }
-    done('用血龍鑽 ' + fmt(n) + ' 顆換到龍之鑽石 ' + fmt(n * DOWN) + ' 顆。'); return { ok: true, msg: '換到龍之鑽石 ' + fmt(n * DOWN) + ' 顆。' };
+    if (!r.ok) { W.__afkBloodAcct.adjust(n); return { ok: false, msg: '\u9f8d\u4e4b\u947d\u77f3\u5e33\u6236\u66ab\u6642\u7121\u6cd5\u5beb\u5165\uff0c\u6c92\u6709\u514c\u63db\u3002' }; }
+    done('\u7528\u8840\u9f8d\u947d ' + fmt(n) + ' \u9846\u63db\u5230\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * DOWN) + ' \u9846\u3002'); return { ok: true, msg: '\u63db\u5230\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * DOWN) + ' \u9846\u3002' };
   };
   var toX = function (n) {
-    if (!XM() || !XM().xExchange) return { ok: false, msg: '異界龍鑽目前不能兌換。' };
+    if (!XM() || !XM().xExchange) return { ok: false, msg: '\u7570\u754c\u9f8d\u947d\u76ee\u524d\u4e0d\u80fd\u514c\u63db\u3002' };
     var e = trusted(function () { return XM().xExchange(n); });
-    if (e) return { ok: false, msg: e + '。' };
-    done(''); return { ok: true, msg: '換到異界龍鑽 ' + fmt(n) + ' 顆。' };
+    if (e) return { ok: false, msg: e + '\u3002' };
+    done(''); return { ok: true, msg: '\u63db\u5230\u7570\u754c\u9f8d\u947d ' + fmt(n) + ' \u9846\u3002' };
   };
   var fromX = function (n) {
-    n = Math.floor(Number(n)); if (!act()) return { ok: false, msg: '目前不能兌換。' };
-    if (!(n > 0)) return { ok: false, msg: '請輸入要換幾顆。' };
-    if (!XM() || xHave() < n) return { ok: false, msg: '異界龍鑽不夠：你有 ' + fmt(xHave()) + ' 顆。' };
+    n = Math.floor(Number(n)); if (!act()) return { ok: false, msg: '\u76ee\u524d\u4e0d\u80fd\u514c\u63db\u3002' };
+    if (!(n > 0)) return { ok: false, msg: '\u8acb\u8f38\u5165\u8981\u63db\u5e7e\u9846\u3002' };
+    if (!XM() || xHave() < n) return { ok: false, msg: '\u7570\u754c\u9f8d\u947d\u4e0d\u5920\uff1a\u4f60\u6709 ' + fmt(xHave()) + ' \u9846\u3002' };
     XM().xdia.adjust(-n);
     var r = trusted(function () { try { return W.pandoraAdjustSharedDiamonds(n * XD_BACK) || {}; } catch (e) { return {}; } });
-    if (!r.ok) { XM().xdia.adjust(n); return { ok: false, msg: '龍之鑽石帳戶暫時無法寫入，沒有兌換。' }; }
+    if (!r.ok) { XM().xdia.adjust(n); return { ok: false, msg: '\u9f8d\u4e4b\u947d\u77f3\u5e33\u6236\u66ab\u6642\u7121\u6cd5\u5beb\u5165\uff0c\u6c92\u6709\u514c\u63db\u3002' }; }
     W.__afkBloodAcct.adjust(n * XB_BACK);
-    done('用異界龍鑽 ' + fmt(n) + ' 顆換回血龍鑽 ' + fmt(n * XB_BACK) + ' 顆、龍之鑽石 ' + fmt(n * XD_BACK) + ' 顆（已扣手續費）。'); return { ok: true, msg: '換回血龍鑽 ' + fmt(n * XB_BACK) + ' 顆、龍之鑽石 ' + fmt(n * XD_BACK) + ' 顆。' };
+    done('\u7528\u7570\u754c\u9f8d\u947d ' + fmt(n) + ' \u9846\u63db\u56de\u8840\u9f8d\u947d ' + fmt(n * XB_BACK) + ' \u9846\u3001\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * XD_BACK) + ' \u9846\uff08\u5df2\u6263\u624b\u7e8c\u8cbb\uff09\u3002'); return { ok: true, msg: '\u63db\u56de\u8840\u9f8d\u947d ' + fmt(n * XB_BACK) + ' \u9846\u3001\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * XD_BACK) + ' \u9846\u3002' };
   };
   var MODES = {
-    d2b: { t: '龍鑽 → 血龍鑽', note: '龍之鑽石 ' + RATE + ' 顆換 1 顆血龍鑽', mx: function () { return max(); }, cost: function (n) { return '龍之鑽石 ' + fmt(n * RATE); }, get: function (n) { return '血龍鑽 ' + fmt(n); }, go: function (n) { var r = exchange(n); return r.ok ? { ok: true, msg: '換到血龍鑽 ' + fmt(r.n) + ' 顆。' } : r; } },
-    b2d: { t: '血龍鑽 → 龍鑽', note: '血龍鑽 1 顆換 ' + DOWN + ' 顆龍之鑽石', mx: function () { return bAcct(); }, cost: function (n) { return '血龍鑽 ' + fmt(n); }, get: function (n) { return '龍之鑽石 ' + fmt(n * DOWN); }, go: b2d },
-    toX: { t: '換異界龍鑽', note: '血龍鑽 ' + XB + ' 顆＋龍之鑽石 ' + XD + ' 顆換 1 顆異界龍鑽', mx: function () { return Math.min(Math.floor(bAcct() / XB), Math.floor(dia() / XD)); }, cost: function (n) { return '血龍鑽 ' + fmt(n * XB) + '＋龍之鑽石 ' + fmt(n * XD); }, get: function (n) { return '異界龍鑽 ' + fmt(n); }, go: toX },
-    fromX: { t: '異界龍鑽換回', note: '異界龍鑽 1 顆換回血龍鑽 ' + XB_BACK + ' 顆＋龍之鑽石 ' + XD_BACK + ' 顆（已扣手續費）', mx: function () { return xHave(); }, cost: function (n) { return '異界龍鑽 ' + fmt(n); }, get: function (n) { return '血龍鑽 ' + fmt(n * XB_BACK) + '＋龍之鑽石 ' + fmt(n * XD_BACK); }, go: fromX }
+    d2b: { t: '\u9f8d\u947d \u2192 \u8840\u9f8d\u947d', note: '\u9f8d\u4e4b\u947d\u77f3 ' + RATE + ' \u9846\u63db 1 \u9846\u8840\u9f8d\u947d', mx: function () { return max(); }, cost: function (n) { return '\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * RATE); }, get: function (n) { return '\u8840\u9f8d\u947d ' + fmt(n); }, go: function (n) { var r = exchange(n); return r.ok ? { ok: true, msg: '\u63db\u5230\u8840\u9f8d\u947d ' + fmt(r.n) + ' \u9846\u3002' } : r; } },
+    b2d: { t: '\u8840\u9f8d\u947d \u2192 \u9f8d\u947d', note: '\u8840\u9f8d\u947d 1 \u9846\u63db ' + DOWN + ' \u9846\u9f8d\u4e4b\u947d\u77f3', mx: function () { return bAcct(); }, cost: function (n) { return '\u8840\u9f8d\u947d ' + fmt(n); }, get: function (n) { return '\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * DOWN); }, go: b2d },
+    toX: { t: '\u63db\u7570\u754c\u9f8d\u947d', note: '\u8840\u9f8d\u947d ' + XB + ' \u9846\uff0b\u9f8d\u4e4b\u947d\u77f3 ' + XD + ' \u9846\u63db 1 \u9846\u7570\u754c\u9f8d\u947d', mx: function () { return Math.min(Math.floor(bAcct() / XB), Math.floor(dia() / XD)); }, cost: function (n) { return '\u8840\u9f8d\u947d ' + fmt(n * XB) + '\uff0b\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * XD); }, get: function (n) { return '\u7570\u754c\u9f8d\u947d ' + fmt(n); }, go: toX },
+    fromX: { t: '\u7570\u754c\u9f8d\u947d\u63db\u56de', note: '\u7570\u754c\u9f8d\u947d 1 \u9846\u63db\u56de\u8840\u9f8d\u947d ' + XB_BACK + ' \u9846\uff0b\u9f8d\u4e4b\u947d\u77f3 ' + XD_BACK + ' \u9846\uff08\u5df2\u6263\u624b\u7e8c\u8cbb\uff09', mx: function () { return xHave(); }, cost: function (n) { return '\u7570\u754c\u9f8d\u947d ' + fmt(n); }, get: function (n) { return '\u8840\u9f8d\u947d ' + fmt(n * XB_BACK) + '\uff0b\u9f8d\u4e4b\u947d\u77f3 ' + fmt(n * XD_BACK); }, go: fromX }
   };
   W.__afkBloodDia = { ID: ID, RATE: RATE, max: max, exchange: exchange, have: have, ui: null, b2d: b2d, toX: toX, fromX: fromX, MODES: MODES };
 
@@ -1311,17 +1311,17 @@
   var pageHtml = function () {
     var M = MODES[ui.mode] || MODES.d2b, n = amount(), mx = M.mx(), ok = n > 0 && n <= mx;
     var h = '<div class="afk-bd" id="afk-bd-page">'
-      + '<div class="font-bold text-rose-300" style="font-size:16px">貨幣交換所</div>'
-      + '<div class="row">龍之鑽石 <b class="text-yellow-300">' + fmt(dia()) + '</b>　血龍鑽 <b class="text-rose-300" id="afk-bd-have">' + fmt(bAcct()) + '</b>　異界龍鑽 <b style="color:#c4b5fd">' + fmt(xHave()) + '</b></div>'
+      + '<div class="font-bold text-rose-300" style="font-size:16px">\u8ca8\u5e63\u4ea4\u63db\u6240</div>'
+      + '<div class="row">\u9f8d\u4e4b\u947d\u77f3 <b class="text-yellow-300">' + fmt(dia()) + '</b>\u3000\u8840\u9f8d\u947d <b class="text-rose-300" id="afk-bd-have">' + fmt(bAcct()) + '</b>\u3000\u7570\u754c\u9f8d\u947d <b style="color:#c4b5fd">' + fmt(xHave()) + '</b></div>'
       + '<div class="row" role="tablist">' + Object.keys(MODES).map(function (k) { return '<button type="button" role="tab" data-bd="mode:' + k + '" aria-pressed="' + (ui.mode === k) + '" style="' + (ui.mode === k ? 'background:#be123c;color:#fff' : '') + '">' + esc(MODES[k].t) + '</button>'; }).join('') + '</div>'
-      + '<div class="sm">' + esc(M.note) + '，沒有每日上限。最多可換 <b>' + fmt(mx) + '</b> 次。</div>'
-      + '<div class="row"><label>換 <input id="afk-bd-amt" type="number" min="1" step="1" inputmode="numeric" aria-label="要換幾次" value="' + esc(ui.amt) + '"> 次</label>'
+      + '<div class="sm">' + esc(M.note) + '\uff0c\u6c92\u6709\u6bcf\u65e5\u4e0a\u9650\u3002\u6700\u591a\u53ef\u63db <b>' + fmt(mx) + '</b> \u6b21\u3002</div>'
+      + '<div class="row"><label>\u63db <input id="afk-bd-amt" type="number" min="1" step="1" inputmode="numeric" aria-label="\u8981\u63db\u5e7e\u6b21" value="' + esc(ui.amt) + '"> \u6b21</label>'
       + [1, 10, 100].map(function (k) { return '<button type="button" data-bd="set:' + k + '">×' + k + '</button>'; }).join('')
-      + '<button type="button" data-bd="set:max"' + (mx > 0 ? '' : ' disabled') + '>最多</button></div>'
-      + '<div class="row">付出 <b class="' + (ok || !n ? 'text-yellow-300' : 'text-red-400') + '" id="afk-bd-cost">' + esc(M.cost(n)) + '</b>　得到 <b class="text-emerald-300" id="afk-bd-get">' + esc(M.get(n)) + '</b></div>';
-    if (ui.ask && ok) h += '<div class="row"><span class="text-amber-200">確定用 ' + esc(M.cost(n)) + ' 換 ' + esc(M.get(n)) + '？</span>'
-      + '<button type="button" class="go" data-bd="yes">確定</button><button type="button" data-bd="no">取消</button></div>';
-    else h += '<div class="row"><button type="button" class="go" data-bd="ask"' + (ok ? '' : ' disabled') + '>兌換</button></div>';
+      + '<button type="button" data-bd="set:max"' + (mx > 0 ? '' : ' disabled') + '>\u6700\u591a</button></div>'
+      + '<div class="row">\u4ed8\u51fa <b class="' + (ok || !n ? 'text-yellow-300' : 'text-red-400') + '" id="afk-bd-cost">' + esc(M.cost(n)) + '</b>\u3000\u5f97\u5230 <b class="text-emerald-300" id="afk-bd-get">' + esc(M.get(n)) + '</b></div>';
+    if (ui.ask && ok) h += '<div class="row"><span class="text-amber-200">\u78ba\u5b9a\u7528 ' + esc(M.cost(n)) + ' \u63db ' + esc(M.get(n)) + '\uff1f</span>'
+      + '<button type="button" class="go" data-bd="yes">\u78ba\u5b9a</button><button type="button" data-bd="no">\u53d6\u6d88</button></div>';
+    else h += '<div class="row"><button type="button" class="go" data-bd="ask"' + (ok ? '' : ' disabled') + '>\u514c\u63db</button></div>';
     h += '<div class="err">' + esc(ui.err) + '</div><div class="ok">' + esc(ui.msg) + '</div></div>';
     return h;
   };
@@ -1335,8 +1335,8 @@
     
     var extra = (W.__afkMarketTabs || []).filter(function (x) { try { return !x.show || x.show(); } catch (e) { return false; } });
     if (ui.page !== 'market' && ui.page !== 'blood' && !extra.some(function (x) { return x.id === ui.page; })) ui.page = 'market';
-    tabs.innerHTML = '<button type="button" role="tab" data-bdtab="market" aria-pressed="' + (ui.page === 'market') + '">商品</button>'
-      + '<button type="button" role="tab" data-bdtab="blood" aria-pressed="' + (ui.page === 'blood') + '">貨幣交換所</button>'
+    tabs.innerHTML = '<button type="button" role="tab" data-bdtab="market" aria-pressed="' + (ui.page === 'market') + '">\u5546\u54c1</button>'
+      + '<button type="button" role="tab" data-bdtab="blood" aria-pressed="' + (ui.page === 'blood') + '">\u8ca8\u5e63\u4ea4\u63db\u6240</button>'
       + extra.map(function (x) { return '<button type="button" role="tab" data-bdtab="' + esc(x.id) + '" aria-pressed="' + (ui.page === x.id) + '">' + esc(x.label) + '</button>'; }).join('');
     if (title && title.nextSibling) panel.insertBefore(tabs, title.nextSibling); else panel.insertBefore(tabs, panel.firstChild);
     if (ui.page === 'blood') {
@@ -1346,7 +1346,7 @@
       Array.prototype.forEach.call(panel.children, function (c) { if (c !== title && c !== tabs) c.style.display = 'none'; });
       var xb = document.createElement('div'); xb.style.cssText = 'display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto'; panel.appendChild(xb);
       var tab = extra.filter(function (x) { return x.id === ui.page; })[0];
-      try { tab.render(xb); } catch (e) { xb.textContent = '分頁載入失敗：' + e.message; console.warn('[AFK-blooddia] 分頁', e); }
+      try { tab.render(xb); } catch (e) { xb.textContent = '\u5206\u9801\u8f09\u5165\u5931\u6557\uff1a' + e.message; console.warn('[AFK-blooddia] \u5206\u9801', e); }
       tabs.onclick = function (ev) { var b = ev.target.closest('[data-bdtab]'); if (!b) return; ui.page = b.getAttribute('data-bdtab'); ui.ask = false; ui.err = ''; ui.msg = ''; rerender(); };
       return;
     }
@@ -1374,10 +1374,10 @@
   var rerender = W.__afkBloodDia.rerender = function () { try { if (lastDiv && typeof W.pandoraRenderMarket === 'function') W.pandoraRenderMarket(lastDiv); } catch (e) { console.warn('[AFK-blooddia]', e); } };
   if (typeof W.pandoraRenderMarket === 'function') {
     var oR = W.pandoraRenderMarket;
-    W.pandoraRenderMarket = function (div) { var r = oR.apply(this, arguments); try { decorate(div); } catch (e) { console.warn('[AFK-blooddia] 黑市分頁', e); } return r; };
+    W.pandoraRenderMarket = function (div) { var r = oR.apply(this, arguments); try { decorate(div); } catch (e) { console.warn('[AFK-blooddia] \u9ed1\u5e02\u5206\u9801', e); } return r; };
     try { (0, eval)('pandoraRenderMarket = window.pandoraRenderMarket'); } catch (e) {}
-  } else console.warn('[AFK-blooddia] 找不到潘朵拉黑市面板，兌換分頁停用');
-  console.log('[AFK-blooddia] 已啟用：潘朵拉黑市血龍鑽兌換');
+  } else console.warn('[AFK-blooddia] \u627e\u4e0d\u5230\u6f58\u6735\u62c9\u9ed1\u5e02\u9762\u677f\uff0c\u514c\u63db\u5206\u9801\u505c\u7528');
+  console.log('[AFK-blooddia] \u5df2\u555f\u7528\uff1a\u6f58\u6735\u62c9\u9ed1\u5e02\u8840\u9f8d\u947d\u514c\u63db');
 })();
 
 
@@ -1404,7 +1404,7 @@
     if (inRepay || !(gain > 0) || typeof oAdj !== 'function') return;
     var m = dRead(), owe = m.di - m.dp; if (!(owe > 0)) return;
     var pay = Math.min(owe, gain, diaNow()); if (!(pay > 0)) return;
-    inRepay = true; try { var r = oAdj.call(W, -pay); if (r && r.ok) { m.dp += pay; dWrite(m); var p = P(); if (p) p.afkDebt = { bi: m.bi, bp: m.bp, di: m.di, dp: m.dp }; sys('<span class="text-amber-300">償還讀回舊進度的欠款：龍之鑽石 ' + pay.toLocaleString() + ' 顆' + (m.di - m.dp > 0 ? '（還欠 ' + (m.di - m.dp).toLocaleString() + '）' : '（已還清）') + '。</span>'); } } finally { inRepay = false; }
+    inRepay = true; try { var r = oAdj.call(W, -pay); if (r && r.ok) { m.dp += pay; dWrite(m); var p = P(); if (p) p.afkDebt = { bi: m.bi, bp: m.bp, di: m.di, dp: m.dp }; sys('<span class="text-amber-300">\u511f\u9084\u8b80\u56de\u820a\u9032\u5ea6\u7684\u6b20\u6b3e\uff1a\u9f8d\u4e4b\u947d\u77f3 ' + pay.toLocaleString() + ' \u9846' + (m.di - m.dp > 0 ? '\uff08\u9084\u6b20 ' + (m.di - m.dp).toLocaleString() + '\uff09' : '\uff08\u5df2\u9084\u6e05\uff09') + '\u3002</span>'); } } finally { inRepay = false; }
   };
   if (typeof oAdj === 'function') {
     W.pandoraAdjustSharedDiamonds = function (delta) {
@@ -1441,7 +1441,7 @@
     onBlood: function (p, delta, a) {
       if (!p || !delta) return;
       pair(p, 'afkAcctNet').b += num(delta);
-      if (delta > 0) { var m = dRead(), owe = m.bi - m.bp; if (owe > 0) { var pay = Math.min(owe, delta, a.b); if (pay > 0) { a.b -= pay; m.bp += pay; dWrite(m); p.afkDebt = { bi: m.bi, bp: m.bp, di: m.di, dp: m.dp }; sys('<span class="text-amber-300">償還讀回舊進度的欠款：血龍鑽 ' + pay.toLocaleString() + ' 顆' + (m.bi - m.bp > 0 ? '（還欠 ' + (m.bi - m.bp).toLocaleString() + '）' : '（已還清）') + '。</span>'); } } }
+      if (delta > 0) { var m = dRead(), owe = m.bi - m.bp; if (owe > 0) { var pay = Math.min(owe, delta, a.b); if (pay > 0) { a.b -= pay; m.bp += pay; dWrite(m); p.afkDebt = { bi: m.bi, bp: m.bp, di: m.di, dp: m.dp }; sys('<span class="text-amber-300">\u511f\u9084\u8b80\u56de\u820a\u9032\u5ea6\u7684\u6b20\u6b3e\uff1a\u8840\u9f8d\u947d ' + pay.toLocaleString() + ' \u9846' + (m.bi - m.bp > 0 ? '\uff08\u9084\u6b20 ' + (m.bi - m.bp).toLocaleString() + '\uff09' : '\uff08\u5df2\u9084\u6e05\uff09') + '\u3002</span>'); } } }
     },
     debt: function () { var m = dRead(); return { d: m.di - m.dp, b: m.bi - m.bp }; },
     mergeDebt: dMerge,
@@ -1478,10 +1478,10 @@
         var p = P(); if (p && !p.classicMode) { dMerge(p); pair(p, 'afkAcctNet'); pair(p, 'afkGamNet'); }
         var nt = sessionStorage.getItem('afk_acct_reload_note');
         if (nt && p) {
-          sessionStorage.removeItem('afk_acct_reload_note'); var o = JSON.parse(nt), f = function (n) { return (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString(); }, parts = [];
-          if (o.b) parts.push('血龍鑽 ' + f(o.b)); if (o.d) parts.push('龍之鑽石 ' + f(o.d));
-          var ow = []; if (o.owe && o.owe.b) ow.push('血龍鑽 ' + o.owe.b.toLocaleString()); if (o.owe && o.owe.d) ow.push('龍之鑽石 ' + o.owe.d.toLocaleString());
-          setTimeout(function () { sys('<span class="text-amber-300 font-bold">讀回舊進度：這段期間賺的、花的帳號貨幣一起倒回' + (parts.length ? '（' + parts.join('、') + '）' : '') + (ow.length ? '；餘額不夠的部分記成欠款（' + ow.join('、') + '），之後賺到的會先還。' : '。') + '</span>'); }, 3000);
+          sessionStorage.removeItem('afk_acct_reload_note'); var o = JSON.parse(nt), f = function (n) { return (n > 0 ? '+' : '\u2212') + Math.abs(n).toLocaleString(); }, parts = [];
+          if (o.b) parts.push('\u8840\u9f8d\u947d ' + f(o.b)); if (o.d) parts.push('\u9f8d\u4e4b\u947d\u77f3 ' + f(o.d));
+          var ow = []; if (o.owe && o.owe.b) ow.push('\u8840\u9f8d\u947d ' + o.owe.b.toLocaleString()); if (o.owe && o.owe.d) ow.push('\u9f8d\u4e4b\u947d\u77f3 ' + o.owe.d.toLocaleString());
+          setTimeout(function () { sys('<span class="text-amber-300 font-bold">\u8b80\u56de\u820a\u9032\u5ea6\uff1a\u9019\u6bb5\u671f\u9593\u8cfa\u7684\u3001\u82b1\u7684\u5e33\u865f\u8ca8\u5e63\u4e00\u8d77\u5012\u56de' + (parts.length ? '\uff08' + parts.join('\u3001') + '\uff09' : '') + (ow.length ? '\uff1b\u9918\u984d\u4e0d\u5920\u7684\u90e8\u5206\u8a18\u6210\u6b20\u6b3e\uff08' + ow.join('\u3001') + '\uff09\uff0c\u4e4b\u5f8c\u8cfa\u5230\u7684\u6703\u5148\u9084\u3002' : '\u3002') + '</span>'); }, 3000);
         }
       } catch (e) {}
       return r;
@@ -1523,8 +1523,8 @@
       var n = 0; w.items = (w.items || []).filter(function (it) { if (it && it.id === ID) { n += Number(it.cnt) || 1; return false; } return true; });
       if (n > 0) saveWarehouse(w);
       a.b += n; a.wh = 2; movedIn += n;
-      if (n > 0) try { logSys('<span class="text-rose-300">倉庫裡的血龍鑽 ' + n.toLocaleString() + ' 顆已搬進帳號共用（所有角色共用）。</span>'); } catch (e) {}
-    } catch (e) { console.warn('[AFK-blooddia] 倉庫搬家', e); }
+      if (n > 0) try { logSys('<span class="text-rose-300">\u5009\u5eab\u88e1\u7684\u8840\u9f8d\u947d ' + n.toLocaleString() + ' \u9846\u5df2\u642c\u9032\u5e33\u865f\u5171\u7528\uff08\u6240\u6709\u89d2\u8272\u5171\u7528\uff09\u3002</span>'); } catch (e) {}
+    } catch (e) { console.warn('[AFK-blooddia] \u5009\u5eab\u642c\u5bb6', e); }
   };
   
   
@@ -1553,8 +1553,8 @@
       if (!(to >= 0) || to > FIX_MIN || !(from > to * 2)) return;   
       localStorage.setItem(FIX, JSON.stringify({ at: Date.now(), from: String(from), to: to, ref: best }));
       a.b = to; write(a);
-      setTimeout(function () { try { logSys('<span class="text-rose-300 font-bold">血龍鑽數量修正：今天下午離線結算的錯誤讓血龍鑽暴增，已依 ' + new Date(best.at).toLocaleTimeString() + ' 那筆離線紀錄算回出錯前的 ' + to.toLocaleString() + ' 顆。</span>'); } catch (e) {} }, 1500);
-    } catch (e) { console.warn('[AFK-blooddia] 修正', e); }
+      setTimeout(function () { try { logSys('<span class="text-rose-300 font-bold">\u8840\u9f8d\u947d\u6578\u91cf\u4fee\u6b63\uff1a\u4eca\u5929\u4e0b\u5348\u96e2\u7dda\u7d50\u7b97\u7684\u932f\u8aa4\u8b93\u8840\u9f8d\u947d\u66b4\u589e\uff0c\u5df2\u4f9d ' + new Date(best.at).toLocaleTimeString() + ' \u90a3\u7b46\u96e2\u7dda\u7d00\u9304\u7b97\u56de\u51fa\u932f\u524d\u7684 ' + to.toLocaleString() + ' \u9846\u3002</span>'); } catch (e) {} }, 1500);
+    } catch (e) { console.warn('[AFK-blooddia] \u4fee\u6b63', e); }
   };
   var capNoted = false;
   var sync = W.__afkBloodSync = function () {
@@ -1567,7 +1567,7 @@
         migrateWh(a);
         var k = slotKey(p), ik = idKey(p), lg = loadGain; loadGain = 0;
         
-        if (!a.mig[k] && !(ik && a.mig[ik]) && !p.afkBloodMig && Date.now() < MIG_END) { var n = Math.max(0, invCount(p) - lg); a.b += n; movedIn += n; if (n > 0) try { logSys('<span class="text-rose-300">背包裡的血龍鑽 ' + n.toLocaleString() + ' 顆已搬進帳號共用（所有角色共用）。</span>'); } catch (e) {} }
+        if (!a.mig[k] && !(ik && a.mig[ik]) && !p.afkBloodMig && Date.now() < MIG_END) { var n = Math.max(0, invCount(p) - lg); a.b += n; movedIn += n; if (n > 0) try { logSys('<span class="text-rose-300">\u80cc\u5305\u88e1\u7684\u8840\u9f8d\u947d ' + n.toLocaleString() + ' \u9846\u5df2\u642c\u9032\u5e33\u865f\u5171\u7528\uff08\u6240\u6709\u89d2\u8272\u5171\u7528\uff09\u3002</span>'); } catch (e) {} }
         a.mig[k] = 1; if (ik) a.mig[ik] = 1; p.afkBloodMig = 1;
         a.b += lg;   
         if (lg) try { if (W.__afkAcctNet) W.__afkAcctNet.onBlood(p, lg, a); } catch (e) {}
@@ -1578,16 +1578,16 @@
       var adminG = (W.__afkAdminGrantUntil || 0) > Date.now();   
       
       if (!adminG && c > last && (c - last < 1 || (a.b >= CRAZY && c - last <= Math.max(5e6, a.b * 10)))) {
-        if (a.b >= CRAZY && !capNoted) { capNoted = true; try { logSys('<span class="text-amber-300">血龍鑽已經到帳號上限 1 兆顆，之後拿到的不會再增加。</span>'); } catch (e) {} }
+        if (a.b >= CRAZY && !capNoted) { capNoted = true; try { logSys('<span class="text-amber-300">\u8840\u9f8d\u947d\u5df2\u7d93\u5230\u5e33\u865f\u4e0a\u9650 1 \u5146\u9846\uff0c\u4e4b\u5f8c\u62ff\u5230\u7684\u4e0d\u6703\u518d\u589e\u52a0\u3002</span>'); } catch (e) {} }
         if (a.b > CRAZY) { a.b = CRAZY; write(a); }
         setInv(p, a.b); last = a.b; return;
       }
       if (!adminG && a.b < CRAZY && a.b + (c - last) > CRAZY && !(c - last > Math.max(5e6, a.b * 10) && !casino())) {   
-        a.b = CRAZY; write(a); if (!capNoted) { capNoted = true; try { logSys('<span class="text-amber-300">血龍鑽已經到帳號上限 1 兆顆，之後拿到的不會再增加。</span>'); } catch (e) {} }
+        a.b = CRAZY; write(a); if (!capNoted) { capNoted = true; try { logSys('<span class="text-amber-300">\u8840\u9f8d\u947d\u5df2\u7d93\u5230\u5e33\u865f\u4e0a\u9650 1 \u5146\u9846\uff0c\u4e4b\u5f8c\u62ff\u5230\u7684\u4e0d\u6703\u518d\u589e\u52a0\u3002</span>'); } catch (e) {} }
         setInv(p, a.b); last = a.b; return;
       }
       if (!adminG && ((c - last > Math.max(5e6, a.b * 10) && !casino()) || a.b + (c - last) > CRAZY)) {
-        try { console.warn('[AFK-blooddia] 擋下異常增加', c - last); logSys('<span class="text-red-400">血龍鑽一次增加 ' + (c - last).toLocaleString() + ' 顆，數量不合理，已擋下沒有入帳（請回報）。</span>'); } catch (e) {}
+        try { console.warn('[AFK-blooddia] \u64cb\u4e0b\u7570\u5e38\u589e\u52a0', c - last); logSys('<span class="text-red-400">\u8840\u9f8d\u947d\u4e00\u6b21\u589e\u52a0 ' + (c - last).toLocaleString() + ' \u9846\uff0c\u6578\u91cf\u4e0d\u5408\u7406\uff0c\u5df2\u64cb\u4e0b\u6c92\u6709\u5165\u5e33\uff08\u8acb\u56de\u5831\uff09\u3002</span>'); } catch (e) {}
         try { var lg2 = JSON.parse(localStorage.getItem('afk_blood_block') || '[]'); lg2.push([Date.now(), String(c - last), a.b]); localStorage.setItem('afk_blood_block', JSON.stringify(lg2.slice(-20))); } catch (e) {}
         setInv(p, a.b); last = a.b; return;
       }
@@ -1610,9 +1610,9 @@
     var f = function (delta) {
       var d = Number(delta) || 0, cur = 0; try { cur = Number(W.pandoraGetSharedDiamonds()) || 0; } catch (e) {}
       if (d > Math.max(5e7, cur * 10) && !(W.__afkFromCasino && W.__afkFromCasino()) && !((W.__afkAdminGrantUntil || 0) > Date.now())) {
-        try { console.warn('[AFK-blooddia] 擋下異常的龍之鑽石增加', d); logSys('<span class="text-red-400">龍之鑽石一次增加 ' + d.toLocaleString() + ' 顆，數量不合理，已擋下沒有入帳（請回報）。</span>'); } catch (e) {}
+        try { console.warn('[AFK-blooddia] \u64cb\u4e0b\u7570\u5e38\u7684\u9f8d\u4e4b\u947d\u77f3\u589e\u52a0', d); logSys('<span class="text-red-400">\u9f8d\u4e4b\u947d\u77f3\u4e00\u6b21\u589e\u52a0 ' + d.toLocaleString() + ' \u9846\uff0c\u6578\u91cf\u4e0d\u5408\u7406\uff0c\u5df2\u64cb\u4e0b\u6c92\u6709\u5165\u5e33\uff08\u8acb\u56de\u5831\uff09\u3002</span>'); } catch (e) {}
         try { var lg = JSON.parse(localStorage.getItem('afk_dia_block') || '[]'); lg.push([Date.now(), String(d), cur]); localStorage.setItem('afk_dia_block', JSON.stringify(lg.slice(-20))); } catch (e) {}
-        return { ok: false, error: '數量不合理，已擋下。' };
+        return { ok: false, error: '\u6578\u91cf\u4e0d\u5408\u7406\uff0c\u5df2\u64cb\u4e0b\u3002' };
       }
       return o.apply(this, arguments);
     };
@@ -1641,7 +1641,7 @@
   
   if (typeof W.pandoraRelicBalanceHTML === 'function') {
     var oB = W.pandoraRelicBalanceHTML;
-    W.pandoraRelicBalanceHTML = function () { var h = oB.apply(this, arguments); try { var p = P(); if (ok(p)) h = String(h || '') + '<div class="text-sm" style="color:#fda4af;font-weight:700;margin-top:2px">🩸 血龍鑽：' + read().b.toLocaleString() + ' 顆（所有角色共用）</div>'; } catch (e) {} return h; };
+    W.pandoraRelicBalanceHTML = function () { var h = oB.apply(this, arguments); try { var p = P(); if (ok(p)) h = String(h || '') + '<div class="text-sm" style="color:#fda4af;font-weight:700;margin-top:2px">\ud83e\ude78 \u8840\u9f8d\u947d\uff1a' + read().b.toLocaleString() + ' \u9846\uff08\u6240\u6709\u89d2\u8272\u5171\u7528\uff09</div>'; } catch (e) {} return h; };
   }
   W.addEventListener('load', function () { setTimeout(function () { try { sync(); } catch (e) {} }, 1500); });
 })();
@@ -1653,13 +1653,13 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'trade', name: '寄賣攤（潘朵拉黑市）', group: '遊戲內容', def: true,
-    desc: '潘朵拉黑市多一個分頁：跟其他玩家用血龍鑽一口價買賣裝備、遺物、遺骸、卡片、法術書、卷軸（要連旅人伺服器）' });
+  if (T && T.register) T.register({ id: 'trade', name: '\u5bc4\u8ce3\u6524\uff08\u6f58\u6735\u62c9\u9ed1\u5e02\uff09', group: '\u904a\u6232\u5167\u5bb9', def: true,
+    desc: '\u6f58\u6735\u62c9\u9ed1\u5e02\u591a\u4e00\u500b\u5206\u9801\uff1a\u8ddf\u5176\u4ed6\u73a9\u5bb6\u7528\u8840\u9f8d\u947d\u4e00\u53e3\u50f9\u8cb7\u8ce3\u88dd\u5099\u3001\u907a\u7269\u3001\u907a\u9ab8\u3001\u5361\u7247\u3001\u6cd5\u8853\u66f8\u3001\u5377\u8ef8\uff08\u8981\u9023\u65c5\u4eba\u4f3a\u670d\u5668\uff09' });
   if (typeof DB === 'undefined' || !DB.items) return;
   var on = function () { return !T || T.enabled('trade'); };
   var BLOOD = 'afk_blood_dia';
   var RULE = { minPrice: 500, postFee: 0.02, saleFee: 0.05, listMs: 24 * 3600000, maxActive: 3, postPerDay: 3, buyPerDay: 5, cats: { equip: 1, relic: 1, remains: 1, card: 10, book: 10, scroll: 100 } };
-  var CAT_N = { equip: '裝備', relic: '遺物', remains: '席琳遺骸', card: '卡片', book: '法術書', scroll: '卷軸' };
+  var CAT_N = { equip: '\u88dd\u5099', relic: '\u907a\u7269', remains: '\u5e2d\u7433\u907a\u9ab8', card: '\u5361\u7247', book: '\u6cd5\u8853\u66f8', scroll: '\u5377\u8ef8' };
   var COOL_MS = 24 * 3600000, K_JR = 'afk_mkt_jr', K_DONE = 'afk_mkt_done', K_RESTORE = 'afk_mkt_restore';
 
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
@@ -1691,29 +1691,29 @@
     if (/^card_[psg]_/.test(it.id)) return 'card';
     if (d.type === 'skillbk') { var s = DB.skills && DB.skills[d.sk]; return s && Number(s.tier) >= 8 ? 'book' : null; }
     if (d.slot && /^rem_/.test(d.slot)) return 'remains';
-    if (/卷軸/.test(d.n || '') && !d.relic && d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc' && !d.quest && !d.questItem && d.type !== 'quest' && !/^(quest_|afk_q_|afk_aq_)/.test(it.id)) return 'scroll';   
+    if (/\u5377\u8ef8/.test(d.n || '') && !d.relic && d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc' && !d.quest && !d.questItem && d.type !== 'quest' && !/^(quest_|afk_q_|afk_aq_)/.test(it.id)) return 'scroll';   
     if (d.relic || (typeof isRelic === 'function' && isRelic(d))) return 'relic';
     if (((d.type === 'wpn' && !d.isArrow) || d.type === 'arm' || d.type === 'acc') && !d.noEnhance && !/^(doll|mio|sigil|engrave|petarm|petwpn)$/.test(d.slot || '')) return 'equip';
     return null;
   };
   var RELIC_RULES = { wbStrict: false, fusedOne: false, stackMax: 999 };
   var whyNot = function (it) {
-    if (it && it.bnd) return '綁定的道具不能上架';   
-    if (!catOf(it)) return '這類物品不能上架';
-    if (it.lock) return '已上鎖（先解鎖）';
-    try { if (W.__afkAcSealedItem && W.__afkAcSealedItem(it)) return '封印中的道具不能上架'; } catch (e) {}
-    try { if (W.__afkAcAdminHeld && W.__afkAcAdminHeld(it)) return '這件道具目前不能上架'; } catch (e) {}   
-    if (typeof W.__afkTagHasHoles === 'function' && W.__afkTagHasHoles(it)) return '開了卡洞（標籤卡）的裝備不能上架';
-    if ((Number(it.en) || 0) > 15) return '強化超過 +15';
+    if (it && it.bnd) return '\u7d81\u5b9a\u7684\u9053\u5177\u4e0d\u80fd\u4e0a\u67b6';   
+    if (!catOf(it)) return '\u9019\u985e\u7269\u54c1\u4e0d\u80fd\u4e0a\u67b6';
+    if (it.lock) return '\u5df2\u4e0a\u9396\uff08\u5148\u89e3\u9396\uff09';
+    try { if (W.__afkAcSealedItem && W.__afkAcSealedItem(it)) return '\u5c01\u5370\u4e2d\u7684\u9053\u5177\u4e0d\u80fd\u4e0a\u67b6'; } catch (e) {}
+    try { if (W.__afkAcAdminHeld && W.__afkAcAdminHeld(it)) return '\u9019\u4ef6\u9053\u5177\u76ee\u524d\u4e0d\u80fd\u4e0a\u67b6'; } catch (e) {}   
+    if (typeof W.__afkTagHasHoles === 'function' && W.__afkTagHasHoles(it)) return '\u958b\u4e86\u5361\u6d1e\uff08\u6a19\u7c64\u5361\uff09\u7684\u88dd\u5099\u4e0d\u80fd\u4e0a\u67b6';
+    if ((Number(it.en) || 0) > 15) return '\u5f37\u5316\u8d85\u904e +15';
     
     
     
     var RR = RELIC_RULES, id = String(it.id || ''), base = id.split('~')[0], db = DB.items[base], cnt = Number(it.cnt) || 1;
     
-    if (/^relic_wbx?_\d+$/.test(base) || (db && db.wbRelic)) return '世界王遺物不能交易';
-    if (RR.wbStrict && (/^relic_wbx?_\d+$/.test(base) || (db && db.wbRelic)) && (id !== base || (Number(it.en) || 0) !== 0 || cnt > 1)) return '這件道具資料異常，不能上架';
-    if (RR.fusedOne && id.indexOf('~') >= 0 && cnt > 1) return '這件道具資料異常，不能上架';
-    if (RR.stackMax && catOf(it) === 'relic' && cnt > RR.stackMax) return '這件道具資料異常，不能上架';
+    if (/^relic_wbx?_\d+$/.test(base) || (db && db.wbRelic)) return '\u4e16\u754c\u738b\u907a\u7269\u4e0d\u80fd\u4ea4\u6613';
+    if (RR.wbStrict && (/^relic_wbx?_\d+$/.test(base) || (db && db.wbRelic)) && (id !== base || (Number(it.en) || 0) !== 0 || cnt > 1)) return '\u9019\u4ef6\u9053\u5177\u8cc7\u6599\u7570\u5e38\uff0c\u4e0d\u80fd\u4e0a\u67b6';
+    if (RR.fusedOne && id.indexOf('~') >= 0 && cnt > 1) return '\u9019\u4ef6\u9053\u5177\u8cc7\u6599\u7570\u5e38\uff0c\u4e0d\u80fd\u4e0a\u67b6';
+    if (RR.stackMax && catOf(it) === 'relic' && cnt > RR.stackMax) return '\u9019\u4ef6\u9053\u5177\u8cc7\u6599\u7570\u5e38\uff0c\u4e0d\u80fd\u4e0a\u67b6';
     return '';
   };
 
@@ -1746,9 +1746,9 @@
 
   
   var addItem = function (src) {
-    var p = P(); if (!p) throw new Error('沒有角色');
+    var p = P(); if (!p) throw new Error('\u6c92\u6709\u89d2\u8272');
     var o = cleanItem(src);
-    if (!o) throw new Error('物品資料不正確（' + String(src && src.id || '?').slice(0, 40) + '）');
+    if (!o) throw new Error('\u7269\u54c1\u8cc7\u6599\u4e0d\u6b63\u78ba\uff08' + String(src && src.id || '?').slice(0, 40) + '\uff09');
     o.cnt = Math.max(1, Math.floor(Number(o.cnt) || 1)); o.uid = typeof uid === 'function' ? uid() : Math.random().toString(36).slice(2, 11); o.lock = false; o.junk = false;
     try { if (typeof registerEquipObtained === 'function') registerEquipObtained(o.id); if (typeof registerMiscObtained === 'function') registerMiscObtained(o.id); if (typeof registerRelicObtained === 'function') registerRelicObtained(o.id); } catch (e) {}
     var ex = !o.gw && typeof sameItemSig === 'function' ? p.inv.find(function (i) { return i && !i.gw && !i.lock && sameItemSig(i, o); }) : null;
@@ -1769,13 +1769,13 @@
 
   
   function req(method, path, b) {
-    var u = api(); if (!u) return Promise.reject(Object.assign(new Error('旅人伺服器還沒設定。'), { status: 0, final: true }));
+    var u = api(); if (!u) return Promise.reject(Object.assign(new Error('\u65c5\u4eba\u4f3a\u670d\u5668\u9084\u6c92\u8a2d\u5b9a\u3002'), { status: 0, final: true }));
     var o = { method: method, headers: {} }; if (b) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(b); }
     return fetch(u + path, o).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || ('伺服器回應錯誤（' + r.status + '）')), { status: r.status, final: r.status >= 400 && r.status < 500 }); return d; });
-    }, function () { throw Object.assign(new Error('連不上旅人伺服器，請稍後再試。'), { status: 0, net: true }); });
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw Object.assign(new Error(d.error || ('\u4f3a\u670d\u5668\u56de\u61c9\u932f\u8aa4\uff08' + r.status + '\uff09')), { status: r.status, final: r.status >= 400 && r.status < 500 }); return d; });
+    }, function () { throw Object.assign(new Error('\u9023\u4e0d\u4e0a\u65c5\u4eba\u4f3a\u670d\u5668\uff0c\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002'), { status: 0, net: true }); });
   }
-  var who = function () { var h = HB(); if (!h || !h.ensureId) return Promise.reject(new Error('旅人頻道沒有載入。')); return h.ensureId(); };
+  var who = function () { var h = HB(); if (!h || !h.ensureId) return Promise.reject(new Error('\u65c5\u4eba\u983b\u9053\u6c92\u6709\u8f09\u5165\u3002')); return h.ensureId(); };
   var authed = function (path, b) { return who().then(function (id) { return req('POST', path, Object.assign({ uid: id.uid, token: id.token }, b || {})); }); };
 
   
@@ -1790,21 +1790,21 @@
   
   function sync() {
     return authed('/mkt/mine').then(function (m) {
-      if (S.err && /連不上/.test(S.err)) S.err = '';
+      if (S.err && /\u9023\u4e0d\u4e0a/.test(S.err)) S.err = '';
       S.mine = m; if (m.rules) RULE = Object.assign(RULE, m.rules);
       var p = P(), changed = false, now = Date.now(), left = [];
       jr().forEach(function (j) {
         if (j.t === 'post') {
           if ((m.listings || []).some(function (l) { return l.op === j.op; })) { changed = true; return; }
           if (now - j.at < 15000) { left.push(j); return; }
-          if (p && j.slot === currentSlotSafe()) { try { addItem(j.item); gainBlood(j.fee); changed = true; S.msg = '上次上架沒有完成，「' + j.name + '」和上架費已退回。'; return; } catch (e) {} }
+          if (p && j.slot === currentSlotSafe()) { try { addItem(j.item); gainBlood(j.fee); changed = true; S.msg = '\u4e0a\u6b21\u4e0a\u67b6\u6c92\u6709\u5b8c\u6210\uff0c\u300c' + j.name + '\u300d\u548c\u4e0a\u67b6\u8cbb\u5df2\u9000\u56de\u3002'; return; } catch (e) {} }
           left.push(j); return;
         }
         if (j.t === 'buy') {
           var got = (m.bought || []).some(function (b) { return b.id === j.id; }) || (m.deliveries || []).some(function (d) { return d.kind === 'bought' && d.listing_id === j.id; }) || done().indexOf('L' + j.id) >= 0;
           if (got) { changed = true; return; }
           if (now - j.at < 15000) { left.push(j); return; }
-          if (p && j.slot === currentSlotSafe()) { gainBlood(j.price); changed = true; S.msg = '上次購買沒有完成，' + fmt(j.price) + ' 顆血龍鑽已退回。'; return; }
+          if (p && j.slot === currentSlotSafe()) { gainBlood(j.price); changed = true; S.msg = '\u4e0a\u6b21\u8cfc\u8cb7\u6c92\u6709\u5b8c\u6210\uff0c' + fmt(j.price) + ' \u9846\u8840\u9f8d\u947d\u5df2\u9000\u56de\u3002'; return; }
           left.push(j); return;
         }
       });
@@ -1818,7 +1818,7 @@
   
   var giftId = function (k) {
     k = String(k == null ? '' : k).trim(); if (!k) return null;
-    if (k === '血龍鑽' || k === '血龍鑽石' || k === 'blood') return 'afk_blood_dia';   
+    if (k === '\u8840\u9f8d\u947d' || k === '\u8840\u9f8d\u947d\u77f3' || k === 'blood') return 'afk_blood_dia';   
     if (DB.items[k]) return k;
     if (k.indexOf('~') >= 0) { try { if (W.__afkRelicData && W.__afkRelicData.ensure && W.__afkRelicData.ensure(k)) return k; } catch (e) {} return null; }
     var hit = null; Object.keys(DB.items).some(function (id) { var d = DB.items[id]; if (d && d.n === k && id.indexOf('~') < 0) { hit = id; return true; } return false; });
@@ -1826,8 +1826,8 @@
   };
   var giftText = function (g) { return (DB.items[giftId(g.k)] || {}).n || g.k; };
   var grantGift = function (g) {
-    var p = P(); if (!p) throw new Error('沒有角色');
-    var id = giftId(g.k); if (!id) throw new Error('找不到道具「' + g.k + '」');
+    var p = P(); if (!p) throw new Error('\u6c92\u6709\u89d2\u8272');
+    var id = giftId(g.k); if (!id) throw new Error('\u627e\u4e0d\u5230\u9053\u5177\u300c' + g.k + '\u300d');
     W.__afkAdminGrantUntil = Date.now() + 10000;   
     var n = Math.max(1, Math.floor(Number(g.cnt) || 1)), en = Math.floor(Number(g.en) || 0), d = DB.items[id];
     if (en && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc')) {
@@ -1857,11 +1857,11 @@
           else if (d.kind === 'gift') gt = grantGift(d.payload);
           else addItem(d.payload.item);
           markDone(d.id); if (d.kind === 'bought') markDone('L' + d.listing_id);
-          got.push(gt ? '管理員發送的 ' + gt : d.kind === 'proceeds' ? '血龍鑽 ' + fmt(d.payload.blood) + ' 顆（' + d.payload.name + ' 賣出）' : d.payload.name + (d.kind === 'returned' ? '（退回）' : ''));
-        } catch (e) { fails.push((d.payload && (d.payload.name || d.payload.k)) + '：' + e.message); }
+          got.push(gt ? '\u7ba1\u7406\u54e1\u767c\u9001\u7684 ' + gt : d.kind === 'proceeds' ? '\u8840\u9f8d\u947d ' + fmt(d.payload.blood) + ' \u9846\uff08' + d.payload.name + ' \u8ce3\u51fa\uff09' : d.payload.name + (d.kind === 'returned' ? '\uff08\u9000\u56de\uff09' : ''));
+        } catch (e) { fails.push((d.payload && (d.payload.name || d.payload.k)) + '\uff1a' + e.message); }
       });
-      if (got.length) { save(); try { logSys('<span class="text-amber-300 font-bold">🏮 寄賣攤：領到 ' + esc(got.join('、')) + '。</span>'); } catch (e) {} }
-      if (fails.length) S.err = '有東西領不到：' + fails.join('；');
+      if (got.length) { save(); try { logSys('<span class="text-amber-300 font-bold">\ud83c\udfee \u5bc4\u8ce3\u6524\uff1a\u9818\u5230 ' + esc(got.join('\u3001')) + '\u3002</span>'); } catch (e) {} }
+      if (fails.length) S.err = '\u6709\u6771\u897f\u9818\u4e0d\u5230\uff1a' + fails.join('\uff1b');
       return got;
     };
     var prune = function (ids) { if (S.mine) S.mine.deliveries = (S.mine.deliveries || []).filter(function (x) { return ids.indexOf(x.id) < 0; }); };
@@ -1870,11 +1870,11 @@
     return authed('/mkt/claim', { ids: want.map(function (d) { return d.id; }) }).then(function (r) {
       var items = (r && r.claimed) || [], ids = items.map(function (x) { return x.id; });
       var got = credit(items); prune(ids);
-      if (items.length < want.length && !got.length && !S.err) S.err = '這幾筆已經領過了。';
+      if (items.length < want.length && !got.length && !S.err) S.err = '\u9019\u5e7e\u7b46\u5df2\u7d93\u9818\u904e\u4e86\u3002';
       return sendAck(ack, got);
     }, function (e) {
       if (e && (e.status === 404 || (CLOSED && e.status === 410))) { var got = credit(want); return sendAck(ack.concat(want.filter(function (d) { return done().indexOf(d.id) >= 0; }).map(function (d) { return d.id; })), got); }
-      S.err = '領取失敗：' + ((e && e.message) || '連線中斷') + '，請稍後再領。';
+      S.err = '\u9818\u53d6\u5931\u6557\uff1a' + ((e && e.message) || '\u9023\u7dda\u4e2d\u65b7') + '\uff0c\u8acb\u7a0d\u5f8c\u518d\u9818\u3002';
       return sendAck(ack, []);
     });
   }
@@ -1892,33 +1892,33 @@
   var stackOf = function (uidv) { var p = P(); return p && (p.inv || []).find(function (i) { return i && i.uid === uidv; }); };
   function doPost() {
     var p = P(), it = S.sel && stackOf(S.sel.uid);
-    if (!p || !it) return note('找不到要上架的物品。', true);
+    if (!p || !it) return note('\u627e\u4e0d\u5230\u8981\u4e0a\u67b6\u7684\u7269\u54c1\u3002', true);
     var cat = catOf(it), bad = whyNot(it); if (bad) return note(bad, true);
     var k = Math.max(1, Math.min(RULE.cats[cat] || 1, Math.floor(Number(S.sel.cnt) || 1), Number(it.cnt) || 1));
     var price = Math.floor(Number(S.price));
-    if (!(price >= RULE.minPrice)) return note('定價最少 ' + fmt(RULE.minPrice) + ' 顆血龍鑽。', true);
+    if (!(price >= RULE.minPrice)) return note('\u5b9a\u50f9\u6700\u5c11 ' + fmt(RULE.minPrice) + ' \u9846\u8840\u9f8d\u947d\u3002', true);
     var fee = Math.ceil(price * RULE.postFee);
-    if (blood() < fee) return note('血龍鑽不夠付上架費（' + fmt(fee) + ' 顆）。', true);
+    if (blood() < fee) return note('\u8840\u9f8d\u947d\u4e0d\u5920\u4ed8\u4e0a\u67b6\u8cbb\uff08' + fmt(fee) + ' \u9846\uff09\u3002', true);
     var before = Number(it.cnt) || 1;
     var snap = cleanItem(Object.assign({}, it, { cnt: k }));
-    if (!snap) return note('這件物品的資料不正確，不能上架。', true);
+    if (!snap) return note('\u9019\u4ef6\u7269\u54c1\u7684\u8cc7\u6599\u4e0d\u6b63\u78ba\uff0c\u4e0d\u80fd\u4e0a\u67b6\u3002', true);
     snap.uid = before > 1 ? it.uid + ':' + before : it.uid;
     var name = nameOf(it), op = opId();
     var a = jr(); a.push({ t: 'post', op: op, item: snap, fee: fee, name: name, at: Date.now(), slot: currentSlotSafe() }); jrSet(a);
     it.cnt = before - k; if (it.cnt <= 0) p.inv.splice(p.inv.indexOf(it), 1);
     spendBlood(fee); save();
     S.busy = true; S.ask = null; paint();
-    return authed('/mkt/post', { op: op, name: String(p.name || '旅人').slice(0, 12), cat: cat, price: price, itemName: name.slice(0, 60), item: snap }).then(function (r) {
+    return authed('/mkt/post', { op: op, name: String(p.name || '\u65c5\u4eba').slice(0, 12), cat: cat, price: price, itemName: name.slice(0, 60), item: snap }).then(function (r) {
       jrSet(jr().filter(function (j) { return j.op !== op; }));
       S.sel = null; S.price = ''; S.view = 'mine';
-      note('「' + name + '」上架了：定價 ' + fmt(price) + '，上架費 ' + fmt(r.fee) + ' 顆，24 小時後沒賣掉會退回。');
+      note('\u300c' + name + '\u300d\u4e0a\u67b6\u4e86\uff1a\u5b9a\u50f9 ' + fmt(price) + '\uff0c\u4e0a\u67b6\u8cbb ' + fmt(r.fee) + ' \u9846\uff0c24 \u5c0f\u6642\u5f8c\u6c92\u8ce3\u6389\u6703\u9000\u56de\u3002');
       return load();
     }, function (e) {
       if (e.final || (e.status && !e.net)) {
         jrSet(jr().filter(function (j) { return j.op !== op; }));
         try { addItem(snap); gainBlood(fee); } catch (er) {}
-        save(); note(e.message + '（物品和上架費已退回）', true);
-      } else note(e.message + ' 下次打開寄賣攤會自動確認這筆上架。', true);
+        save(); note(e.message + '\uff08\u7269\u54c1\u548c\u4e0a\u67b6\u8cbb\u5df2\u9000\u56de\uff09', true);
+      } else note(e.message + ' \u4e0b\u6b21\u6253\u958b\u5bc4\u8ce3\u6524\u6703\u81ea\u52d5\u78ba\u8a8d\u9019\u7b46\u4e0a\u67b6\u3002', true);
       S.busy = false; paint();
     });
   }
@@ -1926,32 +1926,32 @@
   
   function doBuy(row) {
     var p = P(); if (!p) return;
-    if (blood() < row.price) return note('血龍鑽不夠（要 ' + fmt(row.price) + ' 顆）。', true);
+    if (blood() < row.price) return note('\u8840\u9f8d\u947d\u4e0d\u5920\uff08\u8981 ' + fmt(row.price) + ' \u9846\uff09\u3002', true);
     var a = jr(); a.push({ t: 'buy', id: row.id, price: row.price, name: row.name, at: Date.now(), slot: currentSlotSafe() }); jrSet(a);
     spendBlood(row.price); save();
     S.busy = true; S.ask = null; paint();
-    return authed('/mkt/buy', { id: row.id, price: row.price, name: String(p.name || '旅人').slice(0, 12) }).then(function (r) {
+    return authed('/mkt/buy', { id: row.id, price: row.price, name: String(p.name || '\u65c5\u4eba').slice(0, 12) }).then(function (r) {
       return deliver([r.delivery], false, [r.delivery.id]).then(function () {
         jrSet(jr().filter(function (j) { return !(j.t === 'buy' && j.id === row.id); }));
-        note('買到「' + row.name + '」，已放進背包（花了 ' + fmt(row.price) + ' 顆血龍鑽）。');
+        note('\u8cb7\u5230\u300c' + row.name + '\u300d\uff0c\u5df2\u653e\u9032\u80cc\u5305\uff08\u82b1\u4e86 ' + fmt(row.price) + ' \u9846\u8840\u9f8d\u947d\uff09\u3002');
         return load();
       });
     }, function (e) {
       if (e.final || (e.status && !e.net)) {
         jrSet(jr().filter(function (j) { return !(j.t === 'buy' && j.id === row.id); }));
-        gainBlood(row.price); save(); note(e.message + '（血龍鑽已退回）', true);
-      } else note(e.message + ' 下次打開寄賣攤會自動確認這筆購買。', true);
+        gainBlood(row.price); save(); note(e.message + '\uff08\u8840\u9f8d\u947d\u5df2\u9000\u56de\uff09', true);
+      } else note(e.message + ' \u4e0b\u6b21\u6253\u958b\u5bc4\u8ce3\u6524\u6703\u81ea\u52d5\u78ba\u8a8d\u9019\u7b46\u8cfc\u8cb7\u3002', true);
       S.busy = false; paint(); if (e.status === 409) load();
     });
   }
   function doCancel(id) {
     S.busy = true; paint();
-    return authed('/mkt/cancel', { id: id }).then(function () { note('已下架，物品在「我的攤位」領回（上架費不退）。'); return load(); }, function (e) { S.busy = false; note(e.message, true); });
+    return authed('/mkt/cancel', { id: id }).then(function () { note('\u5df2\u4e0b\u67b6\uff0c\u7269\u54c1\u5728\u300c\u6211\u7684\u6524\u4f4d\u300d\u9818\u56de\uff08\u4e0a\u67b6\u8cbb\u4e0d\u9000\uff09\u3002'); return load(); }, function (e) { S.busy = false; note(e.message, true); });
   }
   function doClaim(ids) {
-    if (!inTown()) return note('要在村莊才能領取。', true);
+    if (!inTown()) return note('\u8981\u5728\u6751\u838a\u624d\u80fd\u9818\u53d6\u3002', true);
     S.busy = true; paint();
-    return deliver((S.mine && S.mine.deliveries) || [], false, ids).then(function (got) { S.busy = false; if (got.length) note('領到：' + got.join('、') + '。'); else paint(); });
+    return deliver((S.mine && S.mine.deliveries) || [], false, ids).then(function (got) { S.busy = false; if (got.length) note('\u9818\u5230\uff1a' + got.join('\u3001') + '\u3002'); else paint(); });
   }
 
   
@@ -1974,37 +1974,37 @@
     document.head.appendChild(s);
   };
   var ico = function (id) { var K = W.__afkNpcKit; return K && K.itemIco ? K.itemIco(id) : ''; };
-  var tleft = function (t) { var ms = t - Date.now(); if (ms <= 0) return '已到期'; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000); return (h ? h + ' 小時 ' : '') + m + ' 分'; };
+  var tleft = function (t) { var ms = t - Date.now(); if (ms <= 0) return '\u5df2\u5230\u671f'; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000); return (h ? h + ' \u5c0f\u6642 ' : '') + m + ' \u5206'; };
   var rulesHtml = function () {
-    return '<details><summary>規則</summary><div class="dim" style="line-height:1.7">'
-      + '‧用<b>血龍鑽</b>一口價買賣（血龍鑽所有角色共用）。<br>'
-      + '‧定價最少 ' + fmt(RULE.minPrice) + ' 顆；上架費 ' + Math.round(RULE.postFee * 100) + '%（按下上架就扣、不退）；賣出時扣成交手續費 ' + Math.round(RULE.saleFee * 100) + '%。<br>'
-      + '‧上架 24 小時，沒賣掉自動退回；同時最多 ' + RULE.maxActive + ' 件；每天上架 ' + RULE.postPerDay + ' 次、購買 ' + RULE.buyPerDay + ' 件（台灣時間 00:00 換日）。<br>'
-      + '‧可以賣：武器、防具、飾品（+15 以下）、遺物、席琳遺骸、怪物卡片（一次最多 10 張）、8 級以上的法術書（一次最多 10 本）、卷軸（一次最多 100 張）。上鎖的要先解鎖。<br>'
-      + '‧同一件物品只能上架一次；買到的物品可以再賣。<br>'
-      + '‧新的旅人身分 72 小時內不能上架（可以買）。用備份還原或匯入角色後 24 小時內不能上架和購買。<br>'
-      + '‧只能在村莊上架、購買、領取；野外可以瀏覽。賣出的血龍鑽、退回的物品在「我的攤位」領取，30 天內沒領會作廢。'
+    return '<details><summary>\u898f\u5247</summary><div class="dim" style="line-height:1.7">'
+      + '\u2027\u7528<b>\u8840\u9f8d\u947d</b>\u4e00\u53e3\u50f9\u8cb7\u8ce3\uff08\u8840\u9f8d\u947d\u6240\u6709\u89d2\u8272\u5171\u7528\uff09\u3002<br>'
+      + '\u2027\u5b9a\u50f9\u6700\u5c11 ' + fmt(RULE.minPrice) + ' \u9846\uff1b\u4e0a\u67b6\u8cbb ' + Math.round(RULE.postFee * 100) + '%\uff08\u6309\u4e0b\u4e0a\u67b6\u5c31\u6263\u3001\u4e0d\u9000\uff09\uff1b\u8ce3\u51fa\u6642\u6263\u6210\u4ea4\u624b\u7e8c\u8cbb ' + Math.round(RULE.saleFee * 100) + '%\u3002<br>'
+      + '\u2027\u4e0a\u67b6 24 \u5c0f\u6642\uff0c\u6c92\u8ce3\u6389\u81ea\u52d5\u9000\u56de\uff1b\u540c\u6642\u6700\u591a ' + RULE.maxActive + ' \u4ef6\uff1b\u6bcf\u5929\u4e0a\u67b6 ' + RULE.postPerDay + ' \u6b21\u3001\u8cfc\u8cb7 ' + RULE.buyPerDay + ' \u4ef6\uff08\u53f0\u7063\u6642\u9593 00:00 \u63db\u65e5\uff09\u3002<br>'
+      + '\u2027\u53ef\u4ee5\u8ce3\uff1a\u6b66\u5668\u3001\u9632\u5177\u3001\u98fe\u54c1\uff08+15 \u4ee5\u4e0b\uff09\u3001\u907a\u7269\u3001\u5e2d\u7433\u907a\u9ab8\u3001\u602a\u7269\u5361\u7247\uff08\u4e00\u6b21\u6700\u591a 10 \u5f35\uff09\u30018 \u7d1a\u4ee5\u4e0a\u7684\u6cd5\u8853\u66f8\uff08\u4e00\u6b21\u6700\u591a 10 \u672c\uff09\u3001\u5377\u8ef8\uff08\u4e00\u6b21\u6700\u591a 100 \u5f35\uff09\u3002\u4e0a\u9396\u7684\u8981\u5148\u89e3\u9396\u3002<br>'
+      + '\u2027\u540c\u4e00\u4ef6\u7269\u54c1\u53ea\u80fd\u4e0a\u67b6\u4e00\u6b21\uff1b\u8cb7\u5230\u7684\u7269\u54c1\u53ef\u4ee5\u518d\u8ce3\u3002<br>'
+      + '\u2027\u65b0\u7684\u65c5\u4eba\u8eab\u5206 72 \u5c0f\u6642\u5167\u4e0d\u80fd\u4e0a\u67b6\uff08\u53ef\u4ee5\u8cb7\uff09\u3002\u7528\u5099\u4efd\u9084\u539f\u6216\u532f\u5165\u89d2\u8272\u5f8c 24 \u5c0f\u6642\u5167\u4e0d\u80fd\u4e0a\u67b6\u548c\u8cfc\u8cb7\u3002<br>'
+      + '\u2027\u53ea\u80fd\u5728\u6751\u838a\u4e0a\u67b6\u3001\u8cfc\u8cb7\u3001\u9818\u53d6\uff1b\u91ce\u5916\u53ef\u4ee5\u700f\u89bd\u3002\u8ce3\u51fa\u7684\u8840\u9f8d\u947d\u3001\u9000\u56de\u7684\u7269\u54c1\u5728\u300c\u6211\u7684\u6524\u4f4d\u300d\u9818\u53d6\uff0c30 \u5929\u5167\u6c92\u9818\u6703\u4f5c\u5ee2\u3002'
       + '</div></details>';
   };
   function html() {
     var p = P(), m = S.mine, pend = m ? (m.deliveries || []).length : 0;
-    if (!api()) return '<div class="afk-tr"><div class="err">旅人伺服器還沒設定，寄賣攤暫時不能用。</div></div>';
-    var h = '<div class="afk-tr" id="afk-tr-page"><div style="font-size:16px;font-weight:700;color:#fcd34d">🏮 寄賣攤 <span class="dim" style="font-weight:400">跟其他冒險者用血龍鑽一口價買賣</span></div>';
-    h += '<div class="top"><span>血龍鑽 <b>' + fmt(blood()) + '</b></span>'
-      + (m ? '<span>今天上架 ' + m.today.posts + '／' + RULE.postPerDay + '</span><span>今天購買 ' + m.today.buys + '／' + RULE.buyPerDay + '</span><span>上架中 ' + m.active + '／' + RULE.maxActive + '</span>' : '')
-      + (inTown() ? '' : '<span class="red">在野外只能瀏覽</span>') + '</div>';
-    var cool = restoreLeft(); if (cool) h += '<div class="red">剛還原過存檔，還要 ' + tleft(Date.now() + cool) + '才能上架和購買。</div>';
-    if (m && m.banned) h += '<div class="red">這個旅人身分已被停用：不能上架和購買，已成交的東西仍可領取。</div>';
+    if (!api()) return '<div class="afk-tr"><div class="err">\u65c5\u4eba\u4f3a\u670d\u5668\u9084\u6c92\u8a2d\u5b9a\uff0c\u5bc4\u8ce3\u6524\u66ab\u6642\u4e0d\u80fd\u7528\u3002</div></div>';
+    var h = '<div class="afk-tr" id="afk-tr-page"><div style="font-size:16px;font-weight:700;color:#fcd34d">\ud83c\udfee \u5bc4\u8ce3\u6524 <span class="dim" style="font-weight:400">\u8ddf\u5176\u4ed6\u5192\u96aa\u8005\u7528\u8840\u9f8d\u947d\u4e00\u53e3\u50f9\u8cb7\u8ce3</span></div>';
+    h += '<div class="top"><span>\u8840\u9f8d\u947d <b>' + fmt(blood()) + '</b></span>'
+      + (m ? '<span>\u4eca\u5929\u4e0a\u67b6 ' + m.today.posts + '\uff0f' + RULE.postPerDay + '</span><span>\u4eca\u5929\u8cfc\u8cb7 ' + m.today.buys + '\uff0f' + RULE.buyPerDay + '</span><span>\u4e0a\u67b6\u4e2d ' + m.active + '\uff0f' + RULE.maxActive + '</span>' : '')
+      + (inTown() ? '' : '<span class="red">\u5728\u91ce\u5916\u53ea\u80fd\u700f\u89bd</span>') + '</div>';
+    var cool = restoreLeft(); if (cool) h += '<div class="red">\u525b\u9084\u539f\u904e\u5b58\u6a94\uff0c\u9084\u8981 ' + tleft(Date.now() + cool) + '\u624d\u80fd\u4e0a\u67b6\u548c\u8cfc\u8cb7\u3002</div>';
+    if (m && m.banned) h += '<div class="red">\u9019\u500b\u65c5\u4eba\u8eab\u5206\u5df2\u88ab\u505c\u7528\uff1a\u4e0d\u80fd\u4e0a\u67b6\u548c\u8cfc\u8cb7\uff0c\u5df2\u6210\u4ea4\u7684\u6771\u897f\u4ecd\u53ef\u9818\u53d6\u3002</div>';
     if (CLOSED) {
-      var ge = new Date(GRACE_END + 8 * 3600000), gs = (ge.getUTCMonth() + 1) + ' 月 ' + ge.getUTCDate() + ' 日';
-      h = h.replace('跟其他冒險者用血龍鑽一口價買賣', '已關閉');
-      h += '<div class="red">寄賣攤已經關閉，不能再上架和購買；還在攤位上的東西已經強制退回。退回的物品、賣出的血龍鑽、管理員發送的道具請在 ' + gs + '（不含）前打開這裡領取，之後就領不到了。</div>';
-      h += '<div class="bar"><b>📋 我的攤位</b><button type="button" data-tr="reload" style="margin-left:auto"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? '讀取中…' : '重新整理') + '</button></div>';
+      var ge = new Date(GRACE_END + 8 * 3600000), gs = (ge.getUTCMonth() + 1) + ' \u6708 ' + ge.getUTCDate() + ' \u65e5';
+      h = h.replace('\u8ddf\u5176\u4ed6\u5192\u96aa\u8005\u7528\u8840\u9f8d\u947d\u4e00\u53e3\u50f9\u8cb7\u8ce3', '\u5df2\u95dc\u9589');
+      h += '<div class="red">\u5bc4\u8ce3\u6524\u5df2\u7d93\u95dc\u9589\uff0c\u4e0d\u80fd\u518d\u4e0a\u67b6\u548c\u8cfc\u8cb7\uff1b\u9084\u5728\u6524\u4f4d\u4e0a\u7684\u6771\u897f\u5df2\u7d93\u5f37\u5236\u9000\u56de\u3002\u9000\u56de\u7684\u7269\u54c1\u3001\u8ce3\u51fa\u7684\u8840\u9f8d\u947d\u3001\u7ba1\u7406\u54e1\u767c\u9001\u7684\u9053\u5177\u8acb\u5728 ' + gs + '\uff08\u4e0d\u542b\uff09\u524d\u6253\u958b\u9019\u88e1\u9818\u53d6\uff0c\u4e4b\u5f8c\u5c31\u9818\u4e0d\u5230\u4e86\u3002</div>';
+      h += '<div class="bar"><b>\ud83d\udccb \u6211\u7684\u6524\u4f4d</b><button type="button" data-tr="reload" style="margin-left:auto"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? '\u8b80\u53d6\u4e2d\u2026' : '\u91cd\u65b0\u6574\u7406') + '</button></div>';
       if (S.err) h += '<div class="err">' + esc(S.err) + '</div>'; if (S.msg) h += '<div class="ok">' + esc(S.msg) + '</div>';
       return h + mineHtml() + '</div>';
     }
-    h += '<div class="bar">' + [['browse', '🛒 逛攤位'], ['sell', '📦 我要上架'], ['mine', '📋 我的攤位']].map(function (v) { return '<button type="button" data-tr="view:' + v[0] + '"' + (S.view === v[0] ? ' class="on"' : '') + '>' + v[1] + (v[0] === 'mine' && pend ? '<span class="badge">' + pend + '</span>' : '') + '</button>'; }).join('')
-      + '<button type="button" data-tr="reload" style="margin-left:auto"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? '讀取中…' : '重新整理') + '</button></div>';
+    h += '<div class="bar">' + [['browse', '\ud83d\uded2 \u901b\u6524\u4f4d'], ['sell', '\ud83d\udce6 \u6211\u8981\u4e0a\u67b6'], ['mine', '\ud83d\udccb \u6211\u7684\u6524\u4f4d']].map(function (v) { return '<button type="button" data-tr="view:' + v[0] + '"' + (S.view === v[0] ? ' class="on"' : '') + '>' + v[1] + (v[0] === 'mine' && pend ? '<span class="badge">' + pend + '</span>' : '') + '</button>'; }).join('')
+      + '<button type="button" data-tr="reload" style="margin-left:auto"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? '\u8b80\u53d6\u4e2d\u2026' : '\u91cd\u65b0\u6574\u7406') + '</button></div>';
     if (S.err) h += '<div class="err">' + esc(S.err) + '</div>'; if (S.msg) h += '<div class="ok">' + esc(S.msg) + '</div>';
     if (S.view === 'browse') h += browseHtml();
     else if (S.view === 'sell') h += sellHtml();
@@ -2013,77 +2013,77 @@
     return h;
   }
   function browseHtml() {
-    var h = '<div class="bar"><select data-tr-in="cat" aria-label="分類"><option value="">全部分類</option>' + Object.keys(CAT_N).map(function (k) { return '<option value="' + k + '"' + (S.cat === k ? ' selected' : '') + '>' + CAT_N[k] + '</option>'; }).join('') + '</select>'
-      + '<input data-tr-in="q" placeholder="搜尋名稱" value="' + esc(S.q) + '" style="width:130px">'
-      + '<select data-tr-in="sort" aria-label="排序"><option value="new">最新</option><option value="cheap"' + (S.sort === 'cheap' ? ' selected' : '') + '>便宜→貴</option><option value="dear"' + (S.sort === 'dear' ? ' selected' : '') + '>貴→便宜</option></select>'
-      + '<button type="button" data-tr="search">搜尋</button></div>';
-    if (!S.list) return h + '<div class="dim">讀取中…</div>';
-    if (!S.list.length) return h + '<div class="dim">目前沒有東西在賣。</div>';
+    var h = '<div class="bar"><select data-tr-in="cat" aria-label="\u5206\u985e"><option value="">\u5168\u90e8\u5206\u985e</option>' + Object.keys(CAT_N).map(function (k) { return '<option value="' + k + '"' + (S.cat === k ? ' selected' : '') + '>' + CAT_N[k] + '</option>'; }).join('') + '</select>'
+      + '<input data-tr-in="q" placeholder="\u641c\u5c0b\u540d\u7a31" value="' + esc(S.q) + '" style="width:130px">'
+      + '<select data-tr-in="sort" aria-label="\u6392\u5e8f"><option value="new">\u6700\u65b0</option><option value="cheap"' + (S.sort === 'cheap' ? ' selected' : '') + '>\u4fbf\u5b9c\u2192\u8cb4</option><option value="dear"' + (S.sort === 'dear' ? ' selected' : '') + '>\u8cb4\u2192\u4fbf\u5b9c</option></select>'
+      + '<button type="button" data-tr="search">\u641c\u5c0b</button></div>';
+    if (!S.list) return h + '<div class="dim">\u8b80\u53d6\u4e2d\u2026</div>';
+    if (!S.list.length) return h + '<div class="dim">\u76ee\u524d\u6c92\u6709\u6771\u897f\u5728\u8ce3\u3002</div>';
     var mineIds = S.mine ? (S.mine.listings || []).map(function (l) { return l.id; }) : [];
     S.list.forEach(function (r) {
       var own = mineIds.indexOf(r.id) >= 0, asking = S.ask && S.ask.t === 'buy' && S.ask.id === r.id;
-      var ci = cleanItem(r.item), full; try { full = ci ? getItemFullName(ci) : esc(r.name) + ' <span class="red">（資料異常，不能買）</span>'; } catch (e) { full = esc(r.name); }
-      h += '<div class="row">' + ico(ci ? ci.id : '') + '<div class="main"><div class="nm">' + full + (r.cnt > 1 ? ' ×' + r.cnt : '') + '</div><div class="sub">' + (CAT_N[r.cat] || '') + '・賣家 ' + (r.gh ? '<span style="color:#f87171">【透明】</span>' : '') + esc(r.seller) + '・剩 ' + tleft(r.exp) + '</div>'
-        + (asking ? '<div class="bar" style="margin-top:4px"><span class="ok">確定用 ' + fmt(r.price) + ' 顆血龍鑽買？</span><button type="button" class="go" data-tr="buyok:' + r.id + '">確定</button><button type="button" data-tr="no">取消</button></div>' : '') + '</div>'
-        + '<div class="pr">' + fmt(r.price) + ' 🩸</div>'
-        + (own ? '<span class="dim">自己的</span>' : '<button type="button" data-tr="buy:' + r.id + '"' + (ci && canTrade() && blood() >= r.price && !S.busy ? '' : ' disabled') + '>購買</button>') + '</div>';
+      var ci = cleanItem(r.item), full; try { full = ci ? getItemFullName(ci) : esc(r.name) + ' <span class="red">\uff08\u8cc7\u6599\u7570\u5e38\uff0c\u4e0d\u80fd\u8cb7\uff09</span>'; } catch (e) { full = esc(r.name); }
+      h += '<div class="row">' + ico(ci ? ci.id : '') + '<div class="main"><div class="nm">' + full + (r.cnt > 1 ? ' ×' + r.cnt : '') + '</div><div class="sub">' + (CAT_N[r.cat] || '') + '\u30fb\u8ce3\u5bb6 ' + (r.gh ? '<span style="color:#f87171">\u3010\u900f\u660e\u3011</span>' : '') + esc(r.seller) + '\u30fb\u5269 ' + tleft(r.exp) + '</div>'
+        + (asking ? '<div class="bar" style="margin-top:4px"><span class="ok">\u78ba\u5b9a\u7528 ' + fmt(r.price) + ' \u9846\u8840\u9f8d\u947d\u8cb7\uff1f</span><button type="button" class="go" data-tr="buyok:' + r.id + '">\u78ba\u5b9a</button><button type="button" data-tr="no">\u53d6\u6d88</button></div>' : '') + '</div>'
+        + '<div class="pr">' + fmt(r.price) + ' \ud83e\ude78</div>'
+        + (own ? '<span class="dim">\u81ea\u5df1\u7684</span>' : '<button type="button" data-tr="buy:' + r.id + '"' + (ci && canTrade() && blood() >= r.price && !S.busy ? '' : ' disabled') + '>\u8cfc\u8cb7</button>') + '</div>';
     });
-    h += '<div class="bar">' + (S.page > 1 ? '<button type="button" data-tr="page:-1">上一頁</button>' : '') + '<span class="dim">第 ' + S.page + ' 頁</span>' + (S.more ? '<button type="button" data-tr="page:1">下一頁</button>' : '') + '</div>';
+    h += '<div class="bar">' + (S.page > 1 ? '<button type="button" data-tr="page:-1">\u4e0a\u4e00\u9801</button>' : '') + '<span class="dim">\u7b2c ' + S.page + ' \u9801</span>' + (S.more ? '<button type="button" data-tr="page:1">\u4e0b\u4e00\u9801</button>' : '') + '</div>';
     return h;
   }
   var canTrade = function () { return inTown() && !restoreLeft() && !(S.mine && S.mine.banned); };
   function sellHtml() {
-    var p = P(); if (!p) return '<div class="dim">請先進入遊戲。</div>';
+    var p = P(); if (!p) return '<div class="dim">\u8acb\u5148\u9032\u5165\u904a\u6232\u3002</div>';
     var m = S.mine, h = '';
-    if (m && Date.now() < m.postFrom) h += '<div class="red">旅人身分建立未滿 72 小時，' + tleft(m.postFrom) + '後才能上架（可以先購買）。</div>';
+    if (m && Date.now() < m.postFrom) h += '<div class="red">\u65c5\u4eba\u8eab\u5206\u5efa\u7acb\u672a\u6eff 72 \u5c0f\u6642\uff0c' + tleft(m.postFrom) + '\u5f8c\u624d\u80fd\u4e0a\u67b6\uff08\u53ef\u4ee5\u5148\u8cfc\u8cb7\uff09\u3002</div>';
     if (S.sel) {
       var it = stackOf(S.sel.uid);
       if (!it) { S.sel = null; } else {
         var cat = catOf(it), max = Math.min(RULE.cats[cat] || 1, Number(it.cnt) || 1), price = Math.floor(Number(S.price)) || 0, fee = Math.ceil(price * RULE.postFee), net = price - Math.ceil(price * RULE.saleFee);
         var full; try { full = getItemFullName(Object.assign({}, it, { cnt: 1 })); } catch (e) { full = esc(nameOf(it)); }
-        h += '<div class="row sel">' + ico(it.id) + '<div class="main"><div class="nm">' + full + '</div><div class="sub">' + CAT_N[cat] + (max > 1 ? '・背包有 ' + fmt(it.cnt) : '') + '</div></div><button type="button" data-tr="unsel">換一件</button></div>'
-          + '<div class="bar">' + (max > 1 ? '數量 <input data-tr-in="cnt" type="number" min="1" max="' + max + '" value="' + esc(S.sel.cnt || 1) + '" style="width:70px">' : '')
-          + '定價 <input data-tr-in="price" type="number" min="' + RULE.minPrice + '" step="1" inputmode="numeric" placeholder="最少 ' + RULE.minPrice + '" value="' + esc(S.price) + '" style="width:130px"> 顆血龍鑽</div>'
-          + '<div class="dim">上架費 ' + fmt(fee) + ' 顆（現在扣、不退）；賣出後拿到 ' + fmt(Math.max(0, net)) + ' 顆（扣成交手續費 ' + Math.round(RULE.saleFee * 100) + '%）；上架 24 小時。</div>';
+        h += '<div class="row sel">' + ico(it.id) + '<div class="main"><div class="nm">' + full + '</div><div class="sub">' + CAT_N[cat] + (max > 1 ? '\u30fb\u80cc\u5305\u6709 ' + fmt(it.cnt) : '') + '</div></div><button type="button" data-tr="unsel">\u63db\u4e00\u4ef6</button></div>'
+          + '<div class="bar">' + (max > 1 ? '\u6578\u91cf <input data-tr-in="cnt" type="number" min="1" max="' + max + '" value="' + esc(S.sel.cnt || 1) + '" style="width:70px">' : '')
+          + '\u5b9a\u50f9 <input data-tr-in="price" type="number" min="' + RULE.minPrice + '" step="1" inputmode="numeric" placeholder="\u6700\u5c11 ' + RULE.minPrice + '" value="' + esc(S.price) + '" style="width:130px"> \u9846\u8840\u9f8d\u947d</div>'
+          + '<div class="dim">\u4e0a\u67b6\u8cbb ' + fmt(fee) + ' \u9846\uff08\u73fe\u5728\u6263\u3001\u4e0d\u9000\uff09\uff1b\u8ce3\u51fa\u5f8c\u62ff\u5230 ' + fmt(Math.max(0, net)) + ' \u9846\uff08\u6263\u6210\u4ea4\u624b\u7e8c\u8cbb ' + Math.round(RULE.saleFee * 100) + '%\uff09\uff1b\u4e0a\u67b6 24 \u5c0f\u6642\u3002</div>';
         var okp = price >= RULE.minPrice && blood() >= fee && canTrade() && !(m && Date.now() < m.postFrom) && !S.busy;
-        if (S.ask && S.ask.t === 'post') h += '<div class="bar"><span class="ok">確定上架？物品會交給伺服器保管，上架費 ' + fmt(fee) + ' 顆不退。</span><button type="button" class="go" data-tr="postok">確定上架</button><button type="button" data-tr="no">取消</button></div>';
-        else h += '<div class="bar"><button type="button" class="go" data-tr="post"' + (okp ? '' : ' disabled') + '>上架</button>' + (blood() < fee && price ? '<span class="red">血龍鑽不夠付上架費</span>' : '') + '</div>';
+        if (S.ask && S.ask.t === 'post') h += '<div class="bar"><span class="ok">\u78ba\u5b9a\u4e0a\u67b6\uff1f\u7269\u54c1\u6703\u4ea4\u7d66\u4f3a\u670d\u5668\u4fdd\u7ba1\uff0c\u4e0a\u67b6\u8cbb ' + fmt(fee) + ' \u9846\u4e0d\u9000\u3002</span><button type="button" class="go" data-tr="postok">\u78ba\u5b9a\u4e0a\u67b6</button><button type="button" data-tr="no">\u53d6\u6d88</button></div>';
+        else h += '<div class="bar"><button type="button" class="go" data-tr="post"' + (okp ? '' : ' disabled') + '>\u4e0a\u67b6</button>' + (blood() < fee && price ? '<span class="red">\u8840\u9f8d\u947d\u4e0d\u5920\u4ed8\u4e0a\u67b6\u8cbb</span>' : '') + '</div>';
         return h;
       }
     }
-    h += '<div class="bar"><select data-tr-in="pcat" aria-label="分類"><option value="">全部可賣的</option>' + Object.keys(CAT_N).map(function (k) { return '<option value="' + k + '"' + (S.pcat === k ? ' selected' : '') + '>' + CAT_N[k] + '</option>'; }).join('') + '</select><input data-tr-in="pq" placeholder="搜尋背包" value="' + esc(S.pq) + '" style="width:130px"><span class="dim">倉庫的東西要先取出來</span></div>';
+    h += '<div class="bar"><select data-tr-in="pcat" aria-label="\u5206\u985e"><option value="">\u5168\u90e8\u53ef\u8ce3\u7684</option>' + Object.keys(CAT_N).map(function (k) { return '<option value="' + k + '"' + (S.pcat === k ? ' selected' : '') + '>' + CAT_N[k] + '</option>'; }).join('') + '</select><input data-tr-in="pq" placeholder="\u641c\u5c0b\u80cc\u5305" value="' + esc(S.pq) + '" style="width:130px"><span class="dim">\u5009\u5eab\u7684\u6771\u897f\u8981\u5148\u53d6\u51fa\u4f86</span></div>';
     var rows = (p.inv || []).filter(function (it) { var c = it && !it.lock && !it.bnd && catOf(it); return c && (!S.pcat || c === S.pcat) && (!S.pq || nameOf(it).indexOf(S.pq) >= 0); });
-    h += '<div class="dim">上鎖的物品不會列在這裡（要賣先解鎖）。</div>';   
-    if (!rows.length) return h + '<div class="dim">背包裡沒有可以上架的東西。</div>';
+    h += '<div class="dim">\u4e0a\u9396\u7684\u7269\u54c1\u4e0d\u6703\u5217\u5728\u9019\u88e1\uff08\u8981\u8ce3\u5148\u89e3\u9396\uff09\u3002</div>';   
+    if (!rows.length) return h + '<div class="dim">\u80cc\u5305\u88e1\u6c92\u6709\u53ef\u4ee5\u4e0a\u67b6\u7684\u6771\u897f\u3002</div>';
     rows.slice(0, 120).forEach(function (it) {
       var bad = whyNot(it), full; try { full = getItemFullName(it); } catch (e) { full = esc(nameOf(it)); }
-      h += '<div class="row">' + ico(it.id) + '<div class="main"><div class="nm">' + full + '</div><div class="sub">' + CAT_N[catOf(it)] + (bad ? '・<span class="red">' + bad + '</span>' : '') + '</div></div><button type="button" data-tr="pick:' + esc(it.uid) + '"' + (bad ? ' disabled' : '') + '>選這件</button></div>';
+      h += '<div class="row">' + ico(it.id) + '<div class="main"><div class="nm">' + full + '</div><div class="sub">' + CAT_N[catOf(it)] + (bad ? '\u30fb<span class="red">' + bad + '</span>' : '') + '</div></div><button type="button" data-tr="pick:' + esc(it.uid) + '"' + (bad ? ' disabled' : '') + '>\u9078\u9019\u4ef6</button></div>';
     });
-    if (rows.length > 120) h += '<div class="dim">只列前 120 件，請用分類或搜尋縮小範圍。</div>';
+    if (rows.length > 120) h += '<div class="dim">\u53ea\u5217\u524d 120 \u4ef6\uff0c\u8acb\u7528\u5206\u985e\u6216\u641c\u5c0b\u7e2e\u5c0f\u7bc4\u570d\u3002</div>';
     return h;
   }
   function mineHtml() {
-    var m = S.mine; if (!m) return '<div class="dim">讀取中…</div>';
+    var m = S.mine; if (!m) return '<div class="dim">\u8b80\u53d6\u4e2d\u2026</div>';
     var h = '', dl = m.deliveries || [];
     if (dl.length) {
-      h += '<div class="bar"><b>待領取</b><button type="button" class="go" data-tr="claimall"' + (inTown() && !S.busy ? '' : ' disabled') + '>全部領到目前角色</button>' + (inTown() ? '' : '<span class="red">要在村莊才能領</span>') + '</div>';
+      h += '<div class="bar"><b>\u5f85\u9818\u53d6</b><button type="button" class="go" data-tr="claimall"' + (inTown() && !S.busy ? '' : ' disabled') + '>\u5168\u90e8\u9818\u5230\u76ee\u524d\u89d2\u8272</button>' + (inTown() ? '' : '<span class="red">\u8981\u5728\u6751\u838a\u624d\u80fd\u9818</span>') + '</div>';
       dl.forEach(function (d) {
-        var t = d.kind === 'proceeds' ? '賣出「' + esc(d.payload.name) + '」（買家 ' + esc(d.payload.to) + '）：血龍鑽 ' + fmt(d.payload.blood) + ' 顆（成交 ' + fmt(d.payload.price) + '，手續費 ' + fmt(d.payload.fee) + '）'
-          : d.kind === 'returned' ? '退回「' + esc(d.payload.name) + '」' + ({ expired: '（24 小時沒賣掉）', cancel: '（你下架的）' }[d.payload.why] || '（' + esc(d.payload.why || '') + '）')
-          : d.kind === 'gift' ? '管理員發送「' + esc(giftText(d.payload)) + '」' + (d.payload.cnt > 1 ? ' ×' + fmt(d.payload.cnt) : '') + (d.payload.en ? ' +' + d.payload.en : '') + (d.payload.note ? '（' + esc(d.payload.note) + '）' : '')
-          : '買到「' + esc(d.payload.name) + '」';
-        h += '<div class="row">' + (d.kind === 'proceeds' ? ico(BLOOD) : d.kind === 'gift' ? ico(giftId(d.payload.k)) : ico(d.payload.item && d.payload.item.id)) + '<div class="main"><div class="nm">' + t + '</div><div class="sub">' + new Date(d.created_at).toLocaleString('zh-TW', { hour12: false }) + '・30 天內沒領會作廢</div></div><button type="button" data-tr="claim:' + d.id + '"' + (inTown() && !S.busy ? '' : ' disabled') + '>領取</button></div>';
+        var t = d.kind === 'proceeds' ? '\u8ce3\u51fa\u300c' + esc(d.payload.name) + '\u300d\uff08\u8cb7\u5bb6 ' + esc(d.payload.to) + '\uff09\uff1a\u8840\u9f8d\u947d ' + fmt(d.payload.blood) + ' \u9846\uff08\u6210\u4ea4 ' + fmt(d.payload.price) + '\uff0c\u624b\u7e8c\u8cbb ' + fmt(d.payload.fee) + '\uff09'
+          : d.kind === 'returned' ? '\u9000\u56de\u300c' + esc(d.payload.name) + '\u300d' + ({ expired: '\uff0824 \u5c0f\u6642\u6c92\u8ce3\u6389\uff09', cancel: '\uff08\u4f60\u4e0b\u67b6\u7684\uff09' }[d.payload.why] || '\uff08' + esc(d.payload.why || '') + '\uff09')
+          : d.kind === 'gift' ? '\u7ba1\u7406\u54e1\u767c\u9001\u300c' + esc(giftText(d.payload)) + '\u300d' + (d.payload.cnt > 1 ? ' ×' + fmt(d.payload.cnt) : '') + (d.payload.en ? ' +' + d.payload.en : '') + (d.payload.note ? '\uff08' + esc(d.payload.note) + '\uff09' : '')
+          : '\u8cb7\u5230\u300c' + esc(d.payload.name) + '\u300d';
+        h += '<div class="row">' + (d.kind === 'proceeds' ? ico(BLOOD) : d.kind === 'gift' ? ico(giftId(d.payload.k)) : ico(d.payload.item && d.payload.item.id)) + '<div class="main"><div class="nm">' + t + '</div><div class="sub">' + new Date(d.created_at).toLocaleString('zh-TW', { hour12: false }) + '\u30fb30 \u5929\u5167\u6c92\u9818\u6703\u4f5c\u5ee2</div></div><button type="button" data-tr="claim:' + d.id + '"' + (inTown() && !S.busy ? '' : ' disabled') + '>\u9818\u53d6</button></div>';
       });
     }
-    var ST = { active: '上架中', sold: '已賣出', expired: '過期退回', cancelled: '已下架', removed: '被管理者下架', seized: '被管理者回收' };
-    h += '<div class="bar"><b>我的上架（30 天內）</b></div>';
-    if (!(m.listings || []).length) h += '<div class="dim">還沒有上架紀錄。</div>';
+    var ST = { active: '\u4e0a\u67b6\u4e2d', sold: '\u5df2\u8ce3\u51fa', expired: '\u904e\u671f\u9000\u56de', cancelled: '\u5df2\u4e0b\u67b6', removed: '\u88ab\u7ba1\u7406\u8005\u4e0b\u67b6', seized: '\u88ab\u7ba1\u7406\u8005\u56de\u6536' };
+    h += '<div class="bar"><b>\u6211\u7684\u4e0a\u67b6\uff0830 \u5929\u5167\uff09</b></div>';
+    if (!(m.listings || []).length) h += '<div class="dim">\u9084\u6c92\u6709\u4e0a\u67b6\u7d00\u9304\u3002</div>';
     (m.listings || []).forEach(function (l) {
       var act = l.status === 'active' && l.expires_at > Date.now();
-      h += '<div class="row"><div class="main"><div class="nm">' + esc(l.item_name) + (l.cnt > 1 ? ' ×' + l.cnt : '') + '</div><div class="sub">' + (ST[l.status] || l.status) + (act ? '・剩 ' + tleft(l.expires_at) : '') + (l.buyer_name ? '・買家 ' + esc(l.buyer_name) : '') + '・上架費 ' + fmt(l.fee) + '</div></div><div class="pr">' + fmt(l.price) + ' 🩸</div>'
-        + (act ? '<button type="button" data-tr="cancel:' + l.id + '"' + (S.busy ? ' disabled' : '') + '>下架</button>' : '') + '</div>';
+      h += '<div class="row"><div class="main"><div class="nm">' + esc(l.item_name) + (l.cnt > 1 ? ' ×' + l.cnt : '') + '</div><div class="sub">' + (ST[l.status] || l.status) + (act ? '\u30fb\u5269 ' + tleft(l.expires_at) : '') + (l.buyer_name ? '\u30fb\u8cb7\u5bb6 ' + esc(l.buyer_name) : '') + '\u30fb\u4e0a\u67b6\u8cbb ' + fmt(l.fee) + '</div></div><div class="pr">' + fmt(l.price) + ' \ud83e\ude78</div>'
+        + (act ? '<button type="button" data-tr="cancel:' + l.id + '"' + (S.busy ? ' disabled' : '') + '>\u4e0b\u67b6</button>' : '') + '</div>';
     });
-    if ((m.bought || []).length) { h += '<div class="bar"><b>我買到的（30 天內）</b></div>'; m.bought.forEach(function (b) { h += '<div class="row"><div class="main"><div class="nm">' + esc(b.item_name) + '</div><div class="sub">賣家 ' + esc(b.seller_name) + '・' + new Date(b.closed_at).toLocaleString('zh-TW', { hour12: false }) + '</div></div><div class="pr">' + fmt(b.price) + ' 🩸</div></div>'; }); }
+    if ((m.bought || []).length) { h += '<div class="bar"><b>\u6211\u8cb7\u5230\u7684\uff0830 \u5929\u5167\uff09</b></div>'; m.bought.forEach(function (b) { h += '<div class="row"><div class="main"><div class="nm">' + esc(b.item_name) + '</div><div class="sub">\u8ce3\u5bb6 ' + esc(b.seller_name) + '\u30fb' + new Date(b.closed_at).toLocaleString('zh-TW', { hour12: false }) + '</div></div><div class="pr">' + fmt(b.price) + ' \ud83e\ude78</div></div>'; }); }
     return h;
   }
   function click(a, el) {
@@ -2095,11 +2095,11 @@
     if (k === 'search') { S.page = 1; return load(); }
     if (k === 'page') { S.page = Math.max(1, S.page + Number(v)); return load(); }
     if (k === 'no') { S.ask = null; return paint(); }
-    if (k === 'buy') { if (!canTrade()) return note(inTown() ? '現在不能購買。' : '要在村莊才能購買。', true); S.ask = { t: 'buy', id: Number(v) }; return paint(); }
+    if (k === 'buy') { if (!canTrade()) return note(inTown() ? '\u73fe\u5728\u4e0d\u80fd\u8cfc\u8cb7\u3002' : '\u8981\u5728\u6751\u838a\u624d\u80fd\u8cfc\u8cb7\u3002', true); S.ask = { t: 'buy', id: Number(v) }; return paint(); }
     if (k === 'buyok') { var row = (S.list || []).find(function (r) { return r.id === Number(v); }); if (row && canTrade()) return doBuy(row); return; }
     if (k === 'pick') { S.sel = { uid: v, cnt: 1 }; S.ask = null; return paint(); }
     if (k === 'unsel') { S.sel = null; S.ask = null; return paint(); }
-    if (k === 'post') { if (!canTrade()) return note(inTown() ? '現在不能上架。' : '要在村莊才能上架。', true); S.ask = { t: 'post' }; return paint(); }
+    if (k === 'post') { if (!canTrade()) return note(inTown() ? '\u73fe\u5728\u4e0d\u80fd\u4e0a\u67b6\u3002' : '\u8981\u5728\u6751\u838a\u624d\u80fd\u4e0a\u67b6\u3002', true); S.ask = { t: 'post' }; return paint(); }
     if (k === 'postok') { if (canTrade()) return doPost(); return; }
     if (k === 'cancel') return doCancel(Number(v));
     if (k === 'claim') return doClaim([Number(v)]);
@@ -2125,7 +2125,7 @@
 
   
   (W.__afkMarketTabs = W.__afkMarketTabs || []).push({
-    id: 'trade', label: '🏮 交易所',
+    id: 'trade', label: '\ud83c\udfee \u4ea4\u6613\u6240',
     show: function () { var p = P(); return !CLOSED && on() && !!p && !p.classicMode; },   
     render: function (box) { css(); box.innerHTML = html(); bind(box); if (!S.loadedAt && !S.busy) load(); else if (Date.now() - S.loadedAt > 60000 && !S.busy) load(); }
   });
@@ -2152,7 +2152,7 @@
       var nw = ((S.mine && S.mine.deliveries) || []).filter(function (d) { return d.kind === 'gift' && !giftSeen[d.id]; });
       if (!nw.length) return;
       nw.forEach(function (d) { giftSeen[d.id] = 1; });
-      try { logSys('<span class="text-amber-300 font-bold">🎁 管理員發送了 ' + nw.map(function (d) { return esc(giftText(d.payload)) + (d.payload.cnt > 1 ? ' ×' + fmt(d.payload.cnt) : ''); }).join('、') + '：到潘朵拉黑市「交易所 → 我的攤位」領取（要在村莊）。</span>'); } catch (e) {}
+      try { logSys('<span class="text-amber-300 font-bold">\ud83c\udf81 \u7ba1\u7406\u54e1\u767c\u9001\u4e86 ' + nw.map(function (d) { return esc(giftText(d.payload)) + (d.payload.cnt > 1 ? ' ×' + fmt(d.payload.cnt) : ''); }).join('\u3001') + '\uff1a\u5230\u6f58\u6735\u62c9\u9ed1\u5e02\u300c\u4ea4\u6613\u6240 \u2192 \u6211\u7684\u6524\u4f4d\u300d\u9818\u53d6\uff08\u8981\u5728\u6751\u838a\uff09\u3002</span>'); } catch (e) {}
       paint();
     }).catch(function () {});
   };
@@ -2161,18 +2161,18 @@
   var mailBusy = false;
   var hasId = function () { try { var o = JSON.parse(localStorage.getItem('afk_hb_id') || 'null'); return !!(o && o.uid && o.token); } catch (e) { return false; } };
   var toMail = function (d) {
-    var M = W.__afkSrvMail, pl = d.payload || {}, nm = String(pl.name || '物品').slice(0, 30), att = null, title = '', body = '';
+    var M = W.__afkSrvMail, pl = d.payload || {}, nm = String(pl.name || '\u7269\u54c1').slice(0, 30), att = null, title = '', body = '';
     if (d.kind === 'proceeds') {
       var b = Math.floor(Number(pl.blood) || 0); if (!(b > 0)) return null;
-      att = { id: 'afk_blood_dia', name: '血龍鑽', count: b }; title = '寄賣攤：' + nm + ' 賣出';
-      body = '寄賣攤關閉前賣出「' + nm + '」，成交 ' + fmt(pl.price || 0) + '、手續費 ' + fmt(pl.fee || 0) + '，血龍鑽 ' + fmt(b) + ' 顆。';
+      att = { id: 'afk_blood_dia', name: '\u8840\u9f8d\u947d', count: b }; title = '\u5bc4\u8ce3\u6524\uff1a' + nm + ' \u8ce3\u51fa';
+      body = '\u5bc4\u8ce3\u6524\u95dc\u9589\u524d\u8ce3\u51fa\u300c' + nm + '\u300d\uff0c\u6210\u4ea4 ' + fmt(pl.price || 0) + '\u3001\u624b\u7e8c\u8cbb ' + fmt(pl.fee || 0) + '\uff0c\u8840\u9f8d\u947d ' + fmt(b) + ' \u9846\u3002';
     } else if (d.kind === 'gift') {
-      att = M.toAtt(pl); title = '管理員發送'; body = '管理員發送的道具' + (pl.note ? '：' + String(pl.note).slice(0, 80) : '。');
+      att = M.toAtt(pl); title = '\u7ba1\u7406\u54e1\u767c\u9001'; body = '\u7ba1\u7406\u54e1\u767c\u9001\u7684\u9053\u5177' + (pl.note ? '\uff1a' + String(pl.note).slice(0, 80) : '\u3002');
     } else {
       var o = cleanItem(pl.item);
-      att = o ? { id: o.id, name: nm, count: o.cnt, en: o.en || 0, mkt: 1, item: o } : { id: 'missing:' + nm, name: nm + '（物品資料不正確，請回報）', count: 1, srvBad: 1, got: true };
-      title = d.kind === 'returned' ? '寄賣攤退回：' + nm : '寄賣攤買到：' + nm;
-      body = d.kind === 'returned' ? '寄賣攤已經關閉，攤位上的東西退回給你。' : '你在寄賣攤買到的東西（' + (pl.from ? '賣家 ' + String(pl.from).slice(0, 16) : '') + '）。';
+      att = o ? { id: o.id, name: nm, count: o.cnt, en: o.en || 0, mkt: 1, item: o } : { id: 'missing:' + nm, name: nm + '\uff08\u7269\u54c1\u8cc7\u6599\u4e0d\u6b63\u78ba\uff0c\u8acb\u56de\u5831\uff09', count: 1, srvBad: 1, got: true };
+      title = d.kind === 'returned' ? '\u5bc4\u8ce3\u6524\u9000\u56de\uff1a' + nm : '\u5bc4\u8ce3\u6524\u8cb7\u5230\uff1a' + nm;
+      body = d.kind === 'returned' ? '\u5bc4\u8ce3\u6524\u5df2\u7d93\u95dc\u9589\uff0c\u6524\u4f4d\u4e0a\u7684\u6771\u897f\u9000\u56de\u7d66\u4f60\u3002' : '\u4f60\u5728\u5bc4\u8ce3\u6524\u8cb7\u5230\u7684\u6771\u897f\uff08' + (pl.from ? '\u8ce3\u5bb6 ' + String(pl.from).slice(0, 16) : '') + '\uff09\u3002';
     }
     return { mid: 'mkt-' + d.id, title: title, body: body, at: d.created_at, atts: [att], d: d };
   };
@@ -2187,7 +2187,7 @@
       return Promise.resolve(msgs.length ? W.__afkSrvMail.putRaw(msgs.map(function (m) { return { mid: m.mid, title: m.title, body: m.body, at: m.at, atts: m.atts }; })) : []).then(function (got) {
         got = got || []; var okD = msgs.filter(function (m) { return got.indexOf(m.mid) >= 0; }).map(function (m) { return m.d; });
         okD.forEach(function (d) { markDone(d.id); if (d.kind === 'bought') markDone('L' + d.listing_id); });
-        if (okD.length) { try { logSys('<span class="text-amber-300 font-bold">📬 寄賣攤已關閉：' + okD.length + ' 筆（退回的物品、賣出的血龍鑽、管理員發送的道具）已經放進潘朵拉黑市「簽到/信箱 → 系統信箱」，到那裡領取。</span>'); } catch (e) {} }
+        if (okD.length) { try { logSys('<span class="text-amber-300 font-bold">\ud83d\udcec \u5bc4\u8ce3\u6524\u5df2\u95dc\u9589\uff1a' + okD.length + ' \u7b46\uff08\u9000\u56de\u7684\u7269\u54c1\u3001\u8ce3\u51fa\u7684\u8840\u9f8d\u947d\u3001\u7ba1\u7406\u54e1\u767c\u9001\u7684\u9053\u5177\uff09\u5df2\u7d93\u653e\u9032\u6f58\u6735\u62c9\u9ed1\u5e02\u300c\u7c3d\u5230/\u4fe1\u7bb1 \u2192 \u7cfb\u7d71\u4fe1\u7bb1\u300d\uff0c\u5230\u90a3\u88e1\u9818\u53d6\u3002</span>'); } catch (e) {} }
         var ackIds = ((S.mine && S.mine.deliveries) || []).filter(function (d) { return done().indexOf(d.id) >= 0; }).map(function (d) { return d.id; });
         return (ackIds.length ? authed('/mkt/ack', { ids: ackIds }).catch(function () {}) : Promise.resolve()).then(function () { return okD.length; });
       });

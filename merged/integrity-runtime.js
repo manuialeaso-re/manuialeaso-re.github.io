@@ -1,17 +1,17 @@
 (function(W){'use strict';
  const C=W.LineageIntegrityCore,S=W.LineageIntegrityStore,R=W.LineageRecovery;let busy=false;
- async function observe(){return S.edit(s=>{if(s.pending)throw Error('上次保存尚未結束，請到「存檔與修復」完成保護交易');s.ledger=C.absorb(s.ledger,R.capture(localStorage),{tolerateInvalid:true,allowDup:true}); s.ledger.revision++;return s;});}
+ async function observe(){return S.edit(s=>{if(s.pending)throw Error('\u4e0a\u6b21\u4fdd\u5b58\u5c1a\u672a\u7d50\u675f\uff0c\u8acb\u5230\u300c\u5b58\u6a94\u8207\u4fee\u5fa9\u300d\u5b8c\u6210\u4fdd\u8b77\u4ea4\u6613');s.ledger=C.absorb(s.ledger,R.capture(localStorage),{tolerateInvalid:true,allowDup:true}); s.ledger.revision++;return s;});}
  async function transact(store,changes,backup,options={}){
-  if(store!==localStorage)throw Error('保護交易必須使用本機正式儲存區');if(busy)throw Error('已有保存操作進行中');busy=true;let token=null,applied=false;
+  if(store!==localStorage)throw Error('\u4fdd\u8b77\u4ea4\u6613\u5fc5\u9808\u4f7f\u7528\u672c\u6a5f\u6b63\u5f0f\u5132\u5b58\u5340');if(busy)throw Error('\u5df2\u6709\u4fdd\u5b58\u64cd\u4f5c\u9032\u884c\u4e2d');busy=true;let token=null,applied=false;
   try{
    const current=await observe(),before=R.capture(store),kind=options.integrity||((changes.some(c=>/RESTORE|UNDO/.test(c.reason)))?'restore':'repair'),next=C.plan(current.ledger,before,changes,kind);
-   const result=await R.transact(store,changes,async snapshot=>{const receipt=await backup(snapshot);if(!receipt?.verified||!receipt.id)throw Error('備份未驗證');token=await S.reserve(current.ledger.revision,next,changes,receipt.id);return receipt;},options);
+   const result=await R.transact(store,changes,async snapshot=>{const receipt=await backup(snapshot);if(!receipt?.verified||!receipt.id)throw Error('\u5099\u4efd\u672a\u9a57\u8b49');token=await S.reserve(current.ledger.revision,next,changes,receipt.id);return receipt;},options);
    applied=true;if(token)await S.finish(token,true);return result;
-  }catch(e){if(token&&!applied){const p=(await S.read()).pending;if(p?.token===token&&p.changes.every(c=>store.getItem(c.key)===c.before))await S.finish(token,false);}if(applied)e.message='資料已寫入，保護帳本尚待確認。請到「存檔與修復」完成保護交易。';throw e;
+  }catch(e){if(token&&!applied){const p=(await S.read()).pending;if(p?.token===token&&p.changes.every(c=>store.getItem(c.key)===c.before))await S.finish(token,false);}if(applied)e.message='\u8cc7\u6599\u5df2\u5beb\u5165\uff0c\u4fdd\u8b77\u5e33\u672c\u5c1a\u5f85\u78ba\u8a8d\u3002\u8acb\u5230\u300c\u5b58\u6a94\u8207\u4fee\u5fa9\u300d\u5b8c\u6210\u4fdd\u8b77\u4ea4\u6613\u3002';throw e;
   }finally{busy=false;}
  }
  async function recover(){
-  if(busy)throw Error('正在保存');if(!R.scan(R.capture(localStorage)).canRepair)throw Error('請先關閉遊戲分頁');busy=true;
+  if(busy)throw Error('\u6b63\u5728\u4fdd\u5b58');if(!R.scan(R.capture(localStorage)).canRepair)throw Error('\u8acb\u5148\u95dc\u9589\u904a\u6232\u5206\u9801');busy=true;
   try{const r=await S.read(),p=r.pending;if(!p)return {status:'clean'};
    const is=(side)=>p.changes.every(c=>localStorage.getItem(c.key)===c[side]);
    if(is('after')){await S.finish(p.token,true);return {status:'committed'};}

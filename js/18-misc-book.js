@@ -9,11 +9,11 @@
 
 
 const MISC_CATEGORIES = [
-    { key: 'pot',     name: '藥水' },
-    { key: 'scroll',  name: '卷軸' },
-    { key: 'skillbk', name: '技能書' },
-    { key: 'mat',     name: '材料' },
-    { key: 'special', name: '其他' }
+    { key: 'pot',     name: '\u85e5\u6c34' },
+    { key: 'scroll',  name: '\u5377\u8ef8' },
+    { key: 'skillbk', name: '\u6280\u80fd\u66f8' },
+    { key: 'mat',     name: '\u6750\u6599' },
+    { key: 'special', name: '\u5176\u4ed6' }
 ];
 
 
@@ -34,7 +34,7 @@ function miscCatKey(id, d) {
     if (t === 'wpn' || t === 'arm' || t === 'acc') return null;          
     if (d.eff === 'card' || id.indexOf('card_') === 0) return null;       
     if (t === 'pot' || id.indexOf('potion_') === 0) return 'pot';
-    if (t === 'scroll' || id.indexOf('scroll_') === 0 || (d.n && d.n.indexOf('卷軸') >= 0)) return 'scroll';   
+    if (t === 'scroll' || id.indexOf('scroll_') === 0 || (d.n && d.n.indexOf('\u5377\u8ef8') >= 0)) return 'scroll';   
     if (t === 'skillbk' || id.indexOf('bk_') === 0 || id.indexOf('mem_') === 0) return 'skillbk';
     if (t === 'etc' || id.indexOf('mat_') === 0 || id.indexOf('new_item_') === 0) return 'mat';
     return 'special';                                                     
@@ -100,11 +100,11 @@ function miscCatComplete(ck) { var cc = miscCatCount(ck); return cc.total > 0 &&
 
 
 const MISC_CAT_BONUS = {
-    pot:     { stat: 'weight', val: 10, label: '負重 +10' },
-    scroll:  { stat: 'weight', val: 10, label: '負重 +10' },
-    skillbk: { stat: 'mpR',    val: 3,  label: 'MP自然恢復量 +3' },
-    mat:     { stat: 'potion', val: 3,  label: '藥水恢復量 +3%' },
-    special: { stat: 'potion', val: 2,  label: '藥水恢復量 +2%' }
+    pot:     { stat: 'weight', val: 10, label: '\u8ca0\u91cd +10' },
+    scroll:  { stat: 'weight', val: 10, label: '\u8ca0\u91cd +10' },
+    skillbk: { stat: 'mpR',    val: 3,  label: 'MP\u81ea\u7136\u6062\u5fa9\u91cf +3' },
+    mat:     { stat: 'potion', val: 3,  label: '\u85e5\u6c34\u6062\u5fa9\u91cf +3%' },
+    special: { stat: 'potion', val: 2,  label: '\u85e5\u6c34\u6062\u5fa9\u91cf +2%' }
 };
 
 function miscCollectionBonus(p, d) {
@@ -200,9 +200,9 @@ function renderMiscBook() {
     var cc = miscCatCount(cat.key);
     var _b = MISC_CAT_BONUS[cat.key];
     var _done = cc.total > 0 && cc.got >= cc.total;
-    var _bonusHtml = _b ? '<div class="text-sm font-bold ' + (_done ? 'text-emerald-300' : 'text-slate-500') + '">🏆 全收集加成：' + _b.label + '<span class="ml-1 text-xs font-normal">' + (_done ? '（已啟用）' : '（未完成）') + '</span></div>' : '';
+    var _bonusHtml = _b ? '<div class="text-sm font-bold ' + (_done ? 'text-emerald-300' : 'text-slate-500') + '">\ud83c\udfc6 \u5168\u6536\u96c6\u52a0\u6210\uff1a' + _b.label + '<span class="ml-1 text-xs font-normal">' + (_done ? '\uff08\u5df2\u555f\u7528\uff09' : '\uff08\u672a\u5b8c\u6210\uff09') + '</span></div>' : '';
     var head = '<div class="lm-book-heading flex flex-wrap items-baseline justify-between gap-2 mb-3">' +
-        '<div class="text-xl font-bold text-amber-200">' + cat.name + '<span class="text-sm text-slate-400 font-normal ml-2">已收集 ' + cc.got + ' / ' + cc.total + '</span></div>' +
+        '<div class="text-xl font-bold text-amber-200">' + cat.name + '<span class="text-sm text-slate-400 font-normal ml-2">\u5df2\u6536\u96c6 ' + cc.got + ' / ' + cc.total + '</span></div>' +
         _bonusHtml +
         '</div>';
     var cells = ids.map(function (id) {
@@ -213,14 +213,14 @@ function renderMiscBook() {
         var nameCol = (got && typeof getItemColor === 'function') ? getItemColor({ id: id }) : (d.c || 'text-white');   
         var nameHtml = got
             ? '<div class="text-xs font-bold ' + nameCol + ' truncate" title="' + (d.n || '') + '">' + (d.n || '') + '</div>'
-            : '<div class="text-xs font-bold text-slate-500">？？？</div>';
+            : '<div class="text-xs font-bold text-slate-500">\uff1f\uff1f\uff1f</div>';
         return '<div class="lm-book-tile relative bg-slate-800/70 border ' + (got ? 'border-slate-600' : 'border-slate-700/60') + ' rounded-lg p-2 flex flex-col items-center gap-1 w-[112px]' + (got ? ' tip-host cursor-help' : '') + '"' + (got ? ' data-tip-id="' + id + '"' : '') + '>' +
             '<img src="' + imgUrl + '" alt="' + (d.n || '') + '" class="w-14 h-14 object-contain' + silh + (glow ? ' ' + glow : '') + '" onerror="this.onerror=null;this.src=\'assets/ui/missing-icon.png\';">' +
             '<div class="text-center w-full">' + nameHtml + '</div>' +
-            (d.lmDropOptional ? '<small class="text-amber-300 text-[10px]">不計入完成條件</small>' : '') +
+            (d.lmDropOptional ? '<small class="text-amber-300 text-[10px]">\u4e0d\u8a08\u5165\u5b8c\u6210\u689d\u4ef6</small>' : '') +
             '</div>';
     }).join('');
-    host.innerHTML = head + '<div class="lm-book-grid flex flex-wrap gap-2 justify-center">' + (cells || '<div class="text-slate-500 p-8">此類別暫無可收集的道具。</div>') + '</div>';
+    host.innerHTML = head + '<div class="lm-book-grid flex flex-wrap gap-2 justify-center">' + (cells || '<div class="text-slate-500 p-8">\u6b64\u985e\u5225\u66ab\u7121\u53ef\u6536\u96c6\u7684\u9053\u5177\u3002</div>') + '</div>';
 }
 
 

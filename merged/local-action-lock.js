@@ -24,7 +24,7 @@ window.LineageLocalActionLock=(()=>{
         try{value=action();}catch(e){error=e;tx.abort();}
       };
       tx.oncomplete=()=>resolve(value);
-      tx.onabort=()=>reject(error||tx.error||Error('交易中止'));
+      tx.onabort=()=>reject(error||tx.error||Error('\u4ea4\u6613\u4e2d\u6b62'));
     });
   };
 })();

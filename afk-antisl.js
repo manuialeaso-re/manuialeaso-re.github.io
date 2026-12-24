@@ -42,15 +42,15 @@
     if (mr) {
       sessionStorage.removeItem('lineage_merge_report');
       var R0 = JSON.parse(mr), lines = [];
-      if (R0.replaced.length) lines.push('換成備份：' + R0.replaced.join('、'));
-      if (R0.kept.length) lines.push('保留這台：' + R0.kept.join('、'));
-      if (R0.added.length) lines.push('新加入：' + R0.added.join('、'));
-      if (R0.skipped.length) lines.push('略過：' + R0.skipped.join('、'));
-      var SN = { backup: '用備份的（備份是接著這台動下去的）', same: '兩邊一樣', 'device-newer': '保留這台的（這台比較新）', both: '兩台都有變動，你選了保留這台的', 'both-backup': '兩台都有變動，你選了用備份的' };
+      if (R0.replaced.length) lines.push('\u63db\u6210\u5099\u4efd\uff1a' + R0.replaced.join('\u3001'));
+      if (R0.kept.length) lines.push('\u4fdd\u7559\u9019\u53f0\uff1a' + R0.kept.join('\u3001'));
+      if (R0.added.length) lines.push('\u65b0\u52a0\u5165\uff1a' + R0.added.join('\u3001'));
+      if (R0.skipped.length) lines.push('\u7565\u904e\uff1a' + R0.skipped.join('\u3001'));
+      var SN = { backup: '\u7528\u5099\u4efd\u7684\uff08\u5099\u4efd\u662f\u63a5\u8457\u9019\u53f0\u52d5\u4e0b\u53bb\u7684\uff09', same: '\u5169\u908a\u4e00\u6a23', 'device-newer': '\u4fdd\u7559\u9019\u53f0\u7684\uff08\u9019\u53f0\u6bd4\u8f03\u65b0\uff09', both: '\u5169\u53f0\u90fd\u6709\u8b8a\u52d5\uff0c\u4f60\u9078\u4e86\u4fdd\u7559\u9019\u53f0\u7684', 'both-backup': '\u5169\u53f0\u90fd\u6709\u8b8a\u52d5\uff0c\u4f60\u9078\u4e86\u7528\u5099\u4efd\u7684' };
       var sh = R0.shared && typeof R0.shared === 'object' ? R0.shared : {};
-      Object.keys(sh).forEach(function (k) { lines.push(k + '：' + (SN[sh[k]] || '保留這台的')); });
-      if (R0.mode === 'replace') lines.push('倉庫、寵物、血盟、收集冊等共用資料：全部換成備份的'); else lines.push('收集冊：兩邊合起來');
-      setTimeout(function () { var msg = '合併還原完成\n\n' + lines.join('\n'); if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '合併還原完成', message: lines.join('\n'), okText: '知道了', cancelText: '關閉' }); else alert(msg); }, 2000);
+      Object.keys(sh).forEach(function (k) { lines.push(k + '\uff1a' + (SN[sh[k]] || '\u4fdd\u7559\u9019\u53f0\u7684')); });
+      if (R0.mode === 'replace') lines.push('\u5009\u5eab\u3001\u5bf5\u7269\u3001\u8840\u76df\u3001\u6536\u96c6\u518a\u7b49\u5171\u7528\u8cc7\u6599\uff1a\u5168\u90e8\u63db\u6210\u5099\u4efd\u7684'); else lines.push('\u6536\u96c6\u518a\uff1a\u5169\u908a\u5408\u8d77\u4f86');
+      setTimeout(function () { var msg = '\u5408\u4f75\u9084\u539f\u5b8c\u6210\n\n' + lines.join('\n'); if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u5408\u4f75\u9084\u539f\u5b8c\u6210', message: lines.join('\n'), okText: '\u77e5\u9053\u4e86', cancelText: '\u95dc\u9589' }); else alert(msg); }, 2000);
     }
   } catch (e) {}
 
@@ -129,17 +129,17 @@
   
   var IDBN = 'lineage-goddess-ckpt';
   var idb = function () { return new Promise(function (res, rej) { var r = indexedDB.open(IDBN, 1); r.onupgradeneeded = function () { r.result.createObjectStore('ckpt'); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); };
-  var idbOp = function (mode, fn) { return idb().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction('ckpt', mode), q = fn(t.objectStore('ckpt')), out; if (q) q.onsuccess = function () { out = q.result; }; t.oncomplete = function () { res(out); }; t.onerror = function () { rej(t.error); }; t.onabort = function () { rej(t.error || Error('紀錄點寫入中止')); }; }); }); };
+  var idbOp = function (mode, fn) { return idb().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction('ckpt', mode), q = fn(t.objectStore('ckpt')), out; if (q) q.onsuccess = function () { out = q.result; }; t.oncomplete = function () { res(out); }; t.onerror = function () { rej(t.error); }; t.onabort = function () { rej(t.error || Error('\u7d00\u9304\u9ede\u5beb\u5165\u4e2d\u6b62')); }; }); }); };
   var rawPut = function (k, v) { return idbOp('readwrite', function (st) { return st.put(v, k); }); };
   var rawGet = function (k) { return idbOp('readonly', function (st) { return st.get(k); }); };
   var rawDel = function (k) { return idbOp('readwrite', function (st) { return st.delete(k); }).catch(function () {}); };
-  var ckWrite = function (m) { try { localStorage.setItem(CK, JSON.stringify(m)); return true; } catch (e) { sys('<span class="text-red-400">挑戰前紀錄點存不下（瀏覽器空間不足），這一場不能回到挑戰前。</span>'); return false; } };
+  var ckWrite = function (m) { try { localStorage.setItem(CK, JSON.stringify(m)); return true; } catch (e) { sys('<span class="text-red-400">\u6311\u6230\u524d\u7d00\u9304\u9ede\u5b58\u4e0d\u4e0b\uff08\u700f\u89bd\u5668\u7a7a\u9593\u4e0d\u8db3\uff09\uff0c\u9019\u4e00\u5834\u4e0d\u80fd\u56de\u5230\u6311\u6230\u524d\u3002</span>'); return false; } };
   var FIGHTS = {
-    first: { n: '最終決戰（一轉女神）', won: function (p) { var r = p.afkFinal; return !!(r && r.result === 'win' && !r.pending); } },
-    second: { n: '二轉決戰', won: function (p) { var r = p.afkFinal2; return !!(r && r.result === 'win' && !r.pending); } },
-    solo: { n: '單人試煉', won: function (p) { var r = p.afkFinal2 && p.afkFinal2.solo; return !!(r && r.result === 'win' && !r.pending); } },
-    tier2: { n: '終焉第二階層', won: function (p) { return !!(p.afkFinalTier && p.afkFinalTier.t2 === 'win'); } },
-    tier3: { n: '終焉第三階層', won: function (p) { return !!(p.afkFinalTier && p.afkFinalTier.t3 === 'win'); } }
+    first: { n: '\u6700\u7d42\u6c7a\u6230\uff08\u4e00\u8f49\u5973\u795e\uff09', won: function (p) { var r = p.afkFinal; return !!(r && r.result === 'win' && !r.pending); } },
+    second: { n: '\u4e8c\u8f49\u6c7a\u6230', won: function (p) { var r = p.afkFinal2; return !!(r && r.result === 'win' && !r.pending); } },
+    solo: { n: '\u55ae\u4eba\u8a66\u7149', won: function (p) { var r = p.afkFinal2 && p.afkFinal2.solo; return !!(r && r.result === 'win' && !r.pending); } },
+    tier2: { n: '\u7d42\u7109\u7b2c\u4e8c\u968e\u5c64', won: function (p) { return !!(p.afkFinalTier && p.afkFinalTier.t2 === 'win'); } },
+    tier3: { n: '\u7d42\u7109\u7b2c\u4e09\u968e\u5c64', won: function (p) { return !!(p.afkFinalTier && p.afkFinalTier.t3 === 'win'); } }
   };
   var cand = null;
   var prep = function (fight) {
@@ -167,8 +167,8 @@
     var c0 = cand; cand = null;
     var k = String(c0.slot), meta = { slot: c0.slot, fight: c0.fight, at: c0.at, seq: c0.seq, ident: c0.ident, name: c0.name, rb: c0.rb, active: true, bytes: c0.raw.length };
     var m = ckRead(); m[k] = meta; ckWrite(m);   
-    rawPut(k, c0.raw).then(function () { sys('<span class="text-sky-300">已存下「挑戰前紀錄點」：這一場' + FIGHTS[meta.fight].n + '打輸的話，可以回到進場前重新挑戰。</span>'); })
-      .catch(function (e) { var m2 = ckRead(); delete m2[k]; ckWrite(m2); sys('<span class="text-red-400">挑戰前紀錄點存不下（' + (e && e.message || e) + '），這一場不能回到挑戰前。</span>'); });
+    rawPut(k, c0.raw).then(function () { sys('<span class="text-sky-300">\u5df2\u5b58\u4e0b\u300c\u6311\u6230\u524d\u7d00\u9304\u9ede\u300d\uff1a\u9019\u4e00\u5834' + FIGHTS[meta.fight].n + '\u6253\u8f38\u7684\u8a71\uff0c\u53ef\u4ee5\u56de\u5230\u9032\u5834\u524d\u91cd\u65b0\u6311\u6230\u3002</span>'); })
+      .catch(function (e) { var m2 = ckRead(); delete m2[k]; ckWrite(m2); sys('<span class="text-red-400">\u6311\u6230\u524d\u7d00\u9304\u9ede\u5b58\u4e0d\u4e0b\uff08' + (e && e.message || e) + '\uff09\uff0c\u9019\u4e00\u5834\u4e0d\u80fd\u56de\u5230\u6311\u6230\u524d\u3002</span>'); });
   };
   var wrapOb = function () {
     var o = W.enterOblivionMap; if (typeof o !== 'function' || o.__afkCk) return;
@@ -188,8 +188,8 @@
     var F = FIGHTS[ck.fight]; if (!F) return;
     
     if (ck.rb == null) { rbOf(k, ck); return; }
-    if ((Number(p.rebirth) || 0) > ck.rb) { delete m[k]; ckWrite(m); rawDel(k); sys('<span class="text-slate-400">你已經轉生，' + F.n + '的挑戰前紀錄點已作廢。</span>'); return; }
-    if (F.won(p)) { delete m[k]; ckWrite(m); rawDel(k); sys('<span class="text-amber-300">打贏了！' + F.n + '的挑戰前紀錄點已作廢。</span>'); return; }
+    if ((Number(p.rebirth) || 0) > ck.rb) { delete m[k]; ckWrite(m); rawDel(k); sys('<span class="text-slate-400">\u4f60\u5df2\u7d93\u8f49\u751f\uff0c' + F.n + '\u7684\u6311\u6230\u524d\u7d00\u9304\u9ede\u5df2\u4f5c\u5ee2\u3002</span>'); return; }
+    if (F.won(p)) { delete m[k]; ckWrite(m); rawDel(k); sys('<span class="text-amber-300">\u6253\u8d0f\u4e86\uff01' + F.n + '\u7684\u6311\u6230\u524d\u7d00\u9304\u9ede\u5df2\u4f5c\u5ee2\u3002</span>'); return; }
     if (!ck.lost) { ck.lost = Date.now(); ckWrite(m); }
     if (!offered[k]) { offered[k] = 1; offer(ck); }
   };
@@ -205,26 +205,26 @@
   };
   setInterval(watch, 700);
   var offer = function (ck) {
-    var F = FIGHTS[ck.fight] || { n: '女神戰' };
-    sys('<span class="text-fuchsia-300 font-bold">' + F.n + '沒有打贏。</span><button class="btn px-2 py-0.5 ml-1 bg-fuchsia-900 border-fuchsia-500 text-fuchsia-100 text-xs" onclick="__afkGoddessCkpt.restore()">回到挑戰前</button><button class="btn px-2 py-0.5 ml-1 bg-slate-800 border-slate-600 text-slate-300 text-xs" onclick="__afkGoddessCkpt.drop()">放棄紀錄點</button>');
-    var msg = F.n + '沒有打贏。\n\n要回到挑戰前嗎？角色會回到進場前的樣子，可以重新挑戰；進場之後拿到的經驗、道具也會一起回到進場前。\n\n（之後也可以按系統訊息裡的「回到挑戰前」。）';
-    if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '回到挑戰前', message: msg, okText: '回到挑戰前', cancelText: '先不要', onOk: restore });
+    var F = FIGHTS[ck.fight] || { n: '\u5973\u795e\u6230' };
+    sys('<span class="text-fuchsia-300 font-bold">' + F.n + '\u6c92\u6709\u6253\u8d0f\u3002</span><button class="btn px-2 py-0.5 ml-1 bg-fuchsia-900 border-fuchsia-500 text-fuchsia-100 text-xs" onclick="__afkGoddessCkpt.restore()">\u56de\u5230\u6311\u6230\u524d</button><button class="btn px-2 py-0.5 ml-1 bg-slate-800 border-slate-600 text-slate-300 text-xs" onclick="__afkGoddessCkpt.drop()">\u653e\u68c4\u7d00\u9304\u9ede</button>');
+    var msg = F.n + '\u6c92\u6709\u6253\u8d0f\u3002\n\n\u8981\u56de\u5230\u6311\u6230\u524d\u55ce\uff1f\u89d2\u8272\u6703\u56de\u5230\u9032\u5834\u524d\u7684\u6a23\u5b50\uff0c\u53ef\u4ee5\u91cd\u65b0\u6311\u6230\uff1b\u9032\u5834\u4e4b\u5f8c\u62ff\u5230\u7684\u7d93\u9a57\u3001\u9053\u5177\u4e5f\u6703\u4e00\u8d77\u56de\u5230\u9032\u5834\u524d\u3002\n\n\uff08\u4e4b\u5f8c\u4e5f\u53ef\u4ee5\u6309\u7cfb\u7d71\u8a0a\u606f\u88e1\u7684\u300c\u56de\u5230\u6311\u6230\u524d\u300d\u3002\uff09';
+    if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u56de\u5230\u6311\u6230\u524d', message: msg, okText: '\u56de\u5230\u6311\u6230\u524d', cancelText: '\u5148\u4e0d\u8981', onOk: restore });
   };
   var drop = function () {
     var m = ckRead(), k = String(currentSlot); if (!m[k]) return;
-    if (!confirm('放棄這一場的挑戰前紀錄點？放棄後就不能回到挑戰前了。')) return;
-    delete m[k]; ckWrite(m); rawDel(k); sys('<span class="text-slate-400">已放棄挑戰前紀錄點。</span>');
+    if (!confirm('\u653e\u68c4\u9019\u4e00\u5834\u7684\u6311\u6230\u524d\u7d00\u9304\u9ede\uff1f\u653e\u68c4\u5f8c\u5c31\u4e0d\u80fd\u56de\u5230\u6311\u6230\u524d\u4e86\u3002')) return;
+    delete m[k]; ckWrite(m); rawDel(k); sys('<span class="text-slate-400">\u5df2\u653e\u68c4\u6311\u6230\u524d\u7d00\u9304\u9ede\u3002</span>');
   };
   var busy = false;
   var restore = async function () {
     if (busy) return; var p = P(), s = S(); if (!p || !s) return;
     var m = ckRead(), k = String(currentSlot), ck = m[k];
-    if (!ck) { alert('沒有可以回去的挑戰前紀錄點。'); return; }
+    if (!ck) { alert('\u6c92\u6709\u53ef\u4ee5\u56de\u53bb\u7684\u6311\u6230\u524d\u7d00\u9304\u9ede\u3002'); return; }
     var raw = null; try { raw = await rawGet(k); } catch (e) {}
-    if (!raw) { alert('挑戰前紀錄點的存檔不見了（瀏覽器資料可能被清掉），不能回到挑戰前。'); return; }
-    if (s._afkFinal) { alert('戰鬥還在進行中，打完才能回到挑戰前。'); return; }
-    if (ck.ident && ck.ident !== ident(p)) { alert('這個紀錄點不是目前這個角色的。'); return; }
-    var F = FIGHTS[ck.fight]; if (F && F.won(p)) { delete m[k]; ckWrite(m); rawDel(k); alert('這一場已經打贏了，紀錄點已作廢。'); return; }
+    if (!raw) { alert('\u6311\u6230\u524d\u7d00\u9304\u9ede\u7684\u5b58\u6a94\u4e0d\u898b\u4e86\uff08\u700f\u89bd\u5668\u8cc7\u6599\u53ef\u80fd\u88ab\u6e05\u6389\uff09\uff0c\u4e0d\u80fd\u56de\u5230\u6311\u6230\u524d\u3002'); return; }
+    if (s._afkFinal) { alert('\u6230\u9b25\u9084\u5728\u9032\u884c\u4e2d\uff0c\u6253\u5b8c\u624d\u80fd\u56de\u5230\u6311\u6230\u524d\u3002'); return; }
+    if (ck.ident && ck.ident !== ident(p)) { alert('\u9019\u500b\u7d00\u9304\u9ede\u4e0d\u662f\u76ee\u524d\u9019\u500b\u89d2\u8272\u7684\u3002'); return; }
+    var F = FIGHTS[ck.fight]; if (F && F.won(p)) { delete m[k]; ckWrite(m); rawDel(k); alert('\u9019\u4e00\u5834\u5df2\u7d93\u6253\u8d0f\u4e86\uff0c\u7d00\u9304\u9ede\u5df2\u4f5c\u5ee2\u3002'); return; }
     var key = slotKey(currentSlot), slot = currentSlot;
     busy = true; restoring = true;
     try {
@@ -240,10 +240,10 @@
       location.reload();
     } catch (e) {
       restoring = false; busy = false;
-      alert('回到挑戰前失敗：' + (e && e.message || e) + '\n\n遊戲沒有被修改，請重新整理後再試。');
+      alert('\u56de\u5230\u6311\u6230\u524d\u5931\u6557\uff1a' + (e && e.message || e) + '\n\n\u904a\u6232\u6c92\u6709\u88ab\u4fee\u6539\uff0c\u8acb\u91cd\u65b0\u6574\u7406\u5f8c\u518d\u8a66\u3002');
     }
   };
-  try { var rs = sessionStorage.getItem('afk_ckpt_restored'); if (rs) { sessionStorage.removeItem('afk_ckpt_restored'); setTimeout(function () { sys('<span class="text-sky-300 font-bold">已回到挑戰前，可以重新挑戰。</span>'); }, 4000); } } catch (e) {}
+  try { var rs = sessionStorage.getItem('afk_ckpt_restored'); if (rs) { sessionStorage.removeItem('afk_ckpt_restored'); setTimeout(function () { sys('<span class="text-sky-300 font-bold">\u5df2\u56de\u5230\u6311\u6230\u524d\uff0c\u53ef\u4ee5\u91cd\u65b0\u6311\u6230\u3002</span>'); }, 4000); } } catch (e) {}
   W.__afkGoddessCkpt = { restore: restore, drop: drop, read: ckRead, FIGHTS: FIGHTS, cand: function () { return cand; }, watch: watch };
 
   
@@ -309,8 +309,8 @@
     
     try { var keep = {}, cut = Date.now() - 14 * 86400000; Object.keys(imported).forEach(function (k) { if (Number(imported[k]) > cut) keep[k] = imported[k]; }); if (Object.keys(keep).length) localStorage.setItem(IMP, JSON.stringify(keep)); else localStorage.removeItem(IMP); } catch (e) {}
     if (whDirty) { try { if (typeof saveWarehouse === 'function') saveWarehouse(wh); } catch (e) {} }
-    if (unflagged) { sys('<span class="text-emerald-300 font-bold">' + unflagged + ' 件之前被當成複製品的遺物已經解除封印（另一份已經不在，或這件才是正本）。</span>'); if (!flagged) { try { W.saveGame(); } catch (e) {} } }
-    if (flagged) { sys('<span class="text-red-400 font-bold">發現 ' + flagged + ' 件遺物同時出現在兩個地方（複製品），複本已封印。</span>'); try { W.saveGame(); } catch (e) {} }
+    if (unflagged) { sys('<span class="text-emerald-300 font-bold">' + unflagged + ' \u4ef6\u4e4b\u524d\u88ab\u7576\u6210\u8907\u88fd\u54c1\u7684\u907a\u7269\u5df2\u7d93\u89e3\u9664\u5c01\u5370\uff08\u53e6\u4e00\u4efd\u5df2\u7d93\u4e0d\u5728\uff0c\u6216\u9019\u4ef6\u624d\u662f\u6b63\u672c\uff09\u3002</span>'); if (!flagged) { try { W.saveGame(); } catch (e) {} } }
+    if (flagged) { sys('<span class="text-red-400 font-bold">\u767c\u73fe ' + flagged + ' \u4ef6\u907a\u7269\u540c\u6642\u51fa\u73fe\u5728\u5169\u500b\u5730\u65b9\uff08\u8907\u88fd\u54c1\uff09\uff0c\u8907\u672c\u5df2\u5c01\u5370\u3002</span>'); try { W.saveGame(); } catch (e) {} }
     return { flagged: flagged, unflagged: unflagged, dup: Object.keys(locs).filter(function (u) { return locs[u].length > 1; }).length };
   };
   
@@ -328,7 +328,7 @@
     if (done[id]) return;
     var n = unflagAll(); done[id] = 1;
     try { localStorage.setItem(FIX, JSON.stringify(done)); } catch (e) {}
-    if (n) { sys('<span class="text-emerald-300 font-bold">之前誤判成複製品的 ' + n + ' 件道具已經解除封印（傭兵身上的裝備被重複計算）。</span>'); }
+    if (n) { sys('<span class="text-emerald-300 font-bold">\u4e4b\u524d\u8aa4\u5224\u6210\u8907\u88fd\u54c1\u7684 ' + n + ' \u4ef6\u9053\u5177\u5df2\u7d93\u89e3\u9664\u5c01\u5370\uff08\u50ad\u5175\u8eab\u4e0a\u7684\u88dd\u5099\u88ab\u91cd\u8907\u8a08\u7b97\uff09\u3002</span>'); }
   };
   W.__afkUidScan = function () { return scanUids(); };
   var lastScanSlot = null;

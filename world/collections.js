@@ -10,7 +10,7 @@ window.GiranCollections=(()=>{
     {slots:3,tiers:[[4,{hp:30,ac:-1}],[6,{hp:50,ac:-2,meleeDmg:1}]]},
     {slots:2,tiers:[[6,{meleeDmg:2,rangedDmg:2}]]}
   ];
-  const towers=new Set(MAP_REGIONS.flatMap(r=>r.maps).filter(m=>/傲慢之塔|傲塔/.test(m.t)).map(m=>m.v));
+  const towers=new Set(MAP_REGIONS.flatMap(r=>r.maps).filter(m=>/\u50b2\u6162\u4e4b\u5854|\u50b2\u5854/.test(m.t)).map(m=>m.v));
   const inTower=map=>towers.has(map)||/^pride_/.test(map||'');
   const amount=(lv,i)=>i<7?Math.max(0,lv):Math.ceil(Math.max(0,lv)/2);
   function bonus(p,map){

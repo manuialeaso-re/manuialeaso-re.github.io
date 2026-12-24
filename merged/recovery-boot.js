@@ -66,7 +66,7 @@
  var api={
   now:now,seen:seen,raw:function(){return OD.now();},
   debt:function(){return debt0;},ahead:function(){return ahead0;},until:function(){return L0;},
-  fmt:function(t){var d=new OD(t),z=function(n){return(n<10?'0':'')+n;};return(d.getMonth()+1)+' 月 '+d.getDate()+' 日 '+z(d.getHours())+':'+z(d.getMinutes());},
+  fmt:function(t){var d=new OD(t),z=function(n){return(n<10?'0':'')+n;};return(d.getMonth()+1)+' \u6708 '+d.getDate()+' \u65e5 '+z(d.getHours())+':'+z(d.getMinutes());},
   absorb:function(t){t=Number(t)||0;if(!isFinite(t)||t<=0)return;var pn=PF.now(),c=G0+(pn-p0);if(t>c){if(t-OD.now()>BACK&&t-OD.now()>debt0)debt0=t-OD.now();if(t>L0)L0=t,pBoot=pn;G0=t;p0=pn;}}
  };
  try{Object.defineProperty(W,'__afkClock',{value:Object.freeze(api),writable:false,configurable:false});}catch(e){W.__afkClock=api;}
@@ -87,12 +87,12 @@
   try{
    if(typeof player!=='undefined'&&player&&player.cls&&typeof state!=='undefined'&&state.running){
     window.__fb5CloseFlush=true;let saved;try{saved=typeof saveGame==='function'&&saveGame();}finally{window.__fb5CloseFlush=false;}
-    if(saved!==true){alert('目前進度尚未成功保存。請保留這個遊戲分頁，另開修復頁面下載已保存資料；不要直接清除瀏覽器資料。');return false;}
+    if(saved!==true){alert('\u76ee\u524d\u9032\u5ea6\u5c1a\u672a\u6210\u529f\u4fdd\u5b58\u3002\u8acb\u4fdd\u7559\u9019\u500b\u904a\u6232\u5206\u9801\uff0c\u53e6\u958b\u4fee\u5fa9\u9801\u9762\u4e0b\u8f09\u5df2\u4fdd\u5b58\u8cc7\u6599\uff1b\u4e0d\u8981\u76f4\u63a5\u6e05\u9664\u700f\u89bd\u5668\u8cc7\u6599\u3002');return false;}
     sessionStorage.setItem(returnKey,JSON.stringify({slot:currentSlot,role:_roleFingerprint(player),map:mapState.current}));
     state.running=false;if(typeof _roleSessionForget==='function')_roleSessionForget();
    }
    return true;
-  }catch{alert('目前進度尚未成功保存，請先保留備份再離開遊戲。');return false;}
+  }catch{alert('\u76ee\u524d\u9032\u5ea6\u5c1a\u672a\u6210\u529f\u4fdd\u5b58\uff0c\u8acb\u5148\u4fdd\u7559\u5099\u4efd\u518d\u96e2\u958b\u904a\u6232\u3002');return false;}
  }
  function goRecovery(){
   if(!leaveSafely())return;
@@ -116,10 +116,10 @@
   let row=document.getElementById('m-afk-navrow');
   if(!row){
    row=document.createElement('div');row.id='m-afk-navrow';row.className='bg-slate-800 p-3 rounded-lg border border-slate-700';
-   row.innerHTML='<div class="text-sm text-amber-400 mb-2 border-b border-slate-700 pb-1 font-bold">🔌 外掛</div><div id="m-afk-navrow-btns" style="display:flex;gap:8px;flex-wrap:wrap"></div>';panel.append(row);
+   row.innerHTML='<div class="text-sm text-amber-400 mb-2 border-b border-slate-700 pb-1 font-bold">\ud83d\udd0c \u5916\u639b</div><div id="m-afk-navrow-btns" style="display:flex;gap:8px;flex-wrap:wrap"></div>';panel.append(row);
   }
   let a=document.getElementById('merge-recovery-game-entry');
-  if(!a){a=document.createElement('a');a.id='merge-recovery-game-entry';a.href='recovery.html';a.dataset.mergeRecovery='';a.className='btn py-2 text-sm font-bold';a.textContent='存檔與修復';a.style.cssText='display:block;width:100%;margin-top:8px;text-align:center;text-decoration:none';}
+  if(!a){a=document.createElement('a');a.id='merge-recovery-game-entry';a.href='recovery.html';a.dataset.mergeRecovery='';a.className='btn py-2 text-sm font-bold';a.textContent='\u5b58\u6a94\u8207\u4fee\u5fa9';a.style.cssText='display:block;width:100%;margin-top:8px;text-align:center;text-decoration:none';}
   
   row.style.display='flex';row.style.flexDirection='column';a.style.order='1';
   if(a.parentNode!==row)row.append(a);

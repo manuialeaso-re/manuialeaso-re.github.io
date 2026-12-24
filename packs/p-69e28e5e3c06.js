@@ -21,17 +21,17 @@
   
   
   var BASE = {
-    '牧羊犬': ['phys', ['taunt'], ['inh']], '貓': ['mag', ['mdM'], ['mp']], '熊': ['phys', ['inh'], ['ref']],
-    '杜賓狗': ['fast', ['pdM'], ['pdH']], '狼': ['fast', ['pdH'], ['weak']], '浣熊': ['mag', ['ddL'], ['rAll']],
-    '小獵犬': ['ele:earth', ['rE'], ['weak']], '聖伯納犬': ['ele:wind', ['rA'], ['weak']], '狐狸': ['ele:fire', ['rF'], ['weak']],
-    '暴走兔': ['ele:water', ['rW'], ['weak']], '哈士奇': ['phys', ['ref'], ['taunt']], '柯利': ['phys', ['mp'], ['pdM']],
-    '虎男': ['fast', ['pdH'], ['ddL']], '高麗幼犬': ['mix', ['ddL'], ['rAll']], '袋鼠': ['fast', ['pdM'], ['weak']],
-    '熊貓': ['spec', ['inh'], ['ref']], '猴子': ['mix', ['mdM'], ['ddL']], '頑皮龍': ['ele:fire', ['rAll'], ['mdM']],
-    '淘氣龍': ['phys', ['taunt'], ['inh']]
+    '\u7267\u7f8a\u72ac': ['phys', ['taunt'], ['inh']], '\u8c93': ['mag', ['mdM'], ['mp']], '\u718a': ['phys', ['inh'], ['ref']],
+    '\u675c\u8cd3\u72d7': ['fast', ['pdM'], ['pdH']], '\u72fc': ['fast', ['pdH'], ['weak']], '\u6d63\u718a': ['mag', ['ddL'], ['rAll']],
+    '\u5c0f\u7375\u72ac': ['ele:earth', ['rE'], ['weak']], '\u8056\u4f2f\u7d0d\u72ac': ['ele:wind', ['rA'], ['weak']], '\u72d0\u72f8': ['ele:fire', ['rF'], ['weak']],
+    '\u66b4\u8d70\u5154': ['ele:water', ['rW'], ['weak']], '\u54c8\u58eb\u5947': ['phys', ['ref'], ['taunt']], '\u67ef\u5229': ['phys', ['mp'], ['pdM']],
+    '\u864e\u7537': ['fast', ['pdH'], ['ddL']], '\u9ad8\u9e97\u5e7c\u72ac': ['mix', ['ddL'], ['rAll']], '\u888b\u9f20': ['fast', ['pdM'], ['weak']],
+    '\u718a\u8c93': ['spec', ['inh'], ['ref']], '\u7334\u5b50': ['mix', ['mdM'], ['ddL']], '\u9811\u76ae\u9f8d': ['ele:fire', ['rAll'], ['mdM']],
+    '\u6dd8\u6c23\u9f8d': ['phys', ['taunt'], ['inh']]
   };
   var SOLO = {
-    '黃金龍': ['mix', ['rAll']], '厄運蜥蜴': ['mix', ['ddL', 'rAll']], '災厄蜥蜴': ['phys', ['taunt', 'ref']],
-    '破滅蜥蜴': ['fast', ['pdH']], '詛咒蜥蜴': ['mag', ['mdH']]
+    '\u9ec3\u91d1\u9f8d': ['mix', ['rAll']], '\u5384\u904b\u8725\u8734': ['mix', ['ddL', 'rAll']], '\u707d\u5384\u8725\u8734': ['phys', ['taunt', 'ref']],
+    '\u7834\u6ec5\u8725\u8734': ['fast', ['pdH']], '\u8a5b\u5492\u8725\u8734': ['mag', ['mdH']]
   };
   var FORM = {};   
   var mk = function (t, riders) { var a = String(t).split(':'); return { type: a[0], ele: a[1] || null, riders: riders }; };
@@ -106,7 +106,7 @@
    
   var ELES = ['fire', 'water', 'wind', 'earth'], BEATS = { fire: 'earth', earth: 'wind', wind: 'water', water: 'fire' };
   var RESK = { fire: 'resFire', water: 'resWater', wind: 'resWind', earth: 'resEarth' };
-  var ELE_LABEL = { fire: '火', water: '水', wind: '風', earth: '地' };
+  var ELE_LABEL = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730' };
   var petEle = function (pet, f) {
     if (f && f.ele) return f.ele;
     var u = String((pet && pet.uid) || ''), h = 0; for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) >>> 0;
@@ -327,11 +327,11 @@
   var ITEM = { soul: 'afk_pet_soul', pack: 'afk_pet_pack', branch: 'afk_pet_branch', rebirth: 'afk_pet_rebirth' };
   (function () {
     var L = W.__afkLore; if (!L || !L.addItem || typeof DB === 'undefined') return;
-    var img = 'assets/icons/items/品質鑽石.png';
-    L.addItem(ITEM.soul, { n: '寵物魂晶', type: 'misc', c: 'text-emerald-300', img: img, noUse: true, d: '凝著獸魂的結晶。在寵物保管處替寵物升星時使用。' });
-    L.addItem(ITEM.pack, { n: '寵物材料包', type: 'misc', c: 'text-emerald-300', img: img, d: '世界王單人挑戰的戰利品，打開後得到寵物魂晶。' });
-    L.addItem(ITEM.branch, { n: '分支之證', type: 'misc', c: 'text-amber-300', img: img, noUse: true, d: '多人討伐的證明。Lv60 以上的寵物可以用它選擇分支。' });
-    L.addItem(ITEM.rebirth, { n: '轉生符石', type: 'misc', c: 'text-violet-300', img: img, noUse: true, d: '刻著世界王殘響的符石。Lv100 的寵物可以用它轉生。' });
+    var img = 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png';
+    L.addItem(ITEM.soul, { n: '\u5bf5\u7269\u9b42\u6676', type: 'misc', c: 'text-emerald-300', img: img, noUse: true, d: '\u51dd\u8457\u7378\u9b42\u7684\u7d50\u6676\u3002\u5728\u5bf5\u7269\u4fdd\u7ba1\u8655\u66ff\u5bf5\u7269\u5347\u661f\u6642\u4f7f\u7528\u3002' });
+    L.addItem(ITEM.pack, { n: '\u5bf5\u7269\u6750\u6599\u5305', type: 'misc', c: 'text-emerald-300', img: img, d: '\u4e16\u754c\u738b\u55ae\u4eba\u6311\u6230\u7684\u6230\u5229\u54c1\uff0c\u6253\u958b\u5f8c\u5f97\u5230\u5bf5\u7269\u9b42\u6676\u3002' });
+    L.addItem(ITEM.branch, { n: '\u5206\u652f\u4e4b\u8b49', type: 'misc', c: 'text-amber-300', img: img, noUse: true, d: '\u591a\u4eba\u8a0e\u4f10\u7684\u8b49\u660e\u3002Lv60 \u4ee5\u4e0a\u7684\u5bf5\u7269\u53ef\u4ee5\u7528\u5b83\u9078\u64c7\u5206\u652f\u3002' });
+    L.addItem(ITEM.rebirth, { n: '\u8f49\u751f\u7b26\u77f3', type: 'misc', c: 'text-violet-300', img: img, noUse: true, d: '\u523b\u8457\u4e16\u754c\u738b\u6b98\u97ff\u7684\u7b26\u77f3\u3002Lv100 \u7684\u5bf5\u7269\u53ef\u4ee5\u7528\u5b83\u8f49\u751f\u3002' });
     DB.items[ITEM.pack].noUse = false; DB.items[ITEM.pack].eff = 'afk_pet_pack';
   })();
   var rollPack = function () { var r = Math.random(); return r < 0.05 ? 20 : r < 0.30 ? 8 : 2 + Math.floor(Math.random() * 4); };
@@ -340,7 +340,7 @@
   var say = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
   W.__afkBatchMsg = W.__afkBatchMsg || {};
   var packSum = 0;
-  W.__afkBatchMsg.afk_pet_pack = function (n) { var g = packSum; packSum = 0; return '<span class="text-emerald-300 font-bold">打開寵物材料包 ×' + Number(n).toLocaleString() + '，得到寵物魂晶 ×' + g.toLocaleString() + '。</span>'; };
+  W.__afkBatchMsg.afk_pet_pack = function (n) { var g = packSum; packSum = 0; return '<span class="text-emerald-300 font-bold">\u6253\u958b\u5bf5\u7269\u6750\u6599\u5305 ×' + Number(n).toLocaleString() + '\uff0c\u5f97\u5230\u5bf5\u7269\u9b42\u6676 ×' + g.toLocaleString() + '\u3002</span>'; };
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
     W.useItem = function (uid, _a, batch) {
@@ -349,7 +349,7 @@
         if (!take(it.id, 1)) return;   
         var g = rollPack(); try { gainItem(ITEM.soul, g, true, true); } catch (e) {}
         if (batch) { packSum += g; return; }
-        say('<span class="text-emerald-300">打開寵物材料包：寵物魂晶 ×' + g + '。</span>');
+        say('<span class="text-emerald-300">\u6253\u958b\u5bf5\u7269\u6750\u6599\u5305\uff1a\u5bf5\u7269\u9b42\u6676 ×' + g + '\u3002</span>');
         try { saveGame(); if (typeof closeModal === 'function') closeModal(); } catch (e) {}
         return;
       }
@@ -371,16 +371,16 @@
   };
   var dayKey = function () { var t = new Date(Date.now() + 8 * 3600e3); return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate(); };
   var starUp = function (uid) {
-    if (!on2()) return '還沒開放';
-    var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return '找不到這隻寵物';
-    try { if (typeof _petRejectForeignMutation === 'function' && _petRejectForeignMutation(pet)) return '這隻寵物正由其他角色帶著'; } catch (e) {}
-    var st = starOf(pet); if (st >= 5) return '已經是 5 星';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
+    try { if (typeof _petRejectForeignMutation === 'function' && _petRejectForeignMutation(pet)) return '\u9019\u96bb\u5bf5\u7269\u6b63\u7531\u5176\u4ed6\u89d2\u8272\u5e36\u8457'; } catch (e) {}
+    var st = starOf(pet); if (st >= 5) return '\u5df2\u7d93\u662f 5 \u661f';
     var cost = STAR_COST[st];
-    if (haveN(ITEM.soul) < cost || !take(ITEM.soul, cost)) return '寵物魂晶不夠（需要 ' + cost + ' 顆）';
+    if (haveN(ITEM.soul) < cost || !take(ITEM.soul, cost)) return '\u5bf5\u7269\u9b42\u6676\u4e0d\u5920\uff08\u9700\u8981 ' + cost + ' \u9846\uff09';
     v3(pet, true).star = st + 1; touch(pet);
     try { if (HOOK.sync) HOOK.sync(pet); } catch (e) {}
     try { if (typeof petRosterSave === 'function') petRosterSave(); saveGame(); } catch (e) {}
-    say('<span class="text-emerald-300 font-bold">' + pet.form + ' 升到 ' + (st + 1) + ' 星。</span>');
+    say('<span class="text-emerald-300 font-bold">' + pet.form + ' \u5347\u5230 ' + (st + 1) + ' \u661f\u3002</span>');
     return '';
   };
   var bondTick = function () {
@@ -406,29 +406,29 @@
   }
   var starClick = function (uid) {
     var w = starUp(uid);
-    if (w) say('<span class="text-red-400">' + w + '。</span>');
+    if (w) say('<span class="text-red-400">' + w + '\u3002</span>');
     try { var d = document.getElementById('interaction-content'); if (d && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(d); } catch (e) {}
   };
   var rowHtml = function (pet, otherOut) {   
     if (!on2() || !pet) return '';
     var st = starOf(pet), bd = bondOf(pet), stars = '', i;
-    for (i = 0; i < 5; i++) stars += i < st ? '★' : '☆';
-    var h = '<br><span class="text-xs" style="color:#fcd34d">' + stars + '</span><span class="text-xs text-slate-400">　親密度 ' + bd + '（多繼承 ' + (Math.floor(bd / 20) * 2) + '%）</span>';
-    if (st < 5 && !otherOut) h += ' <span role="button" tabindex="0" onclick="window.__afkPet3.starClick(\'' + pet.uid + '\')" class="afkp3-btn" style="border-color:#eab308;color:#fde68a">升星（魂晶 ' + STAR_COST[st] + '）</span>';
+    for (i = 0; i < 5; i++) stars += i < st ? '\u2605' : '\u2606';
+    var h = '<br><span class="text-xs" style="color:#fcd34d">' + stars + '</span><span class="text-xs text-slate-400">\u3000\u89aa\u5bc6\u5ea6 ' + bd + '\uff08\u591a\u7e7c\u627f ' + (Math.floor(bd / 20) * 2) + '%\uff09</span>';
+    if (st < 5 && !otherOut) h += ' <span role="button" tabindex="0" onclick="window.__afkPet3.starClick(\'' + pet.uid + '\')" class="afkp3-btn" style="border-color:#eab308;color:#fde68a">\u5347\u661f\uff08\u9b42\u6676 ' + STAR_COST[st] + '\uff09</span>';
     try { if (HOOK.rowExtra) h += HOOK.rowExtra(pet, otherOut) || ''; } catch (e) {}
     return h;
   };
 
-  var TYPE_LABEL = { phys: '物理型', mag: '魔法型', spec: '特殊型', fast: '快攻型', mix: '混傷型', ele: '屬性型', sup: '輔助型' };
-  var RIDER_LABEL = { pdH: '削物防（高）', pdM: '削物防（中）', mdH: '削魔防（高）', mdM: '削魔防（中）', ddL: '削雙防（低）',
-    rF: '削火抗', rW: '削水抗', rA: '削風抗', rE: '削地抗', rAll: '削全屬性', mp: '回 MP', ref: '反彈', inh: '繼承主人血防', taunt: '嘲諷', weak: '相剋屬性弱點' };
+  var TYPE_LABEL = { phys: '\u7269\u7406\u578b', mag: '\u9b54\u6cd5\u578b', spec: '\u7279\u6b8a\u578b', fast: '\u5feb\u653b\u578b', mix: '\u6df7\u50b7\u578b', ele: '\u5c6c\u6027\u578b', sup: '\u8f14\u52a9\u578b' };
+  var RIDER_LABEL = { pdH: '\u524a\u7269\u9632\uff08\u9ad8\uff09', pdM: '\u524a\u7269\u9632\uff08\u4e2d\uff09', mdH: '\u524a\u9b54\u9632\uff08\u9ad8\uff09', mdM: '\u524a\u9b54\u9632\uff08\u4e2d\uff09', ddL: '\u524a\u96d9\u9632\uff08\u4f4e\uff09',
+    rF: '\u524a\u706b\u6297', rW: '\u524a\u6c34\u6297', rA: '\u524a\u98a8\u6297', rE: '\u524a\u5730\u6297', rAll: '\u524a\u5168\u5c6c\u6027', mp: '\u56de MP', ref: '\u53cd\u5f48', inh: '\u7e7c\u627f\u4e3b\u4eba\u8840\u9632', taunt: '\u5632\u8af7', weak: '\u76f8\u524b\u5c6c\u6027\u5f31\u9ede' };
   W.__afkPet3 = { on: on, FORM: FORM, info: info, addShred: addShred, addRes: addRes, expire: expire, applyRiders: applyRiders,
     TYPE_LABEL: TYPE_LABEL, RIDER_LABEL: RIDER_LABEL, on2: on2, HOOK: HOOK, RD: RD, v3: v3, touch: touch, take: take, haveN: haveN, say: say, spell: spell, tk: tk, ITEM: ITEM, STAR_COST: STAR_COST, starOf: starOf, bondOf: bondOf, starUp: starUp, starClick: starClick, rowHtml: rowHtml, rollPack: rollPack, petEle: petEle, afterBasic: afterBasic, addWeak: addWeak, expireWeak: expireWeak,
     label: function (pet) {   
       var f = on2() && info(pet); if (!f) return null;
-      var t = TYPE_LABEL[f.type] || ''; if (f.type === 'ele' && f.ele) t = ELE_LABEL[f.ele] + '屬性型';
-      var r = RD(pet, f).map(function (k) { return k === 'weak' ? '相剋屬性弱點（' + ELE_LABEL[petEle(pet, f)] + '）' : (RIDER_LABEL[k] || k); });
-      return t + (r.length ? '·' + r.join('、') : '');
+      var t = TYPE_LABEL[f.type] || ''; if (f.type === 'ele' && f.ele) t = ELE_LABEL[f.ele] + '\u5c6c\u6027\u578b';
+      var r = RD(pet, f).map(function (k) { return k === 'weak' ? '\u76f8\u524b\u5c6c\u6027\u5f31\u9ede\uff08' + ELE_LABEL[petEle(pet, f)] + '\uff09' : (RIDER_LABEL[k] || k); });
+      return t + (r.length ? '·' + r.join('\u3001') : '');
     },
     describe: function (form) { var f = FORM[form]; return f ? { type: TYPE_LABEL[f.type] || '', riders: f.riders.map(function (k) { return RIDER_LABEL[k] || k; }) } : null; } };
 })();
@@ -444,31 +444,31 @@
   var num = function (v) { return Number(v) || 0; };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var outs = function () { try { return (typeof petsOutList === 'function') ? petsOutList() : []; } catch (e) { return []; } };
-  var ELES = ['fire', 'water', 'wind', 'earth'], ELE_N = { fire: '火', water: '水', wind: '風', earth: '地' };
+  var ELES = ['fire', 'water', 'wind', 'earth'], ELE_N = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730' };
   var RESK = { fire: 'resFire', water: 'resWater', wind: 'resWind', earth: 'resEarth' };
 
   var ABIL = {
-    a1: '傷害 +12%', a2: '技能傷害 +20%', a3: '最大 HP +30%', a4: '受到的傷害 −12%', a5: '攻擊附加層數上限 +2', a6: '攻擊附加每次疊 2 層',
-    a7: '撕咬上限 +1 層', a8: '頑強抵抗 +5%', a9: '每次攻擊 15% 連打 2 下', a10: '重擊傷害 +30%', a11: '普攻追加 20% 屬性傷害',
-    a12: '對頭目傷害 +15%', a13: '對世界王傷害 +8%', a14: '吸血 3%', a15: '回 MP 的量 +50%', a16: '反彈的量 +50%', a17: '嘲諷時自己受傷 −20%',
-    a18: '倒下時全隊回 10% HP', a19: '倒下後 15 秒自己復活', a20: '多繼承主人面板 5%', a21: '寵物光環效果 +20%', a22: '打倒怪時主人回 1% HP',
-    a23: '魅力需求降低', a24: '自己的經驗 +30%', a25: '普攻 5% 暈眩 0.5 秒', a26: '技能冷卻 −15%', a27: '親密度上限 120', a28: '出場前 10 秒傷害 +40%'
+    a1: '\u50b7\u5bb3 +12%', a2: '\u6280\u80fd\u50b7\u5bb3 +20%', a3: '\u6700\u5927 HP +30%', a4: '\u53d7\u5230\u7684\u50b7\u5bb3 \u221212%', a5: '\u653b\u64ca\u9644\u52a0\u5c64\u6578\u4e0a\u9650 +2', a6: '\u653b\u64ca\u9644\u52a0\u6bcf\u6b21\u758a 2 \u5c64',
+    a7: '\u6495\u54ac\u4e0a\u9650 +1 \u5c64', a8: '\u9811\u5f37\u62b5\u6297 +5%', a9: '\u6bcf\u6b21\u653b\u64ca 15% \u9023\u6253 2 \u4e0b', a10: '\u91cd\u64ca\u50b7\u5bb3 +30%', a11: '\u666e\u653b\u8ffd\u52a0 20% \u5c6c\u6027\u50b7\u5bb3',
+    a12: '\u5c0d\u982d\u76ee\u50b7\u5bb3 +15%', a13: '\u5c0d\u4e16\u754c\u738b\u50b7\u5bb3 +8%', a14: '\u5438\u8840 3%', a15: '\u56de MP \u7684\u91cf +50%', a16: '\u53cd\u5f48\u7684\u91cf +50%', a17: '\u5632\u8af7\u6642\u81ea\u5df1\u53d7\u50b7 \u221220%',
+    a18: '\u5012\u4e0b\u6642\u5168\u968a\u56de 10% HP', a19: '\u5012\u4e0b\u5f8c 15 \u79d2\u81ea\u5df1\u5fa9\u6d3b', a20: '\u591a\u7e7c\u627f\u4e3b\u4eba\u9762\u677f 5%', a21: '\u5bf5\u7269\u5149\u74b0\u6548\u679c +20%', a22: '\u6253\u5012\u602a\u6642\u4e3b\u4eba\u56de 1% HP',
+    a23: '\u9b45\u529b\u9700\u6c42\u964d\u4f4e', a24: '\u81ea\u5df1\u7684\u7d93\u9a57 +30%', a25: '\u666e\u653b 5% \u6688\u7729 0.5 \u79d2', a26: '\u6280\u80fd\u51b7\u537b \u221215%', a27: '\u89aa\u5bc6\u5ea6\u4e0a\u9650 120', a28: '\u51fa\u5834\u524d 10 \u79d2\u50b7\u5bb3 +40%'
   };
   var SK = {   
-    s1: ['猛擊', 8, '單體 300%'], s2: ['連爪', 10, '3 下各 120%，每下都疊攻擊附加'], s3: ['橫掃', 12, '全場 150%'], s4: ['吐息', 15, '全場 200% 屬性傷害'],
-    s5: ['撲殺', 12, 'HP 30% 以下的目標 500%，其他 200%'], s6: ['破甲衝撞', 12, '250%，立刻多疊 3 層攻擊附加'], s7: ['毒牙', 10, '150%＋中毒每秒 40%、6 秒'],
-    s8: ['雷擊', 10, '魔法 280%＋緩速 3 秒'], s9: ['流星墜', 18, '全場魔法 180%＋暈眩 1 秒'], s10: ['暈擊', 12, '200%＋暈眩 2 秒'],
-    s11: ['弱點標記', 15, '目標受到寵物的傷害 +20%、6 秒'], s12: ['屬性爆裂', 14, '目標身上每層攻擊附加造成 60% 屬性傷害'],
-    s13: ['守護咆哮', 16, '嘲諷全場 4 秒，自己減傷 30%'], s14: ['鐵壁', 14, '最大 HP 20% 的護盾、6 秒'], s15: ['代傷', 18, '6 秒內主人受到的傷害 −20%，少掉的部分由這隻寵物承受'],
-    s16: ['荊棘', 15, '6 秒內反彈 40%'], s17: ['不屈', 0, '致死時留 1 HP 並無敵 2 秒（每張地圖一次）'],
-    s18: ['舔舐', 12, '主人回復最大 HP 8%'], s19: ['群體治癒', 15, '全隊回復最大 HP 5%'], s20: ['魔力泉', 12, '全隊回 MP 300'], s21: ['淨化', 15, '解除主人 1 個負面狀態'],
-    s22: ['戰吼', 18, '全隊傷害 +8%、6 秒'], s23: ['鼓舞', 18, '全隊 6 秒內每次攻擊 10% 連打 2 下'], s24: ['護主結界', 20, '全隊減傷 8%、5 秒'], s25: ['復甦', 60, '復活 1 隻倒下的寵物，HP 30%'],
-    s26: ['束縛', 14, '目標緩速 4 秒'], s27: ['恐懼嚎叫', 18, '全場敵人攻擊力 −10%、5 秒'], s28: ['追獵印記', 12, '標記 1 隻怪 8 秒，牠倒下時這招立刻冷卻完畢，下一擊 +100%'],
-    s29: ['模仿', 16, '再放一次自己上一招，效果 60%'], s30: ['主僕合擊', 20, '主人放大絕時追加一擊 400%']
+    s1: ['\u731b\u64ca', 8, '\u55ae\u9ad4 300%'], s2: ['\u9023\u722a', 10, '3 \u4e0b\u5404 120%\uff0c\u6bcf\u4e0b\u90fd\u758a\u653b\u64ca\u9644\u52a0'], s3: ['\u6a6b\u6383', 12, '\u5168\u5834 150%'], s4: ['\u5410\u606f', 15, '\u5168\u5834 200% \u5c6c\u6027\u50b7\u5bb3'],
+    s5: ['\u64b2\u6bba', 12, 'HP 30% \u4ee5\u4e0b\u7684\u76ee\u6a19 500%\uff0c\u5176\u4ed6 200%'], s6: ['\u7834\u7532\u885d\u649e', 12, '250%\uff0c\u7acb\u523b\u591a\u758a 3 \u5c64\u653b\u64ca\u9644\u52a0'], s7: ['\u6bd2\u7259', 10, '150%\uff0b\u4e2d\u6bd2\u6bcf\u79d2 40%\u30016 \u79d2'],
+    s8: ['\u96f7\u64ca', 10, '\u9b54\u6cd5 280%\uff0b\u7de9\u901f 3 \u79d2'], s9: ['\u6d41\u661f\u589c', 18, '\u5168\u5834\u9b54\u6cd5 180%\uff0b\u6688\u7729 1 \u79d2'], s10: ['\u6688\u64ca', 12, '200%\uff0b\u6688\u7729 2 \u79d2'],
+    s11: ['\u5f31\u9ede\u6a19\u8a18', 15, '\u76ee\u6a19\u53d7\u5230\u5bf5\u7269\u7684\u50b7\u5bb3 +20%\u30016 \u79d2'], s12: ['\u5c6c\u6027\u7206\u88c2', 14, '\u76ee\u6a19\u8eab\u4e0a\u6bcf\u5c64\u653b\u64ca\u9644\u52a0\u9020\u6210 60% \u5c6c\u6027\u50b7\u5bb3'],
+    s13: ['\u5b88\u8b77\u5486\u54ee', 16, '\u5632\u8af7\u5168\u5834 4 \u79d2\uff0c\u81ea\u5df1\u6e1b\u50b7 30%'], s14: ['\u9435\u58c1', 14, '\u6700\u5927 HP 20% \u7684\u8b77\u76fe\u30016 \u79d2'], s15: ['\u4ee3\u50b7', 18, '6 \u79d2\u5167\u4e3b\u4eba\u53d7\u5230\u7684\u50b7\u5bb3 \u221220%\uff0c\u5c11\u6389\u7684\u90e8\u5206\u7531\u9019\u96bb\u5bf5\u7269\u627f\u53d7'],
+    s16: ['\u834a\u68d8', 15, '6 \u79d2\u5167\u53cd\u5f48 40%'], s17: ['\u4e0d\u5c48', 0, '\u81f4\u6b7b\u6642\u7559 1 HP \u4e26\u7121\u6575 2 \u79d2\uff08\u6bcf\u5f35\u5730\u5716\u4e00\u6b21\uff09'],
+    s18: ['\u8214\u8210', 12, '\u4e3b\u4eba\u56de\u5fa9\u6700\u5927 HP 8%'], s19: ['\u7fa4\u9ad4\u6cbb\u7652', 15, '\u5168\u968a\u56de\u5fa9\u6700\u5927 HP 5%'], s20: ['\u9b54\u529b\u6cc9', 12, '\u5168\u968a\u56de MP 300'], s21: ['\u6de8\u5316', 15, '\u89e3\u9664\u4e3b\u4eba 1 \u500b\u8ca0\u9762\u72c0\u614b'],
+    s22: ['\u6230\u543c', 18, '\u5168\u968a\u50b7\u5bb3 +8%\u30016 \u79d2'], s23: ['\u9f13\u821e', 18, '\u5168\u968a 6 \u79d2\u5167\u6bcf\u6b21\u653b\u64ca 10% \u9023\u6253 2 \u4e0b'], s24: ['\u8b77\u4e3b\u7d50\u754c', 20, '\u5168\u968a\u6e1b\u50b7 8%\u30015 \u79d2'], s25: ['\u5fa9\u7526', 60, '\u5fa9\u6d3b 1 \u96bb\u5012\u4e0b\u7684\u5bf5\u7269\uff0cHP 30%'],
+    s26: ['\u675f\u7e1b', 14, '\u76ee\u6a19\u7de9\u901f 4 \u79d2'], s27: ['\u6050\u61fc\u568e\u53eb', 18, '\u5168\u5834\u6575\u4eba\u653b\u64ca\u529b \u221210%\u30015 \u79d2'], s28: ['\u8ffd\u7375\u5370\u8a18', 12, '\u6a19\u8a18 1 \u96bb\u602a 8 \u79d2\uff0c\u7260\u5012\u4e0b\u6642\u9019\u62db\u7acb\u523b\u51b7\u537b\u5b8c\u7562\uff0c\u4e0b\u4e00\u64ca +100%'],
+    s29: ['\u6a21\u4eff', 16, '\u518d\u653e\u4e00\u6b21\u81ea\u5df1\u4e0a\u4e00\u62db\uff0c\u6548\u679c 60%'], s30: ['\u4e3b\u50d5\u5408\u64ca', 20, '\u4e3b\u4eba\u653e\u5927\u7d55\u6642\u8ffd\u52a0\u4e00\u64ca 400%']
   };
   var SK_OFF = {};
-  var BR = { spec: '特殊', phys: '物理加強', mag: '魔法加強', sup: '補助', tank: '坦型' };
-  var BR_DESC = { spec: '攻擊附加上限 +2、持續 8 秒，撕咬 +2 層', phys: '普攻傷害 +35%', mag: '技能傷害 +35%、施法間隔 −20%', sup: '輸出 −30%，可以獻入魔術布', tank: '最大 HP +50%、頑強抵抗 +8%' };
+  var BR = { spec: '\u7279\u6b8a', phys: '\u7269\u7406\u52a0\u5f37', mag: '\u9b54\u6cd5\u52a0\u5f37', sup: '\u88dc\u52a9', tank: '\u5766\u578b' };
+  var BR_DESC = { spec: '\u653b\u64ca\u9644\u52a0\u4e0a\u9650 +2\u3001\u6301\u7e8c 8 \u79d2\uff0c\u6495\u54ac +2 \u5c64', phys: '\u666e\u653b\u50b7\u5bb3 +35%', mag: '\u6280\u80fd\u50b7\u5bb3 +35%\u3001\u65bd\u6cd5\u9593\u9694 \u221220%', sup: '\u8f38\u51fa \u221230%\uff0c\u53ef\u4ee5\u737b\u5165\u9b54\u8853\u5e03', tank: '\u6700\u5927 HP +50%\u3001\u9811\u5f37\u62b5\u6297 +8%' };
   var GIFT = { spec: ['ddL'], phys: ['pdM'], mag: ['mdM'], sup: ['mp'], tank: ['taunt', 'ref'] };
 
   var VV = function (pet) { return (on2() && pet && pet.v3) || null; };
@@ -655,7 +655,7 @@
   }
   if (typeof W.logCombat === 'function') {   
     var oLog = W.logCombat;
-    W.logCombat = function (msg) { try { if (ctx.length && typeof msg === 'string' && msg.indexOf('（重擊）') >= 0) heavy = true; } catch (e) {} return oLog.apply(this, arguments); };
+    W.logCombat = function (msg) { try { if (ctx.length && typeof msg === 'string' && msg.indexOf('\uff08\u91cd\u64ca\uff09') >= 0) heavy = true; } catch (e) {} return oLog.apply(this, arguments); };
     try { (0, eval)('logCombat = window.logCombat'); } catch (e) {}
   }
   var healPct = function (pct, team) {
@@ -735,12 +735,12 @@
           var f = field();
           if (hasS(pet, 's17') && pet._p3Unyield !== f) {
             pet._p3Unyield = f; pet.hp = 1; pet._reviveGuardUntil = tk() + 20;
-            try { logCombat('寵物 [' + pet.form + '] <span class="text-pink-300 font-bold">不屈</span>：撐住了這一下！', 'player-special'); } catch (e) {}
+            try { logCombat('\u5bf5\u7269 [' + pet.form + '] <span class="text-pink-300 font-bold">\u4e0d\u5c48</span>\uff1a\u6490\u4f4f\u4e86\u9019\u4e00\u4e0b\uff01', 'player-special'); } catch (e) {}
             return;
           }
           if (hasA(pet, 'a18') && pet._p3DownHeal !== f) { pet._p3DownHeal = f; healPct(0.10, true); }
           if (hasA(pet, 'a19') && pet._p3SelfRezF !== f) { pet._p3SelfRezF = f; pet._p3SelfRez = tk() + 150; }
-          if (pet.form === '星燼鳥' && pet._p3EmberF !== f) { pet._p3EmberF = f; var te = tk() + 100; pet._p3SelfRez = pet._p3SelfRez ? Math.min(pet._p3SelfRez, te) : te; }   
+          if (pet.form === '\u661f\u71fc\u9ce5' && pet._p3EmberF !== f) { pet._p3EmberF = f; var te = tk() + 100; pet._p3SelfRez = pet._p3SelfRez ? Math.min(pet._p3SelfRez, te) : te; }   
         }
       } catch (e) {}
       var rD = oDown.apply(this, arguments);
@@ -854,7 +854,7 @@
       case 's25':
         var dn = null; outs().forEach(function (q) { if (!dn && q && q !== pet && q._downed) dn = q; });
         if (!dn || typeof W._petReviveDone !== 'function') return false;
-        W._petReviveDone(dn, '復甦'); dn.hp = Math.max(1, Math.floor(W.petMhpEff(dn) * 0.3)); break;
+        W._petReviveDone(dn, '\u5fa9\u7526'); dn.hp = Math.max(1, Math.floor(W.petMhpEff(dn) * 0.3)); break;
       case 's26': slow(tg, 40); break;
       case 's27': ms.forEach(function (m) { m._p3Fear = t + 50; }); break;
       case 's28': pet._p3HuntMob = tg; pet._p3HuntUntil = t + 80; break;
@@ -863,7 +863,7 @@
         return cast(pet, last, 0.6);
       default: return false;
     }
-    if (!sc) { try { logCombat('寵物 [' + pet.form + '] 施放 <span class="text-pink-300 font-bold">' + SK[id][0] + '</span>！', 'player-special'); } catch (e) {} try { if (typeof _petAnimAct === 'function') _petAnimAct(pet, 'skill', tg && tg.uid); } catch (e) {} }
+    if (!sc) { try { logCombat('\u5bf5\u7269 [' + pet.form + '] \u65bd\u653e <span class="text-pink-300 font-bold">' + SK[id][0] + '</span>\uff01', 'player-special'); } catch (e) {} try { if (typeof _petAnimAct === 'function') _petAnimAct(pet, 'skill', tg && tg.uid); } catch (e) {} }
     return true;
   };
    
@@ -882,7 +882,7 @@
     var avg = (num(sk.d[0]) * (1 + num(sk.d[1])) / 2) + num(d.skillFlat);
     var v = Math.max(Math.floor(avg * (d.damageMult || 1) * (d.magicMult || 1) * 0.5), Math.ceil(tgt.mhp * 0.02));
     tgt.set(v);
-    try { logCombat('寵物 [' + pet.form + '] 施放 <span class="text-pink-300 font-bold">' + sk.n + '</span>，回復 ' + v + ' 點 HP。', 'heal'); } catch (e) {}
+    try { logCombat('\u5bf5\u7269 [' + pet.form + '] \u65bd\u653e <span class="text-pink-300 font-bold">' + sk.n + '</span>\uff0c\u56de\u5fa9 ' + v + ' \u9ede HP\u3002', 'heal'); } catch (e) {}
     return true;
   };
   var magicSk = function (pet) { var df = def(pet), a = (df && df.sk || []).filter(function (x) { return x && x.kind === 'magic' && x.d; }); return a.length ? a : null; };
@@ -905,7 +905,7 @@
     };
     try { (0, eval)('petCastSkill = window.petCastSkill'); } catch (e) {}
   }
-  var AURA_FORM = { '詠唱妖精': 'heal', '獨角獸': 'heal', '時砂鼠': 'insp', '夢艷鳳蝶': 'ward' }, AURA_N = { heal: '治療光環（全隊每 10 秒回 3% HP）', insp: '連打光環（全隊每次攻擊 10% 連打 2 下）', ward: '減傷光環（全隊受傷 −10%）' };
+  var AURA_FORM = { '\u8a60\u5531\u5996\u7cbe': 'heal', '\u7368\u89d2\u7378': 'heal', '\u6642\u7802\u9f20': 'insp', '\u5922\u8277\u9cf3\u8776': 'ward' }, AURA_N = { heal: '\u6cbb\u7642\u5149\u74b0\uff08\u5168\u968a\u6bcf 10 \u79d2\u56de 3% HP\uff09', insp: '\u9023\u6253\u5149\u74b0\uff08\u5168\u968a\u6bcf\u6b21\u653b\u64ca 10% \u9023\u6253 2 \u4e0b\uff09', ward: '\u6e1b\u50b7\u5149\u74b0\uff08\u5168\u968a\u53d7\u50b7 \u221210%\uff09' };
   var OFFER_MAX = 4;
   var clothOn = function () { try { return !!(W.__afkSummonCloth && W.__afkSummonCloth.stage(P()) >= 0); } catch (e) { return false; } };
   var ownerKey = function () { try { return (typeof _petCurrentOwnerKey === 'function') ? String(_petCurrentOwnerKey() || '') : ''; } catch (e) { return ''; } };
@@ -919,17 +919,17 @@
     offCache = { t: t, r: r }; return r;
   };
   var offer = function (uid) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
     var v = v3(pet, true);
-    if (v.offer) { delete v.offer; commit(pet); offCache.t = -1; say('<span class="text-amber-200">' + pet.form + ' 從召喚儀式取回了。</span>'); return ''; }
-    if (!canOffer(pet)) return '只有補助分支或輔助型的寵物可以獻入';
-    if (!clothOn()) return '要先穿上召喚儀式的魔術布';
-    if (outs().indexOf(pet) >= 0 || pet.outOwner) return '出戰中的寵物要先收回';
+    if (v.offer) { delete v.offer; commit(pet); offCache.t = -1; say('<span class="text-amber-200">' + pet.form + ' \u5f9e\u53ec\u559a\u5100\u5f0f\u53d6\u56de\u4e86\u3002</span>'); return ''; }
+    if (!canOffer(pet)) return '\u53ea\u6709\u88dc\u52a9\u5206\u652f\u6216\u8f14\u52a9\u578b\u7684\u5bf5\u7269\u53ef\u4ee5\u737b\u5165';
+    if (!clothOn()) return '\u8981\u5148\u7a7f\u4e0a\u53ec\u559a\u5100\u5f0f\u7684\u9b54\u8853\u5e03';
+    if (outs().indexOf(pet) >= 0 || pet.outOwner) return '\u51fa\u6230\u4e2d\u7684\u5bf5\u7269\u8981\u5148\u6536\u56de';
     var ok = ownerKey(), n = 0; petRoster().forEach(function (q) { if (q && q.v3 && q.v3.offer === ok) n++; });
-    if (n >= OFFER_MAX) return '最多獻入 ' + OFFER_MAX + ' 隻';
+    if (n >= OFFER_MAX) return '\u6700\u591a\u737b\u5165 ' + OFFER_MAX + ' \u96bb';
     v.offer = ok; commit(pet); offCache.t = -1;
-    say('<span class="text-amber-300 font-bold">' + pet.form + ' 獻入了召喚儀式：不上場，治療與輔助照常生效。</span>');
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' \u737b\u5165\u4e86\u53ec\u559a\u5100\u5f0f\uff1a\u4e0d\u4e0a\u5834\uff0c\u6cbb\u7642\u8207\u8f14\u52a9\u7167\u5e38\u751f\u6548\u3002</span>');
     return '';
   };
   
@@ -952,7 +952,7 @@
         var d = W.petDerive(pet); if (!d) continue;
         cd.s30 = t + Math.round(200 * (hasA(pet, 'a26') ? 0.85 : 1));
         hit(pet, d, target, 4, 'phys');
-        try { logCombat('寵物 [' + pet.form + '] <span class="text-pink-300 font-bold">主僕合擊</span>！', 'player-special'); } catch (e) {}
+        try { logCombat('\u5bf5\u7269 [' + pet.form + '] <span class="text-pink-300 font-bold">\u4e3b\u50d5\u5408\u64ca</span>\uff01', 'player-special'); } catch (e) {}
       }
     } finally { comboOn = false; }
   };
@@ -966,7 +966,7 @@
         try {
           if (on2() && r && r.ok && (!p || p === P())) {
             var sk = W.LineageClassCore && W.LineageClassCore.skills && W.LineageClassCore.skills.get(String(id || ''));
-            if (sk && sk.type === '大絕') { var tg = (target && target.curHp > 0) ? target : mobsAlive()[0]; if (tg) combo(tg); }
+            if (sk && sk.type === '\u5927\u7d55') { var tg = (target && target.curHp > 0) ? target : mobsAlive()[0]; if (tg) combo(tg); }
           }
         } catch (e) {}
         return r;
@@ -983,7 +983,7 @@
         try {
           if (on2() && opt && opt.actor === P() && opt.origin === 'class' && amount > 0) {
             var sk = W.LineageClassCore && W.LineageClassCore.skills && W.LineageClassCore.skills.get(String(opt.source || ''));
-            if (sk && sk.type === '大絕') { combo(target); if (colHas('c50')) arguments[1] = amount * 1.03; }
+            if (sk && sk.type === '\u5927\u7d55') { combo(target); if (colHas('c50')) arguments[1] = amount * 1.03; }
           }
         } catch (e) {}
         return o.apply(this, arguments);
@@ -1046,7 +1046,7 @@
       var offered = isOffered(pet);
       if (offered) { if (wildNow() && t % 10 === 0) supInnate(pet, t); }
       if (pet._p3OutAt == null || pet._p3OutField !== field()) { pet._p3OutAt = t; pet._p3OutField = field(); }
-      if (pet._downed) { if (num(pet._p3SelfRez) > 0 && t >= pet._p3SelfRez) { pet._p3SelfRez = 0; try { W._petReviveDone(pet, '自己復活'); } catch (e) {} } continue; }
+      if (pet._downed) { if (num(pet._p3SelfRez) > 0 && t >= pet._p3SelfRez) { pet._p3SelfRez = 0; try { W._petReviveDone(pet, '\u81ea\u5df1\u5fa9\u6d3b'); } catch (e) {} } continue; }
       if (t % 50 === 0) sync(pet);
       var v = VV(pet); if (!v || !v.skl || !wild) continue;
       
@@ -1076,16 +1076,16 @@
   
 
   var COL = {
-    c1: ['主人經驗 +5%', 1], c2: ['寵物經驗 +15%', 1], c3: ['金幣獲得 +5%', 1], c4: ['掉寶率 +3%', 1], c5: ['負重上限 +10%', 1],
-    c6: ['HP 自然恢復 +20', 1], c7: ['MP 自然恢復 +10', 1], c8: ['藥水回復量 +10%', 1], c9: ['最大 HP +3%', 1], c10: ['最大 MP +3%', 1],
-    c11: ['異常狀態抵抗 +5%', 1], c12: ['暈眩抵抗 +8%', 1], c13: ['石化、冰凍抵抗 +8%', 1], c14: ['魔防 +15', 1], c15: ['AC −5', 1],
-    c16: ['傷害減免 +5', 1], c17: ['迴避 +5', 1], c18: ['受到頭目的傷害 −3%', 1], c19: ['受到的魔法傷害 −3%', 1], c20: ['火水風地抗性各 +10', 1],
-    c21: ['對頭目傷害 +3%', 1], c22: ['對世界王傷害 +2%', 1], c23: ['火屬性傷害 +4%', 1], c24: ['水屬性傷害 +4%', 1], c25: ['風屬性傷害 +4%', 1],
-    c26: ['地屬性傷害 +4%', 1], c27: ['近距離傷害 +3%', 1], c28: ['遠距離傷害 +3%', 1], c29: ['魔法傷害 +3%', 1], c30: ['命中 +5', 1],
-    c31: ['寵物傷害 +5%', 1], c32: ['寵物最大 HP +10%', 1], c33: ['寵物技能冷卻 −5%', 1], c34: ['攻擊附加持續 +1 秒', 1], c35: ['撕咬持續 +1 秒', 1],
-    c36: ['寵物倒下後復活等待 −2 秒', 1], c37: ['親密度每天上限 +10', 1], c38: ['寵物喝藥水的回復量 +30%', 1], c39: ['召喚物傷害 +5%', 1], c40: ['傭兵傷害 +3%', 1],
-    c41: ['次元裂縫裡傷害 +3%', 1], c42: ['次元裂縫裡受到的傷害 −3%', 1], c43: ['夢域鏡裡傷害 +3%', 1], c44: ['夢域鏡裡受到的傷害 −3%', 1], c45: ['對王的魔法屏障傷害 +5%', 1],
-    c46: ['屬性相剋倍率 +5%', 1], c47: ['無視目標魔防 5%', 1], c48: ['無視目標傷害減免 5%', 1], c49: ['技能冷卻 −2%', 1], c50: ['大絕傷害 +3%', 1]
+    c1: ['\u4e3b\u4eba\u7d93\u9a57 +5%', 1], c2: ['\u5bf5\u7269\u7d93\u9a57 +15%', 1], c3: ['\u91d1\u5e63\u7372\u5f97 +5%', 1], c4: ['\u6389\u5bf6\u7387 +3%', 1], c5: ['\u8ca0\u91cd\u4e0a\u9650 +10%', 1],
+    c6: ['HP \u81ea\u7136\u6062\u5fa9 +20', 1], c7: ['MP \u81ea\u7136\u6062\u5fa9 +10', 1], c8: ['\u85e5\u6c34\u56de\u5fa9\u91cf +10%', 1], c9: ['\u6700\u5927 HP +3%', 1], c10: ['\u6700\u5927 MP +3%', 1],
+    c11: ['\u7570\u5e38\u72c0\u614b\u62b5\u6297 +5%', 1], c12: ['\u6688\u7729\u62b5\u6297 +8%', 1], c13: ['\u77f3\u5316\u3001\u51b0\u51cd\u62b5\u6297 +8%', 1], c14: ['\u9b54\u9632 +15', 1], c15: ['AC \u22125', 1],
+    c16: ['\u50b7\u5bb3\u6e1b\u514d +5', 1], c17: ['\u8ff4\u907f +5', 1], c18: ['\u53d7\u5230\u982d\u76ee\u7684\u50b7\u5bb3 \u22123%', 1], c19: ['\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3 \u22123%', 1], c20: ['\u706b\u6c34\u98a8\u5730\u6297\u6027\u5404 +10', 1],
+    c21: ['\u5c0d\u982d\u76ee\u50b7\u5bb3 +3%', 1], c22: ['\u5c0d\u4e16\u754c\u738b\u50b7\u5bb3 +2%', 1], c23: ['\u706b\u5c6c\u6027\u50b7\u5bb3 +4%', 1], c24: ['\u6c34\u5c6c\u6027\u50b7\u5bb3 +4%', 1], c25: ['\u98a8\u5c6c\u6027\u50b7\u5bb3 +4%', 1],
+    c26: ['\u5730\u5c6c\u6027\u50b7\u5bb3 +4%', 1], c27: ['\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +3%', 1], c28: ['\u9060\u8ddd\u96e2\u50b7\u5bb3 +3%', 1], c29: ['\u9b54\u6cd5\u50b7\u5bb3 +3%', 1], c30: ['\u547d\u4e2d +5', 1],
+    c31: ['\u5bf5\u7269\u50b7\u5bb3 +5%', 1], c32: ['\u5bf5\u7269\u6700\u5927 HP +10%', 1], c33: ['\u5bf5\u7269\u6280\u80fd\u51b7\u537b \u22125%', 1], c34: ['\u653b\u64ca\u9644\u52a0\u6301\u7e8c +1 \u79d2', 1], c35: ['\u6495\u54ac\u6301\u7e8c +1 \u79d2', 1],
+    c36: ['\u5bf5\u7269\u5012\u4e0b\u5f8c\u5fa9\u6d3b\u7b49\u5f85 \u22122 \u79d2', 1], c37: ['\u89aa\u5bc6\u5ea6\u6bcf\u5929\u4e0a\u9650 +10', 1], c38: ['\u5bf5\u7269\u559d\u85e5\u6c34\u7684\u56de\u5fa9\u91cf +30%', 1], c39: ['\u53ec\u559a\u7269\u50b7\u5bb3 +5%', 1], c40: ['\u50ad\u5175\u50b7\u5bb3 +3%', 1],
+    c41: ['\u6b21\u5143\u88c2\u7e2b\u88e1\u50b7\u5bb3 +3%', 1], c42: ['\u6b21\u5143\u88c2\u7e2b\u88e1\u53d7\u5230\u7684\u50b7\u5bb3 \u22123%', 1], c43: ['\u5922\u57df\u93e1\u88e1\u50b7\u5bb3 +3%', 1], c44: ['\u5922\u57df\u93e1\u88e1\u53d7\u5230\u7684\u50b7\u5bb3 \u22123%', 1], c45: ['\u5c0d\u738b\u7684\u9b54\u6cd5\u5c4f\u969c\u50b7\u5bb3 +5%', 1],
+    c46: ['\u5c6c\u6027\u76f8\u524b\u500d\u7387 +5%', 1], c47: ['\u7121\u8996\u76ee\u6a19\u9b54\u9632 5%', 1], c48: ['\u7121\u8996\u76ee\u6a19\u50b7\u5bb3\u6e1b\u514d 5%', 1], c49: ['\u6280\u80fd\u51b7\u537b \u22122%', 1], c50: ['\u5927\u7d55\u50b7\u5bb3 +3%', 1]
   };
   var COL_COST = [30, 60, 120], COL_REROLL = 10;
   var colOf = function (pet) { var v = VV(pet), c = v && v.col; return (c && Array.isArray(c.ab)) ? c : null; };
@@ -1105,24 +1105,24 @@
     return pick(Object.keys(COL).filter(function (k) { return COL[k][1] && !own[k]; }));
   };
   var colUp = function (uid) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
     var v = v3(pet, true), c = v.col || (v.col = { st: 0, ab: [] }), st = Math.max(0, Math.min(3, Math.floor(num(c.st))));
-    if (st >= 3) return '項圈已經是三階';
+    if (st >= 3) return '\u9805\u5708\u5df2\u7d93\u662f\u4e09\u968e';
     var cost = COL_COST[st];
-    if (A.haveN(ITEM.soul) < cost || !A.take(ITEM.soul, cost)) return '寵物魂晶不夠（需要 ' + cost + ' 顆）';
+    if (A.haveN(ITEM.soul) < cost || !A.take(ITEM.soul, cost)) return '\u5bf5\u7269\u9b42\u6676\u4e0d\u5920\uff08\u9700\u8981 ' + cost + ' \u9846\uff09';
     c.ab[st] = rollCol(c); c.st = st + 1; commit(pet); colAgg.t = -1; try { calcStats(); } catch (e) {}
-    say('<span class="text-emerald-300 font-bold">' + pet.form + ' 的項圈升到 ' + (st + 1) + ' 階：' + COL[c.ab[st]][0] + '。</span>');
+    say('<span class="text-emerald-300 font-bold">' + pet.form + ' \u7684\u9805\u5708\u5347\u5230 ' + (st + 1) + ' \u968e\uff1a' + COL[c.ab[st]][0] + '\u3002</span>');
     return '';
   };
   var colReroll = function (uid, idx) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
     var c = pet.v3 && pet.v3.col; idx = Math.floor(num(idx));
-    if (!c || !c.ab || !c.ab[idx]) return '這一格還沒開';
-    if (A.haveN(ITEM.soul) < COL_REROLL || !A.take(ITEM.soul, COL_REROLL)) return '寵物魂晶不夠（需要 ' + COL_REROLL + ' 顆）';
+    if (!c || !c.ab || !c.ab[idx]) return '\u9019\u4e00\u683c\u9084\u6c92\u958b';
+    if (A.haveN(ITEM.soul) < COL_REROLL || !A.take(ITEM.soul, COL_REROLL)) return '\u5bf5\u7269\u9b42\u6676\u4e0d\u5920\uff08\u9700\u8981 ' + COL_REROLL + ' \u9846\uff09';
     var old = c.ab[idx]; c.ab[idx] = rollCol(c, old); commit(pet); colAgg.t = -1; try { calcStats(); } catch (e) {}
-    say('<span class="text-emerald-300">' + pet.form + ' 的項圈重抽：' + COL[old][0] + ' → ' + COL[c.ab[idx]][0] + '。</span>');
+    say('<span class="text-emerald-300">' + pet.form + ' \u7684\u9805\u5708\u91cd\u62bd\uff1a' + COL[old][0] + ' \u2192 ' + COL[c.ab[idx]][0] + '\u3002</span>');
     return '';
   };
   
@@ -1278,16 +1278,16 @@
     var cur = W.__afkCdrMult; if (typeof cur !== 'function' || cur.__afkPet3) return;
     var f = function (p, s) {
       var m = cur.apply(this, arguments);
-      try { if (on2() && p === P() && !(s && s.type === '大絕') && colHas('c49')) m = Math.max(0.001, m * 0.98); } catch (e) {}
+      try { if (on2() && p === P() && !(s && s.type === '\u5927\u7d55') && colHas('c49')) m = Math.max(0.001, m * 0.98); } catch (e) {}
       return m;
     };
     f.__afkPet3 = 1; W.__afkCdrMult = f;
   };
   var colRow = function (pet, otherOut) {
     var v = pet.v3 || {}, c = v.col || { st: 0, ab: [] }, st = Math.max(0, Math.min(3, Math.floor(num(c.st)))), u = "'" + pet.uid + "'", souls = A.haveN(ITEM.soul);
-    var ab = (c.ab || []).map(function (x, k) { return (x && COL[x]) ? COL[x][0] + ((!otherOut && souls >= COL_REROLL) ? btn('換', "'colReroll'," + u + ',' + k, '#6ee7b7', '用 ' + COL_REROLL + ' 顆寵物魂晶重抽') : '') : ''; }).filter(Boolean);
-    var h = '<br><span class="text-xs text-emerald-300" title="固定：寵物經驗 +30%、主人經驗 +15%；攻擊附加層數上限 +1；頑強抵抗 +2%">項圈 ' + st + ' 階' + (ab.length ? '：' + ab.join('、') : '') + '</span>';
-    if (!otherOut && st < 3) h += btn('項圈升階（魂晶 ' + COL_COST[st] + '）', "'colUp'," + u, '#6ee7b7', '多一個隨機能力');
+    var ab = (c.ab || []).map(function (x, k) { return (x && COL[x]) ? COL[x][0] + ((!otherOut && souls >= COL_REROLL) ? btn('\u63db', "'colReroll'," + u + ',' + k, '#6ee7b7', '\u7528 ' + COL_REROLL + ' \u9846\u5bf5\u7269\u9b42\u6676\u91cd\u62bd') : '') : ''; }).filter(Boolean);
+    var h = '<br><span class="text-xs text-emerald-300" title="\u56fa\u5b9a\uff1a\u5bf5\u7269\u7d93\u9a57 +30%\u3001\u4e3b\u4eba\u7d93\u9a57 +15%\uff1b\u653b\u64ca\u9644\u52a0\u5c64\u6578\u4e0a\u9650 +1\uff1b\u9811\u5f37\u62b5\u6297 +2%">\u9805\u5708 ' + st + ' \u968e' + (ab.length ? '\uff1a' + ab.join('\u3001') : '') + '</span>';
+    if (!otherOut && st < 3) h += btn('\u9805\u5708\u5347\u968e\uff08\u9b42\u6676 ' + COL_COST[st] + '\uff09', "'colUp'," + u, '#6ee7b7', '\u591a\u4e00\u500b\u96a8\u6a5f\u80fd\u529b');
     return h;
   };
 
@@ -1296,7 +1296,7 @@
   var BR_GLOW = { spec: '#c084fc', phys: '#f87171', mag: '#60a5fa', sup: '#4ade80', tank: '#fbbf24' };
   var lookOf = function (pet) {
     var v = VV(pet); if (!v) return { k: '', tf: '', fl: '' };
-    var art = (pet.formGfx && /＠/.test(pet.formGfx)) ? 1 : 0;   
+    var art = (pet.formGfx && /\uff20/.test(pet.formGfx)) ? 1 : 0;   
     var st = A.starOf(pet), br = art ? '' : brOf(pet), reb = (!art && v.reb) ? 1 : 0, k = st + '|' + br + '|' + reb + '|' + art;
     var fl = [];
     if (reb) fl.push('hue-rotate(35deg) saturate(1.35) brightness(1.12)');
@@ -1329,76 +1329,76 @@
   var commit = function (pet) { touch(pet); cacheBust(); try { if (typeof petRosterSave === 'function') petRosterSave(); saveGame(); } catch (e) {} };
   var FRUITS = ['item_evo_fruit', 'item_victory_fruit'];
   var awaken = function (uid) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
-    if (!canAwaken(pet)) return '這隻寵物不需要覺醒';
-    if (num(pet.lv) < 30) return '寵物等級 30 以上才能覺醒';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
+    if (!canAwaken(pet)) return '\u9019\u96bb\u5bf5\u7269\u4e0d\u9700\u8981\u89ba\u9192';
+    if (num(pet.lv) < 30) return '\u5bf5\u7269\u7b49\u7d1a 30 \u4ee5\u4e0a\u624d\u80fd\u89ba\u9192';
     var f = FRUITS.filter(function (id) { return A.haveN(id) > 0; })[0];
-    if (!f || !A.take(f, 1)) return '需要進化果實或勝利果實';
+    if (!f || !A.take(f, 1)) return '\u9700\u8981\u9032\u5316\u679c\u5be6\u6216\u52dd\u5229\u679c\u5be6';
     v3(pet, true).awake = 1; sync(pet); commit(pet);
-    say('<span class="text-amber-300 font-bold">' + pet.form + ' 覺醒了，得到一個能力和一個技能。</span>');
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' \u89ba\u9192\u4e86\uff0c\u5f97\u5230\u4e00\u500b\u80fd\u529b\u548c\u4e00\u500b\u6280\u80fd\u3002</span>');
     return '';
   };
   var branch = function (uid, br) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
-    if (!BR[br]) return '沒有這種分支';
-    if (brOf(pet)) return '已經選過分支';
-    if (!evolved(pet)) return '要先進化（沒有進化型的要先覺醒）';
-    if (num(pet.lv) < 60) return '寵物等級 60 以上才能選分支';
-    if (!A.take(ITEM.branch, 1)) return '需要分支之證';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
+    if (!BR[br]) return '\u6c92\u6709\u9019\u7a2e\u5206\u652f';
+    if (brOf(pet)) return '\u5df2\u7d93\u9078\u904e\u5206\u652f';
+    if (!evolved(pet)) return '\u8981\u5148\u9032\u5316\uff08\u6c92\u6709\u9032\u5316\u578b\u7684\u8981\u5148\u89ba\u9192\uff09';
+    if (num(pet.lv) < 60) return '\u5bf5\u7269\u7b49\u7d1a 60 \u4ee5\u4e0a\u624d\u80fd\u9078\u5206\u652f';
+    if (!A.take(ITEM.branch, 1)) return '\u9700\u8981\u5206\u652f\u4e4b\u8b49';
     v3(pet, true).br = br; sync(pet); commit(pet);
-    say('<span class="text-amber-300 font-bold">' + pet.form + ' 走上「' + BR[br] + '」分支：' + BR_DESC[br] + '。</span>');
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' \u8d70\u4e0a\u300c' + BR[br] + '\u300d\u5206\u652f\uff1a' + BR_DESC[br] + '\u3002</span>');
     return '';
   };
   var REBRANCH = 100000;
   var blood = function () { try { return W.__afkBloodAcct ? num(W.__afkBloodAcct.get()) : 0; } catch (e) { return 0; } };
   var rebranch = function (uid, br) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
-    if (!BR[br]) return '沒有這種分支';
-    var cur = brOf(pet); if (!cur) return '還沒選過分支'; if (cur === br) return '已經是這個分支';
-    if (blood() < REBRANCH || !W.__afkBloodAcct) return '血龍鑽不夠（需要 ' + REBRANCH.toLocaleString() + ' 顆）';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
+    if (!BR[br]) return '\u6c92\u6709\u9019\u7a2e\u5206\u652f';
+    var cur = brOf(pet); if (!cur) return '\u9084\u6c92\u9078\u904e\u5206\u652f'; if (cur === br) return '\u5df2\u7d93\u662f\u9019\u500b\u5206\u652f';
+    if (blood() < REBRANCH || !W.__afkBloodAcct) return '\u8840\u9f8d\u947d\u4e0d\u5920\uff08\u9700\u8981 ' + REBRANCH.toLocaleString() + ' \u9846\uff09';
     W.__afkBloodAcct.adjust(-REBRANCH);
     var v = v3(pet, true); v.br = br; if (br !== 'sup' && v.offer && !(A.info(pet) && A.info(pet).type === 'sup')) delete v.offer;
     commit(pet);
-    say('<span class="text-amber-300 font-bold">' + pet.form + ' 改走「' + BR[br] + '」分支（花費血龍鑽 ' + REBRANCH.toLocaleString() + '）。</span>');
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' \u6539\u8d70\u300c' + BR[br] + '\u300d\u5206\u652f\uff08\u82b1\u8cbb\u8840\u9f8d\u947d ' + REBRANCH.toLocaleString() + '\uff09\u3002</span>');
     return '';
   };
   var rebirth = function (uid) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
-    if (pet.v3 && pet.v3.reb) return '已經轉生過';
-    if (!evolved(pet)) return '要先進化（沒有進化型的要先覺醒）';
-    if (num(pet.lv) < 100) return '寵物等級 100 才能轉生';
-    if (!A.take(ITEM.rebirth, 1)) return '需要轉生符石';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
+    if (pet.v3 && pet.v3.reb) return '\u5df2\u7d93\u8f49\u751f\u904e';
+    if (!evolved(pet)) return '\u8981\u5148\u9032\u5316\uff08\u6c92\u6709\u9032\u5316\u578b\u7684\u8981\u5148\u89ba\u9192\uff09';
+    if (num(pet.lv) < 100) return '\u5bf5\u7269\u7b49\u7d1a 100 \u624d\u80fd\u8f49\u751f';
+    if (!A.take(ITEM.rebirth, 1)) return '\u9700\u8981\u8f49\u751f\u7b26\u77f3';
     pet.lv = 1; pet.exp = 0;
     pet.mhp = Math.max(1, Math.floor(num(pet.mhp) * 0.5)); pet.mmp = Math.max(0, Math.floor(num(pet.mmp) * 0.5));
     pet.hp = pet.mhp; pet.mp = pet.mmp;
     v3(pet, true).reb = 1; sync(pet); commit(pet);
-    say('<span class="text-violet-300 font-bold">' + pet.form + ' 轉生了：等級回到 1，多一個能力和一個技能。</span>');
+    say('<span class="text-violet-300 font-bold">' + pet.form + ' \u8f49\u751f\u4e86\uff1a\u7b49\u7d1a\u56de\u5230 1\uff0c\u591a\u4e00\u500b\u80fd\u529b\u548c\u4e00\u500b\u6280\u80fd\u3002</span>');
     return '';
   };
   var reroll = function (uid, kind, idx) {
-    if (!on2()) return '還沒開放';
-    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = find(uid); if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
     var v = pet.v3, arr = v && (kind === 'a' ? v.abil : v.skl); idx = Math.floor(num(idx));
-    if (!arr || !arr[idx]) return '這一格還沒開';
-    if (!A.take(ITEM.rebirth, 1)) return '需要轉生符石';
+    if (!arr || !arr[idx]) return '\u9019\u4e00\u683c\u9084\u6c92\u958b';
+    if (!A.take(ITEM.rebirth, 1)) return '\u9700\u8981\u8f49\u751f\u7b26\u77f3';
     var old = arr[idx]; arr[idx] = kind === 'a' ? rollAbil(v, old) : rollSkill(v, old);
     if (pet._p3cd) pet._p3cd = {};
     commit(pet);
-    say('<span class="text-violet-300">' + pet.form + ' 重抽：' + nameOf(kind, old) + ' → ' + nameOf(kind, arr[idx]) + '。</span>');
+    say('<span class="text-violet-300">' + pet.form + ' \u91cd\u62bd\uff1a' + nameOf(kind, old) + ' \u2192 ' + nameOf(kind, arr[idx]) + '\u3002</span>');
     return '';
   };
   var nameOf = function (kind, x) {
     if (!x) return '';
-    if (kind === 'a') { var id = aid(x), e = String(x).split(':')[1]; return id === 'a11' ? '普攻追加 20% ' + (ELE_N[e] || '') + '屬性傷害' : id === 'a23' ? '魅力需求 −' + (Number(e) > 0 ? Number(e) : 15) + '（出戰寵物合計 60 可多帶一隻）' : (ABIL[id] || id); }
+    if (kind === 'a') { var id = aid(x), e = String(x).split(':')[1]; return id === 'a11' ? '\u666e\u653b\u8ffd\u52a0 20% ' + (ELE_N[e] || '') + '\u5c6c\u6027\u50b7\u5bb3' : id === 'a23' ? '\u9b45\u529b\u9700\u6c42 \u2212' + (Number(e) > 0 ? Number(e) : 15) + '\uff08\u51fa\u6230\u5bf5\u7269\u5408\u8a08 60 \u53ef\u591a\u5e36\u4e00\u96bb\uff09' : (ABIL[id] || id); }
     return SK[x] ? SK[x][0] : x;
   };
   var act = function (fn, a, b, c) {
-    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, colUp: colUp, colReroll: colReroll })[fn](a, b, c); } catch (e) { w = '沒有成功'; }
-    if (w) say('<span class="text-red-400">' + w + '。</span>');
+    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, colUp: colUp, colReroll: colReroll })[fn](a, b, c); } catch (e) { w = '\u6c92\u6709\u6210\u529f'; }
+    if (w) say('<span class="text-red-400">' + w + '\u3002</span>');
     try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
   };
   var btn = function (label, call, color, title) { return ' <span role="button" tabindex="0" onclick="window.__afkPet3b.act(' + call + ')" class="afkp3-btn" style="border-color:' + color + ';color:' + color + '"' + (title ? ' title="' + title + '"' : '') + '>' + label + '</span>'; };
@@ -1406,20 +1406,20 @@
     sync(pet);
     var v = pet.v3 || {}, h = '', u = "'" + pet.uid + "'", lv = num(pet.lv), stones = A.haveN(ITEM.rebirth), i;
     var br = BR[v.br] ? v.br : '';
-    if (br) h += '<span class="text-xs" style="color:#fbbf24">　' + BR[br] + '分支' + (v.offer ? '・已獻入' : '') + '</span>';
+    if (br) h += '<span class="text-xs" style="color:#fbbf24">\u3000' + BR[br] + '\u5206\u652f' + (v.offer ? '\u30fb\u5df2\u737b\u5165' : '') + '</span>';
     if (AURA_FORM[pet.form]) h += '<br><span class="text-xs" style="color:#86efac">' + AURA_N[AURA_FORM[pet.form]] + '</span>';
-    var ab = (v.abil || []).map(function (x, k) { return x ? nameOf('a', x) + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'a'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
-    var sk = (v.skl || []).map(function (x, k) { return x ? '<span title="' + (SK[x] ? SK[x][2] + (SK[x][1] ? '（冷卻 ' + SK[x][1] + ' 秒）' : '') : '') + '">' + nameOf('s', x) + '</span>' + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'s'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
-    if (ab.length) h += '<br><span class="text-xs text-sky-300">能力：' + ab.join('、') + '</span>';
-    if (sk.length) h += '<br><span class="text-xs text-pink-300">技能：' + sk.join('、') + '</span>';
+    var ab = (v.abil || []).map(function (x, k) { return x ? nameOf('a', x) + ((!otherOut && stones > 0) ? btn('\u63db', "'reroll'," + u + ",'a'," + k, '#a78bfa', '\u7528 1 \u9846\u8f49\u751f\u7b26\u77f3\u91cd\u62bd') : '') : ''; }).filter(Boolean);
+    var sk = (v.skl || []).map(function (x, k) { return x ? '<span title="' + (SK[x] ? SK[x][2] + (SK[x][1] ? '\uff08\u51b7\u537b ' + SK[x][1] + ' \u79d2\uff09' : '') : '') + '">' + nameOf('s', x) + '</span>' + ((!otherOut && stones > 0) ? btn('\u63db', "'reroll'," + u + ",'s'," + k, '#a78bfa', '\u7528 1 \u9846\u8f49\u751f\u7b26\u77f3\u91cd\u62bd') : '') : ''; }).filter(Boolean);
+    if (ab.length) h += '<br><span class="text-xs text-sky-300">\u80fd\u529b\uff1a' + ab.join('\u3001') + '</span>';
+    if (sk.length) h += '<br><span class="text-xs text-pink-300">\u6280\u80fd\uff1a' + sk.join('\u3001') + '</span>';
     if (otherOut) return h + colRow(pet, true);
     var b = '';
-    if (canAwaken(pet) && lv >= 30) b += btn('覺醒', "'awaken'," + u, '#fbbf24', '用 1 顆進化果實或勝利果實，得到一個能力和一個技能');
-    if (!br && evolved(pet) && lv >= 60 && A.haveN(ITEM.branch) > 0) for (i in BR) b += btn(BR[i], "'branch'," + u + ",'" + i + "'", '#fbbf24', '分支：' + BR_DESC[i]);
-    if (!v.reb && evolved(pet) && lv >= 100 && stones > 0) b += btn('轉生', "'rebirth'," + u, '#c4b5fd', '等級回到 1，多一個能力和一個技能');
-    if (br && blood() >= REBRANCH) for (i in BR) if (i !== br) b += btn('改' + BR[i], "'rebranch'," + u + ",'" + i + "'", '#f87171', '重選分支：血龍鑽 ' + REBRANCH.toLocaleString() + ' 顆。' + BR_DESC[i]);
-    if (v.offer) b += btn('取回', "'offer'," + u, '#fbbf24', '從召喚儀式取回');
-    else if (canOffer(pet) && clothOn() && !pet.outOwner) b += btn('獻入魔術布', "'offer'," + u, '#fbbf24', '不上場、不佔出戰格，治療與輔助照常生效（最多 ' + OFFER_MAX + ' 隻）');
+    if (canAwaken(pet) && lv >= 30) b += btn('\u89ba\u9192', "'awaken'," + u, '#fbbf24', '\u7528 1 \u9846\u9032\u5316\u679c\u5be6\u6216\u52dd\u5229\u679c\u5be6\uff0c\u5f97\u5230\u4e00\u500b\u80fd\u529b\u548c\u4e00\u500b\u6280\u80fd');
+    if (!br && evolved(pet) && lv >= 60 && A.haveN(ITEM.branch) > 0) for (i in BR) b += btn(BR[i], "'branch'," + u + ",'" + i + "'", '#fbbf24', '\u5206\u652f\uff1a' + BR_DESC[i]);
+    if (!v.reb && evolved(pet) && lv >= 100 && stones > 0) b += btn('\u8f49\u751f', "'rebirth'," + u, '#c4b5fd', '\u7b49\u7d1a\u56de\u5230 1\uff0c\u591a\u4e00\u500b\u80fd\u529b\u548c\u4e00\u500b\u6280\u80fd');
+    if (br && blood() >= REBRANCH) for (i in BR) if (i !== br) b += btn('\u6539' + BR[i], "'rebranch'," + u + ",'" + i + "'", '#f87171', '\u91cd\u9078\u5206\u652f\uff1a\u8840\u9f8d\u947d ' + REBRANCH.toLocaleString() + ' \u9846\u3002' + BR_DESC[i]);
+    if (v.offer) b += btn('\u53d6\u56de', "'offer'," + u, '#fbbf24', '\u5f9e\u53ec\u559a\u5100\u5f0f\u53d6\u56de');
+    else if (canOffer(pet) && clothOn() && !pet.outOwner) b += btn('\u737b\u5165\u9b54\u8853\u5e03', "'offer'," + u, '#fbbf24', '\u4e0d\u4e0a\u5834\u3001\u4e0d\u4f54\u51fa\u6230\u683c\uff0c\u6cbb\u7642\u8207\u8f14\u52a9\u7167\u5e38\u751f\u6548\uff08\u6700\u591a ' + OFFER_MAX + ' \u96bb\uff09');
     if (b) h += '<br>' + b;
     h += colRow(pet, otherOut);
     return h;
@@ -1431,7 +1431,7 @@
 }catch(e){try{console.error("[pack] afk-pet3b.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
 ;try{ 
  
-(function(){var F={"地裂龍＠特殊":[92,88],"地裂龍＠物理":[92,88],"地裂龍＠魔法":[92,88],"地裂龍＠補助":[92,88],"地裂龍＠坦型":[92,88],"地裂龍＠轉生":[92,88],"水淵龍＠特殊":[92,88],"水淵龍＠物理":[92,88],"水淵龍＠魔法":[92,88],"水淵龍＠補助":[92,88],"水淵龍＠坦型":[92,88],"水淵龍＠轉生":[92,88],"風嘯龍＠特殊":[92,88],"風嘯龍＠物理":[92,88],"風嘯龍＠魔法":[92,88],"風嘯龍＠補助":[92,88],"風嘯龍＠坦型":[92,88],"風嘯龍＠轉生":[92,88],"炎獄龍＠特殊":[92,88],"炎獄龍＠物理":[92,88],"炎獄龍＠魔法":[92,88],"炎獄龍＠補助":[92,88],"炎獄龍＠坦型":[92,88],"炎獄龍＠轉生":[92,88],"巨蟻衛士＠特殊":[109,98],"巨蟻衛士＠物理":[109,98],"巨蟻衛士＠魔法":[109,98],"巨蟻衛士＠補助":[109,98],"巨蟻衛士＠坦型":[109,98],"巨蟻衛士＠轉生":[109,98],"冥府貓＠特殊":[92,82],"冥府貓＠物理":[92,82],"冥府貓＠魔法":[92,82],"冥府貓＠補助":[92,82],"冥府貓＠坦型":[92,82],"冥府貓＠轉生":[92,82],"玄甲海龜＠特殊":[109,98],"玄甲海龜＠物理":[109,98],"玄甲海龜＠魔法":[109,98],"玄甲海龜＠補助":[109,98],"玄甲海龜＠坦型":[109,98],"玄甲海龜＠轉生":[109,98],"詠唱妖精＠特殊":[96,108],"詠唱妖精＠物理":[96,108],"詠唱妖精＠魔法":[96,108],"詠唱妖精＠補助":[96,108],"詠唱妖精＠坦型":[96,108],"詠唱妖精＠轉生":[96,108],"時砂鼠＠特殊":[77,68],"時砂鼠＠物理":[77,68],"時砂鼠＠魔法":[77,68],"時砂鼠＠補助":[77,68],"時砂鼠＠坦型":[77,68],"時砂鼠＠轉生":[77,68],"次元狐＠特殊":[92,82],"次元狐＠物理":[92,82],"次元狐＠魔法":[92,82],"次元狐＠補助":[92,82],"次元狐＠坦型":[92,82],"次元狐＠轉生":[92,82],"巨人少年＠特殊":[96,108],"巨人少年＠物理":[96,108],"巨人少年＠魔法":[96,108],"巨人少年＠補助":[96,108],"巨人少年＠坦型":[96,108],"巨人少年＠轉生":[96,108],"蒼穹之鷹＠特殊":[95,100],"蒼穹之鷹＠物理":[95,100],"蒼穹之鷹＠魔法":[95,100],"蒼穹之鷹＠補助":[95,100],"蒼穹之鷹＠坦型":[95,100],"蒼穹之鷹＠轉生":[95,100],"王者史萊姆＠特殊":[78,77],"王者史萊姆＠物理":[78,77],"王者史萊姆＠魔法":[78,77],"王者史萊姆＠補助":[78,77],"王者史萊姆＠坦型":[78,77],"王者史萊姆＠轉生":[78,77],"毒沼蟾蜍＠特殊":[76,70],"毒沼蟾蜍＠物理":[76,70],"毒沼蟾蜍＠魔法":[76,70],"毒沼蟾蜍＠補助":[76,70],"毒沼蟾蜍＠坦型":[76,70],"毒沼蟾蜍＠轉生":[76,70],"影豹＠特殊":[92,82],"影豹＠物理":[92,82],"影豹＠魔法":[92,82],"影豹＠補助":[92,82],"影豹＠坦型":[92,82],"影豹＠轉生":[92,82],"格利芬＠特殊":[98,96],"格利芬＠物理":[98,96],"格利芬＠魔法":[98,96],"格利芬＠補助":[98,96],"格利芬＠坦型":[98,96],"格利芬＠轉生":[98,96],"風暴哈維＠特殊":[98,96],"風暴哈維＠物理":[98,96],"風暴哈維＠魔法":[98,96],"風暴哈維＠補助":[98,96],"風暴哈維＠坦型":[98,96],"風暴哈維＠轉生":[98,96],"雪原巨怪＠特殊":[96,108],"雪原巨怪＠物理":[96,108],"雪原巨怪＠魔法":[96,108],"雪原巨怪＠補助":[96,108],"雪原巨怪＠坦型":[96,108],"雪原巨怪＠轉生":[96,108],"歐吉勇士＠特殊":[96,108],"歐吉勇士＠物理":[96,108],"歐吉勇士＠魔法":[96,108],"歐吉勇士＠補助":[96,108],"歐吉勇士＠坦型":[96,108],"歐吉勇士＠轉生":[96,108],"蜥蜴人戰士＠特殊":[96,108],"蜥蜴人戰士＠物理":[96,108],"蜥蜴人戰士＠魔法":[96,108],"蜥蜴人戰士＠補助":[96,108],"蜥蜴人戰士＠坦型":[96,108],"蜥蜴人戰士＠轉生":[96,108],"劇毒蛛后＠特殊":[109,98],"劇毒蛛后＠物理":[109,98],"劇毒蛛后＠魔法":[109,98],"劇毒蛛后＠補助":[109,98],"劇毒蛛后＠坦型":[109,98],"劇毒蛛后＠轉生":[109,98],"獨角獸＠特殊":[92,82],"獨角獸＠物理":[92,82],"獨角獸＠魔法":[92,82],"獨角獸＠補助":[92,82],"獨角獸＠坦型":[92,82],"獨角獸＠轉生":[92,82],"巴風特之子＠特殊":[96,108],"巴風特之子＠物理":[96,108],"巴風特之子＠魔法":[96,108],"巴風特之子＠補助":[96,108],"巴風特之子＠坦型":[96,108],"巴風特之子＠轉生":[96,108],"死亡騎士侍從＠特殊":[96,108],"死亡騎士侍從＠物理":[96,108],"死亡騎士侍從＠魔法":[96,108],"死亡騎士侍從＠補助":[96,108],"死亡騎士侍從＠坦型":[96,108],"死亡騎士侍從＠轉生":[96,108],"星燼鳥＠特殊":[95,100],"星燼鳥＠物理":[95,100],"星燼鳥＠魔法":[95,100],"星燼鳥＠補助":[95,100],"星燼鳥＠坦型":[95,100],"星燼鳥＠轉生":[95,100],"永夜雪靈＠特殊":[96,108],"永夜雪靈＠物理":[96,108],"永夜雪靈＠魔法":[96,108],"永夜雪靈＠補助":[96,108],"永夜雪靈＠坦型":[96,108],"永夜雪靈＠轉生":[96,108],"伊弗利特＠特殊":[96,108],"伊弗利特＠物理":[96,108],"伊弗利特＠魔法":[96,108],"伊弗利特＠補助":[96,108],"伊弗利特＠坦型":[96,108],"伊弗利特＠轉生":[96,108],"卡司特巨鱷＠特殊":[109,98],"卡司特巨鱷＠物理":[109,98],"卡司特巨鱷＠魔法":[109,98],"卡司特巨鱷＠補助":[109,98],"卡司特巨鱷＠坦型":[109,98],"卡司特巨鱷＠轉生":[109,98],"夢艷鳳蝶＠特殊":[95,100],"夢艷鳳蝶＠物理":[95,100],"夢艷鳳蝶＠魔法":[95,100],"夢艷鳳蝶＠補助":[95,100],"夢艷鳳蝶＠坦型":[95,100],"夢艷鳳蝶＠轉生":[95,100],"黃道聖獸＠特殊":[92,82],"黃道聖獸＠物理":[92,82],"黃道聖獸＠魔法":[92,82],"黃道聖獸＠補助":[92,82],"黃道聖獸＠坦型":[92,82],"黃道聖獸＠轉生":[92,82],"黃金龍＠特殊":[78,100],"黃金龍＠物理":[78,100],"黃金龍＠魔法":[78,100],"黃金龍＠補助":[78,100],"黃金龍＠坦型":[78,100],"黃金龍＠轉生":[78,100],"炎金龍＠特殊":[78,97],"炎金龍＠物理":[78,97],"炎金龍＠魔法":[78,97],"炎金龍＠補助":[78,97],"炎金龍＠坦型":[78,97],"炎金龍＠轉生":[78,97],"水金龍＠特殊":[78,97],"水金龍＠物理":[78,97],"水金龍＠魔法":[78,97],"水金龍＠補助":[78,97],"水金龍＠坦型":[78,97],"水金龍＠轉生":[78,97],"風金龍＠特殊":[78,97],"風金龍＠物理":[78,97],"風金龍＠魔法":[78,97],"風金龍＠補助":[78,97],"風金龍＠坦型":[78,97],"風金龍＠轉生":[78,97],"地金龍＠特殊":[78,97],"地金龍＠物理":[78,97],"地金龍＠魔法":[78,97],"地金龍＠補助":[78,97],"地金龍＠坦型":[78,97],"地金龍＠轉生":[78,97],"厄運蜥蜴＠特殊":[132,97],"厄運蜥蜴＠物理":[132,97],"厄運蜥蜴＠魔法":[132,97],"厄運蜥蜴＠補助":[132,97],"厄運蜥蜴＠坦型":[132,97],"厄運蜥蜴＠轉生":[132,97],"災厄蜥蜴＠特殊":[132,97],"災厄蜥蜴＠物理":[132,97],"災厄蜥蜴＠魔法":[132,97],"災厄蜥蜴＠補助":[132,97],"災厄蜥蜴＠坦型":[132,97],"災厄蜥蜴＠轉生":[132,97],"破滅蜥蜴＠特殊":[132,97],"破滅蜥蜴＠物理":[132,97],"破滅蜥蜴＠魔法":[132,97],"破滅蜥蜴＠補助":[132,97],"破滅蜥蜴＠坦型":[132,97],"破滅蜥蜴＠轉生":[132,97],"詛咒蜥蜴＠特殊":[132,97],"詛咒蜥蜴＠物理":[132,97],"詛咒蜥蜴＠魔法":[132,97],"詛咒蜥蜴＠補助":[132,97],"詛咒蜥蜴＠坦型":[132,97],"詛咒蜥蜴＠轉生":[132,97],"裂縫龍王幼體＠特殊":[86,98],"裂縫龍王幼體＠物理":[86,98],"裂縫龍王幼體＠魔法":[86,98],"裂縫龍王幼體＠補助":[86,98],"裂縫龍王幼體＠坦型":[86,98],"裂縫龍王幼體＠轉生":[86,98],"高等牧羊犬＠特殊":[76,80],"高等牧羊犬＠物理":[76,80],"高等牧羊犬＠魔法":[76,80],"高等牧羊犬＠補助":[76,80],"高等牧羊犬＠坦型":[76,80],"高等牧羊犬＠轉生":[76,80],"高等貓＠特殊":[61,58],"高等貓＠物理":[61,58],"高等貓＠魔法":[61,58],"高等貓＠補助":[61,58],"高等貓＠坦型":[61,58],"高等貓＠轉生":[61,58],"高等熊＠特殊":[79,89],"高等熊＠物理":[79,89],"高等熊＠魔法":[79,89],"高等熊＠補助":[79,89],"高等熊＠坦型":[79,89],"高等熊＠轉生":[79,89],"高等杜賓狗＠特殊":[75,82],"高等杜賓狗＠物理":[75,82],"高等杜賓狗＠魔法":[75,82],"高等杜賓狗＠補助":[75,82],"高等杜賓狗＠坦型":[75,82],"高等杜賓狗＠轉生":[75,82],"高等狼＠特殊":[121,80],"高等狼＠物理":[121,80],"高等狼＠魔法":[121,80],"高等狼＠補助":[121,80],"高等狼＠坦型":[121,80],"高等狼＠轉生":[121,80],"高等浣熊＠特殊":[58,78],"高等浣熊＠物理":[58,78],"高等浣熊＠魔法":[58,78],"高等浣熊＠補助":[58,78],"高等浣熊＠坦型":[58,78],"高等浣熊＠轉生":[58,78],"高等小獵犬＠特殊":[71,78],"高等小獵犬＠物理":[71,78],"高等小獵犬＠魔法":[71,78],"高等小獵犬＠補助":[71,78],"高等小獵犬＠坦型":[71,78],"高等小獵犬＠轉生":[71,78],"高等聖伯納犬＠特殊":[75,76],"高等聖伯納犬＠物理":[75,76],"高等聖伯納犬＠魔法":[75,76],"高等聖伯納犬＠補助":[75,76],"高等聖伯納犬＠坦型":[75,76],"高等聖伯納犬＠轉生":[75,76],"高等狐狸＠特殊":[73,89],"高等狐狸＠物理":[73,89],"高等狐狸＠魔法":[73,89],"高等狐狸＠補助":[73,89],"高等狐狸＠坦型":[73,89],"高等狐狸＠轉生":[73,89],"高等暴走兔＠特殊":[71,73],"高等暴走兔＠物理":[71,73],"高等暴走兔＠魔法":[71,73],"高等暴走兔＠補助":[71,73],"高等暴走兔＠坦型":[71,73],"高等暴走兔＠轉生":[71,73],"高等哈士奇＠特殊":[124,77],"高等哈士奇＠物理":[124,77],"高等哈士奇＠魔法":[124,77],"高等哈士奇＠補助":[124,77],"高等哈士奇＠坦型":[124,77],"高等哈士奇＠轉生":[124,77],"高等柯利＠特殊":[71,68],"高等柯利＠物理":[71,68],"高等柯利＠魔法":[71,68],"高等柯利＠補助":[71,68],"高等柯利＠坦型":[71,68],"高等柯利＠轉生":[71,68],"真‧虎男＠特殊":[92,124],"真‧虎男＠物理":[92,124],"真‧虎男＠魔法":[92,124],"真‧虎男＠補助":[92,124],"真‧虎男＠坦型":[92,124],"真‧虎男＠轉生":[92,124],"高麗犬＠特殊":[72,73],"高麗犬＠物理":[72,73],"高麗犬＠魔法":[72,73],"高麗犬＠補助":[72,73],"高麗犬＠坦型":[72,73],"高麗犬＠轉生":[72,73],"高等袋鼠＠特殊":[117,82],"高等袋鼠＠物理":[117,82],"高等袋鼠＠魔法":[117,82],"高等袋鼠＠補助":[117,82],"高等袋鼠＠坦型":[117,82],"高等袋鼠＠轉生":[117,82],"高等熊貓＠特殊":[94,88],"高等熊貓＠物理":[94,88],"高等熊貓＠魔法":[94,88],"高等熊貓＠補助":[94,88],"高等熊貓＠坦型":[94,88],"高等熊貓＠轉生":[94,88],"超級猴子＠特殊":[96,71],"超級猴子＠物理":[96,71],"超級猴子＠魔法":[96,71],"超級猴子＠補助":[96,71],"超級猴子＠坦型":[96,71],"超級猴子＠轉生":[96,71],"高等頑皮龍＠特殊":[72,70],"高等頑皮龍＠物理":[72,70],"高等頑皮龍＠魔法":[72,70],"高等頑皮龍＠補助":[72,70],"高等頑皮龍＠坦型":[72,70],"高等頑皮龍＠轉生":[72,70],"高等淘氣龍＠特殊":[72,81],"高等淘氣龍＠物理":[72,81],"高等淘氣龍＠魔法":[72,81],"高等淘氣龍＠補助":[72,81],"高等淘氣龍＠坦型":[72,81],"高等淘氣龍＠轉生":[72,81],"小巴風特":[74,83],"水淵龍":[92,88],"夢艷蝶":[73,77],"沙漏鼠":[59,52],"風嘯幼龍":[71,68],"天空雛鳥":[73,77],"卡司特巨鱷":[109,98],"玄甲海龜":[109,98],"炎金龍":[78,97],"風暴哈維":[98,96],"史萊姆":[60,59],"雪怪幼體":[74,83],"寵物・獨角獸":[92,82],"雪原巨怪":[96,108],"詠唱妖精":[96,108],"次元狐":[92,82],"蟾蜍":[58,54],"蒼穹之鷹":[95,100],"夢艷鳳蝶":[95,100],"風嘯龍":[92,88],"巨人少年":[96,108],"冥府貓":[92,82],"風金龍":[78,97],"劇毒蛛后":[109,98],"時砂鼠":[77,68],"巨大蜘蛛幼體":[84,75],"巴風特之子":[96,108],"歐吉勇士":[96,108],"格利芬雛":[75,74],"炎獄幼龍":[71,68],"地裂幼龍":[71,68],"巨蟻衛士":[109,98],"見習死亡騎士":[74,83],"獨角獸幼駒":[71,63],"巨蟻兵":[84,75],"蜥蜴人戰士":[96,108],"王者史萊姆":[78,77],"不死鳥雛":[73,77],"伊弗利特火靈":[74,83],"毒沼蟾蜍":[76,70],"巨人幼體":[74,83],"小歐吉":[74,83],"黃道聖獸":[92,82],"寵物・黑豹":[71,63],"寵物・哈維":[75,74],"影豹":[92,82],"水淵幼龍":[71,68],"卡司特幼鱷":[84,75],"永夜雪靈":[96,108],"裂縫龍王幼體":[86,98],"寵物・格利芬":[98,96],"死亡騎士侍從":[96,108],"蜥蜴人幼兵":[74,83],"歌唱之島妖精":[74,83],"寵物・伊弗利特":[96,108],"地金龍":[78,97],"星燼鳥":[95,100],"黃道星獸":[71,63],"地裂龍":[92,88],"裂隙狐":[71,63],"炎獄龍":[92,88],"遺忘之島海龜":[84,75],"雪精":[74,83],"幽靈貓":[71,63],"水金龍":[78,97]};
+(function(){var F={"\u5730\u88c2\u9f8d\uff20\u7279\u6b8a":[92,88],"\u5730\u88c2\u9f8d\uff20\u7269\u7406":[92,88],"\u5730\u88c2\u9f8d\uff20\u9b54\u6cd5":[92,88],"\u5730\u88c2\u9f8d\uff20\u88dc\u52a9":[92,88],"\u5730\u88c2\u9f8d\uff20\u5766\u578b":[92,88],"\u5730\u88c2\u9f8d\uff20\u8f49\u751f":[92,88],"\u6c34\u6df5\u9f8d\uff20\u7279\u6b8a":[92,88],"\u6c34\u6df5\u9f8d\uff20\u7269\u7406":[92,88],"\u6c34\u6df5\u9f8d\uff20\u9b54\u6cd5":[92,88],"\u6c34\u6df5\u9f8d\uff20\u88dc\u52a9":[92,88],"\u6c34\u6df5\u9f8d\uff20\u5766\u578b":[92,88],"\u6c34\u6df5\u9f8d\uff20\u8f49\u751f":[92,88],"\u98a8\u562f\u9f8d\uff20\u7279\u6b8a":[92,88],"\u98a8\u562f\u9f8d\uff20\u7269\u7406":[92,88],"\u98a8\u562f\u9f8d\uff20\u9b54\u6cd5":[92,88],"\u98a8\u562f\u9f8d\uff20\u88dc\u52a9":[92,88],"\u98a8\u562f\u9f8d\uff20\u5766\u578b":[92,88],"\u98a8\u562f\u9f8d\uff20\u8f49\u751f":[92,88],"\u708e\u7344\u9f8d\uff20\u7279\u6b8a":[92,88],"\u708e\u7344\u9f8d\uff20\u7269\u7406":[92,88],"\u708e\u7344\u9f8d\uff20\u9b54\u6cd5":[92,88],"\u708e\u7344\u9f8d\uff20\u88dc\u52a9":[92,88],"\u708e\u7344\u9f8d\uff20\u5766\u578b":[92,88],"\u708e\u7344\u9f8d\uff20\u8f49\u751f":[92,88],"\u5de8\u87fb\u885b\u58eb\uff20\u7279\u6b8a":[109,98],"\u5de8\u87fb\u885b\u58eb\uff20\u7269\u7406":[109,98],"\u5de8\u87fb\u885b\u58eb\uff20\u9b54\u6cd5":[109,98],"\u5de8\u87fb\u885b\u58eb\uff20\u88dc\u52a9":[109,98],"\u5de8\u87fb\u885b\u58eb\uff20\u5766\u578b":[109,98],"\u5de8\u87fb\u885b\u58eb\uff20\u8f49\u751f":[109,98],"\u51a5\u5e9c\u8c93\uff20\u7279\u6b8a":[92,82],"\u51a5\u5e9c\u8c93\uff20\u7269\u7406":[92,82],"\u51a5\u5e9c\u8c93\uff20\u9b54\u6cd5":[92,82],"\u51a5\u5e9c\u8c93\uff20\u88dc\u52a9":[92,82],"\u51a5\u5e9c\u8c93\uff20\u5766\u578b":[92,82],"\u51a5\u5e9c\u8c93\uff20\u8f49\u751f":[92,82],"\u7384\u7532\u6d77\u9f9c\uff20\u7279\u6b8a":[109,98],"\u7384\u7532\u6d77\u9f9c\uff20\u7269\u7406":[109,98],"\u7384\u7532\u6d77\u9f9c\uff20\u9b54\u6cd5":[109,98],"\u7384\u7532\u6d77\u9f9c\uff20\u88dc\u52a9":[109,98],"\u7384\u7532\u6d77\u9f9c\uff20\u5766\u578b":[109,98],"\u7384\u7532\u6d77\u9f9c\uff20\u8f49\u751f":[109,98],"\u8a60\u5531\u5996\u7cbe\uff20\u7279\u6b8a":[96,108],"\u8a60\u5531\u5996\u7cbe\uff20\u7269\u7406":[96,108],"\u8a60\u5531\u5996\u7cbe\uff20\u9b54\u6cd5":[96,108],"\u8a60\u5531\u5996\u7cbe\uff20\u88dc\u52a9":[96,108],"\u8a60\u5531\u5996\u7cbe\uff20\u5766\u578b":[96,108],"\u8a60\u5531\u5996\u7cbe\uff20\u8f49\u751f":[96,108],"\u6642\u7802\u9f20\uff20\u7279\u6b8a":[77,68],"\u6642\u7802\u9f20\uff20\u7269\u7406":[77,68],"\u6642\u7802\u9f20\uff20\u9b54\u6cd5":[77,68],"\u6642\u7802\u9f20\uff20\u88dc\u52a9":[77,68],"\u6642\u7802\u9f20\uff20\u5766\u578b":[77,68],"\u6642\u7802\u9f20\uff20\u8f49\u751f":[77,68],"\u6b21\u5143\u72d0\uff20\u7279\u6b8a":[92,82],"\u6b21\u5143\u72d0\uff20\u7269\u7406":[92,82],"\u6b21\u5143\u72d0\uff20\u9b54\u6cd5":[92,82],"\u6b21\u5143\u72d0\uff20\u88dc\u52a9":[92,82],"\u6b21\u5143\u72d0\uff20\u5766\u578b":[92,82],"\u6b21\u5143\u72d0\uff20\u8f49\u751f":[92,82],"\u5de8\u4eba\u5c11\u5e74\uff20\u7279\u6b8a":[96,108],"\u5de8\u4eba\u5c11\u5e74\uff20\u7269\u7406":[96,108],"\u5de8\u4eba\u5c11\u5e74\uff20\u9b54\u6cd5":[96,108],"\u5de8\u4eba\u5c11\u5e74\uff20\u88dc\u52a9":[96,108],"\u5de8\u4eba\u5c11\u5e74\uff20\u5766\u578b":[96,108],"\u5de8\u4eba\u5c11\u5e74\uff20\u8f49\u751f":[96,108],"\u84bc\u7a79\u4e4b\u9df9\uff20\u7279\u6b8a":[95,100],"\u84bc\u7a79\u4e4b\u9df9\uff20\u7269\u7406":[95,100],"\u84bc\u7a79\u4e4b\u9df9\uff20\u9b54\u6cd5":[95,100],"\u84bc\u7a79\u4e4b\u9df9\uff20\u88dc\u52a9":[95,100],"\u84bc\u7a79\u4e4b\u9df9\uff20\u5766\u578b":[95,100],"\u84bc\u7a79\u4e4b\u9df9\uff20\u8f49\u751f":[95,100],"\u738b\u8005\u53f2\u840a\u59c6\uff20\u7279\u6b8a":[78,77],"\u738b\u8005\u53f2\u840a\u59c6\uff20\u7269\u7406":[78,77],"\u738b\u8005\u53f2\u840a\u59c6\uff20\u9b54\u6cd5":[78,77],"\u738b\u8005\u53f2\u840a\u59c6\uff20\u88dc\u52a9":[78,77],"\u738b\u8005\u53f2\u840a\u59c6\uff20\u5766\u578b":[78,77],"\u738b\u8005\u53f2\u840a\u59c6\uff20\u8f49\u751f":[78,77],"\u6bd2\u6cbc\u87fe\u870d\uff20\u7279\u6b8a":[76,70],"\u6bd2\u6cbc\u87fe\u870d\uff20\u7269\u7406":[76,70],"\u6bd2\u6cbc\u87fe\u870d\uff20\u9b54\u6cd5":[76,70],"\u6bd2\u6cbc\u87fe\u870d\uff20\u88dc\u52a9":[76,70],"\u6bd2\u6cbc\u87fe\u870d\uff20\u5766\u578b":[76,70],"\u6bd2\u6cbc\u87fe\u870d\uff20\u8f49\u751f":[76,70],"\u5f71\u8c79\uff20\u7279\u6b8a":[92,82],"\u5f71\u8c79\uff20\u7269\u7406":[92,82],"\u5f71\u8c79\uff20\u9b54\u6cd5":[92,82],"\u5f71\u8c79\uff20\u88dc\u52a9":[92,82],"\u5f71\u8c79\uff20\u5766\u578b":[92,82],"\u5f71\u8c79\uff20\u8f49\u751f":[92,82],"\u683c\u5229\u82ac\uff20\u7279\u6b8a":[98,96],"\u683c\u5229\u82ac\uff20\u7269\u7406":[98,96],"\u683c\u5229\u82ac\uff20\u9b54\u6cd5":[98,96],"\u683c\u5229\u82ac\uff20\u88dc\u52a9":[98,96],"\u683c\u5229\u82ac\uff20\u5766\u578b":[98,96],"\u683c\u5229\u82ac\uff20\u8f49\u751f":[98,96],"\u98a8\u66b4\u54c8\u7dad\uff20\u7279\u6b8a":[98,96],"\u98a8\u66b4\u54c8\u7dad\uff20\u7269\u7406":[98,96],"\u98a8\u66b4\u54c8\u7dad\uff20\u9b54\u6cd5":[98,96],"\u98a8\u66b4\u54c8\u7dad\uff20\u88dc\u52a9":[98,96],"\u98a8\u66b4\u54c8\u7dad\uff20\u5766\u578b":[98,96],"\u98a8\u66b4\u54c8\u7dad\uff20\u8f49\u751f":[98,96],"\u96ea\u539f\u5de8\u602a\uff20\u7279\u6b8a":[96,108],"\u96ea\u539f\u5de8\u602a\uff20\u7269\u7406":[96,108],"\u96ea\u539f\u5de8\u602a\uff20\u9b54\u6cd5":[96,108],"\u96ea\u539f\u5de8\u602a\uff20\u88dc\u52a9":[96,108],"\u96ea\u539f\u5de8\u602a\uff20\u5766\u578b":[96,108],"\u96ea\u539f\u5de8\u602a\uff20\u8f49\u751f":[96,108],"\u6b50\u5409\u52c7\u58eb\uff20\u7279\u6b8a":[96,108],"\u6b50\u5409\u52c7\u58eb\uff20\u7269\u7406":[96,108],"\u6b50\u5409\u52c7\u58eb\uff20\u9b54\u6cd5":[96,108],"\u6b50\u5409\u52c7\u58eb\uff20\u88dc\u52a9":[96,108],"\u6b50\u5409\u52c7\u58eb\uff20\u5766\u578b":[96,108],"\u6b50\u5409\u52c7\u58eb\uff20\u8f49\u751f":[96,108],"\u8725\u8734\u4eba\u6230\u58eb\uff20\u7279\u6b8a":[96,108],"\u8725\u8734\u4eba\u6230\u58eb\uff20\u7269\u7406":[96,108],"\u8725\u8734\u4eba\u6230\u58eb\uff20\u9b54\u6cd5":[96,108],"\u8725\u8734\u4eba\u6230\u58eb\uff20\u88dc\u52a9":[96,108],"\u8725\u8734\u4eba\u6230\u58eb\uff20\u5766\u578b":[96,108],"\u8725\u8734\u4eba\u6230\u58eb\uff20\u8f49\u751f":[96,108],"\u5287\u6bd2\u86db\u540e\uff20\u7279\u6b8a":[109,98],"\u5287\u6bd2\u86db\u540e\uff20\u7269\u7406":[109,98],"\u5287\u6bd2\u86db\u540e\uff20\u9b54\u6cd5":[109,98],"\u5287\u6bd2\u86db\u540e\uff20\u88dc\u52a9":[109,98],"\u5287\u6bd2\u86db\u540e\uff20\u5766\u578b":[109,98],"\u5287\u6bd2\u86db\u540e\uff20\u8f49\u751f":[109,98],"\u7368\u89d2\u7378\uff20\u7279\u6b8a":[92,82],"\u7368\u89d2\u7378\uff20\u7269\u7406":[92,82],"\u7368\u89d2\u7378\uff20\u9b54\u6cd5":[92,82],"\u7368\u89d2\u7378\uff20\u88dc\u52a9":[92,82],"\u7368\u89d2\u7378\uff20\u5766\u578b":[92,82],"\u7368\u89d2\u7378\uff20\u8f49\u751f":[92,82],"\u5df4\u98a8\u7279\u4e4b\u5b50\uff20\u7279\u6b8a":[96,108],"\u5df4\u98a8\u7279\u4e4b\u5b50\uff20\u7269\u7406":[96,108],"\u5df4\u98a8\u7279\u4e4b\u5b50\uff20\u9b54\u6cd5":[96,108],"\u5df4\u98a8\u7279\u4e4b\u5b50\uff20\u88dc\u52a9":[96,108],"\u5df4\u98a8\u7279\u4e4b\u5b50\uff20\u5766\u578b":[96,108],"\u5df4\u98a8\u7279\u4e4b\u5b50\uff20\u8f49\u751f":[96,108],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e\uff20\u7279\u6b8a":[96,108],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e\uff20\u7269\u7406":[96,108],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e\uff20\u9b54\u6cd5":[96,108],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e\uff20\u88dc\u52a9":[96,108],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e\uff20\u5766\u578b":[96,108],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e\uff20\u8f49\u751f":[96,108],"\u661f\u71fc\u9ce5\uff20\u7279\u6b8a":[95,100],"\u661f\u71fc\u9ce5\uff20\u7269\u7406":[95,100],"\u661f\u71fc\u9ce5\uff20\u9b54\u6cd5":[95,100],"\u661f\u71fc\u9ce5\uff20\u88dc\u52a9":[95,100],"\u661f\u71fc\u9ce5\uff20\u5766\u578b":[95,100],"\u661f\u71fc\u9ce5\uff20\u8f49\u751f":[95,100],"\u6c38\u591c\u96ea\u9748\uff20\u7279\u6b8a":[96,108],"\u6c38\u591c\u96ea\u9748\uff20\u7269\u7406":[96,108],"\u6c38\u591c\u96ea\u9748\uff20\u9b54\u6cd5":[96,108],"\u6c38\u591c\u96ea\u9748\uff20\u88dc\u52a9":[96,108],"\u6c38\u591c\u96ea\u9748\uff20\u5766\u578b":[96,108],"\u6c38\u591c\u96ea\u9748\uff20\u8f49\u751f":[96,108],"\u4f0a\u5f17\u5229\u7279\uff20\u7279\u6b8a":[96,108],"\u4f0a\u5f17\u5229\u7279\uff20\u7269\u7406":[96,108],"\u4f0a\u5f17\u5229\u7279\uff20\u9b54\u6cd5":[96,108],"\u4f0a\u5f17\u5229\u7279\uff20\u88dc\u52a9":[96,108],"\u4f0a\u5f17\u5229\u7279\uff20\u5766\u578b":[96,108],"\u4f0a\u5f17\u5229\u7279\uff20\u8f49\u751f":[96,108],"\u5361\u53f8\u7279\u5de8\u9c77\uff20\u7279\u6b8a":[109,98],"\u5361\u53f8\u7279\u5de8\u9c77\uff20\u7269\u7406":[109,98],"\u5361\u53f8\u7279\u5de8\u9c77\uff20\u9b54\u6cd5":[109,98],"\u5361\u53f8\u7279\u5de8\u9c77\uff20\u88dc\u52a9":[109,98],"\u5361\u53f8\u7279\u5de8\u9c77\uff20\u5766\u578b":[109,98],"\u5361\u53f8\u7279\u5de8\u9c77\uff20\u8f49\u751f":[109,98],"\u5922\u8277\u9cf3\u8776\uff20\u7279\u6b8a":[95,100],"\u5922\u8277\u9cf3\u8776\uff20\u7269\u7406":[95,100],"\u5922\u8277\u9cf3\u8776\uff20\u9b54\u6cd5":[95,100],"\u5922\u8277\u9cf3\u8776\uff20\u88dc\u52a9":[95,100],"\u5922\u8277\u9cf3\u8776\uff20\u5766\u578b":[95,100],"\u5922\u8277\u9cf3\u8776\uff20\u8f49\u751f":[95,100],"\u9ec3\u9053\u8056\u7378\uff20\u7279\u6b8a":[92,82],"\u9ec3\u9053\u8056\u7378\uff20\u7269\u7406":[92,82],"\u9ec3\u9053\u8056\u7378\uff20\u9b54\u6cd5":[92,82],"\u9ec3\u9053\u8056\u7378\uff20\u88dc\u52a9":[92,82],"\u9ec3\u9053\u8056\u7378\uff20\u5766\u578b":[92,82],"\u9ec3\u9053\u8056\u7378\uff20\u8f49\u751f":[92,82],"\u9ec3\u91d1\u9f8d\uff20\u7279\u6b8a":[78,100],"\u9ec3\u91d1\u9f8d\uff20\u7269\u7406":[78,100],"\u9ec3\u91d1\u9f8d\uff20\u9b54\u6cd5":[78,100],"\u9ec3\u91d1\u9f8d\uff20\u88dc\u52a9":[78,100],"\u9ec3\u91d1\u9f8d\uff20\u5766\u578b":[78,100],"\u9ec3\u91d1\u9f8d\uff20\u8f49\u751f":[78,100],"\u708e\u91d1\u9f8d\uff20\u7279\u6b8a":[78,97],"\u708e\u91d1\u9f8d\uff20\u7269\u7406":[78,97],"\u708e\u91d1\u9f8d\uff20\u9b54\u6cd5":[78,97],"\u708e\u91d1\u9f8d\uff20\u88dc\u52a9":[78,97],"\u708e\u91d1\u9f8d\uff20\u5766\u578b":[78,97],"\u708e\u91d1\u9f8d\uff20\u8f49\u751f":[78,97],"\u6c34\u91d1\u9f8d\uff20\u7279\u6b8a":[78,97],"\u6c34\u91d1\u9f8d\uff20\u7269\u7406":[78,97],"\u6c34\u91d1\u9f8d\uff20\u9b54\u6cd5":[78,97],"\u6c34\u91d1\u9f8d\uff20\u88dc\u52a9":[78,97],"\u6c34\u91d1\u9f8d\uff20\u5766\u578b":[78,97],"\u6c34\u91d1\u9f8d\uff20\u8f49\u751f":[78,97],"\u98a8\u91d1\u9f8d\uff20\u7279\u6b8a":[78,97],"\u98a8\u91d1\u9f8d\uff20\u7269\u7406":[78,97],"\u98a8\u91d1\u9f8d\uff20\u9b54\u6cd5":[78,97],"\u98a8\u91d1\u9f8d\uff20\u88dc\u52a9":[78,97],"\u98a8\u91d1\u9f8d\uff20\u5766\u578b":[78,97],"\u98a8\u91d1\u9f8d\uff20\u8f49\u751f":[78,97],"\u5730\u91d1\u9f8d\uff20\u7279\u6b8a":[78,97],"\u5730\u91d1\u9f8d\uff20\u7269\u7406":[78,97],"\u5730\u91d1\u9f8d\uff20\u9b54\u6cd5":[78,97],"\u5730\u91d1\u9f8d\uff20\u88dc\u52a9":[78,97],"\u5730\u91d1\u9f8d\uff20\u5766\u578b":[78,97],"\u5730\u91d1\u9f8d\uff20\u8f49\u751f":[78,97],"\u5384\u904b\u8725\u8734\uff20\u7279\u6b8a":[132,97],"\u5384\u904b\u8725\u8734\uff20\u7269\u7406":[132,97],"\u5384\u904b\u8725\u8734\uff20\u9b54\u6cd5":[132,97],"\u5384\u904b\u8725\u8734\uff20\u88dc\u52a9":[132,97],"\u5384\u904b\u8725\u8734\uff20\u5766\u578b":[132,97],"\u5384\u904b\u8725\u8734\uff20\u8f49\u751f":[132,97],"\u707d\u5384\u8725\u8734\uff20\u7279\u6b8a":[132,97],"\u707d\u5384\u8725\u8734\uff20\u7269\u7406":[132,97],"\u707d\u5384\u8725\u8734\uff20\u9b54\u6cd5":[132,97],"\u707d\u5384\u8725\u8734\uff20\u88dc\u52a9":[132,97],"\u707d\u5384\u8725\u8734\uff20\u5766\u578b":[132,97],"\u707d\u5384\u8725\u8734\uff20\u8f49\u751f":[132,97],"\u7834\u6ec5\u8725\u8734\uff20\u7279\u6b8a":[132,97],"\u7834\u6ec5\u8725\u8734\uff20\u7269\u7406":[132,97],"\u7834\u6ec5\u8725\u8734\uff20\u9b54\u6cd5":[132,97],"\u7834\u6ec5\u8725\u8734\uff20\u88dc\u52a9":[132,97],"\u7834\u6ec5\u8725\u8734\uff20\u5766\u578b":[132,97],"\u7834\u6ec5\u8725\u8734\uff20\u8f49\u751f":[132,97],"\u8a5b\u5492\u8725\u8734\uff20\u7279\u6b8a":[132,97],"\u8a5b\u5492\u8725\u8734\uff20\u7269\u7406":[132,97],"\u8a5b\u5492\u8725\u8734\uff20\u9b54\u6cd5":[132,97],"\u8a5b\u5492\u8725\u8734\uff20\u88dc\u52a9":[132,97],"\u8a5b\u5492\u8725\u8734\uff20\u5766\u578b":[132,97],"\u8a5b\u5492\u8725\u8734\uff20\u8f49\u751f":[132,97],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4\uff20\u7279\u6b8a":[86,98],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4\uff20\u7269\u7406":[86,98],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4\uff20\u9b54\u6cd5":[86,98],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4\uff20\u88dc\u52a9":[86,98],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4\uff20\u5766\u578b":[86,98],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4\uff20\u8f49\u751f":[86,98],"\u9ad8\u7b49\u7267\u7f8a\u72ac\uff20\u7279\u6b8a":[76,80],"\u9ad8\u7b49\u7267\u7f8a\u72ac\uff20\u7269\u7406":[76,80],"\u9ad8\u7b49\u7267\u7f8a\u72ac\uff20\u9b54\u6cd5":[76,80],"\u9ad8\u7b49\u7267\u7f8a\u72ac\uff20\u88dc\u52a9":[76,80],"\u9ad8\u7b49\u7267\u7f8a\u72ac\uff20\u5766\u578b":[76,80],"\u9ad8\u7b49\u7267\u7f8a\u72ac\uff20\u8f49\u751f":[76,80],"\u9ad8\u7b49\u8c93\uff20\u7279\u6b8a":[61,58],"\u9ad8\u7b49\u8c93\uff20\u7269\u7406":[61,58],"\u9ad8\u7b49\u8c93\uff20\u9b54\u6cd5":[61,58],"\u9ad8\u7b49\u8c93\uff20\u88dc\u52a9":[61,58],"\u9ad8\u7b49\u8c93\uff20\u5766\u578b":[61,58],"\u9ad8\u7b49\u8c93\uff20\u8f49\u751f":[61,58],"\u9ad8\u7b49\u718a\uff20\u7279\u6b8a":[79,89],"\u9ad8\u7b49\u718a\uff20\u7269\u7406":[79,89],"\u9ad8\u7b49\u718a\uff20\u9b54\u6cd5":[79,89],"\u9ad8\u7b49\u718a\uff20\u88dc\u52a9":[79,89],"\u9ad8\u7b49\u718a\uff20\u5766\u578b":[79,89],"\u9ad8\u7b49\u718a\uff20\u8f49\u751f":[79,89],"\u9ad8\u7b49\u675c\u8cd3\u72d7\uff20\u7279\u6b8a":[75,82],"\u9ad8\u7b49\u675c\u8cd3\u72d7\uff20\u7269\u7406":[75,82],"\u9ad8\u7b49\u675c\u8cd3\u72d7\uff20\u9b54\u6cd5":[75,82],"\u9ad8\u7b49\u675c\u8cd3\u72d7\uff20\u88dc\u52a9":[75,82],"\u9ad8\u7b49\u675c\u8cd3\u72d7\uff20\u5766\u578b":[75,82],"\u9ad8\u7b49\u675c\u8cd3\u72d7\uff20\u8f49\u751f":[75,82],"\u9ad8\u7b49\u72fc\uff20\u7279\u6b8a":[121,80],"\u9ad8\u7b49\u72fc\uff20\u7269\u7406":[121,80],"\u9ad8\u7b49\u72fc\uff20\u9b54\u6cd5":[121,80],"\u9ad8\u7b49\u72fc\uff20\u88dc\u52a9":[121,80],"\u9ad8\u7b49\u72fc\uff20\u5766\u578b":[121,80],"\u9ad8\u7b49\u72fc\uff20\u8f49\u751f":[121,80],"\u9ad8\u7b49\u6d63\u718a\uff20\u7279\u6b8a":[58,78],"\u9ad8\u7b49\u6d63\u718a\uff20\u7269\u7406":[58,78],"\u9ad8\u7b49\u6d63\u718a\uff20\u9b54\u6cd5":[58,78],"\u9ad8\u7b49\u6d63\u718a\uff20\u88dc\u52a9":[58,78],"\u9ad8\u7b49\u6d63\u718a\uff20\u5766\u578b":[58,78],"\u9ad8\u7b49\u6d63\u718a\uff20\u8f49\u751f":[58,78],"\u9ad8\u7b49\u5c0f\u7375\u72ac\uff20\u7279\u6b8a":[71,78],"\u9ad8\u7b49\u5c0f\u7375\u72ac\uff20\u7269\u7406":[71,78],"\u9ad8\u7b49\u5c0f\u7375\u72ac\uff20\u9b54\u6cd5":[71,78],"\u9ad8\u7b49\u5c0f\u7375\u72ac\uff20\u88dc\u52a9":[71,78],"\u9ad8\u7b49\u5c0f\u7375\u72ac\uff20\u5766\u578b":[71,78],"\u9ad8\u7b49\u5c0f\u7375\u72ac\uff20\u8f49\u751f":[71,78],"\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\uff20\u7279\u6b8a":[75,76],"\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\uff20\u7269\u7406":[75,76],"\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\uff20\u9b54\u6cd5":[75,76],"\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\uff20\u88dc\u52a9":[75,76],"\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\uff20\u5766\u578b":[75,76],"\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\uff20\u8f49\u751f":[75,76],"\u9ad8\u7b49\u72d0\u72f8\uff20\u7279\u6b8a":[73,89],"\u9ad8\u7b49\u72d0\u72f8\uff20\u7269\u7406":[73,89],"\u9ad8\u7b49\u72d0\u72f8\uff20\u9b54\u6cd5":[73,89],"\u9ad8\u7b49\u72d0\u72f8\uff20\u88dc\u52a9":[73,89],"\u9ad8\u7b49\u72d0\u72f8\uff20\u5766\u578b":[73,89],"\u9ad8\u7b49\u72d0\u72f8\uff20\u8f49\u751f":[73,89],"\u9ad8\u7b49\u66b4\u8d70\u5154\uff20\u7279\u6b8a":[71,73],"\u9ad8\u7b49\u66b4\u8d70\u5154\uff20\u7269\u7406":[71,73],"\u9ad8\u7b49\u66b4\u8d70\u5154\uff20\u9b54\u6cd5":[71,73],"\u9ad8\u7b49\u66b4\u8d70\u5154\uff20\u88dc\u52a9":[71,73],"\u9ad8\u7b49\u66b4\u8d70\u5154\uff20\u5766\u578b":[71,73],"\u9ad8\u7b49\u66b4\u8d70\u5154\uff20\u8f49\u751f":[71,73],"\u9ad8\u7b49\u54c8\u58eb\u5947\uff20\u7279\u6b8a":[124,77],"\u9ad8\u7b49\u54c8\u58eb\u5947\uff20\u7269\u7406":[124,77],"\u9ad8\u7b49\u54c8\u58eb\u5947\uff20\u9b54\u6cd5":[124,77],"\u9ad8\u7b49\u54c8\u58eb\u5947\uff20\u88dc\u52a9":[124,77],"\u9ad8\u7b49\u54c8\u58eb\u5947\uff20\u5766\u578b":[124,77],"\u9ad8\u7b49\u54c8\u58eb\u5947\uff20\u8f49\u751f":[124,77],"\u9ad8\u7b49\u67ef\u5229\uff20\u7279\u6b8a":[71,68],"\u9ad8\u7b49\u67ef\u5229\uff20\u7269\u7406":[71,68],"\u9ad8\u7b49\u67ef\u5229\uff20\u9b54\u6cd5":[71,68],"\u9ad8\u7b49\u67ef\u5229\uff20\u88dc\u52a9":[71,68],"\u9ad8\u7b49\u67ef\u5229\uff20\u5766\u578b":[71,68],"\u9ad8\u7b49\u67ef\u5229\uff20\u8f49\u751f":[71,68],"\u771f\u2027\u864e\u7537\uff20\u7279\u6b8a":[92,124],"\u771f\u2027\u864e\u7537\uff20\u7269\u7406":[92,124],"\u771f\u2027\u864e\u7537\uff20\u9b54\u6cd5":[92,124],"\u771f\u2027\u864e\u7537\uff20\u88dc\u52a9":[92,124],"\u771f\u2027\u864e\u7537\uff20\u5766\u578b":[92,124],"\u771f\u2027\u864e\u7537\uff20\u8f49\u751f":[92,124],"\u9ad8\u9e97\u72ac\uff20\u7279\u6b8a":[72,73],"\u9ad8\u9e97\u72ac\uff20\u7269\u7406":[72,73],"\u9ad8\u9e97\u72ac\uff20\u9b54\u6cd5":[72,73],"\u9ad8\u9e97\u72ac\uff20\u88dc\u52a9":[72,73],"\u9ad8\u9e97\u72ac\uff20\u5766\u578b":[72,73],"\u9ad8\u9e97\u72ac\uff20\u8f49\u751f":[72,73],"\u9ad8\u7b49\u888b\u9f20\uff20\u7279\u6b8a":[117,82],"\u9ad8\u7b49\u888b\u9f20\uff20\u7269\u7406":[117,82],"\u9ad8\u7b49\u888b\u9f20\uff20\u9b54\u6cd5":[117,82],"\u9ad8\u7b49\u888b\u9f20\uff20\u88dc\u52a9":[117,82],"\u9ad8\u7b49\u888b\u9f20\uff20\u5766\u578b":[117,82],"\u9ad8\u7b49\u888b\u9f20\uff20\u8f49\u751f":[117,82],"\u9ad8\u7b49\u718a\u8c93\uff20\u7279\u6b8a":[94,88],"\u9ad8\u7b49\u718a\u8c93\uff20\u7269\u7406":[94,88],"\u9ad8\u7b49\u718a\u8c93\uff20\u9b54\u6cd5":[94,88],"\u9ad8\u7b49\u718a\u8c93\uff20\u88dc\u52a9":[94,88],"\u9ad8\u7b49\u718a\u8c93\uff20\u5766\u578b":[94,88],"\u9ad8\u7b49\u718a\u8c93\uff20\u8f49\u751f":[94,88],"\u8d85\u7d1a\u7334\u5b50\uff20\u7279\u6b8a":[96,71],"\u8d85\u7d1a\u7334\u5b50\uff20\u7269\u7406":[96,71],"\u8d85\u7d1a\u7334\u5b50\uff20\u9b54\u6cd5":[96,71],"\u8d85\u7d1a\u7334\u5b50\uff20\u88dc\u52a9":[96,71],"\u8d85\u7d1a\u7334\u5b50\uff20\u5766\u578b":[96,71],"\u8d85\u7d1a\u7334\u5b50\uff20\u8f49\u751f":[96,71],"\u9ad8\u7b49\u9811\u76ae\u9f8d\uff20\u7279\u6b8a":[72,70],"\u9ad8\u7b49\u9811\u76ae\u9f8d\uff20\u7269\u7406":[72,70],"\u9ad8\u7b49\u9811\u76ae\u9f8d\uff20\u9b54\u6cd5":[72,70],"\u9ad8\u7b49\u9811\u76ae\u9f8d\uff20\u88dc\u52a9":[72,70],"\u9ad8\u7b49\u9811\u76ae\u9f8d\uff20\u5766\u578b":[72,70],"\u9ad8\u7b49\u9811\u76ae\u9f8d\uff20\u8f49\u751f":[72,70],"\u9ad8\u7b49\u6dd8\u6c23\u9f8d\uff20\u7279\u6b8a":[72,81],"\u9ad8\u7b49\u6dd8\u6c23\u9f8d\uff20\u7269\u7406":[72,81],"\u9ad8\u7b49\u6dd8\u6c23\u9f8d\uff20\u9b54\u6cd5":[72,81],"\u9ad8\u7b49\u6dd8\u6c23\u9f8d\uff20\u88dc\u52a9":[72,81],"\u9ad8\u7b49\u6dd8\u6c23\u9f8d\uff20\u5766\u578b":[72,81],"\u9ad8\u7b49\u6dd8\u6c23\u9f8d\uff20\u8f49\u751f":[72,81],"\u5c0f\u5df4\u98a8\u7279":[74,83],"\u6c34\u6df5\u9f8d":[92,88],"\u5922\u8277\u8776":[73,77],"\u6c99\u6f0f\u9f20":[59,52],"\u98a8\u562f\u5e7c\u9f8d":[71,68],"\u5929\u7a7a\u96db\u9ce5":[73,77],"\u5361\u53f8\u7279\u5de8\u9c77":[109,98],"\u7384\u7532\u6d77\u9f9c":[109,98],"\u708e\u91d1\u9f8d":[78,97],"\u98a8\u66b4\u54c8\u7dad":[98,96],"\u53f2\u840a\u59c6":[60,59],"\u96ea\u602a\u5e7c\u9ad4":[74,83],"\u5bf5\u7269\u30fb\u7368\u89d2\u7378":[92,82],"\u96ea\u539f\u5de8\u602a":[96,108],"\u8a60\u5531\u5996\u7cbe":[96,108],"\u6b21\u5143\u72d0":[92,82],"\u87fe\u870d":[58,54],"\u84bc\u7a79\u4e4b\u9df9":[95,100],"\u5922\u8277\u9cf3\u8776":[95,100],"\u98a8\u562f\u9f8d":[92,88],"\u5de8\u4eba\u5c11\u5e74":[96,108],"\u51a5\u5e9c\u8c93":[92,82],"\u98a8\u91d1\u9f8d":[78,97],"\u5287\u6bd2\u86db\u540e":[109,98],"\u6642\u7802\u9f20":[77,68],"\u5de8\u5927\u8718\u86db\u5e7c\u9ad4":[84,75],"\u5df4\u98a8\u7279\u4e4b\u5b50":[96,108],"\u6b50\u5409\u52c7\u58eb":[96,108],"\u683c\u5229\u82ac\u96db":[75,74],"\u708e\u7344\u5e7c\u9f8d":[71,68],"\u5730\u88c2\u5e7c\u9f8d":[71,68],"\u5de8\u87fb\u885b\u58eb":[109,98],"\u898b\u7fd2\u6b7b\u4ea1\u9a0e\u58eb":[74,83],"\u7368\u89d2\u7378\u5e7c\u99d2":[71,63],"\u5de8\u87fb\u5175":[84,75],"\u8725\u8734\u4eba\u6230\u58eb":[96,108],"\u738b\u8005\u53f2\u840a\u59c6":[78,77],"\u4e0d\u6b7b\u9ce5\u96db":[73,77],"\u4f0a\u5f17\u5229\u7279\u706b\u9748":[74,83],"\u6bd2\u6cbc\u87fe\u870d":[76,70],"\u5de8\u4eba\u5e7c\u9ad4":[74,83],"\u5c0f\u6b50\u5409":[74,83],"\u9ec3\u9053\u8056\u7378":[92,82],"\u5bf5\u7269\u30fb\u9ed1\u8c79":[71,63],"\u5bf5\u7269\u30fb\u54c8\u7dad":[75,74],"\u5f71\u8c79":[92,82],"\u6c34\u6df5\u5e7c\u9f8d":[71,68],"\u5361\u53f8\u7279\u5e7c\u9c77":[84,75],"\u6c38\u591c\u96ea\u9748":[96,108],"\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4":[86,98],"\u5bf5\u7269\u30fb\u683c\u5229\u82ac":[98,96],"\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e":[96,108],"\u8725\u8734\u4eba\u5e7c\u5175":[74,83],"\u6b4c\u5531\u4e4b\u5cf6\u5996\u7cbe":[74,83],"\u5bf5\u7269\u30fb\u4f0a\u5f17\u5229\u7279":[96,108],"\u5730\u91d1\u9f8d":[78,97],"\u661f\u71fc\u9ce5":[95,100],"\u9ec3\u9053\u661f\u7378":[71,63],"\u5730\u88c2\u9f8d":[92,88],"\u88c2\u9699\u72d0":[71,63],"\u708e\u7344\u9f8d":[92,88],"\u907a\u5fd8\u4e4b\u5cf6\u6d77\u9f9c":[84,75],"\u96ea\u7cbe":[74,83],"\u5e7d\u9748\u8c93":[71,63],"\u6c34\u91d1\u9f8d":[78,97]};
   var G=function(n){try{return (0,eval)(n);}catch(e){return null;}};
   var FR={idle:4,attack:4,hurt:2,death:4,skill:8,walk:8};
   try{var man=G('ANIM_MANIFEST');if(man)Object.keys(F).forEach(function(name){var e={};for(var d=0;d<8;d++)for(var a in FR)e['d'+d+'/'+a+'_']=FR[a];man['assets/anim/'+name]=e;});}catch(e){}
@@ -1442,7 +1442,7 @@
 }catch(e){try{console.error("[pack] afk-pet3-art.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
 ;try{ 
  
-window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1, "卡司特巨鱷": 1, "厄運蜥蜴": 1, "地裂龍": 1, "地金龍": 1, "夢艷鳳蝶": 1, "巨人少年": 1, "巨蟻衛士": 1, "巴風特之子": 1, "影豹": 1, "星燼鳥": 1, "時砂鼠": 1, "格利芬": 1, "次元狐": 1, "歐吉勇士": 1, "死亡騎士侍從": 1, "毒沼蟾蜍": 1, "水淵龍": 1, "水金龍": 1, "永夜雪靈": 1, "災厄蜥蜴": 1, "炎獄龍": 1, "炎金龍": 1, "獨角獸": 1, "玄甲海龜": 1, "王者史萊姆": 1, "真‧虎男": 1, "破滅蜥蜴": 1, "蒼穹之鷹": 1, "蜥蜴人戰士": 1, "裂縫龍王幼體": 1, "詛咒蜥蜴": 1, "詠唱妖精": 1, "超級猴子": 1, "雪原巨怪": 1, "風嘯龍": 1, "風暴哈維": 1, "風金龍": 1, "高等哈士奇": 1, "高等小獵犬": 1, "高等暴走兔": 1, "高等杜賓狗": 1, "高等柯利": 1, "高等浣熊": 1, "高等淘氣龍": 1, "高等熊": 1, "高等熊貓": 1, "高等牧羊犬": 1, "高等狐狸": 1, "高等狼": 1, "高等聖伯納犬": 1, "高等袋鼠": 1, "高等貓": 1, "高等頑皮龍": 1, "高麗犬": 1, "黃道聖獸": 1, "黃金龍": 1};
+window.__afkPetStageArt = {"\u4f0a\u5f17\u5229\u7279": 1, "\u51a5\u5e9c\u8c93": 1, "\u5287\u6bd2\u86db\u540e": 1, "\u5361\u53f8\u7279\u5de8\u9c77": 1, "\u5384\u904b\u8725\u8734": 1, "\u5730\u88c2\u9f8d": 1, "\u5730\u91d1\u9f8d": 1, "\u5922\u8277\u9cf3\u8776": 1, "\u5de8\u4eba\u5c11\u5e74": 1, "\u5de8\u87fb\u885b\u58eb": 1, "\u5df4\u98a8\u7279\u4e4b\u5b50": 1, "\u5f71\u8c79": 1, "\u661f\u71fc\u9ce5": 1, "\u6642\u7802\u9f20": 1, "\u683c\u5229\u82ac": 1, "\u6b21\u5143\u72d0": 1, "\u6b50\u5409\u52c7\u58eb": 1, "\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e": 1, "\u6bd2\u6cbc\u87fe\u870d": 1, "\u6c34\u6df5\u9f8d": 1, "\u6c34\u91d1\u9f8d": 1, "\u6c38\u591c\u96ea\u9748": 1, "\u707d\u5384\u8725\u8734": 1, "\u708e\u7344\u9f8d": 1, "\u708e\u91d1\u9f8d": 1, "\u7368\u89d2\u7378": 1, "\u7384\u7532\u6d77\u9f9c": 1, "\u738b\u8005\u53f2\u840a\u59c6": 1, "\u771f\u2027\u864e\u7537": 1, "\u7834\u6ec5\u8725\u8734": 1, "\u84bc\u7a79\u4e4b\u9df9": 1, "\u8725\u8734\u4eba\u6230\u58eb": 1, "\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4": 1, "\u8a5b\u5492\u8725\u8734": 1, "\u8a60\u5531\u5996\u7cbe": 1, "\u8d85\u7d1a\u7334\u5b50": 1, "\u96ea\u539f\u5de8\u602a": 1, "\u98a8\u562f\u9f8d": 1, "\u98a8\u66b4\u54c8\u7dad": 1, "\u98a8\u91d1\u9f8d": 1, "\u9ad8\u7b49\u54c8\u58eb\u5947": 1, "\u9ad8\u7b49\u5c0f\u7375\u72ac": 1, "\u9ad8\u7b49\u66b4\u8d70\u5154": 1, "\u9ad8\u7b49\u675c\u8cd3\u72d7": 1, "\u9ad8\u7b49\u67ef\u5229": 1, "\u9ad8\u7b49\u6d63\u718a": 1, "\u9ad8\u7b49\u6dd8\u6c23\u9f8d": 1, "\u9ad8\u7b49\u718a": 1, "\u9ad8\u7b49\u718a\u8c93": 1, "\u9ad8\u7b49\u7267\u7f8a\u72ac": 1, "\u9ad8\u7b49\u72d0\u72f8": 1, "\u9ad8\u7b49\u72fc": 1, "\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac": 1, "\u9ad8\u7b49\u888b\u9f20": 1, "\u9ad8\u7b49\u8c93": 1, "\u9ad8\u7b49\u9811\u76ae\u9f8d": 1, "\u9ad8\u9e97\u72ac": 1, "\u9ec3\u9053\u8056\u7378": 1, "\u9ec3\u91d1\u9f8d": 1};
 
 }catch(e){try{console.error("[pack] afk-pet3-stageart.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
 ;try{ 
@@ -1457,23 +1457,23 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
 
   
   var NEW = [
-    ['地裂幼龍', '地裂龍', 'ele:earth', ['weak'], ['rE'], 20, 'rift'], ['水淵幼龍', '水淵龍', 'ele:water', ['weak'], ['rW'], 20, 'rift'],
-    ['風嘯幼龍', '風嘯龍', 'ele:wind', ['weak'], ['rA'], 20, 'rift'], ['炎獄幼龍', '炎獄龍', 'ele:fire', ['weak'], ['rF'], 20, 'rift'],
-    ['巨蟻兵', '巨蟻衛士', 'phys', ['taunt'], ['inh'], 12, 'under'], ['幽靈貓', '冥府貓', 'mag', ['mdH'], ['rAll'], 12, 'under'],
-    ['遺忘之島海龜', '玄甲海龜', 'phys', ['ref'], ['taunt'], 12, 'under'], ['歌唱之島妖精', '詠唱妖精', 'sup', ['mp'], [], 12, 'under'],
-    ['沙漏鼠', '時砂鼠', 'sup', ['mp'], [], 15, 'time'], ['裂隙狐', '次元狐', 'mix', ['ddL'], ['mdM'], 15, 'time'],
-    ['巨人幼體', '巨人少年', 'phys', ['pdH'], ['taunt'], 15, 'raid'], ['天空雛鳥', '蒼穹之鷹', 'fast', ['pdM'], ['weak'], 15, 'raid'],
-    ['史萊姆', '王者史萊姆', 'spec', ['inh'], ['ref'], 6, 'wild'], ['蟾蜍', '毒沼蟾蜍', 'mag', ['mdM'], ['rW'], 6, 'wild'],
-    ['黑豹', '影豹', 'fast', ['pdH'], ['ddL'], 12, 'wild'], ['格利芬雛', '格利芬', 'fast', ['pdM'], ['rA'], 12, 'wild'],
-    ['哈維', '風暴哈維', 'ele:wind', ['rA'], ['mp'], 6, 'wild'], ['雪怪幼體', '雪原巨怪', 'phys', ['taunt'], ['rW'], 12, 'wild'],
-    ['小歐吉', '歐吉勇士', 'phys', ['pdH'], ['ref'], 12, 'wild'], ['蜥蜴人幼兵', '蜥蜴人戰士', 'mix', ['ddL'], ['pdM'], 6, 'wild'],
-    ['巨大蜘蛛幼體', '劇毒蛛后', 'mix', ['mdM'], ['rAll'], 12, 'wild'], ['獨角獸幼駒', '獨角獸', 'sup', ['mp'], [], 15, 'wild'],
-    ['小巴風特', '巴風特之子', 'mix', ['mdH'], ['rAll'], 15, 'boss'], ['見習死亡騎士', '死亡騎士侍從', 'phys', ['pdH'], ['inh'], 15, 'boss'],
-    ['不死鳥雛', '星燼鳥', 'ele:fire', ['rF'], [], 15, 'boss'], ['雪精', '永夜雪靈', 'ele:water', ['rW'], ['mdM'], 15, 'boss'],
-    ['伊弗利特火靈', '伊弗利特', 'ele:fire', ['rAll'], ['weak'], 15, 'boss'], ['卡司特幼鱷', '卡司特巨鱷', 'phys', ['ref'], ['taunt'], 15, 'boss'],
-    ['夢艷蝶', '夢艷鳳蝶', 'sup', ['mp'], [], 12, null], ['黃道星獸', '黃道聖獸', 'mix', ['weak'], ['ddL'], 20, null]
+    ['\u5730\u88c2\u5e7c\u9f8d', '\u5730\u88c2\u9f8d', 'ele:earth', ['weak'], ['rE'], 20, 'rift'], ['\u6c34\u6df5\u5e7c\u9f8d', '\u6c34\u6df5\u9f8d', 'ele:water', ['weak'], ['rW'], 20, 'rift'],
+    ['\u98a8\u562f\u5e7c\u9f8d', '\u98a8\u562f\u9f8d', 'ele:wind', ['weak'], ['rA'], 20, 'rift'], ['\u708e\u7344\u5e7c\u9f8d', '\u708e\u7344\u9f8d', 'ele:fire', ['weak'], ['rF'], 20, 'rift'],
+    ['\u5de8\u87fb\u5175', '\u5de8\u87fb\u885b\u58eb', 'phys', ['taunt'], ['inh'], 12, 'under'], ['\u5e7d\u9748\u8c93', '\u51a5\u5e9c\u8c93', 'mag', ['mdH'], ['rAll'], 12, 'under'],
+    ['\u907a\u5fd8\u4e4b\u5cf6\u6d77\u9f9c', '\u7384\u7532\u6d77\u9f9c', 'phys', ['ref'], ['taunt'], 12, 'under'], ['\u6b4c\u5531\u4e4b\u5cf6\u5996\u7cbe', '\u8a60\u5531\u5996\u7cbe', 'sup', ['mp'], [], 12, 'under'],
+    ['\u6c99\u6f0f\u9f20', '\u6642\u7802\u9f20', 'sup', ['mp'], [], 15, 'time'], ['\u88c2\u9699\u72d0', '\u6b21\u5143\u72d0', 'mix', ['ddL'], ['mdM'], 15, 'time'],
+    ['\u5de8\u4eba\u5e7c\u9ad4', '\u5de8\u4eba\u5c11\u5e74', 'phys', ['pdH'], ['taunt'], 15, 'raid'], ['\u5929\u7a7a\u96db\u9ce5', '\u84bc\u7a79\u4e4b\u9df9', 'fast', ['pdM'], ['weak'], 15, 'raid'],
+    ['\u53f2\u840a\u59c6', '\u738b\u8005\u53f2\u840a\u59c6', 'spec', ['inh'], ['ref'], 6, 'wild'], ['\u87fe\u870d', '\u6bd2\u6cbc\u87fe\u870d', 'mag', ['mdM'], ['rW'], 6, 'wild'],
+    ['\u9ed1\u8c79', '\u5f71\u8c79', 'fast', ['pdH'], ['ddL'], 12, 'wild'], ['\u683c\u5229\u82ac\u96db', '\u683c\u5229\u82ac', 'fast', ['pdM'], ['rA'], 12, 'wild'],
+    ['\u54c8\u7dad', '\u98a8\u66b4\u54c8\u7dad', 'ele:wind', ['rA'], ['mp'], 6, 'wild'], ['\u96ea\u602a\u5e7c\u9ad4', '\u96ea\u539f\u5de8\u602a', 'phys', ['taunt'], ['rW'], 12, 'wild'],
+    ['\u5c0f\u6b50\u5409', '\u6b50\u5409\u52c7\u58eb', 'phys', ['pdH'], ['ref'], 12, 'wild'], ['\u8725\u8734\u4eba\u5e7c\u5175', '\u8725\u8734\u4eba\u6230\u58eb', 'mix', ['ddL'], ['pdM'], 6, 'wild'],
+    ['\u5de8\u5927\u8718\u86db\u5e7c\u9ad4', '\u5287\u6bd2\u86db\u540e', 'mix', ['mdM'], ['rAll'], 12, 'wild'], ['\u7368\u89d2\u7378\u5e7c\u99d2', '\u7368\u89d2\u7378', 'sup', ['mp'], [], 15, 'wild'],
+    ['\u5c0f\u5df4\u98a8\u7279', '\u5df4\u98a8\u7279\u4e4b\u5b50', 'mix', ['mdH'], ['rAll'], 15, 'boss'], ['\u898b\u7fd2\u6b7b\u4ea1\u9a0e\u58eb', '\u6b7b\u4ea1\u9a0e\u58eb\u4f8d\u5f9e', 'phys', ['pdH'], ['inh'], 15, 'boss'],
+    ['\u4e0d\u6b7b\u9ce5\u96db', '\u661f\u71fc\u9ce5', 'ele:fire', ['rF'], [], 15, 'boss'], ['\u96ea\u7cbe', '\u6c38\u591c\u96ea\u9748', 'ele:water', ['rW'], ['mdM'], 15, 'boss'],
+    ['\u4f0a\u5f17\u5229\u7279\u706b\u9748', '\u4f0a\u5f17\u5229\u7279', 'ele:fire', ['rAll'], ['weak'], 15, 'boss'], ['\u5361\u53f8\u7279\u5e7c\u9c77', '\u5361\u53f8\u7279\u5de8\u9c77', 'phys', ['ref'], ['taunt'], 15, 'boss'],
+    ['\u5922\u8277\u8776', '\u5922\u8277\u9cf3\u8776', 'sup', ['mp'], [], 12, null], ['\u9ec3\u9053\u661f\u7378', '\u9ec3\u9053\u8056\u7378', 'mix', ['weak'], ['ddL'], 20, null]
   ];
-  var GOLD = { fire: '炎金龍', water: '水金龍', wind: '風金龍', earth: '地金龍' }, ELE_N = { fire: '火', water: '水', wind: '風', earth: '地' };
+  var GOLD = { fire: '\u708e\u91d1\u9f8d', water: '\u6c34\u91d1\u9f8d', wind: '\u98a8\u91d1\u9f8d', earth: '\u5730\u91d1\u9f8d' }, ELE_N = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730' };
   var RK = { fire: 'rF', water: 'rW', wind: 'rA', earth: 'rE' };
   
   var KIND = { phys: 'phys', fast: 'phys', mag: 'mag', ele: 'mag', sup: 'mag', mix: 'spec', spec: 'spec' };
@@ -1497,10 +1497,10 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
   };
   var skillOf = function (name, type, ele, evo) {
     if (type === 'phys' || type === 'fast' || (type === 'spec' && !evo)) return [];
-    var e = ele || 'none', word = type === 'ele' ? '吐息' : type === 'sup' ? '祈光' : type === 'mag' ? '咒擊' : '混沌擊';
+    var e = ele || 'none', word = type === 'ele' ? '\u5410\u606f' : type === 'sup' ? '\u7948\u5149' : type === 'mag' ? '\u5492\u64ca' : '\u6df7\u6c8c\u64ca';
     return [{ n: name + word, mp: evo ? 10 : 7, kind: 'magic', d: evo ? [2, 15] : [1, 15], ele: e }];
   };
-  var EGG_POOL = { rift: [], under: [], time: [], raid: [], wild: [], boss: [], dream: ['夢艷蝶'], zodiac: ['黃道星獸'], king: ['裂縫龍王幼體'] };
+  var EGG_POOL = { rift: [], under: [], time: [], raid: [], wild: [], boss: [], dream: ['\u5922\u8277\u8776'], zodiac: ['\u9ec3\u9053\u661f\u7378'], king: ['\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4'] };
   NEW.forEach(function (r) {
     var t = String(r[2]).split(':'), type = t[0], ele = t[1] || null, kind = KIND[type];
     if (!PET_BOOK[r[0]]) PET_BOOK[r[0]] = Object.assign({ kind: kind, tier: 0, lv0: 5, stun: 0.58, cha: r[5], evo: r[1], sk: skillOf(r[0], type, ele, false) }, BASE[type]);
@@ -1510,46 +1510,46 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
     A.FORM[r[1]] = { type: type, ele: ele, riders: ev };
     if (r[6] && EGG_POOL[r[6]]) EGG_POOL[r[6]].push(r[0]);
   });
-  var gd = PET_BOOK['黃金龍'];
+  var gd = PET_BOOK['\u9ec3\u91d1\u9f8d'];
   if (gd) {
     Object.keys(GOLD).forEach(function (e) {
       var n = GOLD[e];
-      if (!PET_BOOK[n]) PET_BOOK[n] = Object.assign({}, gd, { sk: [{ n: ELE_N[e] + '龍吐息', mp: 15, kind: 'magic', d: [1, 15], ele: e, aoe: true, w: 50 }, { n: ELE_N[e] + '龍彈', mp: 10, kind: 'magic', d: [2, 10], ele: e, w: 50 }] });
+      if (!PET_BOOK[n]) PET_BOOK[n] = Object.assign({}, gd, { sk: [{ n: ELE_N[e] + '\u9f8d\u5410\u606f', mp: 15, kind: 'magic', d: [1, 15], ele: e, aoe: true, w: 50 }, { n: ELE_N[e] + '\u9f8d\u5f48', mp: 10, kind: 'magic', d: [2, 10], ele: e, w: 50 }] });
       A.FORM[n] = { type: 'ele', ele: e, riders: ['weak', RK[e]] };
     });
-    if (!PET_BOOK['裂縫龍王幼體']) PET_BOOK['裂縫龍王幼體'] = Object.assign({}, gd, { goldenAtk: 1.6, goldenMagic: 1.6, cha: 20, sk: gd.sk.map(function (s) { return Object.assign({}, s, { n: '裂縫' + s.n }); }) });
-    A.FORM['裂縫龍王幼體'] = { type: 'mix', ele: null, riders: ['rAll', 'ddL'] };
+    if (!PET_BOOK['\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4']) PET_BOOK['\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4'] = Object.assign({}, gd, { goldenAtk: 1.6, goldenMagic: 1.6, cha: 20, sk: gd.sk.map(function (s) { return Object.assign({}, s, { n: '\u88c2\u7e2b' + s.n }); }) });
+    A.FORM['\u88c2\u7e2b\u9f8d\u738b\u5e7c\u9ad4'] = { type: 'mix', ele: null, riders: ['rAll', 'ddL'] };
   }
 
    
-  var EGG = { wild: ['afk_egg_wild', '野生寵物蛋', '野生'], under: ['afk_egg_under', '地界寵物蛋', '地界'], time: ['afk_egg_time', '時空寵物蛋', '時空'], boss: ['afk_egg_boss', '頭目寵物蛋', '頭目'], rift: ['afk_egg_rift', '裂縫龍蛋', '裂縫龍'], raid: ['afk_egg_raid', '討伐寵物蛋', '頭目'],
-    dream: ['afk_egg_dream', '夢艷蝶的蛋', '時空'], zodiac: ['afk_egg_zodiac', '黃道星獸的蛋', '裂縫龍'], king: ['afk_egg_king', '裂縫龍王的蛋', '裂縫龍'] };
+  var EGG = { wild: ['afk_egg_wild', '\u91ce\u751f\u5bf5\u7269\u86cb', '\u91ce\u751f'], under: ['afk_egg_under', '\u5730\u754c\u5bf5\u7269\u86cb', '\u5730\u754c'], time: ['afk_egg_time', '\u6642\u7a7a\u5bf5\u7269\u86cb', '\u6642\u7a7a'], boss: ['afk_egg_boss', '\u982d\u76ee\u5bf5\u7269\u86cb', '\u982d\u76ee'], rift: ['afk_egg_rift', '\u88c2\u7e2b\u9f8d\u86cb', '\u88c2\u7e2b\u9f8d'], raid: ['afk_egg_raid', '\u8a0e\u4f10\u5bf5\u7269\u86cb', '\u982d\u76ee'],
+    dream: ['afk_egg_dream', '\u5922\u8277\u8776\u7684\u86cb', '\u6642\u7a7a'], zodiac: ['afk_egg_zodiac', '\u9ec3\u9053\u661f\u7378\u7684\u86cb', '\u88c2\u7e2b\u9f8d'], king: ['afk_egg_king', '\u88c2\u7e2b\u9f8d\u738b\u7684\u86cb', '\u88c2\u7e2b\u9f8d'] };
   var ICON = function (n) { return 'assets/icons/items/afkpet_' + n + '.png'; };
   (function () {
     var L = W.__afkLore; if (!L || !L.addItem) return;
     Object.keys(EGG).forEach(function (k) {
       var e = EGG[k];
-      L.addItem(e[0], { n: e[1], type: 'misc', c: 'text-amber-200', img: ICON(e[2] + (e[2] === '裂縫龍' ? '蛋' : '寵物蛋')), d: '使用後孵出一隻寵物，直接送到寵物保管：' + EGG_POOL[k].join('、') + '（隨機一隻）。' });
+      L.addItem(e[0], { n: e[1], type: 'misc', c: 'text-amber-200', img: ICON(e[2] + (e[2] === '\u88c2\u7e2b\u9f8d' ? '\u86cb' : '\u5bf5\u7269\u86cb')), d: '\u4f7f\u7528\u5f8c\u5b75\u51fa\u4e00\u96bb\u5bf5\u7269\uff0c\u76f4\u63a5\u9001\u5230\u5bf5\u7269\u4fdd\u7ba1\uff1a' + EGG_POOL[k].join('\u3001') + '\uff08\u96a8\u6a5f\u4e00\u96bb\uff09\u3002' });
       DB.items[e[0]].noUse = false; DB.items[e[0]].eff = 'afk_pet_egg'; DB.items[e[0]].eggKind = k;
     });
     
     EGG_POOL.wild.forEach(function (form, i) {
       var id = 'afk_egg_wild_' + i;
-      L.addItem(id, { n: '野生寵物蛋（' + form + '）', type: 'misc', c: 'text-amber-200', img: ICON('野生寵物蛋'), d: '使用後孵出' + form + '，直接送到寵物保管。' });
+      L.addItem(id, { n: '\u91ce\u751f\u5bf5\u7269\u86cb\uff08' + form + '\uff09', type: 'misc', c: 'text-amber-200', img: ICON('\u91ce\u751f\u5bf5\u7269\u86cb'), d: '\u4f7f\u7528\u5f8c\u5b75\u51fa' + form + '\uff0c\u76f4\u63a5\u9001\u5230\u5bf5\u7269\u4fdd\u7ba1\u3002' });
       DB.items[id].noUse = false; DB.items[id].eff = 'afk_pet_egg'; DB.items[id].eggForm = form;
     });
     var I = A.ITEM, set = function (id, n) { if (DB.items[id]) DB.items[id].img = ICON(n); };
-    set(I.soul, '寵物魂晶'); set(I.pack, '寵物材料包'); set(I.branch, '分支之證'); set(I.rebirth, '轉生符石');
+    set(I.soul, '\u5bf5\u7269\u9b42\u6676'); set(I.pack, '\u5bf5\u7269\u6750\u6599\u5305'); set(I.branch, '\u5206\u652f\u4e4b\u8b49'); set(I.rebirth, '\u8f49\u751f\u7b26\u77f3');
   })();
   var hatch = function (it) {
-    var d = DB.items[it.id], pool = d && (d.eggForm ? [d.eggForm] : EGG_POOL[d.eggKind]); if (!pool || !pool.length) return '這顆蛋孵不出東西';
-    if (!on2()) return '這顆蛋還沒到孵化的時候';
-    if (typeof petRoster === 'function' && typeof PET_STORAGE_MAX !== 'undefined' && petRoster().length >= PET_STORAGE_MAX) return '寵物保管已滿（上限 ' + PET_STORAGE_MAX + ' 隻），無法孵化';
-    if (!A.take(it.id, 1)) return '身上沒有這顆蛋';
+    var d = DB.items[it.id], pool = d && (d.eggForm ? [d.eggForm] : EGG_POOL[d.eggKind]); if (!pool || !pool.length) return '\u9019\u9846\u86cb\u5b75\u4e0d\u51fa\u6771\u897f';
+    if (!on2()) return '\u9019\u9846\u86cb\u9084\u6c92\u5230\u5b75\u5316\u7684\u6642\u5019';
+    if (typeof petRoster === 'function' && typeof PET_STORAGE_MAX !== 'undefined' && petRoster().length >= PET_STORAGE_MAX) return '\u5bf5\u7269\u4fdd\u7ba1\u5df2\u6eff\uff08\u4e0a\u9650 ' + PET_STORAGE_MAX + ' \u96bb\uff09\uff0c\u7121\u6cd5\u5b75\u5316';
+    if (!A.take(it.id, 1)) return '\u8eab\u4e0a\u6c92\u6709\u9019\u9846\u86cb';
     var form = pool[Math.floor(Math.random() * pool.length)], added = null;
     try { added = petStoreAdd(form, null); } catch (e) {}
-    if (!added) { try { gainItem(it.id, 1, true, true); } catch (e2) {} return '孵化沒有成功'; }
-    say('<span class="text-green-300 font-bold">🐾 孵化成功！' + form + ' 已送往寵物保管。</span>');
+    if (!added) { try { gainItem(it.id, 1, true, true); } catch (e2) {} return '\u5b75\u5316\u6c92\u6709\u6210\u529f'; }
+    say('<span class="text-green-300 font-bold">\ud83d\udc3e \u5b75\u5316\u6210\u529f\uff01' + form + ' \u5df2\u9001\u5f80\u5bf5\u7269\u4fdd\u7ba1\u3002</span>');
     try { saveGame(); renderTabs(); } catch (e3) {}
     return '';
   };
@@ -1557,7 +1557,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
     var oUse = W.useItem;
     W.useItem = function (uid) {
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
-      if (d && d.eff === 'afk_pet_egg') { var w = hatch(it); if (w) say('<span class="text-red-400">' + w + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
+      if (d && d.eff === 'afk_pet_egg') { var w = hatch(it); if (w) say('<span class="text-red-400">' + w + '\u3002</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       return oUse.apply(this, arguments);
     };
     Object.keys(oUse).forEach(function (k) { if (!(k in W.useItem)) W.useItem[k] = oUse[k]; });
@@ -1587,7 +1587,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
     var t = new Date(Date.now() + 8 * 3600e3), dk = t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate();
     if (p.afkPet3DreamDay === dk) return;
     p.afkPet3DreamDay = dk; gainItem('afk_egg_dream', 1, true, true);
-    say('<span class="text-pink-300 font-bold">這一局贏了 ' + Number(net).toLocaleString() + ' 顆龍之鑽石——夢艷蝶循著光來了，留下一顆蛋！</span>');
+    say('<span class="text-pink-300 font-bold">\u9019\u4e00\u5c40\u8d0f\u4e86 ' + Number(net).toLocaleString() + ' \u9846\u9f8d\u4e4b\u947d\u77f3\u2014\u2014\u5922\u8277\u8776\u5faa\u8457\u5149\u4f86\u4e86\uff0c\u7559\u4e0b\u4e00\u9846\u86cb\uff01</span>');
   };
   
   var zodiacCheck = function () {
@@ -1595,7 +1595,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
     var seals = Z.H.map(function (h) { return h.seal; }).filter(Boolean); if (seals.length < 12) return;
     for (var i = 0; i < seals.length; i++) if (!(A.haveN(seals[i]) > 0)) return;
     p.afkPet3ZodEgg = 1; gainItem('afk_egg_zodiac', 1, true, true);
-    say('<span class="text-amber-300 font-bold">十二宮之印集齊，得到一顆黃道星獸的蛋！</span>'); try { saveGame(); } catch (e) {}
+    say('<span class="text-amber-300 font-bold">\u5341\u4e8c\u5bae\u4e4b\u5370\u96c6\u9f4a\uff0c\u5f97\u5230\u4e00\u9846\u9ec3\u9053\u661f\u7378\u7684\u86cb\uff01</span>'); try { saveGame(); } catch (e) {}
   };
   if (typeof W.tick === 'function') {
     var oT = W.tick;
@@ -1605,7 +1605,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
    
   
   
-  var TIERK = { 6: [80, 1.00, 1.00], 12: [120, 1.10, 1.10], 15: [160, 1.18, 1.15], 20: [200, 1.30, 1.25] }, TIER_N = { 6: '一', 12: '二', 15: '三', 20: '四' };
+  var TIERK = { 6: [80, 1.00, 1.00], 12: [120, 1.10, 1.10], 15: [160, 1.18, 1.15], 20: [200, 1.30, 1.25] }, TIER_N = { 6: '\u4e00', 12: '\u4e8c', 15: '\u4e09', 20: '\u56db' };
   var NEWK = {}; NEW.forEach(function (r) { NEWK[r[0]] = NEWK[r[1]] = TIERK[r[5]] || TIERK[6]; });
   var ownerCha = function () { var p = P(); return num(p && p.d && p.d.cha); };
   var tierOn = function (k) { return !!(k && on2() && ownerCha() >= k[0]); };
@@ -1626,7 +1626,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
       try {
         if (on2() && !catching()) {
           var k = eggKindFor(mob);
-          if (k && Math.random() < RATE[k]) { var eid = k === 'wild' ? wildEggId() : EGG[k][0]; if (gainItem(eid, 1, true, true) !== null) say('<span class="text-amber-200 font-bold">' + (mob.n || '怪物') + ' 掉了一顆' + DB.items[eid].n + '！</span>'); }
+          if (k && Math.random() < RATE[k]) { var eid = k === 'wild' ? wildEggId() : EGG[k][0]; if (gainItem(eid, 1, true, true) !== null) say('<span class="text-amber-200 font-bold">' + (mob.n || '\u602a\u7269') + ' \u6389\u4e86\u4e00\u9846' + DB.items[eid].n + '\uff01</span>'); }
         }
       } catch (e) {}
       return oCap.apply(this, arguments);
@@ -1636,29 +1636,29 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
 
    
   var goldEle = function (uid, ele) {
-    if (!on2()) return '還沒開放';
-    var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return '找不到這隻寵物';
-    try { if (typeof _petRejectForeignMutation === 'function' && _petRejectForeignMutation(pet)) return '這隻寵物正由其他角色帶著'; } catch (e) {}
-    if (pet.form !== '黃金龍') return '只有黃金龍可以選屬性';
-    if (!GOLD[ele]) return '沒有這種屬性';
-    if (!(pet.v3 && pet.v3.br)) return '要先選分支';
+    if (!on2()) return '\u9084\u6c92\u958b\u653e';
+    var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return '\u627e\u4e0d\u5230\u9019\u96bb\u5bf5\u7269';
+    try { if (typeof _petRejectForeignMutation === 'function' && _petRejectForeignMutation(pet)) return '\u9019\u96bb\u5bf5\u7269\u6b63\u7531\u5176\u4ed6\u89d2\u8272\u5e36\u8457'; } catch (e) {}
+    if (pet.form !== '\u9ec3\u91d1\u9f8d') return '\u53ea\u6709\u9ec3\u91d1\u9f8d\u53ef\u4ee5\u9078\u5c6c\u6027';
+    if (!GOLD[ele]) return '\u6c92\u6709\u9019\u7a2e\u5c6c\u6027';
+    if (!(pet.v3 && pet.v3.br)) return '\u8981\u5148\u9078\u5206\u652f';
     pet.form = GOLD[ele]; A.touch(pet);
     try { if (typeof petRosterSave === 'function') petRosterSave(); saveGame(); } catch (e) {}
-    say('<span class="text-amber-300 font-bold">黃金龍化為' + GOLD[ele] + '。</span>');
+    say('<span class="text-amber-300 font-bold">\u9ec3\u91d1\u9f8d\u5316\u70ba' + GOLD[ele] + '\u3002</span>');
     return '';
   };
   var act = function (fn, a, b) {
-    var w = ''; try { w = ({ goldEle: goldEle })[fn](a, b); } catch (e) { w = '沒有成功'; }
-    if (w) say('<span class="text-red-400">' + w + '。</span>');
+    var w = ''; try { w = ({ goldEle: goldEle })[fn](a, b); } catch (e) { w = '\u6c92\u6709\u6210\u529f'; }
+    if (w) say('<span class="text-red-400">' + w + '\u3002</span>');
     try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
   };
   var oRow = A.HOOK.rowExtra;
   A.HOOK.rowExtra = function (pet, otherOut) {
     var h = oRow ? (oRow.apply(this, arguments) || '') : '';
-    try { var kk = pet && NEWK[pet.form], df = pet && PET_BOOK[pet.form]; if (kk && df && on2()) h += '<br><span class="text-xs" style="color:' + (tierOn(kk) ? '#fde68a' : '#94a3b8') + '">' + TIER_N[df.cha] + '階寵物：主人魅力 ' + kk[0] + ' 以上時' + (kk[1] === 1 ? '沒有額外加強' : '傷害 +' + Math.round((kk[1] - 1) * 100) + '%、HP +' + Math.round((kk[2] - 1) * 100) + '%') + (tierOn(kk) ? '（生效中）' : '（主人魅力 ' + ownerCha() + '，還沒到）') + '</span>'; } catch (e0) {}
+    try { var kk = pet && NEWK[pet.form], df = pet && PET_BOOK[pet.form]; if (kk && df && on2()) h += '<br><span class="text-xs" style="color:' + (tierOn(kk) ? '#fde68a' : '#94a3b8') + '">' + TIER_N[df.cha] + '\u968e\u5bf5\u7269\uff1a\u4e3b\u4eba\u9b45\u529b ' + kk[0] + ' \u4ee5\u4e0a\u6642' + (kk[1] === 1 ? '\u6c92\u6709\u984d\u5916\u52a0\u5f37' : '\u50b7\u5bb3 +' + Math.round((kk[1] - 1) * 100) + '%\u3001HP +' + Math.round((kk[2] - 1) * 100) + '%') + (tierOn(kk) ? '\uff08\u751f\u6548\u4e2d\uff09' : '\uff08\u4e3b\u4eba\u9b45\u529b ' + ownerCha() + '\uff0c\u9084\u6c92\u5230\uff09') + '</span>'; } catch (e0) {}
     try {
-      if (!otherOut && pet && pet.form === '黃金龍' && pet.v3 && pet.v3.br) Object.keys(GOLD).forEach(function (e) {
-        h += ' <span role="button" tabindex="0" onclick="window.__afkPet3c.act(\'goldEle\',\'' + pet.uid + '\',\'' + e + '\')" class="afkp3-btn" style="border-color:#fbbf24;color:#fde68a" title="黃金龍化為' + GOLD[e] + '（屬性型，只能選一次）">化為' + GOLD[e] + '</span>';
+      if (!otherOut && pet && pet.form === '\u9ec3\u91d1\u9f8d' && pet.v3 && pet.v3.br) Object.keys(GOLD).forEach(function (e) {
+        h += ' <span role="button" tabindex="0" onclick="window.__afkPet3c.act(\'goldEle\',\'' + pet.uid + '\',\'' + e + '\')" class="afkp3-btn" style="border-color:#fbbf24;color:#fde68a" title="\u9ec3\u91d1\u9f8d\u5316\u70ba' + GOLD[e] + '\uff08\u5c6c\u6027\u578b\uff0c\u53ea\u80fd\u9078\u4e00\u6b21\uff09">\u5316\u70ba' + GOLD[e] + '</span>';
       });
     } catch (e) {}
     return h;
@@ -1666,22 +1666,22 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
 
    
   var STAGE_ART = W.__afkPetStageArt || {};   
-  var BR_ART = { spec: '特殊', phys: '物理', mag: '魔法', sup: '補助', tank: '坦型' };
+  var BR_ART = { spec: '\u7279\u6b8a', phys: '\u7269\u7406', mag: '\u9b54\u6cd5', sup: '\u88dc\u52a9', tank: '\u5766\u578b' };
   
-  var BASE_ART = { '伊弗利特': '寵物・伊弗利特', '哈維': '寵物・哈維', '格利芬': '寵物・格利芬', '獨角獸': '寵物・獨角獸', '黑豹': '寵物・黑豹' };
+  var BASE_ART = { '\u4f0a\u5f17\u5229\u7279': '\u5bf5\u7269\u30fb\u4f0a\u5f17\u5229\u7279', '\u54c8\u7dad': '\u5bf5\u7269\u30fb\u54c8\u7dad', '\u683c\u5229\u82ac': '\u5bf5\u7269\u30fb\u683c\u5229\u82ac', '\u7368\u89d2\u7378': '\u5bf5\u7269\u30fb\u7368\u89d2\u7378', '\u9ed1\u8c79': '\u5bf5\u7269\u30fb\u9ed1\u8c79' };
   
   var isPet = function (o) { try { return !!(o && !o.skId && typeof petsOutList === 'function' && petsOutList().indexOf(o) >= 0); } catch (e) { return false; } };
   var artForm = function (pet) {
     if (!on2() || !pet || !STAGE_ART[pet.form]) return null;
     var v = pet.v3; if (!v) return null;
-    if (v.reb) return pet.form + '＠轉生';
-    if (BR_ART[v.br]) return pet.form + '＠' + BR_ART[v.br];
+    if (v.reb) return pet.form + '\uff20\u8f49\u751f';
+    if (BR_ART[v.br]) return pet.form + '\uff20' + BR_ART[v.br];
     return null;
   };
   if (typeof W._petSpriteEl === 'function') {
     var oSpr = W._petSpriteEl;
     W._petSpriteEl = function (layer, pet) {
-      try { var f = artForm(pet) || (pet && on2() && BASE_ART[pet.form] && isPet(pet) && BASE_ART[pet.form]) || null; if (f) pet.formGfx = f; else if (pet && pet.formGfx && /＠|^寵物・/.test(pet.formGfx)) delete pet.formGfx; } catch (e) {}
+      try { var f = artForm(pet) || (pet && on2() && BASE_ART[pet.form] && isPet(pet) && BASE_ART[pet.form]) || null; if (f) pet.formGfx = f; else if (pet && pet.formGfx && /\uff20|^\u5bf5\u7269\u30fb/.test(pet.formGfx)) delete pet.formGfx; } catch (e) {}
       return oSpr.apply(this, arguments);
     };
     try { (0, eval)('_petSpriteEl = window._petSpriteEl'); } catch (e) {}

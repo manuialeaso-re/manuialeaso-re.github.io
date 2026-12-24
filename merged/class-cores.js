@@ -40,8 +40,8 @@
  function freeMode(){try{return !!(G()&&G().inWorld()&&G().field&&G().field.ready());}catch(e){return false;}}
  function cells(a,b){const g=G();const p=g&&g.point(a),q=g&&g.point(b);if(!p||!q)return null;return {d:Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y)),p,q};}
  const B=()=>{try{return CC.baseline(player);}catch(e){return 100;}};
- const SK={id:'class-core',name:'核心',plan:{channel:'magic'}};
- function log(msg){TRC('log:'+String(msg).split(/[：:！]/)[0]);try{if(W.__afkClassLogOn&&!W.__afkClassLogOn())return;if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
+ const SK={id:'class-core',name:'\u6838\u5fc3',plan:{channel:'magic'}};
+ function log(msg){TRC('log:'+String(msg).split(/[\uff1a:\uff01]/)[0]);try{if(W.__afkClassLogOn&&!W.__afkClassLogOn())return;if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
  const ORDER={4:'focus',5:'guard',6:'focus',7:'focus'};
  const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
  
@@ -83,7 +83,7 @@
  function inFlag(x){if(!freeMode()||!P.flag)return true;const q=pt(x);if(!q)return true;return Math.max(Math.abs(q.x-P.flag.x),Math.abs(q.y-P.flag.y))<=4+(typeof P.flagRange==='function'?N(P.flagRange()):0);}   
  
  let ILL=null;
- function ill(){if(!ILL||!Object.keys(ILL).length){ILL={};try{for(const k in DB.skills){const s=String(DB.skills[k].n||'');if(/幻覺：歐吉/.test(s))ILL.ogre=k;else if(/幻覺：巫妖/.test(s))ILL.lich=k;else if(/幻覺：鑽石高崙/.test(s))ILL.golem=k;}}catch(e){}}
+ function ill(){if(!ILL||!Object.keys(ILL).length){ILL={};try{for(const k in DB.skills){const s=String(DB.skills[k].n||'');if(/\u5e7b\u89ba\uff1a\u6b50\u5409/.test(s))ILL.ogre=k;else if(/\u5e7b\u89ba\uff1a\u5deb\u5996/.test(s))ILL.lich=k;else if(/\u5e7b\u89ba\uff1a\u947d\u77f3\u9ad8\u5d19/.test(s))ILL.golem=k;}}catch(e){}}
   const b=player.buffs||{},r={};for(const x in ILL)r[x]=N(b[ILL[x]])>0;return r;}
  
  W.__afkFlagDrain=e=>{try{return on&&blood('royal')&&flagOn()&&inFlag(e)?.5:1;}catch(x){return 1;}};
@@ -109,7 +109,7 @@
   else ia.forEach((x,i)=>{const y=ib[i];if(y.src!==x.src)y.src=x.src;if(y.className!==x.className)y.className=x.className;if(y.getAttribute('style')!==x.getAttribute('style'))y.setAttribute('style',x.getAttribute('style')||'');});
  }
  function cloneDraw(){
-  try{let b=document.getElementById('afk-clone-badge');if(P.cl.length&&!state.ff){if(!b){b=document.createElement('div');b.id='afk-clone-badge';b.style.cssText='position:fixed;left:8px;top:46px;z-index:60;padding:2px 8px;border:1px solid #a78bfa;border-radius:6px;color:#ede9fe;background:rgba(46,16,101,.82);font-size:13px;font-weight:700;pointer-events:none;box-shadow:0 0 8px rgba(167,139,250,.6)';document.body.appendChild(b);}const hits=P.cl.reduce((n,x)=>n+Math.max(0,x.hits),0);b.textContent='👥 幻象分身 ×'+P.cl.length+'（可再擋 '+hits+' 下）';b.style.display='';}else if(b)b.style.display='none';}catch(e){}
+  try{let b=document.getElementById('afk-clone-badge');if(P.cl.length&&!state.ff){if(!b){b=document.createElement('div');b.id='afk-clone-badge';b.style.cssText='position:fixed;left:8px;top:46px;z-index:60;padding:2px 8px;border:1px solid #a78bfa;border-radius:6px;color:#ede9fe;background:rgba(46,16,101,.82);font-size:13px;font-weight:700;pointer-events:none;box-shadow:0 0 8px rgba(167,139,250,.6)';document.body.appendChild(b);}const hits=P.cl.reduce((n,x)=>n+Math.max(0,x.hits),0);b.textContent='\ud83d\udc65 \u5e7b\u8c61\u5206\u8eab ×'+P.cl.length+'\uff08\u53ef\u518d\u64cb '+hits+' \u4e0b\uff09';b.style.display='';}else if(b)b.style.display='none';}catch(e){}
   try{for(let i=CLN.length-1;i>=0;i--)if(!CLN[i].isConnected)CLN.splice(i,1);const src=document.getElementById('player-morph-sprite');const want=src&&!state.ff?P.cl.length:0;
    while(CLN.length>want){const n=CLN.pop();n.remove();}
    while(CLN.length<want){const n=src.cloneNode(true);n.removeAttribute('id');n.classList.add('afk-core-clone');n.setAttribute('aria-hidden','true');n.style.pointerEvents='none';n.style.opacity='.55';n.style.filter='hue-rotate(200deg) saturate(1.6) drop-shadow(0 0 6px #a78bfa)';src.parentNode.insertBefore(n,src);CLN.push(n);}
@@ -128,7 +128,7 @@
   {const r=route();if(P.lastRoute!==r){const was=P.lastRoute;P.lastRoute=r;if(was!=null){Object.assign(P,FRESH());P.elements.clear();P.cl.length=0;P.clones=0;}}}
   if(!ML.length)P.once={};   
   
-  {const cds=player.classPath.cooldowns||{},snap=P.cdSnap||{},dn=Date.now();if(P.halfNext){for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>dn&&cds[k]!==snap[k]){cds[k]=dn+(cds[k]-dn)/2;P.halfNext=false;log('收割：這招冷卻減半');break;}}}P.cdSnap=Object.assign({},cds);}
+  {const cds=player.classPath.cooldowns||{},snap=P.cdSnap||{},dn=Date.now();if(P.halfNext){for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>dn&&cds[k]!==snap[k]){cds[k]=dn+(cds[k]-dn)/2;P.halfNext=false;log('\u6536\u5272\uff1a\u9019\u62db\u51b7\u537b\u6e1b\u534a');break;}}}P.cdSnap=Object.assign({},cds);}
   P.taken=P.taken.filter(x=>now-x.at<=3);
   
   if(P.scars.length){P.scars=P.scars.filter(s=>now<s.until);for(const s of P.scars){
@@ -140,34 +140,34 @@
    if(n===7){pay(.05);mult=1.5;dur=9;}
    P.order={type,mult:mult*N(hv('orderMult',1)),all:!!hv('orderAll',false)};P.orderUntil=now+dur;P.flag=pt(player);P.mark=null;P.markExt=false;
    if(n===6)for(const x of team())if(live(x)&&inFlag(x))heal(x,mhp(x)*.03);
-   if(blood('royal')&&N(W.__afkRoyalLast)>0){const d=N(W.__afkRoyalLast)*.5,g=W.LineageGrowth;if(g&&g.secondaryHit)for(const m of ML){try{g.secondaryHit(player,m,d,'phys');g.secondaryHit(player,m,d,'magic');}catch(e){}}log('鮮血皇帝：插旗再降一次血雨');}
-   log('王旗：'+({focus:'集火',guard:'固守',haste:'疾行'})[type]+(freeMode()?'（旗子周圍 8×8）':''));}
+   if(blood('royal')&&N(W.__afkRoyalLast)>0){const d=N(W.__afkRoyalLast)*.5,g=W.LineageGrowth;if(g&&g.secondaryHit)for(const m of ML){try{g.secondaryHit(player,m,d,'phys');g.secondaryHit(player,m,d,'magic');}catch(e){}}log('\u9bae\u8840\u7687\u5e1d\uff1a\u63d2\u65d7\u518d\u964d\u4e00\u6b21\u8840\u96e8');}
+   log('\u738b\u65d7\uff1a'+({focus:'\u96c6\u706b',guard:'\u56fa\u5b88',haste:'\u75be\u884c'})[type]+(freeMode()?'\uff08\u65d7\u5b50\u5468\u570d 8×8\uff09':''));}
   const fo=flagOn();
-  if(!fo&&P.flagWas&&n===6&&P.lightPool>0){const L=team().filter(live);for(const x of L)heal(x,P.lightPool/L.length);P.lightPool=0;log('光輝之旗：護盾爆開，治療全隊');}
+  if(!fo&&P.flagWas&&n===6&&P.lightPool>0){const L=team().filter(live);for(const x of L)heal(x,P.lightPool/L.length);P.lightPool=0;log('\u5149\u8f1d\u4e4b\u65d7\uff1a\u8b77\u76fe\u7206\u958b\uff0c\u6cbb\u7642\u5168\u968a');}
   P.flagWas=fo;
   if(fo&&otype('focus')){
-   if(!live(P.mark)){if(P.mark&&n===4&&!P.markExt){const big=ML.slice().sort((a,b)=>mhp(b)-mhp(a))[0];P.markExt=true;if(big){P.mark=big;P.orderUntil+=3;log('征服之旗：轉插到 '+(big.n||'最強的怪')+'，延長 3 秒');}}else P.mark=curTarget();}
+   if(!live(P.mark)){if(P.mark&&n===4&&!P.markExt){const big=ML.slice().sort((a,b)=>mhp(b)-mhp(a))[0];P.markExt=true;if(big){P.mark=big;P.orderUntil+=3;log('\u5f81\u670d\u4e4b\u65d7\uff1a\u8f49\u63d2\u5230 '+(big.n||'\u6700\u5f37\u7684\u602a')+'\uff0c\u5ef6\u9577 3 \u79d2');}}else P.mark=curTarget();}
    const t=P.mark;if(live(t)){const base=n===4?.2:.15;addVuln(t,'royal',(base+(n===4&&isMixed(t)?.1:0))*P.order.mult,1);}}
-  if(n===5){const k=comps().length;if(fo&&P.compN!=null&&k<P.compN&&!P.once.royalInv){P.once.royalInv=1;P.invUntil=now+3;log('守誓之牆：護衛倒下，全隊 3 秒無敵');}P.compN=k;}
+  if(n===5){const k=comps().length;if(fo&&P.compN!=null&&k<P.compN&&!P.once.royalInv){P.once.royalInv=1;P.invUntil=now+3;log('\u5b88\u8a93\u4e4b\u7246\uff1a\u8b77\u885b\u5012\u4e0b\uff0c\u5168\u968a 3 \u79d2\u7121\u6575');}P.compN=k;}
   
   if(n===8){const t=curTarget();const r=freeMode()&&t?cells(player,t):null;const nr=r&&r.d<=2;
-   if(nr){P.lastNear=now;P.gale=0;}else if(now-P.galeAt>=3&&now>=P.pierceUntil){P.galeAt=now;P.gale=Math.min(3,P.gale+1);if(P.gale>=3){P.pierceUntil=now+5;log('風之軌跡：5 秒內每一箭穿透');}}
+   if(nr){P.lastNear=now;P.gale=0;}else if(now-P.galeAt>=3&&now>=P.pierceUntil){P.galeAt=now;P.gale=Math.min(3,P.gale+1);if(P.gale>=3){P.pierceUntil=now+5;log('\u98a8\u4e4b\u8ecc\u8de1\uff1a5 \u79d2\u5167\u6bcf\u4e00\u7bad\u7a7f\u900f');}}
    if(P.pierceUntil&&now>=P.pierceUntil&&P.gale>=3)P.gale=0;}
-  if(n===9&&now-P.seasonAt>=10){P.prevSeason=P.season;P.prevUntil=now+5;P.seasonAt=now;P.season=(P.season+1)%4;log('四季：'+['春','夏','秋','冬'][P.season]);}
+  if(n===9&&now-P.seasonAt>=10){P.prevSeason=P.season;P.prevUntil=now+5;P.seasonAt=now;P.season=(P.season+1)%4;log('\u56db\u5b63\uff1a'+['\u6625','\u590f','\u79cb','\u51ac'][P.season]);}
   if(n===9&&seasonW(1))for(const m of ML)addVuln(m,'summer',.08*seasonW(1),1);
   if(n===9&&seasonW(3)&&Math.floor(now*2)%4===0){const a=API();if(a)for(const m of ML)try{a.status(m,'slow',2,20*seasonW(3));}catch(e){}}
   
   if(c==='dark'&&!P.stepReady&&now-P.stepAt>=N(hv('stepCd',8))){P.stepReady=true;}
   
-  if(c==='warrior'&&P.rage>=100&&now>=P.rageUntil){P.rageUntil=now+8+N(hv('rageAdd',0));P.rage=0;P.raging=true;P.rageAt=now;log('狂怒！');
-   if(n===22){const a=API();for(const x of team())if(live(x)&&a)try{a.mp(x,N(x.mmp)*.1);}catch(e){}log('震地戰吼：全隊回魔');}}
+  if(c==='warrior'&&P.rage>=100&&now>=P.rageUntil){P.rageUntil=now+8+N(hv('rageAdd',0));P.rage=0;P.raging=true;P.rageAt=now;log('\u72c2\u6012\uff01');
+   if(n===22){const a=API();for(const x of team())if(live(x)&&a)try{a.mp(x,N(x.mmp)*.1);}catch(e){}log('\u9707\u5730\u6230\u543c\uff1a\u5168\u968a\u56de\u9b54');}}
   if(c==='warrior'&&P.raging&&now>=P.rageUntil){P.raging=false;
-   if(n===20){for(const m of ML){if(!near(player,m,3))continue;hit(m,B()*1.5,'physical');stun(m,.5);}log('泰坦踏地');}
-   if(n===21&&P.warRise){P.warRise=false;heal(player,mhp(player)*.2);log('不倒：狂怒結束，回復 20% HP');}}
+   if(n===20){for(const m of ML){if(!near(player,m,3))continue;hit(m,B()*1.5,'physical');stun(m,.5);}log('\u6cf0\u5766\u8e0f\u5730');}
+   if(n===21&&P.warRise){P.warRise=false;heal(player,mhp(player)*.2);log('\u4e0d\u5012\uff1a\u72c2\u6012\u7d50\u675f\uff0c\u56de\u5fa9 20% HP');}}
   if(n===22&&now<P.rageUntil)for(const m of ML)if(near(player,m,3))addVuln(m,'warcry',.12,1);
   
-  if(n===26&&now-P.phraseAt>=12){P.phraseAt=now;P.phrase=(P.phrase+1)%4;P.phraseCnt++;log('龍語：'+['抗性','回復','迅擊','破鱗'][P.phrase]);
-   if(P.phraseCnt>=4){P.phraseCnt=0;P.soulUntil=now+6;log('龍魂降臨：四句同時生效 6 秒');}
+  if(n===26&&now-P.phraseAt>=12){P.phraseAt=now;P.phrase=(P.phrase+1)%4;P.phraseCnt++;log('\u9f8d\u8a9e\uff1a'+['\u6297\u6027','\u56de\u5fa9','\u8fc5\u64ca','\u7834\u9c57'][P.phrase]);
+   if(P.phraseCnt>=4){P.phraseCnt=0;P.soulUntil=now+6;log('\u9f8d\u9b42\u964d\u81e8\uff1a\u56db\u53e5\u540c\u6642\u751f\u6548 6 \u79d2');}
    if(phraseOn(1))for(const x of team())if(live(x))heal(x,mhp(x)*.03);}
   if(n===26&&phraseOn(3))for(const m of ML)addVuln(m,'dragonword',.12,1);
   
@@ -198,7 +198,7 @@
   
   if(k==='knight'&&n!==1&&P.stack>=N(hv('oathCap',3))){let x=1.6+N(hv('oathAdd',0));
    if(n===3)x+=Math.min(.6,Math.floor((1-hp(player)/mhp(player))*10)*.1);
-   if(n===0){if(P.seq>=4){P.seq=0;for(const mm of zone('basic')){hit(mm,B()*2,'magic');addVuln(mm,'cross',.10,5);}log('元素十字斬');}else{x*=1.3;log('劍印附魔：'+['火','水','風','地'][P.seq]);P.seq++;}}
+   if(n===0){if(P.seq>=4){P.seq=0;for(const mm of zone('basic')){hit(mm,B()*2,'magic');addVuln(mm,'cross',.10,5);}log('\u5143\u7d20\u5341\u5b57\u65ac');}else{x*=1.3;log('\u528d\u5370\u9644\u9b54\uff1a'+['\u706b','\u6c34','\u98a8','\u5730'][P.seq]);P.seq++;}}
    if(blood('knight'))flat+=P.taken.reduce((s,y)=>s+y.v,0)*.3*.2;
    P.stack=Math.min(3,N(hv('oathKeep',0)));P.oathT=t;P.oathAt=now;if(isBoss(t))x*=1+N(hv('oathBoss',0));
    if(free){const q=pt(t);if(q)P.scars.push({x:q.x,y:q.y,until:now+3,holy:n===2});}else{addVuln(t,'scar',.10,3);if(n===2)dimHolyHeal=true;}
@@ -238,15 +238,15 @@
   if(n===13){m*=1-.02*P.stars;if(now<P.barrierUntil)m*=.7;}
   if(n===26&&phraseOn(0))m*=.92;
   if(n===29&&P.clones>0){m*=.9;if(c.kind==='magic'&&live(att)&&Math.random()<.2){hit(att,c.damage,'magic');c.damage=0;return;}}
-  if(n===18&&P.guardFlag&&v!==player){const low=lowestN(1)[0];if(v===low){P.guardFlag=false;c.damage=0;if(live(att))hit(att,B(),'physical');log('夜幕披風：替隊友擋下並反擊');return;}}
+  if(n===18&&P.guardFlag&&v!==player){const low=lowestN(1)[0];if(v===low){P.guardFlag=false;c.damage=0;if(live(att))hit(att,B(),'physical');log('\u591c\u5e55\u62ab\u98a8\uff1a\u66ff\u968a\u53cb\u64cb\u4e0b\u4e26\u53cd\u64ca');return;}}
   if(v===player){
    if(k==='knight'&&n===1)m*=1-.04*P.stack;
    if(k==='warrior'&&now<P.rageUntil)m*=n===21?.7:.85;
-   if(k==='dragon'&&n===25){const t=curTarget();m*=1-.03*(t?ms(t).weak:0);if(P.reflectNext){P.reflectNext=false;if(live(att))hit(att,c.damage,'physical');c.damage=0;log('逆鱗：整擊反彈');return;}}
+   if(k==='dragon'&&n===25){const t=curTarget();m*=1-.03*(t?ms(t).weak:0);if(P.reflectNext){P.reflectNext=false;if(live(att))hit(att,c.damage,'physical');c.damage=0;log('\u9006\u9c57\uff1a\u6574\u64ca\u53cd\u5f48');return;}}
    if(n===18)m*=1-.03*P.shadow;
    if(n===16&&now<P.decoyUntil){P.decoyUntil=0;c.damage=0;return;}
    if(k==='illusion'&&P.cl.length&&n!==29){const x=P.cl[0];x.hits--;
-    if(blood('illusion')&&/織命/.test(String((tree()||{}).name||''))){const L=team().filter(live);for(const y of L)heal(y,c.damage*.5/L.length);}
+    if(blood('illusion')&&/\u7e54\u547d/.test(String((tree()||{}).name||''))){const L=team().filter(live);for(const y of L)heal(y,c.damage*.5/L.length);}
     c.damage=0;if(x.hits<=0)cloneGone(x,'hit',att);P.clones=P.cl.length;return;}
    if(k==='illusion'&&!freeMode()&&P.clones>0&&ill().golem)m*=.96;
   }
@@ -254,8 +254,8 @@
   c.damage*=m;
   
   if(c.damage>=hp(v)){
-   if(n===13&&now<P.barrierUntil&&!P.once.rise){P.once.rise=1;c.damage=Math.max(0,hp(v)-1);setTimeout(()=>heal(v,mhp(v)*.2),3000);log('星座結界：倒下後站起來');}
-   else if(v===player&&n===21&&now<P.rageUntil&&!P.once.rise){P.once.rise=1;c.damage=Math.max(0,hp(v)-1);P.rageUntil+=3;P.warRise=true;log('不倒：狂怒延長 3 秒');}}
+   if(n===13&&now<P.barrierUntil&&!P.once.rise){P.once.rise=1;c.damage=Math.max(0,hp(v)-1);setTimeout(()=>heal(v,mhp(v)*.2),3000);log('\u661f\u5ea7\u7d50\u754c\uff1a\u5012\u4e0b\u5f8c\u7ad9\u8d77\u4f86');}
+   else if(v===player&&n===21&&now<P.rageUntil&&!P.once.rise){P.once.rise=1;c.damage=Math.max(0,hp(v)-1);P.rageUntil+=3;P.warRise=true;log('\u4e0d\u5012\uff1a\u72c2\u6012\u5ef6\u9577 3 \u79d2');}}
   if(v===player&&n===1&&now<P.shieldUntil&&c.damage>0)setTimeout(()=>heal(player,c.damage*.3),0);
  }
  
@@ -265,11 +265,11 @@
   const n=sch(),mult=(1+.2*P.bloodBonus)*N(hv('burstMult',1));P.bloodBonus=0;const d=B()*2.5*mult;P.burstAt=T();P.burstN=(P.burstN||0)+1;TRC('burst');
   const hitL=dense();P.burstHit=hitL;
   for(const m of hitL){try{CC.damage(player,m,d,SK,{kind:'magic'});}catch(e){}if(blood('mage'))hit(m,d*.1,'true');}
-  P.burstUntil=T()+5;if(n===12)P.residue=why;log('元素爆發！'+(keep?'（精靈：不消耗層數）':''));
+  P.burstUntil=T()+5;if(n===12)P.residue=why;log('\u5143\u7d20\u7206\u767c\uff01'+(keep?'\uff08\u7cbe\u9748\uff1a\u4e0d\u6d88\u8017\u5c64\u6578\uff09':''));
  }
  function addEle(e,t){
   if(ELS.indexOf(e)<0)return;P.elements.add(e);const n=sch(),now=T();
-  if(n===15&&P.elements.size>=2&&P.elements.size<4&&hp(player)>mhp(player)*.5&&now-P.bloodBurstAt>=4){P.bloodBurstAt=now;const miss=ELS.filter(x=>!P.elements.has(x));pay(.03*miss.length);P.bloodBonus=miss.length;miss.forEach(x=>P.elements.add(x));log('血之元素：用血補上 '+miss.length+' 種');}
+  if(n===15&&P.elements.size>=2&&P.elements.size<4&&hp(player)>mhp(player)*.5&&now-P.bloodBurstAt>=4){P.bloodBurstAt=now;const miss=ELS.filter(x=>!P.elements.has(x));pay(.03*miss.length);P.bloodBonus=miss.length;miss.forEach(x=>P.elements.add(x));log('\u8840\u4e4b\u5143\u7d20\uff1a\u7528\u8840\u88dc\u4e0a '+miss.length+' \u7a2e');}
   if(P.elements.size>=4)burst(t,e);
  }
  function spiritArrow(t,dmg){
@@ -284,8 +284,8 @@
   if(n===7&&flagOn()&&inFlag(a)&&!mine)heal(a,c.actualDamage*(a===player?.06:.03));   
   if(a!==player)return;
   const dead=!(hp(t)>0);
-  if(n===16&&P.lastBack&&P.lastBack.t===t&&now-P.lastBack.at<=1&&dead){P.lastBack=null;P.stepReady=true;if(freeMode())P.decoyUntil=now+3;else P.killBack=true;log('影殺：影步冷卻歸零');}
-  if(n===17&&dead&&ms(t).poison>=10){for(const o of others(t,3)){const s=ms(o);s.poison=Math.max(s.poison,5);s.poisonUntil=now+6;addVuln(o,'poison',.02*s.poison,6);}log('毒霧擴散');}
+  if(n===16&&P.lastBack&&P.lastBack.t===t&&now-P.lastBack.at<=1&&dead){P.lastBack=null;P.stepReady=true;if(freeMode())P.decoyUntil=now+3;else P.killBack=true;log('\u5f71\u6bba\uff1a\u5f71\u6b65\u51b7\u537b\u6b78\u96f6');}
+  if(n===17&&dead&&ms(t).poison>=10){for(const o of others(t,3)){const s=ms(o);s.poison=Math.max(s.poison,5);s.poisonUntil=now+6;addVuln(o,'poison',.02*s.poison,6);}log('\u6bd2\u9727\u64f4\u6563');}
   if(n===19&&P.vamp){P.vamp=false;heal(player,c.actualDamage*.1);}
   if(mine)return;
   if(k==='elf'&&c.kind==='ranged'&&!skill){P.arrows++;const per=n===11&&hp(player)<mhp(player)*.5?5:N(hv('spiritPer',10,t));if(P.arrows%per===0)spiritArrow(t,c.actualDamage);
@@ -295,7 +295,7 @@
    if(n===21&&Math.floor(P.rage/10)>Math.floor(before/10))try{API().shield(player,mhp(player)*.02,{source:'class-core',owner:player});}catch(e){}}
   if(k==='dragon'){const s=ms(t);let add=1+(n===27&&skill?1:0);const ex=N(t.st&&t.st.expose);if(ex>s.exSeen){add++;if(blood('dragon'))for(const o of zone('basic'))if(o!==t){const so=ms(o);so.weak=Math.min(5,so.weak+1);}}s.exSeen=ex;
    s.weak=Math.min(5,s.weak+add);if(n===27&&skill)P.bloodPaid+=pay(.01);
-   if(n===25&&s.weak>=5&&!P.reflectNext){s.weak=0;P.reflectNext=true;log('逆鱗翻起：下一次受到的攻擊整擊反彈');}}
+   if(n===25&&s.weak>=5&&!P.reflectNext){s.weak=0;P.reflectNext=true;log('\u9006\u9c57\u7ffb\u8d77\uff1a\u4e0b\u4e00\u6b21\u53d7\u5230\u7684\u653b\u64ca\u6574\u64ca\u53cd\u5f48');}}
   if(k==='mage')addEle(c.element||'',t);
   if(k==='illusion'&&n===28){P.lastT=t;P.lastDmg=c.actualDamage;
    if(freeMode()){for(let i=0;i<P.cl.length;i++)hit(t,c.actualDamage*.3*N(hv('cloneMult',1)),'physical');}
@@ -303,14 +303,14 @@
  }
  function hurtAfter(c,before){
   const v=c.actor;if(v!==player||!player.classPath)return;const n=sch();
-  if(n===18&&before>0&&c.damage===0){P.shadow=Math.min(5,P.shadow+1);if(P.shadow>=5){P.shadow=0;P.guardFlag=true;log('夜幕披風：準備替隊友擋一次');}}
+  if(n===18&&before>0&&c.damage===0){P.shadow=Math.min(5,P.shadow+1);if(P.shadow>=5){P.shadow=0;P.guardFlag=true;log('\u591c\u5e55\u62ab\u98a8\uff1a\u6e96\u5099\u66ff\u968a\u53cb\u64cb\u4e00\u6b21');}}
  }
  
  function realHurt(c){
   const v=c.actor;if(v!==player||!player.classPath||!(N(c.actualDamage)>0)||c.origin==='reflection')return;const k=cls(),n=sch(),now=T();
   P.taken.push({at:now,v:N(c.actualDamage)});
   if(k==='knight'&&(c.kind==='melee'||c.normalAttack||blood('knight'))&&now-P.stackAt>=1){P.stackAt=now;const cap=n===1?5:N(hv('oathCap',3));P.stack=Math.min(cap,P.stack+1);
-   if(n===1&&P.stack>=5){P.stack=0;P.shieldUntil=now+3;try{for(const m of mobs()){if(!near(player,m,2)||isBoss(m)||typeof ironGuardTaunt!=='function')continue;ironGuardTaunt(m,player);if(m._ironGuardTaunt)m._ironGuardTaunt.until=state.ticks+30;}}catch(e){}log('不動誓約：舉盾 3 秒');}}
+   if(n===1&&P.stack>=5){P.stack=0;P.shieldUntil=now+3;try{for(const m of mobs()){if(!near(player,m,2)||isBoss(m)||typeof ironGuardTaunt!=='function')continue;ironGuardTaunt(m,player);if(m._ironGuardTaunt)m._ironGuardTaunt.until=state.ticks+30;}}catch(e){}log('\u4e0d\u52d5\u8a93\u7d04\uff1a\u8209\u76fe 3 \u79d2');}}
   if(k==='warrior')P.rage=Math.min(100,P.rage+(blood('warrior')&&isFour(c.attacker)?2:1));
  }
  function heals(name,c){
@@ -318,14 +318,14 @@
   if(name==='beforeHeal'){let m=1;if(n===9&&seasonW(0))m*=1+.2*seasonW(0);if(n===6&&flagOn())m*=1.2;if(n===2&&mine)m*=1+.1*P.stack;c.amount*=m;}
   if(name==='onHeal'&&mine){
    if(n===6&&flagOn()&&N(c.overheal)>0){const amt=N(c.overheal)*.5;try{API().shield(c.recipient||c.actor,amt,{source:'class-core',owner:player});}catch(e){}P.lightPool+=amt;}
-   if(c.actualHeal>0&&c.source!=='class-core'&&n===13){P.stars=Math.min(5,P.stars+1);if(P.stars>=5){P.stars=0;P.barrierUntil=now+4;log('星座結界 4 秒');}}}
+   if(c.actualHeal>0&&c.source!=='class-core'&&n===13){P.stars=Math.min(5,P.stars+1);if(P.stars>=5){P.stars=0;P.barrierUntil=now+4;log('\u661f\u5ea7\u7d50\u754c 4 \u79d2');}}}
  }
  
  function poison(c){if(sch()!==17||c.actor!==player||!c.target)return;const s=ms(c.target),now=T();if(now>s.poisonUntil)s.poison=0;s.poison=Math.min(10,s.poison+1);s.poisonUntil=now+6;addVuln(c.target,'poison',.02*s.poison,6);}
  
  const oCast=CC.cast;
  CC.cast=function(id,target,selected,p){const cds=on&&P.halfNext&&(!p||p===player)&&player.classPath?(player.classPath.cooldowns||(player.classPath.cooldowns={})):null;const before=cds?Object.assign({},cds):null;const r=oCast.apply(this,arguments);
-  try{if(cds){const now=Date.now();for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>now&&cds[k]!==before[k]){cds[k]=now+(cds[k]-now)/2;P.halfNext=false;log('收割：這招冷卻減半');break;}}}}catch(e){}return r;};
+  try{if(cds){const now=Date.now();for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>now&&cds[k]!==before[k]){cds[k]=now+(cds[k]-now)/2;P.halfNext=false;log('\u6536\u5272\uff1a\u9019\u62db\u51b7\u537b\u6e1b\u534a');break;}}}}catch(e){}return r;};
  const orig=CC.event;
  CC.event=function(name,c){
   if(!on)return orig.apply(this,arguments);

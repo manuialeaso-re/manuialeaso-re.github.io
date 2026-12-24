@@ -14,22 +14,22 @@
   function fmtKB(chars) { return (chars / 1024).toFixed(chars < 102.4 ? 2 : 1) + ' KB'; }
 
   
-  var FORM_BADGE = { lz: '壓縮', raw: '未壓縮', plain: '明文', empty: '' };
+  var FORM_BADGE = { lz: '\u58d3\u7e2e', raw: '\u672a\u58d3\u7e2e', plain: '\u660e\u6587', empty: '' };
 
   
   function friendlyLabel(key) {
-    var m, sfx = /_trad$/.test(key) ? '（傳統模式）' : (/_classic$/.test(key) ? '（經典模式）' : '');   
-    if ((m = /^lineage_idle_save_(\d+)_bak$/.exec(key))) return '存檔 ' + m[1] + ' 的匯入前備份';
-    if ((m = /^lineage_idle_save_(\d+)$/.exec(key))) return '存檔 ' + m[1];
-    if (/warehouse/i.test(key)) return '共用倉庫' + sfx;
-    if (/carddex/i.test(key)) return '卡片收集冊（怪物卡收集進度）' + sfx;       
-    if (/equipdex/i.test(key)) return '裝備收集冊（裝備收集進度）' + sfx;         
-    if (/mob_hp/i.test(key)) return '場上怪物 HP（戰鬥暫存）';
-    if (/mob_status/i.test(key)) return '場上怪物異常狀態（戰鬥暫存）';
-    if (/vfx_off/i.test(key)) return '特效開關設定';
-    if (/combat_filter/i.test(key)) return '戰鬥訊息過濾設定';
-    if (/audit_watch/i.test(key)) return '統計追蹤清單';
-    if (/^afk[-_]/i.test(key)) return '外掛設定';
+    var m, sfx = /_trad$/.test(key) ? '\uff08\u50b3\u7d71\u6a21\u5f0f\uff09' : (/_classic$/.test(key) ? '\uff08\u7d93\u5178\u6a21\u5f0f\uff09' : '');   
+    if ((m = /^lineage_idle_save_(\d+)_bak$/.exec(key))) return '\u5b58\u6a94 ' + m[1] + ' \u7684\u532f\u5165\u524d\u5099\u4efd';
+    if ((m = /^lineage_idle_save_(\d+)$/.exec(key))) return '\u5b58\u6a94 ' + m[1];
+    if (/warehouse/i.test(key)) return '\u5171\u7528\u5009\u5eab' + sfx;
+    if (/carddex/i.test(key)) return '\u5361\u7247\u6536\u96c6\u518a\uff08\u602a\u7269\u5361\u6536\u96c6\u9032\u5ea6\uff09' + sfx;       
+    if (/equipdex/i.test(key)) return '\u88dd\u5099\u6536\u96c6\u518a\uff08\u88dd\u5099\u6536\u96c6\u9032\u5ea6\uff09' + sfx;         
+    if (/mob_hp/i.test(key)) return '\u5834\u4e0a\u602a\u7269 HP\uff08\u6230\u9b25\u66ab\u5b58\uff09';
+    if (/mob_status/i.test(key)) return '\u5834\u4e0a\u602a\u7269\u7570\u5e38\u72c0\u614b\uff08\u6230\u9b25\u66ab\u5b58\uff09';
+    if (/vfx_off/i.test(key)) return '\u7279\u6548\u958b\u95dc\u8a2d\u5b9a';
+    if (/combat_filter/i.test(key)) return '\u6230\u9b25\u8a0a\u606f\u904e\u6ffe\u8a2d\u5b9a';
+    if (/audit_watch/i.test(key)) return '\u7d71\u8a08\u8ffd\u8e64\u6e05\u55ae';
+    if (/^afk[-_]/i.test(key)) return '\u5916\u639b\u8a2d\u5b9a';
     return '';
   }
 
@@ -70,27 +70,27 @@
 
     var html = '';
     html += '<div class="m-stg-total">' +
-      '目前共用 <b>' + fmtKB(data.total) + '</b>' +
-      '<span class="m-stg-cap">（約佔 ~5 MB 上限的 ' + pctCap.toFixed(1) + '%）</span>' +
+      '\u76ee\u524d\u5171\u7528 <b>' + fmtKB(data.total) + '</b>' +
+      '<span class="m-stg-cap">\uff08\u7d04\u4f54 ~5 MB \u4e0a\u9650\u7684 ' + pctCap.toFixed(1) + '%\uff09</span>' +
       '<div class="m-stg-capbar"><div class="m-stg-capbar-fill" style="width:' + Math.min(100, pctCap).toFixed(1) + '%"></div></div>' +
       '</div>';
 
     
     
     if (data.rawChars > 0) {
-      html += '<div class="m-stg-warn">⚠ 其中 <b>' + fmtKB(data.rawChars) + '</b> 的存檔是「<b>未壓縮</b>」狀態' +
-        '（下方標紅 <span class="m-stg-form m-stg-form-raw">未壓縮</span> 的項目）。正常會自動壓縮成原本的約 1/10,' +
-        '壓縮沒生效時空間會被灌爆。可到首頁左上角 <b>🎚️ 介面</b> 打開 <b>「存檔即時壓縮」</b>,'
-        + '之後每次存檔都會當場壓好(不再留未壓縮),佔用縮到約 1/10。<br>'
-        + '<b>缺點</b>:壓縮改成存檔的當下做,每次存檔會多花一點時間'
-        + '(桌機約 0.02~0.1 秒幾乎無感;手機大存檔可能到 0.4 秒,存檔瞬間偶爾會小卡一下)。'
-        + '空間沒問題的人不用開。</div>';
+      html += '<div class="m-stg-warn">\u26a0 \u5176\u4e2d <b>' + fmtKB(data.rawChars) + '</b> \u7684\u5b58\u6a94\u662f\u300c<b>\u672a\u58d3\u7e2e</b>\u300d\u72c0\u614b' +
+        '\uff08\u4e0b\u65b9\u6a19\u7d05 <span class="m-stg-form m-stg-form-raw">\u672a\u58d3\u7e2e</span> \u7684\u9805\u76ee\uff09\u3002\u6b63\u5e38\u6703\u81ea\u52d5\u58d3\u7e2e\u6210\u539f\u672c\u7684\u7d04 1/10,' +
+        '\u58d3\u7e2e\u6c92\u751f\u6548\u6642\u7a7a\u9593\u6703\u88ab\u704c\u7206\u3002\u53ef\u5230\u9996\u9801\u5de6\u4e0a\u89d2 <b>\ud83c\udf9a\ufe0f \u4ecb\u9762</b> \u6253\u958b <b>\u300c\u5b58\u6a94\u5373\u6642\u58d3\u7e2e\u300d</b>,'
+        + '\u4e4b\u5f8c\u6bcf\u6b21\u5b58\u6a94\u90fd\u6703\u7576\u5834\u58d3\u597d(\u4e0d\u518d\u7559\u672a\u58d3\u7e2e),\u4f54\u7528\u7e2e\u5230\u7d04 1/10\u3002<br>'
+        + '<b>\u7f3a\u9ede</b>:\u58d3\u7e2e\u6539\u6210\u5b58\u6a94\u7684\u7576\u4e0b\u505a,\u6bcf\u6b21\u5b58\u6a94\u6703\u591a\u82b1\u4e00\u9ede\u6642\u9593'
+        + '(\u684c\u6a5f\u7d04 0.02~0.1 \u79d2\u5e7e\u4e4e\u7121\u611f;\u624b\u6a5f\u5927\u5b58\u6a94\u53ef\u80fd\u5230 0.4 \u79d2,\u5b58\u6a94\u77ac\u9593\u5076\u723e\u6703\u5c0f\u5361\u4e00\u4e0b)\u3002'
+        + '\u7a7a\u9593\u6c92\u554f\u984c\u7684\u4eba\u4e0d\u7528\u958b\u3002</div>';
     }
 
-    if (data.rows.length) html += '<button id="m-stg-copy" class="m-stg-copybtn">📋 複製完整清單</button>';
+    if (data.rows.length) html += '<button id="m-stg-copy" class="m-stg-copybtn">\ud83d\udccb \u8907\u88fd\u5b8c\u6574\u6e05\u55ae</button>';
 
     if (!data.rows.length) {
-      html += '<div class="m-stg-empty">localStorage 目前是空的（沒有任何存檔）。</div>';
+      html += '<div class="m-stg-empty">localStorage \u76ee\u524d\u662f\u7a7a\u7684\uff08\u6c92\u6709\u4efb\u4f55\u5b58\u6a94\uff09\u3002</div>';
     } else {
       html += '<div class="m-stg-list">';
       data.rows.forEach(function (r) {
@@ -105,20 +105,20 @@
             '<span class="m-stg-size">' + fmtKB(r.chars) + '</span>' +
           '</div>' +
           '<div class="m-stg-bar"><div class="m-stg-bar-fill" style="width:' + barW.toFixed(1) + '%"></div></div>' +
-          '<div class="m-stg-share">' + share.toFixed(1) + '% of 已用</div>' +
+          '<div class="m-stg-share">' + share.toFixed(1) + '% of \u5df2\u7528</div>' +
         '</div>';
       });
       html += '</div>';
     }
-    html += '<div class="m-stg-foot">純檢查、不會更動任何資料。存檔由原作者管理,本頁只是讓你看用量。</div>';
+    html += '<div class="m-stg-foot">\u7d14\u6aa2\u67e5\u3001\u4e0d\u6703\u66f4\u52d5\u4efb\u4f55\u8cc7\u6599\u3002\u5b58\u6a94\u7531\u539f\u4f5c\u8005\u7ba1\u7406,\u672c\u9801\u53ea\u662f\u8b93\u4f60\u770b\u7528\u91cf\u3002</div>';
     return html;
   }
 
   
   function buildReportText(data) {
     var lines = [];
-    lines.push('存檔空間用量  總計 ' + fmtKB(data.total) + '（' + (data.total / CAP_CHARS * 100).toFixed(1) + '% of ~5MB）'
-      + (data.rawChars > 0 ? '  未壓縮 ' + fmtKB(data.rawChars) : ''));
+    lines.push('\u5b58\u6a94\u7a7a\u9593\u7528\u91cf  \u7e3d\u8a08 ' + fmtKB(data.total) + '\uff08' + (data.total / CAP_CHARS * 100).toFixed(1) + '% of ~5MB\uff09'
+      + (data.rawChars > 0 ? '  \u672a\u58d3\u7e2e ' + fmtKB(data.rawChars) : ''));
     lines.push('----');
     data.rows.forEach(function (r) {
       var tag = FORM_BADGE[r.form] || r.form || '?';
@@ -139,12 +139,12 @@
   function copyReport() {
     var text = buildReportText(collect());
     var btn = document.getElementById('m-stg-copy');
-    var flash = function (msg) { if (btn) { btn.textContent = msg; setTimeout(function () { btn.textContent = '📋 複製完整清單'; }, 1600); } };
+    var flash = function (msg) { if (btn) { btn.textContent = msg; setTimeout(function () { btn.textContent = '\ud83d\udccb \u8907\u88fd\u5b8c\u6574\u6e05\u55ae'; }, 1600); } };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash('✓ 已複製'); },
-        function () { flash(_copyFallback(text) ? '✓ 已複製' : '複製失敗,請手動選取'); });
+      navigator.clipboard.writeText(text).then(function () { flash('\u2713 \u5df2\u8907\u88fd'); },
+        function () { flash(_copyFallback(text) ? '\u2713 \u5df2\u8907\u88fd' : '\u8907\u88fd\u5931\u6557,\u8acb\u624b\u52d5\u9078\u53d6'); });
     } else {
-      flash(_copyFallback(text) ? '✓ 已複製' : '複製失敗,請手動選取');
+      flash(_copyFallback(text) ? '\u2713 \u5df2\u8907\u88fd' : '\u8907\u88fd\u5931\u6557,\u8acb\u624b\u52d5\u9078\u53d6');
     }
   }
 
@@ -162,7 +162,7 @@
 
   
   var MENU_ITEMS = [
-    { label: '🔍 檢查存檔大小', onClick: openModal }
+    { label: '\ud83d\udd0d \u6aa2\u67e5\u5b58\u6a94\u5927\u5c0f', onClick: openModal }
   ];
 
   function buildModal() {
@@ -172,8 +172,8 @@
     modal.innerHTML =
       '<div id="m-stg-card">' +
         '<div id="m-stg-head">' +
-          '<span id="m-stg-title">📦 存檔空間用量</span>' +
-          '<button id="m-stg-close" title="關閉">✕</button>' +
+          '<span id="m-stg-title">\ud83d\udce6 \u5b58\u6a94\u7a7a\u9593\u7528\u91cf</span>' +
+          '<button id="m-stg-close" title="\u95dc\u9589">\u2715</button>' +
         '</div>' +
         '<div id="m-stg-body"></div>' +
       '</div>';
@@ -239,7 +239,7 @@
 
   function init() {
     var menu = document.getElementById('main-menu');
-    if (!menu) { console.warn('[AFK-storage] 找不到 #main-menu,設定鈕停用。'); return; }
+    if (!menu) { console.warn('[AFK-storage] \u627e\u4e0d\u5230 #main-menu,\u8a2d\u5b9a\u9215\u505c\u7528\u3002'); return; }
     if (document.getElementById('afk-stg-wrap')) return;
     injectCSS();
     buildModal();
@@ -249,7 +249,7 @@
     var gear = document.createElement('button');
     gear.id = 'afk-stg-gear';
     gear.type = 'button';
-    gear.textContent = '⚙ 其他功能';
+    gear.textContent = '\u2699 \u5176\u4ed6\u529f\u80fd';
     var list = document.createElement('div');
     list.id = 'afk-stg-menu';
     wrap.appendChild(gear);
@@ -275,7 +275,7 @@
     function closeMenu() { if (menuLayer && window.AFK_UI) AFK_UI.closeLayer(menuLayer); else dismissMenu(); }
     function openMenu() {
       renderMenu();
-      var closeButton = document.createElement('button'); closeButton.id = 'afk-stg-close'; closeButton.type = 'button'; closeButton.textContent = '關閉選單'; closeButton.addEventListener('click', closeMenu); list.appendChild(closeButton);
+      var closeButton = document.createElement('button'); closeButton.id = 'afk-stg-close'; closeButton.type = 'button'; closeButton.textContent = '\u95dc\u9589\u9078\u55ae'; closeButton.addEventListener('click', closeMenu); list.appendChild(closeButton);
       
       document.body.appendChild(list); list.classList.add('open'); gear.classList.add('on');
       if (window.AFK_UI && AFK_UI.openLayer) menuLayer = AFK_UI.openLayer(dismissMenu);
@@ -287,7 +287,7 @@
     
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target) && !list.contains(e.target)) closeMenu(); });
 
-    console.log('[AFK-storage] hooks OK — 首頁設定鈕(檢查存檔大小)已啟用。');
+    console.log('[AFK-storage] hooks OK \u2014 \u9996\u9801\u8a2d\u5b9a\u9215(\u6aa2\u67e5\u5b58\u6a94\u5927\u5c0f)\u5df2\u555f\u7528\u3002');
   }
 
   ready(init);

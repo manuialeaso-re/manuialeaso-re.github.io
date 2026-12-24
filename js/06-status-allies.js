@@ -18,7 +18,7 @@ function bindMobBlockedVs(m, target) {
     if (!(m && m.st && m.st.bind > 0) || !isRangedArmed(target)) return false;
     if (state.ticks - (m._bindLogAt == null ? -999 : m._bindLogAt) >= 30) {   
         m._bindLogAt = state.ticks;
-        logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 被束縛住，構不到遠距離攻擊的你們。`, 'miss');
+        logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u88ab\u675f\u7e1b\u4f4f\uff0c\u69cb\u4e0d\u5230\u9060\u8ddd\u96e2\u653b\u64ca\u7684\u4f60\u5011\u3002`, 'miss');
     }
     return true;
 }
@@ -37,15 +37,15 @@ function mobActDisabled(m) {
 }
 
 function mobWake(m) {
-    if(m.st && m.st.sleep > 0) { m.st.sleep = 0; logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 從沉睡中醒來。`, 'magic'); }
+    if(m.st && m.st.sleep > 0) { m.st.sleep = 0; logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u5f9e\u6c89\u7761\u4e2d\u9192\u4f86\u3002`, 'magic'); }
 }
 function traumaPhysicalBonus(target) {
     return (target && target._trauma && target._trauma.until > state.ticks) ? (target._trauma.dmg || 5) * (target._trauma.s || 1) : 0;
 }
-const STATUS_NAME = { freeze:'冰凍', stun:'暈眩', stone:'石化', sleep:'沉睡', paralyze:'麻痺', poison:'中毒',
-    blind:'目盲', weaken:'弱化', disease:'疾病', vacuum:'真空', broken:'損壞', slow:'緩速', mrhalf:'魔抗減半', magicseal:'魔法封印', fragile:'脆弱', shatter:'碎裂', armorbreak:'破甲', confuse:'混亂', panic:'恐慌', guardbreak:'護衛毀滅', terror:'恐懼', doom:'死神', muddywater:'污濁', bind:'束縛' };   
+const STATUS_NAME = { freeze:'\u51b0\u51cd', stun:'\u6688\u7729', stone:'\u77f3\u5316', sleep:'\u6c89\u7761', paralyze:'\u9ebb\u75fa', poison:'\u4e2d\u6bd2',
+    blind:'\u76ee\u76f2', weaken:'\u5f31\u5316', disease:'\u75be\u75c5', vacuum:'\u771f\u7a7a', broken:'\u640d\u58de', slow:'\u7de9\u901f', mrhalf:'\u9b54\u6297\u6e1b\u534a', magicseal:'\u9b54\u6cd5\u5c01\u5370', fragile:'\u8106\u5f31', shatter:'\u788e\u88c2', armorbreak:'\u7834\u7532', confuse:'\u6df7\u4e82', panic:'\u6050\u614c', guardbreak:'\u8b77\u885b\u6bc0\u6ec5', terror:'\u6050\u61fc', doom:'\u6b7b\u795e', muddywater:'\u6c61\u6fc1', bind:'\u675f\u7e1b' };   
 
-const STATUS_MSG = { magicseal:'的魔法遭到封印了。' };
+const STATUS_MSG = { magicseal:'\u7684\u9b54\u6cd5\u906d\u5230\u5c01\u5370\u4e86\u3002' };
 
 const BOSS_IMMUNE = ['freeze','stun','stone','sleep','paralyze','bind'];   
 
@@ -71,7 +71,7 @@ function applyMobStatus(m, st, skillName, damageCoef) {
     
     
     if(!st.force && !abnormalMagicHit(m, undefined, st.hitOff)) {
-        logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 抵抗了${skillName || '異常狀態'}。`, 'miss');
+        logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u62b5\u6297\u4e86${skillName || '\u7570\u5e38\u72c0\u614b'}\u3002`, 'miss');
         return;
     }
     
@@ -91,11 +91,11 @@ function applyMobStatus(m, st, skillName, damageCoef) {
     
     
     if(k !== 'poison') {
-        let prefix = skillName ? `施展 ${skillName}，` : ``;
+        let prefix = skillName ? `\u65bd\u5c55 ${skillName}\uff0c` : ``;
         if(STATUS_MSG[k]) {
             logCombat(`${prefix}<span class="${getMobColor(m.lv)}">${m.n}</span> ${STATUS_MSG[k]}`, 'magic');
         } else {
-            logCombat(`${prefix}對 <span class="${getMobColor(m.lv)}">${m.n}</span> 造成 ${STATUS_NAME[k]||k} 狀態。`, 'magic');
+            logCombat(`${prefix}\u5c0d <span class="${getMobColor(m.lv)}">${m.n}</span> \u9020\u6210 ${STATUS_NAME[k]||k} \u72c0\u614b\u3002`, 'magic');
         }
     }
 }
@@ -104,7 +104,7 @@ function mobHasTag(m, tag) {
     
     
     if(tag === 'element') return !!m.elem;
-    if(tag === '硬皮') return !!m.hard;   
+    if(tag === '\u786c\u76ae') return !!m.hard;   
     return false;
 }
 
@@ -118,10 +118,10 @@ function mobHasTag(m, tag) {
 function initHardSkin(m) {
     if (!m || !m.hard) return;
     let mx;
-    if (m.n === '肯特城門' || m.n === '風木城門') mx = Math.max(1, player.lv);              
-    else if (m.n === '肯特守護塔' || m.n === '風木守護塔') mx = Math.max(1, Math.floor(player.lv / 2));   
+    if (m.n === '\u80af\u7279\u57ce\u9580' || m.n === '\u98a8\u6728\u57ce\u9580') mx = Math.max(1, player.lv);              
+    else if (m.n === '\u80af\u7279\u5b88\u8b77\u5854' || m.n === '\u98a8\u6728\u5b88\u8b77\u5854') mx = Math.max(1, Math.floor(player.lv / 2));   
     else {
-        let per = ['安塔瑞斯', '法利昂', '巴拉卡斯', '林德拜爾'].includes(m.n) ? 2 : (m.boss ? 1 : 0.5);   
+        let per = ['\u5b89\u5854\u745e\u65af', '\u6cd5\u5229\u6602', '\u5df4\u62c9\u5361\u65af', '\u6797\u5fb7\u62dc\u723e'].includes(m.n) ? 2 : (m.boss ? 1 : 0.5);   
         mx = Math.max(1, Math.floor((m.lv || 1) * per));   
     }
     m.hardSkinMax = mx;
@@ -152,7 +152,7 @@ function tryInstakill(m, ik, skillName, idx, deferKill) {
     if(typeof ik.p === 'number') { if(Math.random() >= ik.p) return false; }
     else if(!abnormalMagicHit(m, ik.cap)) return false;
 
-    logCombat(`${skillName} 使 <span class="${getMobColor(m.lv)}">${m.n}</span> 立即死亡！`, 'player-special');
+    logCombat(`${skillName} \u4f7f <span class="${getMobColor(m.lv)}">${m.n}</span> \u7acb\u5373\u6b7b\u4ea1\uff01`, 'player-special');
     m.curHp = 0;
     
     
@@ -197,7 +197,7 @@ function processMobStatusTick(m, i) {
             if (typeof window.__afkDotCap === 'function') _pdc.dmg = window.__afkDotCap(m, _pdc.dmg);    
             window.__dmgDot&&window.__dmgDot(m); m.curHp -= (_pdc.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(window.AFK_CARD_COMBAT.sourceActor(s.poisonSrc),m,_pdc.dmg,{kind:'dot',dotCapped:true}):_pdc.dmg));   m.justHit = 'magic'; mobWake(m); _dpsCreditDot(s.poisonSrc, _pdc.dmg);   
             window.__dmgDot&&window.__dmgDot(m,'poison',_pdc.dmg);    
-            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 受到中毒傷害 ${_pdc.dmg} 點。${_pdc.crit ? ' <span class="text-yellow-500 font-bold">(爆擊!)</span>' : ''}`, 'dot');   
+            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u53d7\u5230\u4e2d\u6bd2\u50b7\u5bb3 ${_pdc.dmg} \u9ede\u3002${_pdc.crit ? ' <span class="text-yellow-500 font-bold">(\u7206\u64ca!)</span>' : ''}`, 'dot');   
             if(m.curHp <= 0) { killMob(i); return true; }
         }
         if(s.poison <= 0) { s.poisonStacks = 0; s.poisonUnit = 0; s.poisonDmg = 0; s.poisonSrc = undefined; }   
@@ -219,7 +219,7 @@ function processMobStatusTick(m, i) {
             if (typeof window.__afkDotCap === 'function') _bdc.dmg = window.__afkDotCap(m, _bdc.dmg, { owner: window.AFK_CARD_COMBAT ? window.AFK_CARD_COMBAT.sourceActor(_bTop) : null });    
             window.__dmgDot&&window.__dmgDot(m); m.curHp -= (_bdc.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(window.AFK_CARD_COMBAT.sourceActor(_bTop),m,_bdc.dmg,{kind:'dot',dotCapped:true}):_bdc.dmg)); m.justHit = 'magic'; mobWake(m); if (_bSum > 0) { for (let _bk in _bsrc) _dpsCreditDot(_bsrc[_bk].s, Math.round(_bdc.dmg * _bsrc[_bk].v / _bSum)); } else _dpsCreditDot(m._bleedSrc, _bdc.dmg);   
             window.__dmgDot&&window.__dmgDot(m,'bleed',_bdc.dmg);    
-            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 受到出血傷害 ${_bdc.dmg} 點（${m.bleeds.length} 層）。${_bdc.crit ? ' <span class="text-yellow-500 font-bold">(爆擊!)</span>' : ''}`, 'dot');   
+            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u53d7\u5230\u51fa\u8840\u50b7\u5bb3 ${_bdc.dmg} \u9ede\uff08${m.bleeds.length} \u5c64\uff09\u3002${_bdc.crit ? ' <span class="text-yellow-500 font-bold">(\u7206\u64ca!)</span>' : ''}`, 'dot');   
             if(m.curHp <= 0) { killMob(i); return true; }
             if(!state.ff) renderMobs();
         }
@@ -233,7 +233,7 @@ function processMobStatusTick(m, i) {
             if (window.AFK_RELIC_RUNTIME) _udc.dmg=window.AFK_RELIC_RUNTIME.dotCap(m,_udc.dmg);
             window.__dmgDot&&window.__dmgDot(m); m.curHp -= (_udc.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(window.AFK_CARD_COMBAT.sourceActor(m._burstPoison.src),m,_udc.dmg,{kind:'dot',dotCapped:true}):_udc.dmg));   m.justHit = 'magic'; mobWake(m); _dpsCreditDot(m._burstPoison.src, _udc.dmg);   
             window.__dmgDot&&window.__dmgDot(m,'poison',_udc.dmg);    
-            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 受到猛爆劇毒傷害 ${_udc.dmg} 點。${_udc.crit ? ' <span class="text-yellow-500 font-bold">(爆擊!)</span>' : ''}`, 'dot');   
+            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u53d7\u5230\u731b\u7206\u5287\u6bd2\u50b7\u5bb3 ${_udc.dmg} \u9ede\u3002${_udc.crit ? ' <span class="text-yellow-500 font-bold">(\u7206\u64ca!)</span>' : ''}`, 'dot');   
             if(m.curHp <= 0) { m._burstPoison = null; killMob(i); return true; }
             if(!state.ff) renderMobs();
         }
@@ -246,7 +246,7 @@ function processMobStatusTick(m, i) {
             let _fdc = _teamDotCrit(m._burnDot.dmg);   
             window.__dmgDot&&window.__dmgDot(m); m.curHp -= (_fdc.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(window.AFK_CARD_COMBAT.sourceActor(m._burnDot.src),m,_fdc.dmg,{kind:'dot'}):_fdc.dmg)); m.justHit = 'fire'; mobWake(m); _dpsCreditDot(m._burnDot.src, _fdc.dmg);   
             window.__dmgDot&&window.__dmgDot(m,'burn',_fdc.dmg);    
-            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> 受到灼燒傷害 ${_fdc.dmg} 點。${_fdc.crit ? ' <span class="text-yellow-500 font-bold">(爆擊!)</span>' : ''}`, 'dot');   
+            logCombat(`<span class="${getMobColor(m.lv)}">${m.n}</span> \u53d7\u5230\u707c\u71d2\u50b7\u5bb3 ${_fdc.dmg} \u9ede\u3002${_fdc.crit ? ' <span class="text-yellow-500 font-bold">(\u7206\u64ca!)</span>' : ''}`, 'dot');   
             if(m.curHp <= 0) { m._burnDot = null; killMob(i); return true; }
             if(!state.ff) renderMobs();
         }
@@ -258,13 +258,13 @@ function processMobStatusTick(m, i) {
 
 function summonTierByLevel(lv) {
     
-    if(lv >= 72) return { n:'召喚：黑豹', dmgDice:[2,14], dmgDiv:6, dmgLvDiv:10, dmgMult:1.28, hardSkinPen:0.75, interval:10, kind:'melee', hitLvOff:20, proc:{ p:1, cd:80, dmgDice:[6,10], ele:'none', name:'撕咬' } };
-    if(lv >= 64) return { n:'召喚：地獄束縛犬', dmgDice:[3,15], dmgDiv:4, dmgLvDiv:15, dmgMult:1.22, hardSkinPen:0.50, interval:20, kind:'melee', hitLvOff:15, proc:{ p:1, cd:100, dmgDice:[4,12], ele:'fire', name:'噴火' } };
-    if(lv >= 60) return { n:'召喚：地獄奴隸', dmgDice:[3,12], dmgDiv:4, dmgLvDiv:20, dmgMult:1.18, hardSkinPen:0.50, interval:20, kind:'melee', hitLvOff:12, proc:{ p:1, cd:120, dmgDice:[1,32], ele:'earth', name:'地獄之牙' } };
-    if(lv >= 52) return { n:'召喚：魔狼', dmgDice:[1,15], dmgDiv:5, dmgLvDiv:25, dmgMult:1.12, hardSkinPen:0.25, interval:10, kind:'melee', hitLvOff:10 };
-    if(lv >= 40) return { n:'召喚：食人妖精', dmgDice:[2,11], dmgDiv:4, dmgLvDiv:30, dmgMult:1.08, interval:20, kind:'melee', hitLvOff:7 };
-    if(lv >= 32) return { n:'召喚：甘地妖魔', dmgDice:[2,8], dmgDiv:5, dmgLvDiv:35, dmgMult:1.00, interval:20, kind:'melee', hitLvOff:3 };
-    return { n:'召喚：哈柏哥布林', dmgDice:[1,15], dmgDiv:5, dmgLvDiv:40, dmgMult:0.90, interval:20, kind:'melee', hitLvOff:0 };
+    if(lv >= 72) return { n:'\u53ec\u559a\uff1a\u9ed1\u8c79', dmgDice:[2,14], dmgDiv:6, dmgLvDiv:10, dmgMult:1.28, hardSkinPen:0.75, interval:10, kind:'melee', hitLvOff:20, proc:{ p:1, cd:80, dmgDice:[6,10], ele:'none', name:'\u6495\u54ac' } };
+    if(lv >= 64) return { n:'\u53ec\u559a\uff1a\u5730\u7344\u675f\u7e1b\u72ac', dmgDice:[3,15], dmgDiv:4, dmgLvDiv:15, dmgMult:1.22, hardSkinPen:0.50, interval:20, kind:'melee', hitLvOff:15, proc:{ p:1, cd:100, dmgDice:[4,12], ele:'fire', name:'\u5674\u706b' } };
+    if(lv >= 60) return { n:'\u53ec\u559a\uff1a\u5730\u7344\u5974\u96b8', dmgDice:[3,12], dmgDiv:4, dmgLvDiv:20, dmgMult:1.18, hardSkinPen:0.50, interval:20, kind:'melee', hitLvOff:12, proc:{ p:1, cd:120, dmgDice:[1,32], ele:'earth', name:'\u5730\u7344\u4e4b\u7259' } };
+    if(lv >= 52) return { n:'\u53ec\u559a\uff1a\u9b54\u72fc', dmgDice:[1,15], dmgDiv:5, dmgLvDiv:25, dmgMult:1.12, hardSkinPen:0.25, interval:10, kind:'melee', hitLvOff:10 };
+    if(lv >= 40) return { n:'\u53ec\u559a\uff1a\u98df\u4eba\u5996\u7cbe', dmgDice:[2,11], dmgDiv:4, dmgLvDiv:30, dmgMult:1.08, interval:20, kind:'melee', hitLvOff:7 };
+    if(lv >= 32) return { n:'\u53ec\u559a\uff1a\u7518\u5730\u5996\u9b54', dmgDice:[2,8], dmgDiv:5, dmgLvDiv:35, dmgMult:1.00, interval:20, kind:'melee', hitLvOff:3 };
+    return { n:'\u53ec\u559a\uff1a\u54c8\u67cf\u54e5\u5e03\u6797', dmgDice:[1,15], dmgDiv:5, dmgLvDiv:40, dmgMult:0.90, interval:20, kind:'melee', hitLvOff:0 };
 }
 
 
@@ -274,14 +274,14 @@ function _mercSummonAttachEntity(sm, owner) {
     if (!sm || !owner || (typeof player !== 'undefined' && owner === player)) return sm;
     try {
         let hp = 0, lv = sm._v2lv || owner.lv || 1, form = sm._v2form || sm.n;
-        if (sm.skId === 'sk_zombie') { let t = (typeof ZOMBIE_TIERS !== 'undefined') ? ZOMBIE_TIERS.find(x => x.lv === lv) : null; hp = t ? t.hp : 0; form = '人形殭屍'; }
+        if (sm.skId === 'sk_zombie') { let t = (typeof ZOMBIE_TIERS !== 'undefined') ? ZOMBIE_TIERS.find(x => x.lv === lv) : null; hp = t ? t.hp : 0; form = '\u4eba\u5f62\u6bad\u5c4d'; }
         else if (sm.skId === 'sk_elf_summon' || sm.skId === 'sk_elf_summon2') { let spec = (typeof _spiritSpec === 'function') ? _spiritSpec(sm.skId, sm.ele, !!sm._king) : null; if (spec) { hp = spec.hp; lv = spec.lv; } form = sm.n; }
         else if (sm._v2form && typeof _sumTierOf === 'function') { let e = _sumTierOf(sm._v2form); hp = ((e && e.mob && e.mob.hp) || 0) * (sm._v2count || 1); form = sm._v2form; }
         if (!(hp > 0)) hp = 100 + (owner.lv || 1) * 5;   
         sm.uid = sm.uid || (typeof uid === 'function' ? uid() : String(Date.now()) + Math.random());
         if (sm.skId === 'sk_elf_summon' || sm.skId === 'sk_elf_summon2') {
-            sm.formGfx = (sm._king ? '強力' : '') + SPIRIT_ELE_ZH[sm.ele] + '屬性精靈';
-        } else if (typeof form === 'string' && form.startsWith('召喚：')) sm.formGfx = form.slice(3);
+            sm.formGfx = (sm._king ? '\u5f37\u529b' : '') + SPIRIT_ELE_ZH[sm.ele] + '\u5c6c\u6027\u7cbe\u9748';
+        } else if (typeof form === 'string' && form.startsWith('\u53ec\u559a\uff1a')) sm.formGfx = form.slice(3);
         sm.form = form; sm.lv = lv; sm.mhp = hp; sm.hp = hp; sm._downed = false;
     } catch (e) {}
     return sm;
@@ -316,7 +316,7 @@ function buildSummon(skId, def, durSec, owner) {
         let _zt = _zmbTierForPlayer(owner);
         if (_zt) {
             let _zd = _zmbDerive({ lv: _zt.lv, skId: 'sk_zombie' }, owner);
-            return _mercSummonAttachEntity({ skId: skId, n: '人形殭屍 Lv.' + _zt.lv, _v2form: '人形殭屍', _v2zmb: true, _v2count: 1, _v2lv: _zt.lv,
+            return _mercSummonAttachEntity({ skId: skId, n: '\u4eba\u5f62\u6bad\u5c4d Lv.' + _zt.lv, _v2form: '\u4eba\u5f62\u6bad\u5c4d', _v2zmb: true, _v2count: 1, _v2lv: _zt.lv,
                 interval: _zd.aspd || 12, cd: _zd.aspd || 12, kind: 'v2', ele: 'none', dmgDice: [1, 1], dmgDiv: 5, dmgLvDiv: 0, elemScale: 20, dmgMult: 1, hardSkinPen: 0, mrPenBase: 0, hitLvOff: 0, proc: null,
                 endTick: state.ticks + (durSec || 3600) * 10 }, owner);   
         }
@@ -326,7 +326,7 @@ function buildSummon(skId, def, durSec, owner) {
     if(def.eleFromPlayer) ele = owner.elfEle || 'none';
     let nm = base.n;
     if(def.eleFromPlayer) {
-        let eleZh = { fire:'火', water:'水', wind:'風', earth:'地', none:'無' }[ele] || '';
+        let eleZh = { fire:'\u706b', water:'\u6c34', wind:'\u98a8', earth:'\u5730', none:'\u7121' }[ele] || '';
         nm = base.n.replace('{ele}', eleZh);
     }
     let _sm = {
@@ -345,7 +345,7 @@ function refreshSummonBalance(sm, owner) {
     if (sm && owner !== player && !(sm.mhp > 0)) _mercSummonAttachEntity(sm, owner);   
     if (sm && sm._v2zmb) {   
         let _zt = (typeof _zmbTierForPlayer === 'function') ? _zmbTierForPlayer(owner) : null;
-        if (_zt) { let _zd = _zmbDerive({ lv: _zt.lv, skId: 'sk_zombie' }, owner); sm._v2lv = _zt.lv; sm.interval = _zd.aspd || 12; sm.n = '人形殭屍 Lv.' + _zt.lv; _mercSummonRefreshEntity(sm, owner); }   
+        if (_zt) { let _zd = _zmbDerive({ lv: _zt.lv, skId: 'sk_zombie' }, owner); sm._v2lv = _zt.lv; sm.interval = _zd.aspd || 12; sm.n = '\u4eba\u5f62\u6bad\u5c4d Lv.' + _zt.lv; _mercSummonRefreshEntity(sm, owner); }   
         return sm;
     }
     if (sm && sm._v2form) {   
@@ -381,8 +381,8 @@ function setupSummon(skId, sk, owner) {
     if(skId !== 'sk_charm') owner.buffs[skId] = sk.dur || 3600;
     owner.summon = buildSummon(skId, sk.summon, sk.dur || 3600, owner);
     if(sk.eleFromPlayer) owner.summon.ele = owner.elfEle || 'none';
-    if(owner === player) logCombat(`你召喚了 <span class="text-purple-300">${owner.summon.n}</span>。`, 'magic', 'summon');
-    else logCombat(`<span class="text-emerald-300 font-bold">【協力·${owner._allyName}】</span>召喚了 <span class="text-purple-300">${owner.summon.n}</span>。`, 'magic', 'summon');
+    if(owner === player) logCombat(`\u4f60\u53ec\u559a\u4e86 <span class="text-purple-300">${owner.summon.n}</span>\u3002`, 'magic', 'summon');
+    else logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${owner._allyName}\u3011</span>\u53ec\u559a\u4e86 <span class="text-purple-300">${owner.summon.n}</span>\u3002`, 'magic', 'summon');
 }
 function summonElementDamage(dice, ele, t, flatBonus, mult, mrPen) {
     let mrBase = (t.st && t.st.mrhalf > 0) ? (t.mr / 2) : t.mr;
@@ -429,7 +429,7 @@ function _mercEmployerBucketRemove(classicMode, slotN) {
 function _mercEmployerBucketWrite(classicMode, slotN, leader) {
     if (!leader || !leader.cls) return false;
     let row = {
-        employerSlot: String(slotN), employerId: _mercRoleIdentity(leader), employerName: leader.name || '未命名',
+        employerSlot: String(slotN), employerId: _mercRoleIdentity(leader), employerName: leader.name || '\u672a\u547d\u540d',
         allies: (leader.allies || []).filter(a => a && a._slot != null && _mercRoleIdentity(a)).map(a => ({ sourceSlot: String(a._slot), sourceId: _mercRoleIdentity(a) })),
         updatedAt: Date.now()
     };
@@ -473,7 +473,7 @@ function syncMercenaryEmploymentRegistry(force) {
     allies.forEach(a => rows.push({
         sourceSlot: String(a._slot), sourceId: _mercRoleIdentity(a),
         employerSlot: String(currentSlot), employerId: employerId,
-        employerName: player.name || '未命名', updatedAt: Date.now()
+        employerName: player.name || '\u672a\u547d\u540d', updatedAt: Date.now()
     }));
     let ok = _mercEmploymentWrite(classicMode, rows);
     if (ok) { _mercEmploymentLeaderSig = sig; _mercEmploymentLeaderRole = roleSig; _mercEmployerCache.at = 0; }
@@ -493,7 +493,7 @@ function _mercEmploymentBootstrapCurrentRole(classicMode, currentId) {
         (leader.allies || []).forEach(a => {
             if (!a || String(a._slot) !== String(currentSlot) || _mercRoleIdentity(a) !== currentId) return;
             rows.push({ sourceSlot: String(currentSlot), sourceId: currentId, employerSlot: String(n), employerId: employerId,
-                employerName: leader.name || '未命名', updatedAt: Date.now() });
+                employerName: leader.name || '\u672a\u547d\u540d', updatedAt: Date.now() });
         });
     }
     _mercEmploymentWrite(classicMode, rows);
@@ -515,7 +515,7 @@ function currentRoleMercenaryEmployer() {
         if (!bucket) continue;
         let hired = bucket.allies.find(a => a && String(a.sourceSlot) === String(currentSlot) && a.sourceId === currentId);
         if (hired) matches.push({ sourceSlot: String(currentSlot), sourceId: currentId, employerSlot: String(n),
-            employerId: bucket.employerId, employerName: bucket.employerName || '未命名', updatedAt: bucket.updatedAt || 0 });
+            employerId: bucket.employerId, employerName: bucket.employerName || '\u672a\u547d\u540d', updatedAt: bucket.updatedAt || 0 });
     }
     
     rows.filter(r => String(r.sourceSlot) === String(currentSlot) && r.sourceId === currentId).forEach(r => {
@@ -572,7 +572,7 @@ function mercEmployerOfSlot(slotN, who) {
         let bucket = _mercEmployerBucketRead(classicMode, n);
         if (!bucket) continue;
         if (bucket.allies.some(a => a && String(a.sourceSlot) === String(slotN) && a.sourceId === id))
-            return { employerSlot: String(n), employerId: bucket.employerId, employerName: bucket.employerName || '未命名' };
+            return { employerSlot: String(n), employerId: bucket.employerId, employerName: bucket.employerName || '\u672a\u547d\u540d' };
     }
     return null;
 }
@@ -592,7 +592,7 @@ function mercEmploymentMap() {
         if (window.GiranGuestSlot?.(n)) continue;                      
         let leader = _mercSavedRole(n);
         if (!leader || !!leader.classicMode !== classicMode) continue;   
-        let empSlot = String(n), empId = _mercRoleIdentity(leader), empName = leader.name || '未命名';
+        let empSlot = String(n), empId = _mercRoleIdentity(leader), empName = leader.name || '\u672a\u547d\u540d';
         (leader.allies || []).forEach(a => {
             if (!a || a._slot == null) return;
             let s = String(a._slot);
@@ -618,7 +618,7 @@ function mercClaimLosesTo(ally, rival) {
 function mercenaryRoleNotifySafeAreaOnly() {
     let employer = currentRoleMercenaryEmployer();
     if (!employer) return false;
-    logSys(`<span class="text-amber-300 font-bold">目前擔任 ${employer.employerName || '其他角色'} 的隊員中，只能停留在安全區；請先由僱主解散傭兵。</span>`);
+    logSys(`<span class="text-amber-300 font-bold">\u76ee\u524d\u64d4\u4efb ${employer.employerName || '\u5176\u4ed6\u89d2\u8272'} \u7684\u968a\u54e1\u4e2d\uff0c\u53ea\u80fd\u505c\u7559\u5728\u5b89\u5168\u5340\uff1b\u8acb\u5148\u7531\u50f1\u4e3b\u89e3\u6563\u50ad\u5175\u3002</span>`);
     return true;
 }
 function mercenaryRoleBattleBlocked(targetMap, notify) {
@@ -644,7 +644,7 @@ function enforceMercenarySafeArea() {
             setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : getHomeTown());
             if (typeof window.changeMap === 'function') window.changeMap(true);
         }
-        logSys(`<span class="text-amber-300 font-bold">你目前受僱於 ${employer.employerName || '其他角色'}，已返回安全區；解散傭兵後才能再次出發。</span>`);
+        logSys(`<span class="text-amber-300 font-bold">\u4f60\u76ee\u524d\u53d7\u50f1\u65bc ${employer.employerName || '\u5176\u4ed6\u89d2\u8272'}\uff0c\u5df2\u8fd4\u56de\u5b89\u5168\u5340\uff1b\u89e3\u6563\u50ad\u5175\u5f8c\u624d\u80fd\u518d\u6b21\u51fa\u767c\u3002</span>`);
         try { saveGame(); } catch (e) {}
         return true;
     } finally { _mercenarySafeReturnBusy = false; }
@@ -654,7 +654,7 @@ function enforceMercenarySafeArea() {
 function allyName(a) {
     if (!a) return '';
     if (a.name) return a.name;
-    return ({ knight: '騎士', mage: '法師', elf: '妖精', dark: '黑暗妖精', illusion: '幻術士', dragon: '龍騎士', warrior: '戰士', royal: '王族' })[a.cls] || a.cls || ('存檔' + (a._slot || ''));
+    return ({ knight: '\u9a0e\u58eb', mage: '\u6cd5\u5e2b', elf: '\u5996\u7cbe', dark: '\u9ed1\u6697\u5996\u7cbe', illusion: '\u5e7b\u8853\u58eb', dragon: '\u9f8d\u9a0e\u58eb', warrior: '\u6230\u58eb', royal: '\u738b\u65cf' })[a.cls] || a.cls || ('\u5b58\u6a94' + (a._slot || ''));
 }
 
 
@@ -740,11 +740,11 @@ function purgeReplacedAllies() {
             }
             snapshotMercPrefs(a);                             
             _settleAllyExp(a, 'dismiss');
-            removed.push(a._allyName || ('存檔 ' + a._slot));
+            removed.push(a._allyName || ('\u5b58\u6a94 ' + a._slot));
             return false;
         });
         if (removed.length) {
-            logSys(`<span class="text-amber-300">協力傭兵 ${removed.join('、')} 的來源存檔已建立新角色，已自動解散（累積經驗記入待領帳本）。</span>`);
+            logSys(`<span class="text-amber-300">\u5354\u529b\u50ad\u5175 ${removed.join('\u3001')} \u7684\u4f86\u6e90\u5b58\u6a94\u5df2\u5efa\u7acb\u65b0\u89d2\u8272\uff0c\u5df2\u81ea\u52d5\u89e3\u6563\uff08\u7d2f\u7a4d\u7d93\u9a57\u8a18\u5165\u5f85\u9818\u5e33\u672c\uff09\u3002</span>`);
             try { saveGame(); } catch (e) {}
             syncMercenaryEmploymentRegistry(true);
         }
@@ -861,7 +861,7 @@ function _queueAllyQuestItem(itemId, cnt, predicate) {
         if (assigned <= 0) return;
         let bucket = _allyQuestLootBucket(ally);
         bucket[itemId] = _allyQuestLootCount(ally, itemId) + assigned;
-        names.push(ally._allyName || ally.name || ('存檔 ' + ally._slot));
+        names.push(ally._allyName || ally.name || ('\u5b58\u6a94 ' + ally._slot));
         remaining -= assigned;
     });
     return names;
@@ -889,7 +889,7 @@ function allyUnbonusBonus(ally, t) {
     let v = 0;
     if (w && w.unBonus && t && (t.un || t.isWolf)) v += roll(1, 20);   
     else if (ally.buffs && ally.buffs.sk_holy_wpn > 0 && t && t.un) v += roll(1, 20);   
-    if (w && w.giantBonus && t && t.race === '巨人') v += roll(1, 20);   
+    if (w && w.giantBonus && t && t.race === '\u5de8\u4eba') v += roll(1, 20);   
     return v;
 }
 
@@ -898,7 +898,7 @@ function allyQiguAttack(ally, t, wpn) {
     if (wpn.procInstakill && t.curHp > 0 && !t._dead) {   
         let _pk = wpn.procInstakill;
         let _thp = t.hp || 1;   
-        if ((!_pk.maxLv || t.lv <= _pk.maxLv) && (!_pk.hpBelow || t.curHp <= Math.max(1, Math.floor((t.hp || 1) * _pk.hpBelow)))) { let _ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (_ri !== -1 && tryInstakill(t, { p: _pk.p, tag: _pk.tag || null }, `【協力·${ally._allyName}】${wpn.n}`, _ri)) { if (_pk.healPct) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,Math.max(1, Math.floor(_thp * _pk.healPct)),wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + Math.max(1, Math.floor(_thp * _pk.healPct)))))  ; return; } }   
+        if ((!_pk.maxLv || t.lv <= _pk.maxLv) && (!_pk.hpBelow || t.curHp <= Math.max(1, Math.floor((t.hp || 1) * _pk.hpBelow)))) { let _ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (_ri !== -1 && tryInstakill(t, { p: _pk.p, tag: _pk.tag || null }, `\u3010\u5354\u529b·${ally._allyName}\u3011${wpn.n}`, _ri)) { if (_pk.healPct) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,Math.max(1, Math.floor(_thp * _pk.healPct)),wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + Math.max(1, Math.floor(_thp * _pk.healPct)))))  ; return; } }   
     }
     let dice = (t.s === 'L') ? wpn.dmgL : wpn.dmgS;
     let ele = 'none';
@@ -918,17 +918,17 @@ function allyQiguAttack(ally, t, wpn) {
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
     mobWake(t);
     if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, 'magic', ally);   
-    if (t.curHp > 0 && ally._setIron5 && typeof ironGuardTaunt === 'function' && ironGuardTaunt(t, ally)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">【協力·${ally._allyName}·鐵衛 5/5】</span>嘲諷 <span class="${getMobColor(t.lv)}">${t.n}</span>！（3 秒）`, 'player-special');
+    if (t.curHp > 0 && ally._setIron5 && typeof ironGuardTaunt === 'function' && ironGuardTaunt(t, ally)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">\u3010\u5354\u529b·${ally._allyName}·\u9435\u885b 5/5\u3011</span>\u5632\u8af7 <span class="${getMobColor(t.lv)}">${t.n}</span>\uff01\uff083 \u79d2\uff09`, 'player-special');
     if (ally._setWhiteBird5 && t.curHp > 0 && !t._dead) { if (!t.st) t.st = newMobStatus(); t.st.fragile = 30; }   
-    logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>奇古獸對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點魔法傷害。`, 'magic');
+    logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u5947\u53e4\u7378\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'magic');
     
     if (wpn.qiguProc) {
         let en = capWpnEn((ally.eq.wpn && ally.eq.wpn.en) || 0);
         if (t.curHp > 0 && Math.random() < (1 + en) / 100) {
             let pd = 0, lb = '';
-            if (wpn.qiguProc === 'phantom') { pd = magicBaseDamage(79 + roll(1, 81), ally.d, 0, true) * weaponMagicDamageCoef(ally.d, wpn, t, 'none'); lb = '幻影衝擊'; }
-            else if (wpn.qiguProc === 'mindbreak') { let _m = (t.st && t.st.mrhalf > 0) ? t.mr/2 : t.mr; pd = Math.max(1, Math.floor(magicBaseDamage((ally.mmp||0) * 0.05, ally.d, 0, true) * weaponMagicDamageCoef(ally.d, wpn, t, 'none') * ((ally.mastery==='i_qigu' && wpn.qigu)?1:mrMult(_m)))); lb = '心靈破壞'; }
-            if (pd > 0) { pd = Math.max(1, Math.floor(pd * fragileMult(t) * illuLvMult(ally) * enhanceWpnFinalMult(en, wpn))); pd = Math.max(1, Math.floor(pd * royalAllyMult()));     pd = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? _allyIllusionMagicDmg(ally, pd) : pd;     t.curHp -= (pd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,pd,{nativeRefund:'terror',kind:'magic'}):pd)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(t, pd, 'magic'); t.justHit = 'magic'; mobWake(t); logCombat(`<span class="font-bold" style="color:#a78bfa;">【協力·${lb}】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${pd} 點傷害！`, 'magic'); }
+            if (wpn.qiguProc === 'phantom') { pd = magicBaseDamage(79 + roll(1, 81), ally.d, 0, true) * weaponMagicDamageCoef(ally.d, wpn, t, 'none'); lb = '\u5e7b\u5f71\u885d\u64ca'; }
+            else if (wpn.qiguProc === 'mindbreak') { let _m = (t.st && t.st.mrhalf > 0) ? t.mr/2 : t.mr; pd = Math.max(1, Math.floor(magicBaseDamage((ally.mmp||0) * 0.05, ally.d, 0, true) * weaponMagicDamageCoef(ally.d, wpn, t, 'none') * ((ally.mastery==='i_qigu' && wpn.qigu)?1:mrMult(_m)))); lb = '\u5fc3\u9748\u7834\u58de'; }
+            if (pd > 0) { pd = Math.max(1, Math.floor(pd * fragileMult(t) * illuLvMult(ally) * enhanceWpnFinalMult(en, wpn))); pd = Math.max(1, Math.floor(pd * royalAllyMult()));     pd = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? _allyIllusionMagicDmg(ally, pd) : pd;     t.curHp -= (pd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,pd,{nativeRefund:'terror',kind:'magic'}):pd)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(t, pd, 'magic'); t.justHit = 'magic'; mobWake(t); logCombat(`<span class="font-bold" style="color:#a78bfa;">\u3010\u5354\u529b·${lb}\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${pd} \u9ede\u50b7\u5bb3\uff01`, 'magic'); }
         }
     }
     let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
@@ -937,7 +937,7 @@ function allyQiguAttack(ally, t, wpn) {
 }
 function allyAttackOnce(ally,_arrowDelay) {
     if(!window.GiranCombat)return giranAllyImpact(ally,_arrowDelay);
-    return GiranCombat.strike(ally,getTarget(),()=>giranAllyImpact(ally,_arrowDelay),'普通攻擊');
+    return GiranCombat.strike(ally,getTarget(),()=>giranAllyImpact(ally,_arrowDelay),'\u666e\u901a\u653b\u64ca');
 }
 function giranAllyImpact(ally, _arrowDelay) {   
     if (!ally || !ally.d) return;
@@ -945,7 +945,7 @@ function giranAllyImpact(ally, _arrowDelay) {
     let t = getTarget(); if (!t || t.curHp <= 0) return;
     ally._faceTgtUid = t.uid;   
     delete ally._faceTgt;
-    if (typeof _allySpriteTrigger === 'function') _allySpriteTrigger(ally, 'attack'); window.__dimMapNative?.(ally,'普通攻擊',t,'basic');   
+    if (typeof _allySpriteTrigger === 'function') _allySpriteTrigger(ally, 'attack'); window.__dimMapNative?.(ally,'\u666e\u901a\u653b\u64ca',t,'basic');   
     if (typeof playArrowFx === 'function') playArrowFx(ally, t, _arrowDelay);   
     let d = ally.d;
     
@@ -968,8 +968,8 @@ function giranAllyImpact(ally, _arrowDelay) {
         dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
         t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'full',kind:'magic'}):dmg));     if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, t, dmg); t.justHit = 'magic'; mobWake(t);
         if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, 'magic', ally);   
-        if (t.curHp > 0 && ally._setIron5 && typeof ironGuardTaunt === 'function' && ironGuardTaunt(t, ally)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">【協力·${ally._allyName}·鐵衛 5/5】</span>嘲諷 <span class="${getMobColor(t.lv)}">${t.n}</span>！（3 秒）`, 'player-special');
-        logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>魔法攻擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 <span class="${isCrit?'text-yellow-500 font-bold':'text-emerald-200'}">${dmg}</span> 點傷害。`, 'magic');
+        if (t.curHp > 0 && ally._setIron5 && typeof ironGuardTaunt === 'function' && ironGuardTaunt(t, ally)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">\u3010\u5354\u529b·${ally._allyName}·\u9435\u885b 5/5\u3011</span>\u5632\u8af7 <span class="${getMobColor(t.lv)}">${t.n}</span>\uff01\uff083 \u79d2\uff09`, 'player-special');
+        logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u9b54\u6cd5\u653b\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 <span class="${isCrit?'text-yellow-500 font-bold':'text-emerald-200'}">${dmg}</span> \u9ede\u50b7\u5bb3\u3002`, 'magic');
         allyWeaponProcs(ally, t, { hit: true, dmg: dmg });   
         if (ally._setWhiteBird5 && t.curHp > 0 && !t._dead) { if (!t.st) t.st = newMobStatus(); t.st.fragile = 30; }   
     } else {
@@ -997,7 +997,7 @@ function giranAllyImpact(ally, _arrowDelay) {
         if (_evSure || _evCrit) { ally._darkEvadeSure = false; ally._darkEvadeCrit = false; }
         
         if (!_evSure && t.er && roll(1, 100) <= t.er) {
-            logCombat(`<span class="${getMobColor(t.lv)}">${t.n}</span> 成功迴避 <span class="text-sky-300 font-bold">協力·${ally._allyName}</span> 的攻擊。`, 'evade');
+            logCombat(`<span class="${getMobColor(t.lv)}">${t.n}</span> \u6210\u529f\u8ff4\u907f <span class="text-sky-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u7684\u653b\u64ca\u3002`, 'evade');
             if (window.AFK_RELIC_WEAPON_BRIDGE) window.AFK_RELIC_WEAPON_BRIDGE.allyMiss(ally,t,wpn); allyWeaponProcs(ally, t, { hit: false, dmg: 0 });  
             if (wpn && Math.random() * 100 < (ally._forceComboRate != null ? ally._forceComboRate : comboTriggerChance(ally, wpn, ally.eq && ally.eq.wpn))) allyComboAttack(ally, t, true);
             
@@ -1015,10 +1015,10 @@ function giranAllyImpact(ally, _arrowDelay) {
         if (!_normA) {   
             if (r === 19) _grazeA = true;
             else if (wpn && wpn.missGrazeRate && Math.random() * 100 < wpn.missGrazeRate) _grazeA = true;   
-            else { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>的攻擊未命中。`, 'miss'); if (window.AFK_RELIC_WEAPON_BRIDGE) window.AFK_RELIC_WEAPON_BRIDGE.allyMiss(ally,t,wpn); allyWeaponProcs(ally, t, { hit: false, dmg: 0 });   if (wpn && Math.random() * 100 < (ally._forceComboRate != null ? ally._forceComboRate : comboTriggerChance(ally, wpn, ally.eq && ally.eq.wpn))) allyComboAttack(ally, t, true); return; }   
+            else { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss'); if (window.AFK_RELIC_WEAPON_BRIDGE) window.AFK_RELIC_WEAPON_BRIDGE.allyMiss(ally,t,wpn); allyWeaponProcs(ally, t, { hit: false, dmg: 0 });   if (wpn && Math.random() * 100 < (ally._forceComboRate != null ? ally._forceComboRate : comboTriggerChance(ally, wpn, ally.eq && ally.eq.wpn))) allyComboAttack(ally, t, true); return; }   
         }
         let heavy = (r === 20) || _crushA || !!_rWeaponFlags.forceHeavy || !!(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.grazeHeavy(_grazeA,wpn));     
-        if (!heavy && !_grazeA && (!ally.classicMode || (typeof window.__afkClassicDE === 'function' && window.__afkClassicDE())) && ally.eq && ally.eq.wpn && getWeaponTags(ally.eq.wpn.id).includes('鋼爪') && Math.random() < 0.05) heavy = true;   
+        if (!heavy && !_grazeA && (!ally.classicMode || (typeof window.__afkClassicDE === 'function' && window.__afkClassicDE())) && ally.eq && ally.eq.wpn && getWeaponTags(ally.eq.wpn.id).includes('\u92fc\u722a') && Math.random() < 0.05) heavy = true;   
         let isCrit = !_grazeA && (_evCrit || (Math.random()*100 < critR));   
         if (isCrit && wpn && wpn.critFuryHaste) ally._fangFuryTicks = critFuryDurationTicks(wpn.critFuryHaste.sec);   
         let critMult = isCrit ? (1 + critD/100) : 1; if (isCrit && t) ally._afkCrit = { t: t, at: state.ticks };  
@@ -1038,9 +1038,9 @@ function giranAllyImpact(ally, _arrowDelay) {
             let slayRate = (ally.cls === 'knight' && lv >= 20) ? Math.min(5, 1 + Math.floor((lv - 20) / 20)) : 0;   
             let insight = Math.random() * 100 < insightRate;
             let slay = slayRate > 0 && (Math.random() * 100 < slayRate);
-            if (insight && slay) { dmg *= 6; kp = '<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">【屠殺】</span>'; }
-            else if (insight) { dmg *= 2; kp = '<span class="text-cyan-300 font-bold">【看破】</span>'; }
-            else if (slay) { dmg *= 3; kp = '<span class="text-orange-400 font-bold">【殺戮】</span>'; }
+            if (insight && slay) { dmg *= 6; kp = '<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">\u3010\u5c60\u6bba\u3011</span>'; }
+            else if (insight) { dmg *= 2; kp = '<span class="text-cyan-300 font-bold">\u3010\u770b\u7834\u3011</span>'; }
+            else if (slay) { dmg *= 3; kp = '<span class="text-orange-400 font-bold">\u3010\u6bba\u622e\u3011</span>'; }
         }
         if (heavy && allyHasMastery(ally, 'k_cleave') && wpn && wpn.eff === 'cleave') dmg = Math.max(1, Math.floor(dmg * 1.2));   
         if (heavy && wpn && wpn.heavyMult) dmg = Math.max(1, Math.floor(dmg * wpn.heavyMult));   
@@ -1062,7 +1062,7 @@ function giranAllyImpact(ally, _arrowDelay) {
         dmg = Math.max(1, Math.floor(dmg * allyRlFuryMult(ally)));   
         dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
         let _dualX2A = false;   
-        if (!_grazeA && (!ally.classicMode || (typeof window.__afkClassicDE === 'function' && window.__afkClassicDE())) && ally.eq && ally.eq.wpn && getWeaponTags(ally.eq.wpn.id).includes('雙刀') && Math.random() < 0.05) { _dualX2A = true; dmg = Math.max(1, dmg * 2); }    
+        if (!_grazeA && (!ally.classicMode || (typeof window.__afkClassicDE === 'function' && window.__afkClassicDE())) && ally.eq && ally.eq.wpn && getWeaponTags(ally.eq.wpn.id).includes('\u96d9\u5200') && Math.random() < 0.05) { _dualX2A = true; dmg = Math.max(1, dmg * 2); }    
         if (!_grazeA && wpn && wpn.dblStrikeRate && Math.random() * 100 < wpn.dblStrikeRate) { _dualX2A = true; dmg = Math.max(1, dmg * 2); }   
         if (window.AFK_RELIC_WEAPON_BRIDGE) dmg=window.AFK_RELIC_WEAPON_BRIDGE.allyDoubleDamage(dmg,wpn,_dualX2A);
         if (wpn && wpn.hardSkinMult && _hsT > 0)   dmg = Math.max(1, Math.floor(dmg * wpn.hardSkinMult));   
@@ -1078,18 +1078,18 @@ function giranAllyImpact(ally, _arrowDelay) {
         if (wpn && wpn.slowScaleDmg) dmg += Math.max(0, Math.floor((((ally.d && ally.d.aspd) || 0) - 0.10) / 0.05));   
         if (wpn && wpn.pierceMainMult) dmg = Math.max(1, Math.floor(dmg * wpn.pierceMainMult));   
         if (wpn && wpn.selfBreakProc && Math.random() < 0.03) { dmg = Math.max(1, Math.floor(dmg * 1.5)); if (!ally.statuses) ally.statuses = {}; ally.statuses.broken = (wpn.selfBreakProc.dur || 5) * 10; }   
-        if (ally.d && ally.d.instakillFull && t.curHp === t.hp) { let _rif = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (_rif !== -1 && tryInstakill(t, { p: ally.d.instakillFull, tag: null }, `【協力·${ally._allyName}】隱蔽的死亡草葉`, _rif)) return; }   
+        if (ally.d && ally.d.instakillFull && t.curHp === t.hp) { let _rif = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (_rif !== -1 && tryInstakill(t, { p: ally.d.instakillFull, tag: null }, `\u3010\u5354\u529b·${ally._allyName}\u3011\u96b1\u853d\u7684\u6b7b\u4ea1\u8349\u8449`, _rif)) return; }   
         markBossPhysicalHit(t);
         if (window.__afkRelicDmg) dmg = window.__afkRelicDmg(ally, t, dmg, wpn, {crit:isCrit,heavy:heavy,graze:_grazeA,ranged:isRanged,doubleBlade:_dualX2A,relicFlags:  window.AFK_RELIC_WEAPON_BRIDGE?window.AFK_RELIC_WEAPON_BRIDGE.allyResultFlags(ally,t,wpn):{}});      
         t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(ally)}):dmg));     t.justHit = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, t, dmg); mobWake(t);
-        if (window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.boneBurst(t,{crit:isCrit,heavy:heavy},wpn,ally)) {} else if (wpn && wpn.bonespike && (t._bonespike || 0) > 0 && t.curHp > 0) {   let _bs = t._bonespike * 20; t._bonespike = 0; t.curHp -= (_bs=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_bs,{nativeRefund:null,kind:'true'}):_bs)); t._spellHurt = true; mobWake(t); logCombat(`<span class="font-bold" style="color:#e5e7eb;text-shadow:0 0 6px #6b7280;">【協力·${ally._allyName}·骨刺爆裂】</span>引爆目標身上的骨刺，額外造成 ${_bs} 點固定傷害。`, 'player-special'); }   
+        if (window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.boneBurst(t,{crit:isCrit,heavy:heavy},wpn,ally)) {} else if (wpn && wpn.bonespike && (t._bonespike || 0) > 0 && t.curHp > 0) {   let _bs = t._bonespike * 20; t._bonespike = 0; t.curHp -= (_bs=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_bs,{nativeRefund:null,kind:'true'}):_bs)); t._spellHurt = true; mobWake(t); logCombat(`<span class="font-bold" style="color:#e5e7eb;text-shadow:0 0 6px #6b7280;">\u3010\u5354\u529b·${ally._allyName}·\u9aa8\u523a\u7206\u88c2\u3011</span>\u5f15\u7206\u76ee\u6a19\u8eab\u4e0a\u7684\u9aa8\u523a\uff0c\u984d\u5916\u9020\u6210 ${_bs} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'player-special'); }   
         if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, isRanged ? 'ranged' : 'melee', ally);   
         
         
         
         if (ally._downed) { let _dri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (t.curHp <= 0) { if (_dri !== -1) killMob(_dri); } else renderMobs(); return; }
         if (window.__afkRelicHit) window.__afkRelicHit(ally,t,dmg,wpn);
-        if (t.curHp > 0 && wpn && wpn.hitEchoMagic   && Math.random() * 100 < (wpn.hitEchoMagic.rate || 0)) { t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'terror',kind:'magic'}):dmg)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(t, dmg, 'magic'); t.justHit = wpn.hitEchoMagic.ele || 'magic'; t._spellHurt = true; mobWake(t); logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #dc2626;">【協力·${ally._allyName}·爆破】</span>烈焰爆開，額外造成 ${dmg} 點火屬性魔法傷害。`, 'player-special'); }   
+        if (t.curHp > 0 && wpn && wpn.hitEchoMagic   && Math.random() * 100 < (wpn.hitEchoMagic.rate || 0)) { t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'terror',kind:'magic'}):dmg)); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(t, dmg, 'magic'); t.justHit = wpn.hitEchoMagic.ele || 'magic'; t._spellHurt = true; mobWake(t); logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #dc2626;">\u3010\u5354\u529b·${ally._allyName}·\u7206\u7834\u3011</span>\u70c8\u7130\u7206\u958b\uff0c\u984d\u5916\u9020\u6210 ${dmg} \u9ede\u706b\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'player-special'); }   
         if (t.curHp > 0) consumeStrawCurse(t);   
         if (wpn && wpn.strawCurse && t.curHp > 0 && Math.random() * 100 < wpn.strawCurse.rate) { if (!t.st) t.st = newMobStatus(); t.st.strawCurse = Math.max(t.st.strawCurse || 0, wpn.strawCurse.stacks || 3); }   
         if (wpn && wpn.onHitEleVuln === 'fire' && t.curHp > 0) t._fireVulnUntil = state.ticks + 30;   
@@ -1115,39 +1115,39 @@ function giranAllyImpact(ally, _arrowDelay) {
                 t.st.poisonSrc = _dpsAllySrc(ally);   
             }
         }
-        let mark = (heavy && isCrit) ? '會心一擊' : (isCrit ? '爆擊' : (heavy ? '重擊' : (_grazeA ? '擦傷' : '')));
-        if (_dualX2A) mark += (mark ? '·' : '') + '雙刃×2';   
-        logCombat(`${kp}<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>攻擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dmg} 點傷害${mark?'（'+mark+'!）':''}。`, 'player');
+        let mark = (heavy && isCrit) ? '\u6703\u5fc3\u4e00\u64ca' : (isCrit ? '\u7206\u64ca' : (heavy ? '\u91cd\u64ca' : (_grazeA ? '\u64e6\u50b7' : '')));
+        if (_dualX2A) mark += (mark ? '·' : '') + '\u96d9\u5203×2';   
+        logCombat(`${kp}<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u653b\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3${mark?'\uff08'+mark+'!\uff09':''}\u3002`, 'player');
         
         if (t.curHp > 0) wearHardSkin(t, ally.eq && ally.eq.wpn ? ally.eq.wpn.id : null, heavy, false, true, ally.classicMode);
         allyOnHitEffects(ally, t, { dmg: dmg, heavy: heavy, hardSkin: _hsT });        
         if (wpn && wpn.vampPct && dmg > 0) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,Math.floor(dmg * wpn.vampPct),wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + Math.floor(dmg * wpn.vampPct))))  ;   
-        if (wpn && wpn.procHealFlat && dmg > 0 && Math.random() * 100 < wpn.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,wpn.procHealFlat.hp,wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + wpn.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}·${wpn.n}】</span>恢復了 ${wpn.procHealFlat.hp} 點 HP。`, 'heal', 'mercenary'); }   
+        if (wpn && wpn.procHealFlat && dmg > 0 && Math.random() * 100 < wpn.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,wpn.procHealFlat.hp,wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + wpn.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·${wpn.n}\u3011</span>\u6062\u5fa9\u4e86 ${wpn.procHealFlat.hp} \u9ede HP\u3002`, 'heal', 'mercenary'); }   
         if (t.curHp > 0 && !isRanged && wpn && (wpn.weakExpose || allyHasMastery(ally, 'k_weakness'))) {   
             let _always = allyHasMastery(ally, 'k_chainblade') || allyHasMastery(ally, 'k_weakness');
             if (_always || Math.random() < 0.12) { let _max = allyHasMastery(ally, 'k_chainblade') ? 5 : 3; t.weakExpose = Math.min(_max, (t.weakExpose || 0) + 1); }
         }
-        if (t.curHp > 0 && ally._setIron5 && typeof ironGuardTaunt === 'function' && ironGuardTaunt(t, ally)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">【協力·${ally._allyName}·鐵衛 5/5】</span>嘲諷 <span class="${getMobColor(t.lv)}">${t.n}</span>！（3 秒）`, 'player-special');
+        if (t.curHp > 0 && ally._setIron5 && typeof ironGuardTaunt === 'function' && ironGuardTaunt(t, ally)) logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">\u3010\u5354\u529b·${ally._allyName}·\u9435\u885b 5/5\u3011</span>\u5632\u8af7 <span class="${getMobColor(t.lv)}">${t.n}</span>\uff01\uff083 \u79d2\uff09`, 'player-special');
         allyWeaponProcs(ally, t, { hit: true, dmg: dmg });            
         if (wpn && Math.random() * 100 < (ally._forceComboRate != null ? ally._forceComboRate : comboTriggerChance(ally, wpn, ally.eq && ally.eq.wpn))) allyComboAttack(ally, t, true);     
         if (isCrit && allyHasMastery(ally, 'd_crit')) allyComboAttack(ally, t);   
         
         
-        if (t.curHp > 0 && wpn && wpn.onHitEleDmg && (!wpn.onHitEleDmg.rate || Math.random() * 100 < wpn.onHitEleDmg.rate)) { let _oh = wpn.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(ally,t,_oh.dmg,_oh.ele,wpn)))t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_oh.dmg,{nativeRefund:null,kind:'magic'}):_oh.dmg);   t.justHit = _oh.ele; mobWake(t); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">【協力·${ally._allyName}】附加 ${_oh.dmg} 點${RELIC_ELE_LABEL[_oh.ele] || ''}屬性傷害。</span>`, 'player'); }   
-        if (t.curHp > 0 && wpn && wpn.frozenBonusDmg && t.st && t.st.freeze > 0) { t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,wpn.frozenBonusDmg,{nativeRefund:null,kind:'true'}):wpn.frozenBonusDmg); t.justHit = 'water'; mobWake(t); logCombat(`<span class="font-bold text-sky-300">【協力·${ally._allyName}·${wpn.n}】</span>對冰凍目標追加 ${wpn.frozenBonusDmg} 點傷害。`, 'player'); }   
-        if (t.curHp > 0) { let _whb = _relicWeakHitBonus(ally); if (_whb > 0) { let _we = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); if (_we && _we !== 'none' && wpnEleMult(elementCounterMult(_we, t.e), ally, ally.eq ? ally.eq.wpn : null, t.e) > 1) { t.curHp -= (_whb=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_whb,{nativeRefund:null,kind:'true'}):_whb)); t.justHit = _we; mobWake(t); logCombat(`<span class="font-bold text-amber-300">【協力·${ally._allyName}·弱點洞察】</span>額外造成 ${_whb} 點傷害。`, 'player'); } } }
+        if (t.curHp > 0 && wpn && wpn.onHitEleDmg && (!wpn.onHitEleDmg.rate || Math.random() * 100 < wpn.onHitEleDmg.rate)) { let _oh = wpn.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(ally,t,_oh.dmg,_oh.ele,wpn)))t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_oh.dmg,{nativeRefund:null,kind:'magic'}):_oh.dmg);   t.justHit = _oh.ele; mobWake(t); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">\u3010\u5354\u529b·${ally._allyName}\u3011\u9644\u52a0 ${_oh.dmg} \u9ede${RELIC_ELE_LABEL[_oh.ele] || ''}\u5c6c\u6027\u50b7\u5bb3\u3002</span>`, 'player'); }   
+        if (t.curHp > 0 && wpn && wpn.frozenBonusDmg && t.st && t.st.freeze > 0) { t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,wpn.frozenBonusDmg,{nativeRefund:null,kind:'true'}):wpn.frozenBonusDmg); t.justHit = 'water'; mobWake(t); logCombat(`<span class="font-bold text-sky-300">\u3010\u5354\u529b·${ally._allyName}·${wpn.n}\u3011</span>\u5c0d\u51b0\u51cd\u76ee\u6a19\u8ffd\u52a0 ${wpn.frozenBonusDmg} \u9ede\u50b7\u5bb3\u3002`, 'player'); }   
+        if (t.curHp > 0) { let _whb = _relicWeakHitBonus(ally); if (_whb > 0) { let _we = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); if (_we && _we !== 'none' && wpnEleMult(elementCounterMult(_we, t.e), ally, ally.eq ? ally.eq.wpn : null, t.e) > 1) { t.curHp -= (_whb=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_whb,{nativeRefund:null,kind:'true'}):_whb)); t.justHit = _we; mobWake(t); logCombat(`<span class="font-bold text-amber-300">\u3010\u5354\u529b·${ally._allyName}·\u5f31\u9ede\u6d1e\u5bdf\u3011</span>\u984d\u5916\u9020\u6210 ${_whb} \u9ede\u50b7\u5bb3\u3002`, 'player'); } } }
         
-        if (t.curHp > 0 && isRanged && ally.eq && ally.eq.arrow) { let _aad = DB.items[ally.eq.arrow.id]; if (_aad && _aad.onHitEleDmg && (!_aad.onHitEleDmg.rate || Math.random() * 100 < _aad.onHitEleDmg.rate)) { let _ah = _aad.onHitEleDmg; t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_ah.dmg,{nativeRefund:null,kind:'magic'}):_ah.dmg); t.justHit = _ah.ele; mobWake(t); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_ah.ele] || '#e2e8f0'};">【協力·${ally._allyName}·${_aad.n}】</span>火藥炸裂，追加 ${_ah.dmg} 點${RELIC_ELE_LABEL[_ah.ele] || ''}屬性傷害。`, 'player'); } }
+        if (t.curHp > 0 && isRanged && ally.eq && ally.eq.arrow) { let _aad = DB.items[ally.eq.arrow.id]; if (_aad && _aad.onHitEleDmg && (!_aad.onHitEleDmg.rate || Math.random() * 100 < _aad.onHitEleDmg.rate)) { let _ah = _aad.onHitEleDmg; t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_ah.dmg,{nativeRefund:null,kind:'magic'}):_ah.dmg); t.justHit = _ah.ele; mobWake(t); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_ah.ele] || '#e2e8f0'};">\u3010\u5354\u529b·${ally._allyName}·${_aad.n}\u3011</span>\u706b\u85e5\u70b8\u88c2\uff0c\u8ffd\u52a0 ${_ah.dmg} \u9ede${RELIC_ELE_LABEL[_ah.ele] || ''}\u5c6c\u6027\u50b7\u5bb3\u3002`, 'player'); } }
         
         if (t.curHp > 0 && wpn && wpn.traumaProc && Math.random() * 100 < wpn.traumaProc.pct) {
             let _tp = wpn.traumaProc, _tc = (t._trauma && t._trauma.until > state.ticks) ? t._trauma.s : 0;
             t._trauma = { s: Math.min(_tp.maxStacks || 2, _tc + 1), dmg: _tp.dmg || 5, until: state.ticks + (_tp.dur || 6) * 10 };
-            logCombat(`<span class="font-bold" style="color:#f87171;">【協力·${ally._allyName}·${wpn.n}】</span><span class="${getMobColor(t.lv)}">${t.n}</span> 陷入創傷！（${t._trauma.s} 層）`, 'player');
+            logCombat(`<span class="font-bold" style="color:#f87171;">\u3010\u5354\u529b·${ally._allyName}·${wpn.n}\u3011</span><span class="${getMobColor(t.lv)}">${t.n}</span> \u9677\u5165\u5275\u50b7\uff01\uff08${t._trauma.s} \u5c64\uff09`, 'player');
         }
         
         if (t.curHp > 0 && wpn && wpn.crushInstakill && heavy && (t.lv || 0) < (ally.lv || 1) && !t.boss && !t.trollPlayer && (ally._scytheIkAt || 0) <= state.ticks) {
             let _ci = wpn.crushInstakill, _ri3 = mapState.mobs.findIndex(m => m && m.uid === t.uid);
-            if (_ri3 !== -1 && tryInstakill(t, { p: 1, tag: null }, `【協力·${ally._allyName}】${wpn.n}`, _ri3)) {
+            if (_ri3 !== -1 && tryInstakill(t, { p: 1, tag: null }, `\u3010\u5354\u529b·${ally._allyName}\u3011${wpn.n}`, _ri3)) {
                 ally._scytheIkAt = state.ticks + (_ci.cdSec || 3) * 10;
                 if (_ci.healHp) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,_ci.healHp,wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + _ci.healHp)))  ;
             }
@@ -1166,20 +1166,20 @@ function allyComboAttack(ally, t, fullDmg) {
     
     let wi = (ally.eq && ally.eq.wpn) || null, wo = wi ? DB.items[wi.id] : null;
     let r = allyStrikeRoll(ally, t, { forceCrit: !!(fullDmg && wo && wo.comboForceCrit) });   
-    if (!r.hit) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="font-bold" style="color:#c4b5fd;">【協力·${ally._allyName}·雙擊】</span>追擊 <span class="${getMobColor(t.lv)}">${t.n}</span> 未命中。`, 'miss'); return; }
+    if (!r.hit) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="font-bold" style="color:#c4b5fd;">\u3010\u5354\u529b·${ally._allyName}·\u96d9\u64ca\u3011</span>\u8ffd\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span> \u672a\u547d\u4e2d\u3002`, 'miss'); return; }
     if (r.crit && wo && wo.critFuryHaste) ally._fangFuryTicks = critFuryDurationTicks(wo.critFuryHaste.sec);   
     let dmg = Math.max(1, Math.floor(r.dmg * (fullDmg ? (ally._setShadow5 ? 2.0 : 1.0) : (ally._setShadow5 ? 1.0 : 0.5))));   
     dmg = Math.max(1, Math.floor(dmg * wpnEleMult(elementCounterMult(getWpnEle(wi, wo, ally), t.e), ally, wi, t.e)));   
     if (t.curHp > 0) wearHardSkin(t, wi ? wi.id : null, r.heavy, false, true, ally.classicMode);
-    logCombat(`<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #8b5cf6;">【協力·${ally._allyName}·雙擊】</span>追擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dmg} 點傷害。`, 'player');
+    logCombat(`<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #8b5cf6;">\u3010\u5354\u529b·${ally._allyName}·\u96d9\u64ca\u3011</span>\u8ffd\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'player');
     _allyDamageMob(ally, t, dmg, getWpnEle(wi, wo, ally), 'melee');
 }
 
 function allyWarriorDualWieldWpnOk(ally, id) {
     if (!id) return false;
     let tags = getWeaponTags(id);
-    if (tags.includes('單手鈍器')) return true;
-    return !!(ally && ally.cls === 'warrior' && allyHasMastery(ally, 'k_giantaxe') && tags.includes('雙手鈍器'));
+    if (tags.includes('\u55ae\u624b\u920d\u5668')) return true;
+    return !!(ally && ally.cls === 'warrior' && allyHasMastery(ally, 'k_giantaxe') && tags.includes('\u96d9\u624b\u920d\u5668'));
 }
 function allyDualWieldOffhandOk(ally) {
     return !!(ally && ally.cls === 'warrior' && ally.skills && ally.skills.includes('sk_warrior_dualaxe')
@@ -1194,7 +1194,7 @@ function allyOffhandInstakillProc(ally, inst, def, t) {
         let _pk = def.procInstakill, _thp = t.hp || 1;
         if ((!_pk.maxLv || t.lv <= _pk.maxLv) && (!_pk.hpBelow || t.curHp <= Math.max(1, Math.floor((t.hp || 1) * _pk.hpBelow)))) {
             let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
-            if (ri !== -1 && tryInstakill(t, { p: _pk.p, tag: _pk.tag || null }, `【協力·${ally._allyName}】${def.n}`, ri)) {
+            if (ri !== -1 && tryInstakill(t, { p: _pk.p, tag: _pk.tag || null }, `\u3010\u5354\u529b·${ally._allyName}\u3011${def.n}`, ri)) {
                 if (_pk.healPct) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,Math.max(1, Math.floor(_thp * _pk.healPct)),def) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + Math.max(1, Math.floor(_thp * _pk.healPct)))))  ;
                 return true;
             }
@@ -1202,7 +1202,7 @@ function allyOffhandInstakillProc(ally, inst, def, t) {
     }
     if (def.stoneInstakill && t.st && t.st.stone > 0) {
         let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
-        if (ri !== -1 && tryInstakill(t, { p: 1, tag: null }, `【協力·${ally._allyName}】${def.n}`, ri)) return true;
+        if (ri !== -1 && tryInstakill(t, { p: 1, tag: null }, `\u3010\u5354\u529b·${ally._allyName}\u3011${def.n}`, ri)) return true;
     }
     return false;
 }
@@ -1214,16 +1214,16 @@ function allyOffhandDmgMods(ally, def, t, dmg) {
 }
 function allyOffhandAfterHit(ally, inst, def, t, dmg) {
     if (!def) return;
-    if (def.procHealFlat && dmg > 0 && Math.random() * 100 < def.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,def.procHealFlat.hp,def) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + def.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}·${def.n}】</span>恢復了 ${def.procHealFlat.hp} 點 HP。`, 'heal', 'mercenary'); }   
+    if (def.procHealFlat && dmg > 0 && Math.random() * 100 < def.procHealFlat.rate) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,def.procHealFlat.hp,def) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + def.procHealFlat.hp)))  ; logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·${def.n}\u3011</span>\u6062\u5fa9\u4e86 ${def.procHealFlat.hp} \u9ede HP\u3002`, 'heal', 'mercenary'); }   
     if (def.procBurn && t.curHp > 0 && (def.procBurn.magicHit ? allyAbnormalMagicHit(ally, t) : (!def.procBurn.rate || Math.random() * 100 < def.procBurn.rate))) t._burnDot = { left: (def.procBurn.dur || 6) * 10, dmg: def.procBurn.dmg || 10, tick: (def.procBurn.tick || 1) * 10, src: _dpsAllySrc(ally) };   
-    if (t.curHp > 0 && def.onHitEleDmg && (!def.onHitEleDmg.rate || Math.random() * 100 < def.onHitEleDmg.rate)) { let _oh = def.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(ally,t,_oh.dmg,_oh.ele,def)))t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_oh.dmg,{kind:'magic'}):_oh.dmg);     t.justHit = _oh.ele; mobWake(t); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">【協力·${ally._allyName}】附加 ${_oh.dmg} 點${RELIC_ELE_LABEL[_oh.ele] || ''}屬性傷害。</span>`, 'player'); }   
+    if (t.curHp > 0 && def.onHitEleDmg && (!def.onHitEleDmg.rate || Math.random() * 100 < def.onHitEleDmg.rate)) { let _oh = def.onHitEleDmg; if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.elementalDamage(ally,t,_oh.dmg,_oh.ele,def)))t.curHp -= (window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,_oh.dmg,{kind:'magic'}):_oh.dmg);     t.justHit = _oh.ele; mobWake(t); logCombat(`<span class="font-bold" style="color:${RELIC_ELE_COLOR[_oh.ele] || '#e2e8f0'};">\u3010\u5354\u529b·${ally._allyName}\u3011\u9644\u52a0 ${_oh.dmg} \u9ede${RELIC_ELE_LABEL[_oh.ele] || ''}\u5c6c\u6027\u50b7\u5bb3\u3002</span>`, 'player'); }   
 }
 function allyDualWieldOffhandAttack(ally, t) {
     if (!t || t.curHp <= 0 || t._dead) return;
     if (!allyDualWieldOffhandOk(ally) || !ally.eq.offwpn || !allyWarriorDualWieldWpnOk(ally, ally.eq.offwpn.id)) return;
     let owpn = DB.items[ally.eq.offwpn.id];
     let r = allyStrikeRoll(ally, t, { wpnInst: ally.eq.offwpn });   
-    if (!r.hit) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="font-bold" style="color:#fbbf24;">【協力·${ally._allyName}·迅猛雙斧】</span>副手追擊 <span class="${getMobColor(t.lv)}">${t.n}</span> 未命中。`, 'miss'); return; }
+    if (!r.hit) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="font-bold" style="color:#fbbf24;">\u3010\u5354\u529b·${ally._allyName}·\u8fc5\u731b\u96d9\u65a7\u3011</span>\u526f\u624b\u8ffd\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span> \u672a\u547d\u4e2d\u3002`, 'miss'); return; }
     if (allyOffhandInstakillProc(ally, ally.eq.offwpn, owpn, t)) return;   
     let dmg = r.dmg;
     if (ally.skills.includes('sk_warrior_berserk') && Math.random() < 0.05) dmg = Math.max(1, dmg * 2);   
@@ -1231,8 +1231,8 @@ function allyDualWieldOffhandAttack(ally, t) {
     dmg = allyOffhandDmgMods(ally, owpn, t, dmg);   
     dmg = Math.max(1, dmg);
     if (t.curHp > 0) wearHardSkin(t, ally.eq.offwpn.id, r.heavy, false, true, ally.classicMode);
-    let mark = (r.heavy && r.crit) ? '會心一擊' : (r.crit ? '爆擊' : (r.heavy ? '重擊' : ''));
-    logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #d97706;">【協力·${ally._allyName}·迅猛雙斧】</span>副手 ${owpn.n} 追擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dmg} 點傷害${mark?'（'+mark+'!）':''}。`, 'player');
+    let mark = (r.heavy && r.crit) ? '\u6703\u5fc3\u4e00\u64ca' : (r.crit ? '\u7206\u64ca' : (r.heavy ? '\u91cd\u64ca' : ''));
+    logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #d97706;">\u3010\u5354\u529b·${ally._allyName}·\u8fc5\u731b\u96d9\u65a7\u3011</span>\u526f\u624b ${owpn.n} \u8ffd\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3${mark?'\uff08'+mark+'!\uff09':''}\u3002`, 'player');
     _allyDamageMob(ally, t, dmg, getWpnEle(ally.eq.offwpn, owpn, ally), 'melee');
     
     allyOffhandAfterHit(ally, ally.eq.offwpn, owpn, t, dmg);
@@ -1296,9 +1296,9 @@ function allyCastMagic(ally, sk) {
         mobWake(t);
         if (typeof playSpellFx === 'function') { try { if(!window.__dimMapSpellFx?.(ally,sk.n,t))playSpellFx(sk.n, t, ally); } catch (e) {} }   
         if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, totalDmg, 'magic', ally);   
-        if (sk.lifesteal && totalDmg > 0) { let h = Math.min(totalDmg, (ally.mhp || 0) - (ally.curHp || 0)); if (h > 0) { ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + h); logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>吸取了 ${h} 點生命。`, 'heal', 'mercenary'); } }   
+        if (sk.lifesteal && totalDmg > 0) { let h = Math.min(totalDmg, (ally.mhp || 0) - (ally.curHp || 0)); if (h > 0) { ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + h); logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u5438\u53d6\u4e86 ${h} \u9ede\u751f\u547d\u3002`, 'heal', 'mercenary'); } }   
         
-        texts.push(`<span class="${getMobColor(t.lv)}">${t.n}</span> ${totalDmg}${isCrit?'(爆)':''}`);
+        texts.push(`<span class="${getMobColor(t.lv)}">${t.n}</span> ${totalDmg}${isCrit?'(\u7206)':''}`);
     });
     
     
@@ -1312,11 +1312,11 @@ function allyCastMagic(ally, sk) {
             });
         } finally { player = _svS; }
     }
-    logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n} → ${texts.join('、')}`, 'magic');
+    logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n} \u2192 ${texts.join('\u3001')}`, 'magic');
     targets.forEach(t => { if (t.curHp <= 0) { let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (ri !== -1) killMob(ri); } });
     
     { let _ww = (ally.eq && ally.eq.wpn) ? DB.items[ally.eq.wpn.id] : null;
-      if (_ww && _ww.windSpellProcRate && sk.ele === 'wind' && _burstDmg > 0 && Math.random() * 100 < _ww.windSpellProcRate) { let _wt = _allyProcTarget(null); if (_wt) { logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">【協力·${ally._allyName}·${_ww.n}】</span>狂風共振，額外觸發龍捲風！`, 'player-special'); allyProcFreeMagicSkill(ally, _wt, 'sk_tornado', capWpnEn((ally.eq.wpn && ally.eq.wpn.en) || 0), false, _ww); } } }
+      if (_ww && _ww.windSpellProcRate && sk.ele === 'wind' && _burstDmg > 0 && Math.random() * 100 < _ww.windSpellProcRate) { let _wt = _allyProcTarget(null); if (_wt) { logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">\u3010\u5354\u529b·${ally._allyName}·${_ww.n}\u3011</span>\u72c2\u98a8\u5171\u632f\uff0c\u984d\u5916\u89f8\u767c\u9f8d\u6372\u98a8\uff01`, 'player-special'); allyProcFreeMagicSkill(ally, _wt, 'sk_tornado', capWpnEn((ally.eq.wpn && ally.eq.wpn.en) || 0), false, _ww); } } }
     
     {
         let _bw = (ally.eq && ally.eq.wpn) ? DB.items[ally.eq.wpn.id] : null;
@@ -1331,13 +1331,13 @@ function allyCastMagic(ally, sk) {
                 let _live = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead);
                 if (_live.length) {
                     let _ex = Math.max(1, Math.floor(_burstDmg * 0.3 / _live.length));   
-                    logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #c026d3;">【協力·${ally._allyName}·魔爆】</span>魔力過載爆炸，波及全場！`, 'player-special');
+                    logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #c026d3;">\u3010\u5354\u529b·${ally._allyName}·\u9b54\u7206\u3011</span>\u9b54\u529b\u904e\u8f09\u7206\u70b8\uff0c\u6ce2\u53ca\u5168\u5834\uff01`, 'player-special');
                     _live.forEach((m, i) => {
                         let _d = Math.max(1, Math.floor(_ex * fragileMult(m)));
                         
                         _d = _allyIllusionMagicDmg(ally, _d, i === 0);   
                         m.curHp -= (_d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,m,_d,{nativeRefund:'terror',kind:'magic',inherited:window.AFK_CARD_COMBAT.inherited(ally,targets)}):_d)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, m, _d); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, _d, 'magic'); m.justHit = 'magic'; mobWake(m);
-                        logCombat(`魔爆波及 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${_d} 點無屬性傷害。`, 'magic');
+                        logCombat(`\u9b54\u7206\u6ce2\u53ca <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${_d} \u9ede\u7121\u5c6c\u6027\u50b7\u5bb3\u3002`, 'magic');
                         if (m.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (ri !== -1) killMob(ri); }
                     });
                 }
@@ -1359,7 +1359,7 @@ function allyCastMagic(ally, sk) {
     if (sk.target !== 'all') _aEchoRate *= 2;   
     if (allyHasMastery(ally, 'm_echo') && !ally._echoing && Math.random() < _aEchoRate) {
         ally._echoing = true;
-        logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">【協力·${ally._allyName}·迴響】</span>${sk.n} 的魔力迴盪不息，再次轟出！`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">\u3010\u5354\u529b·${ally._allyName}·\u8ff4\u97ff\u3011</span>${sk.n} \u7684\u9b54\u529b\u8ff4\u76ea\u4e0d\u606f\uff0c\u518d\u6b21\u8f5f\u51fa\uff01`, 'magic');
         try { allyCastMagic(ally, sk); } finally { ally._echoing = false; }
     }
 }
@@ -1392,7 +1392,7 @@ function allyCastNonDamage(ally, sk) {
     let _sv = player; player = ally;   
     let _ikKills = [];                  
     try {
-        logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}。`, 'magic');
+        logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\u3002`, 'magic');
         targets.forEach(t => {
             if (!t || t.curHp <= 0) return;
             if (sk.status) applyMobStatus(t, sk.status, sk.n, magicDamageCoef(d, 0));
@@ -1437,8 +1437,8 @@ function allyCastPhysicalSkill(ally, sk) {
             t.curHp -= (res.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,res.dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(ally)}):res.dmg));     t.justHit = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); mobWake(t);
             if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, res.dmg, (wpn && (wpn.isBow || wpn.ranged)) ? 'ranged' : 'melee', ally);   
             totalDmg += res.dmg;
-            if (ally._downed) { logHits.push(res.dmg + '(倒地中止)'); break; }   
-            let mark = (res.heavy && res.crit) ? '會心' : (res.crit ? '爆' : (res.heavy ? '重' : ''));
+            if (ally._downed) { logHits.push(res.dmg + '(\u5012\u5730\u4e2d\u6b62)'); break; }   
+            let mark = (res.heavy && res.crit) ? '\u6703\u5fc3' : (res.crit ? '\u7206' : (res.heavy ? '\u91cd' : ''));
             logHits.push(res.dmg + (mark ? '(' + mark + ')' : ''));
             if (sk.stun && (sk.stunChance == null || Math.random() < sk.stunChance)) applyMobStatus(t, { kind: 'stun', pbase: sk.stun, dur: 6, hitOff: (wpn && wpn.stunHitBonus) ? Math.round(wpn.stunHitBonus / 5) : 0 }, sk.n);   
             if (sk.status) applyMobStatus(t, sk.status, sk.n);
@@ -1446,11 +1446,11 @@ function allyCastPhysicalSkill(ally, sk) {
         }
     } finally { player = _sv; }
     if (landed > 0) {
-        let detail = hits > 1 ? `[${logHits.join(', ')}] 共 ${totalDmg}` : `${totalDmg}`;
-        let tag = logHits.some(x => x.includes('爆') || x.includes('會心')) ? 'player-crit' : 'player';
-        logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${detail} 點物理傷害。`, tag);
+        let detail = hits > 1 ? `[${logHits.join(', ')}] \u5171 ${totalDmg}` : `${totalDmg}`;
+        let tag = logHits.some(x => x.includes('\u7206') || x.includes('\u6703\u5fc3')) ? 'player-crit' : 'player';
+        logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${detail} \u9ede\u7269\u7406\u50b7\u5bb3\u3002`, tag);
     } else {
-        logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n} 未命中 <span class="${getMobColor(t.lv)}">${t.n}</span>。`, 'miss');
+        logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n} \u672a\u547d\u4e2d <span class="${getMobColor(t.lv)}">${t.n}</span>\u3002`, 'miss');
     }
     let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (ri !== -1) killMob(ri); } else renderMobs();
@@ -1500,7 +1500,7 @@ function allyRapidfire(ally, forceProc, classicOk) {
         dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
         mt.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,mt,dmg,{nativeRefund:'terror',kind:'ranged'}):dmg));     if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(mt, dmg, 'ranged'); mt.justHit = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); mobWake(mt);   
         if (wpn && wpn.bonespike && mt.curHp > 0) mt._bonespike = window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.boneLayers(mt,wpn,1) : Math.min(10,(mt._bonespike||0)+1);     
-        logCombat(`<span class="text-amber-300 font-bold">【協力·${ally._allyName}·連射】</span>箭矢命中 <span class="${getMobColor(mt.lv)}">${mt.n}</span>，造成 ${dmg} 點傷害。`, 'player');
+        logCombat(`<span class="text-amber-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·\u9023\u5c04\u3011</span>\u7bad\u77e2\u547d\u4e2d <span class="${getMobColor(mt.lv)}">${mt.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'player');
         if (mt.curHp <= 0) killMob(ti);
         if (wpn && wpn.eff === 'moonburst' && Math.random() < 0.08) { let _mb = _allyProcTarget(mt); if (_mb) allyProcMoonburst(ally, _mb); }   
     }
@@ -1548,7 +1548,7 @@ function _allyAtkBuffProcs(ally, dmg, isRanged) {
     if (b.sk_elf_attrfire > 0 && Math.random() < 0.30) dmg = Math.floor(dmg * 1.5);          
     if (b.sk_dark_double > 0) {                                                              
         let _t = getWeaponTags((ally.eq && ally.eq.wpn) ? ally.eq.wpn.id : '');
-        if (_t.includes('雙刀') || _t.includes('鋼爪')) { let _c = 10 + ((ally.lv || 1) >= 45 ? Math.floor(((ally.lv || 1) - 45) / 5) : 0); if (Math.random() * 100 < _c) dmg *= 2; }
+        if (_t.includes('\u96d9\u5200') || _t.includes('\u92fc\u722a')) { let _c = 10 + ((ally.lv || 1) >= 45 ? Math.floor(((ally.lv || 1) - 45) / 5) : 0); if (Math.random() * 100 < _c) dmg *= 2; }
     }
     if (!isRanged && ally.skills && ally.skills.includes('sk_warrior_berserk') && Math.random() < 0.05) dmg *= 2;   
     if (b.sk_royal_bravewill > 0 && Math.random() < (allyHasMastery(ally, 'k_royal_sword') ? 0.2 : 0.1)) dmg = Math.floor(dmg * 1.5);   
@@ -1637,7 +1637,7 @@ function allyProcLightArrow(ally, t) {
     
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
     ally.mp = Math.min(ally.mmp||0, (ally.mp||0) + Math.max(1, Math.floor(dmg/(_allyReso ? 5 : 10))));   
-    logCombat(`<span class="text-cyan-300 font-bold">【協力·${ally._allyName}·共鳴】</span>光箭對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點傷害。${isCrit?' (爆擊!)':''}`, 'magic');
+    logCombat(`<span class="text-cyan-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·\u5171\u9cf4\u3011</span>\u5149\u7bad\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002${isCrit?' (\u7206\u64ca!)':''}`, 'magic');
     if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.allySpellHit(ally,t,dmg,sk,_resoWpn,{skillId:'sk_lightarrow',origin:'resonance'})))_allyDamageMob(ally, t, dmg, 'magic', 'magic');  
     
     if (ally._setWitch5) { ally._witchResCnt = (ally._witchResCnt || 0) + 1; if (ally._witchResCnt >= 5) { ally._witchResCnt = 0; if (typeof allyStormTick === 'function' && DB.skills['sk_blizzard']) allyStormTick(ally, DB.skills['sk_blizzard'], true); } }   
@@ -1663,7 +1663,7 @@ function allyWitchIceLance(ally) {
     dmg = Math.max(1, Math.floor(dmg * elementCounterMult('water', t.e)));   
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
     if (sk.freeze && t.curHp > 0) applyMobStatus(t, { kind: 'freeze', pbase: sk.freeze, dur: 6 }, sk.n);
-    logCombat(`<span class="font-bold" style="color:#7dd3fc;text-shadow:0 0 6px #0ea5e9;">【協力·${ally._allyName}·冰矛圍籬】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點傷害。${isCrit ? ' (爆擊!)' : ''}`, 'magic');
+    logCombat(`<span class="font-bold" style="color:#7dd3fc;text-shadow:0 0 6px #0ea5e9;">\u3010\u5354\u529b·${ally._allyName}·\u51b0\u77db\u570d\u7c6c\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002${isCrit ? ' (\u7206\u64ca!)' : ''}`, 'magic');
     _allyDamageMob(ally, t, dmg, 'water', 'magic');
 }
 
@@ -1673,7 +1673,7 @@ function allyProcMoonburst(ally, t) {
     let _procWpn = ally.eq && ally.eq.wpn && DB.items[ally.eq.wpn.id];
     let en = capWpnEn((ally.eq && ally.eq.wpn && ally.eq.wpn.en) || 0);
     let _cm = elementCounterMult('wind', t.e);   
-    let counterTxt = (_cm > 1) ? ' <span class="text-emerald-300 font-bold">(剋屬性!)</span>' : (_cm < 1 ? ' <span class="text-rose-400 font-bold">(被剋!)</span>' : '');
+    let counterTxt = (_cm > 1) ? ' <span class="text-emerald-300 font-bold">(\u524b\u5c6c\u6027!)</span>' : (_cm < 1 ? ' <span class="text-rose-400 font-bold">(\u88ab\u524b!)</span>' : '');
     let effMr = (t.st && t.st.mrhalf > 0) ? (t.mr / 2) : t.mr;   
     let core = magicBaseDamage(roll(1, 30) + 2 * en, d, 0, true) * weaponMagicDamageCoef(d, _procWpn, t, 'wind');   
     let dmg = Math.max(1, Math.floor(core * mrMult(effMr)));   
@@ -1682,8 +1682,8 @@ function allyProcMoonburst(ally, t) {
     dmg = Math.max(1, Math.floor(dmg * _cm));
     dmg = Math.max(1, Math.floor(dmg * allyRlFuryMult(ally)));   
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;   
-    logCombat(`<span class="font-bold" style="color:#67e8f9;text-shadow:0 0 6px #06b6d4;">【協力·${ally._allyName}·月光爆裂】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點風屬性傷害！${counterTxt}`, 'player-special');
-    if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.allySpellHit(ally,t,dmg,{ele:'wind',n:'月光爆裂'},_procWpn,{origin:'proc'})))_allyDamageMob(ally, t, dmg, 'wind', 'magic');  
+    logCombat(`<span class="font-bold" style="color:#67e8f9;text-shadow:0 0 6px #06b6d4;">\u3010\u5354\u529b·${ally._allyName}·\u6708\u5149\u7206\u88c2\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u98a8\u5c6c\u6027\u50b7\u5bb3\uff01${counterTxt}`, 'player-special');
+    if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.allySpellHit(ally,t,dmg,{ele:'wind',n:'\u6708\u5149\u7206\u88c2'},_procWpn,{origin:'proc'})))_allyDamageMob(ally, t, dmg, 'wind', 'magic');  
 }
 
 
@@ -1708,8 +1708,8 @@ function _allyProcWeaponSpellHit(ally, t, sp, en, illusionRecoverMp) {
              : (sp.ele === 'water') ? '#93c5fd;text-shadow:0 0 6px #2563eb'
              : (sp.ele === 'earth') ? '#fcd34d;text-shadow:0 0 6px #b45309'
              : '#d8b4fe;text-shadow:0 0 6px #a855f7';
-    let counterTxt = (_cm > 1) ? ' <span class="text-emerald-300 font-bold">(剋屬性!)</span>' : (_cm < 1 ? ' <span class="text-rose-400 font-bold">(被剋!)</span>' : '');
-    logCombat(`<span class="font-bold" style="color:${glow};">【協力·${ally._allyName}·${sp.skn}】</span>武器之力爆發，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dd} 點${ELE_CN[sp.ele] || ''}屬性魔法傷害！${counterTxt}`, 'player-special');
+    let counterTxt = (_cm > 1) ? ' <span class="text-emerald-300 font-bold">(\u524b\u5c6c\u6027!)</span>' : (_cm < 1 ? ' <span class="text-rose-400 font-bold">(\u88ab\u524b!)</span>' : '');
+    logCombat(`<span class="font-bold" style="color:${glow};">\u3010\u5354\u529b·${ally._allyName}·${sp.skn}\u3011</span>\u6b66\u5668\u4e4b\u529b\u7206\u767c\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dd} \u9ede${ELE_CN[sp.ele] || ''}\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\uff01${counterTxt}`, 'player-special');
     if (typeof playSpellFx === 'function') { try { playSpellFx(sp.skn, t, ally); } catch (e) {} }
     if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.allySpellHit(ally,t,dd,sp,_procWpn,{origin:'proc'})))_allyDamageMob(ally, t, dd, (sp.ele && sp.ele !== 'none') ? sp.ele : 'magic', 'magic');  
     
@@ -1782,8 +1782,8 @@ function allyProcFreeMagicSkill(ally, t, skId, en, areaHit, sourceItem, illusion
     }
     if (total > 0) {
         if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
-        logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">【協力·${ally._allyName}·${sk.n}】</span>額外施放，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 <span class="${isCrit ? 'text-yellow-500 font-bold' : 'text-cyan-300'}">${total}</span> 點傷害${isCrit ? '（爆擊!）' : ''}。`, 'player-special');
-        if (sk.lifesteal) { let _h = Math.min(total, (ally.mhp || 0) - (ally.curHp || 0)); if (_h > 0) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,_h,sourceItem) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + _h)))  ; logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>吸取了 ${_h} 點生命。`, 'heal', 'mercenary'); } }   
+        logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">\u3010\u5354\u529b·${ally._allyName}·${sk.n}\u3011</span>\u984d\u5916\u65bd\u653e\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 <span class="${isCrit ? 'text-yellow-500 font-bold' : 'text-cyan-300'}">${total}</span> \u9ede\u50b7\u5bb3${isCrit ? '\uff08\u7206\u64ca!\uff09' : ''}\u3002`, 'player-special');
+        if (sk.lifesteal) { let _h = Math.min(total, (ally.mhp || 0) - (ally.curHp || 0)); if (_h > 0) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,_h,sourceItem) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + _h)))  ; logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u5438\u53d6\u4e86 ${_h} \u9ede\u751f\u547d\u3002`, 'heal', 'mercenary'); } }   
         if(!(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.allySpellHit(ally,t,total,sk,sourceItem,{skillId:skId,origin:'proc'})))_allyDamageMob(ally, t, total, (sk.ele && sk.ele !== 'none') ? sk.ele : 'magic', 'magic');  
     }
     if (t.curHp > 0 && sk.freeze) applyMobStatus(t, { kind: 'freeze', pbase: sk.freeze, dur: 6 }, sk.n);
@@ -1806,10 +1806,10 @@ function allyLaiaWandHitProc(ally, t) {
     dd = Math.max(1, Math.floor(dd * enhanceWpnFinalMult(en, w)));   
     dd = Math.max(1, Math.floor(dd * elementCounterMult(sp.ele, t.e)));   
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
-    if (typeof playSpellFx === 'function') { try { playSpellFx(sp.skn || '冰裂術', t, ally); } catch (e) {} }   
-    logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">【協力·${ally._allyName}·${sp.skn || '冰裂術'}】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dd} 點水屬性魔法傷害${wasFrozen ? '（冰碎!）' : ''}。`, 'player-special');
+    if (typeof playSpellFx === 'function') { try { playSpellFx(sp.skn || '\u51b0\u88c2\u8853', t, ally); } catch (e) {} }   
+    logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #2563eb;">\u3010\u5354\u529b·${ally._allyName}·${sp.skn || '\u51b0\u88c2\u8853'}\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dd} \u9ede\u6c34\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3${wasFrozen ? '\uff08\u51b0\u788e!\uff09' : ''}\u3002`, 'player-special');
     _allyDamageMob(ally, t, dd, sp.ele, 'magic');
-    if (t.curHp > 0) applyMobStatus(t, { kind: 'freeze', pbase: sp.freezePbase, dur: 6 }, sp.skn || '冰裂術');   
+    if (t.curHp > 0) applyMobStatus(t, { kind: 'freeze', pbase: sp.freezePbase, dur: 6 }, sp.skn || '\u51b0\u88c2\u8853');   
 }
 
 
@@ -1819,7 +1819,7 @@ function allyDollAttackProcs(ally, target) {
     if (dl.procBonusDmg && target && target.curHp > 0 && Math.random() * 100 < dl.procBonusDmg.rate) {   
         let _add = dl.procBonusDmg.dmg;
         target.curHp -= (_add=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,target,_add,{kind:'true'}):_add));   target.justHit = target.justHit || 'phys'; mobWake(target);
-        logCombat(`<span class="font-bold text-amber-300">【協力·${ally._allyName}·${dl.n}】</span>額外造成 ${_add} 點傷害。`, 'player-special');
+        logCombat(`<span class="font-bold text-amber-300">\u3010\u5354\u529b·${ally._allyName}·${dl.n}\u3011</span>\u984d\u5916\u9020\u6210 ${_add} \u9ede\u50b7\u5bb3\u3002`, 'player-special');
         let _ri = mapState.mobs.findIndex(m => m && m.uid === target.uid);
         if (target.curHp <= 0) { if (_ri !== -1) killMob(_ri); } else renderMobs();
     }
@@ -1835,7 +1835,7 @@ function allyAttrMagicProc(ally, target, inst, wpn) {
     if (!proc || Math.random() * 100 >= proc.rate) return;
     let sk = DB.skills[proc.skId];
     if (!sk) return;
-    if (sk.type === 'buff') { applyAttrMagicBuff(ally, proc.skId, `協力·${ally._allyName}·${wpn.n}`); return; }
+    if (sk.type === 'buff') { applyAttrMagicBuff(ally, proc.skId, `\u5354\u529b·${ally._allyName}·${wpn.n}`); return; }
     let t = _allyProcTarget(target);
     if (t) allyProcFreeMagicSkill(ally, t, proc.skId, capWpnEn(inst.en), false, wpn);
 }
@@ -1843,15 +1843,15 @@ function allyAttrMagicProc(ally, target, inst, wpn) {
 function _allyMagicStrikeHit(ally, t, wpnInst, wpn) {
     if (!t || t.curHp <= 0) return;
     let res = allyStrikeRoll(ally, t, { forceHeavy: true });
-    logCombat(`<span class="font-bold" style="color:#d8b4fe;text-shadow:0 0 6px #a855f7;">【協力·${ally._allyName}·魔擊】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${res.dmg} 點傷害（${res.crit?'會心一擊':'重擊'}!）。`, res.crit ? 'player-crit' : 'player-special');
+    logCombat(`<span class="font-bold" style="color:#d8b4fe;text-shadow:0 0 6px #a855f7;">\u3010\u5354\u529b·${ally._allyName}·\u9b54\u64ca\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${res.dmg} \u9ede\u50b7\u5bb3\uff08${res.crit?'\u6703\u5fc3\u4e00\u64ca':'\u91cd\u64ca'}!\uff09\u3002`, res.crit ? 'player-crit' : 'player-special');
     
     _allyDamageMob(ally, t, res.dmg, getWpnEle(wpnInst, wpn, ally));
     
     if (allyHasMastery(ally, 'm_strike')) {
         let _all = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead);
         if (_all.length) {
-            logCombat(`<span class="font-bold" style="color:#e9d5ff;text-shadow:0 0 8px #a855f7;">【協力·${ally._allyName}·魔擊精通】</span>魔力向四方擴散！`, 'player-special');
-            _all.forEach(m => { let r2 = allyStrikeRoll(ally, m, { forceHeavy: true }); logCombat(`擴散魔擊命中 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${r2.dmg} 點傷害。`, 'player-special'); _allyDamageMob(ally, m, r2.dmg, getWpnEle(wpnInst, wpn, ally)); });
+            logCombat(`<span class="font-bold" style="color:#e9d5ff;text-shadow:0 0 8px #a855f7;">\u3010\u5354\u529b·${ally._allyName}·\u9b54\u64ca\u7cbe\u901a\u3011</span>\u9b54\u529b\u5411\u56db\u65b9\u64f4\u6563\uff01`, 'player-special');
+            _all.forEach(m => { let r2 = allyStrikeRoll(ally, m, { forceHeavy: true }); logCombat(`\u64f4\u6563\u9b54\u64ca\u547d\u4e2d <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${r2.dmg} \u9ede\u50b7\u5bb3\u3002`, 'player-special'); _allyDamageMob(ally, m, r2.dmg, getWpnEle(wpnInst, wpn, ally)); });
         }
     }
 }
@@ -1882,7 +1882,7 @@ function allyWeaponProcs(ally, target, hitInfo, instOverride) {
                 let _a = (typeof _supHp === 'function') ? _supHp(c) : (c === player ? player.hp : (c.curHp != null ? c.curHp : c.hp));
                 _ht += Math.max(0, _a - _b); _hn++;
             });
-            logCombat(`<span class="font-bold text-emerald-300">【協力·${ally._allyName}·${wpn.n}】</span>錫杖鳴響，觸發 ${_hs.n}！治癒全隊 ${_hn} 名成員，共恢復 ${_ht} 點 HP。`, 'heal', 'mercenary');
+            logCombat(`<span class="font-bold text-emerald-300">\u3010\u5354\u529b·${ally._allyName}·${wpn.n}\u3011</span>\u932b\u6756\u9cf4\u97ff\uff0c\u89f8\u767c ${_hs.n}\uff01\u6cbb\u7652\u5168\u968a ${_hn} \u540d\u6210\u54e1\uff0c\u5171\u6062\u5fa9 ${_ht} \u9ede HP\u3002`, 'heal', 'mercenary');
             updateUI();
             if (typeof renderSquadPanel === 'function') renderSquadPanel();
         }
@@ -1901,8 +1901,8 @@ function allyWeaponProcs(ally, target, hitInfo, instOverride) {
                 _dd = Math.max(1, Math.floor(_dd * elementCounterMult(pt[2] || 'none', _dt.e)));
                 _tot += _dd;
             });
-            _tot = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? _allyIllusionMagicDmg(ally, _tot) : _tot;     if (typeof playSpellFx === 'function') { try { playSpellFx(_pd.skn || '熾焰地裂術', _dt, ally); } catch (e) {} }   
-            logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">【協力·${ally._allyName}·${_pd.skn}】</span>地火同崩，對 <span class="${getMobColor(_dt.lv)}">${_dt.n}</span> 造成 ${_tot} 點傷害。`, 'player');
+            _tot = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? _allyIllusionMagicDmg(ally, _tot) : _tot;     if (typeof playSpellFx === 'function') { try { playSpellFx(_pd.skn || '\u71be\u7130\u5730\u88c2\u8853', _dt, ally); } catch (e) {} }   
+            logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">\u3010\u5354\u529b·${ally._allyName}·${_pd.skn}\u3011</span>\u5730\u706b\u540c\u5d29\uff0c\u5c0d <span class="${getMobColor(_dt.lv)}">${_dt.n}</span> \u9020\u6210 ${_tot} \u9ede\u50b7\u5bb3\u3002`, 'player');
             _allyDamageMob(ally, _dt, _tot, 'fire');
             }  
         }
@@ -1929,14 +1929,14 @@ function allyWeaponProcs(ally, target, hitInfo, instOverride) {
                 dmg = _allyIllusionMagicDmg(ally, dmg);   
                 let _hl = Math.floor(dmg * 0.10);
                 ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + _hl);   
-                logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">【協力·${ally._allyName}·紅惡靈逆襲】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點水屬性魔法傷害，恢復 ${_hl} 點 HP。`, 'player-special');
+                logCombat(`<span class="font-bold" style="color:#f87171;text-shadow:0 0 6px #dc2626;">\u3010\u5354\u529b·${ally._allyName}·\u7d05\u60e1\u9748\u9006\u8972\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u6c34\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\uff0c\u6062\u5fa9 ${_hl} \u9ede HP\u3002`, 'player-special');
                 _allyDamageMob(ally, t, dmg, 'water');
             }
         }
         if (wpn.blueSpecter && Math.random() * 100 < (4 + _en)) {
             let _mp = rollDice(3, 6);
             ally.mp = Math.min(ally.mmp || 0, (ally.mp || 0) + _mp);
-            logCombat(`<span class="font-bold" style="color:#60a5fa;text-shadow:0 0 6px #2563eb;">【協力·${ally._allyName}·藍惡靈奪魔】</span>奪取魔力，恢復 ${_mp} 點 MP。`, 'player-special');
+            logCombat(`<span class="font-bold" style="color:#60a5fa;text-shadow:0 0 6px #2563eb;">\u3010\u5354\u529b·${ally._allyName}·\u85cd\u60e1\u9748\u596a\u9b54\u3011</span>\u596a\u53d6\u9b54\u529b\uff0c\u6062\u5fa9 ${_mp} \u9ede MP\u3002`, 'player-special');
         }
     }
     if (hitInfo && hitInfo.hit && (wpn.eff === 'mp_drain' || wpn.mpOnHit)) {   
@@ -1959,14 +1959,14 @@ function allyWeaponProcs(ally, target, hitInfo, instOverride) {
     if (wpn.dragonStrike && Math.random() * 100 < wpn.dragonStrike) {   
         let _ts = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead);
         if (_ts.length) {
-            logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">【協力·${ally._allyName}·龍的一擊】</span>劍中的龍魂咆哮！`, 'player-special');
+            logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">\u3010\u5354\u529b·${ally._allyName}·\u9f8d\u7684\u4e00\u64ca\u3011</span>\u528d\u4e2d\u7684\u9f8d\u9b42\u5486\u54ee\uff01`, 'player-special');
             _ts.forEach(m => {
                 if (!m || m.curHp <= 0 || m._dead) return;
                 let dmg = roll(3, Math.max(1, Math.floor(d.str || 1))) + 30;
                 dmg = Math.max(1, Math.floor(dmg * fragileMult(m)));   
                 dmg = Math.max(1, Math.floor(dmg * wpnEnFinalMult(wpnInst)));   
                 dmg = Math.max(1, Math.floor(dmg * allyRlFuryMult(ally)));   
-                logCombat(`龍之衝擊命中 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${dmg} 點固定傷害。`, 'player');
+                logCombat(`\u9f8d\u4e4b\u885d\u64ca\u547d\u4e2d <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'player');
                 _allyDamageMob(ally, m, dmg, true);
             });
         }
@@ -1977,15 +1977,15 @@ function allyWeaponProcs(ally, target, hitInfo, instOverride) {
         let _dts = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead);
         if (_dts.length) {
             let _dss = Math.max(1, Math.floor((d.str || 0) + (d.dex || 0) + (d.con || 0)));
-            logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 8px #d97706;">【協力·${ally._allyName}·滅龍的一擊】</span>甦醒的龍魂發出咆哮！`, 'player-special');
+            logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 8px #d97706;">\u3010\u5354\u529b·${ally._allyName}·\u6ec5\u9f8d\u7684\u4e00\u64ca\u3011</span>\u7526\u9192\u7684\u9f8d\u9b42\u767c\u51fa\u5486\u54ee\uff01`, 'player-special');
             _dts.forEach(m => {
                 if (!m || m.curHp <= 0 || m._dead) return;
                 let dmg = roll(_dsc.dice || 5, _dss) + (_dsc.flat || 60);
-                let _isDg = (m.race || '') === '龍';
+                let _isDg = (m.race || '') === '\u9f8d';
                 if (_isDg) dmg *= (_dsc.dragonMult || 3);
                 dmg = Math.max(1, Math.floor(dmg * fragileMult(m)));   
                 dmg = Math.max(1, Math.floor(dmg * allyRlFuryMult(ally)));   
-                logCombat(`滅龍斬擊命中 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${dmg} 點固定傷害${_isDg ? '（屠龍 ×3!）' : ''}。`, 'player');
+                logCombat(`\u6ec5\u9f8d\u65ac\u64ca\u547d\u4e2d <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u56fa\u5b9a\u50b7\u5bb3${_isDg ? '\uff08\u5c60\u9f8d ×3!\uff09' : ''}\u3002`, 'player');
                 _allyDamageMob(ally, m, dmg, true);
             });
         }
@@ -2039,28 +2039,28 @@ function allyOnHitEffects(ally, t, res) {
                 
                 if (!allyStrikeRoll(ally, exT, { probe: true }).hit) {
                     if (typeof vfxMiss === 'function') vfxMiss(exT);
-                    logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}·穿透】</span>對 <span class="${getMobColor(exT.lv)}">${exT.n}</span> 的攻擊未命中。`, 'miss');
+                    logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·\u7a7f\u900f\u3011</span>\u5c0d <span class="${getMobColor(exT.lv)}">${exT.n}</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss');
                     return;
                 }
-                logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}·穿透】</span>順勢命中 <span class="${getMobColor(exT.lv)}">${exT.n}</span>，造成 ${_pd} 點傷害。`, 'player');
+                logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·\u7a7f\u900f\u3011</span>\u9806\u52e2\u547d\u4e2d <span class="${getMobColor(exT.lv)}">${exT.n}</span>\uff0c\u9020\u6210 ${_pd} \u9ede\u50b7\u5bb3\u3002`, 'player');
                 if(window.AFK_RELIC_WEAPON_BRIDGE&&window.AFK_RELIC_WEAPON_BRIDGE.enabled())window.AFK_RELIC_WEAPON_BRIDGE.pierceHit(exT,Math.floor(_pd*royalAllyMult()),wpn,res,ally);else _allyDamageMob(ally,exT,_pd,getWpnEle(wpnInst,wpn,ally));  
             });
         }
     }
     if (wpn.eff === 'dice_death' && t.curHp > 0 && !t._dead) {   
         let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
-        if (ri !== -1) tryInstakill(t, { p: 0.01, tag: null }, `【協力·${ally._allyName}】骰子匕首`, ri);
+        if (ri !== -1) tryInstakill(t, { p: 0.01, tag: null }, `\u3010\u5354\u529b·${ally._allyName}\u3011\u9ab0\u5b50\u5315\u9996`, ri);
     }
     if (wpn.procInstakill && t.curHp > 0 && !t._dead) {   
         let _pk = wpn.procInstakill;
         let _thpA = t.hp || 1;   
-        if ((!_pk.maxLv || t.lv <= _pk.maxLv) && (!_pk.hardOnly || (t.hardSkinMax || 0) > 0) && (!_pk.hpBelow || (t.curHp + ((res && res.dmg) || 0)) <= Math.max(1, Math.floor((t.hp || 1) * _pk.hpBelow)))) { let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (ri !== -1 && tryInstakill(t, { p: _pk.p, tag: _pk.tag || null }, `【協力·${ally._allyName}】${wpn.n}`, ri)) { if (_pk.healPct) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,Math.max(1, Math.floor(_thpA * _pk.healPct)),wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + Math.max(1, Math.floor(_thpA * _pk.healPct)))))  ; if (_pk.hasteSec) ally._crushFuryTicks = _pk.hasteSec * 10; } }   
+        if ((!_pk.maxLv || t.lv <= _pk.maxLv) && (!_pk.hardOnly || (t.hardSkinMax || 0) > 0) && (!_pk.hpBelow || (t.curHp + ((res && res.dmg) || 0)) <= Math.max(1, Math.floor((t.hp || 1) * _pk.hpBelow)))) { let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (ri !== -1 && tryInstakill(t, { p: _pk.p, tag: _pk.tag || null }, `\u3010\u5354\u529b·${ally._allyName}\u3011${wpn.n}`, ri)) { if (_pk.healPct) (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(ally,Math.max(1, Math.floor(_thpA * _pk.healPct)),wpn) : (ally.curHp = Math.min(ally.mhp || 1, (ally.curHp || 0) + Math.max(1, Math.floor(_thpA * _pk.healPct)))))  ; if (_pk.hasteSec) ally._crushFuryTicks = _pk.hasteSec * 10; } }   
     }
     if (wpn.stoneInstakill && t.curHp > 0 && !t._dead && t.st && t.st.stone > 0) {   
-        let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (ri !== -1) tryInstakill(t, { p: 1, tag: null }, `【協力·${ally._allyName}】蛇妖的無慈悲尾刺`, ri);
+        let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (ri !== -1) tryInstakill(t, { p: 1, tag: null }, `\u3010\u5354\u529b·${ally._allyName}\u3011\u86c7\u5996\u7684\u7121\u6148\u60b2\u5c3e\u523a`, ri);
     }
     
-    let _allyCanBleed = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.ownsBleed(wpnInst.id) ? false : weaponHasBleed(wpnInst.id)) || (allyHasMastery(ally, 'd_bleed') && getWeaponTags(wpnInst.id).includes('雙刀'));
+    let _allyCanBleed = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.ownsBleed(wpnInst.id) ? false : weaponHasBleed(wpnInst.id)) || (allyHasMastery(ally, 'd_bleed') && getWeaponTags(wpnInst.id).includes('\u96d9\u5200'));
     let _bleedChance = _allyCanBleed ? (((DB.items[wpnInst.id] || {}).relicPlus >= 10) ? 1 : ((d.str||0)/60)) : 0;    
     if (_bleedChance > 0 && t.curHp > 0 && !t._dead && !ally.classicMode && Math.random() < _bleedChance) {   
         applyBleed(t, res.dmg * (20 + ((DB.items[wpnInst.id] || {}).relicBleedBonus || 0)) / 20, ((DB.items[wpnInst.id] || {}).relicPlus >= 10) ? 20 : (allyHasMastery(ally, 'd_bleed') ? 10 : 5), allyHasMastery(ally, 'd_bleed'), _dpsAllySrc(ally));   
@@ -2071,7 +2071,7 @@ function allyOnHitEffects(ally, t, res) {
     if ((ally.buffs && ally.buffs.sk_warrior_throwaxe > 0) && t.curHp > 0 && !t._dead) {
         applyBleed(t, res.dmg, 5, allyHasMastery(ally, 'k_dualaxe'), _dpsAllySrc(ally));
     }
-    if (getWeaponTags(wpnInst.id).includes('單手鈍器') && t.curHp > 0 && !t._dead && !ally.classicMode) {   
+    if (getWeaponTags(wpnInst.id).includes('\u55ae\u624b\u920d\u5668') && t.curHp > 0 && !t._dead && !ally.classicMode) {   
         t._bluntShow = state.ticks + 30;
         if (!t._bluntDelayed) {
             if (t._atkCd === undefined) t._atkCd = Math.max(1, Math.floor((t.atkSpd || 2) * 10));
@@ -2081,7 +2081,7 @@ function allyOnHitEffects(ally, t, res) {
         wearHardSkin(t, wpnInst.id, false, true);   
     }
     if (res.heavy && wpn.eff === 'cleave' && !ally.classicMode) {   
-        if (!(ally._cleaveTicks > 0)) logCombat(`<span class="text-teal-300 font-bold">【協力·${ally._allyName}】流暢的手感，攻速提升！</span>`, 'player');
+        if (!(ally._cleaveTicks > 0)) logCombat(`<span class="text-teal-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011\u6d41\u66a2\u7684\u624b\u611f\uff0c\u653b\u901f\u63d0\u5347\uff01</span>`, 'player');
         ally._cleaveTicks = window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.cleaveDuration(wpn,allyHasMastery(ally,'k_cleave')?40:20) : (allyHasMastery(ally,'k_cleave')?40:20);     
     }
     if (ally._setWhiteBird5 && t.curHp > 0 && !t._dead) { if (!t.st) t.st = newMobStatus(); t.st.fragile = 30; }   
@@ -2098,23 +2098,23 @@ function allyReflectOnHit(ally, mob, dmgTaken, isMagic) {
     let _fm = fragileMult(mob);
     if (b.sk_illu_pain > 0 && mob.curHp > 0) {   
         let _rf = Math.max(1, Math.floor((window.__afkPainRf ? window.__afkPainRf(ally, dmgTaken, mob) : dmgTaken) * _fm));  
-        logCombat(`<span class="font-bold" style="color:#f472b6;">【協力·${ally._allyName}·疼痛的歡愉】</span>痛楚化為反擊，對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${_rf} 點傷害。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#f472b6;">\u3010\u5354\u529b·${ally._allyName}·\u75bc\u75db\u7684\u6b61\u6109\u3011</span>\u75db\u695a\u5316\u70ba\u53cd\u64ca\uff0c\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${_rf} \u9ede\u50b7\u5bb3\u3002`, 'magic');
         _allyDamageMob(ally, mob, _rf, 'magic');
     }
     if (b.sk_dragon_deadlybody > 0 && mob.curHp > 0 && Math.random() < 0.23) {   
         let _rf = Math.max(1, Math.floor(dmgTaken * _fm));
-        logCombat(`<span class="font-bold" style="color:#fca5a5;">【協力·${ally._allyName}·致命身軀】</span>反震 <span class="${getMobColor(mob.lv)}">${mob.n}</span> ${_rf} 點傷害。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#fca5a5;">\u3010\u5354\u529b·${ally._allyName}·\u81f4\u547d\u8eab\u8ec0\u3011</span>\u53cd\u9707 <span class="${getMobColor(mob.lv)}">${mob.n}</span> ${_rf} \u9ede\u50b7\u5bb3\u3002`, 'magic');
         _allyDamageMob(ally, mob, _rf, 'magic');
     }
     { let _titanSk = isMagic ? 'sk_warrior_titan_magic' : 'sk_warrior_titan_rock';   
       if (ally.skills && ally.skills.includes(_titanSk) && mob.curHp > 0 && (ally.curHp || 0) < (ally.mhp || 1) * ((ally.cls === 'warrior' && allyHasMastery(ally, 'k_rebound')) ? 0.8 : 0.4)) {
         let _tr = Math.max(1, Math.floor(dmgTaken * _fm));
-        logCombat(`<span class="font-bold" style="color:#d6d3d1;">【協力·${ally._allyName}·泰坦】</span>反彈 <span class="${getMobColor(mob.lv)}">${mob.n}</span> ${_tr} 點傷害。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#d6d3d1;">\u3010\u5354\u529b·${ally._allyName}·\u6cf0\u5766\u3011</span>\u53cd\u5f48 <span class="${getMobColor(mob.lv)}">${mob.n}</span> ${_tr} \u9ede\u50b7\u5bb3\u3002`, 'magic');
         _allyDamageMob(ally, mob, _tr, 'magic');
       } }
     if (isMagic && b.sk_elf_mirror > 0 && mob.curHp > 0 && Math.random() * 100 < ((ally.d && ally.d.wis) || 0)) {   
         let _mrr = Math.max(1, Math.floor(dmgTaken));
-        logCombat(`<span class="font-bold" style="color:#a5f3fc;">【協力·${ally._allyName}·鏡反射】</span>將 ${_mrr} 點魔法傷害反射回 <span class="${getMobColor(mob.lv)}">${mob.n}</span>。`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#a5f3fc;">\u3010\u5354\u529b·${ally._allyName}·\u93e1\u53cd\u5c04\u3011</span>\u5c07 ${_mrr} \u9ede\u9b54\u6cd5\u50b7\u5bb3\u53cd\u5c04\u56de <span class="${getMobColor(mob.lv)}">${mob.n}</span>\u3002`, 'magic');
         _allyDamageMob(ally, mob, _mrr, 'magic');
     }
 }
@@ -2133,14 +2133,14 @@ function allyReactCounter(mob, blocked, allies = GiranPartyView.combatAllies()) 
         if (!ally || !ally.eq || !ally.eq.wpn) return;
         if (ally.classicMode) return;   
         if (!mob || mob._dead || mob.curHp <= 0) return;   
-        if (!(getWeaponTags(ally.eq.wpn.id).includes('單手劍') || (ally.buffs && ally.buffs.sk_counter_barrier > 0 && DB.items[ally.eq.wpn.id] && DB.items[ally.eq.wpn.id].w2h))) return;   
-        if (getWeaponTags(ally.eq.wpn.id).includes('武士刀') && !(ally.eq.shield && !_isArmguard(ally.eq.shield))) return;   
+        if (!(getWeaponTags(ally.eq.wpn.id).includes('\u55ae\u624b\u528d') || (ally.buffs && ally.buffs.sk_counter_barrier > 0 && DB.items[ally.eq.wpn.id] && DB.items[ally.eq.wpn.id].w2h))) return;   
+        if (getWeaponTags(ally.eq.wpn.id).includes('\u6b66\u58eb\u5200') && !(ally.eq.shield && !_isArmguard(ally.eq.shield))) return;   
         let _ctr = allyHasMastery(ally, 'k_counter');   
         if (!_ctr && Math.random() >= (blocked ? 1 : 0.50)) return;
         let res = _allyStrikeWithIllu(ally, mob, { forceHit: true, noHeavy: true, mult: _ctr ? 0.65 : 0.50, forceCrit: _ctr });   
-        if (ally.buffs && ally.buffs.sk_counter_barrier > 0 && getWeaponTags(ally.eq.wpn.id).includes('單手劍')) res.dmg = Math.max(1, Math.floor(res.dmg * 2));   
+        if (ally.buffs && ally.buffs.sk_counter_barrier > 0 && getWeaponTags(ally.eq.wpn.id).includes('\u55ae\u624b\u528d')) res.dmg = Math.max(1, Math.floor(res.dmg * 2));   
         if (ally.buffs && ally.buffs.sk_counter_barrier > 0 && DB.items[ally.eq.wpn.id] && DB.items[ally.eq.wpn.id].counterBarrierX2) res.dmg = Math.max(1, Math.floor(res.dmg * 2));   
-        logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #f59e0b;">【協力·${ally._allyName}·反擊】</span>對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${res.dmg} 點傷害${res.crit?'（爆擊!）':''}。`, 'player');
+        logCombat(`<span class="font-bold" style="color:#fbbf24;text-shadow:0 0 6px #f59e0b;">\u3010\u5354\u529b·${ally._allyName}·\u53cd\u64ca\u3011</span>\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${res.dmg} \u9ede\u50b7\u5bb3${res.crit?'\uff08\u7206\u64ca!\uff09':''}\u3002`, 'player');
         if (_ctr) wearHardSkin(mob, null, false, false, true);   
         _allyDamageMob(ally, mob, res.dmg, getWpnEle(ally.eq.wpn, DB.items[ally.eq.wpn.id], ally));
     });
@@ -2151,15 +2151,15 @@ function allyReactIai(mob, blocked, allies = GiranPartyView.combatAllies()) {
         if (!ally || !ally.eq || !ally.eq.wpn || (ally.eq.shield && !_isArmguard(ally.eq.shield))) return;
         if (ally.classicMode) return;   
         if (!mob || mob._dead || mob.curHp <= 0) return;
-        if (!getWeaponTags(ally.eq.wpn.id).includes('武士刀')) return;
+        if (!getWeaponTags(ally.eq.wpn.id).includes('\u6b66\u58eb\u5200')) return;
         let _iai = allyHasMastery(ally, 'k_counter');   
         if (!_iai && Math.random() >= 0.50) return;
         let _wIaiCrit = !!(DB.items[ally.eq.wpn.id] && DB.items[ally.eq.wpn.id].iaiCrit);   
         let res = _allyStrikeWithIllu(ally, mob, { forceHit: true, forceCrit: _iai || _wIaiCrit });   
         if (_iai) res.dmg = Math.max(1, Math.floor(res.dmg * 1.3));
-        if (ally.buffs && ally.buffs.sk_counter_barrier > 0 && getWeaponTags(ally.eq.wpn.id).includes('武士刀')) res.dmg = Math.max(1, Math.floor(res.dmg * 2));   
-        let mark = (res.heavy && res.crit) ? '會心一擊' : (res.crit ? '爆擊' : (res.heavy ? '重擊' : ''));
-        logCombat(`<span class="font-bold" style="color:#a5f3fc;text-shadow:0 0 6px #06b6d4;">【協力·${ally._allyName}·居合】</span>對 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 造成 ${res.dmg} 點傷害${mark?'（'+mark+'!）':''}。`, 'player');
+        if (ally.buffs && ally.buffs.sk_counter_barrier > 0 && getWeaponTags(ally.eq.wpn.id).includes('\u6b66\u58eb\u5200')) res.dmg = Math.max(1, Math.floor(res.dmg * 2));   
+        let mark = (res.heavy && res.crit) ? '\u6703\u5fc3\u4e00\u64ca' : (res.crit ? '\u7206\u64ca' : (res.heavy ? '\u91cd\u64ca' : ''));
+        logCombat(`<span class="font-bold" style="color:#a5f3fc;text-shadow:0 0 6px #06b6d4;">\u3010\u5354\u529b·${ally._allyName}·\u5c45\u5408\u3011</span>\u5c0d <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u9020\u6210 ${res.dmg} \u9ede\u50b7\u5bb3${mark?'\uff08'+mark+'!\uff09':''}\u3002`, 'player');
         wearHardSkin(mob, null, res.heavy, false, _iai);   
         _allyDamageMob(ally, mob, res.dmg, getWpnEle(ally.eq.wpn, DB.items[ally.eq.wpn.id], ally));
     });
@@ -2169,7 +2169,7 @@ function allyReactIai(mob, blocked, allies = GiranPartyView.combatAllies()) {
 let _allyInTriple = false;   
 let _allyTripleFhmUsed = false;   
 function allyTripleShot(ally) {
-    logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 三重矢！`, 'player');
+    logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e \u4e09\u91cd\u77e2\uff01`, 'player');
     _allyInTriple = true;
     _allyTripleFhmUsed = false;
     try {
@@ -2217,7 +2217,7 @@ function allyDarkAct(ally) {
         if (ally._setApprentice5 && (ally.mp || 0) < (ally.mmp || 0) * 0.3) cost = Math.max(1, Math.ceil(cost / 2));   
         if (sk && sk.status && !(t.st && t.st[sk.status.kind] > 0) && (ally.mp || 0) >= cost) {
             ally.mp -= cost; allyManaMasteryRefund(ally, cost);
-            logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，撕裂 <span class="${getMobColor(t.lv)}">${t.n}</span> 的防護！（受傷提高，持續 ${sk.status.dur||8} 秒）`, 'magic');
+            logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c\u6495\u88c2 <span class="${getMobColor(t.lv)}">${t.n}</span> \u7684\u9632\u8b77\uff01\uff08\u53d7\u50b7\u63d0\u9ad8\uff0c\u6301\u7e8c ${sk.status.dur||8} \u79d2\uff09`, 'magic');
             let _sv = player; player = ally; try { applyMobStatus(t, sk.status, sk.n); } finally { player = _sv; }   
             return true;
         }
@@ -2279,7 +2279,7 @@ function allyWarriorAct(ally) {
                 ally.mp -= cost; allyManaMasteryRefund(ally, cost);
                 let base = 50 + Math.max(0, (ally.lv || 1) - 30);
                 targets.forEach(m => { if (!m || m.curHp <= 0 || m._dead) return; let dmg = Math.max(1, Math.floor(base * fragileMult(m))); dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));     m.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,m,dmg,{nativeRefund:'full',kind:'magic'}):dmg));     if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, m, dmg); m.justHit = 'magic'; mobWake(m); if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(m, dmg, 'magic', ally); });   
-                logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">【協力·${ally._allyName}·咆哮】</span>咆哮震懾全場，對所有敵人造成約 ${base} 點固定傷害。`, 'player-special');   
+                logCombat(`<span class="font-bold" style="color:#fca5a5;text-shadow:0 0 6px #dc2626;">\u3010\u5354\u529b·${ally._allyName}·\u5486\u54ee\u3011</span>\u5486\u54ee\u9707\u61fe\u5168\u5834\uff0c\u5c0d\u6240\u6709\u6575\u4eba\u9020\u6210\u7d04 ${base} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'player-special');   
                 targets.forEach(m => { if (m && m.curHp <= 0 && !m._dead) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
                 renderMobs();
                 return true;
@@ -2325,7 +2325,7 @@ function allyRoyalAct(ally) {
         if (ally._setApprentice5 && (ally.mp || 0) < (ally.mmp || 0) * 0.3) cost = Math.max(1, Math.ceil(cost / 2));   
         if (allies.length && (ally.mp || 0) >= cost) {
             ally.mp -= cost; allyManaMasteryRefund(ally, cost);
-            logCombat(`<span class="text-amber-300 font-bold">【協力·${ally._allyName}·呼喚盟友】</span>號召盟友一同出擊！`, 'player-special');   
+            logCombat(`<span class="text-amber-300 font-bold">\u3010\u5354\u529b·${ally._allyName}·\u547c\u559a\u76df\u53cb\u3011</span>\u865f\u53ec\u76df\u53cb\u4e00\u540c\u51fa\u64ca\uff01`, 'player-special');   
             allies.forEach(a => { try { allyAttackOnce(a); } catch(e){} });                 
             return true;
         }
@@ -2445,7 +2445,7 @@ function allyCubeTick(ally) {
                 dd = Math.max(1, Math.floor(dd * royalAllyMult()));   
                 dd = _allyIllusionMagicDmg(ally, dd);   
                 t.curHp -= (dd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dd,{kind:'dot'}):dd));   t.justHit = (c.ele && c.ele !== 'none') ? c.ele : 'magic'; mobWake(t);
-                logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>的【${sk.n}】對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dd} 點傷害。`, 'dot', 'mercenary');   
+                logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u7684\u3010${sk.n}\u3011\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dd} \u9ede\u50b7\u5bb3\u3002`, 'dot', 'mercenary');   
                 if (t.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); }   
                 renderMobs();
             }
@@ -2456,7 +2456,7 @@ function allyCubeTick(ally) {
         if (c.kind === 'dmg') {
             let txt = [];
             live.forEach((m, i) => { let dd = Math.max(1, Math.floor(summonElementDamage(c.dice, c.ele || 'none', m, ally.d.magicDmg || 0, magicDamageCoef(ally.d, magicAttrDefense(m, c.ele || 'none'), sk.tier)) * illuLvMult(ally) * wpnEnFinalMult(ally.eq && ally.eq.wpn))); dd = Math.max(1, Math.floor(dd * royalAllyMult()));     dd = _allyIllusionMagicDmg(ally, dd, i === 0); m.curHp -= (dd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,m,dd,{kind:'dot'}):dd)); m.justHit = (c.ele && c.ele !== 'none') ? c.ele : 'magic'; mobWake(m); txt.push(dd); });   
-            logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>的【${sk.n}】對全體造成 ${txt.join('、')} 點傷害。`, 'dot', 'mercenary');   
+            logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u7684\u3010${sk.n}\u3011\u5c0d\u5168\u9ad4\u9020\u6210 ${txt.join('\u3001')} \u9ede\u50b7\u5bb3\u3002`, 'dot', 'mercenary');   
             live.forEach(m => { if (m.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });   
             renderMobs();
         } else {   
@@ -2496,11 +2496,11 @@ function allyStormTick(ally, sk, noMageBonus) {
         dmg = Math.max(1, Math.floor(dmg * allyRlFuryMult(ally)));   
         dmg = Math.max(1, Math.floor(dmg * fragileMult(t) * wpnMult));   
         dmg = Math.max(1, Math.floor(dmg * elementCounterMult(sk.ele, t.e)));   
-        if (sk.n === '火牢' && ally.eq && ally.eq.armor && (DB.items[ally.eq.armor.id] || {}).firePrisonMult) dmg = Math.max(1, Math.floor(dmg * DB.items[ally.eq.armor.id].firePrisonMult));   
+        if (sk.n === '\u706b\u7262' && ally.eq && ally.eq.armor && (DB.items[ally.eq.armor.id] || {}).firePrisonMult) dmg = Math.max(1, Math.floor(dmg * DB.items[ally.eq.armor.id].firePrisonMult));   
         dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
         dmg = _allyIllusionMagicDmg(ally, dmg, _illusionIdx === 0);   
         t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{kind:'dot'}):dmg));   if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, t, dmg); t.justHit = (sk.ele && sk.ele !== 'none') ? sk.ele : 'magic'; mobWake(t);
-        dmgLog.push(`<span class="${getMobColor(t.lv)}">${t.n}</span> ${dmg}${isCrit ? '(爆)' : ''}`);
+        dmgLog.push(`<span class="${getMobColor(t.lv)}">${t.n}</span> ${dmg}${isCrit ? '(\u7206)' : ''}`);
         if (t.curHp <= 0) {
             let ri = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (ri !== -1) killMob(ri);   
         } else if (canFreeze && !(t.boss && BOSS_IMMUNE.includes('freeze'))) {
@@ -2509,8 +2509,8 @@ function allyStormTick(ally, sk, noMageBonus) {
             if (_hit) { if (!t.st) t.st = newMobStatus(); t.st.freeze = 60; frozeLog.push(`<span class="${getMobColor(t.lv)}">${t.n}</span>`); }
         }
     });
-    if (dmgLog.length) logCombat(`<span class="font-bold" style="color:${glow};">【協力·${ally._allyName}】${sk.n}</span> ${dmgLog.join('、')}`, 'dot', 'mercenary');
-    if (frozeLog.length) logCombat(`<span class="text-sky-300 font-bold">${ally._allyName} 的 ${sk.n}</span> 冰凍了 ${frozeLog.join('、')}！`, 'magic', 'mercenary');
+    if (dmgLog.length) logCombat(`<span class="font-bold" style="color:${glow};">\u3010\u5354\u529b·${ally._allyName}\u3011${sk.n}</span> ${dmgLog.join('\u3001')}`, 'dot', 'mercenary');
+    if (frozeLog.length) logCombat(`<span class="text-sky-300 font-bold">${ally._allyName} \u7684 ${sk.n}</span> \u51b0\u51cd\u4e86 ${frozeLog.join('\u3001')}\uff01`, 'magic', 'mercenary');
     if (!state.ff) renderMobs();
 }
 
@@ -2541,7 +2541,7 @@ function allyCastCrush(ally, sk) {
     dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
     t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(ally)})  :dmg));     if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, t, dmg); t.justHit = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); mobWake(t);
     if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, _rng ? 'ranged' : 'melee', ally);   
-    logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點傷害。`, 'magic');
+    logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'magic');
     let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (ri !== -1) killMob(ri); } else renderMobs();
     return true;
@@ -2561,10 +2561,10 @@ function allyCastFixedStatus(ally, sk) {
     if (Math.random() < fs.chance && (window.__afkDebuffAllOff || typeof allyAbnormalMagicHit !== 'function' || allyAbnormalMagicHit(ally, t))) {  
         if (!t.st) t.st = newMobStatus();
         t.st[fs.kind] = (fs.dur || 16) * 10;
-        logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，<span class="${getMobColor(t.lv)}">${t.n}</span> 陷入了「${STATUS_NAME[fs.kind] || sk.n}」。`, 'magic');
+        logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c<span class="${getMobColor(t.lv)}">${t.n}</span> \u9677\u5165\u4e86\u300c${STATUS_NAME[fs.kind] || sk.n}\u300d\u3002`, 'magic');
         if (!state.ff) renderMobs();
     } else {
-        logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，但未能影響 <span class="${getMobColor(t.lv)}">${t.n}</span>。`, 'miss');
+        logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c\u4f46\u672a\u80fd\u5f71\u97ff <span class="${getMobColor(t.lv)}">${t.n}</span>\u3002`, 'miss');
     }
     return true;
 }
@@ -2596,12 +2596,12 @@ function allyCastSlaughter(ally, sk) {
         dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
         t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(ally)}):dmg));     if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, t, dmg); t.justHit = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); total += dmg; mobWake(t);
         if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, 'melee', ally);   
-        log.push(dmg + (res.heavy ? '(重)' : ''));
+        log.push(dmg + (res.heavy ? '(\u91cd)' : ''));
         if (t.curHp > 0) wearHardSkin(t, ally.eq && ally.eq.wpn ? ally.eq.wpn.id : null, res.heavy, false, true, ally.classicMode);
     }
     if (consume && applied) t.weakExpose = 0;
-    if (total > 0) logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，連續斬擊 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 [${log.join(', ')}] 共 ${total} 點傷害${bonus > 0 ? `（弱點曝光 每擊+${bonus}）` : ''}。`, 'player');
-    else logCombat(`<span class="text-sky-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n} 未命中 <span class="${getMobColor(t.lv)}">${t.n}</span>。`, 'miss');
+    if (total > 0) logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c\u9023\u7e8c\u65ac\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 [${log.join(', ')}] \u5171 ${total} \u9ede\u50b7\u5bb3${bonus > 0 ? `\uff08\u5f31\u9ede\u66dd\u5149 \u6bcf\u64ca+${bonus}\uff09` : ''}\u3002`, 'player');
+    else logCombat(`<span class="text-sky-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n} \u672a\u547d\u4e2d <span class="${getMobColor(t.lv)}">${t.n}</span>\u3002`, 'miss');
     let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (ri !== -1) killMob(ri); } else renderMobs();
     return true;
@@ -2622,7 +2622,7 @@ function allyCastMpDmg(ally, sk) {
     t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'full',kind:'magic'}):dmg));     if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(ally, t, dmg); t.justHit = 'magic'; mobWake(t);
     if (t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;
     if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, 'magic', ally);   
-    logCombat(`<span class="text-emerald-300 font-bold">【協力·${ally._allyName}】</span>施放 ${sk.n}，撕裂 <span class="${getMobColor(t.lv)}">${t.n}</span> 的心靈，造成 ${dmg} 點傷害。`, 'magic');
+    logCombat(`<span class="text-emerald-300 font-bold">\u3010\u5354\u529b·${ally._allyName}\u3011</span>\u65bd\u653e ${sk.n}\uff0c\u6495\u88c2 <span class="${getMobColor(t.lv)}">${t.n}</span> \u7684\u5fc3\u9748\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'magic');
     let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (ri !== -1) killMob(ri); } else renderMobs();
     return true;
@@ -2642,7 +2642,7 @@ function allyFlywingDouble(ally, t) {
     } finally {
         if (prior == null) delete ally._forceComboRate; else ally._forceComboRate = prior;
     }
-    if (swings > 0) logCombat(`<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #8b5cf6;">【協力·${ally._allyName}·飛翼雙連】</span>揮出兩道殘翼般的斬擊！`, 'player-special');
+    if (swings > 0) logCombat(`<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #8b5cf6;">\u3010\u5354\u529b·${ally._allyName}·\u98db\u7ffc\u96d9\u9023\u3011</span>\u63ee\u51fa\u5169\u9053\u6b98\u7ffc\u822c\u7684\u65ac\u64ca\uff01`, 'player-special');
     return swings > 0;
 }
 
@@ -2655,13 +2655,13 @@ function allyDarkCrit(ally, t) {
     try { base = getPhysicalDmg(dice, t, wpn, null, true, false); } finally { player = _sv; }   
     let raw = (base.dmg || 1) + mobHardSkin(t);                                                  
     let dmg = Math.max(1, Math.floor(raw * (1 + ((ally.d && ally.d.meleeCritDmg) || 0) / 100) * 10));   
-    if (t.race === '血盟') dmg *= 2;                                                              
+    if (t.race === '\u8840\u76df') dmg *= 2;                                                              
     
     ally.mp = 0;   
     dmg = Math.max(1, Math.floor(dmg * royalAllyMult()));   
     t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(ally,t,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(ally)}):dmg));     t.justHit = getWpnEle(ally.eq ? ally.eq.wpn : null, wpn, ally); mobWake(t);
     if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, dmg, (wpn && (wpn.isBow || wpn.ranged)) ? 'ranged' : 'melee', ally);   
-    logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 8px #d946ef;">【協力·${ally._allyName}·會心一擊】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點致命傷害！`, 'player-crit');
+    logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 8px #d946ef;">\u3010\u5354\u529b·${ally._allyName}·\u6703\u5fc3\u4e00\u64ca\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u81f4\u547d\u50b7\u5bb3\uff01`, 'player-crit');
     let i = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (i !== -1) killMob(i); } else renderMobs();
     return true;
@@ -2673,14 +2673,14 @@ function processAllyStatusTick(ally) {
     for (let k in st) {
         if (st[k] > 0 && k !== 'poisonDmg' && k !== 'poisonTick' && k !== 'burnDmg' && k !== 'burnTick' && k !== 'scaldDmg' && k !== 'scaldTick' && k !== 'bleedDmg' && k !== 'bleedTick') { st[k]--; if(st[k]===0&&window.AFK_RELIC_DEFENSE_BRIDGE) window.AFK_RELIC_DEFENSE_BRIDGE.statusEnded(ally,k,'natural'); }  
     }
-    let nm = '協力·' + ally._allyName;
-    if (st.poison > 0 && st.poisonTick > 0 && state.ticks % st.poisonTick === 0) { { let rd=st.poisonDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'poison',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.poisonDmg); logCombat(`${nm} 受到劇毒傷害 ${st.poisonDmg} 點。`, 'enemy'); }   
-    if (ally.curHp > 0 && st.burn > 0 && st.burnTick > 0 && state.ticks % st.burnTick === 0) { { let rd=st.burnDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'burn',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.burnDmg); logCombat(`${nm} 受到灼燒傷害 ${st.burnDmg} 點。`, 'enemy'); }
-    if (ally.curHp > 0 && st.scald > 0 && st.scaldTick > 0 && state.ticks % st.scaldTick === 0) { { let rd=st.scaldDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'scald',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.scaldDmg); logCombat(`${nm} 受到燙傷傷害 ${st.scaldDmg} 點。`, 'enemy'); }
-    if (ally.curHp > 0 && st.bleed > 0 && st.bleedTick > 0 && state.ticks % st.bleedTick === 0) { { let rd=st.bleedDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'bleed',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.bleedDmg); logCombat(`${nm} 受到出血傷害 ${st.bleedDmg} 點。`, 'enemy'); }
+    let nm = '\u5354\u529b·' + ally._allyName;
+    if (st.poison > 0 && st.poisonTick > 0 && state.ticks % st.poisonTick === 0) { { let rd=st.poisonDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'poison',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.poisonDmg); logCombat(`${nm} \u53d7\u5230\u5287\u6bd2\u50b7\u5bb3 ${st.poisonDmg} \u9ede\u3002`, 'enemy'); }   
+    if (ally.curHp > 0 && st.burn > 0 && st.burnTick > 0 && state.ticks % st.burnTick === 0) { { let rd=st.burnDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'burn',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.burnDmg); logCombat(`${nm} \u53d7\u5230\u707c\u71d2\u50b7\u5bb3 ${st.burnDmg} \u9ede\u3002`, 'enemy'); }
+    if (ally.curHp > 0 && st.scald > 0 && st.scaldTick > 0 && state.ticks % st.scaldTick === 0) { { let rd=st.scaldDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'scald',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.scaldDmg); logCombat(`${nm} \u53d7\u5230\u71d9\u50b7\u50b7\u5bb3 ${st.scaldDmg} \u9ede\u3002`, 'enemy'); }
+    if (ally.curHp > 0 && st.bleed > 0 && st.bleedTick > 0 && state.ticks % st.bleedTick === 0) { { let rd=st.bleedDmg; if(window.AFK_RELIC_RUNTIME)rd=window.AFK_RELIC_RUNTIME.incoming(ally,rd,null,{kind:'dot',dotKind:'bleed',direct:false}); ally.curHp-=rd; if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.afterIncoming(ally,rd,null); }   if (typeof dotMpRefundTo === 'function') dotMpRefundTo(ally, st.bleedDmg); logCombat(`${nm} \u53d7\u5230\u51fa\u8840\u50b7\u5bb3 ${st.bleedDmg} \u9ede\u3002`, 'enemy'); }
     if (ally.curHp <= 0) {
         ally.curHp = 0; ally._downed = true; ally._reviveCd = 150;
-        logCombat(`<span class="text-amber-400 font-bold">協力傭兵 ${ally._allyName} 因持續傷害倒下了！（15 秒後自動使用復活卷軸，或用返生術立即復活，或回村免費復活）</span>`, 'enemy');
+        logCombat(`<span class="text-amber-400 font-bold">\u5354\u529b\u50ad\u5175 ${ally._allyName} \u56e0\u6301\u7e8c\u50b7\u5bb3\u5012\u4e0b\u4e86\uff01\uff0815 \u79d2\u5f8c\u81ea\u52d5\u4f7f\u7528\u5fa9\u6d3b\u5377\u8ef8\uff0c\u6216\u7528\u8fd4\u751f\u8853\u7acb\u5373\u5fa9\u6d3b\uff0c\u6216\u56de\u6751\u514d\u8cbb\u5fa9\u6d3b\uff09</span>`, 'enemy');
         try { renderSquadPanel(); } catch (e) {}
         return true;
     }
@@ -2774,7 +2774,7 @@ function healBeneficiaries() {
 function _supHp(m) { return (m === player) ? (m.hp || 0) : (m && m.curHp != null ? (m.curHp || 0) : (m ? (m.hp || 0) : 0)); }   
 function _supMhp(m) { if (m && m !== player && m.curHp == null && m.form && typeof PET_BOOK !== 'undefined' && PET_BOOK[m.form] && typeof petMhpEff === 'function') return petMhpEff(m); return (m && m.mhp) || 1; }   
 function _supHeal(m, amt) { let mx = _supMhp(m), v = Math.min(mx, _supHp(m) + amt); if (m === player) m.hp = v; else if (m.curHp != null) m.curHp = v; else m.hp = v; }
-function _supName(m) { if (m === player) return (player && player.name) || '你'; if (m && m.curHp != null) return '協力·' + (m._allyName || '傭兵'); if (m && m.skId) return '召喚·' + (m.form || '召喚物'); if (m && m.city != null) return '護衛·' + (m.form || '城堡護衛'); return '寵物·' + ((m && m.form) || '夥伴'); }   
+function _supName(m) { if (m === player) return (player && player.name) || '\u4f60'; if (m && m.curHp != null) return '\u5354\u529b·' + (m._allyName || '\u50ad\u5175'); if (m && m.skId) return '\u53ec\u559a·' + (m.form || '\u53ec\u559a\u7269'); if (m && m.city != null) return '\u8b77\u885b·' + (m.form || '\u57ce\u5821\u8b77\u885b'); return '\u5bf5\u7269·' + ((m && m.form) || '\u5925\u4f34'); }   
 function _supStatuses(m) { return (m && m.statuses) ? m.statuses : ((m && m._statuses) ? m._statuses : null); }   
 
 function allyPotHpPct(ally) { return (ally && ally._potHpPct != null) ? ally._potHpPct : ((ally && ally._hpSafePct != null) ? ally._hpSafePct : 0); }
@@ -2822,14 +2822,14 @@ function allyCastConvert(ally, sk) {
         ally.curHp = Math.max(1, (ally.curHp || 0) - (sk.hpCost || 0));
         let _sv = player; player = ally; let _hit = false;
         try { _hit = abnormalMagicHit(t); } finally { player = _sv; }
-        if (_hit) { let gain = roll(1, Math.max(1, Math.floor((t.lv || 1) / 2))); ally.mp = Math.min(ally.mmp || 0, (ally.mp || 0) + gain); logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 施放 ${sk.n}，從 <span class="${getMobColor(t.lv)}">${t.n}</span> 吸取了 ${gain} 點魔力。`, 'heal', 'mercenary'); }
-        else logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 的 ${sk.n} 未能命中。`, 'miss', 'mercenary');
+        if (_hit) { let gain = roll(1, Math.max(1, Math.floor((t.lv || 1) / 2))); ally.mp = Math.min(ally.mmp || 0, (ally.mp || 0) + gain); logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u65bd\u653e ${sk.n}\uff0c\u5f9e <span class="${getMobColor(t.lv)}">${t.n}</span> \u5438\u53d6\u4e86 ${gain} \u9ede\u9b54\u529b\u3002`, 'heal', 'mercenary'); }
+        else logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u7684 ${sk.n} \u672a\u80fd\u547d\u4e2d\u3002`, 'miss', 'mercenary');
         return true;
     }
     _playConvertVfx();   
     ally.curHp = Math.max(1, (ally.curHp || 0) - (sk.hpCost || 0));
     ally.mp = Math.min(ally.mmp || 0, (ally.mp || 0) + (sk.mpGain || 0));
-    logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 施放 ${sk.n}，消耗 ${sk.hpCost} HP，恢復了 ${sk.mpGain} 點 MP。`, 'heal', 'mercenary');
+    logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u65bd\u653e ${sk.n}\uff0c\u6d88\u8017 ${sk.hpCost} HP\uff0c\u6062\u5fa9\u4e86 ${sk.mpGain} \u9ede MP\u3002`, 'heal', 'mercenary');
     return true;
 }
 
@@ -2900,14 +2900,14 @@ function allyAutoCastableSkills(ally) {
         let sk = DB.skills[sid]; if (!sk) continue;
         if (!allySkillElementOk(ally, sid)) continue;   
         let cat = null;
-        if (sid === 'sk_antidote' || sid === 'sk_holy_light' || sid === 'sk_cancel') cat = '淨化';
-        else if (sk.type === 'heal' && sk.hot && sk.autoBuff) cat = '團隊回復';
-        else if (typeof STORM_BUFF_SKILLS !== 'undefined' && STORM_BUFF_SKILLS.includes && STORM_BUFF_SKILLS.includes(sid)) cat = '持續傷害';
-        else if (sk.cube && sid !== 'sk_illu_cube_harmony') cat = '立方';
-        else if (sk.type === 'buff' && sk.summon) cat = '召喚';
-        else if (typeof TEAM_AURA_SKILLS !== 'undefined' && TEAM_AURA_SKILLS.includes(sid)) cat = '團隊光環';   
-        else if (sk.illuSummon && _isMercSelfBuff(sk, sid)) cat = '幻覺';   
-        else if (_isMercSelfBuff(sk, sid)) cat = '自我增益';
+        if (sid === 'sk_antidote' || sid === 'sk_holy_light' || sid === 'sk_cancel') cat = '\u6de8\u5316';
+        else if (sk.type === 'heal' && sk.hot && sk.autoBuff) cat = '\u5718\u968a\u56de\u5fa9';
+        else if (typeof STORM_BUFF_SKILLS !== 'undefined' && STORM_BUFF_SKILLS.includes && STORM_BUFF_SKILLS.includes(sid)) cat = '\u6301\u7e8c\u50b7\u5bb3';
+        else if (sk.cube && sid !== 'sk_illu_cube_harmony') cat = '\u7acb\u65b9';
+        else if (sk.type === 'buff' && sk.summon) cat = '\u53ec\u559a';
+        else if (typeof TEAM_AURA_SKILLS !== 'undefined' && TEAM_AURA_SKILLS.includes(sid)) cat = '\u5718\u968a\u5149\u74b0';   
+        else if (sk.illuSummon && _isMercSelfBuff(sk, sid)) cat = '\u5e7b\u89ba';   
+        else if (_isMercSelfBuff(sk, sid)) cat = '\u81ea\u6211\u589e\u76ca';
         if (!cat) continue;
         seen[sid] = true; out.push({ sid: sid, n: sk.n, cat: cat });
     }
@@ -2927,7 +2927,7 @@ function allyMaintainPoly(ally) {
     let price = (typeof shopPrice === 'function') ? shopPrice(def.p || 0) : (def.p || 0);
     if ((player.gold || 0) < price) {
         if (!ally._mercPolyNoGoldWarned) {
-            logSys(`<span class="text-amber-300">協力·${ally._allyName || allyName(ally)} 的變身已到期；自動購買變形卷軸需要 ${price.toLocaleString()} 金幣，目前金幣不足。</span>`);
+            logSys(`<span class="text-amber-300">\u5354\u529b·${ally._allyName || allyName(ally)} \u7684\u8b8a\u8eab\u5df2\u5230\u671f\uff1b\u81ea\u52d5\u8cfc\u8cb7\u8b8a\u5f62\u5377\u8ef8\u9700\u8981 ${price.toLocaleString()} \u91d1\u5e63\uff0c\u76ee\u524d\u91d1\u5e63\u4e0d\u8db3\u3002</span>`);
             ally._mercPolyNoGoldWarned = true;
         }
         return false;
@@ -2935,7 +2935,7 @@ function allyMaintainPoly(ally) {
     player.gold -= price;
     ally.buffs.poly = Math.max(1, Math.floor(def.dur || 1800));
     ally._mercPolyNoGoldWarned = false;
-    logSys(`<span class="text-emerald-300">自動花費 ${price.toLocaleString()} 金幣購買變形卷軸，協力·${ally._allyName || allyName(ally)} 繼續維持 <span class="${ally.poly.c || 'text-gray-300'}">${ally.poly.n}</span>。</span>`);
+    logSys(`<span class="text-emerald-300">\u81ea\u52d5\u82b1\u8cbb ${price.toLocaleString()} \u91d1\u5e63\u8cfc\u8cb7\u8b8a\u5f62\u5377\u8ef8\uff0c\u5354\u529b·${ally._allyName || allyName(ally)} \u7e7c\u7e8c\u7dad\u6301 <span class="${ally.poly.c || 'text-gray-300'}">${ally.poly.n}</span>\u3002</span>`);
     try { updateUI(); } catch (e) {}
     return true;
 }
@@ -2968,8 +2968,8 @@ function allyMaintainBuffs(ally) {
             let w = (ally.eq && ally.eq.wpn) ? DB.items[ally.eq.wpn.id] : null;
             if (sk.reqWpn === 'w2h' && (!w || !w.w2h)) continue;
             if (sk.reqWpnMelee && (!w || w.isBow || w.ranged)) continue;
-            if (sk.reqWpnBlunt && (!ally.eq.wpn || !(getWeaponTags(ally.eq.wpn.id).includes('單手鈍器') || getWeaponTags(ally.eq.wpn.id).includes('雙手鈍器')))) continue;
-            if (sk.reqShield && !ally.eq.shield && !(ally.eq.wpn && getWeaponTags(ally.eq.wpn.id).includes('武士刀'))) continue;
+            if (sk.reqWpnBlunt && (!ally.eq.wpn || !(getWeaponTags(ally.eq.wpn.id).includes('\u55ae\u624b\u920d\u5668') || getWeaponTags(ally.eq.wpn.id).includes('\u96d9\u624b\u920d\u5668')))) continue;
+            if (sk.reqShield && !ally.eq.shield && !(ally.eq.wpn && getWeaponTags(ally.eq.wpn.id).includes('\u6b66\u58eb\u5200'))) continue;
             if (sk.awaken && !(typeof _afkM === 'function' ? _afkM(ally, 'k_awaken') : ally.mastery === 'k_awaken') && _MERC_AWAKENS.some(a => (ally.buffs[a] || 0) > 0)) continue;   
             if (sk.haste && ((ally.buffs.haste || 0) > 0 || ally._equipHaste)) continue;
             let cost = (ally.d && typeof ally.d.getMpCost === 'function') ? ally.d.getMpCost(sk.mp, sk.tier) : (sk.mp || 0);
@@ -3018,8 +3018,8 @@ function _shareBuffLegalForTarget(t, sk) {
     let w = (t.eq && t.eq.wpn) ? DB.items[t.eq.wpn.id] : null;
     if (sk.reqWpn === 'w2h' && (!w || !w.w2h)) return false;
     if (sk.reqWpnMelee && (!w || w.isBow || w.ranged)) return false;
-    if (sk.reqWpnBlunt && (!t.eq || !t.eq.wpn || !(getWeaponTags(t.eq.wpn.id).includes('單手鈍器') || getWeaponTags(t.eq.wpn.id).includes('雙手鈍器')))) return false;
-    if (sk.reqShield && !(t.eq && t.eq.shield) && !(t.eq && t.eq.wpn && getWeaponTags(t.eq.wpn.id).includes('武士刀'))) return false;
+    if (sk.reqWpnBlunt && (!t.eq || !t.eq.wpn || !(getWeaponTags(t.eq.wpn.id).includes('\u55ae\u624b\u920d\u5668') || getWeaponTags(t.eq.wpn.id).includes('\u96d9\u624b\u920d\u5668')))) return false;
+    if (sk.reqShield && !(t.eq && t.eq.shield) && !(t.eq && t.eq.wpn && getWeaponTags(t.eq.wpn.id).includes('\u6b66\u58eb\u5200'))) return false;
     return true;
 }
 
@@ -3065,7 +3065,7 @@ function shareTeamBuffs(caster) {
 function _dispelTeamMembers() { let arr = []; if (typeof player !== 'undefined' && player) { arr.push(player); GiranPartyView.combatAllies().forEach(a => { if (a && !a._downed) arr.push(a); }); } try { if (typeof petsOutList === 'function') petsOutList().forEach(p => { if (p && !p._downed) arr.push(p); }); } catch (e) {} return arr; }   
 function teamHasCurableStatus(kinds) { return _dispelTeamMembers().some(m => { let st = _supStatuses(m); return st && kinds.some(k => (st[k] || 0) > 0); }); }
 function teamCleanseOne(kinds) { let members = _dispelTeamMembers(); for (let i = 0; i < members.length; i++) { let m = members[i]; let st = _supStatuses(m); if (st && kinds.some(k => (st[k] || 0) > 0)) { kinds.forEach(k => { if(st[k]){if(window.AFK_RELIC_DEFENSE_BRIDGE)window.AFK_RELIC_DEFENSE_BRIDGE.setStatus(m,k,0);else st[k]=0;}   }); return m; } } return null; }   
-function _dispelTargetName(m) { if (typeof player !== 'undefined' && m === player) return '自己'; if (m && m.curHp != null) return '協力·' + (m._allyName || '傭兵'); if (m && m.form) return '寵物·' + m.form; return '傭兵'; }
+function _dispelTargetName(m) { if (typeof player !== 'undefined' && m === player) return '\u81ea\u5df1'; if (m && m.curHp != null) return '\u5354\u529b·' + (m._allyName || '\u50ad\u5175'); if (m && m.form) return '\u5bf5\u7269·' + m.form; return '\u50ad\u5175'; }
 function dispelCasterBlocked(st) { return !!(st && (st.stun > 0 || st.freeze > 0 || st.stone > 0 || st.paralyze > 0 || st.sleep > 0 || st.silence > 0 || st.magicseal > 0)); }
 
 
@@ -3088,7 +3088,7 @@ function allyTryDispel(ally) {
     if (!_tgt) return false;            
     ally.mp -= cost; allyManaMasteryRefund(ally, cost);
     ally._purifySkillCd = allyAtkSkillInterval(ally, true, ally._purifySkillCd);
-    logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 施放 ${skd.n}，解除了 ${_dispelTargetName(_tgt)} 的負面狀態。`, 'heal', 'mercenary');
+    logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u65bd\u653e ${skd.n}\uff0c\u89e3\u9664\u4e86 ${_dispelTargetName(_tgt)} \u7684\u8ca0\u9762\u72c0\u614b\u3002`, 'heal', 'mercenary');
     return true;
 }
 
@@ -3160,7 +3160,7 @@ function alliesTick() {
             if (ally._setIllusion3 && isSupportSkill(_hsk)) _hcost = Math.max(1, Math.ceil(_hcost / 2));   
             if ((ally.mp || 0) < _hcost) continue;
             ally.mp -= _hcost; allyManaMasteryRefund(ally, _hcost); applyTeamHot(_hid, _hsk, ally.d, ally); ally._healCastCd = allyAtkSkillInterval(ally, true, ally._healCastCd);   
-            logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 施放 ${_hsk.n}，全隊開始持續回復 HP。`, 'heal', 'mercenary');
+            logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u65bd\u653e ${_hsk.n}\uff0c\u5168\u968a\u958b\u59cb\u6301\u7e8c\u56de\u5fa9 HP\u3002`, 'heal', 'mercenary');
             break;   
         }
         
@@ -3304,8 +3304,8 @@ function allyTryHeal(ally, petHealthCaps) {
     if (typeof _allySpriteTrigger === 'function') _allySpriteTrigger(ally, 'skill', sk.n);
     if (typeof threatHeal === 'function') threatHeal(ally, _actual);   
     if (GiranPartyView.shows(lowest) && typeof playSelfFx === 'function') { try { playSelfFx(sk.n, (typeof _partyMemberRect === 'function') ? _partyMemberRect(lowest) : null); } catch (e) {} }
-    if (sk.groupHeal) logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 施放 ${sk.n}，立即治癒全隊 ${_hit} 名成員，共恢復 ${_actual} 點 HP。`, 'heal', 'mercenary');
-    else { let _who = (typeof _supName === 'function') ? _supName(lowest) : ((lowest === player) ? (player.name || '你') : ('協力·' + lowest._allyName)); logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 施放 ${sk.n}，為 ${_who} 恢復 ${_actual} 點 HP。`, 'heal', 'mercenary'); }
+    if (sk.groupHeal) logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u65bd\u653e ${sk.n}\uff0c\u7acb\u5373\u6cbb\u7652\u5168\u968a ${_hit} \u540d\u6210\u54e1\uff0c\u5171\u6062\u5fa9 ${_actual} \u9ede HP\u3002`, 'heal', 'mercenary');
+    else { let _who = (typeof _supName === 'function') ? _supName(lowest) : ((lowest === player) ? (player.name || '\u4f60') : ('\u5354\u529b·' + lowest._allyName)); logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u65bd\u653e ${sk.n}\uff0c\u70ba ${_who} \u6062\u5fa9 ${_actual} \u9ede HP\u3002`, 'heal', 'mercenary'); }
     ally._healCastCd = allyAtkSkillInterval(ally, true, ally._healCastCd);
     ally._lastHealCastSupport = true;
     return true;
@@ -3337,7 +3337,7 @@ function allyTryPotion(ally) {
         if ((player.gold || 0) < _need * _unit) return;     
         player.gold -= _need * _unit;
         gainItem(potId, _need, true, true);
-        logSys(`自動消耗 ${_need * _unit} 金幣購買了 ${_need} 瓶${pdef.n}（供協力傭兵飲用）。`);
+        logSys(`\u81ea\u52d5\u6d88\u8017 ${_need * _unit} \u91d1\u5e63\u8cfc\u8cb7\u4e86 ${_need} \u74f6${pdef.n}\uff08\u4f9b\u5354\u529b\u50ad\u5175\u98f2\u7528\uff09\u3002`);
         stack = player.inv.find(i => i.id === potId && (i.cnt || 0) > 0);
         if (!stack) return;                                 
     }
@@ -3351,7 +3351,7 @@ function allyTryPotion(ally) {
     ally.curHp = Math.min(mhp, cur + h);
     if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.foreignHealDone(ally,h,'onPotion');  
     ally._potCd = 10;                                       
-    logCombat(`<span class="text-emerald-300 font-bold">協力·${ally._allyName}</span> 飲用 ${pdef.n}，恢復 ${h} 點 HP。`, 'heal', 'mercenary');
+    logCombat(`<span class="text-emerald-300 font-bold">\u5354\u529b·${ally._allyName}</span> \u98f2\u7528 ${pdef.n}\uff0c\u6062\u5fa9 ${h} \u9ede HP\u3002`, 'heal', 'mercenary');
 }
 
 function allyTryBluePotion(ally) {
@@ -3372,7 +3372,7 @@ function allyTryBluePotion(ally) {
         if ((player.gold || 0) < need * unit) return;
         player.gold -= need * unit;
         gainItem('potion_blue', need, true, true);
-        logSys(`自動消耗 ${need * unit} 金幣購買了 ${need} 瓶${def.n}（供協力傭兵飲用）。`);
+        logSys(`\u81ea\u52d5\u6d88\u8017 ${need * unit} \u91d1\u5e63\u8cfc\u8cb7\u4e86 ${need} \u74f6${def.n}\uff08\u4f9b\u5354\u529b\u50ad\u5175\u98f2\u7528\uff09\u3002`);
         stack = player.inv.find(i => i.id === 'potion_blue' && (i.cnt || 0) > 0);
         if (!stack) return;
     }
@@ -3387,24 +3387,24 @@ function reviveMercenary(slotN, method) {
     slotN = String(slotN);
     let ally = (player.allies || []).find(a => a && String(a._slot) === slotN);
     if (!ally) return;
-    if (!ally._downed) { logSys(`<span class="text-slate-400">${ally._allyName} 並未倒地。</span>`); return; }
+    if (!ally._downed) { logSys(`<span class="text-slate-400">${ally._allyName} \u4e26\u672a\u5012\u5730\u3002</span>`); return; }
     if (method === 'rez') {
         
-        if (player.dead) { logSys(`<span class="text-red-400">你已死亡，無法施放 返生術。</span>`); return; }
-        if (!player.skills || !player.skills.includes('sk_resurrection')) { logSys(`<span class="text-red-400">尚未學會 返生術，無法立即復活（可改用復活卷軸·死亡 15 秒後）。</span>`); return; }
+        if (player.dead) { logSys(`<span class="text-red-400">\u4f60\u5df2\u6b7b\u4ea1\uff0c\u7121\u6cd5\u65bd\u653e \u8fd4\u751f\u8853\u3002</span>`); return; }
+        if (!player.skills || !player.skills.includes('sk_resurrection')) { logSys(`<span class="text-red-400">\u5c1a\u672a\u5b78\u6703 \u8fd4\u751f\u8853\uff0c\u7121\u6cd5\u7acb\u5373\u5fa9\u6d3b\uff08\u53ef\u6539\u7528\u5fa9\u6d3b\u5377\u8ef8·\u6b7b\u4ea1 15 \u79d2\u5f8c\uff09\u3002</span>`); return; }
         let rk = DB.skills.sk_resurrection;
         let cost = rk ? player.d.getMpCost(rk.mp, rk.tier) : Infinity;
-        if ((player.mp || 0) < cost) { logSys(`<span class="text-red-400">MP 不足以施放 返生術（需 ${cost}）。</span>`); return; }
+        if ((player.mp || 0) < cost) { logSys(`<span class="text-red-400">MP \u4e0d\u8db3\u4ee5\u65bd\u653e \u8fd4\u751f\u8853\uff08\u9700 ${cost}\uff09\u3002</span>`); return; }
         player.mp -= cost;
-        _reviveAllyDone(ally, '返生術');
+        _reviveAllyDone(ally, '\u8fd4\u751f\u8853');
         return;
     }
     
-    if ((ally._reviveCd || 0) > 0) { logSys(`<span class="text-slate-400">復活卷軸須死亡 15 秒後才能使用，${ally._allyName} 還需 ${Math.ceil(ally._reviveCd / 10)} 秒（或用返生術立即復活）。</span>`); return; }
+    if ((ally._reviveCd || 0) > 0) { logSys(`<span class="text-slate-400">\u5fa9\u6d3b\u5377\u8ef8\u9808\u6b7b\u4ea1 15 \u79d2\u5f8c\u624d\u80fd\u4f7f\u7528\uff0c${ally._allyName} \u9084\u9700 ${Math.ceil(ally._reviveCd / 10)} \u79d2\uff08\u6216\u7528\u8fd4\u751f\u8853\u7acb\u5373\u5fa9\u6d3b\uff09\u3002</span>`); return; }
     let sc = player.inv && player.inv.find(i => i.id === 'scroll_revive');
-    if (!sc || (sc.cnt || 0) <= 0) { logSys(`<span class="text-red-400">需要「復活卷軸」才能於原地復活 ${ally._allyName}（或用返生術、或回村免費復活全體倒地傭兵）。</span>`); return; }
+    if (!sc || (sc.cnt || 0) <= 0) { logSys(`<span class="text-red-400">\u9700\u8981\u300c\u5fa9\u6d3b\u5377\u8ef8\u300d\u624d\u80fd\u65bc\u539f\u5730\u5fa9\u6d3b ${ally._allyName}\uff08\u6216\u7528\u8fd4\u751f\u8853\u3001\u6216\u56de\u6751\u514d\u8cbb\u5fa9\u6d3b\u5168\u9ad4\u5012\u5730\u50ad\u5175\uff09\u3002</span>`); return; }
     sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid);   
-    _reviveAllyDone(ally, '復活卷軸');
+    _reviveAllyDone(ally, '\u5fa9\u6d3b\u5377\u8ef8');
 }
 
 
@@ -3415,7 +3415,7 @@ function tryAutoReviveMercScroll(ally) {
     let sc = player.inv && player.inv.find(i => i.id === 'scroll_revive' && (i.cnt || 0) > 0);
     if (!sc) return false;                                                                    
     sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid);          
-    _reviveAllyDone(ally, '復活卷軸（自動）');
+    _reviveAllyDone(ally, '\u5fa9\u6d3b\u5377\u8ef8\uff08\u81ea\u52d5\uff09');
     return true;
 }
 function _reviveAllyDone(ally, via) {
@@ -3424,17 +3424,17 @@ function _reviveAllyDone(ally, via) {
     ally.mp = ally.mmp || 0;
     ally._reviveCd = 0;
     ally.statuses = {};   
-    logSys(`<span class="text-emerald-300 font-bold">使用 ${via}，協力傭兵 ${ally._allyName} 原地復活（HP 50%）！</span>`);
+    logSys(`<span class="text-emerald-300 font-bold">\u4f7f\u7528 ${via}\uff0c\u5354\u529b\u50ad\u5175 ${ally._allyName} \u539f\u5730\u5fa9\u6d3b\uff08HP 50%\uff09\uff01</span>`);
     saveGame(); updateUI();
     try { renderSquadPanel(); } catch (e) {}
-    if (GiranPartyView.shows(ally) && typeof playSelfFx === 'function') { try { setTimeout(function () { playSelfFx('返生術', (typeof _partyMemberRect === 'function') ? _partyMemberRect(ally) : null); }, 30); } catch (e) {} }   
+    if (GiranPartyView.shows(ally) && typeof playSelfFx === 'function') { try { setTimeout(function () { playSelfFx('\u8fd4\u751f\u8853', (typeof _partyMemberRect === 'function') ? _partyMemberRect(ally) : null); }, 30); } catch (e) {} }   
 }
 
 function reviveDownedMercsAtTown() {
     if (!player || !player.allies) return;
     let n = 0;
     player.allies.forEach(a => { if (a) { let _wd = a._downed; a._downed = false; a.curHp = a.mhp; a.mp = a.mmp; a._reviveCd = 0; a.statuses = {}; if (_wd) n++; } });   
-    if (n) { try { logSys(`<span class="text-emerald-300">回到安全區，${n} 名倒地的協力傭兵已恢復。</span>`); } catch (e) {} try { renderSquadPanel(); } catch (e) {} }
+    if (n) { try { logSys(`<span class="text-emerald-300">\u56de\u5230\u5b89\u5168\u5340\uff0c${n} \u540d\u5012\u5730\u7684\u5354\u529b\u50ad\u5175\u5df2\u6062\u5fa9\u3002</span>`); } catch (e) {} try { renderSquadPanel(); } catch (e) {} }
 }
 
 function _allyLevelRecompute(ally) {
@@ -3475,7 +3475,7 @@ function refreshAllyOnce(slotN) {
     if (cur.enSeed && _curSeed && _curSeed !== cur.enSeed) {
         let m0 = _settleAllyExp(cur, 'dismiss');
         player.allies = player.allies.filter(a => a && a._slot !== slotN);
-        return { kind: 'dismiss', msg: `<span class="text-amber-300">存檔 ${slotN} 已建立新角色，原隊員 ${cur._allyName} 已解散。</span>${m0 ? ' ' + m0 : ''}` };
+        return { kind: 'dismiss', msg: `<span class="text-amber-300">\u5b58\u6a94 ${slotN} \u5df2\u5efa\u7acb\u65b0\u89d2\u8272\uff0c\u539f\u968a\u54e1 ${cur._allyName} \u5df2\u89e3\u6563\u3002</span>${m0 ? ' ' + m0 : ''}` };
     }
     let _pendingAlignment = Math.trunc(Number(cur._alignmentDelta) || 0);
     let _effectiveAlignment = (typeof pvpClampAlignment === 'function') ? pvpClampAlignment(cur.alignmentValue) : Math.max(-32767, Math.min(32767, Math.round(Number(cur.alignmentValue) || 0)));
@@ -3484,7 +3484,7 @@ function refreshAllyOnce(slotN) {
     let fresh = buildAlly(slotN);             
     if (!fresh) {
         player.allies = player.allies.filter(a => a && a._slot !== slotN);
-        return { kind: 'dismiss', msg: `<span class="text-amber-300">存檔 ${slotN} 已無可用角色，隊員已解散。</span>${m ? ' ' + m : ''}` };
+        return { kind: 'dismiss', msg: `<span class="text-amber-300">\u5b58\u6a94 ${slotN} \u5df2\u7121\u53ef\u7528\u89d2\u8272\uff0c\u968a\u54e1\u5df2\u89e3\u6563\u3002</span>${m ? ' ' + m : ''}` };
     }
     if (cur.giranRetiredItems?.length) {
         const saved = fresh.giranRetiredItems ||= [];
@@ -3523,11 +3523,11 @@ function refreshAllAllies() {
             snapshotMercPrefs(a);
             let m2 = _settleAllyExp(a, 'dismiss');
             player.allies = player.allies.filter(x => x !== a);
-            logSys(`<span class="text-amber-300">${a._allyName || ('存檔 ' + a._slot)} 已受僱於 ${rival.employerName}，同一個角色不能同時受僱於兩位僱主，已自動解散。</span>${m2 ? ' ' + m2 : ''}`);
+            logSys(`<span class="text-amber-300">${a._allyName || ('\u5b58\u6a94 ' + a._slot)} \u5df2\u53d7\u50f1\u65bc ${rival.employerName}\uff0c\u540c\u4e00\u500b\u89d2\u8272\u4e0d\u80fd\u540c\u6642\u53d7\u50f1\u65bc\u5169\u4f4d\u50f1\u4e3b\uff0c\u5df2\u81ea\u52d5\u89e3\u6563\u3002</span>${m2 ? ' ' + m2 : ''}`);
         });
         try { saveGame(); } catch (e) {}
         try { syncMercenaryEmploymentRegistry(true); } catch (e) {}
-        if (n > 0) logSys(`<span class="text-sky-300">已依最新存檔更新 ${n} 名隊員的資料。</span>`);
+        if (n > 0) logSys(`<span class="text-sky-300">\u5df2\u4f9d\u6700\u65b0\u5b58\u6a94\u66f4\u65b0 ${n} \u540d\u968a\u54e1\u7684\u8cc7\u6599\u3002</span>`);
         return n;
     } catch (e) { return 0; }
 }
@@ -3618,9 +3618,9 @@ function _settleAllyExp(ally, reason) {
         ally._alignmentDelta = 0;
         _mercLedgerOutbox.push(rec); _mercSyncPlayerOutbox(); _mercLedgerFlush();   
         let parts = [];
-        if (banked > 0) parts.push(`${banked.toLocaleString()} 經驗`);
-        if (alignmentDelta) parts.push(`性向 ${alignmentDelta > 0 ? '+' : ''}${alignmentDelta.toLocaleString()}`);
-        return `<span class="text-emerald-300">${ally._allyName} 累積的 ${parts.join('、')}已記入待領帳本（該角色下次載入或回村時領取）。</span>`;
+        if (banked > 0) parts.push(`${banked.toLocaleString()} \u7d93\u9a57`);
+        if (alignmentDelta) parts.push(`\u6027\u5411 ${alignmentDelta > 0 ? '+' : ''}${alignmentDelta.toLocaleString()}`);
+        return `<span class="text-emerald-300">${ally._allyName} \u7d2f\u7a4d\u7684 ${parts.join('\u3001')}\u5df2\u8a18\u5165\u5f85\u9818\u5e33\u672c\uff08\u8a72\u89d2\u8272\u4e0b\u6b21\u8f09\u5165\u6216\u56de\u6751\u6642\u9818\u53d6\uff09\u3002</span>`;
     } catch (e) { return ''; }
 }
 
@@ -3632,7 +3632,7 @@ function _settleAllyExpDirect(ally, reason) {
         let alignmentDelta = Math.trunc(Number(ally._alignmentDelta) || 0);
         if (banked <= 0 && !alignmentDelta) return '';
 
-        let ctx = reason === '多人結算' ? _readAllySource(ally._slot, false) : _allyManagerSource(ally._slot, false);
+        let ctx = reason === '\u591a\u4eba\u7d50\u7b97' ? _readAllySource(ally._slot, false) : _allyManagerSource(ally._slot, false);
         if (!ctx || (ally.enSeed && ctx.source.enSeed && ally.enSeed !== ctx.source.enSeed)) return null;
         let beforeLv = Math.max(1, Math.floor(Number(ctx.source.lv) || 1));
         try {
@@ -3659,9 +3659,9 @@ function _settleAllyExpDirect(ally, reason) {
         ally._alignmentDelta = 0;
         try { saveGame(); } catch (e) {}   
         let parts = [];
-        if (banked > 0) parts.push(`${banked.toLocaleString()} 經驗`);
-        if (alignmentDelta) parts.push(`性向 ${alignmentDelta > 0 ? '+' : ''}${alignmentDelta.toLocaleString()}`);
-        return `<span class="text-emerald-300">${ally._allyName} 累積的 ${parts.join('、')}已直接結算至來源角色。</span>`;
+        if (banked > 0) parts.push(`${banked.toLocaleString()} \u7d93\u9a57`);
+        if (alignmentDelta) parts.push(`\u6027\u5411 ${alignmentDelta > 0 ? '+' : ''}${alignmentDelta.toLocaleString()}`);
+        return `<span class="text-emerald-300">${ally._allyName} \u7d2f\u7a4d\u7684 ${parts.join('\u3001')}\u5df2\u76f4\u63a5\u7d50\u7b97\u81f3\u4f86\u6e90\u89d2\u8272\u3002</span>`;
     } catch (e) { return null; }
 }
 
@@ -3673,7 +3673,7 @@ function settleAllyExpNow(silent) {
         let n = 0;
         player.allies.forEach(a => {
             if (!a || a._slot == null || !((Number(a._expGained) || 0) > 0 || a._alignmentDelta)) return;
-            let m = _settleAllyExpDirect(a, '多人結算');
+            let m = _settleAllyExpDirect(a, '\u591a\u4eba\u7d50\u7b97');
             if (m === null) m = _settleAllyExp(a, 'town');
             if (m) { n++; if (!silent) logSys(m); }
         });
@@ -3739,10 +3739,10 @@ function mercExpClaimPending(_retry) {
         try { saveGame(); } catch (e) {}   
         try { updateUI(); } catch (e) {}
         let claimParts = [];
-        if (total > 0) claimParts.push(`經驗 +${total.toLocaleString()}`);
-        if (alignmentDelta) claimParts.push(`性向 ${alignmentDelta > 0 ? '+' : ''}${alignmentDelta.toLocaleString()}`);
-        if (Object.keys(questLoot).length) claimParts.push(`任務道具 ${Object.keys(questLoot).map(id => `${DB.items[id].n}×${questLoot[id]}`).join('、')}`);
-        logSys(`<span class="text-emerald-300 font-bold">傭兵出征${claimParts.join('、')}</span>${gained > 0 ? `<span class="text-emerald-300">，升 ${gained} 級至 Lv.${player.lv}！</span>` : ''}`);
+        if (total > 0) claimParts.push(`\u7d93\u9a57 +${total.toLocaleString()}`);
+        if (alignmentDelta) claimParts.push(`\u6027\u5411 ${alignmentDelta > 0 ? '+' : ''}${alignmentDelta.toLocaleString()}`);
+        if (Object.keys(questLoot).length) claimParts.push(`\u4efb\u52d9\u9053\u5177 ${Object.keys(questLoot).map(id => `${DB.items[id].n}×${questLoot[id]}`).join('\u3001')}`);
+        logSys(`<span class="text-emerald-300 font-bold">\u50ad\u5175\u51fa\u5f81${claimParts.join('\u3001')}</span>${gained > 0 ? `<span class="text-emerald-300">\uff0c\u5347 ${gained} \u7d1a\u81f3 Lv.${player.lv}\uff01</span>` : ''}`);
     } catch (e) {}
 }
 function toggleAlly(slotN) {
@@ -3753,41 +3753,41 @@ function toggleAlly(slotN) {
         if (_dis) snapshotMercPrefs(_dis);   
         let _expMsg = _dis ? _settleAllyExp(_dis, 'dismiss') : '';   
         player.allies = player.allies.filter(a => a && a._slot !== slotN);
-        logSys(`協力傭兵（存檔 ${slotN}）已解散。${_expMsg}`);
+        logSys(`\u5354\u529b\u50ad\u5175\uff08\u5b58\u6a94 ${slotN}\uff09\u5df2\u89e3\u6563\u3002${_expMsg}`);
     } else {
         let _allyCap = allyActiveCap();
         if (player.allies.filter(Boolean).length >= _allyCap) {
-            logSys(`<span class="text-red-400">協力傭兵最多同時上場 ${_allyCap} 名，請先解除一名再招募。</span>`);
+            logSys(`<span class="text-red-400">\u5354\u529b\u50ad\u5175\u6700\u591a\u540c\u6642\u4e0a\u5834 ${_allyCap} \u540d\uff0c\u8acb\u5148\u89e3\u9664\u4e00\u540d\u518d\u62db\u52df\u3002</span>`);
             saveGame(); updateUI();
             let _c2 = document.getElementById('interaction-content'); if(_c2) renderAllyNPC(_c2);
             return;
         }
         let sum = slotSummary(slotN);
         let _hired = sum ? mercSlotHiredByOther(slotN) : null;   
-        if (!sum) { logSys(`<span class="text-red-400">存檔 ${slotN} 沒有可用的角色。</span>`); }
+        if (!sum) { logSys(`<span class="text-red-400">\u5b58\u6a94 ${slotN} \u6c92\u6709\u53ef\u7528\u7684\u89d2\u8272\u3002</span>`); }
         else if (!!sum.classic !== !!player.classicMode) {   
-            logSys(`<span class="text-red-400">只能招募與本角色「相同模式（一般／經典）」的存檔傭兵。</span>`);
+            logSys(`<span class="text-red-400">\u53ea\u80fd\u62db\u52df\u8207\u672c\u89d2\u8272\u300c\u76f8\u540c\u6a21\u5f0f\uff08\u4e00\u822c\uff0f\u7d93\u5178\uff09\u300d\u7684\u5b58\u6a94\u50ad\u5175\u3002</span>`);
         }
         else if (typeof antharasHelperSlots === 'function' && antharasHelperSlots().includes(String(slotN))) {   
-            logSys(`<span class="text-red-400">${sum.name} 目前擔任侵蝕的安塔瑞斯巢穴助戰者，無法招募；請先到威頓村找多魯嘉貝爾解除助戰。</span>`);
+            logSys(`<span class="text-red-400">${sum.name} \u76ee\u524d\u64d4\u4efb\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u52a9\u6230\u8005\uff0c\u7121\u6cd5\u62db\u52df\uff1b\u8acb\u5148\u5230\u5a01\u9813\u6751\u627e\u591a\u9b6f\u5609\u8c9d\u723e\u89e3\u9664\u52a9\u6230\u3002</span>`);
         }
         else if (_hired) {   
-            logSys(`<span class="text-red-400">${sum.name || ('存檔 ' + slotN)} 目前已是 ${_hired.employerName} 的傭兵；同一個角色不能同時受僱於兩位僱主，請先由該僱主解散。</span>`);
+            logSys(`<span class="text-red-400">${sum.name || ('\u5b58\u6a94 ' + slotN)} \u76ee\u524d\u5df2\u662f ${_hired.employerName} \u7684\u50ad\u5175\uff1b\u540c\u4e00\u500b\u89d2\u8272\u4e0d\u80fd\u540c\u6642\u53d7\u50f1\u65bc\u5169\u4f4d\u50f1\u4e3b\uff0c\u8acb\u5148\u7531\u8a72\u50f1\u4e3b\u89e3\u6563\u3002</span>`);
         }
         else {   
             let a = buildAlly(slotN);
-            if (!a) { logSys(`<span class="text-red-400">存檔 ${slotN} 沒有可用的角色。</span>`); }
+            if (!a) { logSys(`<span class="text-red-400">\u5b58\u6a94 ${slotN} \u6c92\u6709\u53ef\u7528\u7684\u89d2\u8272\u3002</span>`); }
             else {
                 a._hiredAt = Date.now();   
                 player.allies.push(a);
-                logSys(`<span class="text-emerald-300 font-bold">${a._allyName}（存檔 ${slotN}，Lv.${sum.lv}）加入作戰！</span>`);
+                logSys(`<span class="text-emerald-300 font-bold">${a._allyName}\uff08\u5b58\u6a94 ${slotN}\uff0cLv.${sum.lv}\uff09\u52a0\u5165\u4f5c\u6230\uff01</span>`);
                 
                 
                 try { saveGame(); } catch (e) {}
                 let _rival = mercSlotHiredByOther(slotN);
                 if (_rival && mercClaimLosesTo(a, _rival)) {
                     player.allies = player.allies.filter(x => x !== a);
-                    logSys(`<span class="text-red-400">${a._allyName} 在同一時間已被 ${_rival.employerName} 招募，本次招募取消。</span>`);
+                    logSys(`<span class="text-red-400">${a._allyName} \u5728\u540c\u4e00\u6642\u9593\u5df2\u88ab ${_rival.employerName} \u62db\u52df\uff0c\u672c\u6b21\u62db\u52df\u53d6\u6d88\u3002</span>`);
                 }
             }
         }
@@ -3800,19 +3800,19 @@ function dismissAlly(slotN) {
     slotN = String(slotN);
     let ally = (player.allies || []).find(a => a && String(a._slot) === slotN);
     if (!ally) {
-        logSys(`<span class="text-slate-400">存檔 ${slotN} 的協力傭兵目前不在隊伍中。</span>`);
+        logSys(`<span class="text-slate-400">\u5b58\u6a94 ${slotN} \u7684\u5354\u529b\u50ad\u5175\u76ee\u524d\u4e0d\u5728\u968a\u4f0d\u4e2d\u3002</span>`);
         let _c0 = document.getElementById('interaction-content'); if (_c0) renderAllyNPC(_c0);
         return;
     }
-    let name = ally._allyName || `存檔 ${slotN}`;
-    if (!confirm(`確定要解散協力傭兵「${name}」嗎？\n（累積經驗會記入待領帳本，該角色下次載入或回村時領取）`)) return;
+    let name = ally._allyName || `\u5b58\u6a94 ${slotN}`;
+    if (!confirm(`\u78ba\u5b9a\u8981\u89e3\u6563\u5354\u529b\u50ad\u5175\u300c${name}\u300d\u55ce\uff1f\n\uff08\u7d2f\u7a4d\u7d93\u9a57\u6703\u8a18\u5165\u5f85\u9818\u5e33\u672c\uff0c\u8a72\u89d2\u8272\u4e0b\u6b21\u8f09\u5165\u6216\u56de\u6751\u6642\u9818\u53d6\uff09`)) return;
     toggleAlly(slotN);
 }
 const ALLY_EQUIP_SLOT_NAME = {
-    wpn:'主手武器', offwpn:'副手武器', arrow:'箭矢', helm:'頭盔', armor:'盔甲', shin:'脛甲', tshirt:'T恤',
-    cloak:'斗篷', gloves:'手套', shield:'盾牌／臂甲', boots:'長靴', belt:'腰帶', amulet:'項鍊',
-    ear:'耳環', ear1:'耳環 1', ear2:'耳環 2', ring:'戒指', ring1:'戒指 1', ring2:'戒指 2', ring3:'戒指 3', ring4:'戒指 4',
-    doll:'魔法娃娃'
+    wpn:'\u4e3b\u624b\u6b66\u5668', offwpn:'\u526f\u624b\u6b66\u5668', arrow:'\u7bad\u77e2', helm:'\u982d\u76d4', armor:'\u76d4\u7532', shin:'\u811b\u7532', tshirt:'T\u6064',
+    cloak:'\u6597\u7bf7', gloves:'\u624b\u5957', shield:'\u76fe\u724c\uff0f\u81c2\u7532', boots:'\u9577\u9774', belt:'\u8170\u5e36', amulet:'\u9805\u934a',
+    ear:'\u8033\u74b0', ear1:'\u8033\u74b0 1', ear2:'\u8033\u74b0 2', ring:'\u6212\u6307', ring1:'\u6212\u6307 1', ring2:'\u6212\u6307 2', ring3:'\u6212\u6307 3', ring4:'\u6212\u6307 4',
+    doll:'\u9b54\u6cd5\u5a03\u5a03'
 };
 function _allyManagerInTown() { return !!(mapState && String(mapState.current || '').startsWith('town_')); }
 function _allySourceOpenElsewhere(slotN) {
@@ -3823,24 +3823,24 @@ function _allySourceOpenElsewhere(slotN) {
     } catch (e) { return null; }
 }
 function _allyManagerSource(slotN, notify) {
-    if (!_allyManagerInTown()) { if (notify) logSys('<span class="text-red-400">隊員裝備與任務只能在安全區管理。</span>'); return null; }
+    if (!_allyManagerInTown()) { if (notify) logSys('<span class="text-red-400">\u968a\u54e1\u88dd\u5099\u8207\u4efb\u52d9\u53ea\u80fd\u5728\u5b89\u5168\u5340\u7ba1\u7406\u3002</span>'); return null; }
     return _readAllySource(slotN, notify);
 }
 function _readAllySource(slotN, notify) {
     slotN = String(slotN);
     let ally = (player.allies || []).find(a => a && String(a._slot) === slotN);
-    if (!ally) { if (notify) logSys('<span class="text-red-400">該角色目前不在隊伍中。</span>'); return null; }
+    if (!ally) { if (notify) logSys('<span class="text-red-400">\u8a72\u89d2\u8272\u76ee\u524d\u4e0d\u5728\u968a\u4f0d\u4e2d\u3002</span>'); return null; }
     let active = _allySourceOpenElsewhere(slotN);
-    if (active) { if (notify) logSys(`<span class="text-amber-300">${ally._allyName || ally.name} 正在另一個遊戲分頁中，為避免存檔互相覆蓋，暫時不能管理。</span>`); return null; }
+    if (active) { if (notify) logSys(`<span class="text-amber-300">${ally._allyName || ally.name} \u6b63\u5728\u53e6\u4e00\u500b\u904a\u6232\u5206\u9801\u4e2d\uff0c\u70ba\u907f\u514d\u5b58\u6a94\u4e92\u76f8\u8986\u84cb\uff0c\u66ab\u6642\u4e0d\u80fd\u7ba1\u7406\u3002</span>`); return null; }
     try {
         let stored = _saveUnwrap(_lzGet('lineage_idle_save_' + slotN));
-        if (!stored || !stored.payload || (stored.signed && !stored.ok)) { if (notify) logSys('<span class="text-red-400">隊員來源存檔無法安全讀取。</span>'); return null; }
+        if (!stored || !stored.payload || (stored.signed && !stored.ok)) { if (notify) logSys('<span class="text-red-400">\u968a\u54e1\u4f86\u6e90\u5b58\u6a94\u7121\u6cd5\u5b89\u5168\u8b80\u53d6\u3002</span>'); return null; }
         let doc = JSON.parse(stored.payload), source = doc && doc.p;
-        if (!source || !source.cls || (ally.enSeed && source.enSeed && ally.enSeed !== source.enSeed)) { if (notify) logSys('<span class="text-red-400">隊員來源角色已變更，無法管理裝備。</span>'); return null; }
+        if (!source || !source.cls || (ally.enSeed && source.enSeed && ally.enSeed !== source.enSeed)) { if (notify) logSys('<span class="text-red-400">\u968a\u54e1\u4f86\u6e90\u89d2\u8272\u5df2\u8b8a\u66f4\uff0c\u7121\u6cd5\u7ba1\u7406\u88dd\u5099\u3002</span>'); return null; }
         source.inv = Array.isArray(source.inv) ? source.inv : [];
         source.eq = source.eq || {};
         return { slotN:slotN, ally:ally, doc:doc, source:source };
-    } catch (e) { if (notify) logSys('<span class="text-red-400">隊員來源存檔讀取失敗。</span>'); return null; }
+    } catch (e) { if (notify) logSys('<span class="text-red-400">\u968a\u54e1\u4f86\u6e90\u5b58\u6a94\u8b80\u53d6\u5931\u6557\u3002</span>'); return null; }
 }
 function _withAllyEquipmentContext(source, work) {
     let livePlayer = player, oldCalc = calcStats, oldTabs = renderTabs;
@@ -3868,7 +3868,7 @@ function _saveManagedAllyEquipment(slotN, mutate) {
     if (!ctx) return false;
     let before = JSON.stringify({ inv:ctx.source.inv, eq:ctx.source.eq });
     try { _withAllyEquipmentContext(ctx.source, () => mutate(ctx.source)); }
-    catch (e) { logSys('<span class="text-red-400">隊員裝備操作失敗，未寫入來源存檔。</span>'); return false; }
+    catch (e) { logSys('<span class="text-red-400">\u968a\u54e1\u88dd\u5099\u64cd\u4f5c\u5931\u6557\uff0c\u672a\u5beb\u5165\u4f86\u6e90\u5b58\u6a94\u3002</span>'); return false; }
     if (before === JSON.stringify({ inv:ctx.source.inv, eq:ctx.source.eq })) return false;
     try {
         if (!_lzSet('lineage_idle_save_' + ctx.slotN, _saveWrap(JSON.stringify(ctx.doc)))) throw new Error('write failed');
@@ -3878,7 +3878,7 @@ function _saveManagedAllyEquipment(slotN, mutate) {
         updateUI();
         return true;
     } catch (e) {
-        logSys('<span class="text-red-400">隊員裝備寫入失敗，請確認儲存空間後重試。</span>');
+        logSys('<span class="text-red-400">\u968a\u54e1\u88dd\u5099\u5beb\u5165\u5931\u6557\uff0c\u8acb\u78ba\u8a8d\u5132\u5b58\u7a7a\u9593\u5f8c\u91cd\u8a66\u3002</span>');
         return false;
     }
 }
@@ -3972,12 +3972,12 @@ function allyEquipItem(slotN, encodedUid) {
         let snapshot = _allySnapshotEquipment(source);
         try {
             let item = (leader.inv || []).find(i => i && String(i.uid) === itemUid);
-            if (!item) { logSys('<span class="text-slate-400">該物品已不在隊長背包中。</span>'); return; }
+            if (!item) { logSys('<span class="text-slate-400">\u8a72\u7269\u54c1\u5df2\u4e0d\u5728\u968a\u9577\u80cc\u5305\u4e2d\u3002</span>'); return; }
             let def = DB.items[item.id];
-            if (!def) { logSys('<span class="text-red-400">找不到該物品資料。</span>'); return; }
-            if (!_allyCanEquipLeaderItem(source, item)) { logSys('<span class="text-slate-400">這名傭兵無法穿戴該裝備。</span>'); return; }
+            if (!def) { logSys('<span class="text-red-400">\u627e\u4e0d\u5230\u8a72\u7269\u54c1\u8cc7\u6599\u3002</span>'); return; }
+            if (!_allyCanEquipLeaderItem(source, item)) { logSys('<span class="text-slate-400">\u9019\u540d\u50ad\u5175\u7121\u6cd5\u7a7f\u6234\u8a72\u88dd\u5099\u3002</span>'); return; }
             if (def.isArrow && source.eq.wpn && DB.items[source.eq.wpn.id] && DB.items[source.eq.wpn.id].shahaBow) {
-                logSys('<span class="text-slate-400">沙哈之弓會自動使用無限箭矢，無需更換箭矢。</span>');
+                logSys('<span class="text-slate-400">\u6c99\u54c8\u4e4b\u5f13\u6703\u81ea\u52d5\u4f7f\u7528\u7121\u9650\u7bad\u77e2\uff0c\u7121\u9700\u66f4\u63db\u7bad\u77e2\u3002</span>');
                 return;
             }
             let count = def.isArrow ? Math.max(1, Math.floor(item.cnt || 1)) : 1;
@@ -4002,7 +4002,7 @@ function allyEquipItem(slotN, encodedUid) {
             _allyRestoreEquipment(source, snapshot);
             leader.inv = _allyCloneInventory(leaderBefore);
             leaderChanged = false;
-            logSys('<span class="text-red-400">隊長與傭兵的裝備轉移失敗，已還原物品。</span>');
+            logSys('<span class="text-red-400">\u968a\u9577\u8207\u50ad\u5175\u7684\u88dd\u5099\u8f49\u79fb\u5931\u6557\uff0c\u5df2\u9084\u539f\u7269\u54c1\u3002</span>');
         }
     });
     if (!saved && leaderChanged) { leader.inv = _allyCloneInventory(leaderBefore); updateUI(); }
@@ -4013,7 +4013,7 @@ function allyUnequipItem(slotN, slot) {
     let saved = _saveManagedAllyEquipment(slotN, source => {
         let snapshot = _allySnapshotEquipment(source), beforeEquip = _allyEquippedEntries(source.eq);
         try {
-            if (!source.eq[slot]) { logSys('<span class="text-slate-400">該欄位沒有裝備。</span>'); return; }
+            if (!source.eq[slot]) { logSys('<span class="text-slate-400">\u8a72\u6b04\u4f4d\u6c92\u6709\u88dd\u5099\u3002</span>'); return; }
             unequipItem(slot);
             if (!_allyReturnDisplacedEquipment(source, leader, beforeEquip)) throw new Error('displaced item missing');
             leaderChanged = JSON.stringify(leader.inv) !== JSON.stringify(leaderBefore);
@@ -4021,7 +4021,7 @@ function allyUnequipItem(slotN, slot) {
             _allyRestoreEquipment(source, snapshot);
             leader.inv = _allyCloneInventory(leaderBefore);
             leaderChanged = false;
-            logSys('<span class="text-red-400">隊長與傭兵的裝備轉移失敗，已還原物品。</span>');
+            logSys('<span class="text-red-400">\u968a\u9577\u8207\u50ad\u5175\u7684\u88dd\u5099\u8f49\u79fb\u5931\u6557\uff0c\u5df2\u9084\u539f\u7269\u54c1\u3002</span>');
         }
     });
     if (!saved && leaderChanged) { leader.inv = _allyCloneInventory(leaderBefore); updateUI(); }
@@ -4034,17 +4034,17 @@ function renderAllyEquipmentManager(div, slotN) {
     let equipped = Object.keys(source.eq || {}).filter(slot => source.eq[slot]);
     let eqHtml = equipped.length ? equipped.map(slot => {
         let item = source.eq[slot], name = getItemFullName(item), label = ALLY_EQUIP_SLOT_NAME[slot] || slot;
-        return `<div class="flex items-center justify-between gap-2 bg-slate-800/70 border border-slate-600 rounded px-3 py-2"><span class="min-w-0 text-sm"><b class="text-slate-300">${label}</b>　<span class="text-amber-200">${name}</span></span><button onclick="allyUnequipItem('${ctx.slotN}','${slot}')" class="btn shrink-0 py-1 px-3 text-xs bg-slate-700 border-slate-500 text-slate-100">卸下</button></div>`;
-    }).join('') : '<div class="text-sm text-slate-500">目前沒有穿戴裝備。</div>';
+        return `<div class="flex items-center justify-between gap-2 bg-slate-800/70 border border-slate-600 rounded px-3 py-2"><span class="min-w-0 text-sm"><b class="text-slate-300">${label}</b>\u3000<span class="text-amber-200">${name}</span></span><button onclick="allyUnequipItem('${ctx.slotN}','${slot}')" class="btn shrink-0 py-1 px-3 text-xs bg-slate-700 border-slate-500 text-slate-100">\u5378\u4e0b</button></div>`;
+    }).join('') : '<div class="text-sm text-slate-500">\u76ee\u524d\u6c92\u6709\u7a7f\u6234\u88dd\u5099\u3002</div>';
     let inventory = (player.inv || []).filter(item => {
         let def = item && DB.items[item.id];
         return def && (def.type === 'wpn' || !!def.slot) && _allyCanEquipLeaderItem(source, item);
     });
     let invHtml = inventory.length ? inventory.map(item => {
         let cnt = Math.max(1, Math.floor(item.cnt || 1));
-        return `<div class="flex items-center justify-between gap-2 bg-slate-900/60 border border-slate-700 rounded px-3 py-2"><span class="min-w-0 text-sm text-slate-200">${getItemFullName(item)}${cnt > 1 ? ` ×${cnt}` : ''}</span><button onclick="allyEquipItem('${ctx.slotN}','${encodeURIComponent(String(item.uid || ''))}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-900 border-emerald-700 text-emerald-100">穿戴</button></div>`;
-    }).join('') : '<div class="text-sm text-slate-500">隊長背包沒有這名傭兵可穿戴的裝備。</div>';
-    div.innerHTML = `<div class="flex flex-col gap-3 p-1"><div class="flex items-center justify-between gap-2"><div><div class="text-amber-300 font-bold">${ctx.ally._allyName || source.name || ('存檔 ' + ctx.slotN)} 的裝備</div><div class="text-xs text-slate-400">裝備由隊長背包提供；卸下或替換的裝備會回到隊長背包。</div></div><button onclick="closeAllyEquipmentManager()" class="btn py-1 px-3 text-xs bg-slate-700 border-slate-500 text-slate-100">返回</button></div><div class="text-xs text-slate-500">變更會立刻寫回來源角色存檔，並刷新目前隊員能力。</div><div class="flex flex-col gap-2"><div class="text-sm font-bold text-sky-300">已穿戴</div>${eqHtml}</div><div class="flex flex-col gap-2"><div class="text-sm font-bold text-emerald-300">隊長背包可穿戴裝備</div>${invHtml}</div></div>`;
+        return `<div class="flex items-center justify-between gap-2 bg-slate-900/60 border border-slate-700 rounded px-3 py-2"><span class="min-w-0 text-sm text-slate-200">${getItemFullName(item)}${cnt > 1 ? ` ×${cnt}` : ''}</span><button onclick="allyEquipItem('${ctx.slotN}','${encodeURIComponent(String(item.uid || ''))}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-900 border-emerald-700 text-emerald-100">\u7a7f\u6234</button></div>`;
+    }).join('') : '<div class="text-sm text-slate-500">\u968a\u9577\u80cc\u5305\u6c92\u6709\u9019\u540d\u50ad\u5175\u53ef\u7a7f\u6234\u7684\u88dd\u5099\u3002</div>';
+    div.innerHTML = `<div class="flex flex-col gap-3 p-1"><div class="flex items-center justify-between gap-2"><div><div class="text-amber-300 font-bold">${ctx.ally._allyName || source.name || ('\u5b58\u6a94 ' + ctx.slotN)} \u7684\u88dd\u5099</div><div class="text-xs text-slate-400">\u88dd\u5099\u7531\u968a\u9577\u80cc\u5305\u63d0\u4f9b\uff1b\u5378\u4e0b\u6216\u66ff\u63db\u7684\u88dd\u5099\u6703\u56de\u5230\u968a\u9577\u80cc\u5305\u3002</div></div><button onclick="closeAllyEquipmentManager()" class="btn py-1 px-3 text-xs bg-slate-700 border-slate-500 text-slate-100">\u8fd4\u56de</button></div><div class="text-xs text-slate-500">\u8b8a\u66f4\u6703\u7acb\u523b\u5beb\u56de\u4f86\u6e90\u89d2\u8272\u5b58\u6a94\uff0c\u4e26\u5237\u65b0\u76ee\u524d\u968a\u54e1\u80fd\u529b\u3002</div><div class="flex flex-col gap-2"><div class="text-sm font-bold text-sky-300">\u5df2\u7a7f\u6234</div>${eqHtml}</div><div class="flex flex-col gap-2"><div class="text-sm font-bold text-emerald-300">\u968a\u9577\u80cc\u5305\u53ef\u7a7f\u6234\u88dd\u5099</div>${invHtml}</div></div>`;
 }
 
 function _saveManagedAllyQuest(slotN, mutate) {
@@ -4052,7 +4052,7 @@ function _saveManagedAllyQuest(slotN, mutate) {
     if (!ctx) return false;
     let before = JSON.stringify({ trialQ:ctx.source.trialQ || {}, trialStage:ctx.source.trialStage || 0 });
     try { mutate(ctx.source); }
-    catch (e) { logSys('<span class="text-red-400">隊員任務操作失敗，未寫入來源存檔。</span>'); return false; }
+    catch (e) { logSys('<span class="text-red-400">\u968a\u54e1\u4efb\u52d9\u64cd\u4f5c\u5931\u6557\uff0c\u672a\u5beb\u5165\u4f86\u6e90\u5b58\u6a94\u3002</span>'); return false; }
     let after = JSON.stringify({ trialQ:ctx.source.trialQ || {}, trialStage:ctx.source.trialStage || 0 });
     if (before === after) return false;
     try {
@@ -4063,7 +4063,7 @@ function _saveManagedAllyQuest(slotN, mutate) {
         updateUI();
         return true;
     } catch (e) {
-        logSys('<span class="text-red-400">隊員任務寫入失敗，請確認儲存空間後重試。</span>');
+        logSys('<span class="text-red-400">\u968a\u54e1\u4efb\u52d9\u5beb\u5165\u5931\u6557\uff0c\u8acb\u78ba\u8a8d\u5132\u5b58\u7a7a\u9593\u5f8c\u91cd\u8a66\u3002</span>');
         return false;
     }
 }
@@ -4083,7 +4083,7 @@ function allyAcceptTrialQuest(slotN, key) {
         if (!source.trialQ || typeof source.trialQ !== 'object') source.trialQ = {};
         source.trialQ[key] = 1;
     })) {
-        logSys(`<span class="text-amber-300 font-bold">${cfg.npc}：${cfg.lv} 級試煉已由隊長替隊員接取。</span>`);
+        logSys(`<span class="text-amber-300 font-bold">${cfg.npc}\uff1a${cfg.lv} \u7d1a\u8a66\u7149\u5df2\u7531\u968a\u9577\u66ff\u968a\u54e1\u63a5\u53d6\u3002</span>`);
         openAllyQuestManager(slotN);
     }
 }
@@ -4093,7 +4093,7 @@ function allyAcceptTrial50(slotN) {
         if (!cfg || (source.lv || 1) < 50 || (source.trialStage || 0) !== 0) return;
         source.trialStage = 1;
     })) {
-        logSys('<span class="text-amber-300 font-bold">50 級專屬試煉已由隊長替隊員接取。</span>');
+        logSys('<span class="text-amber-300 font-bold">50 \u7d1a\u5c08\u5c6c\u8a66\u7149\u5df2\u7531\u968a\u9577\u66ff\u968a\u54e1\u63a5\u53d6\u3002</span>');
         openAllyQuestManager(slotN);
     }
 }
@@ -4124,12 +4124,12 @@ function _allyGrantTrialRewards(rewards) {
 function allyCompleteTrialQuest(slotN, key) {
     let cfg = typeof TRIAL_Q === 'undefined' ? null : TRIAL_Q[key], ctx = _allyManagerSource(slotN, true);
     if (!cfg || !ctx || ctx.source.cls !== cfg.cls || trialQStateFor(ctx.source, key) !== 1) return;
-    if (!_allyQuestCanTurnIn(ctx.ally, cfg.reqs)) { logSys('<span class="text-amber-300">隊長背包中的該隊員試煉道具尚未備齊。</span>'); return; }
+    if (!_allyQuestCanTurnIn(ctx.ally, cfg.reqs)) { logSys('<span class="text-amber-300">\u968a\u9577\u80cc\u5305\u4e2d\u7684\u8a72\u968a\u54e1\u8a66\u7149\u9053\u5177\u5c1a\u672a\u5099\u9f4a\u3002</span>'); return; }
     if (!_saveManagedAllyQuest(slotN, source => { if (trialQStateFor(source, key) === 1) { if (!source.trialQ || typeof source.trialQ !== 'object') source.trialQ = {}; source.trialQ[key] = 2; } })) return;
     _allyConsumeQuestProgress(slotN, cfg.reqs);
     _allyGrantTrialRewards(cfg.rewards);
     saveGame(); updateUI();
-    logSys(`<span class="c-legend font-bold">${cfg.npc}：隊員試煉通過！</span><span class="text-amber-200">獎勵 ${cfg.rewards.map(id => DB.items[id].n).join('、')} 已交給隊長。</span>`);
+    logSys(`<span class="c-legend font-bold">${cfg.npc}\uff1a\u968a\u54e1\u8a66\u7149\u901a\u904e\uff01</span><span class="text-amber-200">\u734e\u52f5 ${cfg.rewards.map(id => DB.items[id].n).join('\u3001')} \u5df2\u4ea4\u7d66\u968a\u9577\u3002</span>`);
     openAllyQuestManager(slotN);
 }
 function allyTurnInTrial50(slotN) {
@@ -4137,7 +4137,7 @@ function allyTurnInTrial50(slotN) {
     if (!ctx) return;
     let cfg = typeof TRIAL_50_CFG === 'undefined' ? null : TRIAL_50_CFG[ctx.source.cls];
     let stageNo = Math.floor(Number(ctx.source.trialStage) || 0), stage = cfg && cfg.stages[stageNo - 1];
-    if (!cfg || !stage || !_allyQuestCanTurnIn(ctx.ally, [[stage.id, stage.cnt]])) { logSys('<span class="text-amber-300">隊長背包中的該隊員試煉道具尚未備齊。</span>'); return; }
+    if (!cfg || !stage || !_allyQuestCanTurnIn(ctx.ally, [[stage.id, stage.cnt]])) { logSys('<span class="text-amber-300">\u968a\u9577\u80cc\u5305\u4e2d\u7684\u8a72\u968a\u54e1\u8a66\u7149\u9053\u5177\u5c1a\u672a\u5099\u9f4a\u3002</span>'); return; }
     if (!_saveManagedAllyQuest(slotN, source => {
         let now = Math.floor(Number(source.trialStage) || 0), current = cfg.stages[now - 1];
         if (!current || current.id !== stage.id) return;
@@ -4146,19 +4146,19 @@ function allyTurnInTrial50(slotN) {
     })) return;
     _allyConsumeQuestProgress(slotN, [[stage.id, stage.cnt]]);
     saveGame(); updateUI();
-    logSys(`<span class="text-emerald-300 font-bold">${cfg.npc}：隊員已交付 ${stage.nm}。</span>`);
+    logSys(`<span class="text-emerald-300 font-bold">${cfg.npc}\uff1a\u968a\u54e1\u5df2\u4ea4\u4ed8 ${stage.nm}\u3002</span>`);
     openAllyQuestManager(slotN);
 }
 function allyCompleteTrial50(slotN) {
     let ctx = _allyManagerSource(slotN, true);
     if (!ctx) return;
     let cfg = typeof TRIAL_50_CFG === 'undefined' ? null : TRIAL_50_CFG[ctx.source.cls], need = Math.max(1, Math.floor(Number(cfg && cfg.exMatCnt) || 1));
-    if (!cfg || Math.floor(Number(ctx.source.trialStage) || 0) !== cfg.stages.length + 1 || !_allyQuestCanTurnIn(ctx.ally, [[cfg.exMat, need]])) { logSys('<span class="text-amber-300">隊長背包中的最終試煉道具尚未備齊。</span>'); return; }
+    if (!cfg || Math.floor(Number(ctx.source.trialStage) || 0) !== cfg.stages.length + 1 || !_allyQuestCanTurnIn(ctx.ally, [[cfg.exMat, need]])) { logSys('<span class="text-amber-300">\u968a\u9577\u80cc\u5305\u4e2d\u7684\u6700\u7d42\u8a66\u7149\u9053\u5177\u5c1a\u672a\u5099\u9f4a\u3002</span>'); return; }
     if (!_saveManagedAllyQuest(slotN, source => { if (Math.floor(Number(source.trialStage) || 0) === cfg.stages.length + 1) source.trialStage = cfg.stages.length + 2; })) return;
     _allyConsumeQuestProgress(slotN, [[cfg.exMat, need]]);
     _allyGrantTrialRewards(cfg.rewards.map(row => row.id));
     saveGame(); updateUI();
-    logSys(`<span class="c-legend font-bold">${cfg.npc}：隊員完成 50 級試煉！</span><span class="text-amber-200">獎勵 ${cfg.rewards.map(row => row.nm).join('、')} 已交給隊長。</span>`);
+    logSys(`<span class="c-legend font-bold">${cfg.npc}\uff1a\u968a\u54e1\u5b8c\u6210 50 \u7d1a\u8a66\u7149\uff01</span><span class="text-amber-200">\u734e\u52f5 ${cfg.rewards.map(row => row.nm).join('\u3001')} \u5df2\u4ea4\u7d66\u968a\u9577\u3002</span>`);
     openAllyQuestManager(slotN);
 }
 function renderAllyQuestManager(div, slotN) {
@@ -4168,83 +4168,83 @@ function renderAllyQuestManager(div, slotN) {
     let trials = typeof TRIAL_Q === 'undefined' ? [] : Object.keys(TRIAL_Q).filter(key => TRIAL_Q[key] && TRIAL_Q[key].cls === source.cls);
     let rows = trials.map(key => {
         let cfg = TRIAL_Q[key], st = trialQStateFor(source, key);
-        let reqs = cfg.reqs.map(p => `${(DB.items[p[0]] || {}).n || p[0]}×${p[1]}`).join('、');
-        let reward = cfg.rewards.map(id => (DB.items[id] || {}).n || id).join('、');
+        let reqs = cfg.reqs.map(p => `${(DB.items[p[0]] || {}).n || p[0]}×${p[1]}`).join('\u3001');
+        let reward = cfg.rewards.map(id => (DB.items[id] || {}).n || id).join('\u3001');
         let canAccept = st === 0 && (source.lv || 1) >= cfg.lv;
-        let state = st === 2 ? '<span class="text-emerald-300">已完成</span>'
-            : st === 1 ? '<span class="text-sky-300">進行中</span>'
-            : canAccept ? '<span class="text-amber-200">可接取</span>'
-            : `<span class="text-slate-500">需要 Lv.${cfg.lv}</span>`;
-        let progress = st === 1 ? cfg.reqs.map(p => `${(DB.items[p[0]] || {}).n || p[0]} ${Math.min(_allyQuestLootCount(ctx.ally, p[0]), p[1])}/${p[1]}`).join('、') : '';
-        let action = canAccept ? `<button onclick="allyAcceptTrialQuest('${ctx.slotN}','${key}')" class="btn shrink-0 py-1 px-3 text-xs bg-amber-800 border-amber-600 text-amber-100">接取</button>`
-            : st === 1 && _allyQuestCanTurnIn(ctx.ally, cfg.reqs) ? `<button onclick="allyCompleteTrialQuest('${ctx.slotN}','${key}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-800 border-emerald-600 text-emerald-100">完成</button>` : '';
-        return `<div class="flex items-start justify-between gap-2 bg-slate-800/70 border border-slate-600 rounded px-3 py-2"><div class="min-w-0 text-sm"><b class="text-slate-200">${cfg.lv} 級試煉</b>　${state}<div class="text-xs text-slate-400 mt-1">需求：${reqs}</div>${progress ? `<div class="text-xs text-sky-300 mt-1">隊長背包進度：${progress}</div>` : ''}<div class="text-xs text-slate-500 mt-1">獎勵：${reward}</div></div>${action}</div>`;
-    }).join('') || '<div class="text-sm text-slate-500">此職業沒有可由隊長接取的專屬試煉。</div>';
+        let state = st === 2 ? '<span class="text-emerald-300">\u5df2\u5b8c\u6210</span>'
+            : st === 1 ? '<span class="text-sky-300">\u9032\u884c\u4e2d</span>'
+            : canAccept ? '<span class="text-amber-200">\u53ef\u63a5\u53d6</span>'
+            : `<span class="text-slate-500">\u9700\u8981 Lv.${cfg.lv}</span>`;
+        let progress = st === 1 ? cfg.reqs.map(p => `${(DB.items[p[0]] || {}).n || p[0]} ${Math.min(_allyQuestLootCount(ctx.ally, p[0]), p[1])}/${p[1]}`).join('\u3001') : '';
+        let action = canAccept ? `<button onclick="allyAcceptTrialQuest('${ctx.slotN}','${key}')" class="btn shrink-0 py-1 px-3 text-xs bg-amber-800 border-amber-600 text-amber-100">\u63a5\u53d6</button>`
+            : st === 1 && _allyQuestCanTurnIn(ctx.ally, cfg.reqs) ? `<button onclick="allyCompleteTrialQuest('${ctx.slotN}','${key}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-800 border-emerald-600 text-emerald-100">\u5b8c\u6210</button>` : '';
+        return `<div class="flex items-start justify-between gap-2 bg-slate-800/70 border border-slate-600 rounded px-3 py-2"><div class="min-w-0 text-sm"><b class="text-slate-200">${cfg.lv} \u7d1a\u8a66\u7149</b>\u3000${state}<div class="text-xs text-slate-400 mt-1">\u9700\u6c42\uff1a${reqs}</div>${progress ? `<div class="text-xs text-sky-300 mt-1">\u968a\u9577\u80cc\u5305\u9032\u5ea6\uff1a${progress}</div>` : ''}<div class="text-xs text-slate-500 mt-1">\u734e\u52f5\uff1a${reward}</div></div>${action}</div>`;
+    }).join('') || '<div class="text-sm text-slate-500">\u6b64\u8077\u696d\u6c92\u6709\u53ef\u7531\u968a\u9577\u63a5\u53d6\u7684\u5c08\u5c6c\u8a66\u7149\u3002</div>';
     let cfg50 = typeof TRIAL_50_CFG === 'undefined' ? null : TRIAL_50_CFG[source.cls];
     let fifty = '';
     if (cfg50) {
         let st = Math.floor(Number(source.trialStage) || 0), doneAt = cfg50.stages.length + 2;
-        let state = st >= doneAt ? '<span class="text-emerald-300">已完成</span>' : st > 0 ? '<span class="text-sky-300">進行中</span>' : (source.lv || 1) >= 50 ? '<span class="text-amber-200">可接取</span>' : '<span class="text-slate-500">需要 Lv.50</span>';
-        let detail = `${cfg50.npc}：${cfg50.stages.map(s => s.nm).join('、')}`, action = '';
-        if (st === 0 && (source.lv || 1) >= 50) action = `<button onclick="allyAcceptTrial50('${ctx.slotN}')" class="btn shrink-0 py-1 px-3 text-xs bg-amber-800 border-amber-600 text-amber-100">接取</button>`;
+        let state = st >= doneAt ? '<span class="text-emerald-300">\u5df2\u5b8c\u6210</span>' : st > 0 ? '<span class="text-sky-300">\u9032\u884c\u4e2d</span>' : (source.lv || 1) >= 50 ? '<span class="text-amber-200">\u53ef\u63a5\u53d6</span>' : '<span class="text-slate-500">\u9700\u8981 Lv.50</span>';
+        let detail = `${cfg50.npc}\uff1a${cfg50.stages.map(s => s.nm).join('\u3001')}`, action = '';
+        if (st === 0 && (source.lv || 1) >= 50) action = `<button onclick="allyAcceptTrial50('${ctx.slotN}')" class="btn shrink-0 py-1 px-3 text-xs bg-amber-800 border-amber-600 text-amber-100">\u63a5\u53d6</button>`;
         else if (st >= 1 && st <= cfg50.stages.length) {
             let stage = cfg50.stages[st - 1], have = _allyQuestLootCount(ctx.ally, stage.id);
-            detail = `交付 ${stage.nm}：隊長背包進度 ${Math.min(have, stage.cnt)}/${stage.cnt}`;
-            if (_allyQuestCanTurnIn(ctx.ally, [[stage.id, stage.cnt]])) action = `<button onclick="allyTurnInTrial50('${ctx.slotN}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-800 border-emerald-600 text-emerald-100">交付</button>`;
+            detail = `\u4ea4\u4ed8 ${stage.nm}\uff1a\u968a\u9577\u80cc\u5305\u9032\u5ea6 ${Math.min(have, stage.cnt)}/${stage.cnt}`;
+            if (_allyQuestCanTurnIn(ctx.ally, [[stage.id, stage.cnt]])) action = `<button onclick="allyTurnInTrial50('${ctx.slotN}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-800 border-emerald-600 text-emerald-100">\u4ea4\u4ed8</button>`;
         } else if (st === cfg50.stages.length + 1) {
             let need = Math.max(1, Math.floor(Number(cfg50.exMatCnt) || 1)), have = _allyQuestLootCount(ctx.ally, cfg50.exMat);
-            detail = `最終試煉：${cfg50.exMatNm} ${Math.min(have, need)}/${need}`;
-            if (_allyQuestCanTurnIn(ctx.ally, [[cfg50.exMat, need]])) action = `<button onclick="allyCompleteTrial50('${ctx.slotN}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-800 border-emerald-600 text-emerald-100">完成</button>`;
+            detail = `\u6700\u7d42\u8a66\u7149\uff1a${cfg50.exMatNm} ${Math.min(have, need)}/${need}`;
+            if (_allyQuestCanTurnIn(ctx.ally, [[cfg50.exMat, need]])) action = `<button onclick="allyCompleteTrial50('${ctx.slotN}')" class="btn shrink-0 py-1 px-3 text-xs bg-emerald-800 border-emerald-600 text-emerald-100">\u5b8c\u6210</button>`;
         }
-        fifty = `<div class="flex items-start justify-between gap-2 bg-slate-800/70 border border-amber-800/70 rounded px-3 py-2"><div class="min-w-0 text-sm"><b class="text-amber-200">50 級試煉</b>　${state}<div class="text-xs text-slate-400 mt-1">${detail}</div></div>${action}</div>`;
+        fifty = `<div class="flex items-start justify-between gap-2 bg-slate-800/70 border border-amber-800/70 rounded px-3 py-2"><div class="min-w-0 text-sm"><b class="text-amber-200">50 \u7d1a\u8a66\u7149</b>\u3000${state}<div class="text-xs text-slate-400 mt-1">${detail}</div></div>${action}</div>`;
     }
-    div.innerHTML = `<div class="flex flex-col gap-3 p-1"><div class="flex items-center justify-between gap-2"><div><div class="text-amber-300 font-bold">${ctx.ally._allyName || source.name || ('存檔 ' + ctx.slotN)} 的專屬任務</div><div class="text-xs text-slate-400">達到等級即可由隊長接取；試煉道具與完成獎勵都會放進隊長背包。</div></div><button onclick="closeAllyQuestManager()" class="btn py-1 px-3 text-xs bg-slate-700 border-slate-500 text-slate-100">返回</button></div><div class="flex flex-col gap-2">${rows}${fifty}</div></div>`;
+    div.innerHTML = `<div class="flex flex-col gap-3 p-1"><div class="flex items-center justify-between gap-2"><div><div class="text-amber-300 font-bold">${ctx.ally._allyName || source.name || ('\u5b58\u6a94 ' + ctx.slotN)} \u7684\u5c08\u5c6c\u4efb\u52d9</div><div class="text-xs text-slate-400">\u9054\u5230\u7b49\u7d1a\u5373\u53ef\u7531\u968a\u9577\u63a5\u53d6\uff1b\u8a66\u7149\u9053\u5177\u8207\u5b8c\u6210\u734e\u52f5\u90fd\u6703\u653e\u9032\u968a\u9577\u80cc\u5305\u3002</div></div><button onclick="closeAllyQuestManager()" class="btn py-1 px-3 text-xs bg-slate-700 border-slate-500 text-slate-100">\u8fd4\u56de</button></div><div class="flex flex-col gap-2">${rows}${fifty}</div></div>`;
 }
 function renderAllyNPC(div) {
     const _activeCap = allyActiveCap();
-    const _capHint = `<br><span class="text-slate-400">目前可招募 ${_activeCap} 名傭兵。首次轉生前上限 7 名，轉生後 15 名。</span>`;
+    const _capHint = `<br><span class="text-slate-400">\u76ee\u524d\u53ef\u62db\u52df ${_activeCap} \u540d\u50ad\u5175\u3002\u9996\u6b21\u8f49\u751f\u524d\u4e0a\u9650 7 \u540d\uff0c\u8f49\u751f\u5f8c 15 \u540d\u3002</span>`;
     const _hiredMap = mercEmploymentMap();   
     let rows = allySlotList().map(n => {
         let sum = slotSummary(n);
         let active = isAllyActive(n);
-        if (!sum) return `<div class="w-full text-left py-2 px-3 text-sm bg-slate-900/60 border border-slate-700 rounded opacity-60">存檔 ${n}：<span class="text-slate-500">（空）</span></div>`;
+        if (!sum) return `<div class="w-full text-left py-2 px-3 text-sm bg-slate-900/60 border border-slate-700 rounded opacity-60">\u5b58\u6a94 ${n}\uff1a<span class="text-slate-500">\uff08\u7a7a\uff09</span></div>`;
         let _classic = !!sum.classic;                                  
         let _modeMatch = (_classic === !!player.classicMode);          
-        let _tag = _classic ? '<span style="color:#fbbf24;font-weight:bold;">⚔經典</span> ' : '';
+        let _tag = _classic ? '<span style="color:#fbbf24;font-weight:bold;">\u2694\u7d93\u5178</span> ' : '';
         let _nameStyle = _classic ? 'style="color:#fbbf24;"' : 'class="text-amber-300"';
         let _hired = active ? null : (_hiredMap[n] || null);   
         
         let _btn = active
             ? `<div class="flex flex-wrap justify-end gap-1.5 shrink-0">
-                    <button onclick="openAllyEquipmentManager('${n}')" class="btn py-1 px-3 text-sm font-bold bg-sky-950 border-sky-700 text-sky-100" title="在安全區使用隊長背包管理此隊員的裝備">裝備</button>
-                    <button onclick="openAllyQuestManager('${n}')" class="btn py-1 px-3 text-sm font-bold bg-amber-950 border-amber-700 text-amber-100" title="在安全區替符合等級的隊員接取專屬試煉">任務</button>
-                    <button onclick="dismissAlly('${n}')" class="btn py-1 px-3 text-sm font-bold bg-red-950 border-red-700 text-red-200" title="只解散這名協力傭兵（累積經驗會記入待領帳本）">解散</button>
+                    <button onclick="openAllyEquipmentManager('${n}')" class="btn py-1 px-3 text-sm font-bold bg-sky-950 border-sky-700 text-sky-100" title="\u5728\u5b89\u5168\u5340\u4f7f\u7528\u968a\u9577\u80cc\u5305\u7ba1\u7406\u6b64\u968a\u54e1\u7684\u88dd\u5099">\u88dd\u5099</button>
+                    <button onclick="openAllyQuestManager('${n}')" class="btn py-1 px-3 text-sm font-bold bg-amber-950 border-amber-700 text-amber-100" title="\u5728\u5b89\u5168\u5340\u66ff\u7b26\u5408\u7b49\u7d1a\u7684\u968a\u54e1\u63a5\u53d6\u5c08\u5c6c\u8a66\u7149">\u4efb\u52d9</button>
+                    <button onclick="dismissAlly('${n}')" class="btn py-1 px-3 text-sm font-bold bg-red-950 border-red-700 text-red-200" title="\u53ea\u89e3\u6563\u9019\u540d\u5354\u529b\u50ad\u5175\uff08\u7d2f\u7a4d\u7d93\u9a57\u6703\u8a18\u5165\u5f85\u9818\u5e33\u672c\uff09">\u89e3\u6563</button>
                </div>`
             : (!_modeMatch
-                ? `<span class="text-xs text-slate-500 px-2 text-right">非同模式存檔<br>不可招募</span>`
+                ? `<span class="text-xs text-slate-500 px-2 text-right">\u975e\u540c\u6a21\u5f0f\u5b58\u6a94<br>\u4e0d\u53ef\u62db\u52df</span>`
                 : _hired
-                    ? `<span class="text-xs px-2 text-right" style="color:#fbbf24;" title="同一個角色同時只能受僱於一位僱主；請先由現任僱主解散。">已受僱於 ${_hired.employerName}<br>不可重複招募</span>`
-                    : `<button onclick="toggleAlly('${n}')" class="btn py-1 px-4 text-sm font-bold bg-emerald-900 border-emerald-700 text-emerald-200">召喚</button>`);
+                    ? `<span class="text-xs px-2 text-right" style="color:#fbbf24;" title="\u540c\u4e00\u500b\u89d2\u8272\u540c\u6642\u53ea\u80fd\u53d7\u50f1\u65bc\u4e00\u4f4d\u50f1\u4e3b\uff1b\u8acb\u5148\u7531\u73fe\u4efb\u50f1\u4e3b\u89e3\u6563\u3002">\u5df2\u53d7\u50f1\u65bc ${_hired.employerName}<br>\u4e0d\u53ef\u91cd\u8907\u62db\u52df</span>`
+                    : `<button onclick="toggleAlly('${n}')" class="btn py-1 px-4 text-sm font-bold bg-emerald-900 border-emerald-700 text-emerald-200">\u53ec\u559a</button>`);
         
         let _res = '';
         if (active) {
             let _la = (player.allies || []).find(a => a && String(a._slot) === String(n));
             if (_la) {
-                if (_la.cls === 'dragon') _res = `　<span class="text-rose-300 font-bold">HP ${Math.max(0, Math.floor(_la.curHp||0))}/${Math.floor(_la.mhp||0)}</span>`;
-                else if (_la.cls !== 'knight' && _la.cls !== 'warrior') _res = `　<span class="text-sky-300 font-bold">MP ${Math.max(0, Math.floor(_la.mp||0))}/${Math.floor(_la.mmp||0)}</span>`;
+                if (_la.cls === 'dragon') _res = `\u3000<span class="text-rose-300 font-bold">HP ${Math.max(0, Math.floor(_la.curHp||0))}/${Math.floor(_la.mhp||0)}</span>`;
+                else if (_la.cls !== 'knight' && _la.cls !== 'warrior') _res = `\u3000<span class="text-sky-300 font-bold">MP ${Math.max(0, Math.floor(_la.mp||0))}/${Math.floor(_la.mmp||0)}</span>`;
                 let _questBucket = _allyQuestLootBucket(_la), _quest = Object.keys(_questBucket).filter(id => (_questBucket[id] || 0) > 0).map(id => `${(DB.items[id] || {}).n || id}×${_questBucket[id]}`);
-                if (_quest.length) _res += `<br><span class="text-emerald-300 text-xs">任務進度：${_quest.join('、')}</span>`;
+                if (_quest.length) _res += `<br><span class="text-emerald-300 text-xs">\u4efb\u52d9\u9032\u5ea6\uff1a${_quest.join('\u3001')}</span>`;
             }
         }
         return `<div class="flex items-center justify-between gap-2 bg-slate-800/60 border ${_classic ? 'border-amber-600/70' : 'border-slate-600'} rounded p-3 text-sm">
-            <span>${_tag}存檔 ${n}：<b ${_nameStyle}>${sum.cls} Lv.${sum.lv}</b>　${sum.name}${_res}</span>
+            <span>${_tag}\u5b58\u6a94 ${n}\uff1a<b ${_nameStyle}>${sum.cls} Lv.${sum.lv}</b>\u3000${sum.name}${_res}</span>
             ${_btn}
         </div>`;
     }).join('');
     div.innerHTML = `<div class="flex flex-col gap-3 p-1">
-        <div class="text-slate-300 text-sm leading-relaxed">招募其他存檔位的角色一起作戰，<b class="text-emerald-300">完全免費</b>。協力傭兵戰鬥中不會陣亡，<b class="text-emerald-300">你死亡並回城／原地復活後仍會留在身邊，可使用各傭兵旁的「解散」或「⚠ 全員退出」</b>；存讀檔不會使其消失。法師以魔法、妖精以弓/三重矢、騎士以物理（含看破/殺戮）出手。<br><span class="text-amber-300">同一個角色同時只能受僱於一位僱主——已被其他角色招募走的存檔不會出現「召喚」按鈕，須由現任僱主先解散。</span>${_capHint}<br><span class="text-slate-400">提示：<b class="text-sky-300">每次進入安全區（含載入存檔回到村莊）都會自動刷新一次隊員資料</b>——結算各隊員累積的經驗（記入待領帳本，該角色下次載入或回村時領取）並依來源存檔的最新狀態重建戰力快照，不需要也不再有「重新招募」按鈕。點「解散」只會解除該名傭兵並結算其累積經驗。</span></div>
+        <div class="text-slate-300 text-sm leading-relaxed">\u62db\u52df\u5176\u4ed6\u5b58\u6a94\u4f4d\u7684\u89d2\u8272\u4e00\u8d77\u4f5c\u6230\uff0c<b class="text-emerald-300">\u5b8c\u5168\u514d\u8cbb</b>\u3002\u5354\u529b\u50ad\u5175\u6230\u9b25\u4e2d\u4e0d\u6703\u9663\u4ea1\uff0c<b class="text-emerald-300">\u4f60\u6b7b\u4ea1\u4e26\u56de\u57ce\uff0f\u539f\u5730\u5fa9\u6d3b\u5f8c\u4ecd\u6703\u7559\u5728\u8eab\u908a\uff0c\u53ef\u4f7f\u7528\u5404\u50ad\u5175\u65c1\u7684\u300c\u89e3\u6563\u300d\u6216\u300c\u26a0 \u5168\u54e1\u9000\u51fa\u300d</b>\uff1b\u5b58\u8b80\u6a94\u4e0d\u6703\u4f7f\u5176\u6d88\u5931\u3002\u6cd5\u5e2b\u4ee5\u9b54\u6cd5\u3001\u5996\u7cbe\u4ee5\u5f13/\u4e09\u91cd\u77e2\u3001\u9a0e\u58eb\u4ee5\u7269\u7406\uff08\u542b\u770b\u7834/\u6bba\u622e\uff09\u51fa\u624b\u3002<br><span class="text-amber-300">\u540c\u4e00\u500b\u89d2\u8272\u540c\u6642\u53ea\u80fd\u53d7\u50f1\u65bc\u4e00\u4f4d\u50f1\u4e3b\u2014\u2014\u5df2\u88ab\u5176\u4ed6\u89d2\u8272\u62db\u52df\u8d70\u7684\u5b58\u6a94\u4e0d\u6703\u51fa\u73fe\u300c\u53ec\u559a\u300d\u6309\u9215\uff0c\u9808\u7531\u73fe\u4efb\u50f1\u4e3b\u5148\u89e3\u6563\u3002</span>${_capHint}<br><span class="text-slate-400">\u63d0\u793a\uff1a<b class="text-sky-300">\u6bcf\u6b21\u9032\u5165\u5b89\u5168\u5340\uff08\u542b\u8f09\u5165\u5b58\u6a94\u56de\u5230\u6751\u838a\uff09\u90fd\u6703\u81ea\u52d5\u5237\u65b0\u4e00\u6b21\u968a\u54e1\u8cc7\u6599</b>\u2014\u2014\u7d50\u7b97\u5404\u968a\u54e1\u7d2f\u7a4d\u7684\u7d93\u9a57\uff08\u8a18\u5165\u5f85\u9818\u5e33\u672c\uff0c\u8a72\u89d2\u8272\u4e0b\u6b21\u8f09\u5165\u6216\u56de\u6751\u6642\u9818\u53d6\uff09\u4e26\u4f9d\u4f86\u6e90\u5b58\u6a94\u7684\u6700\u65b0\u72c0\u614b\u91cd\u5efa\u6230\u529b\u5feb\u7167\uff0c\u4e0d\u9700\u8981\u4e5f\u4e0d\u518d\u6709\u300c\u91cd\u65b0\u62db\u52df\u300d\u6309\u9215\u3002\u9ede\u300c\u89e3\u6563\u300d\u53ea\u6703\u89e3\u9664\u8a72\u540d\u50ad\u5175\u4e26\u7d50\u7b97\u5176\u7d2f\u7a4d\u7d93\u9a57\u3002</span></div>
         ${(player.allies||[]).length ? `<div class="flex items-center justify-end gap-2">
-            <button onclick="dismissAllAllies()" class="btn py-1 px-3 text-xs font-bold bg-red-950 border-red-700 text-red-200" title="解除目前全部協力傭兵（含異常卡住、找不到對應存檔的傭兵）">⚠ 全員退出（${(player.allies||[]).length}）</button>
+            <button onclick="dismissAllAllies()" class="btn py-1 px-3 text-xs font-bold bg-red-950 border-red-700 text-red-200" title="\u89e3\u9664\u76ee\u524d\u5168\u90e8\u5354\u529b\u50ad\u5175\uff08\u542b\u7570\u5e38\u5361\u4f4f\u3001\u627e\u4e0d\u5230\u5c0d\u61c9\u5b58\u6a94\u7684\u50ad\u5175\uff09">\u26a0 \u5168\u54e1\u9000\u51fa\uff08${(player.allies||[]).length}\uff09</button>
         </div>` : ''}
         ${rows}
     </div>`;
@@ -4252,11 +4252,11 @@ function renderAllyNPC(div) {
 
 function dismissAllAllies() {
     let n = (player.allies || []).length;
-    if (!n) { logSys('<span class="text-slate-400">目前沒有上場的協力傭兵。</span>'); return; }
-    if (!confirm(`確定要解除全部 ${n} 名協力傭兵嗎？\n（累積經驗會記入待領帳本，各角色下次載入或回村時領取）`)) return;
+    if (!n) { logSys('<span class="text-slate-400">\u76ee\u524d\u6c92\u6709\u4e0a\u5834\u7684\u5354\u529b\u50ad\u5175\u3002</span>'); return; }
+    if (!confirm(`\u78ba\u5b9a\u8981\u89e3\u9664\u5168\u90e8 ${n} \u540d\u5354\u529b\u50ad\u5175\u55ce\uff1f\n\uff08\u7d2f\u7a4d\u7d93\u9a57\u6703\u8a18\u5165\u5f85\u9818\u5e33\u672c\uff0c\u5404\u89d2\u8272\u4e0b\u6b21\u8f09\u5165\u6216\u56de\u6751\u6642\u9818\u53d6\uff09`)) return;
     (player.allies || []).forEach(a => { snapshotMercPrefs(a); let m = _settleAllyExp(a, 'dismiss'); if (m) logSys(m); });   
     player.allies = [];
-    logSys(`<span class="text-amber-300">已解除全部協力傭兵（共 ${n} 名）。</span>`);
+    logSys(`<span class="text-amber-300">\u5df2\u89e3\u9664\u5168\u90e8\u5354\u529b\u50ad\u5175\uff08\u5171 ${n} \u540d\uff09\u3002</span>`);
     saveGame(); syncMercenaryEmploymentRegistry(true); updateUI();
     let _c = document.getElementById('interaction-content'); if (_c) renderAllyNPC(_c);
 }

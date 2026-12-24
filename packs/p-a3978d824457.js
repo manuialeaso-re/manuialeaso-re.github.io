@@ -5,8 +5,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'poker', name: '德州撲克（歐瑞村莊）', group: '遊戲內容', def: true, seal: true,
-    desc: '歐瑞村莊的荷官洛蒂開德州撲克桌：用金幣、龍之鑽石或血龍鑽買籌碼，跟 3～5 位 NPC 對賭；設定分頁「🔌 外掛」列也能直接開牌桌' });
+  if (T && T.register) T.register({ id: 'poker', name: '\u5fb7\u5dde\u64b2\u514b\uff08\u6b50\u745e\u6751\u838a\uff09', group: '\u904a\u6232\u5167\u5bb9', def: true, seal: true,
+    desc: '\u6b50\u745e\u6751\u838a\u7684\u8377\u5b98\u6d1b\u8482\u958b\u5fb7\u5dde\u64b2\u514b\u684c\uff1a\u7528\u91d1\u5e63\u3001\u9f8d\u4e4b\u947d\u77f3\u6216\u8840\u9f8d\u947d\u8cb7\u7c4c\u78bc\uff0c\u8ddf 3\uff5e5 \u4f4d NPC \u5c0d\u8ced\uff1b\u8a2d\u5b9a\u5206\u9801\u300c\ud83d\udd0c \u5916\u639b\u300d\u5217\u4e5f\u80fd\u76f4\u63a5\u958b\u724c\u684c' });
   var on = function () { return !T || T.enabled('poker'); };
   if (typeof DB === 'undefined' || !DB.items) return;
 
@@ -15,21 +15,21 @@
   var fmt = function (n) { return Number(n || 0).toLocaleString(); };
   var fmtS = function (n) {   
     n = Number(n || 0);
-    if (n >= 1e12) return (Math.floor(n / 1e11) / 10) + '兆';
-    if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '億';
-    if (n >= 1e5) return (Math.floor(n / 1e3) / 10) + '萬';
+    if (n >= 1e12) return (Math.floor(n / 1e11) / 10) + '\u5146';
+    if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '\u5104';
+    if (n >= 1e5) return (Math.floor(n / 1e3) / 10) + '\u842c';
     return n.toLocaleString();
   };
   var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
 
   
   
-  var SUIT = ['♠︎', '♥︎', '♦︎', '♣︎'];
+  var SUIT = ['\u2660\ufe0e', '\u2665\ufe0e', '\u2666\ufe0e', '\u2663\ufe0e'];
   var RANK_TXT = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
   var cRank = function (c) { return (c >> 2) + 2; };
   var cSuit = function (c) { return c & 3; };
   var cardTxt = function (c) { var r = cRank(c); return (RANK_TXT[r] || String(r)) + SUIT[cSuit(c)]; };
-  var CAT_N = ['高牌', '一對', '兩對', '三條', '順子', '同花', '葫蘆', '四條', '同花順'];
+  var CAT_N = ['\u9ad8\u724c', '\u4e00\u5c0d', '\u5169\u5c0d', '\u4e09\u689d', '\u9806\u5b50', '\u540c\u82b1', '\u846b\u8606', '\u56db\u689d', '\u540c\u82b1\u9806'];
   var B5 = 1048576, B4 = 65536;   
   function straightHigh(mask) {
     if (mask & (1 << 14)) mask |= 2;   
@@ -55,55 +55,55 @@
     return score(0, singles.slice(0, 5));
   }
   var catOf = function (s) { return Math.floor(s / B5); };
-  var handName = function (s) { var c = catOf(s); return (c === 8 && Math.floor(s / B4) % 16 === 14) ? '皇家同花順' : CAT_N[c]; };
+  var handName = function (s) { var c = catOf(s); return (c === 8 && Math.floor(s / B4) % 16 === 14) ? '\u7687\u5bb6\u540c\u82b1\u9806' : CAT_N[c]; };
   function shuffled(rng) { var d = [], i; for (i = 0; i < 52; i++) d.push(i); for (i = 51; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), t = d[i]; d[i] = d[j]; d[j] = t; } return d; }
 
   
   var BLOOD = 'afk_blood_dia';
-  var CURS = { gold: '金幣', dia: '龍之鑽石', blood: '血龍鑽' };
+  var CURS = { gold: '\u91d1\u5e63', dia: '\u9f8d\u4e4b\u947d\u77f3', blood: '\u8840\u9f8d\u947d' };
   
   
   
   var STACK_CAP = 1e14;
   var TABLES = [
-    { id: 'g1', cur: 'gold', n: '金幣小桌', sb: 1000, bb: 2000, min: 40000, max: 200000 },
-    { id: 'g2', cur: 'gold', n: '金幣大桌', sb: 100000, bb: 200000, min: 4000000, max: 20000000 },
+    { id: 'g1', cur: 'gold', n: '\u91d1\u5e63\u5c0f\u684c', sb: 1000, bb: 2000, min: 40000, max: 200000 },
+    { id: 'g2', cur: 'gold', n: '\u91d1\u5e63\u5927\u684c', sb: 100000, bb: 200000, min: 4000000, max: 20000000 },
     
-    { id: 'g3', cur: 'gold', n: '金幣無上限桌', sb: 250000, bb: 500000, min: 5000000, max: STACK_CAP, nomax: true },
-    { id: 'd1', cur: 'dia', n: '龍鑽桌', sb: 1, bb: 2, min: 40, max: 200 },
-    { id: 'd2', cur: 'dia', n: '龍鑽無上限桌', sb: 10, bb: 20, min: 1000, max: STACK_CAP, nomax: true },
-    { id: 'b1', cur: 'blood', n: '血龍鑽桌', sb: 1, bb: 2, min: 40, max: 200 },
-    { id: 'b2', cur: 'blood', n: '血龍鑽無上限桌', sb: 1, bb: 2, min: 100, max: STACK_CAP, nomax: true }
+    { id: 'g3', cur: 'gold', n: '\u91d1\u5e63\u7121\u4e0a\u9650\u684c', sb: 250000, bb: 500000, min: 5000000, max: STACK_CAP, nomax: true },
+    { id: 'd1', cur: 'dia', n: '\u9f8d\u947d\u684c', sb: 1, bb: 2, min: 40, max: 200 },
+    { id: 'd2', cur: 'dia', n: '\u9f8d\u947d\u7121\u4e0a\u9650\u684c', sb: 10, bb: 20, min: 1000, max: STACK_CAP, nomax: true },
+    { id: 'b1', cur: 'blood', n: '\u8840\u9f8d\u947d\u684c', sb: 1, bb: 2, min: 40, max: 200 },
+    { id: 'b2', cur: 'blood', n: '\u8840\u9f8d\u947d\u7121\u4e0a\u9650\u684c', sb: 1, bb: 2, min: 100, max: STACK_CAP, nomax: true }
   ];
   var TBL = {}; TABLES.forEach(function (t) { TBL[t.id] = t; });
   
   var PERS = {
-    rock: { tag: '謹慎', tight: 1.25, aggr: 0.3, bluff: 0.02, callMul: 1.3 },
-    std: { tag: '穩健', tight: 1.0, aggr: 0.45, bluff: 0.06, callMul: 1.05 },
-    tag: { tag: '兇狠', tight: 1.12, aggr: 0.75, bluff: 0.1, callMul: 1.1 },
-    lag: { tag: '莽撞', tight: 0.85, aggr: 0.7, bluff: 0.2, callMul: 0.9 },
-    fish: { tag: '愛跟', tight: 0.75, aggr: 0.15, bluff: 0.03, callMul: 0.7 }
+    rock: { tag: '\u8b39\u614e', tight: 1.25, aggr: 0.3, bluff: 0.02, callMul: 1.3 },
+    std: { tag: '\u7a69\u5065', tight: 1.0, aggr: 0.45, bluff: 0.06, callMul: 1.05 },
+    tag: { tag: '\u5147\u72e0', tight: 1.12, aggr: 0.75, bluff: 0.1, callMul: 1.1 },
+    lag: { tag: '\u83bd\u649e', tight: 0.85, aggr: 0.7, bluff: 0.2, callMul: 0.9 },
+    fish: { tag: '\u611b\u8ddf', tight: 0.75, aggr: 0.15, bluff: 0.03, callMul: 0.7 }
   };
   var NPCS = [
-    { n: '格倫', p: 'rock' }, { n: '老礦工 布魯', p: 'fish' }, { n: '傭兵 卡爾', p: 'lag' }, { n: '黑妖 薇拉', p: 'tag' },
-    { n: '騎士 雷恩', p: 'std' }, { n: '法師 艾琳', p: 'tag' }, { n: '醉漢 多布', p: 'fish' }, { n: '海賊 傑克', p: 'lag' },
-    { n: '商人 漢斯', p: 'rock' }, { n: '妖精 菲莉', p: 'std' }
+    { n: '\u683c\u502b', p: 'rock' }, { n: '\u8001\u7926\u5de5 \u5e03\u9b6f', p: 'fish' }, { n: '\u50ad\u5175 \u5361\u723e', p: 'lag' }, { n: '\u9ed1\u5996 \u8587\u62c9', p: 'tag' },
+    { n: '\u9a0e\u58eb \u96f7\u6069', p: 'std' }, { n: '\u6cd5\u5e2b \u827e\u7433', p: 'tag' }, { n: '\u9189\u6f22 \u591a\u5e03', p: 'fish' }, { n: '\u6d77\u8cca \u5091\u514b', p: 'lag' },
+    { n: '\u5546\u4eba \u6f22\u65af', p: 'rock' }, { n: '\u5996\u7cbe \u83f2\u8389', p: 'std' }
   ];
   
-  PERS.hard = { tag: '超難', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
-  var HARD_NPCS = [{ n: '賭神 維克多', p: 'hard' }, { n: '冷面 賽琳', p: 'hard' }, { n: '職業牌手 奧斯卡', p: 'hard' }, { n: '鐵面 卡珊', p: 'hard' },
-    { n: '狐狸 雷文', p: 'hard' }, { n: '莊家之子 洛克', p: 'hard' }, { n: '算牌師 伊芙', p: 'hard' }];
+  PERS.hard = { tag: '\u8d85\u96e3', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
+  var HARD_NPCS = [{ n: '\u8ced\u795e \u7dad\u514b\u591a', p: 'hard' }, { n: '\u51b7\u9762 \u8cfd\u7433', p: 'hard' }, { n: '\u8077\u696d\u724c\u624b \u5967\u65af\u5361', p: 'hard' }, { n: '\u9435\u9762 \u5361\u73ca', p: 'hard' },
+    { n: '\u72d0\u72f8 \u96f7\u6587', p: 'hard' }, { n: '\u838a\u5bb6\u4e4b\u5b50 \u6d1b\u514b', p: 'hard' }, { n: '\u7b97\u724c\u5e2b \u4f0a\u8299', p: 'hard' }];
   
-  PERS.legend = { tag: '傳奇', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
-  var LEGEND_NPCS = [{ n: '牌王 亞爾德', p: 'legend' }, { n: '無面者 諾克斯', p: 'legend' }, { n: '女帝 瑟蕾娜', p: 'legend' }, { n: '影賭師 卡茲', p: 'legend' },
-    { n: '老狐 貝爾蒙', p: 'legend' }, { n: '計算者 歐米加', p: 'legend' }, { n: '絕對零度 菲雅', p: 'legend' }];
+  PERS.legend = { tag: '\u50b3\u5947', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
+  var LEGEND_NPCS = [{ n: '\u724c\u738b \u4e9e\u723e\u5fb7', p: 'legend' }, { n: '\u7121\u9762\u8005 \u8afe\u514b\u65af', p: 'legend' }, { n: '\u5973\u5e1d \u745f\u857e\u5a1c', p: 'legend' }, { n: '\u5f71\u8ced\u5e2b \u5361\u8332', p: 'legend' },
+    { n: '\u8001\u72d0 \u8c9d\u723e\u8499', p: 'legend' }, { n: '\u8a08\u7b97\u8005 \u6b50\u7c73\u52a0', p: 'legend' }, { n: '\u7d55\u5c0d\u96f6\u5ea6 \u83f2\u96c5', p: 'legend' }];
   var LEGEND_BONUS = 0.05;
   
   
   
-  PERS.dream = { tag: '夢艷', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
-  var DREAM_NPCS = [{ n: '夢魘牌手 伊瑟', p: 'dream' }, { n: '艷后 莉莉絲', p: 'dream' }, { n: '織夢者 墨菲', p: 'dream' }, { n: '無眠 賽倫', p: 'dream' },
-    { n: '鏡中人 薇爾', p: 'dream' }, { n: '魘主 卡戎', p: 'dream' }, { n: '白夜 艾諾', p: 'dream' }];
+  PERS.dream = { tag: '\u5922\u8277', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
+  var DREAM_NPCS = [{ n: '\u5922\u9b58\u724c\u624b \u4f0a\u745f', p: 'dream' }, { n: '\u8277\u540e \u8389\u8389\u7d72', p: 'dream' }, { n: '\u7e54\u5922\u8005 \u58a8\u83f2', p: 'dream' }, { n: '\u7121\u7720 \u8cfd\u502b', p: 'dream' },
+    { n: '\u93e1\u4e2d\u4eba \u8587\u723e', p: 'dream' }, { n: '\u9b58\u4e3b \u5361\u620e', p: 'dream' }, { n: '\u767d\u591c \u827e\u8afe', p: 'dream' }];
   var DREAM_BONUS = 0.10;
   
   var TUNE = { def: { it: 1, pfM: 0.04, callM: 0.02, vb: 0.55, thin: 0.55, bl: 1, rz: 0.3 }, dream: { it: 6, pfM: 0.04, callM: 0.05, vb: 0.52, thin: 0.7, bl: 0.5, rz: 0.45 } };   
@@ -133,8 +133,8 @@
     var sbI = heads ? tb.button : nextIdx(tb, tb.button, function (s) { return !s.out; });
     var bbI = nextIdx(tb, sbI, function (s) { return !s.out; });
     H.sbI = sbI; H.bbI = bbI;
-    put(tb.seats[sbI], tb.def.sb); tb.seats[sbI].last = '小盲 ' + fmtS(tb.seats[sbI].bet);
-    put(tb.seats[bbI], tb.def.bb); tb.seats[bbI].last = '大盲 ' + fmtS(tb.seats[bbI].bet);
+    put(tb.seats[sbI], tb.def.sb); tb.seats[sbI].last = '\u5c0f\u76f2 ' + fmtS(tb.seats[sbI].bet);
+    put(tb.seats[bbI], tb.def.bb); tb.seats[bbI].last = '\u5927\u76f2 ' + fmtS(tb.seats[bbI].bet);
     H.cur = Math.max(tb.def.bb, tb.seats[sbI].bet, tb.seats[bbI].bet);
     for (var round = 0; round < 2; round++) {
       var i = tb.button;
@@ -153,21 +153,21 @@
     return { toCall: toCall, callAmt: Math.min(toCall, s.stack), canCheck: toCall === 0, canRaise: canRaise, minTo: Math.min(H.cur + H.minRaise, maxTo), maxTo: maxTo, cur: H.cur };
   }
   function act(tb, i, type, to) {
-    var H = tb.hand; if (!H || H.done) return { ok: false, err: '這手已經結束' };
-    if (i !== H.toAct) return { ok: false, err: '還沒輪到' };
+    var H = tb.hand; if (!H || H.done) return { ok: false, err: '\u9019\u624b\u5df2\u7d93\u7d50\u675f' };
+    if (i !== H.toAct) return { ok: false, err: '\u9084\u6c92\u8f2a\u5230' };
     var s = tb.seats[i], L = legal(tb, i), lbl = '';
     if (type === 'allin') {
       if (L.canRaise && L.maxTo > H.cur) { type = 'raise'; to = L.maxTo; }
       else if (L.toCall > 0) type = 'call'; else type = 'check';
     }
 
-    if (type === 'fold') { s.folded = true; lbl = '棄牌'; }
-    else if (type === 'check') { if (!L.canCheck) return { ok: false, err: '要跟注才能繼續' }; lbl = '過牌'; }
-    else if (type === 'call') { if (L.toCall <= 0) return { ok: false, err: '不用跟注' }; put(s, L.callAmt); lbl = s.allIn ? '全下 ' + fmtS(s.bet) : '跟注 ' + fmtS(s.bet); }
+    if (type === 'fold') { s.folded = true; lbl = '\u68c4\u724c'; }
+    else if (type === 'check') { if (!L.canCheck) return { ok: false, err: '\u8981\u8ddf\u6ce8\u624d\u80fd\u7e7c\u7e8c' }; lbl = '\u904e\u724c'; }
+    else if (type === 'call') { if (L.toCall <= 0) return { ok: false, err: '\u4e0d\u7528\u8ddf\u6ce8' }; put(s, L.callAmt); lbl = s.allIn ? '\u5168\u4e0b ' + fmtS(s.bet) : '\u8ddf\u6ce8 ' + fmtS(s.bet); }
     else if (type === 'raise') {
       to = Math.floor(Number(to));
-      if (!L.canRaise) return { ok: false, err: '現在不能加注' };
-      if (!(to > H.cur) || to > L.maxTo || (to < L.minTo && to !== L.maxTo)) return { ok: false, err: '加注金額不對' };
+      if (!L.canRaise) return { ok: false, err: '\u73fe\u5728\u4e0d\u80fd\u52a0\u6ce8' };
+      if (!(to > H.cur) || to > L.maxTo || (to < L.minTo && to !== L.maxTo)) return { ok: false, err: '\u52a0\u6ce8\u91d1\u984d\u4e0d\u5c0d' };
       var wasBet = H.cur === 0;
       put(s, to - s.bet);
       var size = to - H.cur;
@@ -176,8 +176,8 @@
         tb.seats.forEach(function (o, j) { if (j !== i && canAct(o)) o.acted = false; });
       }
       H.cur = to;
-      lbl = s.allIn ? '全下 ' + fmtS(s.bet) : (wasBet ? '下注 ' : '加注到 ') + fmtS(s.bet);
-    } else return { ok: false, err: '不認得的動作' };
+      lbl = s.allIn ? '\u5168\u4e0b ' + fmtS(s.bet) : (wasBet ? '\u4e0b\u6ce8 ' : '\u52a0\u6ce8\u5230 ') + fmtS(s.bet);
+    } else return { ok: false, err: '\u4e0d\u8a8d\u5f97\u7684\u52d5\u4f5c' };
     observe(tb, i, type, L);
     s.acted = true; s.actedAt = H.fr; s.last = lbl;
     H.log.push(s.name + ' ' + lbl);
@@ -509,7 +509,7 @@
   function legendDecide(tb, i) { return hardDecide(tb, i); }
   function npcAct(tb, i) {
     var pe = tb.seats[i].pers, d = (pe === 'legend' || pe === 'dream') ? legendDecide(tb, i) : pe === 'hard' ? hardDecide(tb, i) : npcDecide(tb, i), r = act(tb, i, d.t, d.to);
-    if (!r.ok) { tb.illegal = (tb.illegal || 0) + 1; console.warn('[AFK-poker] NPC 動作不合法', d, r.err); r = act(tb, i, legal(tb, i).canCheck ? 'check' : 'fold'); }
+    if (!r.ok) { tb.illegal = (tb.illegal || 0) + 1; console.warn('[AFK-poker] NPC \u52d5\u4f5c\u4e0d\u5408\u6cd5', d, r.err); r = act(tb, i, legal(tb, i).canCheck ? 'check' : 'fold'); }
     return d;
   }
   var npcUsed = function (tb) { return tb.seats.map(function (s) { return s.name; }); };
@@ -527,7 +527,7 @@
   }
   function newTable(def, humanStack, nNpc, rng, hard) {
     var tb = { def: def, seats: [], button: -1, handNo: 0, hand: null, rng: rng || Math.random, hard: !!hard, legend: hard === 2 || hard === 3, dream: hard === 3, model: {} };
-    tb.seats.push(newSeat({ name: '你', human: true, stack: humanStack }));
+    tb.seats.push(newSeat({ name: '\u4f60', human: true, stack: humanStack }));
     for (var k = 0; k < nNpc; k++) tb.seats.push(newNpc(tb));
     tb.button = Math.floor(tb.rng() * tb.seats.length) - 1;
     return tb;
@@ -537,7 +537,7 @@
     var msgs = [];
     tb.seats.forEach(function (s, i) {
       if (s.human || s.stack > 0) return;
-      var nn = newNpc(tb); msgs.push(s.name + ' 輸光離桌，' + nn.name + ' 坐了下來');
+      var nn = newNpc(tb); msgs.push(s.name + ' \u8f38\u5149\u96e2\u684c\uff0c' + nn.name + ' \u5750\u4e86\u4e0b\u4f86');
       tb.seats[i] = nn;
     });
     return msgs;
@@ -576,7 +576,7 @@
     if (cur === 'blood') { if (!DB.items[BLOOD] || p !== P()) return false; gainItem(BLOOD, n, true, true); try { if (W.__afkGam) W.__afkGam.move(cur, n, p); } catch (e) {} return true; }
     return false;
   }
-  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' 顆'); }
+  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' \u9846'); }
 
   
   var DIA_KEY = 'afk_poker_dia', STALE_MS = 120000;
@@ -589,7 +589,7 @@
     if (!tb) return;
     var rec = { t: tb.def.id, stack: tb.seats[0].stack, hb: Date.now(), tab: TAB_ID };
     if (tb.def.cur === 'blood' && tb.owner) rec.gid = (tb.owner.afkPoker && tb.owner.afkPoker.gid) || (W.__afkGam ? W.__afkGam.id() : undefined);   
-    if (tb.def.cur === 'dia') { if (!writeDia(rec)) console.warn('[AFK-poker] 籌碼紀錄寫不進去'); }
+    if (tb.def.cur === 'dia') { if (!writeDia(rec)) console.warn('[AFK-poker] \u7c4c\u78bc\u7d00\u9304\u5beb\u4e0d\u9032\u53bb'); }
     else if (tb.owner) { tb.owner.afkPoker = rec; if (tb.owner === P()) safeSave(); }
   }
   var hbTimer = null;
@@ -611,7 +611,7 @@
       var m = Math.max(0, Math.floor(Number(d.stack) || 0));
       if (!m || diaAdjust(m)) { writeDia(null); if (m > 0) out.push(amtTxt('dia', m)); }
     }
-    if (out.length) { sys('<span class="text-amber-300">🃏 上次離開牌桌時沒有離座，這手算棄牌；桌上剩下的籌碼已換回：' + out.join('、') + '。</span>'); try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} }
+    if (out.length) { sys('<span class="text-amber-300">\ud83c\udccf \u4e0a\u6b21\u96e2\u958b\u724c\u684c\u6642\u6c92\u6709\u96e2\u5ea7\uff0c\u9019\u624b\u7b97\u68c4\u724c\uff1b\u684c\u4e0a\u5269\u4e0b\u7684\u7c4c\u78bc\u5df2\u63db\u56de\uff1a' + out.join('\u3001') + '\u3002</span>'); try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} }
     return out;
   }
   
@@ -619,88 +619,88 @@
     var d = readDia();
     if (d && !(tb && tb.def.cur === 'dia')) {
       var left = Math.ceil((STALE_MS - (Date.now() - (Number(d.hb) || 0))) / 1000);
-      if (d.tab !== TAB_ID && left > 0) return '龍之鑽石牌桌還開在另一個分頁或視窗：到那邊按「離座」；或把那邊關掉，約 ' + left + ' 秒後會自動退回';
-      return '龍之鑽石帳戶暫時忙碌，籌碼會自動退回，請稍候';
+      if (d.tab !== TAB_ID && left > 0) return '\u9f8d\u4e4b\u947d\u77f3\u724c\u684c\u9084\u958b\u5728\u53e6\u4e00\u500b\u5206\u9801\u6216\u8996\u7a97\uff1a\u5230\u90a3\u908a\u6309\u300c\u96e2\u5ea7\u300d\uff1b\u6216\u628a\u90a3\u908a\u95dc\u6389\uff0c\u7d04 ' + left + ' \u79d2\u5f8c\u6703\u81ea\u52d5\u9000\u56de';
+      return '\u9f8d\u4e4b\u947d\u77f3\u5e33\u6236\u66ab\u6642\u5fd9\u788c\uff0c\u7c4c\u78bc\u6703\u81ea\u52d5\u9000\u56de\uff0c\u8acb\u7a0d\u5019';
     }
-    return '上一桌的籌碼還在換回，請稍候';
+    return '\u4e0a\u4e00\u684c\u7684\u7c4c\u78bc\u9084\u5728\u63db\u56de\uff0c\u8acb\u7a0d\u5019';
   }
   function hasPending() { var p = P(); var d = readDia(); return !!((p && p.afkPoker && !(tb && tb.owner === p)) || (d && !(tb && tb.def.cur === 'dia'))); }
 
   var cfg = { delay: 750, next: 3500, nNpc: null };   
   function whyNotSit(def, amt) {
     var p = P();
-    if (!p) return '請先進入遊戲';
-    if (p.classicMode) return '經典模式不開放';
-    if (!on()) return '牌桌今天不開';
-    if (tb) return '你已經坐在' + tb.def.n;
-    if (!curReady(def.cur)) return CURS[def.cur] + '暫時不能用';
+    if (!p) return '\u8acb\u5148\u9032\u5165\u904a\u6232';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u4e0d\u958b\u653e';
+    if (!on()) return '\u724c\u684c\u4eca\u5929\u4e0d\u958b';
+    if (tb) return '\u4f60\u5df2\u7d93\u5750\u5728' + tb.def.n;
+    if (!curReady(def.cur)) return CURS[def.cur] + '\u66ab\u6642\u4e0d\u80fd\u7528';
     if (hasPending()) { refundStale(); if (hasPending()) return pendMsg(); }
     amt = Math.floor(Number(amt));
-    if (def.nomax) { if (!(amt >= def.min)) return '買入至少 ' + fmt(def.min); if (amt > def.max) return '買入最多 ' + fmt(def.max); }
-    else if (!(amt >= def.min && amt <= def.max)) return '買入要在 ' + fmt(def.min) + '～' + fmt(def.max) + ' 之間';
-    if (balance(def.cur) < amt) return CURS[def.cur] + '不夠（你有 ' + fmt(balance(def.cur)) + '）';
+    if (def.nomax) { if (!(amt >= def.min)) return '\u8cb7\u5165\u81f3\u5c11 ' + fmt(def.min); if (amt > def.max) return '\u8cb7\u5165\u6700\u591a ' + fmt(def.max); }
+    else if (!(amt >= def.min && amt <= def.max)) return '\u8cb7\u5165\u8981\u5728 ' + fmt(def.min) + '\uff5e' + fmt(def.max) + ' \u4e4b\u9593';
+    if (balance(def.cur) < amt) return CURS[def.cur] + '\u4e0d\u5920\uff08\u4f60\u6709 ' + fmt(balance(def.cur)) + '\uff09';
     return '';
   }
   function buyIn(tableId, amt, opt) {
-    var def = TBL[tableId]; if (!def) return { ok: false, msg: '沒有這一桌' };
+    var def = TBL[tableId]; if (!def) return { ok: false, msg: '\u6c92\u6709\u9019\u4e00\u684c' };
     var why = whyNotSit(def, amt); if (why) return { ok: false, msg: why };
     amt = Math.floor(Number(amt));
     var p = P();
-    if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '扣不下來，沒有入座' };
+    if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '\u6263\u4e0d\u4e0b\u4f86\uff0c\u6c92\u6709\u5165\u5ea7' };
     var nNpc = (opt && opt.nNpc) || cfg.nNpc || (3 + Math.floor(Math.random() * 3));
     tb = newTable(def, amt, nNpc, opt && opt.rng, opt && (opt.hard === 2 || opt.hard === 3) ? opt.hard : !!(opt && opt.hard));
     tb.owner = p; tb.p3In = amt;   
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, amt, 0, 0, false); } catch (e) {}   
     if (def.cur === 'dia') {
-      if (!writeDia({ t: def.id, stack: amt, hb: Date.now(), tab: TAB_ID })) { diaAdjust(amt); tb = null; return { ok: false, msg: '籌碼紀錄寫不進去，龍之鑽石已退回' }; }
+      if (!writeDia({ t: def.id, stack: amt, hb: Date.now(), tab: TAB_ID })) { diaAdjust(amt); tb = null; return { ok: false, msg: '\u7c4c\u78bc\u7d00\u9304\u5beb\u4e0d\u9032\u53bb\uff0c\u9f8d\u4e4b\u947d\u77f3\u5df2\u9000\u56de' }; }
       heartbeat(true);
     } else { p.afkPoker = { t: def.id, stack: amt, hb: Date.now(), tab: TAB_ID, gid: (def.cur === 'blood' && W.__afkGam) ? W.__afkGam.id() : undefined }; safeSave(); }
-    sys('<span class="text-emerald-300">🃏 在' + esc(tblName()) + '用' + esc(amtTxt(def.cur, amt)) + '換了籌碼入座。</span>');
+    sys('<span class="text-emerald-300">\ud83c\udccf \u5728' + esc(tblName()) + '\u7528' + esc(amtTxt(def.cur, amt)) + '\u63db\u4e86\u7c4c\u78bc\u5165\u5ea7\u3002</span>');
     try { if (typeof updateUI === 'function') updateUI(); } catch (e) {}
     return { ok: true, table: tb };
   }
   
   function topUp(amt) {
-    if (!tb || (tb.hand && !tb.hand.done)) return { ok: false, msg: '這手打完才能補' };
+    if (!tb || (tb.hand && !tb.hand.done)) return { ok: false, msg: '\u9019\u624b\u6253\u5b8c\u624d\u80fd\u88dc' };
     var def = tb.def, s = tb.seats[0], p = P();
     amt = Math.floor(Number(amt));
-    if (!p || tb.owner !== p) return { ok: false, msg: '請先進入遊戲' };
-    if (!(amt > 0) || s.stack + amt > def.max) return { ok: false, msg: '桌上最多 ' + fmt(def.max) };
-    if (balance(def.cur) < amt) return { ok: false, msg: CURS[def.cur] + '不夠' };
-    if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '扣不下來' };
+    if (!p || tb.owner !== p) return { ok: false, msg: '\u8acb\u5148\u9032\u5165\u904a\u6232' };
+    if (!(amt > 0) || s.stack + amt > def.max) return { ok: false, msg: '\u684c\u4e0a\u6700\u591a ' + fmt(def.max) };
+    if (balance(def.cur) < amt) return { ok: false, msg: CURS[def.cur] + '\u4e0d\u5920' };
+    if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '\u6263\u4e0d\u4e0b\u4f86' };
     s.stack += amt; if (tb.p3In > 0) tb.p3In += amt;
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, amt, 0, 0, false); } catch (e) {}
-    if (def.cur === 'dia' && !writeDia({ t: def.id, stack: s.stack, hb: Date.now(), tab: TAB_ID })) { s.stack -= amt; diaAdjust(amt); return { ok: false, msg: '籌碼紀錄寫不進去，龍之鑽石已退回' }; }
+    if (def.cur === 'dia' && !writeDia({ t: def.id, stack: s.stack, hb: Date.now(), tab: TAB_ID })) { s.stack -= amt; diaAdjust(amt); return { ok: false, msg: '\u7c4c\u78bc\u7d00\u9304\u5beb\u4e0d\u9032\u53bb\uff0c\u9f8d\u4e4b\u947d\u77f3\u5df2\u9000\u56de' }; }
     persist();
     return { ok: true };
   }
   
   function cashOut() {
-    if (!tb) return { ok: false, msg: '你沒有坐在牌桌' };
+    if (!tb) return { ok: false, msg: '\u4f60\u6c92\u6709\u5750\u5728\u724c\u684c' };
     var p = P(), def = tb.def, s = tb.seats[0];
-    if (!p || tb.owner !== p) { closeTable(); return { ok: false, msg: '角色已經換了，籌碼會在讀檔時換回' }; }
+    if (!p || tb.owner !== p) { closeTable(); return { ok: false, msg: '\u89d2\u8272\u5df2\u7d93\u63db\u4e86\uff0c\u7c4c\u78bc\u6703\u5728\u8b80\u6a94\u6642\u63db\u56de' }; }
     stopTimer();
-    if (tb.hand && !tb.hand.done && inHand(s)) { s.folded = true; s.last = '棄牌'; }
+    if (tb.hand && !tb.hand.done && inHand(s)) { s.folded = true; s.last = '\u68c4\u724c'; }
     if (tb.hand && !tb.hand.done) tb.hand.abandoned = true;
     var n = s.stack;
     if (def.cur === 'dia') {
-      if (!credit('dia', n)) { persist(); return { ok: false, msg: '龍之鑽石帳戶忙碌中，請再按一次離座' }; }
+      if (!credit('dia', n)) { persist(); return { ok: false, msg: '\u9f8d\u4e4b\u947d\u77f3\u5e33\u6236\u5fd9\u788c\u4e2d\uff0c\u8acb\u518d\u6309\u4e00\u6b21\u96e2\u5ea7' }; }
       writeDia(null); heartbeat(false);
     } else {
-      if (!credit(def.cur, n, p)) { persist(); return { ok: false, msg: CURS[def.cur] + '暫時換不回來，請再按一次離座' }; }
+      if (!credit(def.cur, n, p)) { persist(); return { ok: false, msg: CURS[def.cur] + '\u66ab\u6642\u63db\u4e0d\u56de\u4f86\uff0c\u8acb\u518d\u6309\u4e00\u6b21\u96e2\u5ea7' }; }
       if (p.afkPoker && p.afkPoker.gid && W.__afkGam) W.__afkGam.done(p.afkPoker.gid);
       delete p.afkPoker; safeSave();
     }
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, 0, n, 0, false); } catch (e) {}   
     try { if (def.cur === 'dia' && tb.p3In > 0 && n - tb.p3In > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin('poker', n - tb.p3In); } catch (e) {}    
-    sys('<span class="text-emerald-300">🃏 離開' + esc(def.n) + '，籌碼換回' + esc(amtTxt(def.cur, n)) + '。</span>');
+    sys('<span class="text-emerald-300">\ud83c\udccf \u96e2\u958b' + esc(def.n) + '\uff0c\u7c4c\u78bc\u63db\u56de' + esc(amtTxt(def.cur, n)) + '\u3002</span>');
     try { if (typeof updateUI === 'function') updateUI(); if (typeof renderTabs === 'function' && def.cur === 'blood') renderTabs(); } catch (e) {}
     closeTable();
     return { ok: true, n: n };
   }
   
   function topTarget(def) { return def.nomax ? def.min : def.max; }
-  function tblName() { return tb ? tb.def.n + (tb.dream ? '・夢艷' : tb.legend ? '・傳奇' : tb.hard ? '・超難' : '') : ''; }
+  function tblName() { return tb ? tb.def.n + (tb.dream ? '\u30fb\u5922\u8277' : tb.legend ? '\u30fb\u50b3\u5947' : tb.hard ? '\u30fb\u8d85\u96e3' : '') : ''; }
   function closeTable() { stopTimer(); heartbeat(false); tb = null; hideWin(); }
 
   
@@ -731,14 +731,14 @@
   function handEnd() {
     var H = tb.hand, res = H.result, lines = [];
     res.pots.forEach(function (pt, k) {
-      var names = pt.win.map(function (i) { return tb.seats[i].name; }).join('、');
-      if (pt.el.length === 1) lines.push(names + (k === 0 ? ' 贏得底池 ' : ' 拿下邊池 ') + fmt(pt.net));
-      else lines.push(names + (pt.win.length > 1 ? ' 以' + pt.hand + '平分' : ' 以' + pt.hand + '贏得') + (k === 0 ? '底池 ' : '邊池 ') + fmt(pt.net));
+      var names = pt.win.map(function (i) { return tb.seats[i].name; }).join('\u3001');
+      if (pt.el.length === 1) lines.push(names + (k === 0 ? ' \u8d0f\u5f97\u5e95\u6c60 ' : ' \u62ff\u4e0b\u908a\u6c60 ') + fmt(pt.net));
+      else lines.push(names + (pt.win.length > 1 ? ' \u4ee5' + pt.hand + '\u5e73\u5206' : ' \u4ee5' + pt.hand + '\u8d0f\u5f97') + (k === 0 ? '\u5e95\u6c60 ' : '\u908a\u6c60 ') + fmt(pt.net));
     });
-    if (res.rake > 0) lines.push('抽水 ' + fmt(res.rake));
-    if (res.legendBonus > 0) lines.push((tb && tb.dream ? '擊敗夢艷加贈 ' : '擊敗傳奇加贈 ') + fmt(res.legendBonus));
+    if (res.rake > 0) lines.push('\u62bd\u6c34 ' + fmt(res.rake));
+    if (res.legendBonus > 0) lines.push((tb && tb.dream ? '\u64ca\u6557\u5922\u8277\u52a0\u8d08 ' : '\u64ca\u6557\u50b3\u5947\u52a0\u8d08 ') + fmt(res.legendBonus));
     var fresh = refillNpcs(tb);
-    ui.msg = lines.concat(fresh).join('；');
+    ui.msg = lines.concat(fresh).join('\uff1b');
     persist();
     render();
     if (tb.seats[0].stack > 0 && cfg.next >= 0) later(dealNext, cfg.next);
@@ -900,7 +900,7 @@
     var w = el('afk-pk-win');
     if (!w) {
       w = document.createElement('div'); w.id = 'afk-pk-win'; w.className = 'pk-win';
-      w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '德州撲克');
+      w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '\u5fb7\u5dde\u64b2\u514b');
       document.body.appendChild(w);
       makeDraggable(w, '.pk-head', POS_KEY.win);
       w.addEventListener('click', onClick);
@@ -914,7 +914,7 @@
     watchVis();
     return w;
   }
-  function rzLabel(L, to) { return (to >= L.maxTo ? '全下 ' : (L.cur === 0 ? '下注 ' : '加注到 ')) + fmt(to); }
+  function rzLabel(L, to) { return (to >= L.maxTo ? '\u5168\u4e0b ' : (L.cur === 0 ? '\u4e0b\u6ce8 ' : '\u52a0\u6ce8\u5230 ')) + fmt(to); }
   function hideWin() { var w = el('afk-pk-win'), b = el('afk-pk-ball'); if (w) w.style.display = 'none'; if (b) b.style.display = 'none'; ui.min = false; }
   function openWin() {
     if (!tb) return;
@@ -927,7 +927,7 @@
   function toBall() {
     ui.min = true; var w = el('afk-pk-win'); if (w) w.style.display = 'none';
     var b = el('afk-pk-ball');
-    if (!b) { css(); b = document.createElement('div'); b.id = 'afk-pk-ball'; b.className = 'pk-ball'; b.setAttribute('role', 'button'); b.setAttribute('aria-label', '打開牌桌'); document.body.appendChild(b); makeDraggable(b, null, POS_KEY.ball); b.addEventListener('click', function () { if (justDragged(b)) return; openWin(); }); }
+    if (!b) { css(); b = document.createElement('div'); b.id = 'afk-pk-ball'; b.className = 'pk-ball'; b.setAttribute('role', 'button'); b.setAttribute('aria-label', '\u6253\u958b\u724c\u684c'); document.body.appendChild(b); makeDraggable(b, null, POS_KEY.ball); b.addEventListener('click', function () { if (justDragged(b)) return; openWin(); }); }
     b.style.display = ''; render(); restorePos(b, POS_KEY.ball); updateVis();
   }
   function seatHtml(i) {
@@ -935,7 +935,7 @@
     var cls = 'pk-seat' + (H && !H.done && H.toAct === i ? ' turn' : '') + (s.folded || s.out ? ' fold' : '') + (s.won > 0 && H && H.done ? ' win' : '');
     var cards = '';
     if (H && !s.out && s.hole.length) cards = s.hole.map(function (c) { return cardHtml(show ? c : (s.folded ? null : 'back'), 'sm'); }).join('');
-    var last = H && H.done ? (s.won > 0 ? '贏得 ' + fmtS(s.won) : (s.folded ? '棄牌' : '')) : (s.last || '');
+    var last = H && H.done ? (s.won > 0 ? '\u8d0f\u5f97 ' + fmtS(s.won) : (s.folded ? '\u68c4\u724c' : '')) : (s.last || '');
     return '<div class="' + cls + '">' + (tb.button === i ? '<span class="pk-d">D</span>' : '')
       + '<div class="pk-nm">' + esc(s.name) + '<span class="pk-tag">' + esc((PERS[s.pers] || {}).tag || '') + '</span></div>'
       + '<div class="pk-stk">' + fmtS(s.stack) + '</div>'
@@ -947,22 +947,22 @@
     if (!tb) return;
     var b = el('afk-pk-ball');
     if (ui.min) {
-      if (b) { var turn = tb.hand && !tb.hand.done && tb.hand.toAct === 0; b.className = 'pk-ball' + (turn ? ' turn' : ''); b.innerHTML = '<b>♠︎</b><span>' + (turn ? '輪到你' : fmtS(tb.seats[0].stack)) + '</span>'; }
+      if (b) { var turn = tb.hand && !tb.hand.done && tb.hand.toAct === 0; b.className = 'pk-ball' + (turn ? ' turn' : ''); b.innerHTML = '<b>\u2660\ufe0e</b><span>' + (turn ? '\u8f2a\u5230\u4f60' : fmtS(tb.seats[0].stack)) + '</span>'; }
       return;
     }
     var w = el('afk-pk-win'); if (!w || w.style.display === 'none') return;
     var def = tb.def, H = tb.hand, me = tb.seats[0], i;
-    var h = '<div class="pk-head"><div class="pk-title">♠︎ ' + esc(tblName()) + '<small>盲注 ' + fmtS(def.sb) + '／' + fmtS(def.bb) + '・抽水 3%</small></div>'
-      + '<button type="button" class="pk-hb" data-pk="min" aria-label="縮小">－</button><button type="button" class="pk-hb" data-pk="leave">離座</button></div>';
+    var h = '<div class="pk-head"><div class="pk-title">\u2660\ufe0e ' + esc(tblName()) + '<small>\u76f2\u6ce8 ' + fmtS(def.sb) + '\uff0f' + fmtS(def.bb) + '\u30fb\u62bd\u6c34 3%</small></div>'
+      + '<button type="button" class="pk-hb" data-pk="min" aria-label="\u7e2e\u5c0f">\uff0d</button><button type="button" class="pk-hb" data-pk="leave">\u96e2\u5ea7</button></div>';
     h += '<div class="pk-opps">'; for (i = 1; i < tb.seats.length; i++) h += seatHtml(i); h += '</div>';
     var board = []; for (i = 0; i < 5; i++) board.push(cardHtml(H ? H.board[i] : null));
-    h += '<div class="pk-mid"><div class="pk-board">' + board.join('') + '</div><div class="pk-pot">底池 ' + fmt(H ? potTotal(tb) : 0) + '</div></div>';
+    h += '<div class="pk-mid"><div class="pk-board">' + board.join('') + '</div><div class="pk-pot">\u5e95\u6c60 ' + fmt(H ? potTotal(tb) : 0) + '</div></div>';
     h += '<div class="pk-msg" id="pk-msg">' + esc(ui.msg || (H && H.log.length ? H.log[H.log.length - 1] : '')) + '</div>';
     var myTurn = H && !H.done && H.toAct === 0, won = H && H.done && me.won > 0;
-    var myHand = H && me.hole.length && !me.out ? (H.board.length >= 3 ? handName(evaluate(me.hole.concat(H.board))) : (cRank(me.hole[0]) === cRank(me.hole[1]) ? '一對' : '')) : '';
+    var myHand = H && me.hole.length && !me.out ? (H.board.length >= 3 ? handName(evaluate(me.hole.concat(H.board))) : (cRank(me.hole[0]) === cRank(me.hole[1]) ? '\u4e00\u5c0d' : '')) : '';
     h += '<div class="pk-me' + (myTurn ? ' turn' : '') + (won ? ' win' : '') + '"><div class="pk-cards">' + (H && me.hole.length ? me.hole.map(function (c) { return cardHtml(c, 'lg'); }).join('') : cardHtml(null, 'lg') + cardHtml(null, 'lg')) + '</div>'
-      + '<div class="pk-info"><div class="pk-nm">你' + (tb.button === 0 ? '　(D)' : '') + '</div><div class="pk-stk">籌碼 ' + fmt(me.stack) + '</div>'
-      + '<div class="pk-last">' + esc(H && H.done ? (won ? '贏得 ' + fmt(me.won) : (me.folded ? '棄牌' : '')) : (me.last || '')) + '</div>'
+      + '<div class="pk-info"><div class="pk-nm">\u4f60' + (tb.button === 0 ? '\u3000(D)' : '') + '</div><div class="pk-stk">\u7c4c\u78bc ' + fmt(me.stack) + '</div>'
+      + '<div class="pk-last">' + esc(H && H.done ? (won ? '\u8d0f\u5f97 ' + fmt(me.won) : (me.folded ? '\u68c4\u724c' : '')) : (me.last || '')) + '</div>'
       + (myHand ? '<div class="pk-hn">' + esc(myHand) + '</div>' : '') + '</div></div>';
     if (myTurn) {
       var L = legal(tb, 0);
@@ -970,20 +970,20 @@
         var pot = potTotal(tb), pre = function (f) { return Math.max(L.minTo, Math.min(L.maxTo, H.cur + Math.max(H.minRaise, roundTo(tb, (pot + L.toCall) * f)))); };
         if (!(ui.to >= L.minTo && ui.to <= L.maxTo)) ui.to = L.minTo;
         h += '<div class="pk-rz"><div class="amt" id="pk-rz-amt">' + rzLabel(L, ui.to) + '</div>'
-          + '<input type="range" id="pk-rz-range" min="' + L.minTo + '" max="' + L.maxTo + '" step="' + def.sb + '" value="' + ui.to + '" aria-label="加注金額">'
-          + '<div class="row"><button type="button" data-pk="to:' + L.minTo + '">最小</button><button type="button" data-pk="to:' + pre(0.5) + '">半池</button><button type="button" data-pk="to:' + pre(1) + '">一池</button><button type="button" data-pk="to:' + L.maxTo + '">全下</button></div>'
-          + '<div class="row"><button type="button" data-pk="rzno">取消</button><button type="button" class="r" data-pk="rzok" style="background:#713f12;border-color:#f59e0b;color:#fef3c7">確定</button></div></div>';
+          + '<input type="range" id="pk-rz-range" min="' + L.minTo + '" max="' + L.maxTo + '" step="' + def.sb + '" value="' + ui.to + '" aria-label="\u52a0\u6ce8\u91d1\u984d">'
+          + '<div class="row"><button type="button" data-pk="to:' + L.minTo + '">\u6700\u5c0f</button><button type="button" data-pk="to:' + pre(0.5) + '">\u534a\u6c60</button><button type="button" data-pk="to:' + pre(1) + '">\u4e00\u6c60</button><button type="button" data-pk="to:' + L.maxTo + '">\u5168\u4e0b</button></div>'
+          + '<div class="row"><button type="button" data-pk="rzno">\u53d6\u6d88</button><button type="button" class="r" data-pk="rzok" style="background:#713f12;border-color:#f59e0b;color:#fef3c7">\u78ba\u5b9a</button></div></div>';
       } else {
-        h += '<div class="pk-acts"><button type="button" class="f" data-pk="fold">棄牌</button>'
-          + (L.canCheck ? '<button type="button" class="c" data-pk="check">過牌</button>' : '<button type="button" class="c" data-pk="call">' + (L.callAmt >= me.stack ? '全下 ' : '跟注 ') + fmtS(L.callAmt) + '</button>')
-          + (L.canRaise ? '<button type="button" class="r" data-pk="raise">' + (L.canCheck ? '下注' : '加注') + '</button>' : '') + '</div>';
+        h += '<div class="pk-acts"><button type="button" class="f" data-pk="fold">\u68c4\u724c</button>'
+          + (L.canCheck ? '<button type="button" class="c" data-pk="check">\u904e\u724c</button>' : '<button type="button" class="c" data-pk="call">' + (L.callAmt >= me.stack ? '\u5168\u4e0b ' : '\u8ddf\u6ce8 ') + fmtS(L.callAmt) + '</button>')
+          + (L.canRaise ? '<button type="button" class="r" data-pk="raise">' + (L.canCheck ? '\u4e0b\u6ce8' : '\u52a0\u6ce8') + '</button>' : '') + '</div>';
       }
     } else if (!H || H.done) {
       if (me.stack <= 0 || me.stack < def.min) {
         var room = topTarget(def) - me.stack, can = Math.min(room, balance(def.cur));
-        h += '<div class="pk-acts">' + (can > 0 && me.stack + can >= def.min ? '<button type="button" class="c" data-pk="topup">補到 ' + fmtS(me.stack + can) + '</button>' : '')
-          + (me.stack > 0 ? '<button type="button" data-pk="next">下一手</button>' : '') + '<button type="button" class="f" data-pk="leave">離座</button></div>';
-      } else h += '<div class="pk-acts"><button type="button" class="c" data-pk="next">下一手</button></div>';
+        h += '<div class="pk-acts">' + (can > 0 && me.stack + can >= def.min ? '<button type="button" class="c" data-pk="topup">\u88dc\u5230 ' + fmtS(me.stack + can) + '</button>' : '')
+          + (me.stack > 0 ? '<button type="button" data-pk="next">\u4e0b\u4e00\u624b</button>' : '') + '<button type="button" class="f" data-pk="leave">\u96e2\u5ea7</button></div>';
+      } else h += '<div class="pk-acts"><button type="button" class="c" data-pk="next">\u4e0b\u4e00\u624b</button></div>';
     }
     w.innerHTML = h;
   }
@@ -993,11 +993,11 @@
     if (a === 'min') return toBall();
     if (a === 'leave') {
       var mid = tb && tb.hand && !tb.hand.done && inHand(tb.seats[0]);
-      if (mid && !b.hasAttribute('data-sure')) { b.setAttribute('data-sure', '1'); b.textContent = '確定離座'; ui.msg = '這手還沒打完，現在離座就算棄牌。'; var m = el('pk-msg'); if (m) m.textContent = ui.msg; return; }
+      if (mid && !b.hasAttribute('data-sure')) { b.setAttribute('data-sure', '1'); b.textContent = '\u78ba\u5b9a\u96e2\u5ea7'; ui.msg = '\u9019\u624b\u9084\u6c92\u6253\u5b8c\uff0c\u73fe\u5728\u96e2\u5ea7\u5c31\u7b97\u68c4\u724c\u3002'; var m = el('pk-msg'); if (m) m.textContent = ui.msg; return; }
       var r = cashOut(); if (!r.ok) { ui.msg = r.msg; render(); } return;
     }
     if (a === 'next') { stopTimer(); return dealNext(); }
-    if (a === 'topup') { var def = tb.def, amt = Math.min(topTarget(def) - tb.seats[0].stack, balance(def.cur)); var t = topUp(amt); ui.msg = t.ok ? '補好了籌碼。' : t.msg; render(); if (t.ok && cfg.next >= 0) later(dealNext, cfg.next); return; }
+    if (a === 'topup') { var def = tb.def, amt = Math.min(topTarget(def) - tb.seats[0].stack, balance(def.cur)); var t = topUp(amt); ui.msg = t.ok ? '\u88dc\u597d\u4e86\u7c4c\u78bc\u3002' : t.msg; render(); if (t.ok && cfg.next >= 0) later(dealNext, cfg.next); return; }
     if (a === 'fold' || a === 'check' || a === 'call') return humanAct(a);
     if (a === 'raise') { ui.raise = true; ui.to = legal(tb, 0).minTo; return render(); }
     if (a === 'rzno') { ui.raise = false; return render(); }
@@ -1018,8 +1018,8 @@
     var l = el('afk-pk-lobby');
     if (!l) {
       l = document.createElement('div'); l.id = 'afk-pk-lobby'; l.className = 'pk-win pk-lobby';
-      l.setAttribute('role', 'dialog'); l.setAttribute('aria-label', '德州撲克牌桌');
-      l.innerHTML = '<div class="pk-head"><div class="pk-title">♠︎ 德州撲克<small>荷官洛蒂的牌桌</small></div><button type="button" class="pk-hb" data-pkl="close" aria-label="關閉">✕</button></div><div class="pk-lobby-body" id="afk-pk-lobby-body"></div>';
+      l.setAttribute('role', 'dialog'); l.setAttribute('aria-label', '\u5fb7\u5dde\u64b2\u514b\u724c\u684c');
+      l.innerHTML = '<div class="pk-head"><div class="pk-title">\u2660\ufe0e \u5fb7\u5dde\u64b2\u514b<small>\u8377\u5b98\u6d1b\u8482\u7684\u724c\u684c</small></div><button type="button" class="pk-hb" data-pkl="close" aria-label="\u95dc\u9589">\u2715</button></div><div class="pk-lobby-body" id="afk-pk-lobby-body"></div>';
       l.querySelector('[data-pkl="close"]').addEventListener('click', closeLobby);
       document.body.appendChild(l);
       makeDraggable(l, '.pk-head', POS_KEY.win);
@@ -1033,7 +1033,7 @@
   }
 
   
-  var NPC_ID = 'npc_afk_poker', NPC_N = '洛蒂', NPC_T = '德州撲克';
+  var NPC_ID = 'npc_afk_poker', NPC_N = '\u6d1b\u8482', NPC_T = '\u5fb7\u5dde\u64b2\u514b';
   var sel = {}, selHard = {};   
   var lastPanel = null;
   function panel(div) {
@@ -1042,23 +1042,23 @@
     var K = W.__afkNpcKit; if (K && K.css) K.css();
     css();
     var p = P();
-    if (!p || p.classicMode || !on()) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「今天不開桌。」</p></div>'; return; }
+    if (!p || p.classicMode || !on()) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">\u300c\u4eca\u5929\u4e0d\u958b\u684c\u3002\u300d</p></div>'; return; }
     refundStale();
-    var h = '<div class="afk-ax pk-tbl"><p class="ax-lore">洛蒂俐落地洗著牌：「無限注德州撲克，輸贏都算你自己的。籌碼在離座時換回來；牌打到一半走人，那手就當你棄牌。」</p>';
+    var h = '<div class="afk-ax pk-tbl"><p class="ax-lore">\u6d1b\u8482\u4fd0\u843d\u5730\u6d17\u8457\u724c\uff1a\u300c\u7121\u9650\u6ce8\u5fb7\u5dde\u64b2\u514b\uff0c\u8f38\u8d0f\u90fd\u7b97\u4f60\u81ea\u5df1\u7684\u3002\u7c4c\u78bc\u5728\u96e2\u5ea7\u6642\u63db\u56de\u4f86\uff1b\u724c\u6253\u5230\u4e00\u534a\u8d70\u4eba\uff0c\u90a3\u624b\u5c31\u7576\u4f60\u68c4\u724c\u3002\u300d</p>';
     var GH = W.__afkGameHall;
-    if (GH && GH.on && GH.on()) h += '<div class="ax-row"><div class="ax-main"><div><div class="ax-name">🎰 遊戲廳</div><div class="ax-desc">百家樂、' + esc(GH.SLOT_NAME) + '（埃及拉霸）、' + esc(GH.MARY_NAME || '小瑪莉') + '、賽狗場</div></div></div><div class="ax-act"><button type="button" data-pkn="gh:bac">百家樂</button><button type="button" data-pkn="gh:slot">拉霸</button><button type="button" data-pkn="gh:mary">小瑪莉</button><button type="button" data-pkn="gh:home">遊戲廳</button></div></div>';
-    if (tb) h += '<div class="ax-row"><div class="ax-main"><div><div class="ax-name">你正坐在' + esc(tblName()) + '</div><div class="ax-desc">籌碼 ' + fmt(tb.seats[0].stack) + '</div></div></div><div class="ax-act"><button type="button" data-pkn="open">回到牌桌</button></div></div>';
+    if (GH && GH.on && GH.on()) h += '<div class="ax-row"><div class="ax-main"><div><div class="ax-name">\ud83c\udfb0 \u904a\u6232\u5ef3</div><div class="ax-desc">\u767e\u5bb6\u6a02\u3001' + esc(GH.SLOT_NAME) + '\uff08\u57c3\u53ca\u62c9\u9738\uff09\u3001' + esc(GH.MARY_NAME || '\u5c0f\u746a\u8389') + '\u3001\u8cfd\u72d7\u5834</div></div></div><div class="ax-act"><button type="button" data-pkn="gh:bac">\u767e\u5bb6\u6a02</button><button type="button" data-pkn="gh:slot">\u62c9\u9738</button><button type="button" data-pkn="gh:mary">\u5c0f\u746a\u8389</button><button type="button" data-pkn="gh:home">\u904a\u6232\u5ef3</button></div></div>';
+    if (tb) h += '<div class="ax-row"><div class="ax-main"><div><div class="ax-name">\u4f60\u6b63\u5750\u5728' + esc(tblName()) + '</div><div class="ax-desc">\u7c4c\u78bc ' + fmt(tb.seats[0].stack) + '</div></div></div><div class="ax-act"><button type="button" data-pkn="open">\u56de\u5230\u724c\u684c</button></div></div>';
     TABLES.forEach(function (t) {
       if (!curReady(t.cur)) return;
       var bal = balance(t.cur), v = sel[t.id] != null ? sel[t.id] : (t.nomax ? t.min : Math.max(t.min, Math.min(t.max, bal)));   
       var why = tb ? '' : whyNotSit(t, v);
       h += '<div class="ax-row" data-row="' + t.id + '"><div class="ax-main"><div style="min-width:0"><div class="ax-name">' + esc(t.n) + '</div>'
-        + '<div class="ax-desc">盲注 ' + fmt(t.sb) + '／' + fmt(t.bb) + '　買入 ' + (t.nomax ? fmt(t.min) + ' 起，無上限' : fmt(t.min) + '～' + fmt(t.max)) + '　抽水 3%</div>'
-        + '<div class="ax-note">你有' + esc(amtTxt(t.cur, bal)) + '</div>'
+        + '<div class="ax-desc">\u76f2\u6ce8 ' + fmt(t.sb) + '\uff0f' + fmt(t.bb) + '\u3000\u8cb7\u5165 ' + (t.nomax ? fmt(t.min) + ' \u8d77\uff0c\u7121\u4e0a\u9650' : fmt(t.min) + '\uff5e' + fmt(t.max)) + '\u3000\u62bd\u6c34 3%</div>'
+        + '<div class="ax-note">\u4f60\u6709' + esc(amtTxt(t.cur, bal)) + '</div>'
         + (why && !tb ? '<div class="ax-req"><span class="no" style="font-size:12px">' + esc(why) + '</span></div>' : '') + '</div></div>'
-        + (tb ? '' : '<div class="ax-act"><span class="pk-lv" role="group" aria-label="對手">對手：<button type="button" data-pkn="lv:' + t.id + ':0" class="n' + (selHard[t.id] ? '' : ' on') + '">一般</button><button type="button" data-pkn="lv:' + t.id + ':1"' + (selHard[t.id] === 1 ? ' class="on"' : '') + '>超難</button><button type="button" data-pkn="lv:' + t.id + ':2"' + (selHard[t.id] === 2 ? ' class="on"' : '') + '>傳奇</button><button type="button" data-pkn="lv:' + t.id + ':3"' + (selHard[t.id] === 3 ? ' class="on"' : '') + '>夢艷</button></span><input type="number" inputmode="numeric" min="' + t.min + '"' + (t.nomax ? '' : ' max="' + t.max + '"') + ' step="' + t.bb + '" value="' + v + '" data-pkin="' + t.id + '" aria-label="' + esc(t.n) + '買入金額">'
-          + '<button type="button" data-pkn="set:' + t.id + ':min">最少</button><button type="button" data-pkn="set:' + t.id + ':max">最多</button>'
-          + '<button type="button" data-pkn="sit:' + t.id + '"' + (why ? ' disabled' : '') + '>入座</button></div>') + '</div>';
+        + (tb ? '' : '<div class="ax-act"><span class="pk-lv" role="group" aria-label="\u5c0d\u624b">\u5c0d\u624b\uff1a<button type="button" data-pkn="lv:' + t.id + ':0" class="n' + (selHard[t.id] ? '' : ' on') + '">\u4e00\u822c</button><button type="button" data-pkn="lv:' + t.id + ':1"' + (selHard[t.id] === 1 ? ' class="on"' : '') + '>\u8d85\u96e3</button><button type="button" data-pkn="lv:' + t.id + ':2"' + (selHard[t.id] === 2 ? ' class="on"' : '') + '>\u50b3\u5947</button><button type="button" data-pkn="lv:' + t.id + ':3"' + (selHard[t.id] === 3 ? ' class="on"' : '') + '>\u5922\u8277</button></span><input type="number" inputmode="numeric" min="' + t.min + '"' + (t.nomax ? '' : ' max="' + t.max + '"') + ' step="' + t.bb + '" value="' + v + '" data-pkin="' + t.id + '" aria-label="' + esc(t.n) + '\u8cb7\u5165\u91d1\u984d">'
+          + '<button type="button" data-pkn="set:' + t.id + ':min">\u6700\u5c11</button><button type="button" data-pkn="set:' + t.id + ':max">\u6700\u591a</button>'
+          + '<button type="button" data-pkn="sit:' + t.id + '"' + (why ? ' disabled' : '') + '>\u5165\u5ea7</button></div>') + '</div>';
     });
     h += '<div class="ax-err" id="pk-npc-err"></div></div>';
     div.innerHTML = h;
@@ -1120,21 +1120,21 @@
     var row = el('m-afk-navrow');
     if (!row) {
       row = document.createElement('div'); row.id = 'm-afk-navrow'; row.className = 'bg-slate-800 p-3 rounded-lg border border-slate-700';
-      row.innerHTML = '<div class="text-sm text-amber-400 mb-2 border-b border-slate-700 pb-1 font-bold">🔌 外掛</div><div id="m-afk-navrow-btns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>';
+      row.innerHTML = '<div class="text-sm text-amber-400 mb-2 border-b border-slate-700 pb-1 font-bold">\ud83d\udd0c \u5916\u639b</div><div id="m-afk-navrow-btns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>';
       el('tab-automation').appendChild(row);
     }
     var b = document.createElement('button');
     b.id = 'm-afk-nav-poker'; b.type = 'button';
     b.className = 'btn py-2 text-sm bg-slate-700 hover:bg-slate-600 border-slate-500';
     b.style.width = '100%'; b.style.marginTop = '8px';
-    b.textContent = '♠︎ 德州撲克';
+    b.textContent = '\u2660\ufe0e \u5fb7\u5dde\u64b2\u514b';
     b.addEventListener('click', function () { openLobby(); });
     if (dg && dg.parentNode) dg.parentNode.insertBefore(b, dg.nextSibling); else row.appendChild(b);
     syncNav();
     return true;
   }
   (function tryNav() { if (injectNav()) return; if (++navTries < 40) setTimeout(tryNav, 500); })();
-  console.log('[AFK-poker] 已啟用：歐瑞村莊 德州撲克');
+  console.log('[AFK-poker] \u5df2\u555f\u7528\uff1a\u6b50\u745e\u6751\u838a \u5fb7\u5dde\u64b2\u514b');
 })();
 
 }catch(e){try{console.error("[pack] afk-poker.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1148,18 +1148,18 @@
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
   var COLS = 6, ROWS = 5, CAP_X = 25000, BUY_X = 100, ANTE = 1.25, FS_N = 15, FS_ADD = 5;
-  var NAME = '沙暴之神的祭壇';
+  var NAME = '\u6c99\u66b4\u4e4b\u795e\u7684\u796d\u58c7';
   
   var SYMS = [
-    { k: 'mask', n: '神的面具', pay: [1000, 2500, 5000] },
-    { k: 'scepter', n: '雷霆權杖', pay: [250, 1000, 2500] },
-    { k: 'scarab', n: '青金聖甲蟲', pay: [200, 500, 1500] },
-    { k: 'hourglass', n: '金沙漏', pay: [150, 200, 1200] },
-    { k: 'gem_p', n: '紫寶石', pay: [100, 150, 1000] },
-    { k: 'gem_g', n: '綠寶石', pay: [80, 120, 800] },
-    { k: 'gem_y', n: '黃寶石', pay: [50, 100, 500] },
-    { k: 'gem_o', n: '橙寶石', pay: [40, 90, 400] },
-    { k: 'gem_r', n: '紅寶石', pay: [5, 10, 20] }   
+    { k: 'mask', n: '\u795e\u7684\u9762\u5177', pay: [1000, 2500, 5000] },
+    { k: 'scepter', n: '\u96f7\u9706\u6b0a\u6756', pay: [250, 1000, 2500] },
+    { k: 'scarab', n: '\u9752\u91d1\u8056\u7532\u87f2', pay: [200, 500, 1500] },
+    { k: 'hourglass', n: '\u91d1\u6c99\u6f0f', pay: [150, 200, 1200] },
+    { k: 'gem_p', n: '\u7d2b\u5bf6\u77f3', pay: [100, 150, 1000] },
+    { k: 'gem_g', n: '\u7da0\u5bf6\u77f3', pay: [80, 120, 800] },
+    { k: 'gem_y', n: '\u9ec3\u5bf6\u77f3', pay: [50, 100, 500] },
+    { k: 'gem_o', n: '\u6a59\u5bf6\u77f3', pay: [40, 90, 400] },
+    { k: 'gem_r', n: '\u7d05\u5bf6\u77f3', pay: [5, 10, 20] }   
   ];
   
   
@@ -1301,8 +1301,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'gamehall', name: '遊戲廳（百家樂、沙海法老的寶庫）', group: '遊戲內容', def: true, seal: true,
-    desc: '設定分頁「🔌 外掛」列的「🎰 遊戲廳」：德州撲克、百家樂、沙海法老的寶庫（埃及拉霸）、賽狗場集中在一起；用金幣、龍之鑽石或血龍鑽下注' });
+  if (T && T.register) T.register({ id: 'gamehall', name: '\u904a\u6232\u5ef3\uff08\u767e\u5bb6\u6a02\u3001\u6c99\u6d77\u6cd5\u8001\u7684\u5bf6\u5eab\uff09', group: '\u904a\u6232\u5167\u5bb9', def: true, seal: true,
+    desc: '\u8a2d\u5b9a\u5206\u9801\u300c\ud83d\udd0c \u5916\u639b\u300d\u5217\u7684\u300c\ud83c\udfb0 \u904a\u6232\u5ef3\u300d\uff1a\u5fb7\u5dde\u64b2\u514b\u3001\u767e\u5bb6\u6a02\u3001\u6c99\u6d77\u6cd5\u8001\u7684\u5bf6\u5eab\uff08\u57c3\u53ca\u62c9\u9738\uff09\u3001\u8cfd\u72d7\u5834\u96c6\u4e2d\u5728\u4e00\u8d77\uff1b\u7528\u91d1\u5e63\u3001\u9f8d\u4e4b\u947d\u77f3\u6216\u8840\u9f8d\u947d\u4e0b\u6ce8' });
   var on = function () { return !T || T.enabled('gamehall'); };
   if (typeof DB === 'undefined' || !DB.items) return;
 
@@ -1312,16 +1312,16 @@
   var fmt = function (n) { return Number(n || 0).toLocaleString(); };
   var fmtS = function (n) {
     n = Number(n || 0);
-    if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '億';
-    if (n >= 1e4) return (Math.floor(n / 1e3) / 10) + '萬';
+    if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '\u5104';
+    if (n >= 1e4) return (Math.floor(n / 1e3) / 10) + '\u842c';
     return n.toLocaleString();
   };
   var LS = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
   
   var BLOOD = 'afk_blood_dia';
-  var CURS = { gold: '金幣', dia: '龍之鑽石', blood: '血龍鑽' };
-  var CUR_ICON = { gold: '💰', dia: '💎', blood: '🩸' };
+  var CURS = { gold: '\u91d1\u5e63', dia: '\u9f8d\u4e4b\u947d\u77f3', blood: '\u8840\u9f8d\u947d' };
+  var CUR_ICON = { gold: '\ud83d\udcb0', dia: '\ud83d\udc8e', blood: '\ud83e\ude78' };
   var LIM = {
     bac: { gold: [50000, 100000000], dia: [10, 5000], blood: [1, 1000] },
     duel: { gold: [50000, 10000000], dia: [10, 1000], blood: [1, 100] },
@@ -1364,7 +1364,7 @@
     if (cur === 'blood') { if (!DB.items[BLOOD]) return false; W.gainItem(BLOOD, n, true, true); try { if (W.__afkGam) W.__afkGam.move(cur, n, p); } catch (e) {} return true; }
     return false;
   }
-  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' 顆'); }
+  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' \u9846'); }
   function safeSave() { try { if (typeof saveGame === 'function') saveGame(); } catch (e) { console.warn('[AFK-gamehall] saveGame', e); } }
   function hallData() {
     var p = P(); if (!p) return null;
@@ -1380,7 +1380,7 @@
     var whole = Math.floor(ret100 / 100), rem = ret100 - whole * 100;
     d.frac[cur] = (Number(d.frac[cur]) || 0) + rem;
     if (d.frac[cur] >= 100) { var extra = Math.floor(d.frac[cur] / 100); whole += extra; d.frac[cur] -= extra * 100; }
-    if (whole > 0 && !credit(cur, whole)) { console.warn('[AFK-gamehall] 入帳失敗', cur, whole); }
+    if (whole > 0 && !credit(cur, whole)) { console.warn('[AFK-gamehall] \u5165\u5e33\u5931\u6557', cur, whole); }
     statAdd(game, cur, bet, whole, multX, !(opt && opt.noRound));
     try { if (cur === 'dia' && whole - bet > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin(game, whole - bet); } catch (e) {}    
     if (!(opt && opt.noSave)) safeSave();
@@ -1396,13 +1396,13 @@
   }
 
   
-  var SUIT = ['♠︎', '♥︎', '♦︎', '♣︎'], RTXT = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
+  var SUIT = ['\u2660\ufe0e', '\u2665\ufe0e', '\u2666\ufe0e', '\u2663\ufe0e'], RTXT = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
   var cR = function (c) { return (c >> 2) + 1; }, cS = function (c) { return c & 3; };
   var cV = function (c) { var r = cR(c); return r >= 10 ? 0 : r; };
   var DECKS = 8, CUT = 16;
   var SPOTS = [
-    { id: 'P', n: '閒', pay: '1 賠 1' }, { id: 'T', n: '和', pay: '1 賠 8' }, { id: 'B', n: '莊', pay: '1 賠 1（抽 5%）' },
-    { id: 'PP', n: '閒對', pay: '1 賠 11' }, { id: 'BP', n: '莊對', pay: '1 賠 11' }
+    { id: 'P', n: '\u9592', pay: '1 \u8ce0 1' }, { id: 'T', n: '\u548c', pay: '1 \u8ce0 8' }, { id: 'B', n: '\u838a', pay: '1 \u8ce0 1\uff08\u62bd 5%\uff09' },
+    { id: 'PP', n: '\u9592\u5c0d', pay: '1 \u8ce0 11' }, { id: 'BP', n: '\u838a\u5c0d', pay: '1 \u8ce0 11' }
   ];
   function newShoe(rng) {
     var s = [], i, j, t;
@@ -1458,19 +1458,19 @@
 
   
   var COLS = 6, ROWS = 5, SLOT_CAP = 5000;
-  var SLOT_NAME = '沙海法老的寶庫';
+  var SLOT_NAME = '\u6c99\u6d77\u6cd5\u8001\u7684\u5bf6\u5eab';
   var SG = W.__afkSlotSG || null;   
   
   var SYMS = [
-    { k: 'pharaoh', n: '法老面具', pay: [1000, 2500, 5000] },
-    { k: 'eye', n: '荷魯斯之眼', pay: [250, 1000, 2500] },
-    { k: 'ankh', n: '安卡', pay: [200, 500, 1500] },
-    { k: 'scarab', n: '聖甲蟲', pay: [150, 200, 1200] },
-    { k: 'jar', n: '聖油壺', pay: [100, 150, 1000] },
-    { k: 'gy', n: '黃寶石', pay: [80, 120, 800] },
-    { k: 'gb', n: '藍寶石', pay: [50, 100, 500] },
-    { k: 'gg', n: '綠寶石', pay: [40, 90, 400] },
-    { k: 'gr', n: '紅寶石', pay: [25, 75, 200] }
+    { k: 'pharaoh', n: '\u6cd5\u8001\u9762\u5177', pay: [1000, 2500, 5000] },
+    { k: 'eye', n: '\u8377\u9b6f\u65af\u4e4b\u773c', pay: [250, 1000, 2500] },
+    { k: 'ankh', n: '\u5b89\u5361', pay: [200, 500, 1500] },
+    { k: 'scarab', n: '\u8056\u7532\u87f2', pay: [150, 200, 1200] },
+    { k: 'jar', n: '\u8056\u6cb9\u58fa', pay: [100, 150, 1000] },
+    { k: 'gy', n: '\u9ec3\u5bf6\u77f3', pay: [80, 120, 800] },
+    { k: 'gb', n: '\u85cd\u5bf6\u77f3', pay: [50, 100, 500] },
+    { k: 'gg', n: '\u7da0\u5bf6\u77f3', pay: [40, 90, 400] },
+    { k: 'gr', n: '\u7d05\u5bf6\u77f3', pay: [25, 75, 200] }
   ];
   
   var SW_OFF = 2.044;
@@ -1533,18 +1533,18 @@
     return res;
   }
   
-  var MARY_NAME = '亞丁小瑪莉';
+  var MARY_NAME = '\u4e9e\u4e01\u5c0f\u746a\u8389';
   
   var MF = [
-    { k: 'f_bar', n: 'BAR', odds: 50 }, { k: 'f_77', n: '77', odds: 40 }, { k: 'f_star', n: '星星', odds: 30 }, { k: 'f_melon', n: '西瓜', odds: 20 },
-    { k: 'f_bell', n: '鈴鐺', odds: 20 }, { k: 'f_lemon', n: '檸檬', odds: 15 }, { k: 'f_orange', n: '柳丁', odds: 10 }, { k: 'f_apple', n: '蘋果', odds: 5 }, { k: 'f_cherry', n: '櫻桃', odds: 2 }
+    { k: 'f_bar', n: 'BAR', odds: 50 }, { k: 'f_77', n: '77', odds: 40 }, { k: 'f_star', n: '\u661f\u661f', odds: 30 }, { k: 'f_melon', n: '\u897f\u74dc', odds: 20 },
+    { k: 'f_bell', n: '\u9234\u943a', odds: 20 }, { k: 'f_lemon', n: '\u6ab8\u6aac', odds: 15 }, { k: 'f_orange', n: '\u67f3\u4e01', odds: 10 }, { k: 'f_apple', n: '\u860b\u679c', odds: 5 }, { k: 'f_cherry', n: '\u6afb\u6843', odds: 2 }
   ];
   
   var RING = [[6, 0], [4, 0], [0, 0], [0, 1], [7, 0], [3, 1], [3, 0], 'O', [7, 0], [5, 1], [5, 0], [2, 1], [2, 0], [7, 0], [8, 0], [1, 1], [1, 0], [4, 0], [6, 0], 'O', [7, 0], [4, 1], [5, 0], [8, 0]];
   
   var RING_P = [0.038497,0.016441,0.015207,0.010138,0.037692,0.019581,0.036365,0.052278,0.037692,0.020608,0.019136,0.014071,0.021107,0.037692,0.206217,0.011725,0.017588,0.016441,0.038497,0.052278,0.037692,0.017705,0.019136,0.206217];
   var JP_CELL = 2, MARY_UNIT = { gold: 50000, dia: 1, blood: 1 }, MARY_MAXPT = 99, JP_RATE = 150  , JP_SEED = { gold: 1000000, dia: 100, blood: 10 };
-  var MEV = [['none', 30, '槓龜'], ['re1', 35, '再送一燈'], ['reN', 18, '送燈'], ['train', 9, '開火車'], ['san', 4, '小三元'], ['da', 2.5, '大三元'], ['si', 1.5, '大四喜']];
+  var MEV = [['none', 30, '\u69d3\u9f9c'], ['re1', 35, '\u518d\u9001\u4e00\u71c8'], ['reN', 18, '\u9001\u71c8'], ['train', 9, '\u958b\u706b\u8eca'], ['san', 4, '\u5c0f\u4e09\u5143'], ['da', 2.5, '\u5927\u4e09\u5143'], ['si', 1.5, '\u5927\u56db\u559c']];
   var MEV_CELLS = { san: [0, 10, 1], da: [6, 12, 16], si: [4, 8, 13, 20] };
   var DBL_MAX = 5, JP_WIN = 777;
   function cellPay(i, bets) { var c = RING[i]; if (c === 'O') return 0; return (bets[c[0]] || 0) * (c[1] ? 3 : MF[c[0]].odds); }
@@ -1789,7 +1789,7 @@
     css();
     var w = el('afk-gh-win');
     if (!w) {
-      w = document.createElement('div'); w.id = 'afk-gh-win'; w.className = 'gh-win'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '遊戲廳');
+      w = document.createElement('div'); w.id = 'afk-gh-win'; w.className = 'gh-win'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', '\u904a\u6232\u5ef3');
       document.body.appendChild(w);
       makeDraggable(w, '.gh-head', POS.win);
       w.addEventListener('click', onClick);
@@ -1818,7 +1818,7 @@
     stopAuto(); stopAnims(); finishShow(); if (sg.tell) sgFinish(); ui.busy = false; maryCollect(true);
     var w = el('afk-gh-win'); if (w) w.style.display = 'none'; ui.min = true;
     var b = el('afk-gh-ball');
-    if (!b) { css(); b = document.createElement('div'); b.id = 'afk-gh-ball'; b.className = 'gh-ball'; b.setAttribute('role', 'button'); b.setAttribute('aria-label', '打開遊戲廳'); b.innerHTML = '<b>🎰</b><span>遊戲廳</span>'; document.body.appendChild(b); makeDraggable(b, null, POS.ball); b.addEventListener('click', function () { if (b._ghDragged && Date.now() - b._ghDragged < 350) return; open(); }); }
+    if (!b) { css(); b = document.createElement('div'); b.id = 'afk-gh-ball'; b.className = 'gh-ball'; b.setAttribute('role', 'button'); b.setAttribute('aria-label', '\u6253\u958b\u904a\u6232\u5ef3'); b.innerHTML = '<b>\ud83c\udfb0</b><span>\u904a\u6232\u5ef3</span>'; document.body.appendChild(b); makeDraggable(b, null, POS.ball); b.addEventListener('click', function () { if (b._ghDragged && Date.now() - b._ghDragged < 350) return; open(); }); }
     b.style.display = ''; restorePos(b, POS.ball); updateVis();
   }
   function go(view) {
@@ -1831,18 +1831,18 @@
   }
   function classic() { var p = P(); return !!(p && p.classicMode); }
   function head(title, sub, back) {
-    return '<div class="gh-head">' + (back ? '<button type="button" class="gh-hb" data-gh="home" aria-label="回遊戲廳">◀</button>' : '')
+    return '<div class="gh-head">' + (back ? '<button type="button" class="gh-hb" data-gh="home" aria-label="\u56de\u904a\u6232\u5ef3">\u25c0</button>' : '')
       + '<div class="gh-title">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</div>'
-      + '<button type="button" class="gh-hb" data-gh="min" aria-label="縮小">－</button><button type="button" class="gh-hb" data-gh="close" aria-label="關閉">✕</button></div>';
+      + '<button type="button" class="gh-hb" data-gh="min" aria-label="\u7e2e\u5c0f">\uff0d</button><button type="button" class="gh-hb" data-gh="close" aria-label="\u95dc\u9589">\u2715</button></div>';
   }
   
   function shownBal(c) { return (ui.busy && ui.hold && ui.hold.cur === c) ? ui.hold.v : balance(c); }
   function curBar(game) {
     var lim = LIM[game];
-    return '<div class="gh-cur" role="group" aria-label="幣別">' + ['gold', 'dia', 'blood'].filter(function (c) { return !!lim[c]; }).map(function (c) {
+    return '<div class="gh-cur" role="group" aria-label="\u5e63\u5225">' + ['gold', 'dia', 'blood'].filter(function (c) { return !!lim[c]; }).map(function (c) {
       var ok = curReady(c);
-      return '<button type="button" data-gh="cur:' + c + '"' + (ui.cur === c ? ' class="on"' : '') + (ok && !ui.busy ? '' : ' disabled') + '>' + CUR_ICON[c] + ' ' + CURS[c] + '<br><span class="gh-sm">' + (ok ? fmtS(shownBal(c)) : '—') + '</span></button>';
-    }).join('') + '</div><div class="gh-sm">' + (game === 'bac' ? '每局下注' : game === 'duel' ? '注金' : '每轉注額') + '：' + fmt(lim[ui.cur][0]) + '～' + fmt(lim[ui.cur][1]) + (ui.cur === 'gold' ? ' 金幣' : ' 顆') + '</div>';
+      return '<button type="button" data-gh="cur:' + c + '"' + (ui.cur === c ? ' class="on"' : '') + (ok && !ui.busy ? '' : ' disabled') + '>' + CUR_ICON[c] + ' ' + CURS[c] + '<br><span class="gh-sm">' + (ok ? fmtS(shownBal(c)) : '\u2014') + '</span></button>';
+    }).join('') + '</div><div class="gh-sm">' + (game === 'bac' ? '\u6bcf\u5c40\u4e0b\u6ce8' : game === 'duel' ? '\u6ce8\u91d1' : '\u6bcf\u8f49\u6ce8\u984d') + '\uff1a' + fmt(lim[ui.cur][0]) + '\uff5e' + fmt(lim[ui.cur][1]) + (ui.cur === 'gold' ? ' \u91d1\u5e63' : ' \u9846') + '</div>';
   }
   function render() {
     var w = el('afk-gh-win'); if (!w || w.style.display === 'none') return;
@@ -1859,52 +1859,52 @@
     w.innerHTML = h;
   }
   function renderHome() {
-    var cl = classic(), h = head('🎰 遊戲廳', '荷官洛蒂的遊戲廳', false) + '<div class="gh-body">';
+    var cl = classic(), h = head('\ud83c\udfb0 \u904a\u6232\u5ef3', '\u8377\u5b98\u6d1b\u8482\u7684\u904a\u6232\u5ef3', false) + '<div class="gh-body">';
     h += '<div class="gh-cards">';
-    if (!cl && W.__afkPoker && W.__afkPoker.on && W.__afkPoker.on()) h += '<button type="button" class="gh-card" data-gh="poker"><span class="ico">♠︎</span><b>德州撲克</b><span>無限注，對 3～5 位 NPC；有超難、傳奇、夢艷桌</span></button>';
-    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:bac"><span class="ico">🃏</span><b>百家樂</b><span>押莊、閒、和、對子；8 副牌</span></button>';
-    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:duel"><span class="ico">⚔️</span><b>百家樂對賭（傳奇／夢艷）</b><span>跟傳奇或夢艷賭客各拿 1,000 分打 20 局，最後分數高的贏</span></button>';
-    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:slot"><span class="ico">🔺</span><b>' + SLOT_NAME + '</b><span>埃及拉霸：消除連鎖、太陽倍數、免費遊戲</span></button>';
-    if (!cl && SG) h += '<button type="button" class="gh-card" data-gh="go:sg"><span class="ico">⚡</span><b>' + SG.NAME + '</b><span>沙暴之神：連鎖越多倍數越高、6 連線送免費轉、倍數球最高 ×10,000</span></button>';
-    if (!cl && W.__afkFish && W.__afkFish.on()) h += '<button type="button" class="gh-card" data-gh="fish"><span class="ico">🐟</span><b>' + W.__afkFish.NAME + '</b><span>捕魚機：法利昂、幽靈船長、特殊武器、JP 轉盤</span></button>';
-    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:mary"><span class="ico">🍒</span><b>' + MARY_NAME + '</b><span>水果盤跑燈、ONCE MORE 送燈、比倍、JP</span></button>';
-    if (typeof W.openRaceWindow === 'function') h += '<button type="button" class="gh-card" data-gh="dog"><span class="ico">🐕</span><b>賽狗場</b><span>奇岩賽狗，押冠軍</span></button>';
-    if (!cl && W.LineageArcadeEntry) h += '<button type="button" class="gh-card" data-gh="arcade:tian"><span class="ico">🀄</span><b>四人打天九</b><span>傳統文武牌組・一般／超強 AI 桌</span></button><button type="button" class="gh-card" data-gh="arcade:bj"><span class="ico">♠</span><b>21 點</b><span>要牌、停牌、加倍・超強 AI 擂台</span></button><button type="button" class="gh-card" data-gh="arcade:pin"><span class="ico">●</span><b>柏青哥</b><span>三台機器・入賞抽選・大當與 ST</span></button>';
+    if (!cl && W.__afkPoker && W.__afkPoker.on && W.__afkPoker.on()) h += '<button type="button" class="gh-card" data-gh="poker"><span class="ico">\u2660\ufe0e</span><b>\u5fb7\u5dde\u64b2\u514b</b><span>\u7121\u9650\u6ce8\uff0c\u5c0d 3\uff5e5 \u4f4d NPC\uff1b\u6709\u8d85\u96e3\u3001\u50b3\u5947\u3001\u5922\u8277\u684c</span></button>';
+    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:bac"><span class="ico">\ud83c\udccf</span><b>\u767e\u5bb6\u6a02</b><span>\u62bc\u838a\u3001\u9592\u3001\u548c\u3001\u5c0d\u5b50\uff1b8 \u526f\u724c</span></button>';
+    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:duel"><span class="ico">\u2694\ufe0f</span><b>\u767e\u5bb6\u6a02\u5c0d\u8ced\uff08\u50b3\u5947\uff0f\u5922\u8277\uff09</b><span>\u8ddf\u50b3\u5947\u6216\u5922\u8277\u8ced\u5ba2\u5404\u62ff 1,000 \u5206\u6253 20 \u5c40\uff0c\u6700\u5f8c\u5206\u6578\u9ad8\u7684\u8d0f</span></button>';
+    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:slot"><span class="ico">\ud83d\udd3a</span><b>' + SLOT_NAME + '</b><span>\u57c3\u53ca\u62c9\u9738\uff1a\u6d88\u9664\u9023\u9396\u3001\u592a\u967d\u500d\u6578\u3001\u514d\u8cbb\u904a\u6232</span></button>';
+    if (!cl && SG) h += '<button type="button" class="gh-card" data-gh="go:sg"><span class="ico">\u26a1</span><b>' + SG.NAME + '</b><span>\u6c99\u66b4\u4e4b\u795e\uff1a\u9023\u9396\u8d8a\u591a\u500d\u6578\u8d8a\u9ad8\u30016 \u9023\u7dda\u9001\u514d\u8cbb\u8f49\u3001\u500d\u6578\u7403\u6700\u9ad8 ×10,000</span></button>';
+    if (!cl && W.__afkFish && W.__afkFish.on()) h += '<button type="button" class="gh-card" data-gh="fish"><span class="ico">\ud83d\udc1f</span><b>' + W.__afkFish.NAME + '</b><span>\u6355\u9b5a\u6a5f\uff1a\u6cd5\u5229\u6602\u3001\u5e7d\u9748\u8239\u9577\u3001\u7279\u6b8a\u6b66\u5668\u3001JP \u8f49\u76e4</span></button>';
+    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:mary"><span class="ico">\ud83c\udf52</span><b>' + MARY_NAME + '</b><span>\u6c34\u679c\u76e4\u8dd1\u71c8\u3001ONCE MORE \u9001\u71c8\u3001\u6bd4\u500d\u3001JP</span></button>';
+    if (typeof W.openRaceWindow === 'function') h += '<button type="button" class="gh-card" data-gh="dog"><span class="ico">\ud83d\udc15</span><b>\u8cfd\u72d7\u5834</b><span>\u5947\u5ca9\u8cfd\u72d7\uff0c\u62bc\u51a0\u8ecd</span></button>';
+    if (!cl && W.LineageArcadeEntry) h += '<button type="button" class="gh-card" data-gh="arcade:tian"><span class="ico">\ud83c\udc04</span><b>\u56db\u4eba\u6253\u5929\u4e5d</b><span>\u50b3\u7d71\u6587\u6b66\u724c\u7d44\u30fb\u4e00\u822c\uff0f\u8d85\u5f37 AI \u684c</span></button><button type="button" class="gh-card" data-gh="arcade:bj"><span class="ico">\u2660</span><b>21 \u9ede</b><span>\u8981\u724c\u3001\u505c\u724c\u3001\u52a0\u500d\u30fb\u8d85\u5f37 AI \u64c2\u53f0</span></button><button type="button" class="gh-card" data-gh="arcade:pin"><span class="ico">\u25cf</span><b>\u67cf\u9752\u54e5</b><span>\u4e09\u53f0\u6a5f\u5668\u30fb\u5165\u8cde\u62bd\u9078\u30fb\u5927\u7576\u8207 ST</span></button>';
     h += '</div>';
-    if (!cl) h += '<div class="gh-btns"><button type="button" data-gh="go:stats">📊 戰績</button></div>';
-    else h += '<div class="gh-msg">經典模式只開放賽狗場。</div>';
+    if (!cl) h += '<div class="gh-btns"><button type="button" data-gh="go:stats">\ud83d\udcca \u6230\u7e3e</button></div>';
+    else h += '<div class="gh-msg">\u7d93\u5178\u6a21\u5f0f\u53ea\u958b\u653e\u8cfd\u72d7\u5834\u3002</div>';
     return h + '</div>';
   }
   function renderStats() {
     
-    var d = hallData() || { st: {} }, td = today(), h = head('📊 遊戲廳戰績', '', true) + '<div class="gh-body">';
-    var games = [['poker', '♠︎ 德州撲克'], ['bac', '🃏 百家樂'], ['slot', '🔺 ' + SLOT_NAME]].concat(SG ? [['sg', '⚡ ' + SG.NAME]] : [])
-      .concat([['fish', '🐟 ' + ((W.__afkFish && W.__afkFish.NAME) || '捕魚機')], ['mary', '🍒 ' + MARY_NAME], ['dog', '🐕 賽狗場'],
-        ['arcade-tian-normal', '🀄 四人打天九（一般桌）'], ['arcade-tian-expert', '🀄 四人打天九（超強 AI）'], ['arcade-bj-normal', '♠ 21 點（一般桌）'], ['arcade-bj-expert', '♠ 21 點（超強 AI 擂台）'], ['bacduel', '⚔️ 百家樂對賭（傳奇）'], ['arcade-tian-legend', '🀄 四人打天九（傳奇桌）'], ['arcade-bj-legend', '♠ 21 點（傳奇擂台）']]);
-    var PIN = { p99: 1, p199: 1, p319: 1 }, PIN_N = { p99: '翠玉物語', p199: '黃金騎士', p319: '赤龍降臨' }; Object.keys(d.st).forEach(function (k) { var m = /^arcade-pin-(.+):/.exec(k); if (m) PIN[m[1]] = 1; });
+    var d = hallData() || { st: {} }, td = today(), h = head('\ud83d\udcca \u904a\u6232\u5ef3\u6230\u7e3e', '', true) + '<div class="gh-body">';
+    var games = [['poker', '\u2660\ufe0e \u5fb7\u5dde\u64b2\u514b'], ['bac', '\ud83c\udccf \u767e\u5bb6\u6a02'], ['slot', '\ud83d\udd3a ' + SLOT_NAME]].concat(SG ? [['sg', '\u26a1 ' + SG.NAME]] : [])
+      .concat([['fish', '\ud83d\udc1f ' + ((W.__afkFish && W.__afkFish.NAME) || '\u6355\u9b5a\u6a5f')], ['mary', '\ud83c\udf52 ' + MARY_NAME], ['dog', '\ud83d\udc15 \u8cfd\u72d7\u5834'],
+        ['arcade-tian-normal', '\ud83c\udc04 \u56db\u4eba\u6253\u5929\u4e5d\uff08\u4e00\u822c\u684c\uff09'], ['arcade-tian-expert', '\ud83c\udc04 \u56db\u4eba\u6253\u5929\u4e5d\uff08\u8d85\u5f37 AI\uff09'], ['arcade-bj-normal', '\u2660 21 \u9ede\uff08\u4e00\u822c\u684c\uff09'], ['arcade-bj-expert', '\u2660 21 \u9ede\uff08\u8d85\u5f37 AI \u64c2\u53f0\uff09'], ['bacduel', '\u2694\ufe0f \u767e\u5bb6\u6a02\u5c0d\u8ced\uff08\u50b3\u5947\uff09'], ['arcade-tian-legend', '\ud83c\udc04 \u56db\u4eba\u6253\u5929\u4e5d\uff08\u50b3\u5947\u684c\uff09'], ['arcade-bj-legend', '\u2660 21 \u9ede\uff08\u50b3\u5947\u64c2\u53f0\uff09']]);
+    var PIN = { p99: 1, p199: 1, p319: 1 }, PIN_N = { p99: '\u7fe0\u7389\u7269\u8a9e', p199: '\u9ec3\u91d1\u9a0e\u58eb', p319: '\u8d64\u9f8d\u964d\u81e8' }; Object.keys(d.st).forEach(function (k) { var m = /^arcade-pin-(.+):/.exec(k); if (m) PIN[m[1]] = 1; });
     var pinName = function (id) { try { var M = W.LineagePachinkoCore && W.LineagePachinkoCore.MACHINES[id]; return (M && (M.name || M.n)) || PIN_N[id] || id; } catch (e) { return PIN_N[id] || id; } };
-    var pins = Object.keys(PIN); games = games.concat(pins.length ? pins.map(function (id) { return ['arcade-pin-' + id, '● 柏青哥（' + pinName(id) + '）']; }) : [['arcade-pin-', '● 柏青哥']]);
+    var pins = Object.keys(PIN); games = games.concat(pins.length ? pins.map(function (id) { return ['arcade-pin-' + id, '\u25cf \u67cf\u9752\u54e5\uff08' + pinName(id) + '\uff09']; }) : [['arcade-pin-', '\u25cf \u67cf\u9752\u54e5']]);
     var col = function (n) { return '<span style="color:' + (n > 0 ? '#4ade80' : n < 0 ? '#f87171' : '#cbd5e1') + '">' + (n > 0 ? '+' : '') + fmt(n) + '</span>'; };
     var tot = {};
     games.forEach(function (g) {
       var rows = ['gold', 'dia', 'blood'].map(function (c) { return [c, d.st[g[0] + ':' + c]]; }).filter(function (x) { return x[1]; });
       h += '<div style="font-weight:800;color:#fde68a;margin:6px 0 2px">' + g[1] + '</div>';
-      if (!rows.length) { h += '<div class="gh-sm" style="margin:0 0 4px 4px">還沒玩過</div>'; return; }
-      h += '<table class="gh-stat"><tr><th>幣別</th><th>局數</th><th>今日淨輸贏</th><th>累計淨輸贏</th><th>最大一筆</th></tr>';
+      if (!rows.length) { h += '<div class="gh-sm" style="margin:0 0 4px 4px">\u9084\u6c92\u73a9\u904e</div>'; return; }
+      h += '<table class="gh-stat"><tr><th>\u5e63\u5225</th><th>\u5c40\u6578</th><th>\u4eca\u65e5\u6de8\u8f38\u8d0f</th><th>\u7d2f\u8a08\u6de8\u8f38\u8d0f</th><th>\u6700\u5927\u4e00\u7b46</th></tr>';
       rows.forEach(function (x) {
         var c = x[0], s = x[1], tn = s.day === td ? s.tWon - s.tBet : 0, an = s.won - s.bet;
         var t = tot[c] || (tot[c] = { n: 0, t: 0, a: 0 }); t.n += s.n; t.t += tn; t.a += an;
-        h += '<tr><td>' + CURS[c] + '</td><td>' + fmt(s.n) + '</td><td>' + col(tn) + '</td><td>' + col(an) + '</td><td>' + (s.best ? '×' + fmt(Math.round(s.best * 100) / 100) : '—') + '</td></tr>';
+        h += '<tr><td>' + CURS[c] + '</td><td>' + fmt(s.n) + '</td><td>' + col(tn) + '</td><td>' + col(an) + '</td><td>' + (s.best ? '×' + fmt(Math.round(s.best * 100) / 100) : '\u2014') + '</td></tr>';
       });
       h += '</table>';
     });
     var tk = Object.keys(tot);
     if (tk.length) {
-      h += '<div style="font-weight:800;color:#fde68a;margin:10px 0 2px">📊 全部合計</div><table class="gh-stat"><tr><th>幣別</th><th>局數</th><th>今日淨輸贏</th><th>累計淨輸贏</th></tr>';
+      h += '<div style="font-weight:800;color:#fde68a;margin:10px 0 2px">\ud83d\udcca \u5168\u90e8\u5408\u8a08</div><table class="gh-stat"><tr><th>\u5e63\u5225</th><th>\u5c40\u6578</th><th>\u4eca\u65e5\u6de8\u8f38\u8d0f</th><th>\u7d2f\u8a08\u6de8\u8f38\u8d0f</th></tr>';
       ['gold', 'dia', 'blood'].forEach(function (c) { var t = tot[c]; if (t) h += '<tr><td>' + CURS[c] + '</td><td>' + fmt(t.n) + '</td><td>' + col(t.t) + '</td><td>' + col(t.a) + '</td></tr>'; });
       h += '</table>';
     }
-    return h + '<div class="gh-sm" style="margin-top:6px">「最大一筆」＝贏回金額是當局注額的幾倍。德州撲克：每手算一局，換籌碼算投入、離座換回算贏回。賽狗場：每張注單算一局。今日以台灣時間 00:00 換日；德州撲克與賽狗場從這次更新開始記錄。</div></div>';
+    return h + '<div class="gh-sm" style="margin-top:6px">\u300c\u6700\u5927\u4e00\u7b46\u300d\uff1d\u8d0f\u56de\u91d1\u984d\u662f\u7576\u5c40\u6ce8\u984d\u7684\u5e7e\u500d\u3002\u5fb7\u5dde\u64b2\u514b\uff1a\u6bcf\u624b\u7b97\u4e00\u5c40\uff0c\u63db\u7c4c\u78bc\u7b97\u6295\u5165\u3001\u96e2\u5ea7\u63db\u56de\u7b97\u8d0f\u56de\u3002\u8cfd\u72d7\u5834\uff1a\u6bcf\u5f35\u6ce8\u55ae\u7b97\u4e00\u5c40\u3002\u4eca\u65e5\u4ee5\u53f0\u7063\u6642\u9593 00:00 \u63db\u65e5\uff1b\u5fb7\u5dde\u64b2\u514b\u8207\u8cfd\u72d7\u5834\u5f9e\u9019\u6b21\u66f4\u65b0\u958b\u59cb\u8a18\u9304\u3002</div></div>';
   }
 
   
@@ -1912,7 +1912,7 @@
   function bacCardHtml(c, extra) { var r = cR(c), s = cS(c); return '<span class="bc-c' + (s === 1 || s === 2 ? ' r' : '') + (extra || '') + '"><b>' + (RTXT[r] || r) + '</b><i>' + SUIT[s] + '</i></span>'; }
   function renderBac() {
     if (!bac.shoe) bac.shoe = newShoe(rng);
-    var bets = bac.bets, res = bac.res, n = bac.reveal, h = head('🃏 百家樂', '莊抽 5%・剩 ' + (bac.shoe.cards.length - bac.shoe.pos) + ' 張', true) + '<div class="gh-body">';
+    var bets = bac.bets, res = bac.res, n = bac.reveal, h = head('\ud83c\udccf \u767e\u5bb6\u6a02', '\u838a\u62bd 5%\u30fb\u5269 ' + (bac.shoe.cards.length - bac.shoe.pos) + ' \u5f35', true) + '<div class="gh-body">';
     h += curBar('bac');
     
     var order = res ? [['p', 0], ['b', 0], ['p', 1], ['b', 1]].concat(res.p.length > 2 ? [['p', 2]] : []).concat(res.b.length > 2 ? [['b', 2]] : []) : [];
@@ -1921,49 +1921,49 @@
     var side = function (k, nm) {
       var cards = res ? res[k].slice(0, shown[k]) : [], pts = cards.reduce(function (s, c) { return s + cV(c); }, 0) % 10;
       var w = done && res.win === k.toUpperCase();
-      return '<div class="bc-side ' + k.toUpperCase() + (w ? ' win' : '') + '"><h4>' + nm + '</h4><div class="bc-hand">' + cards.map(function (c, j) { return bacCardHtml(c, (j === 2 ? ' side' : '') + (j === shown[k] - 1 && !done ? ' in' : '')); }).join('') + '</div><div class="bc-pts">' + (cards.length ? pts + ' 點' : '&nbsp;') + '</div></div>';
+      return '<div class="bc-side ' + k.toUpperCase() + (w ? ' win' : '') + '"><h4>' + nm + '</h4><div class="bc-hand">' + cards.map(function (c, j) { return bacCardHtml(c, (j === 2 ? ' side' : '') + (j === shown[k] - 1 && !done ? ' in' : '')); }).join('') + '</div><div class="bc-pts">' + (cards.length ? pts + ' \u9ede' : '&nbsp;') + '</div></div>';
     };
-    h += '<div class="bc-table">' + side('p', '閒 PLAYER') + side('b', '莊 BANKER') + '</div>';
-    h += '<div class="gh-msg" id="gh-msg">' + esc(ui.msg || '選好籌碼，點下注格押注，再按「發牌」。') + '</div>';
+    h += '<div class="bc-table">' + side('p', '\u9592 PLAYER') + side('b', '\u838a BANKER') + '</div>';
+    h += '<div class="gh-msg" id="gh-msg">' + esc(ui.msg || '\u9078\u597d\u7c4c\u78bc\uff0c\u9ede\u4e0b\u6ce8\u683c\u62bc\u6ce8\uff0c\u518d\u6309\u300c\u767c\u724c\u300d\u3002') + '</div>';
     
     var hit = function (id) { if (!done) return false; return (id === res.win) || (id === 'PP' && res.pp) || (id === 'BP' && res.bp); };
     h += '<div class="bc-spots">' + SPOTS.map(function (s) {
       return '<button type="button" class="bc-spot ' + s.id + (hit(s.id) ? ' hit' : '') + '" data-gh="bet:' + s.id + '"' + (ui.busy ? ' disabled' : '') + '><b>' + s.n + '</b><small>' + s.pay + '</small><em>' + (bets[s.id] ? fmtS(bets[s.id]) : '') + '</em></button>';
     }).join('') + '</div>';
     var ch = chipOf(ui.cur);
-    h += '<div class="bc-chips" role="group" aria-label="籌碼">' + CHIPS[ui.cur].map(function (c) { return '<button type="button" data-gh="chip:' + c + '"' + (c === ch ? ' class="on"' : '') + '>' + fmtS(c) + '</button>'; }).join('') + '</div>';
+    h += '<div class="bc-chips" role="group" aria-label="\u7c4c\u78bc">' + CHIPS[ui.cur].map(function (c) { return '<button type="button" data-gh="chip:' + c + '"' + (c === ch ? ' class="on"' : '') + '>' + fmtS(c) + '</button>'; }).join('') + '</div>';
     var tot = betTotal(bets);
-    h += '<div class="gh-sm" style="margin-top:5px">這局押 ' + fmt(tot) + '・你有' + esc(amtTxt(ui.cur, shownBal(ui.cur))) + '</div>';
-    if (ui.auto) h += '<div class="gh-btns"><button type="button" class="stop" data-gh="stop">停止自動（剩 ' + ui.autoLeft + ' 局）</button></div>';
-    else h += '<div class="gh-btns"><button type="button" class="go" data-gh="deal"' + (ui.busy ? ' disabled' : '') + '>發牌</button><button type="button" data-gh="rebet"' + (ui.busy || !bac.last ? ' disabled' : '') + '>重複上一注</button><button type="button" data-gh="dbl"' + (ui.busy || !tot ? ' disabled' : '') + '>加倍</button><button type="button" data-gh="clear"' + (ui.busy || !tot ? ' disabled' : '') + '>清除</button></div>'
-      + '<div class="gh-btns"><button type="button" data-gh="auto:10"' + (ui.busy ? ' disabled' : '') + '>自動 10 局</button><button type="button" data-gh="auto:25"' + (ui.busy ? ' disabled' : '') + '>25 局</button><button type="button" data-gh="auto:50"' + (ui.busy ? ' disabled' : '') + '>50 局</button></div>';
-    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> 快速（不播翻牌動畫）</label></div>';
+    h += '<div class="gh-sm" style="margin-top:5px">\u9019\u5c40\u62bc ' + fmt(tot) + '\u30fb\u4f60\u6709' + esc(amtTxt(ui.cur, shownBal(ui.cur))) + '</div>';
+    if (ui.auto) h += '<div class="gh-btns"><button type="button" class="stop" data-gh="stop">\u505c\u6b62\u81ea\u52d5\uff08\u5269 ' + ui.autoLeft + ' \u5c40\uff09</button></div>';
+    else h += '<div class="gh-btns"><button type="button" class="go" data-gh="deal"' + (ui.busy ? ' disabled' : '') + '>\u767c\u724c</button><button type="button" data-gh="rebet"' + (ui.busy || !bac.last ? ' disabled' : '') + '>\u91cd\u8907\u4e0a\u4e00\u6ce8</button><button type="button" data-gh="dbl"' + (ui.busy || !tot ? ' disabled' : '') + '>\u52a0\u500d</button><button type="button" data-gh="clear"' + (ui.busy || !tot ? ' disabled' : '') + '>\u6e05\u9664</button></div>'
+      + '<div class="gh-btns"><button type="button" data-gh="auto:10"' + (ui.busy ? ' disabled' : '') + '>\u81ea\u52d5 10 \u5c40</button><button type="button" data-gh="auto:25"' + (ui.busy ? ' disabled' : '') + '>25 \u5c40</button><button type="button" data-gh="auto:50"' + (ui.busy ? ' disabled' : '') + '>50 \u5c40</button></div>';
+    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> \u5feb\u901f\uff08\u4e0d\u64ad\u7ffb\u724c\u52d5\u756b\uff09</label></div>';
     
     var road = bac.shoe.road, bead = road.slice(-60), br = bigRoad(road), cnt = { P: 0, B: 0, T: 0 };
     road.forEach(function (x) { cnt[x]++; });
-    var beadH = '<div class="bc-grid" aria-label="珠盤路">' + bead.map(function (x) { return '<i class="' + x + '">' + ({ P: '閒', B: '莊', T: '和' })[x] + '</i>'; }).join('') + '</div>';
+    var beadH = '<div class="bc-grid" aria-label="\u73e0\u76e4\u8def">' + bead.map(function (x) { return '<i class="' + x + '">' + ({ P: '\u9592', B: '\u838a', T: '\u548c' })[x] + '</i>'; }).join('') + '</div>';
     var c0 = Math.max(0, br.cols - 24), big = '';
     for (var c = c0; c < Math.max(br.cols, c0 + 12); c++) for (var r = 0; r < 6; r++) { var x = br.cells[c + ',' + r]; big += x ? '<i class="' + x.w + '">' + (x.t ? '<u></u>' + (x.t > 1 ? x.t : '') : '') + '</i>' : '<i></i>'; }
-    h += '<div class="bc-road">' + beadH + '<div class="bc-cnt"><span style="color:#f87171">莊 ' + cnt.B + '</span><br><span style="color:#60a5fa">閒 ' + cnt.P + '</span><br><span style="color:#4ade80">和 ' + cnt.T + '</span></div></div>';
-    h += '<div class="bc-road"><div class="bc-grid big" aria-label="大路">' + big + '</div></div>';
+    h += '<div class="bc-road">' + beadH + '<div class="bc-cnt"><span style="color:#f87171">\u838a ' + cnt.B + '</span><br><span style="color:#60a5fa">\u9592 ' + cnt.P + '</span><br><span style="color:#4ade80">\u548c ' + cnt.T + '</span></div></div>';
+    h += '<div class="bc-road"><div class="bc-grid big" aria-label="\u5927\u8def">' + big + '</div></div>';
     return h + '</div>';
   }
   function bacAdd(id) {
     if (ui.busy) return;
     var lim = LIM.bac[ui.cur], c = chipOf(ui.cur), tot = betTotal(bac.bets);
     if (bac.res && bac.reveal >= 99) { bac.res = null; }
-    if (tot + c > lim[1]) { ui.msg = '這局最多押 ' + fmt(lim[1]) + '。'; return render(); }
+    if (tot + c > lim[1]) { ui.msg = '\u9019\u5c40\u6700\u591a\u62bc ' + fmt(lim[1]) + '\u3002'; return render(); }
     bac.bets[id] = (bac.bets[id] || 0) + c; ui.msg = ''; render();
   }
   function bacDealRound(isAuto) {
     if (ui.busy) return false;
     var bets = bac.bets, tot = betTotal(bets), lim = LIM.bac[ui.cur], cur = ui.cur;
-    if (!tot) { ui.msg = '先押注再發牌。'; render(); return false; }
-    if (tot < lim[0]) { ui.msg = '這局至少要押 ' + fmt(lim[0]) + '。'; render(); return false; }
-    if (tot > lim[1]) { ui.msg = '這局最多押 ' + fmt(lim[1]) + '。'; render(); return false; }
-    if (balance(cur) < tot) { ui.msg = CURS[cur] + '不夠（這局要 ' + fmt(tot) + '）。'; stopAuto(); render(); return false; }
-    if (!bac.shoe || bac.shoe.cards.length - bac.shoe.pos < CUT) { bac.shoe = newShoe(rng); ui.msg = '洛蒂換了一副新牌靴。'; }
-    if (!debit(cur, tot)) { ui.msg = '扣款失敗，這局沒有開。'; stopAuto(); render(); return false; }
+    if (!tot) { ui.msg = '\u5148\u62bc\u6ce8\u518d\u767c\u724c\u3002'; render(); return false; }
+    if (tot < lim[0]) { ui.msg = '\u9019\u5c40\u81f3\u5c11\u8981\u62bc ' + fmt(lim[0]) + '\u3002'; render(); return false; }
+    if (tot > lim[1]) { ui.msg = '\u9019\u5c40\u6700\u591a\u62bc ' + fmt(lim[1]) + '\u3002'; render(); return false; }
+    if (balance(cur) < tot) { ui.msg = CURS[cur] + '\u4e0d\u5920\uff08\u9019\u5c40\u8981 ' + fmt(tot) + '\uff09\u3002'; stopAuto(); render(); return false; }
+    if (!bac.shoe || bac.shoe.cards.length - bac.shoe.pos < CUT) { bac.shoe = newShoe(rng); ui.msg = '\u6d1b\u8482\u63db\u4e86\u4e00\u526f\u65b0\u724c\u9774\u3002'; }
+    if (!debit(cur, tot)) { ui.msg = '\u6263\u6b3e\u5931\u6557\uff0c\u9019\u5c40\u6c92\u6709\u958b\u3002'; stopAuto(); render(); return false; }
     ui.hold = { cur: cur, v: balance(cur) };
     var r = bacDeal(bac.shoe), ret = bacReturn(bets, r);
     var got = settle('bac', cur, tot, ret, ret / 100 / tot);
@@ -1973,12 +1973,12 @@
     var steps = 4 + (r.p.length > 2 ? 1 : 0) + (r.b.length > 2 ? 1 : 0);
     var fin = function () {
       bac.reveal = 99; ui.busy = false;
-      var net = got - tot, wn = ({ P: '閒贏', B: '莊贏', T: '和局' })[r.win];
-      ui.msg = '閒 ' + r.pv + ' 點、莊 ' + r.bv + ' 點：' + wn + (r.pp ? '・閒對' : '') + (r.bp ? '・莊對' : '') + '。' + (net > 0 ? '你贏了 ' + fmt(net) + '！' : net < 0 ? (got > 0 ? '拿回 ' + fmt(got) + '，' : '') + '輸了 ' + fmt(-net) + '。' : '不輸不贏。');
+      var net = got - tot, wn = ({ P: '\u9592\u8d0f', B: '\u838a\u8d0f', T: '\u548c\u5c40' })[r.win];
+      ui.msg = '\u9592 ' + r.pv + ' \u9ede\u3001\u838a ' + r.bv + ' \u9ede\uff1a' + wn + (r.pp ? '\u30fb\u9592\u5c0d' : '') + (r.bp ? '\u30fb\u838a\u5c0d' : '') + '\u3002' + (net > 0 ? '\u4f60\u8d0f\u4e86 ' + fmt(net) + '\uff01' : net < 0 ? (got > 0 ? '\u62ff\u56de ' + fmt(got) + '\uff0c' : '') + '\u8f38\u4e86 ' + fmt(-net) + '\u3002' : '\u4e0d\u8f38\u4e0d\u8d0f\u3002');
       bac.bets = {};
       render();
       if (ui.auto) {
-        if (got >= tot * 50) { ui.msg += '（贏到 50 倍以上，自動停下）'; stopAuto(); return render(); }
+        if (got >= tot * 50) { ui.msg += '\uff08\u8d0f\u5230 50 \u500d\u4ee5\u4e0a\uff0c\u81ea\u52d5\u505c\u4e0b\uff09'; stopAuto(); return render(); }
         if (--ui.autoLeft <= 0) { stopAuto(); return render(); }
         later(function () { if (!ui.auto) return; bac.bets = JSON.parse(JSON.stringify(bac.last.bets)); bacDealRound(true); }, ui.quick ? 350 : 900);
       }
@@ -2000,7 +2000,7 @@
   
   
   var DU_PAY_DREAM = 2.2;
-  var duName = function (D) { return D && D.dream ? '伊瑟' : '莉亞'; };
+  var duName = function (D) { return D && D.dream ? '\u4f0a\u745f' : '\u8389\u4e9e'; };
   var duPay = function (D) { return D && D.dream ? DU_PAY_DREAM : DU_PAY; };
   var du = { side: 'B', amt: 100, stake: {}, lv: 0 };
   function duelData() { var d = hallData(); if (d && d.duel && d.duel.gid && W.__afkGam && W.__afkGam.isDone(d.duel.gid)) { delete d.duel; safeSave(); }   
@@ -2041,28 +2041,28 @@
   }
   function duelPay(bet, r) { if (!bet || !bet.amt) return 0; if (r.win === 'T') return bet.side === 'T' ? bet.amt * 8 : 0; if (bet.side === 'T') return -bet.amt; if (bet.side === r.win) return bet.side === 'B' ? Math.floor(bet.amt * 0.95) : bet.amt; return -bet.amt; }
   function renderDuel() {
-    var D = duelData(), cur = ui.cur, dr = D ? !!D.dream : du.lv === 1, NM = dr ? '伊瑟' : '莉亞', h = head('⚔️ 百家樂對賭（' + (dr ? '夢艷' : '傳奇') + '）', '對手：' + (dr ? '夢艷賭客 伊瑟' : '傳奇賭客 莉亞'), true) + '<div class="gh-body">';
+    var D = duelData(), cur = ui.cur, dr = D ? !!D.dream : du.lv === 1, NM = dr ? '\u4f0a\u745f' : '\u8389\u4e9e', h = head('\u2694\ufe0f \u767e\u5bb6\u6a02\u5c0d\u8ced\uff08' + (dr ? '\u5922\u8277' : '\u50b3\u5947') + '\uff09', '\u5c0d\u624b\uff1a' + (dr ? '\u5922\u8277\u8ced\u5ba2 \u4f0a\u745f' : '\u50b3\u5947\u8ced\u5ba2 \u8389\u4e9e'), true) + '<div class="gh-body">';
     if (!D) {
       h += curBar('duel');
       var st = du.stake[cur] || CHIPS[cur][1] || CHIPS[cur][0];
-      h += '<div class="bc-chips" role="group" aria-label="對手"><button type="button" data-gh="du:lv:0"' + (du.lv === 1 ? '' : ' class="on"') + '>傳奇 莉亞</button><button type="button" data-gh="du:lv:1"' + (du.lv === 1 ? ' class="on"' : '') + '>夢艷 伊瑟</button></div>';
-      h += '<div class="gh-msg">' + esc(ui.msg || '你和' + NM + '各拿 ' + fmt(DU_PTS) + ' 分，同一副牌打 ' + DU_N + ' 局。每局各自押莊、閒或和（50～500 分）；20 局後分數高的贏：拿回注金 ×' + (dr ? DU_PAY_DREAM : DU_PAY) + '，平手退回注金。' + (dr ? '伊瑟比莉亞難纏得多。' : '')) + '</div>';
-      h += '<div class="bc-chips" role="group" aria-label="注金">' + CHIPS[cur].map(function (c) { return '<button type="button" data-gh="du:stake:' + c + '"' + (c === st ? ' class="on"' : '') + '>' + fmtS(c) + '</button>'; }).join('') + '</div>';
-      h += '<div class="gh-btns"><button type="button" class="go" data-gh="du:start">付 ' + esc(amtTxt(cur, st)) + ' 開始對賭</button></div>';
+      h += '<div class="bc-chips" role="group" aria-label="\u5c0d\u624b"><button type="button" data-gh="du:lv:0"' + (du.lv === 1 ? '' : ' class="on"') + '>\u50b3\u5947 \u8389\u4e9e</button><button type="button" data-gh="du:lv:1"' + (du.lv === 1 ? ' class="on"' : '') + '>\u5922\u8277 \u4f0a\u745f</button></div>';
+      h += '<div class="gh-msg">' + esc(ui.msg || '\u4f60\u548c' + NM + '\u5404\u62ff ' + fmt(DU_PTS) + ' \u5206\uff0c\u540c\u4e00\u526f\u724c\u6253 ' + DU_N + ' \u5c40\u3002\u6bcf\u5c40\u5404\u81ea\u62bc\u838a\u3001\u9592\u6216\u548c\uff0850\uff5e500 \u5206\uff09\uff1b20 \u5c40\u5f8c\u5206\u6578\u9ad8\u7684\u8d0f\uff1a\u62ff\u56de\u6ce8\u91d1 ×' + (dr ? DU_PAY_DREAM : DU_PAY) + '\uff0c\u5e73\u624b\u9000\u56de\u6ce8\u91d1\u3002' + (dr ? '\u4f0a\u745f\u6bd4\u8389\u4e9e\u96e3\u7e8f\u5f97\u591a\u3002' : '')) + '</div>';
+      h += '<div class="bc-chips" role="group" aria-label="\u6ce8\u91d1">' + CHIPS[cur].map(function (c) { return '<button type="button" data-gh="du:stake:' + c + '"' + (c === st ? ' class="on"' : '') + '>' + fmtS(c) + '</button>'; }).join('') + '</div>';
+      h += '<div class="gh-btns"><button type="button" class="go" data-gh="du:start">\u4ed8 ' + esc(amtTxt(cur, st)) + ' \u958b\u59cb\u5c0d\u8ced</button></div>';
       return h + '</div>';
     }
     var last = D.log[D.log.length - 1];
-    h += '<div style="display:flex;gap:8px;justify-content:space-around;font-weight:800;margin:4px 0"><div style="color:#93c5fd">你 ' + fmt(D.me) + ' 分</div><div style="color:#fde68a">第 ' + Math.min(DU_N, D.r + 1) + '／' + DU_N + ' 局</div><div style="color:#fca5a5">' + NM + ' ' + fmt(D.ai) + ' 分</div></div>';
-    if (last) h += '<div class="gh-sm" style="text-align:center">上一局：閒 ' + last.pv + '・莊 ' + last.bv + '（' + ({ P: '閒贏', B: '莊贏', T: '和局' })[last.w] + '）　你押' + ({ P: '閒', B: '莊', T: '和' })[last.ms] + ' ' + last.ma + ' → ' + (last.md >= 0 ? '+' : '') + last.md + '　' + NM + '押' + ({ P: '閒', B: '莊', T: '和' })[last.as] + ' ' + last.aa + ' → ' + (last.ad >= 0 ? '+' : '') + last.ad + '</div>';
+    h += '<div style="display:flex;gap:8px;justify-content:space-around;font-weight:800;margin:4px 0"><div style="color:#93c5fd">\u4f60 ' + fmt(D.me) + ' \u5206</div><div style="color:#fde68a">\u7b2c ' + Math.min(DU_N, D.r + 1) + '\uff0f' + DU_N + ' \u5c40</div><div style="color:#fca5a5">' + NM + ' ' + fmt(D.ai) + ' \u5206</div></div>';
+    if (last) h += '<div class="gh-sm" style="text-align:center">\u4e0a\u4e00\u5c40\uff1a\u9592 ' + last.pv + '\u30fb\u838a ' + last.bv + '\uff08' + ({ P: '\u9592\u8d0f', B: '\u838a\u8d0f', T: '\u548c\u5c40' })[last.w] + '\uff09\u3000\u4f60\u62bc' + ({ P: '\u9592', B: '\u838a', T: '\u548c' })[last.ms] + ' ' + last.ma + ' \u2192 ' + (last.md >= 0 ? '+' : '') + last.md + '\u3000' + NM + '\u62bc' + ({ P: '\u9592', B: '\u838a', T: '\u548c' })[last.as] + ' ' + last.aa + ' \u2192 ' + (last.ad >= 0 ? '+' : '') + last.ad + '</div>';
     if (D.r >= DU_N) {
-      h += '<div class="gh-msg">' + esc(ui.msg || '') + '</div><div class="gh-btns"><button type="button" class="go" data-gh="du:end">結算</button></div>';
+      h += '<div class="gh-msg">' + esc(ui.msg || '') + '</div><div class="gh-btns"><button type="button" class="go" data-gh="du:end">\u7d50\u7b97</button></div>';
       return h + '</div>';
     }
-    h += '<div class="gh-msg">' + esc(ui.msg || '選好押哪邊和分數，按「開牌」。' + NM + '會同時下注，看不到你這一局押什麼。') + '</div>';
-    h += '<div class="bc-chips" role="group" aria-label="押哪邊">' + [['P', '閒 1:1'], ['B', '莊 0.95:1'], ['T', '和 8:1']].map(function (x) { return '<button type="button" data-gh="du:side:' + x[0] + '"' + (du.side === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
-    h += '<div class="bc-chips" role="group" aria-label="分數">' + DU_AMT.map(function (a) { return '<button type="button" data-gh="du:amt:' + a + '"' + (du.amt === a ? ' class="on"' : '') + (a > D.me ? ' disabled' : '') + '>' + a + ' 分</button>'; }).join('') + '</div>';
-    h += '<div class="gh-btns"><button type="button" class="go" data-gh="du:deal"' + (D.me <= 0 ? ' disabled' : '') + '>開牌</button></div>';
-    h += '<div class="gh-sm">注金：' + esc(amtTxt(D.cur, D.stake)) + '　贏了拿回 ' + esc(amtTxt(D.cur, Math.floor(D.stake * duPay(D)))) + '</div>';
+    h += '<div class="gh-msg">' + esc(ui.msg || '\u9078\u597d\u62bc\u54ea\u908a\u548c\u5206\u6578\uff0c\u6309\u300c\u958b\u724c\u300d\u3002' + NM + '\u6703\u540c\u6642\u4e0b\u6ce8\uff0c\u770b\u4e0d\u5230\u4f60\u9019\u4e00\u5c40\u62bc\u4ec0\u9ebc\u3002') + '</div>';
+    h += '<div class="bc-chips" role="group" aria-label="\u62bc\u54ea\u908a">' + [['P', '\u9592 1:1'], ['B', '\u838a 0.95:1'], ['T', '\u548c 8:1']].map(function (x) { return '<button type="button" data-gh="du:side:' + x[0] + '"' + (du.side === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
+    h += '<div class="bc-chips" role="group" aria-label="\u5206\u6578">' + DU_AMT.map(function (a) { return '<button type="button" data-gh="du:amt:' + a + '"' + (du.amt === a ? ' class="on"' : '') + (a > D.me ? ' disabled' : '') + '>' + a + ' \u5206</button>'; }).join('') + '</div>';
+    h += '<div class="gh-btns"><button type="button" class="go" data-gh="du:deal"' + (D.me <= 0 ? ' disabled' : '') + '>\u958b\u724c</button></div>';
+    h += '<div class="gh-sm">\u6ce8\u91d1\uff1a' + esc(amtTxt(D.cur, D.stake)) + '\u3000\u8d0f\u4e86\u62ff\u56de ' + esc(amtTxt(D.cur, Math.floor(D.stake * duPay(D)))) + '</div>';
     return h + '</div>';
   }
   function duelClick(p) {
@@ -2076,15 +2076,15 @@
       if (D) return render();
       var st = du.stake[cur] || CHIPS[cur][1] || CHIPS[cur][0];
       if (CHIPS[cur].indexOf(st) < 0) st = CHIPS[cur][1] || CHIPS[cur][0];   
-      if (balance(cur) < st) { ui.msg = CURS[cur] + '不夠。'; return render(); }
-      if (!debit(cur, st)) { ui.msg = '扣款失敗。'; return render(); }
+      if (balance(cur) < st) { ui.msg = CURS[cur] + '\u4e0d\u5920\u3002'; return render(); }
+      if (!debit(cur, st)) { ui.msg = '\u6263\u6b3e\u5931\u6557\u3002'; return render(); }
       hallData().duel = { gid: (cur !== 'gold' && W.__afkGam) ? W.__afkGam.id() : undefined, cur: cur, stake: st, me: DU_PTS, ai: DU_PTS, r: 0, shoe: newShoe(rng), log: [], dream: du.lv === 1 ? 1 : undefined, hist: [], aiHist: [] };
       statAdd('bacduel', cur, st, 0, 0, false); ui.msg = ''; safeSave(); return render();
     }
     if (!D) return render();
     if (p[1] === 'deal') {
       if (D.r >= DU_N) return render();
-      var my = { side: du.side, amt: Math.min(du.amt, D.me) }; if (my.amt <= 0) { ui.msg = '你已經沒有分數了，按結算。'; D.r = DU_N; return render(); }
+      var my = { side: du.side, amt: Math.min(du.amt, D.me) }; if (my.amt <= 0) { ui.msg = '\u4f60\u5df2\u7d93\u6c92\u6709\u5206\u6578\u4e86\uff0c\u6309\u7d50\u7b97\u3002'; D.r = DU_N; return render(); }
       var ai = (D.dream ? dreamBet : aiBet)(D, D.lastMy || { side: 'B', amt: 100 }); ai.amt = Math.min(ai.amt, D.ai);
       if (D.dream) { (D.hist = D.hist || []).push({ side: my.side, amt: my.amt }); (D.aiHist = D.aiHist || []).push({ side: ai.side, amt: ai.amt }); }   
       D.lastMy = my;
@@ -2093,18 +2093,18 @@
       D.me = Math.max(0, D.me + md); D.ai = Math.max(0, D.ai + ad); D.r++;
       D.log.push({ w: r.win, pv: r.pv, bv: r.bv, ms: my.side, ma: my.amt, md: md, as: ai.side, aa: ai.amt, ad: ad }); if (D.log.length > DU_N) D.log.shift();
       if (D.me <= 0 || D.ai <= 0) D.r = DU_N;
-      ui.msg = D.r >= DU_N ? '20 局打完了，按結算。' : ''; safeSave(); return render();
+      ui.msg = D.r >= DU_N ? '20 \u5c40\u6253\u5b8c\u4e86\uff0c\u6309\u7d50\u7b97\u3002' : ''; safeSave(); return render();
     }
     if (p[1] === 'end') {
       if (D.r < DU_N) return render();
       var win = D.me > D.ai, tie = D.me === D.ai, back = win ? Math.floor(D.stake * duPay(D)) : tie ? D.stake : 0;
       delete hallData().duel;
       if (D.gid && W.__afkGam) W.__afkGam.done(D.gid);
-      if (back > 0 && !credit(D.cur, back)) console.warn('[AFK-gamehall] 對賭入帳失敗');
+      if (back > 0 && !credit(D.cur, back)) console.warn('[AFK-gamehall] \u5c0d\u8ced\u5165\u5e33\u5931\u6557');
       try { if (D.cur === 'dia' && (back - D.stake) > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin('bacduel', back - D.stake); } catch (e) {}    
       statAdd('bacduel', D.cur, 0, back, back / D.stake, true);
       if (win) { var hd = hallData(), dk = D.dream ? 'duelDream' : 'duel', add = {}; add[dk] = ((hd.legend && hd.legend[dk]) || 0) + 1; hd.legend = Object.assign({}, hd.legend, add); }
-      ui.msg = '你 ' + fmt(D.me) + ' 分、' + duName(D) + ' ' + fmt(D.ai) + ' 分：' + (win ? '你贏了！拿回 ' + amtTxt(D.cur, back) + '。' : tie ? '平手，注金退回。' : duName(D) + '贏了。');
+      ui.msg = '\u4f60 ' + fmt(D.me) + ' \u5206\u3001' + duName(D) + ' ' + fmt(D.ai) + ' \u5206\uff1a' + (win ? '\u4f60\u8d0f\u4e86\uff01\u62ff\u56de ' + amtTxt(D.cur, back) + '\u3002' : tie ? '\u5e73\u624b\uff0c\u6ce8\u91d1\u9000\u56de\u3002' : duName(D) + '\u8d0f\u4e86\u3002');
       safeSave(); return render();
     }
     return render();
@@ -2123,45 +2123,45 @@
   }
   var idleGrid = null;
   function renderSlot() {
-    var bet = slBet(ui.cur), h = head('🔺 ' + SLOT_NAME, '6×5・8 個以上中獎', true) + '<div class="gh-body">';
+    var bet = slBet(ui.cur), h = head('\ud83d\udd3a ' + SLOT_NAME, '6×5\u30fb8 \u500b\u4ee5\u4e0a\u4e2d\u734e', true) + '<div class="gh-body">';
     h += curBar('slot');
     var sh = sl.show;
     if (!idleGrid) { idleGrid = slotSpin(rng, false).steps[0].grid; }
     var grid = sh ? sh.grid : idleGrid;
-    h += '<div class="sl-top"><span id="sl-info">' + esc(sl.fsInfo || '') + '</span><span id="sl-win">' + (sh && sh.win ? '贏 ' + fmt(sh.win) : '') + '</span></div>';
+    h += '<div class="sl-top"><span id="sl-info">' + esc(sl.fsInfo || '') + '</span><span id="sl-win">' + (sh && sh.win ? '\u8d0f ' + fmt(sh.win) : '') + '</span></div>';
     h += '<div class="sl-grid" id="sl-grid">' + gridHtml(grid, sh && sh.hit, sh && sh.drop) + (sl.ov ? '<div class="sl-ov' + (sl.ovBig ? ' big' : '') + '">' + sl.ov + '</div>' : '') + '</div>';
-    h += '<div class="gh-msg" id="gh-msg">' + esc(ui.msg || '同一種圖示全盤 8 個以上就中獎；中獎的會消掉，上面的掉下來繼續連鎖。') + '</div>';
-    h += '<div class="sl-bet"><button type="button" data-gh="bet-"' + (ui.busy || ui.auto ? ' disabled' : '') + ' aria-label="降低注額">－</button><div class="amt">每轉 ' + esc(amtTxt(ui.cur, bet)) + '</div><button type="button" data-gh="bet+"' + (ui.busy || ui.auto ? ' disabled' : '') + ' aria-label="提高注額">＋</button></div>';
-    h += '<div class="gh-sm" style="margin-top:4px;text-align:center">你有' + esc(amtTxt(ui.cur, shownBal(ui.cur))) + '</div>';
-    if (ui.auto) h += '<div class="gh-btns"><button type="button" class="stop" data-gh="stop">停止自動（剩 ' + ui.autoLeft + ' 轉）</button></div>';
-    else h += '<div class="gh-btns"><button type="button" class="go" data-gh="spin"' + (ui.busy ? ' disabled' : '') + ' style="font-size:16px">轉！</button></div>'
-      + '<div class="gh-btns"><button type="button" data-gh="sauto:10"' + (ui.busy ? ' disabled' : '') + '>自動 10</button><button type="button" data-gh="sauto:25"' + (ui.busy ? ' disabled' : '') + '>25</button><button type="button" data-gh="sauto:50"' + (ui.busy ? ' disabled' : '') + '>50</button><button type="button" data-gh="sauto:100"' + (ui.busy ? ' disabled' : '') + '>100</button></div>';
-    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> 快轉（跳過消除動畫）</label></div>';
+    h += '<div class="gh-msg" id="gh-msg">' + esc(ui.msg || '\u540c\u4e00\u7a2e\u5716\u793a\u5168\u76e4 8 \u500b\u4ee5\u4e0a\u5c31\u4e2d\u734e\uff1b\u4e2d\u734e\u7684\u6703\u6d88\u6389\uff0c\u4e0a\u9762\u7684\u6389\u4e0b\u4f86\u7e7c\u7e8c\u9023\u9396\u3002') + '</div>';
+    h += '<div class="sl-bet"><button type="button" data-gh="bet-"' + (ui.busy || ui.auto ? ' disabled' : '') + ' aria-label="\u964d\u4f4e\u6ce8\u984d">\uff0d</button><div class="amt">\u6bcf\u8f49 ' + esc(amtTxt(ui.cur, bet)) + '</div><button type="button" data-gh="bet+"' + (ui.busy || ui.auto ? ' disabled' : '') + ' aria-label="\u63d0\u9ad8\u6ce8\u984d">\uff0b</button></div>';
+    h += '<div class="gh-sm" style="margin-top:4px;text-align:center">\u4f60\u6709' + esc(amtTxt(ui.cur, shownBal(ui.cur))) + '</div>';
+    if (ui.auto) h += '<div class="gh-btns"><button type="button" class="stop" data-gh="stop">\u505c\u6b62\u81ea\u52d5\uff08\u5269 ' + ui.autoLeft + ' \u8f49\uff09</button></div>';
+    else h += '<div class="gh-btns"><button type="button" class="go" data-gh="spin"' + (ui.busy ? ' disabled' : '') + ' style="font-size:16px">\u8f49\uff01</button></div>'
+      + '<div class="gh-btns"><button type="button" data-gh="sauto:10"' + (ui.busy ? ' disabled' : '') + '>\u81ea\u52d5 10</button><button type="button" data-gh="sauto:25"' + (ui.busy ? ' disabled' : '') + '>25</button><button type="button" data-gh="sauto:50"' + (ui.busy ? ' disabled' : '') + '>50</button><button type="button" data-gh="sauto:100"' + (ui.busy ? ' disabled' : '') + '>100</button></div>';
+    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> \u5feb\u8f49\uff08\u8df3\u904e\u6d88\u9664\u52d5\u756b\uff09</label></div>';
     
     var I = art();
-    h += '<details style="margin-top:6px"><summary class="gh-sm" style="cursor:pointer">賠率表（× 每轉注額）</summary><table class="sl-pay"><tr><th>圖示</th><th>8～9</th><th>10～11</th><th>12+</th></tr>'
+    h += '<details style="margin-top:6px"><summary class="gh-sm" style="cursor:pointer">\u8ce0\u7387\u8868\uff08× \u6bcf\u8f49\u6ce8\u984d\uff09</summary><table class="sl-pay"><tr><th>\u5716\u793a</th><th>8\uff5e9</th><th>10\uff5e11</th><th>12+</th></tr>'
       + SYMS.map(function (s) { return '<tr><td style="text-align:left"><img alt="" src="' + I[s.k] + '"> ' + s.n + '</td><td>' + s.pay[0] / 100 + '</td><td>' + s.pay[1] / 100 + '</td><td>' + s.pay[2] / 100 + '</td></tr>'; }).join('')
-      + '<tr><td style="text-align:left"><img alt="" src="' + I.S + '"> 金字塔</td><td colspan="3">4／5／6 個＝3／5／100 倍，並進入免費遊戲 15 轉</td></tr>'
-      + '<tr><td style="text-align:left"><img alt="" src="' + I.M + '"> 太陽圓盤</td><td colspan="3">帶 ×2～×500；這一轉有中獎時，全部倍數相加再乘上獎金</td></tr></table>'
-      + '<div class="gh-sm" style="margin-top:4px;line-height:1.5">免費遊戲：3 個以上金字塔再 +5 轉；有中獎時太陽倍數會加進「總倍數」一直累積。每次下注（含整段免費遊戲）最多贏 ' + fmt(SLOT_CAP) + ' 倍注額。</div></details>';
+      + '<tr><td style="text-align:left"><img alt="" src="' + I.S + '"> \u91d1\u5b57\u5854</td><td colspan="3">4\uff0f5\uff0f6 \u500b\uff1d3\uff0f5\uff0f100 \u500d\uff0c\u4e26\u9032\u5165\u514d\u8cbb\u904a\u6232 15 \u8f49</td></tr>'
+      + '<tr><td style="text-align:left"><img alt="" src="' + I.M + '"> \u592a\u967d\u5713\u76e4</td><td colspan="3">\u5e36 ×2\uff5e×500\uff1b\u9019\u4e00\u8f49\u6709\u4e2d\u734e\u6642\uff0c\u5168\u90e8\u500d\u6578\u76f8\u52a0\u518d\u4e58\u4e0a\u734e\u91d1</td></tr></table>'
+      + '<div class="gh-sm" style="margin-top:4px;line-height:1.5">\u514d\u8cbb\u904a\u6232\uff1a3 \u500b\u4ee5\u4e0a\u91d1\u5b57\u5854\u518d +5 \u8f49\uff1b\u6709\u4e2d\u734e\u6642\u592a\u967d\u500d\u6578\u6703\u52a0\u9032\u300c\u7e3d\u500d\u6578\u300d\u4e00\u76f4\u7d2f\u7a4d\u3002\u6bcf\u6b21\u4e0b\u6ce8\uff08\u542b\u6574\u6bb5\u514d\u8cbb\u904a\u6232\uff09\u6700\u591a\u8d0f ' + fmt(SLOT_CAP) + ' \u500d\u6ce8\u984d\u3002</div></details>';
     return h + '</div>';
   }
   function finishShow() { if (sl.tell) { try { sl.tell(); } catch (e) {} sl.tell = null; } if (sl.res && sl.show) { sl.show = { grid: lastGrid(sl.res), win: sl.res.got }; } sl.ov = ''; sl.fsInfo = ''; ui.busy = false; }
   function lastGrid(res) { var s = res.fs && res.fs.length ? res.fs[res.fs.length - 1].spin : res.base; return s.steps[s.steps.length - 1].grid; }
-  function tierOf(x) { return x >= 500 ? '傳說大獎' : x >= 100 ? '超級大獎' : x >= 20 ? '大獎' : ''; }
+  function tierOf(x) { return x >= 500 ? '\u50b3\u8aaa\u5927\u734e' : x >= 100 ? '\u8d85\u7d1a\u5927\u734e' : x >= 20 ? '\u5927\u734e' : ''; }
   function announce(x, got, cur) {
     if (x < 500) return;
     try {
-      var p = P(), nm = esc((p && p.name) || '冒險者');
-      if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">🔺【遊戲廳】<b style="color:#fde047">' + nm + '</b> 在' + SLOT_NAME + '拉到<b style="color:#f59e0b">傳說大獎</b>：' + fmt(Math.floor(x)) + ' 倍，贏得 ' + esc(amtTxt(cur, got)) + '！</span>');
+      var p = P(), nm = esc((p && p.name) || '\u5192\u96aa\u8005');
+      if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">\ud83d\udd3a\u3010\u904a\u6232\u5ef3\u3011<b style="color:#fde047">' + nm + '</b> \u5728' + SLOT_NAME + '\u62c9\u5230<b style="color:#f59e0b">\u50b3\u8aaa\u5927\u734e</b>\uff1a' + fmt(Math.floor(x)) + ' \u500d\uff0c\u8d0f\u5f97 ' + esc(amtTxt(cur, got)) + '\uff01</span>');
     } catch (e) {}
   }
   function slotRound() {
     if (ui.busy) return false;
     var cur = ui.cur, bet = slBet(cur), lim = LIM.slot[cur];
-    if (bet < lim[0] || bet > lim[1]) { ui.msg = '注額超出範圍。'; render(); return false; }
-    if (balance(cur) < bet) { ui.msg = CURS[cur] + '不夠（每轉要 ' + fmt(bet) + '）。'; stopAuto(); render(); return false; }
-    if (!debit(cur, bet)) { ui.msg = '扣款失敗，這一轉沒有開。'; stopAuto(); render(); return false; }
+    if (bet < lim[0] || bet > lim[1]) { ui.msg = '\u6ce8\u984d\u8d85\u51fa\u7bc4\u570d\u3002'; render(); return false; }
+    if (balance(cur) < bet) { ui.msg = CURS[cur] + '\u4e0d\u5920\uff08\u6bcf\u8f49\u8981 ' + fmt(bet) + '\uff09\u3002'; stopAuto(); render(); return false; }
+    if (!debit(cur, bet)) { ui.msg = '\u6263\u6b3e\u5931\u6557\uff0c\u9019\u4e00\u8f49\u6c92\u6709\u958b\u3002'; stopAuto(); render(); return false; }
     ui.hold = { cur: cur, v: balance(cur) };
     var res = (TESTQ.length ? TESTQ.shift() : null) || slotPlay(rng), x = res.total / 100;
     var got = settle('slot', cur, bet, res.total * bet, x);
@@ -2170,17 +2170,17 @@
     sl.tell = tell;
     var endMsg = function () {
       var t = tierOf(x);
-      ui.msg = got > 0 ? (t ? '🎉 ' + t + '！' : '') + '贏得 ' + amtTxt(cur, got) + '（' + (Math.round(x * 100) / 100) + ' 倍）' + (res.capped ? '・已達 ' + fmt(SLOT_CAP) + ' 倍上限' : '') : '沒有中獎。';
+      ui.msg = got > 0 ? (t ? '\ud83c\udf89 ' + t + '\uff01' : '') + '\u8d0f\u5f97 ' + amtTxt(cur, got) + '\uff08' + (Math.round(x * 100) / 100) + ' \u500d\uff09' + (res.capped ? '\u30fb\u5df2\u9054 ' + fmt(SLOT_CAP) + ' \u500d\u4e0a\u9650' : '') : '\u6c92\u6709\u4e2d\u734e\u3002';
     };
     var fin = function () {
-      tell(); ui.busy = false; sl.fsInfo = res.fs ? '免費遊戲結束・共 ' + res.fs.length + ' 轉' : ''; endMsg();
+      tell(); ui.busy = false; sl.fsInfo = res.fs ? '\u514d\u8cbb\u904a\u6232\u7d50\u675f\u30fb\u5171 ' + res.fs.length + ' \u8f49' : ''; endMsg();
       var t = tierOf(x); sl.ov = t ? '<b>' + t + '</b><span>' + esc(amtTxt(cur, got)) + '</span>' : ''; sl.ovBig = !!t;
       sl.show = { grid: lastGrid(res), win: got };
       render();
       if (t) later(function () { sl.ov = ''; render(); }, ui.quick ? 900 : 1800);
       if (ui.auto) {
-        if (x >= 100) { ui.msg += '（贏到 100 倍以上，自動停下）'; stopAuto(); return render(); }
-        if (res.fs) { ui.msg += '（進了免費遊戲，自動停下）'; stopAuto(); return render(); }
+        if (x >= 100) { ui.msg += '\uff08\u8d0f\u5230 100 \u500d\u4ee5\u4e0a\uff0c\u81ea\u52d5\u505c\u4e0b\uff09'; stopAuto(); return render(); }
+        if (res.fs) { ui.msg += '\uff08\u9032\u4e86\u514d\u8cbb\u904a\u6232\uff0c\u81ea\u52d5\u505c\u4e0b\uff09'; stopAuto(); return render(); }
         if (--ui.autoLeft <= 0) { stopAuto(); return render(); }
         later(function () { if (ui.auto) slotRound(); }, t ? 1900 : (ui.quick ? 250 : 600));
       }
@@ -2197,12 +2197,12 @@
     };
     var acc = function (sp, upto, hitNow) { var s = 0; for (var i = 0; i <= upto && i < sp.steps.length; i++) if (i < upto || hitNow) sp.steps[i].wins.forEach(function (w) { s += w.pay100; }); return s; };
     addSpin(res.base, '', function (i, hn) { return Math.floor(acc(res.base, i, hn) * bet / 100); });
-    if (res.base.mults.length && res.base.pay100 > 0) seq.push({ grid: lastGrid({ base: res.base }), info: '太陽倍數 ×' + res.base.mults.reduce(function (a, b) { return a + b; }, 0), win: Math.floor(res.baseWin * bet / 100), wait: 800 });
+    if (res.base.mults.length && res.base.pay100 > 0) seq.push({ grid: lastGrid({ base: res.base }), info: '\u592a\u967d\u500d\u6578 ×' + res.base.mults.reduce(function (a, b) { return a + b; }, 0), win: Math.floor(res.baseWin * bet / 100), wait: 800 });
     if (res.fs) {
-      seq.push({ grid: lastGrid({ base: res.base }), info: '🔺 ' + res.base.scat + ' 個金字塔！', ov: '<b>免費遊戲</b><span>15 轉</span>', win: Math.floor((res.baseWin + res.scatWin) * bet / 100), wait: 1500 });
+      seq.push({ grid: lastGrid({ base: res.base }), info: '\ud83d\udd3a ' + res.base.scat + ' \u500b\u91d1\u5b57\u5854\uff01', ov: '<b>\u514d\u8cbb\u904a\u6232</b><span>15 \u8f49</span>', win: Math.floor((res.baseWin + res.scatWin) * bet / 100), wait: 1500 });
       var run = res.baseWin + res.scatWin;
       res.fs.forEach(function (f, k) {
-        var info = '免費遊戲 第 ' + (k + 1) + ' 轉・剩 ' + f.left + '・總倍數 ×' + (f.totMult || 0) + (f.add ? '・＋5 轉！' : '');
+        var info = '\u514d\u8cbb\u904a\u6232 \u7b2c ' + (k + 1) + ' \u8f49\u30fb\u5269 ' + f.left + '\u30fb\u7e3d\u500d\u6578 ×' + (f.totMult || 0) + (f.add ? '\u30fb\uff0b5 \u8f49\uff01' : '');
         var base = run;
         addSpin(f.spin, info, function (i, hn) { return Math.floor((base + acc(f.spin, i, hn)) * bet / 100); });
         run += f.pay;
@@ -2258,46 +2258,46 @@
   var sgIdle = null;
   function renderSg() {
     try { var gw = el('afk-gh-win'); if (gw) gw.classList.toggle('fs', !!sg.inFs); } catch (e) {}
-    var cur = ui.cur, bet = sgBet(cur), h = head('⚡ ' + SG.NAME, '6×5・8 個以上中獎・倍數球最高 ×10,000', true) + '<div class="gh-body">';
+    var cur = ui.cur, bet = sgBet(cur), h = head('\u26a1 ' + SG.NAME, '6×5\u30fb8 \u500b\u4ee5\u4e0a\u4e2d\u734e\u30fb\u500d\u6578\u7403\u6700\u9ad8 ×10,000', true) + '<div class="gh-body">';
     h += curBar('sg');
     var sh = sg.show;
     if (!sgIdle) sgIdle = SG.spin(rng, 'b', 0).steps[0].grid;
     var grid = sh ? sh.grid : sgIdle;
-    h += '<div class="sg-god"><div class="fig ' + esc(sg.god) + '" aria-hidden="true"></div><div class="say">' + esc(sg.say || '沙暴之神靜靜看著祭壇。') + '</div></div>';
-    h += '<div class="sl-top"><span>' + esc(sg.fsInfo || '') + '</span><span>' + (sh && sh.win ? '贏 ' + fmt(sh.win) : '') + '</span></div>';
+    h += '<div class="sg-god"><div class="fig ' + esc(sg.god) + '" aria-hidden="true"></div><div class="say">' + esc(sg.say || '\u6c99\u66b4\u4e4b\u795e\u975c\u975c\u770b\u8457\u796d\u58c7\u3002') + '</div></div>';
+    h += '<div class="sl-top"><span>' + esc(sg.fsInfo || '') + '</span><span>' + (sh && sh.win ? '\u8d0f ' + fmt(sh.win) : '') + '</span></div>';
     h += '<div class="sl-grid">' + sgGrid(grid, sh && sh.hit, sh && sh.drop) + (sg.ov ? '<div class="sl-ov' + (sg.ovBig ? ' big' : '') + '">' + sg.ov + '</div>' : '') + '</div>';
-    h += '<div class="gh-msg">' + esc(ui.msg || '同一種圖示全盤 8 個以上就中獎；中獎的會消掉，上面的掉下來繼續連鎖。') + '</div>';
+    h += '<div class="gh-msg">' + esc(ui.msg || '\u540c\u4e00\u7a2e\u5716\u793a\u5168\u76e4 8 \u500b\u4ee5\u4e0a\u5c31\u4e2d\u734e\uff1b\u4e2d\u734e\u7684\u6703\u6d88\u6389\uff0c\u4e0a\u9762\u7684\u6389\u4e0b\u4f86\u7e7c\u7e8c\u9023\u9396\u3002') + '</div>';
     var lock = ui.busy || ui.auto;
-    h += '<div class="sl-bet"><button type="button" data-gh="sgbet-"' + (lock ? ' disabled' : '') + ' aria-label="降低注額">－</button><div class="amt">每轉 ' + esc(amtTxt(cur, bet)) + (sg.ante ? '<br><span class="gh-sm">加倍下注：實付 ' + fmt(sgCost(cur, bet)) + '</span>' : '') + '</div><button type="button" data-gh="sgbet+"' + (lock ? ' disabled' : '') + ' aria-label="提高注額">＋</button></div>';
-    h += '<div class="sg-opt"><label><input type="checkbox" data-gh="sgante"' + (sg.ante ? ' checked' : '') + (lock ? ' disabled' : '') + '> 加倍下注 +25%（免費遊戲機率 ×2）</label>'
+    h += '<div class="sl-bet"><button type="button" data-gh="sgbet-"' + (lock ? ' disabled' : '') + ' aria-label="\u964d\u4f4e\u6ce8\u984d">\uff0d</button><div class="amt">\u6bcf\u8f49 ' + esc(amtTxt(cur, bet)) + (sg.ante ? '<br><span class="gh-sm">\u52a0\u500d\u4e0b\u6ce8\uff1a\u5be6\u4ed8 ' + fmt(sgCost(cur, bet)) + '</span>' : '') + '</div><button type="button" data-gh="sgbet+"' + (lock ? ' disabled' : '') + ' aria-label="\u63d0\u9ad8\u6ce8\u984d">\uff0b</button></div>';
+    h += '<div class="sg-opt"><label><input type="checkbox" data-gh="sgante"' + (sg.ante ? ' checked' : '') + (lock ? ' disabled' : '') + '> \u52a0\u500d\u4e0b\u6ce8 +25%\uff08\u514d\u8cbb\u904a\u6232\u6a5f\u7387 ×2\uff09</label>'
       + '</div>';
-    h += '<div class="gh-sm" style="margin-top:4px;text-align:center">你有' + esc(amtTxt(cur, shownBal(cur))) + '</div>';
-    if (ui.auto) h += '<div class="gh-btns"><button type="button" class="stop" data-gh="stop">停止自動（剩 ' + ui.autoLeft + ' 轉）</button></div>';
-    else h += '<div class="gh-btns"><button type="button" class="go" data-gh="sgspin"' + (ui.busy ? ' disabled' : '') + ' style="font-size:16px">轉！</button></div>'
-      + '<div class="gh-btns">' + [10, 50, 100, 200, 500].map(function (n, i) { return '<button type="button" data-gh="sgauto:' + n + '"' + (ui.busy ? ' disabled' : '') + '>' + (i ? n : '自動 ' + n) + '</button>'; }).join('') + '</div>';
-    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> 快轉（連鎖演得快一點）</label></div>';
-    h += '<details style="margin-top:6px"><summary class="gh-sm" style="cursor:pointer">賠率表（× 每轉注額）</summary><table class="sl-pay sg-pay"><tr><th>圖示</th><th>8～9</th><th>10～11</th><th>12+</th></tr>'
+    h += '<div class="gh-sm" style="margin-top:4px;text-align:center">\u4f60\u6709' + esc(amtTxt(cur, shownBal(cur))) + '</div>';
+    if (ui.auto) h += '<div class="gh-btns"><button type="button" class="stop" data-gh="stop">\u505c\u6b62\u81ea\u52d5\uff08\u5269 ' + ui.autoLeft + ' \u8f49\uff09</button></div>';
+    else h += '<div class="gh-btns"><button type="button" class="go" data-gh="sgspin"' + (ui.busy ? ' disabled' : '') + ' style="font-size:16px">\u8f49\uff01</button></div>'
+      + '<div class="gh-btns">' + [10, 50, 100, 200, 500].map(function (n, i) { return '<button type="button" data-gh="sgauto:' + n + '"' + (ui.busy ? ' disabled' : '') + '>' + (i ? n : '\u81ea\u52d5 ' + n) + '</button>'; }).join('') + '</div>';
+    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> \u5feb\u8f49\uff08\u9023\u9396\u6f14\u5f97\u5feb\u4e00\u9ede\uff09</label></div>';
+    h += '<details style="margin-top:6px"><summary class="gh-sm" style="cursor:pointer">\u8ce0\u7387\u8868\uff08× \u6bcf\u8f49\u6ce8\u984d\uff09</summary><table class="sl-pay sg-pay"><tr><th>\u5716\u793a</th><th>8\uff5e9</th><th>10\uff5e11</th><th>12+</th></tr>'
       + SG.SYMS.map(function (s) { var px = function (v) { var x = v * (SG.K.ps || 1) / 100; return x >= 1 ? Math.round(x * 100) / 100 : +x.toPrecision(2); }; return '<tr><td style="text-align:left"><img alt="" src="' + sgSymImg(s.k) + '"> ' + s.n + '</td><td>' + px(s.pay[0]) + '</td><td>' + px(s.pay[1]) + '</td><td>' + px(s.pay[2]) + '</td></tr>'; }).join('')
-      + '<tr><td style="text-align:left"><img alt="" src="' + sgSymImg('S') + '"> 雷劈金字塔</td><td colspan="3">4／5／6 個＝3／5／100 倍，並進入免費遊戲 15 轉</td></tr>'
-      + '<tr><td style="text-align:left"><img alt="" src="' + sgSymImg('M') + '"> 倍數球</td><td colspan="3">×2～×10,000；這一轉有中獎時，全部倍數相加再乘上獎金</td></tr></table>'
-      + '<div class="gh-sm" style="margin-top:4px;line-height:1.6">免費遊戲：3 個以上金字塔再 +5 轉；倍數球出現得更多，有中獎時倍數加進「總倍數」一直累積到結束。<br>'
-      + '加倍下注：每轉多付 25%，進免費遊戲的機會約兩倍。<br>中獎時同一種圖示會連成線，消掉後上面的掉下來，一直連鎖到沒有新的中獎才結束這一轉。<br>連鎖倍數：這一轉第 3～4 次連線獎金 ×2、第 5～7 次 ×3、第 8 次起 ×5。<br>送免費轉：一轉連線 6 次以上送 2 轉、10 次以上送 5 轉（不扣注額；送的轉沒有金字塔獎與免費遊戲）。<br>'
-      + '每次下注（含整段免費遊戲）最多贏 ' + fmt(SG.CAP_X) + ' 倍注額。</div></details>';
+      + '<tr><td style="text-align:left"><img alt="" src="' + sgSymImg('S') + '"> \u96f7\u5288\u91d1\u5b57\u5854</td><td colspan="3">4\uff0f5\uff0f6 \u500b\uff1d3\uff0f5\uff0f100 \u500d\uff0c\u4e26\u9032\u5165\u514d\u8cbb\u904a\u6232 15 \u8f49</td></tr>'
+      + '<tr><td style="text-align:left"><img alt="" src="' + sgSymImg('M') + '"> \u500d\u6578\u7403</td><td colspan="3">×2\uff5e×10,000\uff1b\u9019\u4e00\u8f49\u6709\u4e2d\u734e\u6642\uff0c\u5168\u90e8\u500d\u6578\u76f8\u52a0\u518d\u4e58\u4e0a\u734e\u91d1</td></tr></table>'
+      + '<div class="gh-sm" style="margin-top:4px;line-height:1.6">\u514d\u8cbb\u904a\u6232\uff1a3 \u500b\u4ee5\u4e0a\u91d1\u5b57\u5854\u518d +5 \u8f49\uff1b\u500d\u6578\u7403\u51fa\u73fe\u5f97\u66f4\u591a\uff0c\u6709\u4e2d\u734e\u6642\u500d\u6578\u52a0\u9032\u300c\u7e3d\u500d\u6578\u300d\u4e00\u76f4\u7d2f\u7a4d\u5230\u7d50\u675f\u3002<br>'
+      + '\u52a0\u500d\u4e0b\u6ce8\uff1a\u6bcf\u8f49\u591a\u4ed8 25%\uff0c\u9032\u514d\u8cbb\u904a\u6232\u7684\u6a5f\u6703\u7d04\u5169\u500d\u3002<br>\u4e2d\u734e\u6642\u540c\u4e00\u7a2e\u5716\u793a\u6703\u9023\u6210\u7dda\uff0c\u6d88\u6389\u5f8c\u4e0a\u9762\u7684\u6389\u4e0b\u4f86\uff0c\u4e00\u76f4\u9023\u9396\u5230\u6c92\u6709\u65b0\u7684\u4e2d\u734e\u624d\u7d50\u675f\u9019\u4e00\u8f49\u3002<br>\u9023\u9396\u500d\u6578\uff1a\u9019\u4e00\u8f49\u7b2c 3\uff5e4 \u6b21\u9023\u7dda\u734e\u91d1 ×2\u3001\u7b2c 5\uff5e7 \u6b21 ×3\u3001\u7b2c 8 \u6b21\u8d77 ×5\u3002<br>\u9001\u514d\u8cbb\u8f49\uff1a\u4e00\u8f49\u9023\u7dda 6 \u6b21\u4ee5\u4e0a\u9001 2 \u8f49\u300110 \u6b21\u4ee5\u4e0a\u9001 5 \u8f49\uff08\u4e0d\u6263\u6ce8\u984d\uff1b\u9001\u7684\u8f49\u6c92\u6709\u91d1\u5b57\u5854\u734e\u8207\u514d\u8cbb\u904a\u6232\uff09\u3002<br>'
+      + '\u6bcf\u6b21\u4e0b\u6ce8\uff08\u542b\u6574\u6bb5\u514d\u8cbb\u904a\u6232\uff09\u6700\u591a\u8d0f ' + fmt(SG.CAP_X) + ' \u500d\u6ce8\u984d\u3002</div></details>';
     return h + '</div>';
   }
   function sgFinish() { sg.inFs = false; try { var gw = el('afk-gh-win'); if (gw) gw.classList.remove('fs'); } catch (e) {} if (sg.tell) { try { sg.tell(); } catch (e) {} sg.tell = null; } if (sg.res) sg.show = { grid: SG.lastGrid(sg.res), win: sg.res.got }; sg.ov = ''; sg.fsInfo = ''; sg.god = 'idle'; ui.busy = false; }
   function sgAnnounce(x, got, cur) {
     if (x < 500) return;
-    try { var p = P(), nm = esc((p && p.name) || '冒險者'); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">⚡【遊戲廳】<b style="color:#fde047">' + nm + '</b> 在' + SG.NAME + '拉到<b style="color:#f59e0b">傳說大獎</b>：' + fmt(Math.floor(x)) + ' 倍，贏得 ' + esc(amtTxt(cur, got)) + '！</span>'); } catch (e) {}
+    try { var p = P(), nm = esc((p && p.name) || '\u5192\u96aa\u8005'); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">\u26a1\u3010\u904a\u6232\u5ef3\u3011<b style="color:#fde047">' + nm + '</b> \u5728' + SG.NAME + '\u62c9\u5230<b style="color:#f59e0b">\u50b3\u8aaa\u5927\u734e</b>\uff1a' + fmt(Math.floor(x)) + ' \u500d\uff0c\u8d0f\u5f97 ' + esc(amtTxt(cur, got)) + '\uff01</span>'); } catch (e) {}
   }
   function sgRound(buy) {
     if (ui.busy || !SG) return false;
-    var cur = ui.cur, lim = LIM.sg[cur]; if (!lim) { ui.msg = '這台只收龍之鑽石、血龍鑽。'; render(); return false; }
-    if (buy && sg.ante) { ui.msg = '加倍下注開著時不能購買免費遊戲。'; render(); return false; }
+    var cur = ui.cur, lim = LIM.sg[cur]; if (!lim) { ui.msg = '\u9019\u53f0\u53ea\u6536\u9f8d\u4e4b\u947d\u77f3\u3001\u8840\u9f8d\u947d\u3002'; render(); return false; }
+    if (buy && sg.ante) { ui.msg = '\u52a0\u500d\u4e0b\u6ce8\u958b\u8457\u6642\u4e0d\u80fd\u8cfc\u8cb7\u514d\u8cbb\u904a\u6232\u3002'; render(); return false; }
     var bet = sgBet(cur), cost = sgCost(cur, bet, buy);
-    if (bet < lim[0] || bet > lim[1]) { ui.msg = '注額超出範圍。'; render(); return false; }
-    if (balance(cur) < cost) { ui.msg = CURS[cur] + '不夠（這一轉要 ' + fmt(cost) + '）。'; stopAuto(); render(); return false; }
-    if (!debit(cur, cost)) { ui.msg = '扣款失敗，這一轉沒有開。'; stopAuto(); render(); return false; }
+    if (bet < lim[0] || bet > lim[1]) { ui.msg = '\u6ce8\u984d\u8d85\u51fa\u7bc4\u570d\u3002'; render(); return false; }
+    if (balance(cur) < cost) { ui.msg = CURS[cur] + '\u4e0d\u5920\uff08\u9019\u4e00\u8f49\u8981 ' + fmt(cost) + '\uff09\u3002'; stopAuto(); render(); return false; }
+    if (!debit(cur, cost)) { ui.msg = '\u6263\u6b3e\u5931\u6557\uff0c\u9019\u4e00\u8f49\u6c92\u6709\u958b\u3002'; stopAuto(); render(); return false; }
     ui.hold = { cur: cur, v: balance(cur) };
     var res = (SG_TESTQ.length ? SG_TESTQ.shift() : null) || SG.play(rng, { ante: sg.ante, buy: !!buy }), x = res.total / 100;
     var got = settle('sg', cur, cost, res.total * bet, x);
@@ -2305,56 +2305,56 @@
     var told = false, tell = function () { if (!told) { told = true; sgAnnounce(x, got, cur); } };
     sg.tell = tell;
     var fin = function () {
-      tell(); ui.busy = false; sg.fsInfo = res.fs ? '免費遊戲結束・共 ' + res.fs.length + ' 轉' : '';
+      tell(); ui.busy = false; sg.fsInfo = res.fs ? '\u514d\u8cbb\u904a\u6232\u7d50\u675f\u30fb\u5171 ' + res.fs.length + ' \u8f49' : '';
       var t = tierOf(x / res.cost);   
-      ui.msg = got > 0 ? (t ? '🎉 ' + t + '！' : '') + '贏得 ' + amtTxt(cur, got) + '（' + (Math.round(x * 100) / 100) + ' 倍）' + (res.capped ? '・已達 ' + fmt(SG.CAP_X) + ' 倍上限' : '') : '沒有中獎。';
+      ui.msg = got > 0 ? (t ? '\ud83c\udf89 ' + t + '\uff01' : '') + '\u8d0f\u5f97 ' + amtTxt(cur, got) + '\uff08' + (Math.round(x * 100) / 100) + ' \u500d\uff09' + (res.capped ? '\u30fb\u5df2\u9054 ' + fmt(SG.CAP_X) + ' \u500d\u4e0a\u9650' : '') : '\u6c92\u6709\u4e2d\u734e\u3002';
       sg.ov = t ? '<b>' + t + '</b><span>' + esc(amtTxt(cur, got)) + '</span>' : ''; sg.ovBig = !!t;
-      sg.god = t ? 'win' : 'idle'; sg.say = t ? '沙暴之神高舉雙手，沙暴在祭壇後方捲起！' : (got > 0 ? '沙暴之神點了點頭。' : '');
+      sg.god = t ? 'win' : 'idle'; sg.say = t ? '\u6c99\u66b4\u4e4b\u795e\u9ad8\u8209\u96d9\u624b\uff0c\u6c99\u66b4\u5728\u796d\u58c7\u5f8c\u65b9\u6372\u8d77\uff01' : (got > 0 ? '\u6c99\u66b4\u4e4b\u795e\u9ede\u4e86\u9ede\u982d\u3002' : '');
       sg.show = { grid: SG.lastGrid(res), win: got };
       render();
       if (t) later(function () { sg.ov = ''; sg.god = 'idle'; render(); }, ui.quick ? 900 : 1800);
       if (ui.auto) {
-        if (x >= 100) { ui.msg += '（贏到 100 倍以上，自動停下）'; stopAuto(); return render(); }
-        if (res.fs) { ui.msg += '（進了免費遊戲，自動停下）'; stopAuto(); return render(); }
+        if (x >= 100) { ui.msg += '\uff08\u8d0f\u5230 100 \u500d\u4ee5\u4e0a\uff0c\u81ea\u52d5\u505c\u4e0b\uff09'; stopAuto(); return render(); }
+        if (res.fs) { ui.msg += '\uff08\u9032\u4e86\u514d\u8cbb\u904a\u6232\uff0c\u81ea\u52d5\u505c\u4e0b\uff09'; stopAuto(); return render(); }
         if (--ui.autoLeft <= 0) { stopAuto(); return render(); }
         later(function () { if (ui.auto) sgRound(false); }, t ? 1900 : (ui.quick ? 250 : 600));
       }
     };
     var anyWin = res.total > 0, qk = ui.quick ? 0.35 : 1;   
     if (ui.quick && !anyWin) { fin(); return true; }
-    ui.busy = true; ui.msg = ''; sg.ov = ''; sg.fsInfo = ''; sg.say = buy ? '你獻上供品，沙暴之神睜開了眼睛。' : '';
+    ui.busy = true; ui.msg = ''; sg.ov = ''; sg.fsInfo = ''; sg.say = buy ? '\u4f60\u737b\u4e0a\u4f9b\u54c1\uff0c\u6c99\u66b4\u4e4b\u795e\u775c\u958b\u4e86\u773c\u775b\u3002' : '';
     var seq = [], sumv = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
     var addSpin = function (sp, info, payTxt) {
       sp.steps.forEach(function (st, i) {
         seq.push({ grid: st.grid, drop: true, info: info, win: payTxt(i, false), wait: 380 });
-        if (st.wins.length) { var hs = {}; st.wins.forEach(function (w) { hs[w.sym] = 1; }); seq.push({ grid: st.grid, hit: hs, info: (info ? info + '・' : '') + st.chain + ' 連線' + (st.cx > 1 ? '・獎金 ×' + st.cx : ''), win: payTxt(i, true), wait: 520 }); }
+        if (st.wins.length) { var hs = {}; st.wins.forEach(function (w) { hs[w.sym] = 1; }); seq.push({ grid: st.grid, hit: hs, info: (info ? info + '\u30fb' : '') + st.chain + ' \u9023\u7dda' + (st.cx > 1 ? '\u30fb\u734e\u91d1 ×' + st.cx : ''), win: payTxt(i, true), wait: 520 }); }
       });
     };
     var acc = function (sp, upto, hitNow) { var s = 0; for (var i = 0; i <= upto && i < sp.steps.length; i++) if (i < upto || hitNow) sp.steps[i].wins.forEach(function (w) { s += w.pay100; }); return s; };
     var lastOf = function (sp) { return sp.steps[sp.steps.length - 1].grid; };
     addSpin(res.base, '', function (i, hn) { return Math.floor(acc(res.base, i, hn) * bet / 100); });
-    if (res.base.mults.length && res.base.pay100 > 0) seq.push({ grid: lastOf(res.base), info: '倍數球 ×' + fmt(sumv(res.base.mults)), win: Math.floor(res.baseWin * bet / 100), wait: 900, god: 'cast', say: '沙暴之神舉起權杖，雷光打進倍數球！' });
+    if (res.base.mults.length && res.base.pay100 > 0) seq.push({ grid: lastOf(res.base), info: '\u500d\u6578\u7403 ×' + fmt(sumv(res.base.mults)), win: Math.floor(res.baseWin * bet / 100), wait: 900, god: 'cast', say: '\u6c99\u66b4\u4e4b\u795e\u8209\u8d77\u6b0a\u6756\uff0c\u96f7\u5149\u6253\u9032\u500d\u6578\u7403\uff01' });
     
     var giftRun = res.baseWin;
     if (res.gift) {
-      seq.push({ grid: lastOf(res.base), info: res.base.nWin + ' 連線！送 ' + (res.base.nWin >= 10 ? 5 : 2) + ' 次免費轉', ov: '<b>' + res.base.nWin + ' 連線</b><span>送 ' + (res.base.nWin >= 10 ? 5 : 2) + ' 次免費轉</span>', win: Math.floor(giftRun * bet / 100), wait: 1100, god: 'win', say: '沙暴之神笑了：再來！' });
+      seq.push({ grid: lastOf(res.base), info: res.base.nWin + ' \u9023\u7dda\uff01\u9001 ' + (res.base.nWin >= 10 ? 5 : 2) + ' \u6b21\u514d\u8cbb\u8f49', ov: '<b>' + res.base.nWin + ' \u9023\u7dda</b><span>\u9001 ' + (res.base.nWin >= 10 ? 5 : 2) + ' \u6b21\u514d\u8cbb\u8f49</span>', win: Math.floor(giftRun * bet / 100), wait: 1100, god: 'win', say: '\u6c99\u66b4\u4e4b\u795e\u7b11\u4e86\uff1a\u518d\u4f86\uff01' });
       res.gift.forEach(function (gf, k) {
-        var info = '送的免費轉 第 ' + (k + 1) + '／' + res.gift.length + ' 轉' + (gf.more ? '・再送 ' + gf.more + ' 轉！' : ''), b0 = giftRun;
+        var info = '\u9001\u7684\u514d\u8cbb\u8f49 \u7b2c ' + (k + 1) + '\uff0f' + res.gift.length + ' \u8f49' + (gf.more ? '\u30fb\u518d\u9001 ' + gf.more + ' \u8f49\uff01' : ''), b0 = giftRun;
         addSpin(gf.spin, info, function (i2, hn) { return Math.floor((b0 + acc(gf.spin, i2, hn)) * bet / 100); });
         giftRun += gf.pay;
-        if (gf.pay > 0 && gf.spin.mults.length) seq.push({ grid: lastOf(gf.spin), info: info + '・倍數球 ×' + fmt(sumv(gf.spin.mults)), win: Math.floor(giftRun * bet / 100), wait: 700, god: 'cast' });
+        if (gf.pay > 0 && gf.spin.mults.length) seq.push({ grid: lastOf(gf.spin), info: info + '\u30fb\u500d\u6578\u7403 ×' + fmt(sumv(gf.spin.mults)), win: Math.floor(giftRun * bet / 100), wait: 700, god: 'cast' });
       });
     }
     if (res.fs) {
-      seq.push({ grid: lastOf(res.base), info: '⚡ ' + res.base.scat + ' 個金字塔！', ov: '<b>免費遊戲</b><span>15 轉</span>', win: Math.floor((res.baseWin + res.scatWin) * bet / 100), wait: 1500, god: 'win', say: '沙暴降臨！', fs: true });
+      seq.push({ grid: lastOf(res.base), info: '\u26a1 ' + res.base.scat + ' \u500b\u91d1\u5b57\u5854\uff01', ov: '<b>\u514d\u8cbb\u904a\u6232</b><span>15 \u8f49</span>', win: Math.floor((res.baseWin + res.scatWin) * bet / 100), wait: 1500, god: 'win', say: '\u6c99\u66b4\u964d\u81e8\uff01', fs: true });
       var fsFrom = seq.length;
       var run = giftRun + res.scatWin;
       res.fs.forEach(function (f, k) {
-        var info = '免費遊戲 第 ' + (k + 1) + ' 轉・剩 ' + f.left + '・總倍數 ×' + fmt(f.totMult || 0) + (f.add ? '・＋5 轉！' : '');
+        var info = '\u514d\u8cbb\u904a\u6232 \u7b2c ' + (k + 1) + ' \u8f49\u30fb\u5269 ' + f.left + '\u30fb\u7e3d\u500d\u6578 ×' + fmt(f.totMult || 0) + (f.add ? '\u30fb\uff0b5 \u8f49\uff01' : '');
         var base = run;
         addSpin(f.spin, info, function (i, hn) { return Math.floor((base + acc(f.spin, i, hn)) * bet / 100); });
         run += f.pay;
-        if (f.pay > 0 && f.spin.mults.length) seq.push({ grid: lastOf(f.spin), info: info, win: Math.floor(run * bet / 100), wait: 700, god: 'cast', say: '雷光落下：總倍數 ×' + fmt(f.totMult) });
+        if (f.pay > 0 && f.spin.mults.length) seq.push({ grid: lastOf(f.spin), info: info, win: Math.floor(run * bet / 100), wait: 700, god: 'cast', say: '\u96f7\u5149\u843d\u4e0b\uff1a\u7e3d\u500d\u6578 ×' + fmt(f.totMult) });
       });
     }
     if (res.fs) for (var q = fsFrom; q < seq.length; q++) seq[q].fs = true;
@@ -2371,7 +2371,7 @@
 
   
   var my = { bets: [0, 0, 0, 0, 0, 0, 0, 0, 0], last: null, pos: 0, on: -1, lit: [], ev: '', dig: '', knF: 0, slF: 0, slKind: 'idle', anim: null };
-  var KN = 'assets/classanim/' + encodeURIComponent('男騎士d6') + '/', SL = 'assets/anim/' + encodeURIComponent('象牙塔果凍怪') + '/';
+  var KN = 'assets/classanim/' + encodeURIComponent('\u7537\u9a0e\u58ebd6') + '/', SL = 'assets/anim/' + encodeURIComponent('\u8c61\u7259\u5854\u679c\u51cd\u602a') + '/';
   var KN_ATK = 7;
   var fr = function (base, kind, i) { return base + kind + '_' + i + (i === 0 ? '.png' : '.webp'); };
   function maryUnit(cur) { return MARY_UNIT[cur]; }
@@ -2396,7 +2396,7 @@
     var d = hallData();
     if (all) d.mary = null; else m.win -= amt;
     safeSave();
-    if (!quiet) ui.msg = '收分 ' + amtTxt(cur, amt) + '。' + (all ? '' : '剩下 ' + fmt(Math.floor(m.win / unit)) + ' 分留在 WIN，可以繼續比倍或收分。');
+    if (!quiet) ui.msg = '\u6536\u5206 ' + amtTxt(cur, amt) + '\u3002' + (all ? '' : '\u5269\u4e0b ' + fmt(Math.floor(m.win / unit)) + ' \u5206\u7559\u5728 WIN\uff0c\u53ef\u4ee5\u7e7c\u7e8c\u6bd4\u500d\u6216\u6536\u5206\u3002');
     return amt;
   }
   function renderMary() {
@@ -2404,7 +2404,7 @@
     if (pend && pend.cur !== cur) cur = ui.cur = pend.cur;
     var credit_ = Math.floor(shownBal(cur) / unit), win = pend ? Math.floor(pend.win / unit) : 0;
     if (ui.busy && my.showWin != null) win = my.showWin;
-    var h = head('🍒 ' + MARY_NAME, '1 分＝' + fmt(unit) + (cur === 'gold' ? ' 金幣' : ' 顆'), true) + '<div class="gh-body">';
+    var h = head('\ud83c\udf52 ' + MARY_NAME, '1 \u5206\uff1d' + fmt(unit) + (cur === 'gold' ? ' \u91d1\u5e63' : ' \u9846'), true) + '<div class="gh-body">';
     h += curBar('mary');
     h += '<div class="my-led"><div><small>WIN</small><b>' + String(win).padStart(6, '0').slice(-8) + '</b></div><div><small>CREDIT</small><b>' + String(credit_).padStart(6, '0').slice(-8) + '</b></div></div>';
     
@@ -2425,27 +2425,27 @@
     
     h += '<div class="my-pay">' + MF.map(function (f, i) { return '<div><small>' + f.odds + '</small><img alt="" src="' + I[f.k] + '"><b>' + String(my.bets[i]).padStart(2, '0') + '</b></div>'; }).join('') + '</div>';
     var lock = ui.busy || !!pend || !!ui.auto;
-    h += '<div class="my-keys">' + MF.map(function (f, i) { return '<button type="button" data-gh="mb:' + i + '" aria-label="押' + f.n + '"' + (lock ? ' disabled' : '') + '><img alt="" src="' + I[f.k] + '"></button>'; }).join('') + '</div>';
+    h += '<div class="my-keys">' + MF.map(function (f, i) { return '<button type="button" data-gh="mb:' + i + '" aria-label="\u62bc' + f.n + '"' + (lock ? ' disabled' : '') + '><img alt="" src="' + I[f.k] + '"></button>'; }).join('') + '</div>';
     var dbl = pend && !ui.busy && !ui.auto && (pend.n || 0) < DBL_MAX;
     h += '<div class="my-ctl">'
-      + '<button type="button" class="out" data-gh="home">離開</button>'
-      + '<button type="button" data-gh="mcol"' + (pend && !ui.busy ? '' : ' disabled') + '>WIN→<br>CREDIT</button>'
-      + '<button type="button" data-gh="mcolh"' + (pend && !ui.busy && Math.floor(pend.win / unit) >= 2 ? '' : ' disabled') + '>收一半</button>'
-      + '<button type="button" data-gh="mdbl:s"' + (dbl ? '' : ' disabled') + '>比倍<br>小 1-4</button>'
-      + '<button type="button" data-gh="mdbl:b"' + (dbl ? '' : ' disabled') + '>比倍<br>大 6-9</button>'
-      + (ui.auto ? '<button type="button" class="out" data-gh="stop">停止<br>' + ui.autoLeft + '</button>' : '<button type="button" class="go" data-gh="mgo"' + (ui.busy ? ' disabled' : '') + '>開始</button>')
+      + '<button type="button" class="out" data-gh="home">\u96e2\u958b</button>'
+      + '<button type="button" data-gh="mcol"' + (pend && !ui.busy ? '' : ' disabled') + '>WIN\u2192<br>CREDIT</button>'
+      + '<button type="button" data-gh="mcolh"' + (pend && !ui.busy && Math.floor(pend.win / unit) >= 2 ? '' : ' disabled') + '>\u6536\u4e00\u534a</button>'
+      + '<button type="button" data-gh="mdbl:s"' + (dbl ? '' : ' disabled') + '>\u6bd4\u500d<br>\u5c0f 1-4</button>'
+      + '<button type="button" data-gh="mdbl:b"' + (dbl ? '' : ' disabled') + '>\u6bd4\u500d<br>\u5927 6-9</button>'
+      + (ui.auto ? '<button type="button" class="out" data-gh="stop">\u505c\u6b62<br>' + ui.autoLeft + '</button>' : '<button type="button" class="go" data-gh="mgo"' + (ui.busy ? ' disabled' : '') + '>\u958b\u59cb</button>')
       + '</div>';
-    h += '<div class="gh-msg" id="gh-msg">' + esc(ui.msg || (pend ? '贏分 ' + fmt(Math.floor(pend.win / unit)) + ' 分：可以比倍（猜小 1-4／大 6-9，開 5 莊家通殺），或按 WIN→CREDIT 收分。' : '點下面的水果押分（每種 0～99 分），按「開始」。9 種全押、大 BAR 亮起時開出 777 就中 JP。')) + '</div>';
+    h += '<div class="gh-msg" id="gh-msg">' + esc(ui.msg || (pend ? '\u8d0f\u5206 ' + fmt(Math.floor(pend.win / unit)) + ' \u5206\uff1a\u53ef\u4ee5\u6bd4\u500d\uff08\u731c\u5c0f 1-4\uff0f\u5927 6-9\uff0c\u958b 5 \u838a\u5bb6\u901a\u6bba\uff09\uff0c\u6216\u6309 WIN\u2192CREDIT \u6536\u5206\u3002' : '\u9ede\u4e0b\u9762\u7684\u6c34\u679c\u62bc\u5206\uff08\u6bcf\u7a2e 0\uff5e99 \u5206\uff09\uff0c\u6309\u300c\u958b\u59cb\u300d\u30029 \u7a2e\u5168\u62bc\u3001\u5927 BAR \u4eae\u8d77\u6642\u958b\u51fa 777 \u5c31\u4e2d JP\u3002')) + '</div>';
     var tot = maryPts(my.bets);
-    h += '<div class="gh-sm">這局押 ' + tot + ' 分＝' + esc(amtTxt(cur, tot * unit)) + '</div>';
-    h += '<div class="gh-btns"><button type="button" data-gh="mall"' + (lock ? ' disabled' : '') + '>全押 +1</button><button type="button" data-gh="mclr"' + (lock ? ' disabled' : '') + '>清除</button><button type="button" data-gh="mre"' + (lock || !my.last ? ' disabled' : '') + '>重複上一局</button>'
-      + '<button type="button" data-gh="mauto:10"' + (lock ? ' disabled' : '') + '>自動 10</button><button type="button" data-gh="mauto:25"' + (lock ? ' disabled' : '') + '>25</button><button type="button" data-gh="mauto:50"' + (lock ? ' disabled' : '') + '>50</button></div>';
-    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> 快速（縮短跑燈）</label></div>';
-    h += '<details style="margin-top:6px"><summary class="gh-sm" style="cursor:pointer">規則</summary><div class="gh-sm" style="line-height:1.6">'
-      + '燈停在哪一格，就賠那種水果押的分數 × 賠率；畫小一號、標 ×3 的格子固定賠 3 倍。<br>'
-      + 'ONCE MORE：隨機送燈——再送一燈、送 2～4 燈、開火車（後面 3～7 格一起亮）、小三元（柳丁、檸檬、鈴鐺）、大三元（西瓜、星星、77）、大四喜（4 個蘋果），也可能槓龜。<br>'
-      + 'JP：每局押注的 1.5% 進獎池；9 種全押、而且大 BAR 那格亮起時，中間會跳一組 000～999 的號碼，開出 777 就整池給你（不能比倍）。<br>'
-      + '比倍：開 1～9，猜中小（1～4）或大（6～9）贏分翻倍，猜錯或開 5 歸零；最多比 ' + DBL_MAX + ' 次。比之前可以先按「收一半」把一半收進來，只拿剩下的去比。<br>中王牌（大格 BAR、77、星星）或頭獎（JP）時會跳燈。</div></details>';
+    h += '<div class="gh-sm">\u9019\u5c40\u62bc ' + tot + ' \u5206\uff1d' + esc(amtTxt(cur, tot * unit)) + '</div>';
+    h += '<div class="gh-btns"><button type="button" data-gh="mall"' + (lock ? ' disabled' : '') + '>\u5168\u62bc +1</button><button type="button" data-gh="mclr"' + (lock ? ' disabled' : '') + '>\u6e05\u9664</button><button type="button" data-gh="mre"' + (lock || !my.last ? ' disabled' : '') + '>\u91cd\u8907\u4e0a\u4e00\u5c40</button>'
+      + '<button type="button" data-gh="mauto:10"' + (lock ? ' disabled' : '') + '>\u81ea\u52d5 10</button><button type="button" data-gh="mauto:25"' + (lock ? ' disabled' : '') + '>25</button><button type="button" data-gh="mauto:50"' + (lock ? ' disabled' : '') + '>50</button></div>';
+    h += '<div style="margin-top:6px"><label class="gh-tog"><input type="checkbox" data-gh="quick"' + (ui.quick ? ' checked' : '') + '> \u5feb\u901f\uff08\u7e2e\u77ed\u8dd1\u71c8\uff09</label></div>';
+    h += '<details style="margin-top:6px"><summary class="gh-sm" style="cursor:pointer">\u898f\u5247</summary><div class="gh-sm" style="line-height:1.6">'
+      + '\u71c8\u505c\u5728\u54ea\u4e00\u683c\uff0c\u5c31\u8ce0\u90a3\u7a2e\u6c34\u679c\u62bc\u7684\u5206\u6578 × \u8ce0\u7387\uff1b\u756b\u5c0f\u4e00\u865f\u3001\u6a19 ×3 \u7684\u683c\u5b50\u56fa\u5b9a\u8ce0 3 \u500d\u3002<br>'
+      + 'ONCE MORE\uff1a\u96a8\u6a5f\u9001\u71c8\u2014\u2014\u518d\u9001\u4e00\u71c8\u3001\u9001 2\uff5e4 \u71c8\u3001\u958b\u706b\u8eca\uff08\u5f8c\u9762 3\uff5e7 \u683c\u4e00\u8d77\u4eae\uff09\u3001\u5c0f\u4e09\u5143\uff08\u67f3\u4e01\u3001\u6ab8\u6aac\u3001\u9234\u943a\uff09\u3001\u5927\u4e09\u5143\uff08\u897f\u74dc\u3001\u661f\u661f\u300177\uff09\u3001\u5927\u56db\u559c\uff084 \u500b\u860b\u679c\uff09\uff0c\u4e5f\u53ef\u80fd\u69d3\u9f9c\u3002<br>'
+      + 'JP\uff1a\u6bcf\u5c40\u62bc\u6ce8\u7684 1.5% \u9032\u734e\u6c60\uff1b9 \u7a2e\u5168\u62bc\u3001\u800c\u4e14\u5927 BAR \u90a3\u683c\u4eae\u8d77\u6642\uff0c\u4e2d\u9593\u6703\u8df3\u4e00\u7d44 000\uff5e999 \u7684\u865f\u78bc\uff0c\u958b\u51fa 777 \u5c31\u6574\u6c60\u7d66\u4f60\uff08\u4e0d\u80fd\u6bd4\u500d\uff09\u3002<br>'
+      + '\u6bd4\u500d\uff1a\u958b 1\uff5e9\uff0c\u731c\u4e2d\u5c0f\uff081\uff5e4\uff09\u6216\u5927\uff086\uff5e9\uff09\u8d0f\u5206\u7ffb\u500d\uff0c\u731c\u932f\u6216\u958b 5 \u6b78\u96f6\uff1b\u6700\u591a\u6bd4 ' + DBL_MAX + ' \u6b21\u3002\u6bd4\u4e4b\u524d\u53ef\u4ee5\u5148\u6309\u300c\u6536\u4e00\u534a\u300d\u628a\u4e00\u534a\u6536\u9032\u4f86\uff0c\u53ea\u62ff\u5269\u4e0b\u7684\u53bb\u6bd4\u3002<br>\u4e2d\u738b\u724c\uff08\u5927\u683c BAR\u300177\u3001\u661f\u661f\uff09\u6216\u982d\u734e\uff08JP\uff09\u6642\u6703\u8df3\u71c8\u3002</div></details>';
     return h + '</div>';
   }
   function maryAnimSprites(kind) {   
@@ -2462,13 +2462,13 @@
   }
   function maryRound() {
     if (ui.busy) return false;
-    if (maryPend()) { ui.msg = '先收分或比倍。'; render(); return false; }
+    if (maryPend()) { ui.msg = '\u5148\u6536\u5206\u6216\u6bd4\u500d\u3002'; render(); return false; }
     var cur = ui.cur, unit = maryUnit(cur), pts = maryPts(my.bets), cost = pts * unit, lim = LIM.mary[cur];
-    if (!pts) { ui.msg = '先押分。'; stopAuto(); render(); return false; }
-    if (cost < lim[0]) { ui.msg = '這局至少要押 ' + fmt(Math.ceil(lim[0] / unit)) + ' 分（' + amtTxt(cur, lim[0]) + '）。'; stopAuto(); render(); return false; }
-    if (cost > lim[1]) { ui.msg = '這局最多押 ' + fmt(Math.floor(lim[1] / unit)) + ' 分（' + amtTxt(cur, lim[1]) + '）。'; stopAuto(); render(); return false; }
-    if (balance(cur) < cost) { ui.msg = CURS[cur] + '不夠（這局要 ' + fmt(cost) + '）。'; stopAuto(); render(); return false; }
-    if (!debit(cur, cost)) { ui.msg = '扣款失敗，這局沒有開。'; stopAuto(); render(); return false; }
+    if (!pts) { ui.msg = '\u5148\u62bc\u5206\u3002'; stopAuto(); render(); return false; }
+    if (cost < lim[0]) { ui.msg = '\u9019\u5c40\u81f3\u5c11\u8981\u62bc ' + fmt(Math.ceil(lim[0] / unit)) + ' \u5206\uff08' + amtTxt(cur, lim[0]) + '\uff09\u3002'; stopAuto(); render(); return false; }
+    if (cost > lim[1]) { ui.msg = '\u9019\u5c40\u6700\u591a\u62bc ' + fmt(Math.floor(lim[1] / unit)) + ' \u5206\uff08' + amtTxt(cur, lim[1]) + '\uff09\u3002'; stopAuto(); render(); return false; }
+    if (balance(cur) < cost) { ui.msg = CURS[cur] + '\u4e0d\u5920\uff08\u9019\u5c40\u8981 ' + fmt(cost) + '\uff09\u3002'; stopAuto(); render(); return false; }
+    if (!debit(cur, cost)) { ui.msg = '\u6263\u6b3e\u5931\u6557\uff0c\u9019\u5c40\u6c92\u6709\u958b\u3002'; stopAuto(); render(); return false; }
     ui.hold = { cur: cur, v: balance(cur) };
     var bets = my.bets.slice(), r = maryPlay(rng, bets), winAmt = r.pts * unit, jpAmt = 0;
     
@@ -2488,7 +2488,7 @@
       if (!fin.shown && (r.jp || trump)) {
         fin.shown = true; ui.busy = true;
         var laps = r.jp ? 4 : 2, flashes = r.jp ? 12 : 6, k = 0, keepLit = my.lit.slice(), start = my.pos || 0;
-        my.ev = r.jp ? '🎰 頭獎 JP！' : '👑 王牌！';
+        my.ev = r.jp ? '\ud83c\udfb0 \u982d\u734e JP\uff01' : '\ud83d\udc51 \u738b\u724c\uff01';
         var chase = function () {
           my.on = (start + k) % 24; my.fl = {}; for (var q = 0; q < 4; q++) my.fl[(start + k - q * 6 + 240) % 24] = 1;
           render();
@@ -2505,14 +2505,14 @@
       }
       ui.busy = false; my.showWin = null; my.ev = ''; my.on = -1; my.fl = null;
       var big = r.jp || r.pts >= pts * 20;
-      if (r.jp) { ui.msg = '🎰 JP！拿走整個獎池 ' + amtTxt(cur, jpAmt) + '！' + (winAmt ? '另外贏分 ' + fmt(r.pts) + ' 分。' : ''); announceJp(cur, jpAmt); }
-      else if (winAmt > 0) ui.msg = (evName && r.ev !== 'none' ? evName + '！' : '') + '贏分 ' + fmt(r.pts) + ' 分（' + amtTxt(cur, winAmt) + '）' + (ui.auto ? '，已收分。' : '：可以比倍或收分。');
-      else ui.msg = r.ev === 'none' ? 'ONCE MORE……槓龜。' : '沒中。';
-      if (r.jpNum != null && !r.jp) ui.msg += '（JP 號碼開出 ' + String(r.jpNum).padStart(3, '0') + '，差一點）';
+      if (r.jp) { ui.msg = '\ud83c\udfb0 JP\uff01\u62ff\u8d70\u6574\u500b\u734e\u6c60 ' + amtTxt(cur, jpAmt) + '\uff01' + (winAmt ? '\u53e6\u5916\u8d0f\u5206 ' + fmt(r.pts) + ' \u5206\u3002' : ''); announceJp(cur, jpAmt); }
+      else if (winAmt > 0) ui.msg = (evName && r.ev !== 'none' ? evName + '\uff01' : '') + '\u8d0f\u5206 ' + fmt(r.pts) + ' \u5206\uff08' + amtTxt(cur, winAmt) + '\uff09' + (ui.auto ? '\uff0c\u5df2\u6536\u5206\u3002' : '\uff1a\u53ef\u4ee5\u6bd4\u500d\u6216\u6536\u5206\u3002');
+      else ui.msg = r.ev === 'none' ? 'ONCE MORE\u2026\u2026\u69d3\u9f9c\u3002' : '\u6c92\u4e2d\u3002';
+      if (r.jpNum != null && !r.jp) ui.msg += '\uff08JP \u865f\u78bc\u958b\u51fa ' + String(r.jpNum).padStart(3, '0') + '\uff0c\u5dee\u4e00\u9ede\uff09';
       if (winAmt > 0 || r.jp) maryAnimSprites(big ? 'big' : 'hit');
       render();
       if (ui.auto) {
-        if (r.jp || (r.ev && r.ev !== 'none' && r.ev !== 're1')) { ui.msg += '（中了大獎，自動停下）'; stopAuto(); return render(); }
+        if (r.jp || (r.ev && r.ev !== 'none' && r.ev !== 're1')) { ui.msg += '\uff08\u4e2d\u4e86\u5927\u734e\uff0c\u81ea\u52d5\u505c\u4e0b\uff09'; stopAuto(); return render(); }
         if (--ui.autoLeft <= 0) { stopAuto(); return render(); }
         later(function () { if (ui.auto) maryRound(); }, ui.quick ? 300 : 900);
       }
@@ -2534,9 +2534,9 @@
       seq.push({ ev: '', wait: 10 });
     }
     if (r.jpNum != null) {
-      seq.push({ ev: 'JP 號碼', wait: 700 });
+      seq.push({ ev: 'JP \u865f\u78bc', wait: 700 });
       for (var q = 0; q < 14; q++) seq.push({ dig: String(Math.floor(Math.random() * 1000)).padStart(3, '0'), wait: 60 + q * 10 });
-      seq.push({ dig: String(r.jpNum).padStart(3, '0'), ev: r.jp ? 'JP！777！' : '沒開到 777', wait: 1300 });
+      seq.push({ dig: String(r.jpNum).padStart(3, '0'), ev: r.jp ? 'JP\uff01777\uff01' : '\u6c92\u958b\u5230 777', wait: 1300 });
       seq.push({ ev: '', dig: '', wait: 10 });
     }
     var shown = 0;
@@ -2552,7 +2552,7 @@
     return true;
   }
   function announceJp(cur, amt) {
-    try { var p = P(), nm = esc((p && p.name) || '冒險者'); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">🍒【遊戲廳】<b style="color:#fde047">' + nm + '</b> 在' + MARY_NAME + '中了 <b style="color:#ef4444">JP</b>，拿走 ' + esc(amtTxt(cur, amt)) + '！</span>'); } catch (e) {}
+    try { var p = P(), nm = esc((p && p.name) || '\u5192\u96aa\u8005'); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">\ud83c\udf52\u3010\u904a\u6232\u5ef3\u3011<b style="color:#fde047">' + nm + '</b> \u5728' + MARY_NAME + '\u4e2d\u4e86 <b style="color:#ef4444">JP</b>\uff0c\u62ff\u8d70 ' + esc(amtTxt(cur, amt)) + '\uff01</span>'); } catch (e) {}
   }
   function maryDouble(side) {
     var m = maryPend(); if (!m || ui.busy || (m.n || 0) >= DBL_MAX) return;
@@ -2565,10 +2565,10 @@
     var fin = function () {
       ui.busy = false; my.showWin = null;
       if (ok) {
-        ui.msg = '開 ' + dg + '，猜中！贏分翻倍成 ' + fmt(Math.floor(m.win / unit)) + ' 分。';
-        if (m.n >= DBL_MAX || m.win >= cap) { var got = maryCollect(true); ui.msg += '已經比到上限，自動收分 ' + amtTxt(m.cur, got) + '。'; }
+        ui.msg = '\u958b ' + dg + '\uff0c\u731c\u4e2d\uff01\u8d0f\u5206\u7ffb\u500d\u6210 ' + fmt(Math.floor(m.win / unit)) + ' \u5206\u3002';
+        if (m.n >= DBL_MAX || m.win >= cap) { var got = maryCollect(true); ui.msg += '\u5df2\u7d93\u6bd4\u5230\u4e0a\u9650\uff0c\u81ea\u52d5\u6536\u5206 ' + amtTxt(m.cur, got) + '\u3002'; }
         maryAnimSprites(m.n >= 3 ? 'big' : 'hit');
-      } else ui.msg = '開 ' + dg + (dg === 5 ? '，莊家通殺' : '，猜錯了') + '……贏分歸零。';
+      } else ui.msg = '\u958b ' + dg + (dg === 5 ? '\uff0c\u838a\u5bb6\u901a\u6bba' : '\uff0c\u731c\u932f\u4e86') + '\u2026\u2026\u8d0f\u5206\u6b78\u96f6\u3002';
       render();
     };
     if (ui.quick) { my.dig = String(dg); fin(); return; }
@@ -2595,14 +2595,14 @@
     if (p[0] === 'chip') { bac.chip[ui.cur] = Number(p[1]); return render(); }
     if (p[0] === 'bet') return bacAdd(p[1]);
     if (a === 'clear') { bac.bets = {}; ui.msg = ''; return render(); }
-    if (a === 'dbl') { var tot = betTotal(bac.bets), lim = LIM.bac[ui.cur]; if (tot * 2 > lim[1]) { ui.msg = '加倍後超過這局上限 ' + fmt(lim[1]) + '。'; return render(); } SPOTS.forEach(function (s) { if (bac.bets[s.id]) bac.bets[s.id] *= 2; }); return render(); }
-    if (a === 'rebet') { if (!bac.last) return; if (bac.last.cur !== ui.cur) { ui.msg = '上一注是用' + CURS[bac.last.cur] + '押的，先切換幣別。'; return render(); } bac.bets = JSON.parse(JSON.stringify(bac.last.bets)); return render(); }
+    if (a === 'dbl') { var tot = betTotal(bac.bets), lim = LIM.bac[ui.cur]; if (tot * 2 > lim[1]) { ui.msg = '\u52a0\u500d\u5f8c\u8d85\u904e\u9019\u5c40\u4e0a\u9650 ' + fmt(lim[1]) + '\u3002'; return render(); } SPOTS.forEach(function (s) { if (bac.bets[s.id]) bac.bets[s.id] *= 2; }); return render(); }
+    if (a === 'rebet') { if (!bac.last) return; if (bac.last.cur !== ui.cur) { ui.msg = '\u4e0a\u4e00\u6ce8\u662f\u7528' + CURS[bac.last.cur] + '\u62bc\u7684\uff0c\u5148\u5207\u63db\u5e63\u5225\u3002'; return render(); } bac.bets = JSON.parse(JSON.stringify(bac.last.bets)); return render(); }
     if (a === 'deal') return bacDealRound(false);
     if (p[0] === 'du') return duelClick(p);
     if (p[0] === 'auto') {
       var tt = betTotal(bac.bets);
       if (!tt && bac.last && bac.last.cur === ui.cur) bac.bets = JSON.parse(JSON.stringify(bac.last.bets));
-      if (!betTotal(bac.bets)) { ui.msg = '先押好一注，自動會一直用同一注。'; return render(); }
+      if (!betTotal(bac.bets)) { ui.msg = '\u5148\u62bc\u597d\u4e00\u6ce8\uff0c\u81ea\u52d5\u6703\u4e00\u76f4\u7528\u540c\u4e00\u6ce8\u3002'; return render(); }
       ui.auto = 1; ui.autoLeft = Number(p[1]);
       if (!bacDealRound(true)) stopAuto();
       return;
@@ -2647,14 +2647,14 @@
     var row = el('m-afk-navrow');
     if (!row) {
       row = document.createElement('div'); row.id = 'm-afk-navrow'; row.className = 'bg-slate-800 p-3 rounded-lg border border-slate-700';
-      row.innerHTML = '<div class="text-sm text-amber-400 mb-2 border-b border-slate-700 pb-1 font-bold">🔌 外掛</div><div id="m-afk-navrow-btns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>';
+      row.innerHTML = '<div class="text-sm text-amber-400 mb-2 border-b border-slate-700 pb-1 font-bold">\ud83d\udd0c \u5916\u639b</div><div id="m-afk-navrow-btns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>';
       el('tab-automation').appendChild(row);
     }
     var b = document.createElement('button');
     b.id = 'm-afk-nav-gamehall'; b.type = 'button';
     b.className = 'btn py-2 text-sm bg-slate-700 hover:bg-slate-600 border-slate-500';
     b.style.width = '100%'; b.style.marginTop = '8px';
-    b.textContent = '🎰 遊戲廳';
+    b.textContent = '\ud83c\udfb0 \u904a\u6232\u5ef3';
     b.addEventListener('click', function () { open('home'); });
     row.appendChild(b);
     return true;
@@ -2667,7 +2667,7 @@
     W.loadGame._afkGh = true;
   }
   setTimeout(function () { try { if (P()) maryCollect(true); } catch (e) {} }, 3000);
-  console.log('[AFK-gamehall] 已啟用：遊戲廳（百家樂、' + SLOT_NAME + '、' + MARY_NAME + '）');
+  console.log('[AFK-gamehall] \u5df2\u555f\u7528\uff1a\u904a\u6232\u5ef3\uff08\u767e\u5bb6\u6a02\u3001' + SLOT_NAME + '\u3001' + MARY_NAME + '\uff09');
 })();
 
 }catch(e){try{console.error("[pack] afk-gamehall.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -2677,50 +2677,50 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'fishing', name: '海音深海獵場（捕魚機）', group: '遊戲內容', def: true, seal: true,
-    desc: '遊戲廳裡的捕魚機：用金幣、龍之鑽石或血龍鑽射天堂的水中怪物，有特殊武器、Boss（法利昂、幽靈船長、海賊王德雷克）與 JP 轉盤' });
+  if (T && T.register) T.register({ id: 'fishing', name: '\u6d77\u97f3\u6df1\u6d77\u7375\u5834\uff08\u6355\u9b5a\u6a5f\uff09', group: '\u904a\u6232\u5167\u5bb9', def: true, seal: true,
+    desc: '\u904a\u6232\u5ef3\u88e1\u7684\u6355\u9b5a\u6a5f\uff1a\u7528\u91d1\u5e63\u3001\u9f8d\u4e4b\u947d\u77f3\u6216\u8840\u9f8d\u947d\u5c04\u5929\u5802\u7684\u6c34\u4e2d\u602a\u7269\uff0c\u6709\u7279\u6b8a\u6b66\u5668\u3001Boss\uff08\u6cd5\u5229\u6602\u3001\u5e7d\u9748\u8239\u9577\u3001\u6d77\u8cca\u738b\u5fb7\u96f7\u514b\uff09\u8207 JP \u8f49\u76e4' });
   var on = function () { return !T || T.enabled('fishing'); };
-  var NAME = '海音深海獵場';
+  var NAME = '\u6d77\u97f3\u6df1\u6d77\u7375\u5834';
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var el = function (id) { return document.getElementById(id); };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var fmt = function (n) { return Number(n || 0).toLocaleString(); };
-  var fmtS = function (n) { n = Number(n || 0); if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '億'; if (n >= 1e4) return (Math.floor(n / 1e3) / 10) + '萬'; return n.toLocaleString(); };
+  var fmtS = function (n) { n = Number(n || 0); if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '\u5104'; if (n >= 1e4) return (Math.floor(n / 1e3) / 10) + '\u842c'; return n.toLocaleString(); };
   var LS = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   var G = function () { return W.__afkGameHall; };
 
   
   var R0 = 0.85, JP_RATE = 0.015;   
-  var CURS = { gold: '金幣', dia: '龍之鑽石', blood: '血龍鑽' }, ICON = { gold: '💰', dia: '💎', blood: '🩸' };
+  var CURS = { gold: '\u91d1\u5e63', dia: '\u9f8d\u4e4b\u947d\u77f3', blood: '\u8840\u9f8d\u947d' }, ICON = { gold: '\ud83d\udcb0', dia: '\ud83d\udc8e', blood: '\ud83e\ude78' };
   var LEVELS = { gold: [50000, 100000, 200000, 300000, 500000, 1000000], dia: [100, 200, 300, 500, 800, 1000], blood: [10, 20, 30, 50, 80, 100] };
   var BULLET_LOOK = [['#e2e8f0', 4], ['#7dd3fc', 5], ['#4ade80', 5], ['#facc15', 6], ['#f472b6', 6], ['#f97316', 7]];   
   var JP_SEED = { gold: 1000000, dia: 2000, blood: 200 };   
-  var WHEEL = [['迷你', 0.05, 60], ['小獎', 0.15, 25], ['大獎', 0.40, 12], ['超級 JP', 1.00, 3]];
+  var WHEEL = [['\u8ff7\u4f60', 0.05, 60], ['\u5c0f\u734e', 0.15, 25], ['\u5927\u734e', 0.40, 12], ['\u8d85\u7d1a JP', 1.00, 3]];
   var FIRE_MS = 200, BULLET_LIFE = 12000, BULLET_SPEED = 520, MAX_FISH = 100, MAX_BULLETS = 60, MAX_NPC_BULLETS = 40, FISH_TARGET = 65;
   
   var FISH = [
-    { id: 'star', n: '海星', img: '海星', fr: 8, df: 8, m: [2, 2], sz: 38, sp: 55, w: 22 },
-    { id: 'crab', n: '蟹人', img: '蟹人', fr: 6, df: 11, m: [3, 3], sz: 44, sp: 52, w: 18 },
-    { id: 'croc', n: '鱷魚', img: '鱷魚', fr: 10, df: 8, m: [4, 4], sz: 40, sp: 60, w: 15 },
-    { id: 'sailor', n: '溺死的水手', img: '溺死的水手', fr: 12, df: 12, m: [5, 5], sz: 52, sp: 48, w: 12 },
-    { id: 'mermaid', n: '人魚', img: '人魚', fr: 10, df: 13, m: [8, 8], sz: 62, sp: 46, w: 8 },
-    { id: 'lamia', n: '蛇女', img: '蛇女', fr: 14, df: 10, m: [10, 10], sz: 66, sp: 42, w: 6 },
-    { id: 'spirit', n: '水屬性精靈', img: '水屬性精靈', sub: 'd2/', fr: 10, df: 10, m: [12, 12], sz: 56, sp: 50, w: 5 },
-    { id: 'turtle', n: '龍龜', img: '龍龜', fr: 11, df: 8, m: [15, 15], sz: 66, sp: 36, w: 4 },
-    { id: 'abyss', n: '深淵水靈', img: '深淵水靈', fr: 19, df: 16, m: [20, 20], sz: 76, sp: 40, w: 3 },
-    { id: 'shark', n: '鯊魚', img: '鯊魚', fr: 8, df: 16, m: [25, 25], sz: 96, sp: 44, w: 2 },
-    { id: 'gcroc', n: '巨大鱷魚', img: '巨大鱷魚', fr: 10, df: 8, m: [30, 30], sz: 82, sp: 34, w: 1.2 },
-    { id: 'gturtle', n: '黃金龍龜', img: '龍龜', fr: 11, df: 8, m: [30, 30], sz: 84, sp: 32, w: 0.5, tint: 'rgba(255,200,40,.55)', glow: '#facc15' },
-    { id: 'gshark', n: '黃金鯊魚', img: '鯊魚', fr: 8, df: 16, m: [40, 40], sz: 112, sp: 38, w: 0.3, tint: 'rgba(255,200,40,.55)', glow: '#facc15' },
+    { id: 'star', n: '\u6d77\u661f', img: '\u6d77\u661f', fr: 8, df: 8, m: [2, 2], sz: 38, sp: 55, w: 22 },
+    { id: 'crab', n: '\u87f9\u4eba', img: '\u87f9\u4eba', fr: 6, df: 11, m: [3, 3], sz: 44, sp: 52, w: 18 },
+    { id: 'croc', n: '\u9c77\u9b5a', img: '\u9c77\u9b5a', fr: 10, df: 8, m: [4, 4], sz: 40, sp: 60, w: 15 },
+    { id: 'sailor', n: '\u6eba\u6b7b\u7684\u6c34\u624b', img: '\u6eba\u6b7b\u7684\u6c34\u624b', fr: 12, df: 12, m: [5, 5], sz: 52, sp: 48, w: 12 },
+    { id: 'mermaid', n: '\u4eba\u9b5a', img: '\u4eba\u9b5a', fr: 10, df: 13, m: [8, 8], sz: 62, sp: 46, w: 8 },
+    { id: 'lamia', n: '\u86c7\u5973', img: '\u86c7\u5973', fr: 14, df: 10, m: [10, 10], sz: 66, sp: 42, w: 6 },
+    { id: 'spirit', n: '\u6c34\u5c6c\u6027\u7cbe\u9748', img: '\u6c34\u5c6c\u6027\u7cbe\u9748', sub: 'd2/', fr: 10, df: 10, m: [12, 12], sz: 56, sp: 50, w: 5 },
+    { id: 'turtle', n: '\u9f8d\u9f9c', img: '\u9f8d\u9f9c', fr: 11, df: 8, m: [15, 15], sz: 66, sp: 36, w: 4 },
+    { id: 'abyss', n: '\u6df1\u6df5\u6c34\u9748', img: '\u6df1\u6df5\u6c34\u9748', fr: 19, df: 16, m: [20, 20], sz: 76, sp: 40, w: 3 },
+    { id: 'shark', n: '\u9bca\u9b5a', img: '\u9bca\u9b5a', fr: 8, df: 16, m: [25, 25], sz: 96, sp: 44, w: 2 },
+    { id: 'gcroc', n: '\u5de8\u5927\u9c77\u9b5a', img: '\u5de8\u5927\u9c77\u9b5a', fr: 10, df: 8, m: [30, 30], sz: 82, sp: 34, w: 1.2 },
+    { id: 'gturtle', n: '\u9ec3\u91d1\u9f8d\u9f9c', img: '\u9f8d\u9f9c', fr: 11, df: 8, m: [30, 30], sz: 84, sp: 32, w: 0.5, tint: 'rgba(255,200,40,.55)', glow: '#facc15' },
+    { id: 'gshark', n: '\u9ec3\u91d1\u9bca\u9b5a', img: '\u9bca\u9b5a', fr: 8, df: 16, m: [40, 40], sz: 112, sp: 38, w: 0.3, tint: 'rgba(255,200,40,.55)', glow: '#facc15' },
     
-    { id: 'bolt', n: '雷電水精靈', img: '強力水屬性精靈', sub: 'd2/', fr: 10, df: 9, m: [15, 15], sz: 62, sp: 46, w: 0.45, sp2: 'bolt', badge: '⚡', glow: '#60a5fa' },
-    { id: 'bomb', n: '炸彈蟹人', img: '蟹人', fr: 6, df: 11, m: [10, 10], sz: 54, sp: 46, w: 0.45, sp2: 'bomb', badge: '💣', tint: 'rgba(255,40,40,.45)', glow: '#ef4444' },
-    { id: 'laser', n: '雷射海星', img: '海星', fr: 8, df: 8, m: [8, 8], sz: 48, sp: 50, w: 0.4, sp2: 'laser', badge: '🔫', tint: 'rgba(170,80,255,.5)', glow: '#c084fc' },
-    { id: 'drill', n: '鑽頭龍龜', img: '龍龜', fr: 11, df: 8, m: [10, 10], sz: 70, sp: 36, w: 0.4, sp2: 'drill', badge: '🌀', tint: 'rgba(40,220,230,.5)', glow: '#22d3ee' },
+    { id: 'bolt', n: '\u96f7\u96fb\u6c34\u7cbe\u9748', img: '\u5f37\u529b\u6c34\u5c6c\u6027\u7cbe\u9748', sub: 'd2/', fr: 10, df: 9, m: [15, 15], sz: 62, sp: 46, w: 0.45, sp2: 'bolt', badge: '\u26a1', glow: '#60a5fa' },
+    { id: 'bomb', n: '\u70b8\u5f48\u87f9\u4eba', img: '\u87f9\u4eba', fr: 6, df: 11, m: [10, 10], sz: 54, sp: 46, w: 0.45, sp2: 'bomb', badge: '\ud83d\udca3', tint: 'rgba(255,40,40,.45)', glow: '#ef4444' },
+    { id: 'laser', n: '\u96f7\u5c04\u6d77\u661f', img: '\u6d77\u661f', fr: 8, df: 8, m: [8, 8], sz: 48, sp: 50, w: 0.4, sp2: 'laser', badge: '\ud83d\udd2b', tint: 'rgba(170,80,255,.5)', glow: '#c084fc' },
+    { id: 'drill', n: '\u947d\u982d\u9f8d\u9f9c', img: '\u9f8d\u9f9c', fr: 11, df: 8, m: [10, 10], sz: 70, sp: 36, w: 0.4, sp2: 'drill', badge: '\ud83c\udf00', tint: 'rgba(40,220,230,.5)', glow: '#22d3ee' },
     
-    { id: 'ghost', n: '幽靈船長', img: '幽靈船長', fr: 12, df: 12, m: [20, 40], sz: 150, sp: 22, boss: 300, glow: '#a78bfa' },
-    { id: 'drake', n: '沉沒的海賊王 德雷克', img: '沉沒的海賊王 德雷克', fr: 12, df: 12, m: [25, 50], sz: 160, sp: 20, boss: 480, glow: '#34d399' },
-    { id: 'fafu', n: '水龍 法利昂', img: '法利昂', fr: 16, df: 27, m: [40, 60], sz: 250, sp: 16, boss: 900, glow: '#38bdf8', jp: true }
+    { id: 'ghost', n: '\u5e7d\u9748\u8239\u9577', img: '\u5e7d\u9748\u8239\u9577', fr: 12, df: 12, m: [20, 40], sz: 150, sp: 22, boss: 300, glow: '#a78bfa' },
+    { id: 'drake', n: '\u6c89\u6c92\u7684\u6d77\u8cca\u738b \u5fb7\u96f7\u514b', img: '\u6c89\u6c92\u7684\u6d77\u8cca\u738b \u5fb7\u96f7\u514b', fr: 12, df: 12, m: [25, 50], sz: 160, sp: 20, boss: 480, glow: '#34d399' },
+    { id: 'fafu', n: '\u6c34\u9f8d \u6cd5\u5229\u6602', img: '\u6cd5\u5229\u6602', fr: 16, df: 27, m: [40, 60], sz: 250, sp: 16, boss: 900, glow: '#38bdf8', jp: true }
   ];
   var FBY = {}; FISH.forEach(function (f) { FBY[f.id] = f; f.avg = (f.m[0] + f.m[1]) / 2; });
   var NORMAL = FISH.filter(function (f) { return !f.boss; }), NW = NORMAL.reduce(function (a, f) { return a + f.w; }, 0);
@@ -2763,7 +2763,7 @@
   var VW = 800, VH = 500;
   var st = null;
   function newState() {
-    return { fish: [], bullets: [], fx: [], npc: [{ x: 110, top: 0, n: '阿德' }, { x: 255, top: 0, n: '茉莉' }, { x: 545, top: 0, n: '老彼得' }, { x: 690, top: 0, n: '小翠' }, { x: 110, top: 1, n: '海音漁夫 卡洛' }, { x: 300, top: 1, n: '漁家女 蓮' }, { x: 500, top: 1, n: '老船長 葛雷' }, { x: 690, top: 1, n: '學徒 小奇' }].map(function (n) { n.ang = n.top ? Math.PI / 2 : -Math.PI / 2; n.cd = Math.random() * 1500; return n; }), t: 0, nextSpawn: 0, nextWave: 60000,
+    return { fish: [], bullets: [], fx: [], npc: [{ x: 110, top: 0, n: '\u963f\u5fb7' }, { x: 255, top: 0, n: '\u8309\u8389' }, { x: 545, top: 0, n: '\u8001\u5f7c\u5f97' }, { x: 690, top: 0, n: '\u5c0f\u7fe0' }, { x: 110, top: 1, n: '\u6d77\u97f3\u6f01\u592b \u5361\u6d1b' }, { x: 300, top: 1, n: '\u6f01\u5bb6\u5973 \u84ee' }, { x: 500, top: 1, n: '\u8001\u8239\u9577 \u845b\u96f7' }, { x: 690, top: 1, n: '\u5b78\u5f92 \u5c0f\u5947' }].map(function (n) { n.ang = n.top ? Math.PI / 2 : -Math.PI / 2; n.cd = Math.random() * 1500; return n; }), t: 0, nextSpawn: 0, nextWave: 60000,
       boss: { ghost: 120000, drake: 300000, fafu: 600000 }, aim: -Math.PI / 2, firing: false, lastShot: 0, auto: false, lock: null, lockMode: false,
       lv: 0, cur: 'gold', won: 0, spent: 0, uid: 1, wheel: null, weapon: null, msg: '', dirty: 0 };
   }
@@ -2822,7 +2822,7 @@
     if (st.wave) { st.wave.left -= dt; if (st.wave.left <= 0) st.wave = null; }
     if (st.nextWave <= 0) {   
       
-      st.nextWave = 90000; st.wave = { k: 1.2 + Math.random() * 0.3, left: 20000 }; st.banner = { t: '🌊 魚潮來了！', life: 2200 };
+      st.nextWave = 90000; st.wave = { k: 1.2 + Math.random() * 0.3, left: 20000 }; st.banner = { t: '\ud83c\udf0a \u9b5a\u6f6e\u4f86\u4e86\uff01', life: 2200 };
       var lf = Math.random() < 0.5, extra = Math.round(FISH_TARGET * (st.wave.k - 1));
       for (var k = 0; k < extra; k++) { var w = spawnFish(NORMAL[k % 4], { fromLeft: lf, y: 50 + (k % 8) * 42 }); if (w) w.x += (lf ? -1 : 1) * Math.floor(k / 8) * 70; }
     }
@@ -2832,7 +2832,7 @@
         var def = FBY[id]; st.boss[id] = def.boss * 1000 * (0.85 + Math.random() * 0.3);
         if (st.fish.some(function (f) { return f.d.boss && !f.dead; })) { st.boss[id] = 30000; return; }   
         spawnFish(def, { y: 60 + Math.random() * (VH - 320) });
-        st.banner = { t: (id === 'fafu' ? '⚠️ 警報！' : '👑 ') + def.n + ' 出現了！', life: 2800, big: id === 'fafu' };
+        st.banner = { t: (id === 'fafu' ? '\u26a0\ufe0f \u8b66\u5831\uff01' : '\ud83d\udc51 ') + def.n + ' \u51fa\u73fe\u4e86\uff01', life: 2800, big: id === 'fafu' };
       }
     });
   }
@@ -2860,7 +2860,7 @@
     var g = G(); if (!g || st.wheel) return false;
     if (st.bullets.filter(function (x) { return x.own; }).length >= MAX_BULLETS) return false;
     var b = bet(), cur = st.cur;
-    if (balance(cur) < b) { st.msg = CURS[cur] + '不夠（每發 ' + fmt(b) + '）。'; st.auto = false; st.firing = false; hud(); return false; }
+    if (balance(cur) < b) { st.msg = CURS[cur] + '\u4e0d\u5920\uff08\u6bcf\u767c ' + fmt(b) + '\uff09\u3002'; st.auto = false; st.firing = false; hud(); return false; }
     if (!g.debit(cur, b)) return false;
     jpSet(cur, jpGet(cur) + b * JP_RATE * 100);
     g.statAdd('fish', cur, b, 0, 0, true);
@@ -2886,7 +2886,7 @@
   function lockBest() {
     var cand = st.fish.filter(function (f) { return alive(f) && f.y < VH - 60; }); if (!cand.length) return;
     cand.sort(function (a, b) { return b.d.avg - a.d.avg; });
-    st.lockMode = true; st.lock = cand[0].uid; st.lockKind = cand[0].d.id; st.auto = true; st.msg = '鎖定畫面上最大的「' + cand[0].d.n + '」。'; hud();
+    st.lockMode = true; st.lock = cand[0].uid; st.lockKind = cand[0].d.id; st.auto = true; st.msg = '\u9396\u5b9a\u756b\u9762\u4e0a\u6700\u5927\u7684\u300c' + cand[0].d.n + '\u300d\u3002'; hud();
   }
   
   function specialE(f) {
@@ -2920,15 +2920,15 @@
     var got = pay(cur, mult * b * 100, mult);
     st.won += got;
     st.fx.push({ k: 'coin', x: f.x, y: f.y - 20, t: '+' + fmtS(got), life: 1300, big: mult >= 30 });
-    if (mult >= 50) st.banner = { t: f.d.n + ' ×' + mult + '！' + amtTxt(cur, got), life: 2200, big: mult >= 100 };
+    if (mult >= 50) st.banner = { t: f.d.n + ' ×' + mult + '\uff01' + amtTxt(cur, got), life: 2200, big: mult >= 100 };
     markSave(mult >= 30);
     var sp = f.d.sp2;
-    if (sp === 'bolt') { var ts = targetsBolt(f); st.fx.push({ k: 'bolt', x: f.x, y: f.y, ts: ts.map(function (t) { return [t.x, t.y]; }), life: 600 }); ts.forEach(function (t) { trial(t, b, cur, src); }); st.banner = { t: '⚡ 雷電！' + ts.length + ' 隻一起判定', life: 1800 }; }
-    else if (sp === 'bomb') { var tb = targetsBomb(f); st.fx.push({ k: 'boom', x: f.x, y: f.y, r: BOMB_R, life: 600 }); tb.forEach(function (t) { trial(t, b, cur, src); }); st.banner = { t: '💣 爆炸！' + tb.length + ' 隻一起判定', life: 1800 }; }
-    else if (sp === 'laser' || sp === 'drill') { weapons().push({ k: sp, b: b, cur: cur, lv: src.lv || 0 }); markSave(true); st.banner = { t: (sp === 'laser' ? '🔫 拿到雷射砲！' : '🌀 拿到鑽頭砲！') + '（下方按鈕發射）', life: 2200 }; hud(); }
+    if (sp === 'bolt') { var ts = targetsBolt(f); st.fx.push({ k: 'bolt', x: f.x, y: f.y, ts: ts.map(function (t) { return [t.x, t.y]; }), life: 600 }); ts.forEach(function (t) { trial(t, b, cur, src); }); st.banner = { t: '\u26a1 \u96f7\u96fb\uff01' + ts.length + ' \u96bb\u4e00\u8d77\u5224\u5b9a', life: 1800 }; }
+    else if (sp === 'bomb') { var tb = targetsBomb(f); st.fx.push({ k: 'boom', x: f.x, y: f.y, r: BOMB_R, life: 600 }); tb.forEach(function (t) { trial(t, b, cur, src); }); st.banner = { t: '\ud83d\udca3 \u7206\u70b8\uff01' + tb.length + ' \u96bb\u4e00\u8d77\u5224\u5b9a', life: 1800 }; }
+    else if (sp === 'laser' || sp === 'drill') { weapons().push({ k: sp, b: b, cur: cur, lv: src.lv || 0 }); markSave(true); st.banner = { t: (sp === 'laser' ? '\ud83d\udd2b \u62ff\u5230\u96f7\u5c04\u7832\uff01' : '\ud83c\udf00 \u62ff\u5230\u947d\u982d\u7832\uff01') + '\uff08\u4e0b\u65b9\u6309\u9215\u767c\u5c04\uff09', life: 2200 }; hud(); }
     if (f.d.jp) startWheel(cur);
   }
-  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' 顆'); }
+  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' \u9846'); }
   
   function startWheel(cur) {
     var tot = WHEEL.reduce(function (a, x) { return a + x[2]; }, 0), r = G().rng() * tot, k = 0;
@@ -2939,7 +2939,7 @@
     jpSet(cur, rest);
     var got = pay(cur, take, 0); st.won += got; markSave(true);
     st.wheel = { k: k, got: got, cur: cur, t: 0, spin: 2600 };
-    if (k === 3) { try { var p = P(); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">🐟【遊戲廳】<b style="color:#fde047">' + esc((p && p.name) || '冒險者') + '</b> 在' + NAME + '打倒水龍法利昂，轉出<b style="color:#ef4444">超級 JP</b>：' + esc(amtTxt(cur, got)) + '！</span>'); } catch (e) {} }
+    if (k === 3) { try { var p = P(); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">\ud83d\udc1f\u3010\u904a\u6232\u5ef3\u3011<b style="color:#fde047">' + esc((p && p.name) || '\u5192\u96aa\u8005') + '</b> \u5728' + NAME + '\u6253\u5012\u6c34\u9f8d\u6cd5\u5229\u6602\uff0c\u8f49\u51fa<b style="color:#ef4444">\u8d85\u7d1a JP</b>\uff1a' + esc(amtTxt(cur, got)) + '\uff01</span>'); } catch (e) {} }
   }
   
   function fireWeapon(i, angIn) {
@@ -2956,10 +2956,10 @@
       var rest = st.fish.filter(function (f) { return alive(f); });
       while (n < LASER_N && rest.length) { var t = rest[Math.floor(Math.random() * rest.length)]; n++; trial(t, w.b, w.cur, w); rest = rest.filter(function (x) { return alive(x); }); }   
       st.fx.push({ k: 'laser', ang: ang, life: 700 });
-      st.banner = { t: '🔫 雷射砲！', life: 1200 };
+      st.banner = { t: '\ud83d\udd2b \u96f7\u5c04\u7832\uff01', life: 1200 };
     } else {
       st.weapon = { k: 'drill', x: CANNON.x, y: CANNON.y - 30, vx: Math.cos(ang) * 420, vy: Math.sin(ang) * 420, left: DRILL_N, b: w.b, cur: w.cur, lv: w.lv, t: 0, hitSet: {} };
-      st.banner = { t: '🌀 鑽頭砲！', life: 1200 };
+      st.banner = { t: '\ud83c\udf00 \u947d\u982d\u7832\uff01', life: 1200 };
     }
     hud();
   }
@@ -3061,14 +3061,14 @@
     var lf = st.lock ? lockFish() : null;
     if (lf) { ctx.save(); ctx.strokeStyle = 'rgba(239,68,68,.55)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(CANNON.x, CANNON.y); ctx.lineTo(lf.x, lf.y); ctx.stroke(); ctx.restore(); }
     if (st.aimW != null) { var aw = weapons()[st.aimW]; ctx.save(); ctx.strokeStyle = aw && aw.k === 'laser' ? 'rgba(216,180,254,.9)' : 'rgba(103,232,249,.9)'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(CANNON.x, CANNON.y); ctx.lineTo(CANNON.x + Math.cos(st.aim) * 900, CANNON.y + Math.sin(st.aim) * 900); ctx.stroke(); ctx.restore();
-      ctx.textAlign = 'center'; ctx.font = 'bold 18px Arial,"Microsoft JhengHei",sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#000'; var tt = (aw && aw.k === 'laser' ? '🔫 雷射砲' : '🌀 鑽頭砲') + '：點畫面選方向發射'; ctx.strokeText(tt, VW / 2, VH - 70); ctx.fillStyle = '#fde68a'; ctx.fillText(tt, VW / 2, VH - 70); }
+      ctx.textAlign = 'center'; ctx.font = 'bold 18px Arial,"Microsoft JhengHei",sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#000'; var tt = (aw && aw.k === 'laser' ? '\ud83d\udd2b \u96f7\u5c04\u7832' : '\ud83c\udf00 \u947d\u982d\u7832') + '\uff1a\u9ede\u756b\u9762\u9078\u65b9\u5411\u767c\u5c04'; ctx.strokeText(tt, VW / 2, VH - 70); ctx.fillStyle = '#fde68a'; ctx.fillText(tt, VW / 2, VH - 70); }
     drawCannon(CANNON.x, st.aim, st.lv, true);
     ctx.font = 'bold 12px Arial,"Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#cbd5e1';
     st.npc.forEach(function (n) { ctx.fillText(n.n, n.x, n.top ? 46 : VH - 2); });
-    ctx.fillStyle = '#fde68a'; ctx.fillText(fmtS(bet()) + (st.cur === 'gold' ? '' : ' 顆') + '／發', CANNON.x, VH - 2);
+    ctx.fillStyle = '#fde68a'; ctx.fillText(fmtS(bet()) + (st.cur === 'gold' ? '' : ' \u9846') + '\uff0f\u767c', CANNON.x, VH - 2);
     
     ctx.textAlign = 'left'; ctx.font = 'bold 14px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fca5a5'; ctx.fillText('JP ' + fmt(Math.floor(jpGet(st.cur) / 100)), 10, 20);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#86efac'; ctx.fillText('本場 ' + (st.won - st.spent >= 0 ? '+' : '') + fmtS(st.won - st.spent), VW - 10, 20);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#86efac'; ctx.fillText('\u672c\u5834 ' + (st.won - st.spent >= 0 ? '+' : '') + fmtS(st.won - st.spent), VW - 10, 20);
     if (st.banner && !st.wheel) {
       st.banner.life -= 33; if (st.banner.life <= 0) st.banner = null;
       else { ctx.textAlign = 'center'; ctx.font = 'bold ' + (st.banner.big ? 30 : 22) + 'px Arial,"Microsoft JhengHei",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.strokeText(st.banner.t, VW / 2, 70); ctx.fillStyle = st.banner.big ? '#f87171' : '#fde047'; ctx.fillText(st.banner.t, VW / 2, 70); }
@@ -3083,8 +3083,8 @@
     for (var i = 0; i < n; i++) { ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, rot + i * Math.PI * 2 / n, rot + (i + 1) * Math.PI * 2 / n); ctx.fill();
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot + (i + 0.5) * Math.PI * 2 / n); ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Arial,"Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(WHEEL[i][0], R * 0.62, 6); ctx.restore(); }
     ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.moveTo(cx - 12, cy - R - 16); ctx.lineTo(cx + 12, cy - R - 16); ctx.lineTo(cx, cy - R + 8); ctx.fill();
-    ctx.textAlign = 'center'; ctx.font = 'bold 22px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fde047'; ctx.fillText('🐉 法利昂 JP 轉盤', cx, 40);
-    if (prog >= 1) { ctx.font = 'bold 26px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = w.k === 3 ? '#f87171' : '#fff'; ctx.fillText(WHEEL[w.k][0] + '！' + amtTxt(w.cur, w.got), cx, cy + R + 44); }
+    ctx.textAlign = 'center'; ctx.font = 'bold 22px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fde047'; ctx.fillText('\ud83d\udc09 \u6cd5\u5229\u6602 JP \u8f49\u76e4', cx, 40);
+    if (prog >= 1) { ctx.font = 'bold 26px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = w.k === 3 ? '#f87171' : '#fff'; ctx.fillText(WHEEL[w.k][0] + '\uff01' + amtTxt(w.cur, w.got), cx, cy + R + 44); }
     if (w.t > w.spin + 2600) { st.wheel = null; hud(); }
   }
   function loop(now) {
@@ -3138,7 +3138,7 @@
     var w = el('afk-fish-win');
     if (!w) {
       w = document.createElement('div'); w.id = 'afk-fish-win'; w.className = 'fh-win'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', NAME);
-      w.innerHTML = '<div class="fh-head"><button type="button" class="fh-hb" data-fh="hall" aria-label="回遊戲廳">◀</button><div class="fh-title">🐟 ' + NAME + '<span style="color:#94a3b8;font-weight:600;font-size:12px">　點畫面射擊・按住連發</span></div><button type="button" class="fh-hb" data-fh="close" aria-label="關閉">✕</button></div>'
+      w.innerHTML = '<div class="fh-head"><button type="button" class="fh-hb" data-fh="hall" aria-label="\u56de\u904a\u6232\u5ef3">\u25c0</button><div class="fh-title">\ud83d\udc1f ' + NAME + '<span style="color:#94a3b8;font-weight:600;font-size:12px">\u3000\u9ede\u756b\u9762\u5c04\u64ca\u30fb\u6309\u4f4f\u9023\u767c</span></div><button type="button" class="fh-hb" data-fh="close" aria-label="\u95dc\u9589">\u2715</button></div>'
         + '<canvas class="fh-cv" id="afk-fish-cv" width="800" height="500"></canvas><div class="fh-bar" id="afk-fish-bar"></div><div class="fh-msg" id="afk-fish-msg"></div>';
       document.body.appendChild(w);
       cv = el('afk-fish-cv'); ctx = cv.getContext('2d');
@@ -3148,7 +3148,7 @@
         if (st.aimW != null) { fireWeapon(st.aimW, st.aim); return; }   
         if (st.lockMode) {   
           var best = null, bd = 1e9; st.fish.forEach(function (f) { if (!alive(f)) return; var d = Math.hypot(f.x - p.x, f.y - p.y) - hitR(f); if (d < 80 && d < bd) { bd = d; best = f; } });
-          if (best) { st.lock = best.uid; st.lockKind = best.d.id; st.auto = true; st.msg = '鎖定「' + best.d.n + '」，子彈會追著打；牠沒了會自動換下一隻。'; hud(); }
+          if (best) { st.lock = best.uid; st.lockKind = best.d.id; st.auto = true; st.msg = '\u9396\u5b9a\u300c' + best.d.n + '\u300d\uff0c\u5b50\u5f48\u6703\u8ffd\u8457\u6253\uff1b\u7260\u6c92\u4e86\u6703\u81ea\u52d5\u63db\u4e0b\u4e00\u96bb\u3002'; hud(); }
           return;
         }
         st.firing = true; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
@@ -3177,14 +3177,14 @@
     var bar = el('afk-fish-bar'); if (!bar) return;
     var g = G(), ws = weapons(), h = '';
     h += ['gold', 'dia', 'blood'].map(function (c) { var ok = g && g.curReady(c); return '<button type="button" data-fh="cur:' + c + '"' + (st.cur === c ? ' class="on"' : '') + (ok ? '' : ' disabled') + '>' + ICON[c] + ' ' + CURS[c] + '</button>'; }).join('');
-    h += '<span class="lv"><button type="button" data-fh="lv-" aria-label="降低砲台等級">－</button>Lv' + (st.lv + 1) + '・' + fmtS(bet()) + '<button type="button" data-fh="lv+" aria-label="提高砲台等級">＋</button></span>';
-    h += '<button type="button" data-fh="auto"' + (st.auto ? ' class="on"' : '') + '>' + (st.auto ? '⏸ 停止自動' : '▶ 自動射擊') + '</button>';
-    h += '<button type="button" data-fh="lock"' + (st.lockMode ? ' class="on"' : '') + '>🎯 鎖定' + (st.lockMode ? '（點魚換目標・再按關閉）' : '') + '</button>';
-    h += '<button type="button" data-fh="lockbest">👑 鎖最大隻</button>';
-    ws.forEach(function (w, i) { h += '<button type="button" class="fh-w' + (st.aimW === i ? ' on' : '') + '" data-fh="wp:' + i + '"' + (st.weapon || st.wheel ? ' disabled' : '') + '>' + (st.aimW === i ? '✖ 取消瞄準' : (w.k === 'laser' ? '🔫 雷射砲' : '🌀 鑽頭砲')) + '（' + fmtS(w.b) + (w.cur === 'gold' ? '' : '顆') + '）</button>'; });
+    h += '<span class="lv"><button type="button" data-fh="lv-" aria-label="\u964d\u4f4e\u7832\u53f0\u7b49\u7d1a">\uff0d</button>Lv' + (st.lv + 1) + '\u30fb' + fmtS(bet()) + '<button type="button" data-fh="lv+" aria-label="\u63d0\u9ad8\u7832\u53f0\u7b49\u7d1a">\uff0b</button></span>';
+    h += '<button type="button" data-fh="auto"' + (st.auto ? ' class="on"' : '') + '>' + (st.auto ? '\u23f8 \u505c\u6b62\u81ea\u52d5' : '\u25b6 \u81ea\u52d5\u5c04\u64ca') + '</button>';
+    h += '<button type="button" data-fh="lock"' + (st.lockMode ? ' class="on"' : '') + '>\ud83c\udfaf \u9396\u5b9a' + (st.lockMode ? '\uff08\u9ede\u9b5a\u63db\u76ee\u6a19\u30fb\u518d\u6309\u95dc\u9589\uff09' : '') + '</button>';
+    h += '<button type="button" data-fh="lockbest">\ud83d\udc51 \u9396\u6700\u5927\u96bb</button>';
+    ws.forEach(function (w, i) { h += '<button type="button" class="fh-w' + (st.aimW === i ? ' on' : '') + '" data-fh="wp:' + i + '"' + (st.weapon || st.wheel ? ' disabled' : '') + '>' + (st.aimW === i ? '\u2716 \u53d6\u6d88\u7784\u6e96' : (w.k === 'laser' ? '\ud83d\udd2b \u96f7\u5c04\u7832' : '\ud83c\udf00 \u947d\u982d\u7832')) + '\uff08' + fmtS(w.b) + (w.cur === 'gold' ? '' : '\u9846') + '\uff09</button>'; });
     h += '<span class="sp"></span><span id="afk-fish-bal" style="align-self:center;font-weight:800;color:#fde68a"></span>';
     bar.innerHTML = h; hudBal();
-    var m = el('afk-fish-msg'); if (m) m.textContent = st.msg || '每發 ' + amtTxt(st.cur, bet()) + '；倍數越高越難抓。抓到水龍法利昂會轉 JP 轉盤。';
+    var m = el('afk-fish-msg'); if (m) m.textContent = st.msg || '\u6bcf\u767c ' + amtTxt(st.cur, bet()) + '\uff1b\u500d\u6578\u8d8a\u9ad8\u8d8a\u96e3\u6293\u3002\u6293\u5230\u6c34\u9f8d\u6cd5\u5229\u6602\u6703\u8f49 JP \u8f49\u76e4\u3002';
   }
   function onClick(e) {
     var t = e.target.closest('[data-fh]'); if (!t || t.disabled) return;
@@ -3194,9 +3194,9 @@
     if (p[0] === 'cur') { st.cur = p[1]; st.lv = 0; LS('afk_fish_cur', st.cur); st.msg = ''; return hud(); }
     if (a === 'lv-' || a === 'lv+') { st.lv = Math.max(0, Math.min(LEVELS[st.cur].length - 1, st.lv + (a === 'lv+' ? 1 : -1))); st.msg = ''; return hud(); }
     if (a === 'auto') { st.auto = !st.auto; if (!st.auto) st.lock = null; st.msg = ''; return hud(); }
-    if (a === 'lock') { st.lockMode = !st.lockMode; if (!st.lockMode) { st.lock = null; st.auto = false; st.msg = ''; } else st.msg = '點一隻魚鎖定（點空白處附近也會抓最近的那隻）。'; return hud(); }
+    if (a === 'lock') { st.lockMode = !st.lockMode; if (!st.lockMode) { st.lock = null; st.auto = false; st.msg = ''; } else st.msg = '\u9ede\u4e00\u96bb\u9b5a\u9396\u5b9a\uff08\u9ede\u7a7a\u767d\u8655\u9644\u8fd1\u4e5f\u6703\u6293\u6700\u8fd1\u7684\u90a3\u96bb\uff09\u3002'; return hud(); }
     if (a === 'lockbest') return lockBest();
-    if (p[0] === 'wp') { var wi = Number(p[1]); st.aimW = st.aimW === wi ? null : wi; st.msg = st.aimW != null ? '移動滑鼠／手指瞄準，點畫面發射。' : ''; return hud(); }
+    if (p[0] === 'wp') { var wi = Number(p[1]); st.aimW = st.aimW === wi ? null : wi; st.msg = st.aimW != null ? '\u79fb\u52d5\u6ed1\u9f20\uff0f\u624b\u6307\u7784\u6e96\uff0c\u9ede\u756b\u9762\u767c\u5c04\u3002' : ''; return hud(); }
   }
   function open() {
     var p = P(); if (!p || p.classicMode || !on() || !G()) return false;
@@ -3222,7 +3222,7 @@
     W.loadGame._afkFish = true;
   }
   W.addEventListener('pagehide', function () { try { flushSave(); } catch (e) {} });
-  console.log('[AFK-fishing] 已啟用：' + NAME);
+  console.log('[AFK-fishing] \u5df2\u555f\u7528\uff1a' + NAME);
 })();
 
 }catch(e){try{console.error("[pack] afk-fishing.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

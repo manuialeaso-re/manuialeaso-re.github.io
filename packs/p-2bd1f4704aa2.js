@@ -2,15 +2,15 @@
 ;try{ 
 (function(W){
  'use strict';
- const names={str:'力量',dex:'敏捷',con:'體質',int:'智力',wis:'精神',cha:'魅力'};
+ const names={str:'\u529b\u91cf',dex:'\u654f\u6377',con:'\u9ad4\u8cea',int:'\u667a\u529b',wis:'\u7cbe\u795e',cha:'\u9b45\u529b'};
  
  
  const specs={
-  str:[['getStrMeleeDmg','近距離傷害','',true],['getStrMeleeHit','近距離命中','',true],['getStrMeleeCrit','近距離爆擊率','%',true]],
-  dex:[['getDexRangedDmg','遠距離傷害','',true],['getDexRangedHit','遠距離命中','',true],['getDexRangedCrit','遠距離爆擊率','%',true],['getDexAC','防禦 AC',''],['getDexER','迴避 ER','']],
-  int:[['getIntMagicDmg','魔法傷害','',true],['getIntExtraMp','額外魔法點數','',true],['getIntMagicHit','魔法命中','',true],['getIntMagicCrit','魔法爆擊率','%',true],['getIntMpReduce','MP 消耗減少','%']],
-  con:[['getConGrowth','每級 HP 成長',''],['getConHpRegenMax','HP 自然恢復量上限',''],['getConPotionPct','藥水恢復加成','%']],
-  wis:[['getWisGrowth','每級 MP 成長',''],['getWisMpRegen','MP 自然恢復量',''],['getWisMR','魔法防禦 MR',''],['getWisBlueBonus','藍色藥水回魔加成',''],['wisMpRegenIntervalTicks','自然回魔間隔','秒']],cha:[]
+  str:[['getStrMeleeDmg','\u8fd1\u8ddd\u96e2\u50b7\u5bb3','',true],['getStrMeleeHit','\u8fd1\u8ddd\u96e2\u547d\u4e2d','',true],['getStrMeleeCrit','\u8fd1\u8ddd\u96e2\u7206\u64ca\u7387','%',true]],
+  dex:[['getDexRangedDmg','\u9060\u8ddd\u96e2\u50b7\u5bb3','',true],['getDexRangedHit','\u9060\u8ddd\u96e2\u547d\u4e2d','',true],['getDexRangedCrit','\u9060\u8ddd\u96e2\u7206\u64ca\u7387','%',true],['getDexAC','\u9632\u79a6 AC',''],['getDexER','\u8ff4\u907f ER','']],
+  int:[['getIntMagicDmg','\u9b54\u6cd5\u50b7\u5bb3','',true],['getIntExtraMp','\u984d\u5916\u9b54\u6cd5\u9ede\u6578','',true],['getIntMagicHit','\u9b54\u6cd5\u547d\u4e2d','',true],['getIntMagicCrit','\u9b54\u6cd5\u7206\u64ca\u7387','%',true],['getIntMpReduce','MP \u6d88\u8017\u6e1b\u5c11','%']],
+  con:[['getConGrowth','\u6bcf\u7d1a HP \u6210\u9577',''],['getConHpRegenMax','HP \u81ea\u7136\u6062\u5fa9\u91cf\u4e0a\u9650',''],['getConPotionPct','\u85e5\u6c34\u6062\u5fa9\u52a0\u6210','%']],
+  wis:[['getWisGrowth','\u6bcf\u7d1a MP \u6210\u9577',''],['getWisMpRegen','MP \u81ea\u7136\u6062\u5fa9\u91cf',''],['getWisMR','\u9b54\u6cd5\u9632\u79a6 MR',''],['getWisBlueBonus','\u85cd\u8272\u85e5\u6c34\u56de\u9b54\u52a0\u6210',''],['wisMpRegenIntervalTicks','\u81ea\u7136\u56de\u9b54\u9593\u9694','\u79d2']],cha:[]
  };
  const fmt=n=>String(Math.round(n*10000)/10000),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function describe(stat){
@@ -20,8 +20,8 @@
   const entries=(specs[stat]||[]).map(([key,label,unit,overflow])=>({key,label,unit,overflow,fn:v=>W[key](v,p.cls)})).filter(e=>typeof W[e.key]==='function');
   if(stat==='cha'){
    const owner=v=>({...p,d:{...p.d,cha:v}});
-   if(W.petCharmCombatBonus)entries.push({key:'petCharmCombatBonus',label:'每隻寵物基礎傷害／命中',unit:'',fn:v=>W.petCharmCombatBonus(owner(v)).dmg});
-   if(W._sumDefaultForm&&W._sumCountFor){const form=p.summon?.n||W._sumDefaultForm(p);if(form)entries.push({key:'summonCount',label:form+'召喚數量上限',unit:'隻',fn:v=>W._sumCountFor(form,owner(v))});}
+   if(W.petCharmCombatBonus)entries.push({key:'petCharmCombatBonus',label:'\u6bcf\u96bb\u5bf5\u7269\u57fa\u790e\u50b7\u5bb3\uff0f\u547d\u4e2d',unit:'',fn:v=>W.petCharmCombatBonus(owner(v)).dmg});
+   if(W._sumDefaultForm&&W._sumCountFor){const form=p.summon?.n||W._sumDefaultForm(p);if(form)entries.push({key:'summonCount',label:form+'\u53ec\u559a\u6578\u91cf\u4e0a\u9650',unit:'\u96bb',fn:v=>W._sumCountFor(form,owner(v))});}
   }
   const rows=entries.map(e=>{
    const uncapped=!!(p.rebirth>0&&!p.classicMode&&e.overflow),current=uncapped?total:effective,limit=uncapped?current+100:Math.max(effective,cap);
@@ -35,11 +35,11 @@
  function dismiss(){modal?.remove();modal=null;layer=null;previous?.focus?.({preventScroll:true});}
  function close(){if(layer&&W.AFK_UI)W.AFK_UI.closeLayer(layer);else dismiss();}
  function open(stat){const data=describe(stat);if(!data)return;if(modal)return;previous=document.activeElement;
-  modal=document.createElement('div');modal.id='attribute-help';modal.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="attribute-help-title"><header><h2 id="attribute-help-title">'+esc(data.name)+'・下一個能力門檻</h2><button type="button" aria-label="關閉屬性說明">關閉</button></header><div class="attribute-layout"><aside class="attribute-portrait"><img src="assets/ui/interface-v6/attribute-'+stat+'.svg" alt=""><b>'+esc(data.name)+' '+fmt(data.total)+'</b><small>角色能力・成長門檻</small></aside><div class="attribute-help-body"><p>基本值 '+fmt(data.natural)+' ＋ 其他加成 '+fmt(data.total-data.natural)+' ＝ 總值 '+fmt(data.total)+'</p><p>以目前角色與裝備的屬性公式計算；以下增益為屬性本身的基礎加成，套裝與戰鬥倍率另計。</p>'+data.rows.map(r=>'<article><b>'+esc(r.label)+'</b><span>'+(r.next?'再增加 <strong>'+r.next.points+' 點'+esc(data.name)+'</strong>：'+(r.next.gain>0?'+':'')+fmt(r.next.gain)+esc(r.unit)+'<small>屬性達 '+fmt(r.next.at)+'；目前此項基礎加成 '+fmt(r.base)+esc(r.unit)+'</small>':'目前此項基礎加成 '+fmt(r.base)+esc(r.unit)+'<small>目前公式與屬性上限內，沒有更高門檻。</small>')+'</span></article>').join('')+(data.natural>=data.allocationCap?'<p class="attribute-help-note">基本值已達配點上限 '+data.allocationCap+'。仍可查看裝備與增益能達到的門檻。</p>':'')+(document.querySelector('#tab-stats.is-respec')?'<p>目前正在重新配點；本說明顯示確認配點前的角色數值。</p>':'')+'<p>每項「再增加」都從目前數值起算，不是接續上一列加點。</p></div></div></section>';
+  modal=document.createElement('div');modal.id='attribute-help';modal.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="attribute-help-title"><header><h2 id="attribute-help-title">'+esc(data.name)+'\u30fb\u4e0b\u4e00\u500b\u80fd\u529b\u9580\u6abb</h2><button type="button" aria-label="\u95dc\u9589\u5c6c\u6027\u8aaa\u660e">\u95dc\u9589</button></header><div class="attribute-layout"><aside class="attribute-portrait"><img src="assets/ui/interface-v6/attribute-'+stat+'.svg" alt=""><b>'+esc(data.name)+' '+fmt(data.total)+'</b><small>\u89d2\u8272\u80fd\u529b\u30fb\u6210\u9577\u9580\u6abb</small></aside><div class="attribute-help-body"><p>\u57fa\u672c\u503c '+fmt(data.natural)+' \uff0b \u5176\u4ed6\u52a0\u6210 '+fmt(data.total-data.natural)+' \uff1d \u7e3d\u503c '+fmt(data.total)+'</p><p>\u4ee5\u76ee\u524d\u89d2\u8272\u8207\u88dd\u5099\u7684\u5c6c\u6027\u516c\u5f0f\u8a08\u7b97\uff1b\u4ee5\u4e0b\u589e\u76ca\u70ba\u5c6c\u6027\u672c\u8eab\u7684\u57fa\u790e\u52a0\u6210\uff0c\u5957\u88dd\u8207\u6230\u9b25\u500d\u7387\u53e6\u8a08\u3002</p>'+data.rows.map(r=>'<article><b>'+esc(r.label)+'</b><span>'+(r.next?'\u518d\u589e\u52a0 <strong>'+r.next.points+' \u9ede'+esc(data.name)+'</strong>\uff1a'+(r.next.gain>0?'+':'')+fmt(r.next.gain)+esc(r.unit)+'<small>\u5c6c\u6027\u9054 '+fmt(r.next.at)+'\uff1b\u76ee\u524d\u6b64\u9805\u57fa\u790e\u52a0\u6210 '+fmt(r.base)+esc(r.unit)+'</small>':'\u76ee\u524d\u6b64\u9805\u57fa\u790e\u52a0\u6210 '+fmt(r.base)+esc(r.unit)+'<small>\u76ee\u524d\u516c\u5f0f\u8207\u5c6c\u6027\u4e0a\u9650\u5167\uff0c\u6c92\u6709\u66f4\u9ad8\u9580\u6abb\u3002</small>')+'</span></article>').join('')+(data.natural>=data.allocationCap?'<p class="attribute-help-note">\u57fa\u672c\u503c\u5df2\u9054\u914d\u9ede\u4e0a\u9650 '+data.allocationCap+'\u3002\u4ecd\u53ef\u67e5\u770b\u88dd\u5099\u8207\u589e\u76ca\u80fd\u9054\u5230\u7684\u9580\u6abb\u3002</p>':'')+(document.querySelector('#tab-stats.is-respec')?'<p>\u76ee\u524d\u6b63\u5728\u91cd\u65b0\u914d\u9ede\uff1b\u672c\u8aaa\u660e\u986f\u793a\u78ba\u8a8d\u914d\u9ede\u524d\u7684\u89d2\u8272\u6578\u503c\u3002</p>':'')+'<p>\u6bcf\u9805\u300c\u518d\u589e\u52a0\u300d\u90fd\u5f9e\u76ee\u524d\u6578\u503c\u8d77\u7b97\uff0c\u4e0d\u662f\u63a5\u7e8c\u4e0a\u4e00\u5217\u52a0\u9ede\u3002</p></div></div></section>';
   modal.querySelector('button').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close();});modal.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();modal.querySelector('button').focus();}if(e.key==='Escape'&&!W.AFK_UI){e.preventDefault();close();}});document.body.append(modal);layer=W.AFK_UI?.openLayer(dismiss);modal.querySelector('button').focus();
  }
  function statOf(el){return Object.keys(names).find(s=>el.classList.contains('ability-primary-'+s));}
- function init(){const tab=document.getElementById('tab-stats');if(!tab)return;tab.querySelectorAll('.ability-primary-control').forEach(el=>{const s=statOf(el);el.tabIndex=0;el.setAttribute('aria-label',names[s]+'，查看下一個能力門檻');el.setAttribute('aria-haspopup','dialog');});
+ function init(){const tab=document.getElementById('tab-stats');if(!tab)return;tab.querySelectorAll('.ability-primary-control').forEach(el=>{const s=statOf(el);el.tabIndex=0;el.setAttribute('aria-label',names[s]+'\uff0c\u67e5\u770b\u4e0b\u4e00\u500b\u80fd\u529b\u9580\u6abb');el.setAttribute('aria-haspopup','dialog');});
   tab.addEventListener('click',e=>{if(e.target.closest('button,input,select'))return;const el=e.target.closest('.ability-primary-control');if(el)open(statOf(el));});
   tab.addEventListener('keydown',e=>{if(e.target.matches('.ability-primary-control')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(statOf(e.target));}});
  }
@@ -59,17 +59,17 @@
  let timer=0;
  function display(result){
   const bad=result.issues.some(x=>['critical','warning','repairable'].includes(x.severity));
-  const title=bad?'自動檢查發現資料或顯示設定問題，請開啟存檔與修復查看。':'自動檢查完成；可開啟存檔與修復進行完整檢查。';
+  const title=bad?'\u81ea\u52d5\u6aa2\u67e5\u767c\u73fe\u8cc7\u6599\u6216\u986f\u793a\u8a2d\u5b9a\u554f\u984c\uff0c\u8acb\u958b\u555f\u5b58\u6a94\u8207\u4fee\u5fa9\u67e5\u770b\u3002':'\u81ea\u52d5\u6aa2\u67e5\u5b8c\u6210\uff1b\u53ef\u958b\u555f\u5b58\u6a94\u8207\u4fee\u5fa9\u9032\u884c\u5b8c\u6574\u6aa2\u67e5\u3002';
   ['merge-recovery-entry','merge-recovery-game-entry','lm-recovery'].forEach(id=>{
    const a=document.getElementById(id);if(!a)return;
    a.title=title;a.dataset.saveHealth=bad?'attention':'ok';
-   if(id==='lm-recovery'){const label=a.querySelector('span');if(label)label.textContent=bad?'檢查':'存檔';}
-   else if(id==='merge-recovery-game-entry')a.textContent=bad?'存檔與修復 · 待檢查':'存檔與修復';
+   if(id==='lm-recovery'){const label=a.querySelector('span');if(label)label.textContent=bad?'\u6aa2\u67e5':'\u5b58\u6a94';}
+   else if(id==='merge-recovery-game-entry')a.textContent=bad?'\u5b58\u6a94\u8207\u4fee\u5fa9 · \u5f85\u6aa2\u67e5':'\u5b58\u6a94\u8207\u4fee\u5fa9';
   });
  }
  async function checkNow(){
   const result=await checker.check();
-  if(root.LineageBoot&&root.LineageBoot.events.some(e=>e.type==='resource'))result.issues.push({code:'PROGRAM_RESOURCE',severity:'warning',automatic:false,message:'有程式資源載入失敗，請到修復頁檢查網路與程式版本。'});
+  if(root.LineageBoot&&root.LineageBoot.events.some(e=>e.type==='resource'))result.issues.push({code:'PROGRAM_RESOURCE',severity:'warning',automatic:false,message:'\u6709\u7a0b\u5f0f\u8cc7\u6e90\u8f09\u5165\u5931\u6557\uff0c\u8acb\u5230\u4fee\u5fa9\u9801\u6aa2\u67e5\u7db2\u8def\u8207\u7a0b\u5f0f\u7248\u672c\u3002'});
   display(result);return result;
  }
  function schedule(delay=60000){if(timer)return;timer=setTimeout(()=>{timer=0;checkNow().catch(()=>{});},delay);}

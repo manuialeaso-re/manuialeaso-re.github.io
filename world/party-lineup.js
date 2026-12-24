@@ -96,10 +96,10 @@ window.GiranPartyView = (() => {
           b = document.createElement('button'); b.type = 'button'; b.dataset.giranDeploy = slot; b.className = 'ga-mini-action';
           (card.querySelector('[data-member-buffs]')?.parentElement || card).append(b);
         }
-        const text = active ? '改為待命' : '上場';
+        const text = active ? '\u6539\u70ba\u5f85\u547d' : '\u4e0a\u5834';
         if (b.textContent !== text) b.textContent = text;
         b.disabled = !active && full;
-        b.title = b.disabled ? '上場已滿 ' + (FUSION_CAP + 1) + ' 人，先讓一位改為待命' : '';
+        b.title = b.disabled ? '\u4e0a\u5834\u5df2\u6eff ' + (FUSION_CAP + 1) + ' \u4eba\uff0c\u5148\u8b93\u4e00\u4f4d\u6539\u70ba\u5f85\u547d' : '';
         card.classList.toggle('ga-reserve', !active);
       }
     };

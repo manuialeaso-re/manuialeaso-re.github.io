@@ -7,17 +7,17 @@
  function seeded(seed){let x=seed>>>0;return()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
  function shuffle(a,rng){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
  const TILES=[];
- const civ=[[6,6,'天'],[1,1,'地'],[4,4,'人'],[3,1,'和'],[5,5,'梅'],[3,3,'長三'],[2,2,'板凳'],[6,5,'斧頭'],[6,4,'紅頭十'],[6,1,'高腳七'],[5,1,'大頭六']];
+ const civ=[[6,6,'\u5929'],[1,1,'\u5730'],[4,4,'\u4eba'],[3,1,'\u548c'],[5,5,'\u6885'],[3,3,'\u9577\u4e09'],[2,2,'\u677f\u51f3'],[6,5,'\u65a7\u982d'],[6,4,'\u7d05\u982d\u5341'],[6,1,'\u9ad8\u8173\u4e03'],[5,1,'\u5927\u982d\u516d']];
  civ.forEach(([a,b,name],i)=>{for(let n=0;n<2;n++)TILES.push({id:TILES.length,a,b,name,suit:'c',rank:11-i,group:i<4?4-i:0});});
- [[6,3,'雜九',6,4],[5,4,'雜九',6,4],[6,2,'雜八',5,3],[5,3,'雜八',5,3],[5,2,'雜七',4,2],[4,3,'雜七',4,2],[4,1,'雜五',3,1],[3,2,'雜五',3,1],[4,2,'大六',2,0],[2,1,'細三',1,0]].forEach(([a,b,name,rank,group])=>TILES.push({id:TILES.length,a,b,name,suit:'m',rank,group}));
+ [[6,3,'\u96dc\u4e5d',6,4],[5,4,'\u96dc\u4e5d',6,4],[6,2,'\u96dc\u516b',5,3],[5,3,'\u96dc\u516b',5,3],[5,2,'\u96dc\u4e03',4,2],[4,3,'\u96dc\u4e03',4,2],[4,1,'\u96dc\u4e94',3,1],[3,2,'\u96dc\u4e94',3,1],[4,2,'\u5927\u516d',2,0],[2,1,'\u7d30\u4e09',1,0]].forEach(([a,b,name,rank,group])=>TILES.push({id:TILES.length,a,b,name,suit:'m',rank,group}));
  function combo(ids){
   if(!Array.isArray(ids)||!ids.length||ids.length>4||new Set(ids).size!==ids.length)return null;
   const t=ids.map(i=>TILES[i]);if(t.some(x=>!x))return null;const c=t.filter(x=>x.suit==='c'),m=t.filter(x=>x.suit==='m'),n=t.length;
   if(n===1)return{n,key:t[0].suit,rank:t[0].rank,name:t[0].name};
-  if(n===2&&ids.includes(30)&&ids.includes(31))return{n,key:'supreme',rank:1,name:'至尊'};
-  if(n===2&&c.length===2&&c[0].rank===c[1].rank)return{n,key:'cc',rank:c[0].rank,name:'雙'+c[0].name};
-  if(n===2&&m.length===2&&m[0].rank===m[1].rank)return{n,key:'mm',rank:m[0].rank,name:'雙'+m[0].name};
-  if(c.length&&m.length&&t[0].group>0&&t.every(x=>x.group===t[0].group))return{n,key:'mix'+c.length+m.length,rank:t[0].group,name:({2:'文武',3:'三張',4:'四張'})[n]+['','和五','人七','地八','天九'][t[0].group]};
+  if(n===2&&ids.includes(30)&&ids.includes(31))return{n,key:'supreme',rank:1,name:'\u81f3\u5c0a'};
+  if(n===2&&c.length===2&&c[0].rank===c[1].rank)return{n,key:'cc',rank:c[0].rank,name:'\u96d9'+c[0].name};
+  if(n===2&&m.length===2&&m[0].rank===m[1].rank)return{n,key:'mm',rank:m[0].rank,name:'\u96d9'+m[0].name};
+  if(c.length&&m.length&&t[0].group>0&&t.every(x=>x.group===t[0].group))return{n,key:'mix'+c.length+m.length,rank:t[0].group,name:({2:'\u6587\u6b66',3:'\u4e09\u5f35',4:'\u56db\u5f35'})[n]+['','\u548c\u4e94','\u4eba\u4e03','\u5730\u516b','\u5929\u4e5d'][t[0].group]};
   return null;
  }
  function beats(a,b){return!!a&&!!b&&a.key===b.key&&a.rank>b.rank;}
@@ -26,13 +26,13 @@
  function tianNew(rng,banker=0){const deck=shuffle(TILES.map(t=>t.id),rng);return{hands:[0,1,2,3].map(i=>deck.slice(i*8,i*8+8)),banker,turn:banker,leader:banker,columns:[0,0,0,0],scores:[0,0,0,0],seen:[],trick:[],best:null,winner:banker,history:[],phase:'playing',plays:0};}
  function transfer(g,w,l,n){const v=n*((w===g.banker||l===g.banker)?2:1);g.scores[w]+=v;g.scores[l]-=v;}
  function tianPlay(g,seat,ids,up=true){
-  if(g.phase!=='playing'||seat!==g.turn)throw Error('尚未輪到這個座位');
-  const hand=g.hands[seat];if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!hand.includes(id)))throw Error('手牌不符');
+  if(g.phase!=='playing'||seat!==g.turn)throw Error('\u5c1a\u672a\u8f2a\u5230\u9019\u500b\u5ea7\u4f4d');
+  const hand=g.hands[seat];if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!hand.includes(id)))throw Error('\u624b\u724c\u4e0d\u7b26');
   const c=combo(ids),lead=!g.trick.length,n=lead?ids.length:g.best.n;
-  if(ids.length!==n)throw Error('須跟出相同張數');
+  if(ids.length!==n)throw Error('\u9808\u8ddf\u51fa\u76f8\u540c\u5f35\u6578');
   const early=!lead&&hand.length===1&&g.columns[seat]===0;
-  if(lead&&(!up||!c))throw Error('請選擇合法的領出牌組');
-  if(!lead&&up&&(early||!beats(c,g.best)))throw Error(early?'前七張未取棟，最後單張須墊牌':'牌型不同或不大於目前牌組，請墊牌');
+  if(lead&&(!up||!c))throw Error('\u8acb\u9078\u64c7\u5408\u6cd5\u7684\u9818\u51fa\u724c\u7d44');
+  if(!lead&&up&&(early||!beats(c,g.best)))throw Error(early?'\u524d\u4e03\u5f35\u672a\u53d6\u68df\uff0c\u6700\u5f8c\u55ae\u5f35\u9808\u588a\u724c':'\u724c\u578b\u4e0d\u540c\u6216\u4e0d\u5927\u65bc\u76ee\u524d\u724c\u7d44\uff0c\u8acb\u588a\u724c');
   g.hands[seat]=hand.filter(id=>!ids.includes(id));g.plays++;
   if(up){g.best=c;g.winner=seat;g.seen.push(...ids);}
   g.trick.push({seat,ids:up?ids.slice():null,n,up});
@@ -81,7 +81,7 @@
  const rank=c=>Math.floor(c/4)+1, val=c=>Math.min(10,rank(c));
  function bjValue(cards){let total=cards.reduce((n,c)=>n+val(c),0),soft=cards.some(c=>rank(c)===1)&&total+10<=21;if(soft)total+=10;return{total,soft,bust:total>21,natural:cards.length===2&&total===21};}
  function bjShoe(rng){return{cards:shuffle(Array.from({length:312},(_,i)=>i%52),rng),pos:0,seen:[]};}
- function draw(shoe,publicCard=true){if(shoe.pos>=shoe.cards.length)throw Error('牌靴已空');const c=shoe.cards[shoe.pos++];if(publicCard)shoe.seen.push(c);return c;}
+ function draw(shoe,publicCard=true){if(shoe.pos>=shoe.cards.length)throw Error('\u724c\u9774\u5df2\u7a7a');const c=shoe.cards[shoe.pos++];if(publicCard)shoe.seen.push(c);return c;}
  function hiLoTrue(shoe){let rc=0;for(const c of shoe.seen){const v=val(c);if(v>=2&&v<=6)rc++;else if(v===1||v===10)rc--;}const left=Math.max(52,shoe.cards.length-shoe.pos);return rc/(left/52);}
  function bjNew(shoe,mode){const g={player:[],npc:[],dealer:[],mode,pMult:1,nMult:1,nBase:mode==='legend'?Math.max(1,Math.min(4,Math.floor(1+hiLoTrue(shoe)))):1,phase:'player',npcLog:[]};g.player.push(draw(shoe));g.npc.push(draw(shoe));g.dealer.push(draw(shoe));g.player.push(draw(shoe));g.npc.push(draw(shoe));g.dealer.push(draw(shoe,false));g.dealerNatural=bjValue(g.dealer).natural;return g;}
  function bjReturn(cards,dealer){const a=bjValue(cards),b=bjValue(dealer);if(a.bust)return 0;if(b.natural)return a.natural?1:0;if(a.natural)return 2.5;return b.bust||a.total>b.total?2:a.total===b.total?1:0;}
@@ -104,7 +104,7 @@
   shoe.seen.push(g.dealer[1]);if(!g.dealerNatural)while(bjValue(g.dealer).total<17)g.dealer.push(draw(shoe));
   g.pReturn=bjReturn(g.player,g.dealer);g.nReturn=bjReturn(g.npc,g.dealer);g.pNet=(g.pReturn-1)*g.pMult;g.nNet=(g.nReturn-1)*g.nMult*(g.nBase||1);g.phase='done';
  }
- function bjAct(g,shoe,action){if(g.phase!=='player')throw Error('牌局已結束');if(!['hit','stand','double'].includes(action))throw Error('未知操作');if(action==='double'&&g.player.length!==2)throw Error('只有起手兩張可以加倍');
+ function bjAct(g,shoe,action){if(g.phase!=='player')throw Error('\u724c\u5c40\u5df2\u7d50\u675f');if(!['hit','stand','double'].includes(action))throw Error('\u672a\u77e5\u64cd\u4f5c');if(action==='double'&&g.player.length!==2)throw Error('\u53ea\u6709\u8d77\u624b\u5169\u5f35\u53ef\u4ee5\u52a0\u500d');
   if(action!=='stand')g.player.push(draw(shoe));if(action==='double')g.pMult=2;
   if(action!=='hit'||bjValue(g.player).total>=21)bjFinish(g,shoe);return g;
  }
@@ -132,14 +132,14 @@
 ;try{ 
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.LineagePachinkoCore=factory();})(typeof window==='object'?window:globalThis,function(){'use strict';
  const MACHINES={
-  p99:{name:'翠玉物語',den:99,stDen:39,st:30,chance:20,enter:.5,first:4,later:8,prize:8,color:'#6ec49c'},
-  p199:{name:'黃金騎士',den:199,stDen:59,st:45,chance:30,enter:.55,first:4,later:10,prize:10,color:'#e5c779'},
-  p319:{name:'赤龍降臨',den:319,stDen:89,st:70,chance:50,enter:.6,first:4,later:10,prize:15,color:'#ed8a79'}
+  p99:{name:'\u7fe0\u7389\u7269\u8a9e',den:99,stDen:39,st:30,chance:20,enter:.5,first:4,later:8,prize:8,color:'#6ec49c'},
+  p199:{name:'\u9ec3\u91d1\u9a0e\u58eb',den:199,stDen:59,st:45,chance:30,enter:.55,first:4,later:10,prize:10,color:'#e5c779'},
+  p319:{name:'\u8d64\u9f8d\u964d\u81e8',den:319,stDen:89,st:70,chance:50,enter:.6,first:4,later:10,prize:15,color:'#ed8a79'}
  };
  const copy=x=>JSON.parse(JSON.stringify(x));
  function random(s){s.rng=(s.rng+0x6d2b79f5)>>>0;let t=s.rng;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}
- function create(machine,seed){if(!MACHINES[machine])throw Error('未知柏青哥機台');return{v:2,machine,rng:seed>>>0,clock:0,balls:100,bought:100,spent:0,earned:0,mode:'normal',remaining:0,queue:[],spin:null,bonus:null,flight:[],reels:[1,2,3],last:'調整旋鈕至左打區，始動口入賞後才抽選。',hits:0,chain:0,maxChain:0,rotations:0,seq:0};}
- function add(s,n){if(n!==100)throw Error('每次借球 100 顆');s.balls+=n;s.bought+=n;}
+ function create(machine,seed){if(!MACHINES[machine])throw Error('\u672a\u77e5\u67cf\u9752\u54e5\u6a5f\u53f0');return{v:2,machine,rng:seed>>>0,clock:0,balls:100,bought:100,spent:0,earned:0,mode:'normal',remaining:0,queue:[],spin:null,bonus:null,flight:[],reels:[1,2,3],last:'\u8abf\u6574\u65cb\u9215\u81f3\u5de6\u6253\u5340\uff0c\u59cb\u52d5\u53e3\u5165\u8cde\u5f8c\u624d\u62bd\u9078\u3002',hits:0,chain:0,maxChain:0,rotations:0,seq:0};}
+ function add(s,n){if(n!==100)throw Error('\u6bcf\u6b21\u501f\u7403 100 \u9846');s.balls+=n;s.bought+=n;}
  const PINS=[];for(let row=0;row<9;row++)for(let col=0;col<8;col++){const x=45+col*44+(row%2)*15,y=110+row*38;if(x<115||x>285||y>350)PINS.push({x,y});}
  function award(s,n){s.balls+=n;s.earned+=n;}
  function ticket(s){if(s.queue.length>=4)return;const m=MACHINES[s.machine],den=s.mode==='st'?m.stDen:m.den;
@@ -153,10 +153,10 @@
   s.balls--;s.spent++;s.flight.push({id:++s.seq,start:s.clock,end:s.clock+1350+Math.floor(random(s)*250),right,target,x,wiggle:random(s)*Math.PI*2});
  }
  function finishBonus(s){const m=MACHINES[s.machine],high=s.bonus.high;s.bonus=null;
-  if(high||random(s)<m.enter){s.mode='st';s.remaining=m.st;s.last='確變 ST！請右打・剩餘 '+m.st+' 回轉';}
-  else{s.mode='chance';s.remaining=m.chance;s.last='時短！請右打・剩餘 '+m.chance+' 回轉';}
+  if(high||random(s)<m.enter){s.mode='st';s.remaining=m.st;s.last='\u78ba\u8b8a ST\uff01\u8acb\u53f3\u6253\u30fb\u5269\u9918 '+m.st+' \u56de\u8f49';}
+  else{s.mode='chance';s.remaining=m.chance;s.last='\u6642\u77ed\uff01\u8acb\u53f3\u6253\u30fb\u5269\u9918 '+m.chance+' \u56de\u8f49';}
  }
- function nextRound(s){const b=s.bonus;if(++b.round>b.rounds){finishBonus(s);return;}b.accepted=0;b.until=s.clock+10000;s.last='大當 '+b.round+' / '+b.rounds+' R・右打大入賞口';}
+ function nextRound(s){const b=s.bonus;if(++b.round>b.rounds){finishBonus(s);return;}b.accepted=0;b.until=s.clock+10000;s.last='\u5927\u7576 '+b.round+' / '+b.rounds+' R\u30fb\u53f3\u6253\u5927\u5165\u8cde\u53e3';}
  function arrive(s,b){
   if(b.target==='attacker'&&s.bonus){award(s,MACHINES[s.machine].prize);if(++s.bonus.accepted>=10)nextRound(s);}
   else if(b.target==='start'&&!s.bonus){award(s,3);ticket(s);}
@@ -168,15 +168,15 @@
   const landed=s.flight.filter(b=>b.end<=s.clock);s.flight=s.flight.filter(b=>b.end>s.clock);landed.forEach(b=>arrive(s,b));
   if(s.bonus&&s.clock>=s.bonus.until)nextRound(s);
   if(s.spin&&s.clock>=s.spin.until){const t=s.spin.ticket;s.reels=t.reels;s.spin=null;s.rotations++;
-    if(t.hit){const m=MACHINES[s.machine];s.hits++;s.chain++;s.maxChain=Math.max(s.chain,s.maxChain);s.mode='bonus';s.bonus={round:1,rounds:t.high?m.later:m.first,accepted:0,until:s.clock+10000,high:t.high};s.last='大當！'+s.chain+' 連莊・請右打';}
-    else {s.last='未中獎';if(['st','chance'].includes(s.mode)&&s.remaining<=0){s.mode='normal';s.chain=0;s.last='回到通常・請左打';}}
+    if(t.hit){const m=MACHINES[s.machine];s.hits++;s.chain++;s.maxChain=Math.max(s.chain,s.maxChain);s.mode='bonus';s.bonus={round:1,rounds:t.high?m.later:m.first,accepted:0,until:s.clock+10000,high:t.high};s.last='\u5927\u7576\uff01'+s.chain+' \u9023\u838a\u30fb\u8acb\u53f3\u6253';}
+    else {s.last='\u672a\u4e2d\u734e';if(['st','chance'].includes(s.mode)&&s.remaining<=0){s.mode='normal';s.chain=0;s.last='\u56de\u5230\u901a\u5e38\u30fb\u8acb\u5de6\u6253';}}
   }
-  if(!s.spin&&!s.bonus&&s.queue.length){const t=s.queue.shift();s.spin={ticket:t,start:s.clock,until:s.clock+(s.mode==='normal'?2300:1100)};if(['st','chance'].includes(s.mode))s.remaining=Math.max(0,s.remaining-1);s.last=t.reels[0]===t.reels[1]?'REACH・聽牌演出':'圖柄變動中';}
+  if(!s.spin&&!s.bonus&&s.queue.length){const t=s.queue.shift();s.spin={ticket:t,start:s.clock,until:s.clock+(s.mode==='normal'?2300:1100)};if(['st','chance'].includes(s.mode))s.remaining=Math.max(0,s.remaining-1);s.last=t.reels[0]===t.reels[1]?'REACH\u30fb\u807d\u724c\u6f14\u51fa':'\u5716\u67c4\u8b8a\u52d5\u4e2d';}
  }
  
  
  function batch(before,power,shoot=true,trace=false,continuous=false){
-  const s=copy(before);if(s.v!==2||!MACHINES[s.machine])throw Error('機台存檔版本不符');
+  const s=copy(before);if(s.v!==2||!MACHINES[s.machine])throw Error('\u6a5f\u53f0\u5b58\u6a94\u7248\u672c\u4e0d\u7b26');
   power=Math.max(0,Math.min(100,Number(power)||0));const frames=[];
   const steps=continuous?60:96;
   const gap=continuous===2?4:12;   
@@ -199,64 +199,64 @@
 ;try{ 
 (function(W){'use strict';
  const C=W.LineageArcadeCore,H=W.__afkGameHall,G=W.LineageGrowth;
- const NAMES={tian:'四人打天九',bj:'21 點',pin:'柏青哥機台'};
+ const NAMES={tian:'\u56db\u4eba\u6253\u5929\u4e5d',bj:'21 \u9ede',pin:'\u67cf\u9752\u54e5\u6a5f\u53f0'};
  const STAKES={tian:{gold:[10000,50000,100000,500000,1000000],dia:[20,100,200,1000,2000],blood:[2,10,20,100,200]},bj:{gold:[10000,50000,100000,500000,1000000],dia:[20,100,200,1000,2000],blood:[2,10,20,100,200]},pin:{gold:[50000],dia:[100],blood:[10]}};
  const P=()=>typeof player!=='undefined'&&player&&player.cls?player:null;
  let busy=false,blocked=false;
- function data(){const p=P();if(!p)throw Error('請先進入角色');if(p.afkArcade===undefined)p.afkArcade={v:1,seq:0,round:null,frac:{gold:0,dia:0,blood:0},history:[],stats:{},banker:{normal:0,expert:0,legend:0},shoes:{}};
-  const d=p.afkArcade;if(!d||d.v!==1||!d.frac||!d.history||!d.stats||!d.banker||!d.shoes)throw Error('小遊戲資料版本異常，請保留存檔並使用存檔修復');return d;
+ function data(){const p=P();if(!p)throw Error('\u8acb\u5148\u9032\u5165\u89d2\u8272');if(p.afkArcade===undefined)p.afkArcade={v:1,seq:0,round:null,frac:{gold:0,dia:0,blood:0},history:[],stats:{},banker:{normal:0,expert:0,legend:0},shoes:{}};
+  const d=p.afkArcade;if(!d||d.v!==1||!d.frac||!d.history||!d.stats||!d.banker||!d.shoes)throw Error('\u5c0f\u904a\u6232\u8cc7\u6599\u7248\u672c\u7570\u5e38\uff0c\u8acb\u4fdd\u7559\u5b58\u6a94\u4e26\u4f7f\u7528\u5b58\u6a94\u4fee\u5fa9');return d;
  }
  function seed(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0];}
  function active(){const r=data().round;return r&&!r.settled?r:null;}
- function check(){if(blocked)throw Error('交易回復尚未完成，請先下載交易備份');const p=P();if(!p||p.dead||p.classicMode)throw Error('請使用存活的非經典角色');if(busy)throw Error('正在保存上一個操作');return p;}
+ function check(){if(blocked)throw Error('\u4ea4\u6613\u56de\u5fa9\u5c1a\u672a\u5b8c\u6210\uff0c\u8acb\u5148\u4e0b\u8f09\u4ea4\u6613\u5099\u4efd');const p=P();if(!p||p.dead||p.classicMode)throw Error('\u8acb\u4f7f\u7528\u5b58\u6d3b\u7684\u975e\u7d93\u5178\u89d2\u8272');if(busy)throw Error('\u6b63\u5728\u4fdd\u5b58\u4e0a\u4e00\u500b\u64cd\u4f5c');return p;}
  function transact(label,fn){check();
   const disk=_saveUnwrap(_lzGet('lineage_idle_save_'+currentSlot));
-  if(disk.signed&&!disk.ok)throw Error('存檔完整性檢查失敗，未進行交易');
-  if(disk.payload){const stored=JSON.parse(disk.payload).p.afkArcade,live=data();if(JSON.stringify(stored)!==JSON.stringify(live)&&!(stored===undefined&&live.seq===0&&!live.round))throw Error('角色的小遊戲資料已被其他分頁更新，請重新讀取角色');}
+  if(disk.signed&&!disk.ok)throw Error('\u5b58\u6a94\u5b8c\u6574\u6027\u6aa2\u67e5\u5931\u6557\uff0c\u672a\u9032\u884c\u4ea4\u6613');
+  if(disk.payload){const stored=JSON.parse(disk.payload).p.afkArcade,live=data();if(JSON.stringify(stored)!==JSON.stringify(live)&&!(stored===undefined&&live.seq===0&&!live.round))throw Error('\u89d2\u8272\u7684\u5c0f\u904a\u6232\u8cc7\u6599\u5df2\u88ab\u5176\u4ed6\u5206\u9801\u66f4\u65b0\uff0c\u8acb\u91cd\u65b0\u8b80\u53d6\u89d2\u8272');}
   busy=true;const log=W.logSys;
   
-  if(typeof log==='function')W.logSys=function(message){if(message==='遊戲進度已儲存。')return;return log.apply(this,arguments);};
+  if(typeof log==='function')W.logSys=function(message){if(message==='\u904a\u6232\u9032\u5ea6\u5df2\u5132\u5b58\u3002')return;return log.apply(this,arguments);};
   try{return G.transaction(label,fn,(disk,p)=>JSON.stringify(disk.p.afkArcade)===JSON.stringify(p.afkArcade)&&disk.p.gold===p.gold&&JSON.stringify(disk.p.inv)===JSON.stringify(p.inv));}
-  catch(e){if(/回復失敗/.test(e.message))blocked=true;throw e;}
+  catch(e){if(/\u56de\u5fa9\u5931\u6557/.test(e.message))blocked=true;throw e;}
   finally{if(typeof log==='function')W.logSys=log;busy=false;}
  }
  function settle(d,r){if(r.settled)return;let raw=r.game==='tian'?r.reserve+r.g.scores[0]*r.stake:r.game==='bj'?r.reserve+r.g.pNet*r.stake:r.g.v===2?r.g.s.balls*r.stake/100:r.stake*r.g.mult;
-  if(!Number.isFinite(raw)||raw<0||raw>Number.MAX_SAFE_INTEGER/100)throw Error('派彩金額超出安全範圍');
+  if(!Number.isFinite(raw)||raw<0||raw>Number.MAX_SAFE_INTEGER/100)throw Error('\u6d3e\u5f69\u91d1\u984d\u8d85\u51fa\u5b89\u5168\u7bc4\u570d');
   if(r.mode==='legend'&&raw>r.reserve){const bn=(raw-r.reserve)*0.05;raw+=bn;r.legendBonus=bn;d.legendWins=(d.legendWins||0)+1;}
   const cents=Math.round(raw*100)+(d.frac[r.cur]||0),pay=Math.floor(cents/100);d.frac[r.cur]=cents%100;
   if(r.cur!=='gold'&&W.__afkGam){if(W.__afkGam.isDone(r.id)){r.settled=true;r.returned=0;r.finished=Date.now();return;}W.__afkGam.done(r.id);}    
-  if(pay&&!H.credit(r.cur,pay))throw Error('派彩入帳失敗');r.settled=true;r.returned=pay;r.finished=Date.now();
+  if(pay&&!H.credit(r.cur,pay))throw Error('\u6d3e\u5f69\u5165\u5e33\u5931\u6557');r.settled=true;r.returned=pay;r.finished=Date.now();
   const key=r.game+':'+r.mode+':'+r.cur,s=d.stats[key]||(d.stats[key]={rounds:0,net:0,win:0,playerPoints:0,aiPoints:0});s.rounds++;s.net+=raw-r.reserve;if(raw>r.reserve)s.win++;
   if(r.game==='bj'){s.playerPoints+=r.g.pNet;s.aiPoints+=r.g.nNet;}if(r.game==='tian')d.banker[r.mode]=r.g.lastWinner;
   const bet=r.game==='bj'?r.stake*r.g.pMult:r.reserve,won=r.game==='bj'?r.g.pReturn*bet:raw;
   H.statAdd('arcade-'+r.game+'-'+r.mode,r.cur,bet,won,bet?won/bet:0,true);
   d.history.unshift({id:r.id,game:r.game,mode:r.mode,cur:r.cur,net:raw-r.reserve,at:r.finished});d.history=d.history.slice(0,30);
  }
- function start(game,mode,cur,stake,power=55,machine='p99'){check();if(active())throw Error('請先完成目前已付款的牌局');if(!NAMES[game]||!(game==='pin'?!!W.LineagePachinkoCore.MACHINES[machine]:['normal','expert','legend'].includes(mode))||!STAKES[game][cur]?.includes(stake))throw Error('下注選項不符');if(game==='pin')mode=machine;
-  const reserve=stake*(game==='tian'?256:game==='bj'?2:1);if(!H.curReady(cur)||H.balance(cur)<reserve)throw Error('餘額不足，本局需預留 '+reserve.toLocaleString()+' '+H.CURS[cur]);
+ function start(game,mode,cur,stake,power=55,machine='p99'){check();if(active())throw Error('\u8acb\u5148\u5b8c\u6210\u76ee\u524d\u5df2\u4ed8\u6b3e\u7684\u724c\u5c40');if(!NAMES[game]||!(game==='pin'?!!W.LineagePachinkoCore.MACHINES[machine]:['normal','expert','legend'].includes(mode))||!STAKES[game][cur]?.includes(stake))throw Error('\u4e0b\u6ce8\u9078\u9805\u4e0d\u7b26');if(game==='pin')mode=machine;
+  const reserve=stake*(game==='tian'?256:game==='bj'?2:1);if(!H.curReady(cur)||H.balance(cur)<reserve)throw Error('\u9918\u984d\u4e0d\u8db3\uff0c\u672c\u5c40\u9700\u9810\u7559 '+reserve.toLocaleString()+' '+H.CURS[cur]);
   const d=C.copy(data()),randomSeed=seed(),rng=C.seeded(randomSeed),r={id:Date.now().toString(36)+'-'+(++d.seq)+'-'+randomSeed,game,mode,cur,stake,reserve,created:Date.now(),settled:false};
   if(game==='tian')r.g=C.tianNew(rng,d.banker[mode]||0);
   if(game==='bj'){let shoe=d.shoes[mode];if(!shoe||shoe.cards.length-shoe.pos<60)shoe=d.shoes[mode]=C.bjShoe(rng);r.g=C.bjNew(shoe,mode);if(r.g.dealerNatural||C.bjValue(r.g.player).natural)C.bjFinish(r.g,shoe);}
   if(game==='pin')r.g={v:2,phase:'playing',s:W.LineagePachinkoCore.create(machine,randomSeed),batch:null};
   d.round=r;
-  return transact('開始'+NAMES[game],()=>{if(!H.debit(cur,reserve))throw Error('扣款失敗');P().afkArcade=d;if(r.g.phase==='done')settle(d,r);return r;});
+  return transact('\u958b\u59cb'+NAMES[game],()=>{if(!H.debit(cur,reserve))throw Error('\u6263\u6b3e\u5931\u6557');P().afkArcade=d;if(r.g.phase==='done')settle(d,r);return r;});
  }
- function act(id,action,extra){check();const d=C.copy(data()),r=d.round;if(!r||r.id!==id||r.settled)throw Error('這局已結算或不屬於目前角色');
-  if(r.game==='tian'){if(action!=='play')throw Error('未知操作');C.tianPlay(r.g,extra.seat,extra.ids,extra.up);}
+ function act(id,action,extra){check();const d=C.copy(data()),r=d.round;if(!r||r.id!==id||r.settled)throw Error('\u9019\u5c40\u5df2\u7d50\u7b97\u6216\u4e0d\u5c6c\u65bc\u76ee\u524d\u89d2\u8272');
+  if(r.game==='tian'){if(action!=='play')throw Error('\u672a\u77e5\u64cd\u4f5c');C.tianPlay(r.g,extra.seat,extra.ids,extra.up);}
   if(r.game==='bj')C.bjAct(r.g,d.shoes[r.mode],action);
   let debit=0;
   if(r.game==='pin'){
-    if(r.g.v!==2){if(action!=='finish')throw Error('請先結算舊版落球紀錄');r.g.phase='done';}
+    if(r.g.v!==2){if(action!=='finish')throw Error('\u8acb\u5148\u7d50\u7b97\u820a\u7248\u843d\u7403\u7d00\u9304');r.g.phase='done';}
     else if(action==='batch'){
-      if(r.g.batch)throw Error('上一批演出尚未完成');
+      if(r.g.batch)throw Error('\u4e0a\u4e00\u6279\u6f14\u51fa\u5c1a\u672a\u5b8c\u6210');
       const before=C.copy(r.g.s),power=Math.max(0,Math.min(100,Number(extra?.power)||0)),shoot=!!extra?.shoot;
       r.g.s=W.LineagePachinkoCore.fastBatch(before,power,shoot).state;r.g.batch={before,power,shoot,flow:2};
-    }else if(action==='ack-batch'){if(!r.g.batch)throw Error('這批已完成');r.g.batch=null;}
-    else if(action==='lend'){if(r.g.batch)throw Error('請先停止發射');if(r.stake!==STAKES.pin[r.cur]?.[0])throw Error('這局沿用舊球價，請先結束兌回持球，再以新球價入座');debit=STAKES.pin[r.cur][0];if(!H.curReady(r.cur)||H.balance(r.cur)<debit)throw Error('借球餘額不足');W.LineagePachinkoCore.add(r.g.s,100);r.reserve+=debit;}
-    else if(action==='finish'){if(r.g.batch)throw Error('請等這批球完成');if((W.LineagePachinkoCore.busy(r.g.s)||r.g.s.mode!=='normal')&&!extra?.forfeit)throw Error('尚有抽選或連莊機會，請確認結束');r.g.phase='done';}
-    else throw Error('未知操作');
+    }else if(action==='ack-batch'){if(!r.g.batch)throw Error('\u9019\u6279\u5df2\u5b8c\u6210');r.g.batch=null;}
+    else if(action==='lend'){if(r.g.batch)throw Error('\u8acb\u5148\u505c\u6b62\u767c\u5c04');if(r.stake!==STAKES.pin[r.cur]?.[0])throw Error('\u9019\u5c40\u6cbf\u7528\u820a\u7403\u50f9\uff0c\u8acb\u5148\u7d50\u675f\u514c\u56de\u6301\u7403\uff0c\u518d\u4ee5\u65b0\u7403\u50f9\u5165\u5ea7');debit=STAKES.pin[r.cur][0];if(!H.curReady(r.cur)||H.balance(r.cur)<debit)throw Error('\u501f\u7403\u9918\u984d\u4e0d\u8db3');W.LineagePachinkoCore.add(r.g.s,100);r.reserve+=debit;}
+    else if(action==='finish'){if(r.g.batch)throw Error('\u8acb\u7b49\u9019\u6279\u7403\u5b8c\u6210');if((W.LineagePachinkoCore.busy(r.g.s)||r.g.s.mode!=='normal')&&!extra?.forfeit)throw Error('\u5c1a\u6709\u62bd\u9078\u6216\u9023\u838a\u6a5f\u6703\uff0c\u8acb\u78ba\u8a8d\u7d50\u675f');r.g.phase='done';}
+    else throw Error('\u672a\u77e5\u64cd\u4f5c');
   }
-  return transact('保存'+NAMES[r.game]+'牌局',()=>{if(debit&&!H.debit(r.cur,debit))throw Error('借球扣款失敗');P().afkArcade=d;if(r.g.phase==='done')settle(d,r);return r;});
+  return transact('\u4fdd\u5b58'+NAMES[r.game]+'\u724c\u5c40',()=>{if(debit&&!H.debit(r.cur,debit))throw Error('\u501f\u7403\u6263\u6b3e\u5931\u6557');P().afkArcade=d;if(r.g.phase==='done')settle(d,r);return r;});
  }
  W.LineageArcadeRuntime={NAMES,STAKES,data,active,start,act,transact,balance:H.balance,currencies:H.CURS,seed,backup:G.downloadBackup};
 })(window);
@@ -267,48 +267,48 @@
  const C=W.LineagePachinkoCore,R=W.LineageArcadeRuntime;
  let machine='p99',power=56,running=false,frame=0,timer=0,token=0,ctx=null,wantExit=false;
  const fmt=n=>Number(n).toLocaleString(),btn=(a,t,disabled=false)=>'<button type="button" class="arc-btn" data-pachi="'+a+'"'+(disabled?' disabled':'')+'>'+t+'</button>';
- const rules='每 100 顆球固定為 50,000 金幣／100 龍鑽／10 血龍鑽，三種幣別擇一支付，三台機器價格相同。按一次「開始連續發射」就會持續射出持球，直到用完或按下停止；入賞獲得的賞球也會接著發射，不會自動花錢借球。結束時依本局球價兌回剩餘持球，零頭累積。一般狀態左打，始動口入賞退 3 球並抽一次；變動中最多保留 4 球，滿保留後入賞只退賞球、不追加抽選。側入賞退 5 球。大當請右打：大入賞口每 R 最多接 10 球，10 秒未滿也關閉該 R。ST／時短右打電動始動口，入賞退 1 球；ST 使用各機台高機率，時短沿用通常機率。每次抽選獨立，連輸不提高下次機率；演出不改變結果。這是原創柏青哥規格與入賞模型，不宣稱任何商用實機的精確還原。關窗會保存進度並暫停發射，回來後可繼續。';
- function spec(id){const m=C.MACHINES[id];return '通常 1/'+m.den+' · ST 1/'+m.stDen+'（'+m.st+' 回）\n初當 '+m.first+'R／ST 大當 '+m.later+'R · 每入賞 '+m.prize+' 球\n初當 '+Math.round(m.enter*100)+'% 進 ST；否則時短 '+m.chance+' 回';}
+ const rules='\u6bcf 100 \u9846\u7403\u56fa\u5b9a\u70ba 50,000 \u91d1\u5e63\uff0f100 \u9f8d\u947d\uff0f10 \u8840\u9f8d\u947d\uff0c\u4e09\u7a2e\u5e63\u5225\u64c7\u4e00\u652f\u4ed8\uff0c\u4e09\u53f0\u6a5f\u5668\u50f9\u683c\u76f8\u540c\u3002\u6309\u4e00\u6b21\u300c\u958b\u59cb\u9023\u7e8c\u767c\u5c04\u300d\u5c31\u6703\u6301\u7e8c\u5c04\u51fa\u6301\u7403\uff0c\u76f4\u5230\u7528\u5b8c\u6216\u6309\u4e0b\u505c\u6b62\uff1b\u5165\u8cde\u7372\u5f97\u7684\u8cde\u7403\u4e5f\u6703\u63a5\u8457\u767c\u5c04\uff0c\u4e0d\u6703\u81ea\u52d5\u82b1\u9322\u501f\u7403\u3002\u7d50\u675f\u6642\u4f9d\u672c\u5c40\u7403\u50f9\u514c\u56de\u5269\u9918\u6301\u7403\uff0c\u96f6\u982d\u7d2f\u7a4d\u3002\u4e00\u822c\u72c0\u614b\u5de6\u6253\uff0c\u59cb\u52d5\u53e3\u5165\u8cde\u9000 3 \u7403\u4e26\u62bd\u4e00\u6b21\uff1b\u8b8a\u52d5\u4e2d\u6700\u591a\u4fdd\u7559 4 \u7403\uff0c\u6eff\u4fdd\u7559\u5f8c\u5165\u8cde\u53ea\u9000\u8cde\u7403\u3001\u4e0d\u8ffd\u52a0\u62bd\u9078\u3002\u5074\u5165\u8cde\u9000 5 \u7403\u3002\u5927\u7576\u8acb\u53f3\u6253\uff1a\u5927\u5165\u8cde\u53e3\u6bcf R \u6700\u591a\u63a5 10 \u7403\uff0c10 \u79d2\u672a\u6eff\u4e5f\u95dc\u9589\u8a72 R\u3002ST\uff0f\u6642\u77ed\u53f3\u6253\u96fb\u52d5\u59cb\u52d5\u53e3\uff0c\u5165\u8cde\u9000 1 \u7403\uff1bST \u4f7f\u7528\u5404\u6a5f\u53f0\u9ad8\u6a5f\u7387\uff0c\u6642\u77ed\u6cbf\u7528\u901a\u5e38\u6a5f\u7387\u3002\u6bcf\u6b21\u62bd\u9078\u7368\u7acb\uff0c\u9023\u8f38\u4e0d\u63d0\u9ad8\u4e0b\u6b21\u6a5f\u7387\uff1b\u6f14\u51fa\u4e0d\u6539\u8b8a\u7d50\u679c\u3002\u9019\u662f\u539f\u5275\u67cf\u9752\u54e5\u898f\u683c\u8207\u5165\u8cde\u6a21\u578b\uff0c\u4e0d\u5ba3\u7a31\u4efb\u4f55\u5546\u7528\u5be6\u6a5f\u7684\u7cbe\u78ba\u9084\u539f\u3002\u95dc\u7a97\u6703\u4fdd\u5b58\u9032\u5ea6\u4e26\u66ab\u505c\u767c\u5c04\uff0c\u56de\u4f86\u5f8c\u53ef\u7e7c\u7e8c\u3002';
+ function spec(id){const m=C.MACHINES[id];return '\u901a\u5e38 1/'+m.den+' · ST 1/'+m.stDen+'\uff08'+m.st+' \u56de\uff09\n\u521d\u7576 '+m.first+'R\uff0fST \u5927\u7576 '+m.later+'R · \u6bcf\u5165\u8cde '+m.prize+' \u7403\n\u521d\u7576 '+Math.round(m.enter*100)+'% \u9032 ST\uff1b\u5426\u5247\u6642\u77ed '+m.chance+' \u56de';}
  function html(r,options){
   ctx={...ctx,...options};
-  if(r&&!r.settled&&r.g.v!==2)return '<div class="arc-status">這是前版已付款的落球紀錄，先依原結果結清後即可選擇新機台。</div>'+btn('legacy','結算舊紀錄');
+  if(r&&!r.settled&&r.g.v!==2)return '<div class="arc-status">\u9019\u662f\u524d\u7248\u5df2\u4ed8\u6b3e\u7684\u843d\u7403\u7d00\u9304\uff0c\u5148\u4f9d\u539f\u7d50\u679c\u7d50\u6e05\u5f8c\u5373\u53ef\u9078\u64c7\u65b0\u6a5f\u53f0\u3002</div>'+btn('legacy','\u7d50\u7b97\u820a\u7d00\u9304');
   const active=r&&!r.settled,s=active?r.g.s:null,oldPrice=active&&r.stake!==R.STAKES.pin[r.cur][0];if(s)machine=s.machine;
-  const picker=active?'':'<div class="pachi-machines">'+Object.entries(C.MACHINES).map(([id,m])=>'<button type="button" data-pachi="machine:'+id+'" class="pachi-machine '+(machine===id?'on':'')+'"><strong>'+m.name+'</strong><b>1 / '+m.den+'</b><small>'+(id==='p99'?'甘デジ':id==='p199'?'輕中量':'重型')+'</small></button>').join('')+'</div>';
-  return picker+'<div class="pachi-spec">'+spec(machine).replaceAll('\n','<br>')+'</div><div class="pachi-layout"><div class="pachi-cabinet"><canvas id="pachi-board" width="420" height="560" aria-label="柏青哥盤面、中央抽選螢幕、四格保留與右側大入賞口"></canvas><div class="pachi-tray"><span>持球 <b id="pachi-balls">'+fmt(s?.balls||0)+'</b></span><span>大當 <b id="pachi-hits">'+(s?.hits||0)+'</b></span><span>回轉 <b id="pachi-spins">'+(s?.rotations||0)+'</b></span></div></div><div class="pachi-operation"><p id="pachi-state" role="status">'+(s?.last||'選擇機台與幣別，借球後開始遊玩。')+'</p><label class="pachi-handle">發射旋鈕 <b id="pachi-power">'+power+'%</b><input id="pachi-handle" type="range" min="0" max="100" value="'+power+'" aria-label="柏青哥發射力度"></label><div class="pachi-aim">'+btn('left','↖ 左打')+btn('right','右打 ↗')+'</div><div class="arc-controls pachi-controls">'+(active?btn('fire',running?'停止連續發射':'開始連續發射',!running&&!s.balls&&!C.busy(s))+btn('lend','借球 +100',!!r.g.batch||running||oldPrice)+btn('exit','結束並兌回持球'):btn('enter','借 100 球・入座',options.blocked))+'</div><p class="arc-note">按一次持續發射至持球用完，可中途停止。一般左打；大當／ST／時短請右打。用完不自動借球，關窗暫停並保存。</p>'+(oldPrice?'<p class="arc-note">這局保留舊球價：每 100 顆 '+fmt(r.stake)+' '+R.currencies[r.cur]+'。請先結束兌回，再以新球價借球。</p>':'')+(r?.settled?'<div class="arc-result">上一場已兌回 '+fmt(r.returned)+' '+R.currencies[r.cur]+'</div>':'')+'</div></div>';
+  const picker=active?'':'<div class="pachi-machines">'+Object.entries(C.MACHINES).map(([id,m])=>'<button type="button" data-pachi="machine:'+id+'" class="pachi-machine '+(machine===id?'on':'')+'"><strong>'+m.name+'</strong><b>1 / '+m.den+'</b><small>'+(id==='p99'?'\u7518\u30c7\u30b8':id==='p199'?'\u8f15\u4e2d\u91cf':'\u91cd\u578b')+'</small></button>').join('')+'</div>';
+  return picker+'<div class="pachi-spec">'+spec(machine).replaceAll('\n','<br>')+'</div><div class="pachi-layout"><div class="pachi-cabinet"><canvas id="pachi-board" width="420" height="560" aria-label="\u67cf\u9752\u54e5\u76e4\u9762\u3001\u4e2d\u592e\u62bd\u9078\u87a2\u5e55\u3001\u56db\u683c\u4fdd\u7559\u8207\u53f3\u5074\u5927\u5165\u8cde\u53e3"></canvas><div class="pachi-tray"><span>\u6301\u7403 <b id="pachi-balls">'+fmt(s?.balls||0)+'</b></span><span>\u5927\u7576 <b id="pachi-hits">'+(s?.hits||0)+'</b></span><span>\u56de\u8f49 <b id="pachi-spins">'+(s?.rotations||0)+'</b></span></div></div><div class="pachi-operation"><p id="pachi-state" role="status">'+(s?.last||'\u9078\u64c7\u6a5f\u53f0\u8207\u5e63\u5225\uff0c\u501f\u7403\u5f8c\u958b\u59cb\u904a\u73a9\u3002')+'</p><label class="pachi-handle">\u767c\u5c04\u65cb\u9215 <b id="pachi-power">'+power+'%</b><input id="pachi-handle" type="range" min="0" max="100" value="'+power+'" aria-label="\u67cf\u9752\u54e5\u767c\u5c04\u529b\u5ea6"></label><div class="pachi-aim">'+btn('left','\u2196 \u5de6\u6253')+btn('right','\u53f3\u6253 \u2197')+'</div><div class="arc-controls pachi-controls">'+(active?btn('fire',running?'\u505c\u6b62\u9023\u7e8c\u767c\u5c04':'\u958b\u59cb\u9023\u7e8c\u767c\u5c04',!running&&!s.balls&&!C.busy(s))+btn('lend','\u501f\u7403 +100',!!r.g.batch||running||oldPrice)+btn('exit','\u7d50\u675f\u4e26\u514c\u56de\u6301\u7403'):btn('enter','\u501f 100 \u7403\u30fb\u5165\u5ea7',options.blocked))+'</div><p class="arc-note">\u6309\u4e00\u6b21\u6301\u7e8c\u767c\u5c04\u81f3\u6301\u7403\u7528\u5b8c\uff0c\u53ef\u4e2d\u9014\u505c\u6b62\u3002\u4e00\u822c\u5de6\u6253\uff1b\u5927\u7576\uff0fST\uff0f\u6642\u77ed\u8acb\u53f3\u6253\u3002\u7528\u5b8c\u4e0d\u81ea\u52d5\u501f\u7403\uff0c\u95dc\u7a97\u66ab\u505c\u4e26\u4fdd\u5b58\u3002</p>'+(oldPrice?'<p class="arc-note">\u9019\u5c40\u4fdd\u7559\u820a\u7403\u50f9\uff1a\u6bcf 100 \u9846 '+fmt(r.stake)+' '+R.currencies[r.cur]+'\u3002\u8acb\u5148\u7d50\u675f\u514c\u56de\uff0c\u518d\u4ee5\u65b0\u7403\u50f9\u501f\u7403\u3002</p>':'')+(r?.settled?'<div class="arc-result">\u4e0a\u4e00\u5834\u5df2\u514c\u56de '+fmt(r.returned)+' '+R.currencies[r.cur]+'</div>':'')+'</div></div>';
  }
  function suspend(){token++;running=false;wantExit=false;cancelAnimationFrame(frame);clearTimeout(timer);frame=0;timer=0;}
  function valid(){return !!ctx?.valid?.()&&!document.hidden;}
  function round(){const r=R.data().round;return r?.game==='pin'&&!r.settled?r:null;}
  function fail(e){running=false;ctx?.error(e);}
- function invoke(action,extra){const r=round();if(!r)throw Error('請先入座');return R.act(r.id,action,extra);}
+ function invoke(action,extra){const r=round();if(!r)throw Error('\u8acb\u5148\u5165\u5ea7');return R.act(r.id,action,extra);}
  function exit(){
   const r=round();if(!r)return;running=false;wantExit=true;clearTimeout(timer);
   if(r.g.batch)return;
   wantExit=false;
   const finish=()=>{if(!valid()||round()?.id!==r.id)return;try{invoke('finish',{forfeit:true});ctx.render();}catch(e){fail(e);}};
   if(C.busy(r.g.s)||r.g.s.mode!=='normal'){
-    W.AFK_UI.confirm({title:'結束柏青哥',message:'持球會兌回。尚未完成的抽選、大當或 ST／時短機會將結束，確定離席？',onOk:finish});
+    W.AFK_UI.confirm({title:'\u7d50\u675f\u67cf\u9752\u54e5',message:'\u6301\u7403\u6703\u514c\u56de\u3002\u5c1a\u672a\u5b8c\u6210\u7684\u62bd\u9078\u3001\u5927\u7576\u6216 ST\uff0f\u6642\u77ed\u6a5f\u6703\u5c07\u7d50\u675f\uff0c\u78ba\u5b9a\u96e2\u5e2d\uff1f',onOk:finish});
   }else finish();
  }
  function draw(canvas,s,clock){
   const x=canvas.getContext('2d'),m=C.MACHINES[s.machine];x.clearRect(0,0,420,560);
   const bg=x.createRadialGradient(210,230,20,210,250,300);bg.addColorStop(0,'#23463c');bg.addColorStop(1,'#080f12');x.fillStyle=bg;x.fillRect(0,0,420,560);
   x.lineWidth=7;x.strokeStyle='#847346';x.beginPath();x.ellipse(210,275,199,259,0,0,Math.PI*2);x.stroke();x.lineWidth=2;x.strokeStyle='#d3c7a4';x.stroke();
-  x.textAlign='center';x.font='bold 25px Georgia,serif';x.fillStyle=m.color;x.fillText(m.name,210,62);x.font='11px Arial';x.fillStyle='#bfb895';x.fillText('P A C H I N K O  ・  '+m.den,210,83);
+  x.textAlign='center';x.font='bold 25px Georgia,serif';x.fillStyle=m.color;x.fillText(m.name,210,62);x.font='11px Arial';x.fillStyle='#bfb895';x.fillText('P A C H I N K O  \u30fb  '+m.den,210,83);
   for(const p of C.PINS){x.fillStyle='#e1d8ab';x.beginPath();x.arc(p.x,p.y,2.4,0,Math.PI*2);x.fill();}
   x.fillStyle='#b39c60';x.fillRect(102,130,216,209);x.fillStyle='#071415';x.fillRect(107,135,206,199);
   const bonus=!!s.bonus,reach=s.spin&&s.spin.ticket.reels[0]===s.spin.ticket.reels[1];
   x.fillStyle=bonus?'#623a16':s.mode==='st'?'#331a39':'#11332b';x.fillRect(112,140,196,188);
-  x.font='bold 15px serif';x.fillStyle=bonus?'#ffe5a1':m.color;x.fillText(bonus?'大 當 ・ '+s.chain+' 連莊':s.mode==='st'?'確 變 S T':s.mode==='chance'?'時 短':'通 常',210,165);
+  x.font='bold 15px serif';x.fillStyle=bonus?'#ffe5a1':m.color;x.fillText(bonus?'\u5927 \u7576 \u30fb '+s.chain+' \u9023\u838a':s.mode==='st'?'\u78ba \u8b8a S T':s.mode==='chance'?'\u6642 \u77ed':'\u901a \u5e38',210,165);
   const reels=s.spin?s.spin.ticket.reels:s.reels,elapsed=s.spin?clock-s.spin.start:Infinity;
   for(let i=0;i<3;i++){const changing=!!s.spin&&elapsed<650+i*650,v=changing?1+(Math.floor(clock/90)+i*3)%9:reels[i];x.fillStyle='#0b1010';x.fillRect(121+i*61,189,55,78);x.strokeStyle=reach?'#d9b362':'#668779';x.strokeRect(121+i*61,189,55,78);x.font='bold 50px Georgia';x.fillStyle=v===7?'#f3d775':i===1?'#eec6a6':'#cce9dc';x.fillText(v,148+i*61,246);}
-  x.font='bold 15px serif';x.fillStyle='#f2d798';x.fillText(bonus?s.bonus.round+' / '+s.bonus.rounds+' R　'+s.bonus.accepted+'/10':reach?'REACH ・ 聽牌':s.mode==='normal'?'始動口入賞 → 抽選':'剩餘 '+s.remaining+' 回',210,294);
+  x.font='bold 15px serif';x.fillStyle='#f2d798';x.fillText(bonus?s.bonus.round+' / '+s.bonus.rounds+' R\u3000'+s.bonus.accepted+'/10':reach?'REACH \u30fb \u807d\u724c':s.mode==='normal'?'\u59cb\u52d5\u53e3\u5165\u8cde \u2192 \u62bd\u9078':'\u5269\u9918 '+s.remaining+' \u56de',210,294);
   for(let i=0;i<4;i++){x.beginPath();x.arc(172+i*25,317,6,0,Math.PI*2);x.fillStyle=i<s.queue.length?m.color:'#283c37';x.fill();x.strokeStyle='#b8ae83';x.lineWidth=1;x.stroke();}
   const mouth=(xx,yy,w,label,on)=>{x.fillStyle=on?'#7b511f':'#172521';x.fillRect(xx-w/2,yy,w,17);x.strokeStyle=on?'#ffe4a2':'#8f967d';x.strokeRect(xx-w/2,yy,w,17);x.fillStyle='#e8dfb5';x.font='11px Arial';x.fillText(label,xx,yy-7);};
-  mouth(200,442,32,'始動口',!s.bonus);mouth(327,362,30,'電動始動口',s.mode==='st'||s.mode==='chance');mouth(331,444,62,'大入賞口',bonus);mouth(43,430,18,'入賞',true);
+  mouth(200,442,32,'\u59cb\u52d5\u53e3',!s.bonus);mouth(327,362,30,'\u96fb\u52d5\u59cb\u52d5\u53e3',s.mode==='st'||s.mode==='chance');mouth(331,444,62,'\u5927\u5165\u8cde\u53e3',bonus);mouth(43,430,18,'\u5165\u8cde',true);
   x.fillStyle='#020606';x.fillRect(176,503,68,15);x.font='11px Arial';x.fillStyle='#73877e';x.fillText('OUT',210,516);
-  x.font='bold 18px serif';x.fillStyle=bonus||s.mode!=='normal'?'#ffd97c':'#a2d2b4';x.fillText(bonus||s.mode!=='normal'?'右打 ▶':'◀ 左打',210,381);
-  if(bonus){x.font='12px Arial';x.fillText('剩餘 '+Math.max(0,(s.bonus.until-clock)/1000).toFixed(1)+' 秒',210,405);}
+  x.font='bold 18px serif';x.fillStyle=bonus||s.mode!=='normal'?'#ffd97c':'#a2d2b4';x.fillText(bonus||s.mode!=='normal'?'\u53f3\u6253 \u25b6':'\u25c0 \u5de6\u6253',210,381);
+  if(bonus){x.font='12px Arial';x.fillText('\u5269\u9918 '+Math.max(0,(s.bonus.until-clock)/1000).toFixed(1)+' \u79d2',210,405);}
   for(const b of s.flight){const p=C.position(b,clock),g=x.createRadialGradient(p.x-1,p.y-1,.1,p.x,p.y,4);g.addColorStop(0,'#fff');g.addColorStop(.35,'#d9e9eb');g.addColorStop(1,'#566975');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,4,0,Math.PI*2);x.fill();}
  }
  function mount(r,options){
@@ -318,7 +318,7 @@
   const active=r&&!r.settled&&r.g.v===2,s=active?r.g.s:C.create(machine,1),b=active?r.g.batch:null;
   draw(canvas,b?b.before:s,(b?b.before:s).clock);
   if(!valid()||!active)return;
-  if(!b&&running&&!s.balls&&!C.busy(s)){running=false;document.getElementById('pachi-state').textContent='持球已用完，已停止發射。可借球繼續或結束離席。';const fire=document.querySelector('[data-pachi="fire"]');if(fire){fire.textContent='持球已用完';fire.disabled=true;}const lend=document.querySelector('[data-pachi="lend"]');if(lend)lend.disabled=r.stake!==R.STAKES.pin[r.cur][0];}
+  if(!b&&running&&!s.balls&&!C.busy(s)){running=false;document.getElementById('pachi-state').textContent='\u6301\u7403\u5df2\u7528\u5b8c\uff0c\u5df2\u505c\u6b62\u767c\u5c04\u3002\u53ef\u501f\u7403\u7e7c\u7e8c\u6216\u7d50\u675f\u96e2\u5e2d\u3002';const fire=document.querySelector('[data-pachi="fire"]');if(fire){fire.textContent='\u6301\u7403\u5df2\u7528\u5b8c';fire.disabled=true;}const lend=document.querySelector('[data-pachi="lend"]');if(lend)lend.disabled=r.stake!==R.STAKES.pin[r.cur][0];}
   if(b){const replay=(b.flow===2?C.fastBatch:b.flow===1?C.streamBatch:C.batch)(b.before,b.power,b.shoot,true),start=performance.now(),epoch=token,id=r.id;let last=0;
     const animate=now=>{if(!valid()||epoch!==token)return;const elapsed=Math.max(0,now-start),view=replay.frames[Math.min(replay.frames.length-1,Math.floor(elapsed/100))];
       if(now-last>=30){draw(canvas,view,view.clock+elapsed%100);last=now;for(const [key,value] of [['balls',view.balls],['hits',view.hits],['spins',view.rotations]])document.getElementById('pachi-'+key).textContent=fmt(value);document.getElementById('pachi-state').textContent=view.last;}
@@ -332,7 +332,7 @@
     else if(a==='enter'){R.start('pin','normal',ctx.cur,ctx.stake,0,machine);running=false;ctx.render();}
     else if(a==='legacy'){invoke('finish');ctx.render();}
     else if(a==='left'||a==='right'){power=a==='left'?56:94;document.getElementById('pachi-handle').value=power;document.getElementById('pachi-power').textContent=power+'%';}
-    else if(a==='fire'){running=!running;wantExit=false;b.textContent=running?'停止連續發射':round()?.g.batch?'正在停止…':'開始連續發射';if(!round()?.g.batch)ctx.render();}
+    else if(a==='fire'){running=!running;wantExit=false;b.textContent=running?'\u505c\u6b62\u9023\u7e8c\u767c\u5c04':round()?.g.batch?'\u6b63\u5728\u505c\u6b62\u2026':'\u958b\u59cb\u9023\u7e8c\u767c\u5c04';if(!round()?.g.batch)ctx.render();}
     else if(a==='lend'){invoke('lend');ctx.render();}
     else if(a==='exit')exit();
   }catch(err){fail(err);}
@@ -346,7 +346,7 @@
 (function(W){'use strict';
  const C=W.LineageArcadeCore,R=W.LineageArcadeRuntime,H=W.__afkGameHall,$=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let game='tian',mode='normal',cur='gold',stake=100,selected=[],owner=null,openNow=false,epoch=0,aiBusy=false,frame=0,timer=0,message='',error=false,power=55,held=false,pinPaused=false;
- const seats=['你','左席・夜鴉','對席・白塔','右席・萊因'];
+ const seats=['\u4f60','\u5de6\u5e2d\u30fb\u591c\u9d09','\u5c0d\u5e2d\u30fb\u767d\u5854','\u53f3\u5e2d\u30fb\u840a\u56e0'];
  const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2}),net=n=>'<span class="'+(n>=0?'arc-win':'arc-loss')+'">'+(n>0?'+':'')+fmt(n)+'</span>';
  function valid(){return openNow&&owner===player&&!player.dead&&$('afk-gh-win')?.style.display!=='none';}
  function suspend(){W.LineagePachinkoUI.suspend();openNow=false;epoch++;aiBusy=false;held=false;cancelAnimationFrame(frame);clearTimeout(timer);frame=0;timer=0;}
@@ -354,31 +354,31 @@
  function showError(e){message=e.message||String(e);error=true;held=false;render();}
  function button(action,label,disabled=false,cls=''){return'<button type="button" class="arc-btn '+cls+'" data-arcade="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';}
  function dotHalf(n,y){const positions={1:[[16,16]],2:[[9,9],[23,23]],3:[[9,9],[16,16],[23,23]],4:[[9,9],[23,9],[9,23],[23,23]],5:[[9,9],[23,9],[16,16],[9,23],[23,23]],6:[[9,8],[23,8],[9,16],[23,16],[9,24],[23,24]]};return positions[n].map(([x,z])=>'<circle cx="'+x+'" cy="'+(z+y)+'" r="3" fill="'+([1,4].includes(n)?'#a7332c':'#183f3d')+'"/>').join('');}
- function tile(id,clickable=false){const t=C.TILES[id];return'<'+(clickable?'button type="button"':'span')+' class="arc-tile'+(clickable&&selected.includes(id)?' selected':'')+'"'+(clickable?' data-tile="'+id+'" aria-pressed="'+selected.includes(id)+'"':'')+' aria-label="'+t.name+' '+t.a+'比'+t.b+'"><svg viewBox="0 0 32 65" aria-hidden="true">'+dotHalf(t.a,0)+'<path d="M4 32h24" stroke="#a89b79"/>'+dotHalf(t.b,33)+'</svg><span class="arc-tile-name">'+t.name+'</span></'+(clickable?'button':'span')+'>';}
- function card(id,back=false){if(back)return'<span class="arc-card back" aria-label="莊家暗牌">♜</span>';const r=C.rank(id),s=id%4,mark=['♠','♥','♦','♣'][s];return'<span class="arc-card '+(s===1||s===2?'red':'')+'" aria-label="'+mark+({1:'A',11:'J',12:'Q',13:'K'}[r]||r)+'"><b>'+({1:'A',11:'J',12:'Q',13:'K'}[r]||r)+'</b><i>'+mark+'</i></span>';}
+ function tile(id,clickable=false){const t=C.TILES[id];return'<'+(clickable?'button type="button"':'span')+' class="arc-tile'+(clickable&&selected.includes(id)?' selected':'')+'"'+(clickable?' data-tile="'+id+'" aria-pressed="'+selected.includes(id)+'"':'')+' aria-label="'+t.name+' '+t.a+'\u6bd4'+t.b+'"><svg viewBox="0 0 32 65" aria-hidden="true">'+dotHalf(t.a,0)+'<path d="M4 32h24" stroke="#a89b79"/>'+dotHalf(t.b,33)+'</svg><span class="arc-tile-name">'+t.name+'</span></'+(clickable?'button':'span')+'>';}
+ function card(id,back=false){if(back)return'<span class="arc-card back" aria-label="\u838a\u5bb6\u6697\u724c">\u265c</span>';const r=C.rank(id),s=id%4,mark=['\u2660','\u2665','\u2666','\u2663'][s];return'<span class="arc-card '+(s===1||s===2?'red':'')+'" aria-label="'+mark+({1:'A',11:'J',12:'Q',13:'K'}[r]||r)+'"><b>'+({1:'A',11:'J',12:'Q',13:'K'}[r]||r)+'</b><i>'+mark+'</i></span>';}
  function wallet(r){const pending=R.active(),locked=!!pending;
-  if(pending&&pending.game===game)return'<div class="arc-playing-summary"><b>'+esc(R.currencies[cur])+' '+fmt(R.balance(cur))+'</b><span class="arc-badge">'+(mode==='legend'?'傳奇桌':mode==='expert'?'超強 AI 桌':game==='pin'?'柏青哥持球':'一般桌')+'</span><span class="arc-note">'+(game==='tian'?'每點':game==='pin'?'每百球':'每注')+' '+fmt(stake)+'　已預留 '+fmt(pending.reserve)+'</span></div>';
-  const price=game==='pin'?'<span class="arc-badge">100 顆球 · '+fmt(R.STAKES.pin[cur][0])+' '+esc(R.currencies[cur])+'</span>':'<label>'+(game==='tian'?'每點':'每注')+' <select id="arc-stake" aria-label="下注額度"'+(locked?' disabled':'')+'>'+R.STAKES[game][cur].map(n=>'<option value="'+n+'"'+(n===stake?' selected':'')+'>'+fmt(n)+'</option>').join('')+'</select></label>';
-  const note=game==='tian'?'最低每點 10,000 金幣／20 龍鑽／2 血龍鑽。預留 256 點作本局押金（目前 '+fmt(stake*256)+' '+esc(R.currencies[cur])+'），結算後退回未使用額度。':game==='bj'?'最低每注 10,000 金幣／20 龍鑽／2 血龍鑽。預留 2 注，可加倍一次；本局結束退回未使用額度。':'每 100 顆球：50,000 金幣／100 龍鑽／10 血龍鑽，選一種幣別支付。借球後按開始就會持續發射；大當與 ST 請右打。';
-  return'<div class="arc-wallet">'+Object.entries(R.currencies).map(([k,n])=>button('currency:'+k,esc(n)+'<br><b>'+fmt(R.balance(k))+'</b>',locked,cur===k?'on':'')).join('')+'</div><div class="arc-toolbar">'+(game!=='pin'?button('mode:normal','一般桌',locked,mode==='normal'?'on':'')+button('mode:expert','超強 AI 桌',locked,mode==='expert'?'on':'')+button('mode:legend','傳奇桌',locked,mode==='legend'?'on':''):'<span class="arc-badge">柏青哥・入賞抽選</span>')+price+'</div><div class="arc-note">'+note+(pending?' 已預留 '+fmt(pending.reserve)+' '+esc(R.currencies[pending.cur])+'。':'')+'</div>';
+  if(pending&&pending.game===game)return'<div class="arc-playing-summary"><b>'+esc(R.currencies[cur])+' '+fmt(R.balance(cur))+'</b><span class="arc-badge">'+(mode==='legend'?'\u50b3\u5947\u684c':mode==='expert'?'\u8d85\u5f37 AI \u684c':game==='pin'?'\u67cf\u9752\u54e5\u6301\u7403':'\u4e00\u822c\u684c')+'</span><span class="arc-note">'+(game==='tian'?'\u6bcf\u9ede':game==='pin'?'\u6bcf\u767e\u7403':'\u6bcf\u6ce8')+' '+fmt(stake)+'\u3000\u5df2\u9810\u7559 '+fmt(pending.reserve)+'</span></div>';
+  const price=game==='pin'?'<span class="arc-badge">100 \u9846\u7403 · '+fmt(R.STAKES.pin[cur][0])+' '+esc(R.currencies[cur])+'</span>':'<label>'+(game==='tian'?'\u6bcf\u9ede':'\u6bcf\u6ce8')+' <select id="arc-stake" aria-label="\u4e0b\u6ce8\u984d\u5ea6"'+(locked?' disabled':'')+'>'+R.STAKES[game][cur].map(n=>'<option value="'+n+'"'+(n===stake?' selected':'')+'>'+fmt(n)+'</option>').join('')+'</select></label>';
+  const note=game==='tian'?'\u6700\u4f4e\u6bcf\u9ede 10,000 \u91d1\u5e63\uff0f20 \u9f8d\u947d\uff0f2 \u8840\u9f8d\u947d\u3002\u9810\u7559 256 \u9ede\u4f5c\u672c\u5c40\u62bc\u91d1\uff08\u76ee\u524d '+fmt(stake*256)+' '+esc(R.currencies[cur])+'\uff09\uff0c\u7d50\u7b97\u5f8c\u9000\u56de\u672a\u4f7f\u7528\u984d\u5ea6\u3002':game==='bj'?'\u6700\u4f4e\u6bcf\u6ce8 10,000 \u91d1\u5e63\uff0f20 \u9f8d\u947d\uff0f2 \u8840\u9f8d\u947d\u3002\u9810\u7559 2 \u6ce8\uff0c\u53ef\u52a0\u500d\u4e00\u6b21\uff1b\u672c\u5c40\u7d50\u675f\u9000\u56de\u672a\u4f7f\u7528\u984d\u5ea6\u3002':'\u6bcf 100 \u9846\u7403\uff1a50,000 \u91d1\u5e63\uff0f100 \u9f8d\u947d\uff0f10 \u8840\u9f8d\u947d\uff0c\u9078\u4e00\u7a2e\u5e63\u5225\u652f\u4ed8\u3002\u501f\u7403\u5f8c\u6309\u958b\u59cb\u5c31\u6703\u6301\u7e8c\u767c\u5c04\uff1b\u5927\u7576\u8207 ST \u8acb\u53f3\u6253\u3002';
+  return'<div class="arc-wallet">'+Object.entries(R.currencies).map(([k,n])=>button('currency:'+k,esc(n)+'<br><b>'+fmt(R.balance(k))+'</b>',locked,cur===k?'on':'')).join('')+'</div><div class="arc-toolbar">'+(game!=='pin'?button('mode:normal','\u4e00\u822c\u684c',locked,mode==='normal'?'on':'')+button('mode:expert','\u8d85\u5f37 AI \u684c',locked,mode==='expert'?'on':'')+button('mode:legend','\u50b3\u5947\u684c',locked,mode==='legend'?'on':''):'<span class="arc-badge">\u67cf\u9752\u54e5\u30fb\u5165\u8cde\u62bd\u9078</span>')+price+'</div><div class="arc-note">'+note+(pending?' \u5df2\u9810\u7559 '+fmt(pending.reserve)+' '+esc(R.currencies[pending.cur])+'\u3002':'')+'</div>';
  }
- const rules={tian:'32 張牌、四人各 8 張。領出單張、文對／武對、文武組合、合法三／四張或至尊；跟牌須同張數，同型且更大才能明出，否則覆牌墊牌。同牌先出者勝。末棟勝者結算：其餘各家低於 4 棟支付差額、高於 4 棟收取差額，零棟付 5 點。涉及本局莊家的收付加倍。至尊另收每家 2 點、四張組合另收每家 4 點；末棟至尊／四張／細三及全取 8 棟各加倍。最後單張時前七張零棟者必須墊牌。大六捉領出的細三時，細三代付其他輸家的正額。本桌不採一點紅、四對重發、連莊倍增與首手必勝取消全勝等地方變體。超強 AI 從公開資訊抽樣未知牌並模擬終局，無法讀取其他手牌或覆牌。',bj:'6 副牌；A 自動算 1 或 11，J／Q／K 為 10。莊家軟 17 及以上停牌；起手檢查莊家自然 21 點。一般勝利贏 1 注、自然 21 點贏 1.5 注，同點退本金；爆牌輸本注。起手兩張可加倍，補一張即停；本桌不提供分牌、保險或投降。你與 NPC 各自對莊家，另比較累積淨勝分。超強 NPC 以公開牌估算要牌／停牌／加倍的期望值，莊家規則不變。小數派彩累積至滿 1 單位入帳。',pin:W.LineagePachinkoUI.rules};
- function ruleBox(){return'<details class="arc-rules"><summary>玩法、派彩與保存規則</summary><p>'+rules[game]+'</p><p>關窗保留本局；回到本桌即可繼續。只有成功保存的動作會生效，每局只結算一次。換角色會關閉牌桌。鎖定的血龍鑽不會被使用。</p>'+button('backup','下載最近交易備份')+'</details>';}
- function summary(r){if(!r||!r.settled)return'';return'<div class="arc-result"><b>本局完成</b>　淨變動 '+net(r.returned-r.reserve)+' '+esc(R.currencies[r.cur])+'<br><span class="arc-note">返還（含未用押金）'+fmt(r.returned)+'；未滿 1 單位的零頭保留到下次派彩。</span></div>';}
- function tian(r){if(!r)return'<div class="arc-table"><div class="arc-felt-mark">天 ・ 地 ・ 人 ・ 和</div><div class="arc-note" style="text-align:center">'+(mode==='legend'?'三位傳奇牌手完整記牌、推演到最後一棟；贏的時候派彩另加 5%。':mode==='expert'?'三位高手會估算終局得分，爭奪最後一棟。':'四人傳統牌桌，先從熟悉文武牌與墊牌開始。')+'</div></div>'+button('start','入座・發牌',!!R.active(),'primary');
+ const rules={tian:'32 \u5f35\u724c\u3001\u56db\u4eba\u5404 8 \u5f35\u3002\u9818\u51fa\u55ae\u5f35\u3001\u6587\u5c0d\uff0f\u6b66\u5c0d\u3001\u6587\u6b66\u7d44\u5408\u3001\u5408\u6cd5\u4e09\uff0f\u56db\u5f35\u6216\u81f3\u5c0a\uff1b\u8ddf\u724c\u9808\u540c\u5f35\u6578\uff0c\u540c\u578b\u4e14\u66f4\u5927\u624d\u80fd\u660e\u51fa\uff0c\u5426\u5247\u8986\u724c\u588a\u724c\u3002\u540c\u724c\u5148\u51fa\u8005\u52dd\u3002\u672b\u68df\u52dd\u8005\u7d50\u7b97\uff1a\u5176\u9918\u5404\u5bb6\u4f4e\u65bc 4 \u68df\u652f\u4ed8\u5dee\u984d\u3001\u9ad8\u65bc 4 \u68df\u6536\u53d6\u5dee\u984d\uff0c\u96f6\u68df\u4ed8 5 \u9ede\u3002\u6d89\u53ca\u672c\u5c40\u838a\u5bb6\u7684\u6536\u4ed8\u52a0\u500d\u3002\u81f3\u5c0a\u53e6\u6536\u6bcf\u5bb6 2 \u9ede\u3001\u56db\u5f35\u7d44\u5408\u53e6\u6536\u6bcf\u5bb6 4 \u9ede\uff1b\u672b\u68df\u81f3\u5c0a\uff0f\u56db\u5f35\uff0f\u7d30\u4e09\u53ca\u5168\u53d6 8 \u68df\u5404\u52a0\u500d\u3002\u6700\u5f8c\u55ae\u5f35\u6642\u524d\u4e03\u5f35\u96f6\u68df\u8005\u5fc5\u9808\u588a\u724c\u3002\u5927\u516d\u6349\u9818\u51fa\u7684\u7d30\u4e09\u6642\uff0c\u7d30\u4e09\u4ee3\u4ed8\u5176\u4ed6\u8f38\u5bb6\u7684\u6b63\u984d\u3002\u672c\u684c\u4e0d\u63a1\u4e00\u9ede\u7d05\u3001\u56db\u5c0d\u91cd\u767c\u3001\u9023\u838a\u500d\u589e\u8207\u9996\u624b\u5fc5\u52dd\u53d6\u6d88\u5168\u52dd\u7b49\u5730\u65b9\u8b8a\u9ad4\u3002\u8d85\u5f37 AI \u5f9e\u516c\u958b\u8cc7\u8a0a\u62bd\u6a23\u672a\u77e5\u724c\u4e26\u6a21\u64ec\u7d42\u5c40\uff0c\u7121\u6cd5\u8b80\u53d6\u5176\u4ed6\u624b\u724c\u6216\u8986\u724c\u3002',bj:'6 \u526f\u724c\uff1bA \u81ea\u52d5\u7b97 1 \u6216 11\uff0cJ\uff0fQ\uff0fK \u70ba 10\u3002\u838a\u5bb6\u8edf 17 \u53ca\u4ee5\u4e0a\u505c\u724c\uff1b\u8d77\u624b\u6aa2\u67e5\u838a\u5bb6\u81ea\u7136 21 \u9ede\u3002\u4e00\u822c\u52dd\u5229\u8d0f 1 \u6ce8\u3001\u81ea\u7136 21 \u9ede\u8d0f 1.5 \u6ce8\uff0c\u540c\u9ede\u9000\u672c\u91d1\uff1b\u7206\u724c\u8f38\u672c\u6ce8\u3002\u8d77\u624b\u5169\u5f35\u53ef\u52a0\u500d\uff0c\u88dc\u4e00\u5f35\u5373\u505c\uff1b\u672c\u684c\u4e0d\u63d0\u4f9b\u5206\u724c\u3001\u4fdd\u96aa\u6216\u6295\u964d\u3002\u4f60\u8207 NPC \u5404\u81ea\u5c0d\u838a\u5bb6\uff0c\u53e6\u6bd4\u8f03\u7d2f\u7a4d\u6de8\u52dd\u5206\u3002\u8d85\u5f37 NPC \u4ee5\u516c\u958b\u724c\u4f30\u7b97\u8981\u724c\uff0f\u505c\u724c\uff0f\u52a0\u500d\u7684\u671f\u671b\u503c\uff0c\u838a\u5bb6\u898f\u5247\u4e0d\u8b8a\u3002\u5c0f\u6578\u6d3e\u5f69\u7d2f\u7a4d\u81f3\u6eff 1 \u55ae\u4f4d\u5165\u5e33\u3002',pin:W.LineagePachinkoUI.rules};
+ function ruleBox(){return'<details class="arc-rules"><summary>\u73a9\u6cd5\u3001\u6d3e\u5f69\u8207\u4fdd\u5b58\u898f\u5247</summary><p>'+rules[game]+'</p><p>\u95dc\u7a97\u4fdd\u7559\u672c\u5c40\uff1b\u56de\u5230\u672c\u684c\u5373\u53ef\u7e7c\u7e8c\u3002\u53ea\u6709\u6210\u529f\u4fdd\u5b58\u7684\u52d5\u4f5c\u6703\u751f\u6548\uff0c\u6bcf\u5c40\u53ea\u7d50\u7b97\u4e00\u6b21\u3002\u63db\u89d2\u8272\u6703\u95dc\u9589\u724c\u684c\u3002\u9396\u5b9a\u7684\u8840\u9f8d\u947d\u4e0d\u6703\u88ab\u4f7f\u7528\u3002</p>'+button('backup','\u4e0b\u8f09\u6700\u8fd1\u4ea4\u6613\u5099\u4efd')+'</details>';}
+ function summary(r){if(!r||!r.settled)return'';return'<div class="arc-result"><b>\u672c\u5c40\u5b8c\u6210</b>\u3000\u6de8\u8b8a\u52d5 '+net(r.returned-r.reserve)+' '+esc(R.currencies[r.cur])+'<br><span class="arc-note">\u8fd4\u9084\uff08\u542b\u672a\u7528\u62bc\u91d1\uff09'+fmt(r.returned)+'\uff1b\u672a\u6eff 1 \u55ae\u4f4d\u7684\u96f6\u982d\u4fdd\u7559\u5230\u4e0b\u6b21\u6d3e\u5f69\u3002</span></div>';}
+ function tian(r){if(!r)return'<div class="arc-table"><div class="arc-felt-mark">\u5929 \u30fb \u5730 \u30fb \u4eba \u30fb \u548c</div><div class="arc-note" style="text-align:center">'+(mode==='legend'?'\u4e09\u4f4d\u50b3\u5947\u724c\u624b\u5b8c\u6574\u8a18\u724c\u3001\u63a8\u6f14\u5230\u6700\u5f8c\u4e00\u68df\uff1b\u8d0f\u7684\u6642\u5019\u6d3e\u5f69\u53e6\u52a0 5%\u3002':mode==='expert'?'\u4e09\u4f4d\u9ad8\u624b\u6703\u4f30\u7b97\u7d42\u5c40\u5f97\u5206\uff0c\u722d\u596a\u6700\u5f8c\u4e00\u68df\u3002':'\u56db\u4eba\u50b3\u7d71\u724c\u684c\uff0c\u5148\u5f9e\u719f\u6089\u6587\u6b66\u724c\u8207\u588a\u724c\u958b\u59cb\u3002')+'</div></div>'+button('start','\u5165\u5ea7\u30fb\u767c\u724c',!!R.active(),'primary');
   const g=r.g,ended=g.phase==='done',plays=g.trick.length?g.trick:g.history.at(-1)?.plays||[];
-  function seat(i){const play=plays.find(p=>p.seat===i);return'<div class="arc-seat '+(!ended&&g.turn===i?'active':'')+'"><strong>'+seats[i]+(g.banker===i?' ・莊':'')+'</strong><small>'+g.hands[i].length+' 張手牌　'+g.columns[i]+' 棟　'+fmt(g.scores[i])+' 點</small><div class="arc-trick'+(!play?' empty':'')+'">'+(play?(play.up?play.ids.map(id=>tile(id)).join(''):Array.from({length:play.n},()=>'<span class="arc-back" aria-label="覆牌">◆</span>').join('')):'<span class="arc-note">等待出牌</span>')+'</div></div>';}
-  const mine=!ended&&g.turn===0&&!aiBusy;return'<div class="arc-table"><div class="arc-north">'+seat(2)+'</div><div class="arc-sides">'+seat(1)+seat(3)+'</div><div class="arc-table-caption">'+(ended?'末棟勝者：'+seats[g.lastWinner]:seats[g.turn]+' 出牌'+(g.best?' ・跟 '+g.best.n+' 張':' ・自由領出'))+'</div><div class="arc-self">'+seat(0)+'</div></div><div class="arc-hand" aria-label="你的天九手牌">'+g.hands[0].map(id=>tile(id,mine)).join('')+'</div>'+summary(r)+'<div class="arc-controls">'+(ended?button('start','再開一局',false,'primary'):button('play','明出',!mine||!selected.length,'primary')+button('discard','墊牌',!mine||!g.trick.length||selected.length!==g.best.n)+button('hint','提示',!mine)+button('auto','代打此手',!mine))+'</div>';
+  function seat(i){const play=plays.find(p=>p.seat===i);return'<div class="arc-seat '+(!ended&&g.turn===i?'active':'')+'"><strong>'+seats[i]+(g.banker===i?' \u30fb\u838a':'')+'</strong><small>'+g.hands[i].length+' \u5f35\u624b\u724c\u3000'+g.columns[i]+' \u68df\u3000'+fmt(g.scores[i])+' \u9ede</small><div class="arc-trick'+(!play?' empty':'')+'">'+(play?(play.up?play.ids.map(id=>tile(id)).join(''):Array.from({length:play.n},()=>'<span class="arc-back" aria-label="\u8986\u724c">\u25c6</span>').join('')):'<span class="arc-note">\u7b49\u5f85\u51fa\u724c</span>')+'</div></div>';}
+  const mine=!ended&&g.turn===0&&!aiBusy;return'<div class="arc-table"><div class="arc-north">'+seat(2)+'</div><div class="arc-sides">'+seat(1)+seat(3)+'</div><div class="arc-table-caption">'+(ended?'\u672b\u68df\u52dd\u8005\uff1a'+seats[g.lastWinner]:seats[g.turn]+' \u51fa\u724c'+(g.best?' \u30fb\u8ddf '+g.best.n+' \u5f35':' \u30fb\u81ea\u7531\u9818\u51fa'))+'</div><div class="arc-self">'+seat(0)+'</div></div><div class="arc-hand" aria-label="\u4f60\u7684\u5929\u4e5d\u624b\u724c">'+g.hands[0].map(id=>tile(id,mine)).join('')+'</div>'+summary(r)+'<div class="arc-controls">'+(ended?button('start','\u518d\u958b\u4e00\u5c40',false,'primary'):button('play','\u660e\u51fa',!mine||!selected.length,'primary')+button('discard','\u588a\u724c',!mine||!g.trick.length||selected.length!==g.best.n)+button('hint','\u63d0\u793a',!mine)+button('auto','\u4ee3\u6253\u6b64\u624b',!mine))+'</div>';
  }
- function blackjack(r){if(!r)return'<div class="arc-table"><div class="arc-felt-mark">BLACKJACK</div><div class="arc-note" style="text-align:center">'+(mode==='legend'?'傳奇擂台：和賭神同桌。賭神照剩下的牌精算每一手，牌對他有利時還會加大注碼；贏的時候派彩另加 5%。':mode==='expert'?'超強 AI 擂台：和機率師同桌，挑戰累積淨勝分。':'莊家軟 17 停牌・自然 21 點 3:2')+'</div></div>'+button('start','入座・發牌',!!R.active(),'primary');
-  const g=r.g,done=g.phase==='done',ps=C.bjValue(g.player),ns=C.bjValue(g.npc),stat=R.data().stats['bj:'+mode+':'+cur]||{},score='<div class="arc-status">累積淨勝分　你 '+fmt(stat.playerPoints||0)+' ／ '+(mode==='legend'?'賭神':mode==='expert'?'機率師':'見習牌手')+' '+fmt(stat.aiPoints||0)+'</div>';
-  return'<div class="arc-table"><div class="arc-north arc-seat"><strong>荷官・軟 17 停牌</strong><div class="arc-cards">'+g.dealer.map((c,i)=>card(c,!done&&i>0)).join('')+'</div><span class="arc-points">'+(done?C.bjValue(g.dealer).total+' 點':'暗牌未公開')+'</span></div><div class="arc-bj-sides"><div class="arc-seat active"><strong>你的手牌</strong><div class="arc-cards">'+g.player.map(c=>card(c)).join('')+'</div><span class="arc-points">'+ps.total+' 點'+(ps.soft?'・軟牌':'')+(ps.bust?'・爆牌':'')+'</span><small>　'+g.pMult+' 注</small></div><div class="arc-seat"><strong>'+(mode==='legend'?'賭神・傳奇':mode==='expert'?'機率師・超強 AI':'見習牌手')+'</strong><div class="arc-cards">'+g.npc.map(c=>card(c)).join('')+'</div><span class="arc-points">'+ns.total+' 點'+(ns.bust?'・爆牌':'')+'</span><small>　'+(g.nMult*(g.nBase||1))+' 注</small></div></div></div>'+score+summary(r)+(done?'<div class="arc-note">本局淨勝分：你 '+fmt(g.pNet)+' ／ NPC '+fmt(g.nNet)+'；NPC 操作：'+(g.npcLog.map(a=>({hit:'要牌',stand:'停牌',double:'加倍'})[a]).join(' → ')||'自然牌直接結算')+'</div>':'')+'<div class="arc-controls">'+(done?button('start','再開一局',false,'primary'):button('hit','要牌',false,'primary')+button('stand','停牌')+button('double','加倍',g.player.length!==2))+'</div>';
+ function blackjack(r){if(!r)return'<div class="arc-table"><div class="arc-felt-mark">BLACKJACK</div><div class="arc-note" style="text-align:center">'+(mode==='legend'?'\u50b3\u5947\u64c2\u53f0\uff1a\u548c\u8ced\u795e\u540c\u684c\u3002\u8ced\u795e\u7167\u5269\u4e0b\u7684\u724c\u7cbe\u7b97\u6bcf\u4e00\u624b\uff0c\u724c\u5c0d\u4ed6\u6709\u5229\u6642\u9084\u6703\u52a0\u5927\u6ce8\u78bc\uff1b\u8d0f\u7684\u6642\u5019\u6d3e\u5f69\u53e6\u52a0 5%\u3002':mode==='expert'?'\u8d85\u5f37 AI \u64c2\u53f0\uff1a\u548c\u6a5f\u7387\u5e2b\u540c\u684c\uff0c\u6311\u6230\u7d2f\u7a4d\u6de8\u52dd\u5206\u3002':'\u838a\u5bb6\u8edf 17 \u505c\u724c\u30fb\u81ea\u7136 21 \u9ede 3:2')+'</div></div>'+button('start','\u5165\u5ea7\u30fb\u767c\u724c',!!R.active(),'primary');
+  const g=r.g,done=g.phase==='done',ps=C.bjValue(g.player),ns=C.bjValue(g.npc),stat=R.data().stats['bj:'+mode+':'+cur]||{},score='<div class="arc-status">\u7d2f\u7a4d\u6de8\u52dd\u5206\u3000\u4f60 '+fmt(stat.playerPoints||0)+' \uff0f '+(mode==='legend'?'\u8ced\u795e':mode==='expert'?'\u6a5f\u7387\u5e2b':'\u898b\u7fd2\u724c\u624b')+' '+fmt(stat.aiPoints||0)+'</div>';
+  return'<div class="arc-table"><div class="arc-north arc-seat"><strong>\u8377\u5b98\u30fb\u8edf 17 \u505c\u724c</strong><div class="arc-cards">'+g.dealer.map((c,i)=>card(c,!done&&i>0)).join('')+'</div><span class="arc-points">'+(done?C.bjValue(g.dealer).total+' \u9ede':'\u6697\u724c\u672a\u516c\u958b')+'</span></div><div class="arc-bj-sides"><div class="arc-seat active"><strong>\u4f60\u7684\u624b\u724c</strong><div class="arc-cards">'+g.player.map(c=>card(c)).join('')+'</div><span class="arc-points">'+ps.total+' \u9ede'+(ps.soft?'\u30fb\u8edf\u724c':'')+(ps.bust?'\u30fb\u7206\u724c':'')+'</span><small>\u3000'+g.pMult+' \u6ce8</small></div><div class="arc-seat"><strong>'+(mode==='legend'?'\u8ced\u795e\u30fb\u50b3\u5947':mode==='expert'?'\u6a5f\u7387\u5e2b\u30fb\u8d85\u5f37 AI':'\u898b\u7fd2\u724c\u624b')+'</strong><div class="arc-cards">'+g.npc.map(c=>card(c)).join('')+'</div><span class="arc-points">'+ns.total+' \u9ede'+(ns.bust?'\u30fb\u7206\u724c':'')+'</span><small>\u3000'+(g.nMult*(g.nBase||1))+' \u6ce8</small></div></div></div>'+score+summary(r)+(done?'<div class="arc-note">\u672c\u5c40\u6de8\u52dd\u5206\uff1a\u4f60 '+fmt(g.pNet)+' \uff0f NPC '+fmt(g.nNet)+'\uff1bNPC \u64cd\u4f5c\uff1a'+(g.npcLog.map(a=>({hit:'\u8981\u724c',stand:'\u505c\u724c',double:'\u52a0\u500d'})[a]).join(' \u2192 ')||'\u81ea\u7136\u724c\u76f4\u63a5\u7d50\u7b97')+'</div>':'')+'<div class="arc-controls">'+(done?button('start','\u518d\u958b\u4e00\u5c40',false,'primary'):button('hit','\u8981\u724c',false,'primary')+button('stand','\u505c\u724c')+button('double','\u52a0\u500d',g.player.length!==2))+'</div>';
  }
  function pin(r){return W.LineagePachinkoUI.html(r,{cur,stake,blocked:!!R.active()});}
- function history(){const rows=R.data().history.filter(r=>r.game===game).slice(0,8);return'<details class="arc-rules"><summary>最近牌局與戰績（'+rows.length+'）</summary><table class="arc-history"><thead><tr><th>桌別</th><th>幣別</th><th>淨變動</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+(C.MACHINES?.[r.mode]?.name||W.LineagePachinkoCore.MACHINES[r.mode]?.name||(r.mode==='legend'?'傳奇':r.mode==='expert'?'超強 AI':'一般'))+'</td><td>'+esc(R.currencies[r.cur])+'</td><td>'+net(r.net)+'</td></tr>').join('')+'</tbody></table></details>';}
+ function history(){const rows=R.data().history.filter(r=>r.game===game).slice(0,8);return'<details class="arc-rules"><summary>\u6700\u8fd1\u724c\u5c40\u8207\u6230\u7e3e\uff08'+rows.length+'\uff09</summary><table class="arc-history"><thead><tr><th>\u684c\u5225</th><th>\u5e63\u5225</th><th>\u6de8\u8b8a\u52d5</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+(C.MACHINES?.[r.mode]?.name||W.LineagePachinkoCore.MACHINES[r.mode]?.name||(r.mode==='legend'?'\u50b3\u5947':r.mode==='expert'?'\u8d85\u5f37 AI':'\u4e00\u822c'))+'</td><td>'+esc(R.currencies[r.cur])+'</td><td>'+net(r.net)+'</td></tr>').join('')+'</tbody></table></details>';}
  function render(){if(!valid())return;const w=$('afk-gh-win'),r=activeRound(),pending=R.active(),focus=w.contains(document.activeElement)?document.activeElement:null,focusAction=focus?.getAttribute('data-arcade'),focusTile=focus?.getAttribute('data-tile'),expanded=[...w.querySelectorAll('.arc-rules')].map(x=>x.open);if(pending){cur=pending.cur;if(pending.game===game){mode=pending.mode;stake=pending.stake;}}
   if(pending?.game!==game&&!R.STAKES[game][cur].includes(stake))stake=R.STAKES[game][cur][0];
-  w.classList.add('arcade');w.innerHTML='<div class="gh-head">'+button('home','‹ 遊戲廳')+'<div class="gh-title">'+R.NAMES[game]+'<small>'+(game==='pin'?'CASTLE PACHINKO':mode==='legend'?'LEGEND TABLE · 傳奇':mode==='expert'?'MASTER TABLE · 超強 AI':'CLASSIC TABLE · 一般桌')+'</small></div>'+button('close','✕')+'</div><div class="arc-body">'+wallet(r)+(pending&&pending.game!==game?'<div class="arc-status">尚有已付款的'+R.NAMES[pending.game]+'待完成。'+button('resume','繼續該局')+'</div>':'')+'<div class="arc-status '+(error?'error':'')+'" role="status" aria-live="polite">'+esc(message||(aiBusy?'NPC 正在評估牌組與末棟…':'牌局會保存；可隨時關閉，稍後回來繼續。'))+'</div>'+(game==='tian'?tian(r):game==='bj'?blackjack(r):pin(r))+ruleBox()+history()+'</div>';
+  w.classList.add('arcade');w.innerHTML='<div class="gh-head">'+button('home','\u2039 \u904a\u6232\u5ef3')+'<div class="gh-title">'+R.NAMES[game]+'<small>'+(game==='pin'?'CASTLE PACHINKO':mode==='legend'?'LEGEND TABLE · \u50b3\u5947':mode==='expert'?'MASTER TABLE · \u8d85\u5f37 AI':'CLASSIC TABLE · \u4e00\u822c\u684c')+'</small></div>'+button('close','\u2715')+'</div><div class="arc-body">'+wallet(r)+(pending&&pending.game!==game?'<div class="arc-status">\u5c1a\u6709\u5df2\u4ed8\u6b3e\u7684'+R.NAMES[pending.game]+'\u5f85\u5b8c\u6210\u3002'+button('resume','\u7e7c\u7e8c\u8a72\u5c40')+'</div>':'')+'<div class="arc-status '+(error?'error':'')+'" role="status" aria-live="polite">'+esc(message||(aiBusy?'NPC \u6b63\u5728\u8a55\u4f30\u724c\u7d44\u8207\u672b\u68df\u2026':'\u724c\u5c40\u6703\u4fdd\u5b58\uff1b\u53ef\u96a8\u6642\u95dc\u9589\uff0c\u7a0d\u5f8c\u56de\u4f86\u7e7c\u7e8c\u3002'))+'</div>'+(game==='tian'?tian(r):game==='bj'?blackjack(r):pin(r))+ruleBox()+history()+'</div>';
   [...w.querySelectorAll('.arc-rules')].forEach((x,i)=>{x.open=!!expanded[i];});
   const target=focusAction?w.querySelector('[data-arcade="'+CSS.escape(focusAction)+'"]'):focusTile?w.querySelector('[data-tile="'+CSS.escape(focusTile)+'"]'):null;if(target&&!target.disabled)target.focus({preventScroll:true});
   if(game==='pin')W.LineagePachinkoUI.mount(r,{valid:()=>valid()&&game==='pin',render,error:showError,cur,stake});
@@ -386,7 +386,7 @@
  function afterAction(){selected=[];message='';error=false;render();schedule();}
  function open(which){if(!R.NAMES[which])return;H.open('home');owner=player;openNow=true;game=which;selected=[];message='';error=false;pinPaused=false;const r=R.data().round;if(r&&r.game===game){cur=r.cur;mode=r.mode;stake=r.stake;power=r.g.power??power;}else{stake=R.STAKES[game][cur][0];}if(game!=='pin'&&!['normal','expert','legend'].includes(mode))mode='normal';render();schedule();}
  function start(){const r=R.start(game,mode,cur,stake,power);afterAction();return r;}
- function action(a,extra){const r=activeRound();if(!r)throw Error('沒有牌局');R.act(r.id,a,extra);afterAction();}
+ function action(a,extra){const r=activeRound();if(!r)throw Error('\u6c92\u6709\u724c\u5c40');R.act(r.id,a,extra);afterAction();}
  async function choose(r,seat){const view=C.tianView(r.g,seat);if(r.mode==='normal')return C.normalTian(view);if(r.mode==='legend')view.legend=true;const search=C.aiSearch(view,C.seeded(R.seed())),limit=search.choices*(r.mode==='legend'?96:24),token=epoch;let n=0;
   while(n<limit){if(token!==epoch||!valid())return null;n=search.step(8);if(n<limit)await new Promise(resolve=>setTimeout(resolve,0));}return search.best();
  }
@@ -399,7 +399,7 @@
   if(a.startsWith('mode:')){if(R.active())return;mode=a.split(':')[1];render();return;}
   if(a==='start'||a==='fire'){start();return;}
   if(a==='play'||a==='discard'){action('play',{seat:0,ids:selected.slice(),up:a==='play'});return;}
-  if(a==='hint'||a==='auto'){const r=activeRound();if(r?.g.turn!==0||aiBusy)return;const token=epoch;aiBusy=true;render();const choice=await choose({...r,mode:'expert'},0);if(token!==epoch||!valid())return;aiBusy=false;if(!choice)return;if(a==='auto')action('play',{seat:0,...choice});else{selected=choice.ids;message=choice.up?'提示：已選取適合明出的牌組。':'提示：已選取適合墊出的牌。';error=false;render();}return;}
+  if(a==='hint'||a==='auto'){const r=activeRound();if(r?.g.turn!==0||aiBusy)return;const token=epoch;aiBusy=true;render();const choice=await choose({...r,mode:'expert'},0);if(token!==epoch||!valid())return;aiBusy=false;if(!choice)return;if(a==='auto')action('play',{seat:0,...choice});else{selected=choice.ids;message=choice.up?'\u63d0\u793a\uff1a\u5df2\u9078\u53d6\u9069\u5408\u660e\u51fa\u7684\u724c\u7d44\u3002':'\u63d0\u793a\uff1a\u5df2\u9078\u53d6\u9069\u5408\u588a\u51fa\u7684\u724c\u3002';error=false;render();}return;}
   if(['hit','stand','double','finish'].includes(a)){held=false;action(a);return;}
   if(a==='pause-pin'){pinPaused=!pinPaused;held=false;render();}
  }catch(err){showError(err);}}

@@ -4,7 +4,7 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'worldboss', name: '世界王', group: '遊戲內容', desc: '世界王相關道具與裝備效果。' });
+  if (T && T.register) T.register({ id: 'worldboss', name: '\u4e16\u754c\u738b', group: '\u904a\u6232\u5167\u5bb9', desc: '\u4e16\u754c\u738b\u76f8\u95dc\u9053\u5177\u8207\u88dd\u5099\u6548\u679c\u3002' });
   var on = function () { return !T || T.enabled('worldboss'); };
   
   
@@ -18,9 +18,9 @@
     dropLv: 80, dropP: 0.01, dropBossP: 0.05,   
     lvMin: 80
   };
-  var MAP = 'afk_worldboss', MAP_N = '時空的裂口', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '時空觀測者 諾恩';
+  var MAP = 'afk_worldboss', MAP_N = '\u6642\u7a7a\u7684\u88c2\u53e3', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '\u6642\u7a7a\u89c0\u6e2c\u8005 \u8afe\u6069';
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;
-  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 5e11, dream: 1.5e11, mad: 5e10 }, SOLO_HP = 4e10;   
+  var TIER_N = { rift: '\u6b21\u5143\u88c2\u7e2b', dream: '\u5922\u57df\u93e1', mad: '\u760b\u72c2\u5e2d\u7433' }, TIER_HP = { rift: 5e11, dream: 1.5e11, mad: 5e10 }, SOLO_HP = 4e10;   
   var LIFE_HP = 1e9, SEC = 10;
   
   
@@ -37,13 +37,13 @@
   
   
   var BOSSES = [
-    { n: '殷海薩的殘影', proto: ['殷海薩', '巴風特'], mult: 1.5, gauntlet: true, adds: true, fast: 1.5, slow: 1.5, weakW: [], resW: [] },
-    { n: '次元異變巨蟻女皇', proto: ['巨蟻女皇', '巴風特'], adds: true, fast: 3, shell: true, e: 'earth', weakW: ['單手鈍器', '雙手鈍器', '矛'], resW: ['匕首', '弓'] },
-    { n: '星辰不死鳥', proto: ['不死鳥', '巴風特'], phoenix: true, e: 'fire', weakW: ['弓', '魔杖', '奇古獸'], resW: ['鋼爪', '雙刀'] },
-    { n: '永夜冰之女王', proto: ['冰之女王', '巴風特'], adds: true, slow: 3, e: 'water', weakW: ['雙手劍', '單手劍', '鎖鏈劍'], resW: ['魔杖', '奇古獸'] },
-    { n: '至高死亡騎士', proto: ['死亡騎士', '巴風特'], adds: true, ac: -160, eleRule: 'immune', weakW: ['魔杖', '奇古獸', '單手鈍器'], resW: ['匕首', '雙刀'], parts: [['至高死亡騎士・炎', 'fire'], ['至高死亡騎士・潮', 'water'], ['至高死亡騎士・嵐', 'wind'], ['至高死亡騎士・岩', 'earth']] },
-    { n: '地獄使者巴風特', proto: ['巴風特'], adds: true, mr: 220, e: 'wind', weakW: ['匕首', '雙刀', '鋼爪'], resW: ['魔杖', '奇古獸'], parts: [['地獄使者巴風特', 'none'], ['地獄使者巴列斯', 'none', ['巴列斯', '巴風特']]] },
-    { n: '裂縫四龍', proto: ['安塔瑞斯', '巴風特'], adds: true, eleRule: 'beat', weakW: ['矛', '弓', '鎖鏈劍'], resW: ['單手鈍器', '雙手鈍器'], parts: [['被侵蝕的地龍', 'earth', ['安塔瑞斯']], ['被侵蝕的水龍', 'water', ['法利昂', '安塔瑞斯']], ['被侵蝕的火龍', 'fire', ['巴拉卡斯', '安塔瑞斯']], ['被侵蝕的風龍', 'wind', ['林德拜爾', '安塔瑞斯']]] }
+    { n: '\u6bb7\u6d77\u85a9\u7684\u6b98\u5f71', proto: ['\u6bb7\u6d77\u85a9', '\u5df4\u98a8\u7279'], mult: 1.5, gauntlet: true, adds: true, fast: 1.5, slow: 1.5, weakW: [], resW: [] },
+    { n: '\u6b21\u5143\u7570\u8b8a\u5de8\u87fb\u5973\u7687', proto: ['\u5de8\u87fb\u5973\u7687', '\u5df4\u98a8\u7279'], adds: true, fast: 3, shell: true, e: 'earth', weakW: ['\u55ae\u624b\u920d\u5668', '\u96d9\u624b\u920d\u5668', '\u77db'], resW: ['\u5315\u9996', '\u5f13'] },
+    { n: '\u661f\u8fb0\u4e0d\u6b7b\u9ce5', proto: ['\u4e0d\u6b7b\u9ce5', '\u5df4\u98a8\u7279'], phoenix: true, e: 'fire', weakW: ['\u5f13', '\u9b54\u6756', '\u5947\u53e4\u7378'], resW: ['\u92fc\u722a', '\u96d9\u5200'] },
+    { n: '\u6c38\u591c\u51b0\u4e4b\u5973\u738b', proto: ['\u51b0\u4e4b\u5973\u738b', '\u5df4\u98a8\u7279'], adds: true, slow: 3, e: 'water', weakW: ['\u96d9\u624b\u528d', '\u55ae\u624b\u528d', '\u9396\u93c8\u528d'], resW: ['\u9b54\u6756', '\u5947\u53e4\u7378'] },
+    { n: '\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb', proto: ['\u6b7b\u4ea1\u9a0e\u58eb', '\u5df4\u98a8\u7279'], adds: true, ac: -160, eleRule: 'immune', weakW: ['\u9b54\u6756', '\u5947\u53e4\u7378', '\u55ae\u624b\u920d\u5668'], resW: ['\u5315\u9996', '\u96d9\u5200'], parts: [['\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u708e', 'fire'], ['\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u6f6e', 'water'], ['\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u5d50', 'wind'], ['\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u5ca9', 'earth']] },
+    { n: '\u5730\u7344\u4f7f\u8005\u5df4\u98a8\u7279', proto: ['\u5df4\u98a8\u7279'], adds: true, mr: 220, e: 'wind', weakW: ['\u5315\u9996', '\u96d9\u5200', '\u92fc\u722a'], resW: ['\u9b54\u6756', '\u5947\u53e4\u7378'], parts: [['\u5730\u7344\u4f7f\u8005\u5df4\u98a8\u7279', 'none'], ['\u5730\u7344\u4f7f\u8005\u5df4\u5217\u65af', 'none', ['\u5df4\u5217\u65af', '\u5df4\u98a8\u7279']]] },
+    { n: '\u88c2\u7e2b\u56db\u9f8d', proto: ['\u5b89\u5854\u745e\u65af', '\u5df4\u98a8\u7279'], adds: true, eleRule: 'beat', weakW: ['\u77db', '\u5f13', '\u9396\u93c8\u528d'], resW: ['\u55ae\u624b\u920d\u5668', '\u96d9\u624b\u920d\u5668'], parts: [['\u88ab\u4fb5\u8755\u7684\u5730\u9f8d', 'earth', ['\u5b89\u5854\u745e\u65af']], ['\u88ab\u4fb5\u8755\u7684\u6c34\u9f8d', 'water', ['\u6cd5\u5229\u6602', '\u5b89\u5854\u745e\u65af']], ['\u88ab\u4fb5\u8755\u7684\u706b\u9f8d', 'fire', ['\u5df4\u62c9\u5361\u65af', '\u5b89\u5854\u745e\u65af']], ['\u88ab\u4fb5\u8755\u7684\u98a8\u9f8d', 'wind', ['\u6797\u5fb7\u62dc\u723e', '\u5b89\u5854\u745e\u65af']]] }
   ];
   
   var M = W.__afkWbMonth || null;
@@ -55,7 +55,7 @@
   var esc = K.esc, sys = L.sys;
   var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString(); };
   var cm = function (x) { try { return x.toLocaleString('en-US', { maximumFractionDigits: 2 }); } catch (e) { return String(x); } };
-  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' \u4eac' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' \u5146' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' \u5104' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' \u842c' : fmt(n); };
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   
@@ -75,13 +75,13 @@
   };
 
   
-  L.addItem(BADGE.mad, { n: '瘋狂席琳徽章（舊）', type: 'misc', c: 'text-rose-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '這一版用不到，會保留在存檔裡。' });
-  L.addItem(BADGE.dream, { n: '夢域鏡徽章（舊）', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '這一版用不到，會保留在存檔裡。' });
-  L.addItem(BADGE.rift, { n: '世界王徽章', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '這一版用不到，會保留在存檔裡。' });
-  L.addItem(POTION, { n: '巔峰點數藥水', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '凝著世界王殘響的藥水，能讓巔峰等級提升 1 級。' });
+  L.addItem(BADGE.mad, { n: '\u760b\u72c2\u5e2d\u7433\u5fbd\u7ae0\uff08\u820a\uff09', type: 'misc', c: 'text-rose-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
+  L.addItem(BADGE.dream, { n: '\u5922\u57df\u93e1\u5fbd\u7ae0\uff08\u820a\uff09', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
+  L.addItem(BADGE.rift, { n: '\u4e16\u754c\u738b\u5fbd\u7ae0', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
+  L.addItem(POTION, { n: '\u5dd4\u5cf0\u9ede\u6578\u85e5\u6c34', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u51dd\u8457\u4e16\u754c\u738b\u6b98\u97ff\u7684\u85e5\u6c34\uff0c\u80fd\u8b93\u5dd4\u5cf0\u7b49\u7d1a\u63d0\u5347 1 \u7d1a\u3002' });
 
   var SOUL = 'afk_wb_soul';
-  L.addItem(SOUL, { n: '魄魂', type: 'misc', c: 'text-fuchsia-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '這一版用不到，會保留在存檔裡。' });   
+  L.addItem(SOUL, { n: '\u9b44\u9b42', type: 'misc', c: 'text-fuchsia-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });   
   
   var SHOP = {
     rift: [
@@ -95,20 +95,20 @@
   
   
   var BOX = {
-    afk_wb_box_mad: { n: '瘋狂席琳材料箱', tier: 'mad', c: 'text-rose-300', pool: [['瘴氣魔石', 20, 35], ['骸骨魔石', 10, 35], ['席琳結晶', 10, 25], ['afk_void_stone', 1, 5]] },
-    afk_wb_box_dream: { n: '夢域鏡材料箱', tier: 'dream', c: 'text-sky-300', pool: [['夢艷結晶', 10, 30], ['回夢水晶', 10, 25], ['哀石結晶', 20, 25], ['席琳結晶', 15, 15], ['afk_yin_stone', 1, 5]] },
-    afk_wb_box_rift: { n: '次元材料箱', tier: 'rift', c: 'text-violet-300', pool: [['afk_dim_crystal', 10, 30], ['afk_rift_shard', 10, 30], ['afk_rd_sand', 5, 15], ['afk_rd_water', 5, 15], ['afk_rd_thread', 1, 7], ['afk_dim_xcrystal', 1, 3]] }
+    afk_wb_box_mad: { n: '\u760b\u72c2\u5e2d\u7433\u6750\u6599\u7bb1', tier: 'mad', c: 'text-rose-300', pool: [['\u7634\u6c23\u9b54\u77f3', 20, 35], ['\u9ab8\u9aa8\u9b54\u77f3', 10, 35], ['\u5e2d\u7433\u7d50\u6676', 10, 25], ['afk_void_stone', 1, 5]] },
+    afk_wb_box_dream: { n: '\u5922\u57df\u93e1\u6750\u6599\u7bb1', tier: 'dream', c: 'text-sky-300', pool: [['\u5922\u8277\u7d50\u6676', 10, 30], ['\u56de\u5922\u6c34\u6676', 10, 25], ['\u54c0\u77f3\u7d50\u6676', 20, 25], ['\u5e2d\u7433\u7d50\u6676', 15, 15], ['afk_yin_stone', 1, 5]] },
+    afk_wb_box_rift: { n: '\u6b21\u5143\u6750\u6599\u7bb1', tier: 'rift', c: 'text-violet-300', pool: [['afk_dim_crystal', 10, 30], ['afk_rift_shard', 10, 30], ['afk_rd_sand', 5, 15], ['afk_rd_water', 5, 15], ['afk_rd_thread', 1, 7], ['afk_dim_xcrystal', 1, 3]] }
   };
-  Object.keys(BOX).forEach(function (id) { L.addItem(id, { n: BOX[id].n, type: 'misc', c: BOX[id].c, img: 'assets/icons/items/品質鑽石.png', d: '這一版用不到，會保留在存檔裡。' }); DB.items[id].noUse = false; DB.items[id].eff = 'afk_wb_box'; });
+  Object.keys(BOX).forEach(function (id) { L.addItem(id, { n: BOX[id].n, type: 'misc', c: BOX[id].c, img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' }); DB.items[id].noUse = false; DB.items[id].eff = 'afk_wb_box'; });
   var openBox = function (id) {
-    var bx = BOX[id]; if (!bx) return '這不是材料箱';
+    var bx = BOX[id]; if (!bx) return '\u9019\u4e0d\u662f\u6750\u6599\u7bb1';
     var pool = bx.pool.map(function (e) { return [DB.items[e[0]] ? e[0] : byName(e[0]), e[1], e[2]]; }).filter(function (e) { return e[0]; });
-    if (!pool.length) return '箱子是空的';
-    if (!K.take(id, 1)) return '身上沒有' + bx.n;
+    if (!pool.length) return '\u7bb1\u5b50\u662f\u7a7a\u7684';
+    if (!K.take(id, 1)) return '\u8eab\u4e0a\u6c92\u6709' + bx.n;
     var tot = pool.reduce(function (n, e) { return n + e[2]; }, 0), x = Math.random() * tot, pk = pool[pool.length - 1];
     for (var i = 0; i < pool.length; i++) { x -= pool[i][2]; if (x < 0) { pk = pool[i]; break; } }
     try { gainItem(pk[0], pk[1], true, true); } catch (e) {}
-    sys('<span class="text-amber-200">打開' + esc(bx.n) + '：' + esc(DB.items[pk[0]].n) + ' ×' + pk[1] + '。</span>');
+    sys('<span class="text-amber-200">\u6253\u958b' + esc(bx.n) + '\uff1a' + esc(DB.items[pk[0]].n) + ' ×' + pk[1] + '\u3002</span>');
     return '';
   };
   var byName = function (n) { for (var k in DB.items) if (DB.items[k] && DB.items[k].n === n && !/~/.test(k)) return k; return null; };
@@ -122,13 +122,13 @@
   };
   var buy = function (tier, idx) {
     fillShop();
-    tier = 'rift'; var p = P(), s = store(), e = (SHOP[tier] || [])[idx], d = e && DB.items[e.id]; if (!p || !s || !e || !d) return '沒有這個兌換項目';
-    if (!on()) return '世界王還在準備中';
-    if (e.wk && (Number(s.wkBuy[e.id]) || 0) >= e.wk) return '這週已經換過了';
-    if (!bTake(e.cost)) return '世界王徽章不夠（需要 ' + e.cost + ' 個）';
+    tier = 'rift'; var p = P(), s = store(), e = (SHOP[tier] || [])[idx], d = e && DB.items[e.id]; if (!p || !s || !e || !d) return '\u6c92\u6709\u9019\u500b\u514c\u63db\u9805\u76ee';
+    if (!on()) return '\u4e16\u754c\u738b\u9084\u5728\u6e96\u5099\u4e2d';
+    if (e.wk && (Number(s.wkBuy[e.id]) || 0) >= e.wk) return '\u9019\u9031\u5df2\u7d93\u63db\u904e\u4e86';
+    if (!bTake(e.cost)) return '\u4e16\u754c\u738b\u5fbd\u7ae0\u4e0d\u5920\uff08\u9700\u8981 ' + e.cost + ' \u500b\uff09';
     if (e.wk) s.wkBuy[e.id] = (Number(s.wkBuy[e.id]) || 0) + 1;
-    try { gainItem(e.id, e.n, true, true); } catch (er) { console.warn('[AFK-worldboss] 兌換', er); }
-    sys('<span class="text-amber-200">用 ' + e.cost + ' 個世界王徽章換到了 ' + esc(d.n) + ' ×' + e.n + '。</span>');
+    try { gainItem(e.id, e.n, true, true); } catch (er) { console.warn('[AFK-worldboss] \u514c\u63db', er); }
+    sys('<span class="text-amber-200">\u7528 ' + e.cost + ' \u500b\u4e16\u754c\u738b\u5fbd\u7ae0\u63db\u5230\u4e86 ' + esc(d.n) + ' ×' + e.n + '\u3002</span>');
     try { saveGame(); } catch (er2) {}
     return '';
   };
@@ -136,22 +136,22 @@
   
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWorldBoss) return k; return null; };
   
-  var ART = { '次元異變巨蟻女皇': 1, '星辰不死鳥': 1, '永夜冰之女王': 1, '至高死亡騎士・炎': 1, '至高死亡騎士・潮': 1, '至高死亡騎士・嵐': 1, '至高死亡騎士・岩': 1, '地獄使者巴風特': 1, '地獄使者巴列斯': 1, '殷海薩的殘影': 1, '被侵蝕的地龍': 1, '被侵蝕的水龍': 1, '被侵蝕的火龍': 1, '被侵蝕的風龍': 1 };
+  var ART = { '\u6b21\u5143\u7570\u8b8a\u5de8\u87fb\u5973\u7687': 1, '\u661f\u8fb0\u4e0d\u6b7b\u9ce5': 1, '\u6c38\u591c\u51b0\u4e4b\u5973\u738b': 1, '\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u708e': 1, '\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u6f6e': 1, '\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u5d50': 1, '\u81f3\u9ad8\u6b7b\u4ea1\u9a0e\u58eb\u30fb\u5ca9': 1, '\u5730\u7344\u4f7f\u8005\u5df4\u98a8\u7279': 1, '\u5730\u7344\u4f7f\u8005\u5df4\u5217\u65af': 1, '\u6bb7\u6d77\u85a9\u7684\u6b98\u5f71': 1, '\u88ab\u4fb5\u8755\u7684\u5730\u9f8d': 1, '\u88ab\u4fb5\u8755\u7684\u6c34\u9f8d': 1, '\u88ab\u4fb5\u8755\u7684\u706b\u9f8d': 1, '\u88ab\u4fb5\u8755\u7684\u98a8\u9f8d': 1 };
   
-  var ART2_SLOT = { 7: '冥皇丹特斯', 8: '魔獸軍王巴蘭卡', 9: '黑翼魔女賽尼斯', 10: '大魔法師哈汀', 11: '深淵之主', 12: '反王肯恩', 13: '黑暗長老巴陸德',
-    14: '闇龍哈爾巴斯', 15: '冥府判官阿努比斯', 16: '雙生祭司杰弗雷庫', 17: '妖狐殺生石', 18: '裂縫鬼牛鬼', 19: '熔岩喀瑪王', 20: '泰坦高崙',
-    21: '異界吉爾塔斯', 22: '冥界炎魔', 23: '光蝕火焰之影', 24: '鐮刀死神', 25: '渾沌意志的巫妖', 26: '墮光天使阿納金', 27: '骸骨巨人' };
-  var ART2 = {}, ART_ORIGIN = { '世界王_異界吉爾塔斯': [256, 423] };
-  try { var NW = (W.__afkWbMonth && W.__afkWbMonth.NEW) || {}; Object.keys(ART2_SLOT).forEach(function (sl) { var b = NW[sl], f = '世界王_' + ART2_SLOT[sl]; if (!b) return; [b.n].concat((b.seq || []).map(function (x) { return x.n; }), (b.parts || []).map(function (x) { return x[0]; })).forEach(function (n) { if (n) ART2[n] = f; }); }); } catch (e) {}
+  var ART2_SLOT = { 7: '\u51a5\u7687\u4e39\u7279\u65af', 8: '\u9b54\u7378\u8ecd\u738b\u5df4\u862d\u5361', 9: '\u9ed1\u7ffc\u9b54\u5973\u8cfd\u5c3c\u65af', 10: '\u5927\u9b54\u6cd5\u5e2b\u54c8\u6c40', 11: '\u6df1\u6df5\u4e4b\u4e3b', 12: '\u53cd\u738b\u80af\u6069', 13: '\u9ed1\u6697\u9577\u8001\u5df4\u9678\u5fb7',
+    14: '\u95c7\u9f8d\u54c8\u723e\u5df4\u65af', 15: '\u51a5\u5e9c\u5224\u5b98\u963f\u52aa\u6bd4\u65af', 16: '\u96d9\u751f\u796d\u53f8\u6770\u5f17\u96f7\u5eab', 17: '\u5996\u72d0\u6bba\u751f\u77f3', 18: '\u88c2\u7e2b\u9b3c\u725b\u9b3c', 19: '\u7194\u5ca9\u5580\u746a\u738b', 20: '\u6cf0\u5766\u9ad8\u5d19',
+    21: '\u7570\u754c\u5409\u723e\u5854\u65af', 22: '\u51a5\u754c\u708e\u9b54', 23: '\u5149\u8755\u706b\u7130\u4e4b\u5f71', 24: '\u942e\u5200\u6b7b\u795e', 25: '\u6e3e\u6c8c\u610f\u5fd7\u7684\u5deb\u5996', 26: '\u58ae\u5149\u5929\u4f7f\u963f\u7d0d\u91d1', 27: '\u9ab8\u9aa8\u5de8\u4eba' };
+  var ART2 = {}, ART_ORIGIN = { '\u4e16\u754c\u738b_\u7570\u754c\u5409\u723e\u5854\u65af': [256, 423] };
+  try { var NW = (W.__afkWbMonth && W.__afkWbMonth.NEW) || {}; Object.keys(ART2_SLOT).forEach(function (sl) { var b = NW[sl], f = '\u4e16\u754c\u738b_' + ART2_SLOT[sl]; if (!b) return; [b.n].concat((b.seq || []).map(function (x) { return x.n; }), (b.parts || []).map(function (x) { return x[0]; })).forEach(function (n) { if (n) ART2[n] = f; }); }); } catch (e) {}
   var artOf = function (name) { return ART[name] ? name : (ART2[name] || null); };
   var useArt = function (id, name, artName) {
     try {
-      if (typeof MOB_ANIM_8DIR !== 'undefined') { MOB_ANIM_8DIR.add(artName); if (/^世界王_/.test(artName)) MOB_ANIM_8DIR.add(name); }
-      try { if (typeof MOB_ANIM_NAMES !== 'undefined') { MOB_ANIM_NAMES.add(artName); if (/^世界王_/.test(artName)) MOB_ANIM_NAMES.add(name); } } catch (e) {}
+      if (typeof MOB_ANIM_8DIR !== 'undefined') { MOB_ANIM_8DIR.add(artName); if (/^\u4e16\u754c\u738b_/.test(artName)) MOB_ANIM_8DIR.add(name); }
+      try { if (typeof MOB_ANIM_NAMES !== 'undefined') { MOB_ANIM_NAMES.add(artName); if (/^\u4e16\u754c\u738b_/.test(artName)) MOB_ANIM_NAMES.add(name); } } catch (e) {}
       if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (name === artName) delete MOB_ANIM_ALIAS[name]; else MOB_ANIM_ALIAS[name] = artName; }
       DB.mobs[id].img = 'assets/anim/' + artName + '/d5/idle_0.png';
       regArt(artName);
-      try { if (name === artName || /^世界王_/.test(artName)) W.__afkArtBig.set(name, /^(被侵蝕的|世界王_)/.test(artName) ? 'afk-art-huge' : 'afk-art-big'); } catch (e2) {}
+      try { if (name === artName || /^\u4e16\u754c\u738b_/.test(artName)) W.__afkArtBig.set(name, /^(\u88ab\u4fb5\u8755\u7684|\u4e16\u754c\u738b_)/.test(artName) ? 'afk-art-huge' : 'afk-art-big'); } catch (e2) {}
     } catch (e) {}
   };
   
@@ -166,8 +166,8 @@
   var regArt = function (name) {
     if (regArt.done[name]) return; regArt.done[name] = 1;
     var G = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
-    var origin = ART_ORIGIN[name] || (/^(被侵蝕的|世界王_|討伐_)/.test(name) ? [224, 368] : name === '世界王的眷屬' ? [96, 151] : [160, 251]);
-    var F = { idle: 4, attack: 4, hurt: 2, death: 4, skill: 8, walk: 8 }; if (name === '星辰不死鳥') F.rebirth = 12;
+    var origin = ART_ORIGIN[name] || (/^(\u88ab\u4fb5\u8755\u7684|\u4e16\u754c\u738b_|\u8a0e\u4f10_)/.test(name) ? [224, 368] : name === '\u4e16\u754c\u738b\u7684\u7737\u5c6c' ? [96, 151] : [160, 251]);
+    var F = { idle: 4, attack: 4, hurt: 2, death: 4, skill: 8, walk: 8 }; if (name === '\u661f\u8fb0\u4e0d\u6b7b\u9ce5') F.rebirth = 12;
     try { var man = G('ANIM_MANIFEST'); if (man) { var e = {}; for (var d = 0; d < 8; d++) for (var a in F) e['d' + d + '/' + a + '_'] = F[a]; man['assets/anim/' + name] = e; } } catch (er) {}
     try { var w = ['0']; for (var i = 1; i < F.walk; i++) w.push(i + 'w'); (W.GiranLocalArt = W.GiranLocalArt || {})[name] = { origin: origin, walk: [w, [], []] }; } catch (er2) {}
   };
@@ -178,7 +178,7 @@
     var bigCss = document.createElement('style'); bigCss.textContent = '#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-big img{max-height:min(240px,27vh)!important}#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-huge img{max-height:min(278px,31vh)!important}'; document.head.appendChild(bigCss);
   } catch (e) {}
   var castAnim = function (k, idx) { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m, i) { if (idx != null && i !== idx) return; if (k !== 'rebirth' && m._animAct && m._animAct.k === 'rebirth') return; _mobAnimTrigger(m, k || 'skill'); }); } catch (e) {} };
-  try { Object.keys(ART).concat(['世界王的眷屬', '遺跡的巨人王', '白之王', '黑之王', '裂口的守望者'], Object.keys(ART2_SLOT).map(function (k) { return '世界王_' + ART2_SLOT[k]; })).forEach(regArt); } catch (e) {}
+  try { Object.keys(ART).concat(['\u4e16\u754c\u738b\u7684\u7737\u5c6c', '\u907a\u8de1\u7684\u5de8\u4eba\u738b', '\u767d\u4e4b\u738b', '\u9ed1\u4e4b\u738b', '\u88c2\u53e3\u7684\u5b88\u671b\u8005'], Object.keys(ART2_SLOT).map(function (k) { return '\u4e16\u754c\u738b_' + ART2_SLOT[k]; })).forEach(regArt); } catch (e) {}
   
   var regPlate = function () {
     try {
@@ -192,11 +192,11 @@
   var mkMob = function (id, name, protoNames, over) {
     var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
     Object.keys(base).forEach(function (k) { if (/^(n|afkTtmi|hard|img|transformTo|regenHp|regenFix|regenEvery)$/.test(k) || /drop|loot|item/i.test(k)) delete base[k]; });
-    DB.mobs[id] = Object.assign(base, { n: name, lv: 100, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '主動' }, over);
+    DB.mobs[id] = Object.assign(base, { n: name, lv: 100, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '\u4e3b\u52d5' }, over);
     if (pk && DB.mobs[pk].img) DB.mobs[id].img = DB.mobs[pk].img;
     try { L.aliasAnim(name, pk ? DB.mobs[pk].n : protoNames[0]); } catch (e) {}
     var af = artOf(name);
-    if (af) useArt(id, name, af); else if (over && over.afkWbMinion) useArt(id, name, '世界王的眷屬');
+    if (af) useArt(id, name, af); else if (over && over.afkWbMinion) useArt(id, name, '\u4e16\u754c\u738b\u7684\u7737\u5c6c');
     ownLook(name, !!af || !!(over && over.afkWbMinion));
     if (over && over.afkWbMinion) { delete DB.mobs[id].rageHpPct; try { var fx0 = (0, eval)('BOSS_ENTRANCE_FX'); if (fx0) delete fx0[name]; } catch (e) {} }   
     return DB.mobs[id];
@@ -208,7 +208,7 @@
     parts.forEach(function (pt, i) {
       mkMob(i ? BOSS + '_' + i : BOSS, pt[0], pt[2] || b.proto, { boss: true, s: 'L', e: pt[1] || 'none', hp: REAL_HP, ac: b.ac || -80, mr: b.mr || 100, afkWorldBoss: true });
     });
-    mkMob(MINION, b.n + '的眷屬', b.proto, { boss: false, hp: 5e7, ac: -40, mr: 60, afkWbMinion: true });
+    mkMob(MINION, b.n + '\u7684\u7737\u5c6c', b.proto, { boss: false, hp: 5e7, ac: -40, mr: 60, afkWbMinion: true });
     return b;
   };
   (function () {
@@ -217,7 +217,7 @@
     try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]); } catch (e) {}
     try { SPECIAL_AREA_BG[MAP] = 'world/art/wb/scene/world_boss_rift.jpg'; } catch (e) {}
     try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = MAP_N; } catch (e) {}
-    try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '世界王從這道裂口探出身來。牠打不倒，只能在時間內盡量削下牠的力量。'; } catch (e) {}
+    try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '\u4e16\u754c\u738b\u5f9e\u9019\u9053\u88c2\u53e3\u63a2\u51fa\u8eab\u4f86\u3002\u7260\u6253\u4e0d\u5012\uff0c\u53ea\u80fd\u5728\u6642\u9593\u5167\u76e1\u91cf\u524a\u4e0b\u7260\u7684\u529b\u91cf\u3002'; } catch (e) {}
   })();
   var here = function () { return typeof mapState !== 'undefined' && mapState.current === MAP; };
 
@@ -284,7 +284,7 @@
     var S = WBS(), old = r.ph || 1; if (!S || ph <= old) return;
     var a0 = S.phAtk(old), a1 = S.phAtk(ph); r.ph = ph;
     bosses().forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(2, Math.round(m.dmg[1] * a1 / a0))]; });
-    sys('<span class="font-bold" style="color:#f472b6">⚔️ ' + esc(curBoss(r).n) + ' 進入第 ' + ph + ' 階段（完成 ' + S.phasePct(ph) + '%）！攻擊 +' + Math.round((a1 - 1) * 100) + '%、技能更頻繁' + (ph === 4 ? '，開始使出更多招式' : ph >= S.PH_MAX ? '，技能冷卻減半' : '') + '。</span>');
+    sys('<span class="font-bold" style="color:#f472b6">\u2694\ufe0f ' + esc(curBoss(r).n) + ' \u9032\u5165\u7b2c ' + ph + ' \u968e\u6bb5\uff08\u5b8c\u6210 ' + S.phasePct(ph) + '%\uff09\uff01\u653b\u64ca +' + Math.round((a1 - 1) * 100) + '%\u3001\u6280\u80fd\u66f4\u983b\u7e41' + (ph === 4 ? '\uff0c\u958b\u59cb\u4f7f\u51fa\u66f4\u591a\u62db\u5f0f' : ph >= S.PH_MAX ? '\uff0c\u6280\u80fd\u51b7\u537b\u6e1b\u534a' : '') + '\u3002</span>');
     try { castAnim('skill'); } catch (e) {}
   };
   
@@ -295,44 +295,44 @@
       (allies || []).forEach(function (a) { if (a && a !== p) sA += W.__afkSealedEq(a); });
       if (!sN && !sA) return '';
       var t = [];
-      if (sN) t.push('你身上有 ' + sN + ' 件封印的裝備' + (inf && inf.out ? '（造成傷害 −' + Math.round(inf.out * 100) + '%、受到傷害 +' + Math.round(inf.inn * 100) + '%）' : ''));
-      if (sA) t.push(what + '身上共有 ' + sA + ' 件封印的裝備（各自打折）');
-      return t.join('，') + '。可以照常挑戰，只是傷害會減少；卸下或等封印解除就恢復。';
+      if (sN) t.push('\u4f60\u8eab\u4e0a\u6709 ' + sN + ' \u4ef6\u5c01\u5370\u7684\u88dd\u5099' + (inf && inf.out ? '\uff08\u9020\u6210\u50b7\u5bb3 \u2212' + Math.round(inf.out * 100) + '%\u3001\u53d7\u5230\u50b7\u5bb3 +' + Math.round(inf.inn * 100) + '%\uff09' : ''));
+      if (sA) t.push(what + '\u8eab\u4e0a\u5171\u6709 ' + sA + ' \u4ef6\u5c01\u5370\u7684\u88dd\u5099\uff08\u5404\u81ea\u6253\u6298\uff09');
+      return t.join('\uff0c') + '\u3002\u53ef\u4ee5\u7167\u5e38\u6311\u6230\uff0c\u53ea\u662f\u50b7\u5bb3\u6703\u6e1b\u5c11\uff1b\u5378\u4e0b\u6216\u7b49\u5c01\u5370\u89e3\u9664\u5c31\u6062\u5fa9\u3002';
     } catch (e) { return ''; }
   };
   var wbAllies = function (mode) { try { return mode !== 'solo' && W.GiranPartyView && GiranPartyView.combatAllies ? (GiranPartyView.combatAllies() || []) : []; } catch (e) { return []; } };
   var why = function (mode) {
-    var p = P(), s = store(); if (!p || !s) return '沒有角色';
-    if (!on()) return '世界王目前關閉中';
-    if (CLOSED) return '世界王已經關閉';
-    if (p.classicMode) return '經典模式沒有世界王';
+    var p = P(), s = store(); if (!p || !s) return '\u6c92\u6709\u89d2\u8272';
+    if (!on()) return '\u4e16\u754c\u738b\u76ee\u524d\u95dc\u9589\u4e2d';
+    if (CLOSED) return '\u4e16\u754c\u738b\u5df2\u7d93\u95dc\u9589';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u6c92\u6709\u4e16\u754c\u738b';
     
-    if (p.dead) return '倒下的時候不能挑戰';
-    if (run() || (W.__afkWbRaid && W.__afkWbRaid.run && W.__afkWbRaid.run())) return '這一場還沒結束';
-    if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
-    try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能挑戰，先解散傭兵契約'; } catch (e) {}
-    if (!tierOf(p)) return '只有瘋狂席琳、夢域鏡、次元裂縫的角色可以挑戰';
-    if (!FREE && (mode === 'solo' ? s.solo : s.normal)) return '今天已經打過了，明天再來';
+    if (p.dead) return '\u5012\u4e0b\u7684\u6642\u5019\u4e0d\u80fd\u6311\u6230';
+    if (run() || (W.__afkWbRaid && W.__afkWbRaid.run && W.__afkWbRaid.run())) return '\u9019\u4e00\u5834\u9084\u6c92\u7d50\u675f';
+    if (ffBusy()) return '\u96e2\u7dda\u639b\u6a5f\u9084\u5728\u7d50\u7b97\uff0c\u7b49\u5b83\u8dd1\u5b8c\u518d\u4f86';
+    try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '\u53d7\u50f1\u7576\u50ad\u5175\u7684\u6642\u5019\u4e0d\u80fd\u6311\u6230\uff0c\u5148\u89e3\u6563\u50ad\u5175\u5951\u7d04'; } catch (e) {}
+    if (!tierOf(p)) return '\u53ea\u6709\u760b\u72c2\u5e2d\u7433\u3001\u5922\u57df\u93e1\u3001\u6b21\u5143\u88c2\u7e2b\u7684\u89d2\u8272\u53ef\u4ee5\u6311\u6230';
+    if (!FREE && (mode === 'solo' ? s.solo : s.normal)) return '\u4eca\u5929\u5df2\u7d93\u6253\u904e\u4e86\uff0c\u660e\u5929\u518d\u4f86';
     return '';
   };
   var enter = function (mode, arg) {
     regPlate();
-    var p = P(), s = store(), w = why(mode); if (w) { sys('<span class="text-rose-300">' + esc(w) + '。</span>'); return false; }
+    var p = P(), s = store(), w = why(mode); if (w) { sys('<span class="text-rose-300">' + esc(w) + '\u3002</span>'); return false; }
     var b = today(), tier = tierOf(p), sl = slotNow();
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     if (mode === 'solo') s.solo = 1; else s.normal = 1;   
-    try { var sn0 = sealNote(wbAllies(mode), '傭兵'); if (sn0) sys('<span class="text-amber-300">🔒 ' + esc(sn0) + '</span>'); } catch (eSN) {}
+    try { var sn0 = sealNote(wbAllies(mode), '\u50ad\u5175'); if (sn0) sys('<span class="text-amber-300">\ud83d\udd12 ' + esc(sn0) + '</span>'); } catch (eSN) {}
     s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: sl, phase: 0, phaseBase: 0, boss: (seqOf(b) ? seqOf(b)[0].n : b.n), mult: b.mult || 1, k: wbsHp(mode), cap: capOf(wdNow(), mode, tier) * (b.capK || 1) * wbsHp(mode), stage: wbsGet(mode), sup: wbsSup(mode), ph: 1, start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBoss();
-    sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王「' + esc(b.n) + '」現身！' + (mode === 'solo' ? '單人挑戰：只有你自己上場，傭兵在場邊等候。' : TIER_N[tier] + '難度。') + '5 分鐘內盡量削下牠的力量。</span>');
+    sys('<span class="font-bold" style="color:#fcd34d">\u2694\ufe0f \u4e16\u754c\u738b\u300c' + esc(b.n) + '\u300d\u73fe\u8eab\uff01' + (mode === 'solo' ? '\u55ae\u4eba\u6311\u6230\uff1a\u53ea\u6709\u4f60\u81ea\u5df1\u4e0a\u5834\uff0c\u50ad\u5175\u5728\u5834\u908a\u7b49\u5019\u3002' : TIER_N[tier] + '\u96e3\u5ea6\u3002') + '5 \u5206\u9418\u5167\u76e1\u91cf\u524a\u4e0b\u7260\u7684\u529b\u91cf\u3002</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { calcStats(); } catch (e) {}
     showBattle(); hud();
     return true;
   };
-  var give = function (id, n) { if (!(n > 0)) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-worldboss] 發獎', e); return 0; } };
+  var give = function (id, n) { if (!(n > 0)) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-worldboss] \u767c\u734e', e); return 0; } };
   var settle = function (r) {
     var s = store(), day = BOSSES[r.wd] || {}, out = [];
     
@@ -345,8 +345,8 @@
       s.wkPotion += got;
       var sm = (WBS() && r.stage) ? WBS().rewardMul(r.stage) : 1, potB = WBS() ? WBS().bound(POTION) : POTION;   
       var n = give(potB, Math.round((got + extra) * sm));
-      if (n) out.push(DB.items[potB].n + ' ×' + n + (extra ? '（含挑戰獎勵）' : ''));
-      if (base > got) out.push('這週的藥水已達上限 ' + WK_POTION + ' 瓶');
+      if (n) out.push(DB.items[potB].n + ' ×' + n + (extra ? '\uff08\u542b\u6311\u6230\u734e\u52f5\uff09' : ''));
+      if (base > got) out.push('\u9019\u9031\u7684\u85e5\u6c34\u5df2\u9054\u4e0a\u9650 ' + WK_POTION + ' \u74f6');
       
       try { if (M) { var sn = M.soloSouls(pct), sid = M.boundId(M.soulId(r.wd)); if (give(sid, sn)) out.push(DB.items[sid].n + ' ×' + sn); } } catch (eM) {}
       
@@ -364,11 +364,11 @@
       var id = BADGE.rift, room = Math.max(0, Math.min(WK_BADGE - s.wkBadge, HOLD_BADGE - ALLB.reduce(function (n, b) { return n + holding(b); }, 0))), g = Math.min(want, room);
       s.wkBadge += g;
       if (give(id, g)) out.push(DB.items[id].n + ' ×' + g);
-      if (want > g) out.push(s.wkBadge >= WK_BADGE ? '這週的徽章已達上限 ' + WK_BADGE + ' 個' : '身上的徽章已達上限 ' + HOLD_BADGE + ' 個');
+      if (want > g) out.push(s.wkBadge >= WK_BADGE ? '\u9019\u9031\u7684\u5fbd\u7ae0\u5df2\u9054\u4e0a\u9650 ' + WK_BADGE + ' \u500b' : '\u8eab\u4e0a\u7684\u5fbd\u7ae0\u5df2\u9054\u4e0a\u9650 ' + HOLD_BADGE + ' \u500b');
       try { if (M) { var tn = M.teamSouls(pct), tid = M.soulId(r.wd); if (give(tid, tn)) out.push(DB.items[tid].n + ' ×' + tn); } } catch (eM) {}   
       try { if (WBS() && r.stage) out = out.concat(WBS().stageRewards(r.stage, pct, r.wd)); } catch (e) {}   
     }
-    r.pct = Math.floor(pct * 10) / 10; r.reward = out.join('；');
+    r.pct = Math.floor(pct * 10) / 10; r.reward = out.join('\uff1b');
     return out;
   };
   var finish = function (reason) {
@@ -376,14 +376,14 @@
     if (here() && reason !== 'ff' && !ffBusy()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P())) * (r.sup || 1)); }
     r.done = true; r.why = reason; r.endAt = Date.now();
     try { if (soloBench) soloBack(); } catch (eB) {}   
-    try { if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) { var secT = Math.max(1, Math.round((r.ticks || 0) / 10)); sys('<span style="color:#94a3b8">（測試用）' + esc(r.boss) + '・' + (r.mode === 'solo' ? '單人' : '一般') + '：打了 ' + secT + ' 秒，王實際掉血 ' + big(r.hpAll || 0) + '，計分 ' + big(r.dmg || 0) + '，目前目標 ' + big(r.cap) + '。照這一場的輸出打滿 5 分鐘、要剛好 80%，目標約 ' + big((r.hpAll || 0) * 300 / secT / 0.8) + '。</span>'); } } catch (eT) {}
+    try { if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) { var secT = Math.max(1, Math.round((r.ticks || 0) / 10)); sys('<span style="color:#94a3b8">\uff08\u6e2c\u8a66\u7528\uff09' + esc(r.boss) + '\u30fb' + (r.mode === 'solo' ? '\u55ae\u4eba' : '\u4e00\u822c') + '\uff1a\u6253\u4e86 ' + secT + ' \u79d2\uff0c\u738b\u5be6\u969b\u6389\u8840 ' + big(r.hpAll || 0) + '\uff0c\u8a08\u5206 ' + big(r.dmg || 0) + '\uff0c\u76ee\u524d\u76ee\u6a19 ' + big(r.cap) + '\u3002\u7167\u9019\u4e00\u5834\u7684\u8f38\u51fa\u6253\u6eff 5 \u5206\u9418\u3001\u8981\u525b\u597d 80%\uff0c\u76ee\u6a19\u7d04 ' + big((r.hpAll || 0) * 300 / secT / 0.8) + '\u3002</span>'); } } catch (eT) {}
     var p = P(), out = [];
-    try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
-    if (r.wander) { try { out = out.concat(wReward(r)); } catch (e) { console.warn('[AFK-worldboss] 遊蕩結算', e); } r.reward = out.join('；'); try { store().last = { wander: 1, boss: r.boss, pct: r.pct, reward: r.reward, at: Date.now() }; } catch (e) {} }
+    try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] \u7d50\u7b97', e); }
+    if (r.wander) { try { out = out.concat(wReward(r)); } catch (e) { console.warn('[AFK-worldboss] \u904a\u8569\u7d50\u7b97', e); } r.reward = out.join('\uff1b'); try { store().last = { wander: 1, boss: r.boss, pct: r.pct, reward: r.reward, at: Date.now() }; } catch (e) {} }
     try { if (W.__afkSunExp) W.__afkSunExp('wb'); } catch (e) {}   
     try { report(r); } catch (e) {}
     try { if (WBS() && (r.pctRaw || r.pct) > 0) WBS().report(wbsMode(r.mode), r.pctRaw || r.pct, r.stage || 1, r.k); } catch (e) {}
-    sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王挑戰結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：削下 ' + big(r.dmg) + '，打到第 ' + (r.phEnd || 1) + ' 階段，完成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '這次沒有拿到獎勵。') + '</span>');
+    sys('<span class="font-bold" style="color:#fcd34d">\u2694\ufe0f \u4e16\u754c\u738b\u6311\u6230\u7d50\u675f\uff08' + (reason === 'time' ? '\u6642\u9593\u5230' : reason === 'dead' ? '\u4f60\u5012\u4e0b\u4e86' : reason === 'ff' ? '\u96e2\u7dda\u7d50\u7b97\u4e2d\u65b7\u4e86\u9019\u4e00\u5834' : '\u96e2\u958b\u6230\u5834') + '\uff09\uff1a\u524a\u4e0b ' + big(r.dmg) + '\uff0c\u6253\u5230\u7b2c ' + (r.phEnd || 1) + ' \u968e\u6bb5\uff0c\u5b8c\u6210 ' + r.pct + '%\u3002' + (out.length ? '\u7372\u5f97\uff1a' + esc(out.join('\uff1b')) + '\u3002' : '\u9019\u6b21\u6c92\u6709\u62ff\u5230\u734e\u52f5\u3002') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
     hud(); try { saveGame(); } catch (e) {}
@@ -439,10 +439,10 @@
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
             if (!(r.reviveAt > TN()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   
             r.raw = (r.raw || 0) + gained(r, p);   
-            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && !seqOf(BOSSES[r.wd]) && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，變得更難對付了。</span>'); } }
+            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && !seqOf(BOSSES[r.wd]) && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">\u4e16\u754c\u738b\u611f\u61c9\u5230\u4f60\u7684\u529b\u91cf\uff0c\u8b8a\u5f97\u66f4\u96e3\u5c0d\u4ed8\u4e86\u3002</span>'); } }
             r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)) * (r.sup || 1));   
             try { var ph0 = phOf(r); if (ph0 > (r.ph || 1)) phaseUp(r, ph0); } catch (eP) {}
-            try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
+            try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] \u6a5f\u5236', e2); }
             if (p.dead) finish('dead');
             else if (TN() >= r.until || Date.now() >= r.until + FIGHT_MS) finish('time');
           }
@@ -453,8 +453,8 @@
     };
   }
   
-  var say = function (name, color, text, idx) { castAnim('skill', idx); try { L.clog('<span style="color:' + color + ';font-weight:700">【' + name + '】</span>' + text); } catch (e) {} };
-  var nameOf = function (t) { return t === P() ? '你' : esc(t.name || t._allyName || t.n || '隊友'); };
+  var say = function (name, color, text, idx) { castAnim('skill', idx); try { L.clog('<span style="color:' + color + ';font-weight:700">\u3010' + name + '\u3011</span>' + text); } catch (e) {} };
+  var nameOf = function (t) { return t === P() ? '\u4f60' : esc(t.name || t._allyName || t.n || '\u968a\u53cb'); };
   var team = function () { var r = run(), p = P(); if (r && r.mode === 'solo') return p && !p.dead ? [p] : []; try { return L.boss.party(); } catch (e) { return p ? [p] : []; } };
   var mhpOf = function (t) { return Number(t.mhp) || Number(t.maxHp) || Number(t.hp) || 1; };
   var hpOf = function (t) { return t === P() ? t.hp : t.curHp; };
@@ -472,30 +472,30 @@
     if (dq && (r.phase || 0) < dq.length && (r.ticks || 0) >= ((r.phase || 0) + 1) * (day.seqTicks || GAUNT_TICKS)) {
       r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.raw || 0; r.cd = {}; r.dots = []; r.reviveAt = 0; r.guard = null; r.lifeBase = null;
       var nb = curBoss(r); r.boss = nb.n;
-      sys('<span class="font-bold" style="color:#fcd34d">⚔️ ' + bn + ' 退回裂口。' + (r.phase >= dq.length ? esc(nb.n) + ' 現身了！' : '接著是' + esc(nb.n) + '（第 ' + (r.phase + 1) + '／' + (dq.length + 1) + (day.seq ? ' 階段' : ' 隻') + '）。') + '</span>');
+      sys('<span class="font-bold" style="color:#fcd34d">\u2694\ufe0f ' + bn + ' \u9000\u56de\u88c2\u53e3\u3002' + (r.phase >= dq.length ? esc(nb.n) + ' \u73fe\u8eab\u4e86\uff01' : '\u63a5\u8457\u662f' + esc(nb.n) + '\uff08\u7b2c ' + (r.phase + 1) + '\uff0f' + (dq.length + 1) + (day.seq ? ' \u968e\u6bb5' : ' \u96bb') + '\uff09\u3002') + '</span>');
       mapState.mobs = [null, null, null, null, null]; placeBoss(); try { calcStats(); } catch (e) {}
       return;
     }
     
     if (b.phoenix) {
-      if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + (b.reviveTxt ? ' ' + b.reviveTxt : ' 自灰燼中重生') + '，吸乾了全隊的魔力。'); castAnim(b === BOSSES[2] ? 'rebirth' : 'skill'); } return; }
+      if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('\u91cd\u751f', color, bn + (b.reviveTxt ? ' ' + b.reviveTxt : ' \u81ea\u7070\u71fc\u4e2d\u91cd\u751f') + '\uff0c\u5438\u4e7e\u4e86\u5168\u968a\u7684\u9b54\u529b\u3002'); castAnim(b === BOSSES[2] ? 'rebirth' : 'skill'); } return; }
       if (r.lifeBase == null || r.lifeBoss !== (r.phase || 0)) { r.lifeBase = r.dmg; r.lifeBoss = r.phase || 0; r.lifePh = r.ph || 1; }
-      if ((r.ph || 1) > (r.lifePh || 1)) {     r.lifePh = r.ph || 1; var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.raw || 0; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 3000; try { if (!state.ff) renderMobs(); } catch (e) {} say(b === BOSSES[2] ? '涅槃' : '倒下', color, bn + (b === BOSSES[2] ? ' 化成灰燼' : ' 倒下了') + '（第 ' + life + ' 次），3 秒後重生。'); return; }
-      if (b === BOSSES[2] && every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('星辰燃燒', color, '全隊失去最大生命的 10%。'); }
+      if ((r.ph || 1) > (r.lifePh || 1)) {     r.lifePh = r.ph || 1; var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.raw || 0; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 3000; try { if (!state.ff) renderMobs(); } catch (e) {} say(b === BOSSES[2] ? '\u6d85\u69c3' : '\u5012\u4e0b', color, bn + (b === BOSSES[2] ? ' \u5316\u6210\u7070\u71fc' : ' \u5012\u4e0b\u4e86') + '\uff08\u7b2c ' + life + ' \u6b21\uff09\uff0c3 \u79d2\u5f8c\u91cd\u751f\u3002'); return; }
+      if (b === BOSSES[2] && every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('\u661f\u8fb0\u71c3\u71d2', color, '\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 10%\u3002'); }
     }
     
     r.dots = (r.dots || []).filter(function (d) { return d.until > now; });
     r.dots.forEach(function (d) { team().forEach(function (t) { if (!d.who || d.who === (t === p ? 'p' : t._slot || t.name)) hit(t, d.pct); }); });
     
-    if (every(r, 'aoe', 20)) { team().forEach(function (t) { hit(t, 0.08); }); say('震盪', color, bn + ' 的力量橫掃全場，全隊失去最大生命的 8%。'); }
-    if (every(r, 'stun', 30)) { var t1 = pickOne(), t1b = (r.ph || 1) >= 4 ? pickOne() : null; if (t1b === t1) t1b = null; if (t1) { stun(t1, 3 * SEC); if (t1b) stun(t1b, 3 * SEC); say('暈眩', color, nameOf(t1) + (t1b ? '、' + nameOf(t1b) : '') + ' 被震得動彈不得（3 秒）。'); } }
-    if (every(r, 'dispel', 45)) { var n = 0; team().forEach(function (t) { n += dispel(t); }); if (n) { try { calcStats(); } catch (e) {} say('相消', color, bn + ' 抹去了全隊身上的 ' + n + ' 個增益。'); } }
-    if (every(r, 'reflect', 40)) { r.reflect = r.raw || 0; say('反彈', color, bn + ' 張開了反彈的障壁，下一次打在牠身上的傷害會彈回來。'); }
-    else if (r.reflect != null && (r.raw || 0) > r.reflect) { r.reflect = null; var t2 = p.dead ? pickOne() : p; if (t2) { hit(t2, 0.20); say('反彈', color, '障壁把傷害彈了回來，' + nameOf(t2) + ' 失去最大生命的 20%。'); } }
-    if (every(r, 'chase', 25)) { var low = team().sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (low) { hit(low, 0.15); say('追擊', color, bn + ' 盯上了最虛弱的' + nameOf(low) + '，追加最大生命 15% 的傷害。'); } }
-    if (every(r, 'poison', 35)) { r.dots.push({ until: now + 8000, pct: 0.02 }); say('中毒', color, '毒霧瀰漫，全隊每秒失去最大生命的 2%（8 秒）。'); }
-    if (every(r, 'bleed', 50)) { var t3 = pickOne(); if (t3) { r.dots.push({ until: now + 10000, pct: 0.03, who: t3 === p ? 'p' : (t3._slot || t3.name) }); say('流血', color, nameOf(t3) + ' 被撕開了傷口，每秒失去最大生命的 3%（10 秒）。'); } }
-    if (!r.rage && r.until - now <= 60000) { r.rage = 1; bosses().forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / 1.5); }); say('暴走', '#f87171', bn + ' 暴走了！最後一分鐘，牠的攻擊加倍、出手更快。'); }
+    if (every(r, 'aoe', 20)) { team().forEach(function (t) { hit(t, 0.08); }); say('\u9707\u76ea', color, bn + ' \u7684\u529b\u91cf\u6a6b\u6383\u5168\u5834\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 8%\u3002'); }
+    if (every(r, 'stun', 30)) { var t1 = pickOne(), t1b = (r.ph || 1) >= 4 ? pickOne() : null; if (t1b === t1) t1b = null; if (t1) { stun(t1, 3 * SEC); if (t1b) stun(t1b, 3 * SEC); say('\u6688\u7729', color, nameOf(t1) + (t1b ? '\u3001' + nameOf(t1b) : '') + ' \u88ab\u9707\u5f97\u52d5\u5f48\u4e0d\u5f97\uff083 \u79d2\uff09\u3002'); } }
+    if (every(r, 'dispel', 45)) { var n = 0; team().forEach(function (t) { n += dispel(t); }); if (n) { try { calcStats(); } catch (e) {} say('\u76f8\u6d88', color, bn + ' \u62b9\u53bb\u4e86\u5168\u968a\u8eab\u4e0a\u7684 ' + n + ' \u500b\u589e\u76ca\u3002'); } }
+    if (every(r, 'reflect', 40)) { r.reflect = r.raw || 0; say('\u53cd\u5f48', color, bn + ' \u5f35\u958b\u4e86\u53cd\u5f48\u7684\u969c\u58c1\uff0c\u4e0b\u4e00\u6b21\u6253\u5728\u7260\u8eab\u4e0a\u7684\u50b7\u5bb3\u6703\u5f48\u56de\u4f86\u3002'); }
+    else if (r.reflect != null && (r.raw || 0) > r.reflect) { r.reflect = null; var t2 = p.dead ? pickOne() : p; if (t2) { hit(t2, 0.20); say('\u53cd\u5f48', color, '\u969c\u58c1\u628a\u50b7\u5bb3\u5f48\u4e86\u56de\u4f86\uff0c' + nameOf(t2) + ' \u5931\u53bb\u6700\u5927\u751f\u547d\u7684 20%\u3002'); } }
+    if (every(r, 'chase', 25)) { var low = team().sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (low) { hit(low, 0.15); say('\u8ffd\u64ca', color, bn + ' \u76ef\u4e0a\u4e86\u6700\u865b\u5f31\u7684' + nameOf(low) + '\uff0c\u8ffd\u52a0\u6700\u5927\u751f\u547d 15% \u7684\u50b7\u5bb3\u3002'); } }
+    if (every(r, 'poison', 35)) { r.dots.push({ until: now + 8000, pct: 0.02 }); say('\u4e2d\u6bd2', color, '\u6bd2\u9727\u7030\u6f2b\uff0c\u5168\u968a\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 2%\uff088 \u79d2\uff09\u3002'); }
+    if (every(r, 'bleed', 50)) { var t3 = pickOne(); if (t3) { r.dots.push({ until: now + 10000, pct: 0.03, who: t3 === p ? 'p' : (t3._slot || t3.name) }); say('\u6d41\u8840', color, nameOf(t3) + ' \u88ab\u6495\u958b\u4e86\u50b7\u53e3\uff0c\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 3%\uff0810 \u79d2\uff09\u3002'); } }
+    if (!r.rage && r.until - now <= 60000) { r.rage = 1; bosses().forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / 1.5); }); say('\u66b4\u8d70', '#f87171', bn + ' \u66b4\u8d70\u4e86\uff01\u6700\u5f8c\u4e00\u5206\u9418\uff0c\u7260\u7684\u653b\u64ca\u52a0\u500d\u3001\u51fa\u624b\u66f4\u5feb\u3002'); }
     
     var all = function (pct) { team().forEach(function (t) { hit(t, pct); }); };
     var dot = function (sec, pct, who) { r.dots.push({ until: now + sec * 1000, pct: pct, who: who ? (who === p ? 'p' : (who._slot || who.name)) : undefined }); };
@@ -504,60 +504,60 @@
     var top = function () { return team().sort(function (x, y) { return hpOf(y) / mhpOf(y) - hpOf(x) / mhpOf(x); })[0]; };
     var idx = BOSSES.indexOf(b), t9;
     if (idx === 1) {   
-      if (every(r, 'acid', 22)) { dot(6, 0.02); say('酸液噴吐', color, '腐蝕的酸液灑滿全場，全隊每秒失去最大生命的 2%（6 秒）。'); }
-      if (every(r, 'tunnel', 33)) { t9 = pickOne(); if (t9) { stun(t9, 3 * SEC); hit(t9, 0.15); say('地道突襲', color, bn + ' 從' + nameOf(t9) + '腳下鑽出來，暈眩 3 秒並造成最大生命 15% 的傷害。'); } }
+      if (every(r, 'acid', 22)) { dot(6, 0.02); say('\u9178\u6db2\u5674\u5410', color, '\u8150\u8755\u7684\u9178\u6db2\u7051\u6eff\u5168\u5834\uff0c\u5168\u968a\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 2%\uff086 \u79d2\uff09\u3002'); }
+      if (every(r, 'tunnel', 33)) { t9 = pickOne(); if (t9) { stun(t9, 3 * SEC); hit(t9, 0.15); say('\u5730\u9053\u7a81\u8972', color, bn + ' \u5f9e' + nameOf(t9) + '\u8173\u4e0b\u947d\u51fa\u4f86\uff0c\u6688\u7729 3 \u79d2\u4e26\u9020\u6210\u6700\u5927\u751f\u547d 15% \u7684\u50b7\u5bb3\u3002'); } }
     } else if (idx === 2) {   
-      if (every(r, 'dive', 27)) { t9 = top(); if (t9) { hit(t9, 0.20); say('烈焰俯衝', color, bn + ' 朝最有餘力的' + nameOf(t9) + '俯衝，造成最大生命 20% 的傷害。'); } }
-      if (r.lives && r.ashFor !== r.lives && !r.reviveAt) { r.ashFor = r.lives; guard(10, 0.5); say('灰燼護盾', color, '剛重生的 ' + bn + ' 被灰燼裹住，10 秒內削下的力量只算一半。'); }
+      if (every(r, 'dive', 27)) { t9 = top(); if (t9) { hit(t9, 0.20); say('\u70c8\u7130\u4fef\u885d', color, bn + ' \u671d\u6700\u6709\u9918\u529b\u7684' + nameOf(t9) + '\u4fef\u885d\uff0c\u9020\u6210\u6700\u5927\u751f\u547d 20% \u7684\u50b7\u5bb3\u3002'); } }
+      if (r.lives && r.ashFor !== r.lives && !r.reviveAt) { r.ashFor = r.lives; guard(10, 0.5); say('\u7070\u71fc\u8b77\u76fe', color, '\u525b\u91cd\u751f\u7684 ' + bn + ' \u88ab\u7070\u71fc\u88f9\u4f4f\uff0c10 \u79d2\u5167\u524a\u4e0b\u7684\u529b\u91cf\u53ea\u7b97\u4e00\u534a\u3002'); }
     } else if (idx === 3) {   
-      if (every(r, 'freeze', 26)) { t9 = pickOne(); if (t9) { stun(t9, 4 * SEC); say('冰封', color, nameOf(t9) + ' 被凍成了冰雕（4 秒）。'); } }
-      if (every(r, 'blizzard', 38)) { all(0.10); drain(0.20); say('暴風雪', color, '暴風雪橫掃全場，全隊失去最大生命的 10% 和 20% 的 MP。'); }
-      if (every(r, 'mirror', 55)) { dot(8, 0.03, p); say('冰鏡', color, bn + ' 立起冰鏡，你打出去的力量有一部分彈了回來：8 秒內每秒失去最大生命的 3%。'); }
+      if (every(r, 'freeze', 26)) { t9 = pickOne(); if (t9) { stun(t9, 4 * SEC); say('\u51b0\u5c01', color, nameOf(t9) + ' \u88ab\u51cd\u6210\u4e86\u51b0\u96d5\uff084 \u79d2\uff09\u3002'); } }
+      if (every(r, 'blizzard', 38)) { all(0.10); drain(0.20); say('\u66b4\u98a8\u96ea', color, '\u66b4\u98a8\u96ea\u6a6b\u6383\u5168\u5834\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 10% \u548c 20% \u7684 MP\u3002'); }
+      if (every(r, 'mirror', 55)) { dot(8, 0.03, p); say('\u51b0\u93e1', color, bn + ' \u7acb\u8d77\u51b0\u93e1\uff0c\u4f60\u6253\u51fa\u53bb\u7684\u529b\u91cf\u6709\u4e00\u90e8\u5206\u5f48\u4e86\u56de\u4f86\uff1a8 \u79d2\u5167\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 3%\u3002'); }
     } else if (idx === 4) {   
-      if (every(r, 'slash4', 20)) { for (var q4 = 0; q4 < 4; q4++) { t9 = pickOne(); if (t9) hit(t9, 0.06); } say('四騎連斬', color, '四名騎士同時出劍，隨機斬向四個目標，各造成最大生命的 6%。'); }
-      if (r.doom && now >= r.doom.at) { t9 = team().filter(function (t) { return (t === p ? 'p' : (t._slot || t.name)) === r.doom.who; })[0]; if (t9) { hit(t9, 0.40); say('死亡宣告', '#f87171', '宣告應驗，' + nameOf(t9) + ' 失去最大生命的 40%。'); } r.doom = null; }
-      if (every(r, 'doom', 45)) { t9 = pickOne(); if (t9) { r.doom = { at: now + 8000, who: t9 === p ? 'p' : (t9._slot || t9.name) }; say('死亡宣告', color, nameOf(t9) + ' 被死亡騎士點名：8 秒後失去最大生命的 40%，先把血補起來。'); } }
-      if (every(r, 'blackfire', 31)) { dot(5, 0.03); say('黑焰', color, '黑色的火焰纏上全隊，每秒失去最大生命的 3%（5 秒）。'); }
+      if (every(r, 'slash4', 20)) { for (var q4 = 0; q4 < 4; q4++) { t9 = pickOne(); if (t9) hit(t9, 0.06); } say('\u56db\u9a0e\u9023\u65ac', color, '\u56db\u540d\u9a0e\u58eb\u540c\u6642\u51fa\u528d\uff0c\u96a8\u6a5f\u65ac\u5411\u56db\u500b\u76ee\u6a19\uff0c\u5404\u9020\u6210\u6700\u5927\u751f\u547d\u7684 6%\u3002'); }
+      if (r.doom && now >= r.doom.at) { t9 = team().filter(function (t) { return (t === p ? 'p' : (t._slot || t.name)) === r.doom.who; })[0]; if (t9) { hit(t9, 0.40); say('\u6b7b\u4ea1\u5ba3\u544a', '#f87171', '\u5ba3\u544a\u61c9\u9a57\uff0c' + nameOf(t9) + ' \u5931\u53bb\u6700\u5927\u751f\u547d\u7684 40%\u3002'); } r.doom = null; }
+      if (every(r, 'doom', 45)) { t9 = pickOne(); if (t9) { r.doom = { at: now + 8000, who: t9 === p ? 'p' : (t9._slot || t9.name) }; say('\u6b7b\u4ea1\u5ba3\u544a', color, nameOf(t9) + ' \u88ab\u6b7b\u4ea1\u9a0e\u58eb\u9ede\u540d\uff1a8 \u79d2\u5f8c\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 40%\uff0c\u5148\u628a\u8840\u88dc\u8d77\u4f86\u3002'); } }
+      if (every(r, 'blackfire', 31)) { dot(5, 0.03); say('\u9ed1\u7130', color, '\u9ed1\u8272\u7684\u706b\u7130\u7e8f\u4e0a\u5168\u968a\uff0c\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 3%\uff085 \u79d2\uff09\u3002'); }
     } else if (idx === 5) {   
-      if (every(r, 'hellfire', 24)) { all(0.12); say('業火', color, '巴風特吐出業火，全隊失去最大生命的 12%。'); }
-      if (every(r, 'thunder', 29)) { for (var q5 = 0; q5 < 2; q5++) { t9 = pickOne(); if (t9) { stun(t9, 2 * SEC); hit(t9, 0.10); } } say('獄雷', color, '巴列斯降下獄雷，兩個目標暈眩 2 秒並失去最大生命的 10%。'); }
-      if (every(r, 'soul', 41)) { drain(0.30); say('吸魂', color, '兩名地獄使者一起吸走了全隊 30% 的 MP。'); }
+      if (every(r, 'hellfire', 24)) { all(0.12); say('\u696d\u706b', color, '\u5df4\u98a8\u7279\u5410\u51fa\u696d\u706b\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 12%\u3002'); }
+      if (every(r, 'thunder', 29)) { for (var q5 = 0; q5 < 2; q5++) { t9 = pickOne(); if (t9) { stun(t9, 2 * SEC); hit(t9, 0.10); } } say('\u7344\u96f7', color, '\u5df4\u5217\u65af\u964d\u4e0b\u7344\u96f7\uff0c\u5169\u500b\u76ee\u6a19\u6688\u7729 2 \u79d2\u4e26\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 10%\u3002'); }
+      if (every(r, 'soul', 41)) { drain(0.30); say('\u5438\u9b42', color, '\u5169\u540d\u5730\u7344\u4f7f\u8005\u4e00\u8d77\u5438\u8d70\u4e86\u5168\u968a 30% \u7684 MP\u3002'); }
     } else if (idx === 6) {   
-      if (every(r, 'breath', 15)) { r.breathI = ((r.breathI || 0) + 1) % 4; all(0.08); dot(4, 0.02); say('龍息輪轉', color, ['地', '水', '火', '風'][r.breathI] + '龍吐息：全隊失去最大生命的 8%，並持續灼傷 4 秒。', r.breathI); }
-      if (every(r, 'awe', 36)) { team().forEach(function (t) { stun(t, 1 * SEC); dispel(t); }); try { calcStats(); } catch (e) {} say('龍威', color, '四龍齊聲咆哮，全隊暈眩 1 秒，身上的增益被震散。'); }
-      if (every(r, 'scale', 40)) { guard(10, 0.5); say('龍鱗硬化', color, '龍鱗閉合，10 秒內削下的力量只算一半。'); }
+      if (every(r, 'breath', 15)) { r.breathI = ((r.breathI || 0) + 1) % 4; all(0.08); dot(4, 0.02); say('\u9f8d\u606f\u8f2a\u8f49', color, ['\u5730', '\u6c34', '\u706b', '\u98a8'][r.breathI] + '\u9f8d\u5410\u606f\uff1a\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 8%\uff0c\u4e26\u6301\u7e8c\u707c\u50b7 4 \u79d2\u3002', r.breathI); }
+      if (every(r, 'awe', 36)) { team().forEach(function (t) { stun(t, 1 * SEC); dispel(t); }); try { calcStats(); } catch (e) {} say('\u9f8d\u5a01', color, '\u56db\u9f8d\u9f4a\u8072\u5486\u54ee\uff0c\u5168\u968a\u6688\u7729 1 \u79d2\uff0c\u8eab\u4e0a\u7684\u589e\u76ca\u88ab\u9707\u6563\u3002'); }
+      if (every(r, 'scale', 40)) { guard(10, 0.5); say('\u9f8d\u9c57\u786c\u5316', color, '\u9f8d\u9c57\u9589\u5408\uff0c10 \u79d2\u5167\u524a\u4e0b\u7684\u529b\u91cf\u53ea\u7b97\u4e00\u534a\u3002'); }
     } else if (idx === 0) {   
-      if (every(r, 'genesis', 22)) { all(0.15); say('創世之光', color, '刺眼的光灑下來，全隊失去最大生命的 15%。'); }
-      if (every(r, 'rewind', 47)) { team().forEach(function (t) { dispel(t); }); drain(1); try { calcStats(); } catch (e) {} say('時間倒流', color, '時間被撥了回去：全隊的增益消失、MP 歸零。'); }
-      if (every(r, 'mimic', 31)) { t9 = pickOne(); all(0.08); if (t9) stun(t9, 3 * SEC); say('萬象模仿', color, bn + ' 借用了六王的招式：全隊失去最大生命的 8%，' + (t9 ? nameOf(t9) + ' 暈眩 3 秒。' : '')); }
-      if (r.until - now <= 60000 && every(r, 'final', 10)) { all(0.08); say('終焉審判', '#f87171', '終焉的鐘聲每 10 秒敲一次，全隊失去最大生命的 8%。'); }
-      if (every(r, 'veil', 50)) { guard(8, 0.5); say('殘影', color, bn + ' 的身形散成殘影，8 秒內削下的力量只算一半。'); }
+      if (every(r, 'genesis', 22)) { all(0.15); say('\u5275\u4e16\u4e4b\u5149', color, '\u523a\u773c\u7684\u5149\u7051\u4e0b\u4f86\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 15%\u3002'); }
+      if (every(r, 'rewind', 47)) { team().forEach(function (t) { dispel(t); }); drain(1); try { calcStats(); } catch (e) {} say('\u6642\u9593\u5012\u6d41', color, '\u6642\u9593\u88ab\u64a5\u4e86\u56de\u53bb\uff1a\u5168\u968a\u7684\u589e\u76ca\u6d88\u5931\u3001MP \u6b78\u96f6\u3002'); }
+      if (every(r, 'mimic', 31)) { t9 = pickOne(); all(0.08); if (t9) stun(t9, 3 * SEC); say('\u842c\u8c61\u6a21\u4eff', color, bn + ' \u501f\u7528\u4e86\u516d\u738b\u7684\u62db\u5f0f\uff1a\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 8%\uff0c' + (t9 ? nameOf(t9) + ' \u6688\u7729 3 \u79d2\u3002' : '')); }
+      if (r.until - now <= 60000 && every(r, 'final', 10)) { all(0.08); say('\u7d42\u7109\u5be9\u5224', '#f87171', '\u7d42\u7109\u7684\u9418\u8072\u6bcf 10 \u79d2\u6572\u4e00\u6b21\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 8%\u3002'); }
+      if (every(r, 'veil', 50)) { guard(8, 0.5); say('\u6b98\u5f71', color, bn + ' \u7684\u8eab\u5f62\u6563\u6210\u6b98\u5f71\uff0c8 \u79d2\u5167\u524a\u4e0b\u7684\u529b\u91cf\u53ea\u7b97\u4e00\u534a\u3002'); }
     }
     
     if (b.sk) (b.sk || []).forEach(function (k, ki) {
       var nm = k[0], kind = k[2], key = 'sk' + ki, x = k.slice(3), t0, i0;
       if ((r.ph || 1) >= 4 && (kind === 'rand' || kind === 'stun')) x[0] = x[0] + 1;   
-      if (kind === 'doom' || kind === 'doomTop') { var dm = r['doom' + ki]; if (dm && now >= dm.at) { r['doom' + ki] = null; t0 = team().filter(function (t) { return (t === p ? 'p' : (t._slot || t.name)) === dm.who; })[0]; if (t0) { hit(t0, x[1]); say(nm, '#f87171', '宣告應驗，' + nameOf(t0) + ' 失去最大生命的 ' + Math.round(x[1] * 100) + '%。'); } } }
+      if (kind === 'doom' || kind === 'doomTop') { var dm = r['doom' + ki]; if (dm && now >= dm.at) { r['doom' + ki] = null; t0 = team().filter(function (t) { return (t === p ? 'p' : (t._slot || t.name)) === dm.who; })[0]; if (t0) { hit(t0, x[1]); say(nm, '#f87171', '\u5ba3\u544a\u61c9\u9a57\uff0c' + nameOf(t0) + ' \u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[1] * 100) + '%\u3002'); } } }
       if (!every(r, key, k[1])) return;
-      if (kind === 'all') { all(x[0]); say(nm, color, '全隊失去最大生命的 ' + Math.round(x[0] * 100) + '%。'); }
-      else if (kind === 'allDot') { all(x[0]); dot(x[1], x[2]); say(nm, color, '全隊失去最大生命的 ' + Math.round(x[0] * 100) + '%，之後每秒再失去 ' + Math.round(x[2] * 100) + '%（' + x[1] + ' 秒）。'); }
-      else if (kind === 'dot') { dot(x[0], x[1]); say(nm, color, '全隊每秒失去最大生命的 ' + Math.round(x[1] * 100) + '%（' + x[0] + ' 秒）。'); }
-      else if (kind === 'rand') { for (i0 = 0; i0 < x[0]; i0++) { t0 = pickOne(); if (t0) hit(t0, x[1]); } say(nm, color, '隨機打中 ' + x[0] + ' 個目標，各失去最大生命的 ' + Math.round(x[1] * 100) + '%。'); }
-      else if (kind === 'top') { t0 = top(); if (t0) { hit(t0, x[0]); say(nm, color, bn + ' 盯上最有餘力的' + nameOf(t0) + '，造成最大生命 ' + Math.round(x[0] * 100) + '% 的傷害。'); } }
-      else if (kind === 'low') { t0 = team().sort(function (u, v) { return hpOf(u) / mhpOf(u) - hpOf(v) / mhpOf(v); })[0]; if (t0) { hit(t0, x[0]); say(nm, color, bn + ' 收割最虛弱的' + nameOf(t0) + '，造成最大生命 ' + Math.round(x[0] * 100) + '% 的傷害。'); } }
-      else if (kind === 'stun') { var ns = []; for (i0 = 0; i0 < x[0]; i0++) { t0 = pickOne(); if (t0) { stun(t0, x[1] * SEC); if (x[2]) hit(t0, x[2]); ns.push(nameOf(t0)); } } if (ns.length) say(nm, color, ns.join('、') + ' 暈眩 ' + x[1] + ' 秒' + (x[2] ? '，並失去最大生命的 ' + Math.round(x[2] * 100) + '%' : '') + '。'); }
-      else if (kind === 'allStun') { team().forEach(function (t) { stun(t, x[1] * SEC); if (x[0]) hit(t, x[0]); }); say(nm, color, '全隊暈眩 ' + x[1] + ' 秒' + (x[0] ? '，並失去最大生命的 ' + Math.round(x[0] * 100) + '%' : '') + '。'); }
-      else if (kind === 'awe') { team().forEach(function (t) { stun(t, x[0] * SEC); dispel(t); }); try { calcStats(); } catch (e) {} say(nm, color, '全隊暈眩 ' + x[0] + ' 秒，身上的增益被震散。'); }
-      else if (kind === 'dispelAll') { var nd = 0; team().forEach(function (t) { nd += dispel(t); if (x[0]) hit(t, x[0]); }); try { calcStats(); } catch (e) {} say(nm, color, '抹去了全隊身上的 ' + nd + ' 個增益' + (x[0] ? '，並造成最大生命 ' + Math.round(x[0] * 100) + '% 的傷害' : '') + '。'); }
-      else if (kind === 'drain') { drain(x[0]); say(nm, color, '吸走了全隊 ' + Math.round(x[0] * 100) + '% 的 MP。'); }
-      else if (kind === 'allDrain') { all(x[0]); drain(x[1]); say(nm, color, '全隊失去最大生命的 ' + Math.round(x[0] * 100) + '% 和 ' + Math.round(x[1] * 100) + '% 的 MP。'); }
-      else if (kind === 'guard') { guard(x[0], 0.5); say(nm, color, x[0] + ' 秒內削下的力量只算一半。'); }
-      else if (kind === 'doom' || kind === 'doomTop') { t0 = kind === 'doomTop' ? team().sort(function (u, v) { return hpOf(v) - hpOf(u); })[0] : pickOne(); if (t0) { r['doom' + ki] = { at: now + x[0] * 1000, who: t0 === p ? 'p' : (t0._slot || t0.name) }; say(nm, color, nameOf(t0) + ' 被點名：' + x[0] + ' 秒後失去最大生命的 ' + Math.round(x[1] * 100) + '%。'); } }
-      else if (kind === 'bleed') { t0 = pickOne(); if (t0) { dot(x[0], x[1], t0); say(nm, color, nameOf(t0) + ' 被撕開了傷口，每秒失去最大生命的 ' + Math.round(x[1] * 100) + '%（' + x[0] + ' 秒）。'); } }
-      else if (kind === 'rewind') { team().forEach(function (t) { dispel(t); }); drain(1); try { calcStats(); } catch (e) {} say(nm, color, '時間被撥了回去：全隊的增益消失、MP 歸零。'); }
+      if (kind === 'all') { all(x[0]); say(nm, color, '\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[0] * 100) + '%\u3002'); }
+      else if (kind === 'allDot') { all(x[0]); dot(x[1], x[2]); say(nm, color, '\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[0] * 100) + '%\uff0c\u4e4b\u5f8c\u6bcf\u79d2\u518d\u5931\u53bb ' + Math.round(x[2] * 100) + '%\uff08' + x[1] + ' \u79d2\uff09\u3002'); }
+      else if (kind === 'dot') { dot(x[0], x[1]); say(nm, color, '\u5168\u968a\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[1] * 100) + '%\uff08' + x[0] + ' \u79d2\uff09\u3002'); }
+      else if (kind === 'rand') { for (i0 = 0; i0 < x[0]; i0++) { t0 = pickOne(); if (t0) hit(t0, x[1]); } say(nm, color, '\u96a8\u6a5f\u6253\u4e2d ' + x[0] + ' \u500b\u76ee\u6a19\uff0c\u5404\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[1] * 100) + '%\u3002'); }
+      else if (kind === 'top') { t0 = top(); if (t0) { hit(t0, x[0]); say(nm, color, bn + ' \u76ef\u4e0a\u6700\u6709\u9918\u529b\u7684' + nameOf(t0) + '\uff0c\u9020\u6210\u6700\u5927\u751f\u547d ' + Math.round(x[0] * 100) + '% \u7684\u50b7\u5bb3\u3002'); } }
+      else if (kind === 'low') { t0 = team().sort(function (u, v) { return hpOf(u) / mhpOf(u) - hpOf(v) / mhpOf(v); })[0]; if (t0) { hit(t0, x[0]); say(nm, color, bn + ' \u6536\u5272\u6700\u865b\u5f31\u7684' + nameOf(t0) + '\uff0c\u9020\u6210\u6700\u5927\u751f\u547d ' + Math.round(x[0] * 100) + '% \u7684\u50b7\u5bb3\u3002'); } }
+      else if (kind === 'stun') { var ns = []; for (i0 = 0; i0 < x[0]; i0++) { t0 = pickOne(); if (t0) { stun(t0, x[1] * SEC); if (x[2]) hit(t0, x[2]); ns.push(nameOf(t0)); } } if (ns.length) say(nm, color, ns.join('\u3001') + ' \u6688\u7729 ' + x[1] + ' \u79d2' + (x[2] ? '\uff0c\u4e26\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[2] * 100) + '%' : '') + '\u3002'); }
+      else if (kind === 'allStun') { team().forEach(function (t) { stun(t, x[1] * SEC); if (x[0]) hit(t, x[0]); }); say(nm, color, '\u5168\u968a\u6688\u7729 ' + x[1] + ' \u79d2' + (x[0] ? '\uff0c\u4e26\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[0] * 100) + '%' : '') + '\u3002'); }
+      else if (kind === 'awe') { team().forEach(function (t) { stun(t, x[0] * SEC); dispel(t); }); try { calcStats(); } catch (e) {} say(nm, color, '\u5168\u968a\u6688\u7729 ' + x[0] + ' \u79d2\uff0c\u8eab\u4e0a\u7684\u589e\u76ca\u88ab\u9707\u6563\u3002'); }
+      else if (kind === 'dispelAll') { var nd = 0; team().forEach(function (t) { nd += dispel(t); if (x[0]) hit(t, x[0]); }); try { calcStats(); } catch (e) {} say(nm, color, '\u62b9\u53bb\u4e86\u5168\u968a\u8eab\u4e0a\u7684 ' + nd + ' \u500b\u589e\u76ca' + (x[0] ? '\uff0c\u4e26\u9020\u6210\u6700\u5927\u751f\u547d ' + Math.round(x[0] * 100) + '% \u7684\u50b7\u5bb3' : '') + '\u3002'); }
+      else if (kind === 'drain') { drain(x[0]); say(nm, color, '\u5438\u8d70\u4e86\u5168\u968a ' + Math.round(x[0] * 100) + '% \u7684 MP\u3002'); }
+      else if (kind === 'allDrain') { all(x[0]); drain(x[1]); say(nm, color, '\u5168\u968a\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[0] * 100) + '% \u548c ' + Math.round(x[1] * 100) + '% \u7684 MP\u3002'); }
+      else if (kind === 'guard') { guard(x[0], 0.5); say(nm, color, x[0] + ' \u79d2\u5167\u524a\u4e0b\u7684\u529b\u91cf\u53ea\u7b97\u4e00\u534a\u3002'); }
+      else if (kind === 'doom' || kind === 'doomTop') { t0 = kind === 'doomTop' ? team().sort(function (u, v) { return hpOf(v) - hpOf(u); })[0] : pickOne(); if (t0) { r['doom' + ki] = { at: now + x[0] * 1000, who: t0 === p ? 'p' : (t0._slot || t0.name) }; say(nm, color, nameOf(t0) + ' \u88ab\u9ede\u540d\uff1a' + x[0] + ' \u79d2\u5f8c\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[1] * 100) + '%\u3002'); } }
+      else if (kind === 'bleed') { t0 = pickOne(); if (t0) { dot(x[0], x[1], t0); say(nm, color, nameOf(t0) + ' \u88ab\u6495\u958b\u4e86\u50b7\u53e3\uff0c\u6bcf\u79d2\u5931\u53bb\u6700\u5927\u751f\u547d\u7684 ' + Math.round(x[1] * 100) + '%\uff08' + x[0] + ' \u79d2\uff09\u3002'); } }
+      else if (kind === 'rewind') { team().forEach(function (t) { dispel(t); }); drain(1); try { calcStats(); } catch (e) {} say(nm, color, '\u6642\u9593\u88ab\u64a5\u4e86\u56de\u53bb\uff1a\u5168\u968a\u7684\u589e\u76ca\u6d88\u5931\u3001MP \u6b78\u96f6\u3002'); }
     });
     
-    if (b.adds && every(r, 'adds', 30)) { var got = 0; try { got = L.boss.summon(MINION, (r.ph || 1) >= 4 ? 4 : 2, { afkWbMinion: true }); } catch (e) {} if (got) { mapState.mobs.forEach(function (m) { if (m && m.afkWbMinion && !m._wbSped) { m._wbSped = 1; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / (b.fast || 1)); } }); say('呼喚', color, bn + ' 喚來了 ' + got + ' 名眷屬。'); } }
+    if (b.adds && every(r, 'adds', 30)) { var got = 0; try { got = L.boss.summon(MINION, (r.ph || 1) >= 4 ? 4 : 2, { afkWbMinion: true }); } catch (e) {} if (got) { mapState.mobs.forEach(function (m) { if (m && m.afkWbMinion && !m._wbSped) { m._wbSped = 1; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / (b.fast || 1)); } }); say('\u547c\u559a', color, bn + ' \u559a\u4f86\u4e86 ' + got + ' \u540d\u7737\u5c6c\u3002'); } }
   };
   
   var slowNow = function () { var r = run(); if (!r || !here()) return 1; return curBoss(r).slow || 1; };
@@ -580,12 +580,12 @@
       var w = p.eq && p.eq.wpn, d = w && DB.items[w.id]; if (!d) return '';
       var base = String(w.id).split('~')[0], tg = (typeof WEAPON_TAGS !== 'undefined' && (WEAPON_TAGS[w.id] || WEAPON_TAGS[base])) || [];
       for (var i = 0; i < tg.length; i++) if (KINDS.indexOf(tg[i]) >= 0) return tg[i];
-      if (d.isBow) return '弓';
-      if (/魔杖|法杖|之杖|權杖/.test(d.n || '')) return '魔杖';
-      return p.cls === 'mage' || p.cls === 'illusion' ? '魔杖' : '';
+      if (d.isBow) return '\u5f13';
+      if (/\u9b54\u6756|\u6cd5\u6756|\u4e4b\u6756|\u6b0a\u6756/.test(d.n || '')) return '\u9b54\u6756';
+      return p.cls === 'mage' || p.cls === 'illusion' ? '\u9b54\u6756' : '';
     } catch (e) { return ''; }
   };
-  var KINDS = ['單手劍', '雙手劍', '匕首', '矛', '雙刀', '鋼爪', '單手鈍器', '雙手鈍器', '弓', '鎖鏈劍', '奇古獸', '魔杖'];
+  var KINDS = ['\u55ae\u624b\u528d', '\u96d9\u624b\u528d', '\u5315\u9996', '\u77db', '\u96d9\u5200', '\u92fc\u722a', '\u55ae\u624b\u920d\u5668', '\u96d9\u624b\u920d\u5668', '\u5f13', '\u9396\u93c8\u528d', '\u5947\u53e4\u7378', '\u9b54\u6756'];
   var kindK = function (b, p) { var k = wpnKind(p); if (!k) return 1; return (b.weakW || []).indexOf(k) >= 0 ? 1.3 : (b.resW || []).indexOf(k) >= 0 ? 0.7 : 1; };
   var eleK = function (r, p, m) {
     var day = curBoss(r), we = wpnEle(p), me = m.e || 'none';
@@ -593,16 +593,16 @@
     if (day.eleRule === 'beat') return we === 'none' || me === 'none' ? 1 : BEAT[we] === me ? 1.5 : BEAT[me] === we ? 0.5 : 1;
     return we === 'none' || me === 'none' ? 1 : BEAT[we] === me ? 1.3 : BEAT[me] === we ? 0.7 : 1;
   };
-  var ELE_N = { fire: '火', water: '水', wind: '風', earth: '地', none: '無' };
+  var ELE_N = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', none: '\u7121' };
   
   var counterText = function (b) {
     var t = [];
-    if ((b.weakW || []).length) t.push('有利的武器：' + b.weakW.join('、') + '（傷害 ×1.3）');
-    if ((b.resW || []).length) t.push('不利的武器：' + b.resW.join('、') + '（傷害 ×0.7）');
-    if (b.eleRule === 'immune') t.push('四隻各免疫跟自己相同屬性的武器');
-    else if (b.eleRule === 'beat') t.push('武器屬性剋牠的傷害 ×1.5、被牠剋的 ×0.5');
-    else if (b.e && b.e !== 'none') t.push(ELE_N[b.e] + '屬性的王：' + ELE_N[Object.keys(BEAT).filter(function (k) { return BEAT[k] === b.e; })[0]] + '屬性武器 ×1.3、' + ELE_N[BEAT[b.e]] + '屬性武器 ×0.7');
-    return t.join('；');
+    if ((b.weakW || []).length) t.push('\u6709\u5229\u7684\u6b66\u5668\uff1a' + b.weakW.join('\u3001') + '\uff08\u50b7\u5bb3 ×1.3\uff09');
+    if ((b.resW || []).length) t.push('\u4e0d\u5229\u7684\u6b66\u5668\uff1a' + b.resW.join('\u3001') + '\uff08\u50b7\u5bb3 ×0.7\uff09');
+    if (b.eleRule === 'immune') t.push('\u56db\u96bb\u5404\u514d\u75ab\u8ddf\u81ea\u5df1\u76f8\u540c\u5c6c\u6027\u7684\u6b66\u5668');
+    else if (b.eleRule === 'beat') t.push('\u6b66\u5668\u5c6c\u6027\u524b\u7260\u7684\u50b7\u5bb3 ×1.5\u3001\u88ab\u7260\u524b\u7684 ×0.5');
+    else if (b.e && b.e !== 'none') t.push(ELE_N[b.e] + '\u5c6c\u6027\u7684\u738b\uff1a' + ELE_N[Object.keys(BEAT).filter(function (k) { return BEAT[k] === b.e; })[0]] + '\u5c6c\u6027\u6b66\u5668 ×1.3\u3001' + ELE_N[BEAT[b.e]] + '\u5c6c\u6027\u6b66\u5668 ×0.7');
+    return t.join('\uff1b');
   };
   
   var ffBusy = function () { try { return !!(W.__afk && typeof W.__afk.busy === 'function' && W.__afk.busy()); } catch (e) { return false; } };
@@ -624,7 +624,7 @@
     if (!a || !a.eq || !a.eq.wpn) { pet = !!(a && a !== lead); a = lead; }
     var k = kindK(b, a) * eleK(r, a, m);
     if (pet) { try { if (W.__afkBraceDim && W.__afkBraceDim.petBoss) k *= 1 + W.__afkBraceDim.petBoss(lead); } catch (e) {} }
-    if (W.__wbActorLog) { var nm = pet ? '寵物／召喚物' : String(a.name || a._allyName || '?') + '｜' + wpnKind(a) + '｜' + wpnEle(a); W.__wbActorLog[nm] = (W.__wbActorLog[nm] || 0) + 1; }
+    if (W.__wbActorLog) { var nm = pet ? '\u5bf5\u7269\uff0f\u53ec\u559a\u7269' : String(a.name || a._allyName || '?') + '\uff5c' + wpnKind(a) + '\uff5c' + wpnEle(a); W.__wbActorLog[nm] = (W.__wbActorLog[nm] || 0) + 1; }
     return k;
   };
   var watch = function (m) {
@@ -660,7 +660,7 @@
         if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbNoNukeTest) {   } else if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; var nk = Math.max(0, Math.min(nw, ref * 0.05 - (r.nukeN || 0))); r.nukeN = (r.nukeN || 0) + nk; add += nk * g; }
         else {
           if (!m._dead && m.curHp > 0) { m._wbAllow = 1; m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd); m._wbAllow = 0; }
-          if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">照血量比例扣血的效果，一場只對世界王生效一次。</span>'); }
+          if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">\u7167\u8840\u91cf\u6bd4\u4f8b\u6263\u8840\u7684\u6548\u679c\uff0c\u4e00\u5834\u53ea\u5c0d\u4e16\u754c\u738b\u751f\u6548\u4e00\u6b21\u3002</span>'); }
         }
       }
       add += Math.min(w, lim * 0.05) * g;
@@ -679,13 +679,13 @@
     var nar = bv.clientWidth < 420; box.style.left = nar ? '8px' : 'auto'; box.style.right = nar ? 'auto' : '8px'; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '148px' : '190px';
     var day = BOSSES[r.wd] || {}, S = WBS(), ph = phOf(r), pct = phPct({ ph: ph, dmg: r.dmg, cap: r.cap }), next = '';
     var lo = S && S.PH ? r.cap * S.PH[ph - 1] : 0, hi = S && S.nextAt ? S.nextAt(ph, r.cap) : null, bar = hi ? (r.dmg - lo) / (hi - lo) * 100 : 100;
-    if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 200 ? '挑戰：200% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
-    else next = pct < 30 ? '30% → 徽章 2' : pct < 60 ? '60% → 徽章 3' : pct < 100 ? '100% → 徽章 5' : pct < 150 ? '150% → 徽章 8' : pct < 200 ? '200% → 徽章 10' : pct < 300 ? '300% → 魂晶 15' : '全部達成';
-    box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (seqOf(day) ? '（' + Math.min(seqOf(day).length + 1, (r.phase || 0) + 1) + '／' + (seqOf(day).length + 1) + '）' : '') + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
-      + '<div>已削下 <b style="color:#fde68a">' + big(r.dmg) + '</b></div>'
-      + '<div>第 <b style="color:#f472b6">' + ph + '</b>／7 階段' + (hi ? '<span style="float:right;color:#94a3b8">下一階段 ' + big(hi) + '</span>' : '<span style="float:right;color:#f472b6">已擊潰</span>') + '</div>'
+    if (r.mode === 'solo') next = pct < 30 ? '30% \u2192 1 \u74f6' : pct < 60 ? '60% \u2192 2 \u74f6' : pct < 100 ? '100% \u2192 3 \u74f6' : pct < 200 ? '\u6311\u6230\uff1a200% \u518d 1 \u74f6' : pct < 300 ? '\u6311\u6230\uff1a300% \u518d 1 \u74f6' : '\u5168\u90e8\u9054\u6210';
+    else next = pct < 30 ? '30% \u2192 \u5fbd\u7ae0 2' : pct < 60 ? '60% \u2192 \u5fbd\u7ae0 3' : pct < 100 ? '100% \u2192 \u5fbd\u7ae0 5' : pct < 150 ? '150% \u2192 \u5fbd\u7ae0 8' : pct < 200 ? '200% \u2192 \u5fbd\u7ae0 10' : pct < 300 ? '300% \u2192 \u9b42\u6676 15' : '\u5168\u90e8\u9054\u6210';
+    box.innerHTML = '<div style="color:#fcd34d;font-weight:700">\u2694\ufe0f ' + esc(r.boss) + (seqOf(day) ? '\uff08' + Math.min(seqOf(day).length + 1, (r.phase || 0) + 1) + '\uff0f' + (seqOf(day).length + 1) + '\uff09' : '') + (r.mode === 'solo' ? '\u30fb\u55ae\u4eba' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
+      + '<div>\u5df2\u524a\u4e0b <b style="color:#fde68a">' + big(r.dmg) + '</b></div>'
+      + '<div>\u7b2c <b style="color:#f472b6">' + ph + '</b>\uff0f7 \u968e\u6bb5' + (hi ? '<span style="float:right;color:#94a3b8">\u4e0b\u4e00\u968e\u6bb5 ' + big(hi) + '</span>' : '<span style="float:right;color:#f472b6">\u5df2\u64ca\u6f70</span>') + '</div>'
       + '<div style="height:6px;background:#1e293b;border-radius:3px;overflow:hidden;margin:3px 0"><i style="display:block;height:100%;width:' + Math.max(0, Math.min(100, bar)).toFixed(1) + '%;background:#f59e0b"></i></div>'
-      + '<div>完成 <b>' + pct + '%</b><span style="float:right;color:#94a3b8">' + next + '</span></div>';
+      + '<div>\u5b8c\u6210 <b>' + pct + '%</b><span style="float:right;color:#94a3b8">' + next + '</span></div>';
   };
   
   
@@ -708,15 +708,15 @@
   
   var hbId = function () { try { var o = JSON.parse(localStorage.getItem('afk_hb_id') || 'null'); return o && o.uid && o.token ? o : {}; } catch (x) { return {}; } };
   var req = function (path, extra) {
-    if (!RANK_API) return Promise.reject(new Error('單機版沒有排行'));
-    var uid0 = rankUid(); if (!uid0) return Promise.reject(new Error('排行暫時無法使用'));
+    if (!RANK_API) return Promise.reject(new Error('\u55ae\u6a5f\u7248\u6c92\u6709\u6392\u884c'));
+    var uid0 = rankUid(); if (!uid0) return Promise.reject(new Error('\u6392\u884c\u66ab\u6642\u7121\u6cd5\u4f7f\u7528'));
     return fetch(RANK_API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: uid0, hb: hbId().uid || '', hbt: hbId().token || '' }, extra || {})) }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
-        if (r.status === 404) throw new Error('排行尚未開通');
-        if (!r.ok) { var e = new Error(String(d.error || '').replace(/。+$/, '') || ('連線失敗（' + r.status + '）')); e.status = r.status; throw e; }
+        if (r.status === 404) throw new Error('\u6392\u884c\u5c1a\u672a\u958b\u901a');
+        if (!r.ok) { var e = new Error(String(d.error || '').replace(/\u3002+$/, '') || ('\u9023\u7dda\u5931\u6557\uff08' + r.status + '\uff09')); e.status = r.status; throw e; }
         return d;
       });
-    }, function () { throw new Error('排行暫時連不上'); });
+    }, function () { throw new Error('\u6392\u884c\u66ab\u6642\u9023\u4e0d\u4e0a'); });
   };
   
   var proofOf = function (r, p) {
@@ -736,13 +736,13 @@
   var rank = { tier: '', rows: null, mine: null, claim: null, err: '', busy: false };
   var loadRank = function (div) {
     var p = P(), tier = tierOf(p);
-    if (!tier) { rank.rows = null; rank.tier = ''; rank.err = '瘋狂席琳、夢域鏡、次元裂縫的角色才有排行'; if (div && div.isConnected) paint(div, true); return; }   
+    if (!tier) { rank.rows = null; rank.tier = ''; rank.err = '\u760b\u72c2\u5e2d\u7433\u3001\u5922\u57df\u93e1\u3001\u6b21\u5143\u88c2\u7e2b\u7684\u89d2\u8272\u624d\u6709\u6392\u884c'; if (div && div.isConnected) paint(div, true); return; }   
     if (rank.busy) return; rank.busy = true; rank.tier = tier;
     req('/wb/top', { day: dayKey(), tier: tier }).then(function (d) { rank.rows = d.top || []; rank.mine = d.mine || null; rank.claim = d.claim || null; rank.err = ''; rank.noHb = d.hb === false ? (rank.noHb || true) : false; }).catch(function (e) { rank.rows = null; rank.err = e.message; }).then(function () { rank.busy = false; if (div && div.isConnected) paint(div, true); });
   };
   var claimRank = function (div) {
     if (!rank.claim || rank.busy) return; rank.busy = true;
-    req('/wb/claim', { day: rank.claim.day, tier: rank.claim.tier }).then(function (d) { var n = Math.max(0, Math.min(3, Math.floor(Number(d.bags) || 0))); if (n) { give(d.m ? 'afk_wb_bag_m' : 'afk_wb_bag', n); sys('<span class="font-bold text-fuchsia-300">' + esc(rank.claim.day) + ' 的排行第 ' + esc(d.rank) + ' 名，獲得世界王遺物袋子 ×' + n + '。</span>'); try { saveGame(); } catch (e) {} } rank.claim = null; }).catch(function (e) { rank.err = e.message; }).then(function () { rank.busy = false; if (div && div.isConnected) paint(div, true); });
+    req('/wb/claim', { day: rank.claim.day, tier: rank.claim.tier }).then(function (d) { var n = Math.max(0, Math.min(3, Math.floor(Number(d.bags) || 0))); if (n) { give(d.m ? 'afk_wb_bag_m' : 'afk_wb_bag', n); sys('<span class="font-bold text-fuchsia-300">' + esc(rank.claim.day) + ' \u7684\u6392\u884c\u7b2c ' + esc(d.rank) + ' \u540d\uff0c\u7372\u5f97\u4e16\u754c\u738b\u907a\u7269\u888b\u5b50 ×' + n + '\u3002</span>'); try { saveGame(); } catch (e) {} } rank.claim = null; }).catch(function (e) { rank.err = e.message; }).then(function () { rank.busy = false; if (div && div.isConnected) paint(div, true); });
   };
   
   
@@ -759,58 +759,58 @@
         return pr.then(function () {
           return req('/wb/claim', { day: x.day, tier: x.tier }).then(function (c) {
             var bags = Math.max(0, Math.min(3, Math.floor(Number(c.bags) || 0))); if (!bags) return;
-            var id = c.m ? 'afk_wb_bag_m' : 'afk_wb_bag', tn = { mad: '瘋狂席琳', dream: '夢域鏡', rift: '次元裂縫' }[x.tier] || x.tier;
-            return Promise.resolve(M.putRaw([{ mid: 'wbr-' + x.day + '-' + x.tier, title: '世界王排行：' + x.day + ' 第 ' + c.rank + ' 名', body: x.day + ' 世界王排行（' + tn + '）第 ' + c.rank + ' 名的獎勵。世界王已經關閉，這是最後一次排行結算。', atts: [M.toAtt({ k: id, cnt: bags })] }])).then(function () { n++; });
+            var id = c.m ? 'afk_wb_bag_m' : 'afk_wb_bag', tn = { mad: '\u760b\u72c2\u5e2d\u7433', dream: '\u5922\u57df\u93e1', rift: '\u6b21\u5143\u88c2\u7e2b' }[x.tier] || x.tier;
+            return Promise.resolve(M.putRaw([{ mid: 'wbr-' + x.day + '-' + x.tier, title: '\u4e16\u754c\u738b\u6392\u884c\uff1a' + x.day + ' \u7b2c ' + c.rank + ' \u540d', body: x.day + ' \u4e16\u754c\u738b\u6392\u884c\uff08' + tn + '\uff09\u7b2c ' + c.rank + ' \u540d\u7684\u734e\u52f5\u3002\u4e16\u754c\u738b\u5df2\u7d93\u95dc\u9589\uff0c\u9019\u662f\u6700\u5f8c\u4e00\u6b21\u6392\u884c\u7d50\u7b97\u3002', atts: [M.toAtt({ k: id, cnt: bags })] }])).then(function () { n++; });
           }).catch(function () {});
         });
       }, Promise.resolve());
     }).catch(function () {}).then(function () {
       wbMailBusy = false;
-      if (n) { try { sys('<span class="font-bold text-fuchsia-300">📬 世界王排行最後結算：' + n + ' 筆獎勵（世界王遺物袋子）已經放進潘朵拉黑市「簽到/信箱 → 系統信箱」。</span>'); saveGame(); } catch (e) {} }
+      if (n) { try { sys('<span class="font-bold text-fuchsia-300">\ud83d\udcec \u4e16\u754c\u738b\u6392\u884c\u6700\u5f8c\u7d50\u7b97\uff1a' + n + ' \u7b46\u734e\u52f5\uff08\u4e16\u754c\u738b\u907a\u7269\u888b\u5b50\uff09\u5df2\u7d93\u653e\u9032\u6f58\u6735\u62c9\u9ed1\u5e02\u300c\u7c3d\u5230/\u4fe1\u7bb1 \u2192 \u7cfb\u7d71\u4fe1\u7bb1\u300d\u3002</span>'); saveGame(); } catch (e) {} }
       return n;
     });
   };
   W.__afkWbMail = wbMail;
   var rankHtml = function () {
     var body;
-    if (rank.err) body = '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">' + esc(rank.err) + '。</div>';
-    else if (!rank.rows) body = '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">讀取中……</div>';
-    else body = (rank.rows.length ? rank.rows.slice(0, 20).map(function (x, i) { var no = x.gm ? 0 : (x.rank || i + 1); return '<div style="display:flex;gap:8px;margin-top:3px' + (x.gm ? ';opacity:.7' : '') + '"><b style="width:26px;color:' + (x.gm ? '#94a3b8' : no <= 3 ? '#fde68a' : '#94a3b8') + '">' + (x.gm ? 'GM' : no) + '</b><span style="flex:1">' + esc(x.name) + (x.gm ? '<span style="color:#94a3b8;font-size:12px">（不計名次）</span>' : '') + '</span><span>' + big(x.dmg) + '</span></div>'; })    .join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">今天還沒有人上榜。</div>')
-      + (rank.noHb ? '<div style="margin-top:4px;color:#fca5a5">' + (typeof rank.noHb === 'string' ? esc(rank.noHb) + '。' : '要上排行、領排行獎勵，請先在「介面」設定的「遊戲介面」裡開啟旅人頻道，連上旅人伺服器。') + '</div>' : '')
-      + (rank.mine ? '<div style="margin-top:4px;color:#93c5fd">你今天：' + (rank.mine.gm ? 'GM（不計名次、不領排行獎勵）' : '第 ' + esc(rank.mine.rank) + ' 名') + '，' + big(rank.mine.dmg) + '</div>' : '')
-      + (rank.claim ? '<div style="margin-top:6px"><button type="button" class="btn" data-wbclaim="1">領取 ' + esc(rank.claim.day) + ' 的排行獎勵</button></div>' : '');
-    return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">今日排行' + (rank.tier ? '・' + TIER_N[rank.tier] : '') + '</b>　每天結算，前 10 名得世界王遺物袋子（第 1 名 3 個、第 2～3 名 2 個、第 4～10 名 1 個；GM 不計名次）' + body + '</div>';
+    if (rank.err) body = '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">' + esc(rank.err) + '\u3002</div>';
+    else if (!rank.rows) body = '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">\u8b80\u53d6\u4e2d\u2026\u2026</div>';
+    else body = (rank.rows.length ? rank.rows.slice(0, 20).map(function (x, i) { var no = x.gm ? 0 : (x.rank || i + 1); return '<div style="display:flex;gap:8px;margin-top:3px' + (x.gm ? ';opacity:.7' : '') + '"><b style="width:26px;color:' + (x.gm ? '#94a3b8' : no <= 3 ? '#fde68a' : '#94a3b8') + '">' + (x.gm ? 'GM' : no) + '</b><span style="flex:1">' + esc(x.name) + (x.gm ? '<span style="color:#94a3b8;font-size:12px">\uff08\u4e0d\u8a08\u540d\u6b21\uff09</span>' : '') + '</span><span>' + big(x.dmg) + '</span></div>'; })    .join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">\u4eca\u5929\u9084\u6c92\u6709\u4eba\u4e0a\u699c\u3002</div>')
+      + (rank.noHb ? '<div style="margin-top:4px;color:#fca5a5">' + (typeof rank.noHb === 'string' ? esc(rank.noHb) + '\u3002' : '\u8981\u4e0a\u6392\u884c\u3001\u9818\u6392\u884c\u734e\u52f5\uff0c\u8acb\u5148\u5728\u300c\u4ecb\u9762\u300d\u8a2d\u5b9a\u7684\u300c\u904a\u6232\u4ecb\u9762\u300d\u88e1\u958b\u555f\u65c5\u4eba\u983b\u9053\uff0c\u9023\u4e0a\u65c5\u4eba\u4f3a\u670d\u5668\u3002') + '</div>' : '')
+      + (rank.mine ? '<div style="margin-top:4px;color:#93c5fd">\u4f60\u4eca\u5929\uff1a' + (rank.mine.gm ? 'GM\uff08\u4e0d\u8a08\u540d\u6b21\u3001\u4e0d\u9818\u6392\u884c\u734e\u52f5\uff09' : '\u7b2c ' + esc(rank.mine.rank) + ' \u540d') + '\uff0c' + big(rank.mine.dmg) + '</div>' : '')
+      + (rank.claim ? '<div style="margin-top:6px"><button type="button" class="btn" data-wbclaim="1">\u9818\u53d6 ' + esc(rank.claim.day) + ' \u7684\u6392\u884c\u734e\u52f5</button></div>' : '');
+    return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">\u4eca\u65e5\u6392\u884c' + (rank.tier ? '\u30fb' + TIER_N[rank.tier] : '') + '</b>\u3000\u6bcf\u5929\u7d50\u7b97\uff0c\u524d 10 \u540d\u5f97\u4e16\u754c\u738b\u907a\u7269\u888b\u5b50\uff08\u7b2c 1 \u540d 3 \u500b\u3001\u7b2c 2\uff5e3 \u540d 2 \u500b\u3001\u7b2c 4\uff5e10 \u540d 1 \u500b\uff1bGM \u4e0d\u8a08\u540d\u6b21\uff09' + body + '</div>';
   };
 
   
   var drink = function (silent, pid) {
-    var p = P(), G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return '現在不能使用';
-    if (p.classicMode) return '經典模式不能使用';
+    var p = P(), G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return '\u73fe\u5728\u4e0d\u80fd\u4f7f\u7528';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u4e0d\u80fd\u4f7f\u7528';
     var g = null; try { g = G.read(p); } catch (e) {}
-    if (!g || !g.paragon || !(Number(p.rebirth) >= 1) || !(Number(p.lv) >= 100)) return '一轉 Lv100 開放巔峰之後才能使用';
-    if (g.paragon.level >= C.PMAX) return '巔峰等級已經到頂了';
-    if (!K.take(pid || POTION, 1)) return '身上沒有巔峰點數藥水';
+    if (!g || !g.paragon || !(Number(p.rebirth) >= 1) || !(Number(p.lv) >= 100)) return '\u4e00\u8f49 Lv100 \u958b\u653e\u5dd4\u5cf0\u4e4b\u5f8c\u624d\u80fd\u4f7f\u7528';
+    if (g.paragon.level >= C.PMAX) return '\u5dd4\u5cf0\u7b49\u7d1a\u5df2\u7d93\u5230\u9802\u4e86';
+    if (!K.take(pid || POTION, 1)) return '\u8eab\u4e0a\u6c92\u6709\u5dd4\u5cf0\u9ede\u6578\u85e5\u6c34';
     g.paragon.level += 1;
     try { G.sync(); } catch (e) {}
     if (silent) return '';   
     try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
-    sys('<span class="font-bold text-yellow-300">你喝下巔峰點數藥水，巔峰等級提升到 ' + g.paragon.level + '。</span>');
+    sys('<span class="font-bold text-yellow-300">\u4f60\u559d\u4e0b\u5dd4\u5cf0\u9ede\u6578\u85e5\u6c34\uff0c\u5dd4\u5cf0\u7b49\u7d1a\u63d0\u5347\u5230 ' + g.paragon.level + '\u3002</span>');
     return '';
   };
   DB.items[POTION].noUse = false; DB.items[POTION].eff = 'afk_paragon_potion';
   
   W.__afkBatchMsg = W.__afkBatchMsg || {};
-  W.__afkBatchMsg.afk_paragon_potion = function (n) { var lv = 0; try { lv = W.LineageGrowth.read(P()).paragon.level; } catch (e) {} try { calcStats(); } catch (e) {} return '<span class="font-bold text-yellow-300">你喝下巔峰點數藥水 ×' + Number(n).toLocaleString() + '，巔峰等級提升到 ' + lv + '。</span>'; };
+  W.__afkBatchMsg.afk_paragon_potion = function (n) { var lv = 0; try { lv = W.LineageGrowth.read(P()).paragon.level; } catch (e) {} try { calcStats(); } catch (e) {} return '<span class="font-bold text-yellow-300">\u4f60\u559d\u4e0b\u5dd4\u5cf0\u9ede\u6578\u85e5\u6c34 ×' + Number(n).toLocaleString() + '\uff0c\u5dd4\u5cf0\u7b49\u7d1a\u63d0\u5347\u5230 ' + lv + '\u3002</span>'; };
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
     W.useItem = function (uid, _a, batch) {
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
-      if (d && d.eff === 'afk_wander_bag') { var wbg = openWBag(); if (wbg) sys('<span class="text-rose-300">' + esc(wbg) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
-      if (d && d.eff === 'afk_wb_box') { var wbx = openBox(it.id); if (wbx) sys('<span class="text-rose-300">' + esc(wbx) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
+      if (d && d.eff === 'afk_wander_bag') { var wbg = openWBag(); if (wbg) sys('<span class="text-rose-300">' + esc(wbg) + '\u3002</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
+      if (d && d.eff === 'afk_wb_box') { var wbx = openBox(it.id); if (wbx) sys('<span class="text-rose-300">' + esc(wbx) + '\u3002</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       if (d && d.eff === 'afk_paragon_potion') {
         var w = drink(!!batch, it.id);
         if (batch) { if (w) { try { logSys(esc(w)); } catch (e) {} } return; }   
-        if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>');
+        if (w) sys('<span class="text-rose-300">' + esc(w) + '\u3002</span>');
         
         try { var left = (p.inv || []).find(function (x) { return x && x.uid === uid; }) || (p.inv || []).find(function (x) { return x && x.id === it.id && !x.lock; }); if (left && typeof openModal === 'function') openModal(left, false); else if (typeof closeModal === 'function') closeModal(); } catch (e) {}
         return;
@@ -824,17 +824,17 @@
   
   
   
-  L.addItem(COMPASS, { n: '時空羅盤', type: 'misc', c: 'text-cyan-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, noTrade: true, noSell: true, d: '指針已經不動了。世界王已關閉，這個東西沒有用途。' });
-  L.addItem(WBAG, { n: '時空材料袋', type: 'misc', c: 'text-cyan-300', img: 'assets/icons/items/品質鑽石.png', noTrade: true, noSell: true, d: '這一版用不到，會保留在存檔裡。' });
+  L.addItem(COMPASS, { n: '\u6642\u7a7a\u7f85\u76e4', type: 'misc', c: 'text-cyan-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, noTrade: true, noSell: true, d: '\u6307\u91dd\u5df2\u7d93\u4e0d\u52d5\u4e86\u3002\u4e16\u754c\u738b\u5df2\u95dc\u9589\uff0c\u9019\u500b\u6771\u897f\u6c92\u6709\u7528\u9014\u3002' });
+  L.addItem(WBAG, { n: '\u6642\u7a7a\u6750\u6599\u888b', type: 'misc', c: 'text-cyan-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noTrade: true, noSell: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
   DB.items[WBAG].noUse = false; DB.items[WBAG].eff = 'afk_wander_bag';
   var WBAG_POOL = [[POTION, 1, 30], ['afk_pet_pack', 1, 20], ['afk_wb_box_rift', 1, 15], ['afk_wb_box_dream', 1, 10], ['afk_wb_box_mad', 1, 10], [SOUL, 5, 5], ['afk_soul_shard', 1, 10], ['afk_wbx_break', 1, 3]];
   var openWBag = function () {
-    var pool = WBAG_POOL.filter(function (e) { return DB.items[e[0]]; }); if (!pool.length) return '袋子是空的';
-    if (!K.take(WBAG, 1)) return '身上沒有時空材料袋';
+    var pool = WBAG_POOL.filter(function (e) { return DB.items[e[0]]; }); if (!pool.length) return '\u888b\u5b50\u662f\u7a7a\u7684';
+    if (!K.take(WBAG, 1)) return '\u8eab\u4e0a\u6c92\u6709\u6642\u7a7a\u6750\u6599\u888b';
     var tot = pool.reduce(function (n, e) { return n + e[2]; }, 0), x = Math.random() * tot, pk = pool[pool.length - 1];
     for (var i = 0; i < pool.length; i++) { x -= pool[i][2]; if (x < 0) { pk = pool[i]; break; } }
     give(pk[0], pk[1]);
-    sys('<span class="text-cyan-200">打開時空材料袋：' + esc(DB.items[pk[0]].n) + ' ×' + pk[1] + '。</span>');
+    sys('<span class="text-cyan-200">\u6253\u958b\u6642\u7a7a\u6750\u6599\u888b\uff1a' + esc(DB.items[pk[0]].n) + ' ×' + pk[1] + '\u3002</span>');
     return '';
   };
   var wRelics = function (slot) { var R = W.__afkWbRelic; return R && R.rows ? R.rows.filter(function (x) { return x.slot === slot && DB.items[x.id]; }) : []; };
@@ -847,21 +847,21 @@
     if (rl.length && chance && (Math.random() < chance || s.wPity >= WANDER.pity)) {
       var pick = rl[Math.floor(Math.random() * rl.length)], pre = null;
       try { if (W.__afkWbSrc) pre = W.__afkWbSrc.pre(pick.id); } catch (e) {}
-      if (give(pick.id, 1)) { s.wPity = 0; out.push(DB.items[pick.id].n + ' ×1'); sys('<span class="font-bold" style="color:#f0abfc">✨ ' + esc(BOSSES[r.wd].n) + '留下了世界王遺物「' + esc(DB.items[pick.id].n) + '」！</span>'); }
+      if (give(pick.id, 1)) { s.wPity = 0; out.push(DB.items[pick.id].n + ' ×1'); sys('<span class="font-bold" style="color:#f0abfc">\u2728 ' + esc(BOSSES[r.wd].n) + '\u7559\u4e0b\u4e86\u4e16\u754c\u738b\u907a\u7269\u300c' + esc(DB.items[pick.id].n) + '\u300d\uff01</span>'); }
       try { if (pre) W.__afkWbSrc.post(pre, 'w'); } catch (e) {}
     }
     if (Math.random() < WANDER.bagP && give(WBAG, 1)) out.push(DB.items[WBAG].n + ' ×1');
     return out;
   };
   
-  var bigMob = function (m) { return !!(m.boss || m._rbBoss || /首領/.test(String(m.n || ''))); };   
+  var bigMob = function (m) { return !!(m.boss || m._rbBoss || /\u9996\u9818/.test(String(m.n || ''))); };   
   W.__afkWanderDrop = function (m, id, label) {   
     try {
       var p = P(); if (!CLOSED || !m || !p || p.classicMode || m.afkWorldBoss || m.afkWbMinion || m.afkWbRaid || m._wr || (Number(m.lv) || 0) < WANDER.dropLv) return;
       var cur = String(mapState.current || ''); if (cur === MAP || /^afk_(raid|wbraid)/.test(cur) || /^town_/.test(cur)) return;
       var pr = bigMob(m) ? WANDER.dropBossP : WANDER.dropP;
       try { if (typeof W.__afkDropOddsAfter === 'function') W.__afkDropOddsAfter(id, pr); } catch (eO) {}   
-      if (Math.random() < pr) { give(id, 1); try { if (!state.ff) sys('<span class="font-bold" style="color:#67e8f9">🧭 ' + esc(m.n) + ' 掉下了' + label + '。</span>'); } catch (e) {} }
+      if (Math.random() < pr) { give(id, 1); try { if (!state.ff) sys('<span class="font-bold" style="color:#67e8f9">\ud83e\udded ' + esc(m.n) + ' \u6389\u4e0b\u4e86' + label + '\u3002</span>'); } catch (e) {} }
     } catch (e) {}
   };
   if (typeof W.killMob === 'function') {
@@ -883,16 +883,16 @@
   
   
   var SPECIAL = {
-    light: { tier: 'dream', n: '聖衣點亮', cost: 60, tip: '替一件還在封印型態的聖衣解除封印。不能用來升星，也不能恢復光輝。每週 1 次。' }
+    light: { tier: 'dream', n: '\u8056\u8863\u9ede\u4eae', cost: 60, tip: '\u66ff\u4e00\u4ef6\u9084\u5728\u5c01\u5370\u578b\u614b\u7684\u8056\u8863\u89e3\u9664\u5c01\u5370\u3002\u4e0d\u80fd\u7528\u4f86\u5347\u661f\uff0c\u4e5f\u4e0d\u80fd\u6062\u5fa9\u5149\u8f1d\u3002\u6bcf\u9031 1 \u6b21\u3002' }
   };
   var clothRows = function () { try { return W.AFK_CARD_ASCENSION.catalog.samsara.filter(function (r) { return !r.unique; }); } catch (e) { return []; } };
   var sealedCloth = function () { var p = P(), s = (p && p.cardAscension) || {}; return clothRows().filter(function (r) { return (s.owned || {})[r.id] && (s.sealed || {})[r.id]; }); };
   var special = function (key, arg) {
-    var p = P(), s = store(), e = SPECIAL[key]; if (!p || !s || !e) return '沒有這個兌換項目';
-    if (!on()) return '世界王還在準備中';
-    if ((Number(s.wkBuy['sp_' + key]) || 0) >= 1) return '這週已經換過了';
-    if (bHave() < e.cost) return '世界王徽章不夠（需要 ' + e.cost + ' 個）';
-    if (key === 'light') { var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '聖衣還沒開放'; var r = A2.grantClothVoucher(arg, 'light'); if (!r.ok) return r.msg; sys('<span class="font-bold text-yellow-300">' + esc(r.text || '聖衣解除了封印。') + '</span>'); }
+    var p = P(), s = store(), e = SPECIAL[key]; if (!p || !s || !e) return '\u6c92\u6709\u9019\u500b\u514c\u63db\u9805\u76ee';
+    if (!on()) return '\u4e16\u754c\u738b\u9084\u5728\u6e96\u5099\u4e2d';
+    if ((Number(s.wkBuy['sp_' + key]) || 0) >= 1) return '\u9019\u9031\u5df2\u7d93\u63db\u904e\u4e86';
+    if (bHave() < e.cost) return '\u4e16\u754c\u738b\u5fbd\u7ae0\u4e0d\u5920\uff08\u9700\u8981 ' + e.cost + ' \u500b\uff09';
+    if (key === 'light') { var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '\u8056\u8863\u9084\u6c92\u958b\u653e'; var r = A2.grantClothVoucher(arg, 'light'); if (!r.ok) return r.msg; sys('<span class="font-bold text-yellow-300">' + esc(r.text || '\u8056\u8863\u89e3\u9664\u4e86\u5c01\u5370\u3002') + '</span>'); }
     bTake(e.cost); s.wkBuy['sp_' + key] = 1;
     try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (er) {}
     return '';
@@ -902,10 +902,10 @@
       var e = SPECIAL[k], used = Number(s.wkBuy['sp_' + k]) || 0, no = have < e.cost || used >= 1;
       if (k === 'light') {
         var l = sealedCloth();
-        return '<div style="margin-top:6px"><span>' + e.n + '<span style="color:#94a3b8;font-size:12.5px">　' + e.tip + '（已換 ' + used + '）</span></span>'
-          + (l.length ? l.map(function (r) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:12px"><span style="flex:1">' + esc(r.n) + '（封印型態）</span><button type="button" class="btn" data-wbsp="light:' + esc(r.id) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding-left:12px">你沒有還在封印型態的聖衣。</div>') + '</div>';
+        return '<div style="margin-top:6px"><span>' + e.n + '<span style="color:#94a3b8;font-size:12.5px">\u3000' + e.tip + '\uff08\u5df2\u63db ' + used + '\uff09</span></span>'
+          + (l.length ? l.map(function (r) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:12px"><span style="flex:1">' + esc(r.n) + '\uff08\u5c01\u5370\u578b\u614b\uff09</span><button type="button" class="btn" data-wbsp="light:' + esc(r.id) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' \u5fbd\u7ae0</button></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding-left:12px">\u4f60\u6c92\u6709\u9084\u5728\u5c01\u5370\u578b\u614b\u7684\u8056\u8863\u3002</div>') + '</div>';
       }
-      return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">' + e.n + '<span style="color:#94a3b8;font-size:12.5px">　' + e.tip + '</span></span><button type="button" class="btn" data-wbsp="' + k + ':"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>';
+      return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">' + e.n + '<span style="color:#94a3b8;font-size:12.5px">\u3000' + e.tip + '</span></span><button type="button" class="btn" data-wbsp="' + k + ':"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' \u5fbd\u7ae0</button></div>';
     }).join('');
   };
   var shopHtml = function (s) {
@@ -913,10 +913,10 @@
     return ['rift'].map(function (tier) {
       var have = bHave(), rows = (SHOP[tier] || []).filter(function (e) { return DB.items[e.id]; });
       if (!have && !rows.length) return '';
-      return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(DB.items[BADGE[tier]].n) + '兌換</b>　身上 ' + have + ' 個'
+      return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(DB.items[BADGE[tier]].n) + '\u514c\u63db</b>\u3000\u8eab\u4e0a ' + have + ' \u500b'
         + (rows.length ? rows.map(function (e, i) {
-          var used = Number(s.wkBuy[e.id]) || 0, lim = e.wk ? '（每週 ' + e.wk + ' 次，已換 ' + used + '）' : '', no = have < e.cost || (e.wk && used >= e.wk);
-          return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '<span style="color:#94a3b8;font-size:12.5px"> ' + lim + '</span></span><button type="button" class="btn" data-wbbuy="' + tier + ':' + SHOP[tier].indexOf(e) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>';
+          var used = Number(s.wkBuy[e.id]) || 0, lim = e.wk ? '\uff08\u6bcf\u9031 ' + e.wk + ' \u6b21\uff0c\u5df2\u63db ' + used + '\uff09' : '', no = have < e.cost || (e.wk && used >= e.wk);
+          return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '<span style="color:#94a3b8;font-size:12.5px"> ' + lim + '</span></span><button type="button" class="btn" data-wbbuy="' + tier + ':' + SHOP[tier].indexOf(e) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' \u5fbd\u7ae0</button></div>';
         }).join('') : '') + specialHtml(tier, s, have) + '</div>';
     }).join('');
   };
@@ -924,10 +924,10 @@
   var paint = function (div, keep) {
     if (!div) return; K.css();
     var p = P(), s = store();
-    if (!on() || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「裂口還沒完全張開。等牠探出頭來，我會第一個告訴你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 世界王準備中，敬請期待。</p></div>'; return; }
+    if (!on() || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">\u300c\u88c2\u53e3\u9084\u6c92\u5b8c\u5168\u5f35\u958b\u3002\u7b49\u7260\u63a2\u51fa\u982d\u4f86\uff0c\u6211\u6703\u7b2c\u4e00\u500b\u544a\u8a34\u4f60\u3002\u300d</p><p style="font-size:15px;color:#fde68a;margin-top:10px">\ud83d\udea7 \u4e16\u754c\u738b\u6e96\u5099\u4e2d\uff0c\u656c\u8acb\u671f\u5f85\u3002</p></div>'; return; }
     if (CLOSED) {
-      div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「裂口已經闔上了。牠們留下的東西，我還收。」</p>'
-        + '<p style="color:#94a3b8;font-size:12.5px;margin-top:6px">手上的世界王徽章可以在下面兌換；世界王遺物可以繼續用魂晶升級。</p>'
+      div.innerHTML = '<div class="afk-ax"><p class="ax-lore">\u300c\u88c2\u53e3\u5df2\u7d93\u95d4\u4e0a\u4e86\u3002\u7260\u5011\u7559\u4e0b\u7684\u6771\u897f\uff0c\u6211\u9084\u6536\u3002\u300d</p>'
+        + '<p style="color:#94a3b8;font-size:12.5px;margin-top:6px">\u624b\u4e0a\u7684\u4e16\u754c\u738b\u5fbd\u7ae0\u53ef\u4ee5\u5728\u4e0b\u9762\u514c\u63db\uff1b\u4e16\u754c\u738b\u907a\u7269\u53ef\u4ee5\u7e7c\u7e8c\u7528\u9b42\u6676\u5347\u7d1a\u3002</p>'
         + shopHtml(s) + relicHtml() + '</div>';
       bindPaint(div);
       return;
@@ -935,16 +935,16 @@
     var b = today(), tier = tierOf(p), wn = why('normal'), ws = why('solo');
     var btn = function (mode, label, w) { return '<button type="button" class="btn" data-wb="' + mode + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>' + label + '</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : ''); };
     div.innerHTML = '<div class="afk-ax">'
-      + '<p class="ax-lore">「今天從裂口探出身的是' + esc(b.n) + '。牠打不倒，但削下多少力量，我都看在眼裡。」</p>'
-      + (M ? '<p style="margin-top:6px;color:#c4b5fd;font-size:13px">第 ' + (M.weekIdx() + 1) + ' 週「' + esc(M.CHAPTER[M.weekIdx()]) + '」：' + esc(M.CH_LORE[M.weekIdx()]) + '</p>' : '')
-      + '<p style="margin-top:8px">今天的世界王：<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '（獎勵 ×' + b.mult + '）' : '') + '　你的難度：<b>' + (tier ? TIER_N[tier] : '不符資格') + '</b></p>'
-      + (function () { var sn1 = sealNote(wbAllies('normal'), '傭兵'); return sn1 ? '<p style="color:#fcd34d;font-size:12.5px">🔒 ' + esc(sn1) + '</p>' : ''; })()
-      + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">相剋（每個人照自己手上的武器算）：' + esc(counterText(b)) + '。你現在拿的是' + (wpnKind(p) || '其他武器') + '、' + ELE_N[wpnEle(p)] + '屬性。</p>' : '')
-      + (WBS() ? '<p style="color:#f0abfc;font-size:12.5px">一般挑戰' + esc(WBS().stageLine('team')) + '；單人挑戰' + esc(WBS().stageLine('solo')) + '。</p>' : '')
-      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘<br>'
-      + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。' + (M ? '另外給' + esc(DB.items[M.soulId(slotNow())].n) + '：進場 1、30% 2、60% 3、100% 5、150% 8、200% 10、300% 15。' : '') + '這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
-      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘<br>'
-      + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。單人拿到的藥水、寵物材料包是綁定版（不能存倉庫、不能交易）。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。' + (M ? '另外給綁定的' + esc(DB.items[M.soulId(slotNow())].n) + '：30% 1、100% 3、200% 5、300% 8。' : '') + '</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
+      + '<p class="ax-lore">\u300c\u4eca\u5929\u5f9e\u88c2\u53e3\u63a2\u51fa\u8eab\u7684\u662f' + esc(b.n) + '\u3002\u7260\u6253\u4e0d\u5012\uff0c\u4f46\u524a\u4e0b\u591a\u5c11\u529b\u91cf\uff0c\u6211\u90fd\u770b\u5728\u773c\u88e1\u3002\u300d</p>'
+      + (M ? '<p style="margin-top:6px;color:#c4b5fd;font-size:13px">\u7b2c ' + (M.weekIdx() + 1) + ' \u9031\u300c' + esc(M.CHAPTER[M.weekIdx()]) + '\u300d\uff1a' + esc(M.CH_LORE[M.weekIdx()]) + '</p>' : '')
+      + '<p style="margin-top:8px">\u4eca\u5929\u7684\u4e16\u754c\u738b\uff1a<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '\uff08\u734e\u52f5 ×' + b.mult + '\uff09' : '') + '\u3000\u4f60\u7684\u96e3\u5ea6\uff1a<b>' + (tier ? TIER_N[tier] : '\u4e0d\u7b26\u8cc7\u683c') + '</b></p>'
+      + (function () { var sn1 = sealNote(wbAllies('normal'), '\u50ad\u5175'); return sn1 ? '<p style="color:#fcd34d;font-size:12.5px">\ud83d\udd12 ' + esc(sn1) + '</p>' : ''; })()
+      + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">\u76f8\u524b\uff08\u6bcf\u500b\u4eba\u7167\u81ea\u5df1\u624b\u4e0a\u7684\u6b66\u5668\u7b97\uff09\uff1a' + esc(counterText(b)) + '\u3002\u4f60\u73fe\u5728\u62ff\u7684\u662f' + (wpnKind(p) || '\u5176\u4ed6\u6b66\u5668') + '\u3001' + ELE_N[wpnEle(p)] + '\u5c6c\u6027\u3002</p>' : '')
+      + (WBS() ? '<p style="color:#f0abfc;font-size:12.5px">\u4e00\u822c\u6311\u6230' + esc(WBS().stageLine('team')) + '\uff1b\u55ae\u4eba\u6311\u6230' + esc(WBS().stageLine('solo')) + '\u3002</p>' : '')
+      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">\u4e00\u822c\u6311\u6230</b>\u3000\u6bcf\u5929\u4e00\u6b21\u30015 \u5206\u9418<br>'
+      + '<span style="color:#94a3b8;font-size:12.5px">\u9032\u5834\u7d66\u5fbd\u7ae0 1\u300130% \u7d66 2\u300160% \u7d66 3\u3001100% \u7d66 5\u3001150% \u7d66 8\u3001200% \u7d66 10\u3002' + (M ? '\u53e6\u5916\u7d66' + esc(DB.items[M.soulId(slotNow())].n) + '\uff1a\u9032\u5834 1\u300130% 2\u300160% 3\u3001100% 5\u3001150% 8\u3001200% 10\u3001300% 15\u3002' : '') + '\u9019\u9031\u5df2\u62ff ' + s.wkBadge + '\uff0f' + WK_BADGE + '\uff0c\u8eab\u4e0a\u6700\u591a ' + HOLD_BADGE + ' \u500b\u3002</span><div style="margin-top:6px">' + btn('normal', '\u9032\u5834', wn) + '</div></div>'
+      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">\u55ae\u4eba\u6311\u6230</b>\u3000\u6bcf\u5929\u53e6\u5916\u4e00\u6b21\u30015 \u5206\u9418<br>'
+      + '<span style="color:#94a3b8;font-size:12.5px">\u53ea\u6709\u4f60\u81ea\u5df1\u4e0a\u5834\uff0c\u5bf5\u7269\u548c\u53ec\u559a\u7269\u53ef\u4ee5\u5e36\u3002\u55ae\u4eba\u62ff\u5230\u7684\u85e5\u6c34\u3001\u5bf5\u7269\u6750\u6599\u5305\u662f\u7d81\u5b9a\u7248\uff08\u4e0d\u80fd\u5b58\u5009\u5eab\u3001\u4e0d\u80fd\u4ea4\u6613\uff09\u3002\u734e\u52f5\u662f\u5dd4\u5cf0\u9ede\u6578\u85e5\u6c34\uff1a30% \u7d66 1 \u74f6\u300160% \u7d66 2 \u74f6\u3001100% \u7d66 3 \u74f6\uff08\u9019\u9031\u5df2\u62ff ' + s.wkPotion + '\uff0f' + WK_POTION + '\uff09\u3002\u6253\u6eff 100% \u5f8c\u958b\u555f\u6311\u6230\uff1a\u7d2f\u8a08 250% \u518d 1 \u74f6\u3001300% \u518d 1 \u74f6\uff0c\u4e0d\u7b97\u5728\u6bcf\u9031\u4e0a\u9650\u5167\u3002' + (M ? '\u53e6\u5916\u7d66\u7d81\u5b9a\u7684' + esc(DB.items[M.soulId(slotNow())].n) + '\uff1a30% 1\u3001100% 3\u3001200% 5\u3001300% 8\u3002' : '') + '</span><div style="margin-top:6px">' + btn('solo', '\u55ae\u4eba\u9032\u5834', ws) + '</div></div>'
       + rankHtml()
       + shopHtml(s)
       + relicHtml()
@@ -956,19 +956,19 @@
     div.onclick = function (e) {
       if (e.target.closest && e.target.closest('[data-wbclaim]')) { claimRank(div); return; }
       var b2 = e.target.closest && e.target.closest('[data-wbbuy]');
-      if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '。</span>'); paint(div, true); return; }
+      if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '\u3002</span>'); paint(div, true); return; }
       var b4 = e.target.closest && e.target.closest('[data-wbsp]');
-      if (b4 && !b4.disabled) { var a4 = b4.getAttribute('data-wbsp').split(':'), w4 = special(a4[0], a4[1]); if (w4) sys('<span class="text-rose-300">' + esc(w4) + '。</span>'); paint(div, true); return; }
+      if (b4 && !b4.disabled) { var a4 = b4.getAttribute('data-wbsp').split(':'), w4 = special(a4[0], a4[1]); if (w4) sys('<span class="text-rose-300">' + esc(w4) + '\u3002</span>'); paint(div, true); return; }
       var b5 = e.target.closest && e.target.closest('[data-wbr]');
-      if (b5 && !b5.disabled && W.__afkWbRelic && W.__afkWbRelic.click) { var w5 = W.__afkWbRelic.click(b5); if (w5) sys('<span class="text-rose-300">' + esc(w5) + '。</span>'); paint(div, true); return; }
+      if (b5 && !b5.disabled && W.__afkWbRelic && W.__afkWbRelic.click) { var w5 = W.__afkWbRelic.click(b5); if (w5) sys('<span class="text-rose-300">' + esc(w5) + '\u3002</span>'); paint(div, true); return; }
       var b3 = e.target.closest && e.target.closest('[data-wbup]');
-      if (b3 && !b3.disabled && W.__afkWbRelic) { var w3 = W.__afkWbRelic.upgrade(b3.getAttribute('data-wbup')); if (w3) sys('<span class="text-rose-300">' + esc(w3) + '。</span>'); paint(div, true); return; }
+      if (b3 && !b3.disabled && W.__afkWbRelic) { var w3 = W.__afkWbRelic.upgrade(b3.getAttribute('data-wbup')); if (w3) sys('<span class="text-rose-300">' + esc(w3) + '\u3002</span>'); paint(div, true); return; }
       var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; var tv = t.getAttribute('data-wb');
       enter(tv);
     };
   };
   
-  K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
+  K.hookNpc(NPC_ID, NPC_N, '\u4e16\u754c\u738b', paint);
   
   (function () {
     var ICO = 'world/art/wb/icons/', map = { afk_wb_box_rift: 'mat_box_rift', afk_wb_box_dream: 'mat_box_dream', afk_wb_box_mad: 'mat_box_mad', afk_brace_weave_4: 'afk_brace_weave_4' };
@@ -987,5 +987,5 @@
     } catch (e) {}
   })();
   W.__afkWorldBoss = { WANDER: WANDER, COMPASS: COMPASS, _t: { settle: function (r) { return settle(r); }, wReward: function (r) { return wReward(r); } }, paint: function (d) { return paint(d); }, regArt: regArt, capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
-  try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
+  try { console.log('[AFK-worldboss] \u5df2\u555f\u7528\uff1a\u4e16\u754c\u738b\uff08\u5947\u5ca9 \u6642\u7a7a\u89c0\u6e2c\u8005 \u8afe\u6069\uff1b\u76ee\u524d\u53ea\u958b\u7d66\u6e2c\u8a66\u88dd\u7f6e\uff09'); } catch (e) {}
 })();

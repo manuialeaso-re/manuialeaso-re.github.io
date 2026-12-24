@@ -24,7 +24,7 @@ window.GiranCombat = (() => {
   }
   function usesBow(who) {
     const w=DB.items[who?.eq?.wpn?.id];
-    return !!(w?.isBow || w?.animFam==='bow' || who?.ranged || (!who?.cls && /弓箭手|弓箭兵|弓手|弓兵|神射手|弩手|弩兵|弓騎兵/.test(who?.n||'')));
+    return !!(w?.isBow || w?.animFam==='bow' || who?.ranged || (!who?.cls && /\u5f13\u7bad\u624b|\u5f13\u7bad\u5175|\u5f13\u624b|\u5f13\u5175|\u795e\u5c04\u624b|\u5f29\u624b|\u5f29\u5175|\u5f13\u9a0e\u5175/.test(who?.n||'')));
   }
   function reach(who,mode) {
     if(mode==='magic')return 7;
@@ -33,7 +33,7 @@ window.GiranCombat = (() => {
     if(who?.cls==='mage' && player?.allies?.includes(who))return 7;
     const gear=who?.eq?.wpn?.id, w=gear && DB.items[gear];
     if (usesBow(who) || who?.range>=4) return 6;
-    if (w?.animFam==='spear' || (w?.n && /長矛|長槍|騎士長槍/.test(w.n))) return 2;
+    if (w?.animFam==='spear' || (w?.n && /\u9577\u77db|\u9577\u69cd|\u9a0e\u58eb\u9577\u69cd/.test(w.n))) return 2;
     return 1;
   }
   function point(who) { return field?.point(who); }

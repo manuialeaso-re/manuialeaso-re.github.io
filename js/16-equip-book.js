@@ -5,75 +5,75 @@
 
 const EQUIP_CATEGORIES = [
     
-    { key: 'dagger',     name: '匕首',     group: '武器' },
-    { key: 'sword1',     name: '單手劍',   group: '武器' },
-    { key: 'sword2',     name: '雙手劍',   group: '武器' },
-    { key: 'katana',     name: '武士刀',   group: '武器' },
-    { key: 'blunt1',     name: '單手鈍器', group: '武器' },
-    { key: 'blunt2',     name: '雙手鈍器', group: '武器' },
-    { key: 'spear',      name: '矛',       group: '武器' },
-    { key: 'claw',       name: '鋼爪',     group: '武器' },
-    { key: 'dual',       name: '雙刀',     group: '武器' },
-    { key: 'chainsword', name: '鎖鏈劍',   group: '武器' },
-    { key: 'bow',        name: '弓',       group: '武器' },
-    { key: 'xbow',       name: '十字弓',   group: '武器' },
-    { key: 'quiver',     name: '箭筒',     group: '武器' },   
-    { key: 'wand',       name: '魔杖',     group: '武器' },
-    { key: 'qigu',       name: '奇古獸',   group: '武器' },
-    { key: 'wpn_other',  name: '其他武器', group: '武器' },
+    { key: 'dagger',     name: '\u5315\u9996',     group: '\u6b66\u5668' },
+    { key: 'sword1',     name: '\u55ae\u624b\u528d',   group: '\u6b66\u5668' },
+    { key: 'sword2',     name: '\u96d9\u624b\u528d',   group: '\u6b66\u5668' },
+    { key: 'katana',     name: '\u6b66\u58eb\u5200',   group: '\u6b66\u5668' },
+    { key: 'blunt1',     name: '\u55ae\u624b\u920d\u5668', group: '\u6b66\u5668' },
+    { key: 'blunt2',     name: '\u96d9\u624b\u920d\u5668', group: '\u6b66\u5668' },
+    { key: 'spear',      name: '\u77db',       group: '\u6b66\u5668' },
+    { key: 'claw',       name: '\u92fc\u722a',     group: '\u6b66\u5668' },
+    { key: 'dual',       name: '\u96d9\u5200',     group: '\u6b66\u5668' },
+    { key: 'chainsword', name: '\u9396\u93c8\u528d',   group: '\u6b66\u5668' },
+    { key: 'bow',        name: '\u5f13',       group: '\u6b66\u5668' },
+    { key: 'xbow',       name: '\u5341\u5b57\u5f13',   group: '\u6b66\u5668' },
+    { key: 'quiver',     name: '\u7bad\u7b52',     group: '\u6b66\u5668' },   
+    { key: 'wand',       name: '\u9b54\u6756',     group: '\u6b66\u5668' },
+    { key: 'qigu',       name: '\u5947\u53e4\u7378',   group: '\u6b66\u5668' },
+    { key: 'wpn_other',  name: '\u5176\u4ed6\u6b66\u5668', group: '\u6b66\u5668' },
     
-    { key: 'helm',     name: '頭盔',   group: '防具' },
-    { key: 'armor',    name: '盔甲',   group: '防具' },
-    { key: 'shin',     name: '脛甲',   group: '防具' },
-    { key: 'tshirt',   name: '內衣',   group: '防具' },
-    { key: 'cloak',    name: '斗篷',   group: '防具' },
-    { key: 'boots',    name: '長靴',   group: '防具' },
-    { key: 'gloves',   name: '手套',   group: '防具' },
-    { key: 'shield',   name: '盾牌',   group: '防具' },
-    { key: 'armguard', name: '臂甲',   group: '防具' },
+    { key: 'helm',     name: '\u982d\u76d4',   group: '\u9632\u5177' },
+    { key: 'armor',    name: '\u76d4\u7532',   group: '\u9632\u5177' },
+    { key: 'shin',     name: '\u811b\u7532',   group: '\u9632\u5177' },
+    { key: 'tshirt',   name: '\u5167\u8863',   group: '\u9632\u5177' },
+    { key: 'cloak',    name: '\u6597\u7bf7',   group: '\u9632\u5177' },
+    { key: 'boots',    name: '\u9577\u9774',   group: '\u9632\u5177' },
+    { key: 'gloves',   name: '\u624b\u5957',   group: '\u9632\u5177' },
+    { key: 'shield',   name: '\u76fe\u724c',   group: '\u9632\u5177' },
+    { key: 'armguard', name: '\u81c2\u7532',   group: '\u9632\u5177' },
     
-    { key: 'amulet', name: '項鍊',     group: '飾品' },
-    { key: 'ring',   name: '戒指',     group: '飾品' },
-    { key: 'belt',   name: '腰帶',     group: '飾品' },
-    { key: 'ear',    name: '耳環',     group: '飾品' },
-    { key: 'pet',    name: '寵物裝備', group: '飾品' },
-    { key: 'doll',   name: '魔法娃娃', group: '飾品' }
+    { key: 'amulet', name: '\u9805\u934a',     group: '\u98fe\u54c1' },
+    { key: 'ring',   name: '\u6212\u6307',     group: '\u98fe\u54c1' },
+    { key: 'belt',   name: '\u8170\u5e36',     group: '\u98fe\u54c1' },
+    { key: 'ear',    name: '\u8033\u74b0',     group: '\u98fe\u54c1' },
+    { key: 'pet',    name: '\u5bf5\u7269\u88dd\u5099', group: '\u98fe\u54c1' },
+    { key: 'doll',   name: '\u9b54\u6cd5\u5a03\u5a03', group: '\u98fe\u54c1' }
 ];
 
 
 const EQUIP_CAT_BONUS = {
     
     dagger:     { stat: 'mmp',    val: 5,  label: 'MP +5' },
-    sword1:     { stat: 'dr',     val: 1,  label: '傷害減免 +1' },
+    sword1:     { stat: 'dr',     val: 1,  label: '\u50b7\u5bb3\u6e1b\u514d +1' },
     sword2:     { stat: 'mhp',    val: 10, label: 'HP +10' },
     katana:     { stat: 'mhp',    val: 5,  label: 'HP +5' },
-    blunt1:     { stat: 'weight', val: 10, label: '負重 +10' },
-    blunt2:     { stat: 'weight', val: 10, label: '負重 +10' },
+    blunt1:     { stat: 'weight', val: 10, label: '\u8ca0\u91cd +10' },
+    blunt2:     { stat: 'weight', val: 10, label: '\u8ca0\u91cd +10' },
     spear:      { stat: 'mr',     val: 1,  label: 'MR +1' },
-    claw:       { stat: 'hpR',    val: 1,  label: 'HP自動恢復 +1' },
-    dual:       { stat: 'dr',     val: 1,  label: '傷害減免 +1' },
+    claw:       { stat: 'hpR',    val: 1,  label: 'HP\u81ea\u52d5\u6062\u5fa9 +1' },
+    dual:       { stat: 'dr',     val: 1,  label: '\u50b7\u5bb3\u6e1b\u514d +1' },
     chainsword: { stat: 'mhp',    val: 5,  label: 'HP +5' },
     bow:        { stat: 'er',     val: 1,  label: 'ER +1' },
     xbow:       { stat: 'mr',     val: 1,  label: 'MR +1' },
-    wand:       { stat: 'mpR',    val: 1,  label: 'MP自動恢復量 +1' },
+    wand:       { stat: 'mpR',    val: 1,  label: 'MP\u81ea\u52d5\u6062\u5fa9\u91cf +1' },
     qigu:       { stat: 'mmp',    val: 5,  label: 'MP +5' },
     
     
-    helm:     { stat: 'dr',     val: 1,  label: '傷害減免 +1' },
+    helm:     { stat: 'dr',     val: 1,  label: '\u50b7\u5bb3\u6e1b\u514d +1' },
     armor:    { stat: 'ac',     val: 1,  label: 'AC -1' },
-    shin:     { stat: 'dr',     val: 1,  label: '傷害減免 +1' },
+    shin:     { stat: 'dr',     val: 1,  label: '\u50b7\u5bb3\u6e1b\u514d +1' },
     cloak:    { stat: 'mr',     val: 1,  label: 'MR +1' },
     boots:    { stat: 'er',     val: 1,  label: 'ER +1' },
-    gloves:   { stat: 'dr',     val: 1,  label: '傷害減免 +1' },
+    gloves:   { stat: 'dr',     val: 1,  label: '\u50b7\u5bb3\u6e1b\u514d +1' },
     shield:   { stat: 'mhp',    val: 10, label: 'HP +10' },
-    armguard: { stat: 'weight', val: 10, label: '負重 +10' },
+    armguard: { stat: 'weight', val: 10, label: '\u8ca0\u91cd +10' },
     
-    amulet: { stat: 'hpR',     val: 1,  label: 'HP自然恢復量 +1' },
-    ring:   { stat: 'mpR',     val: 1,  label: 'MP自然恢復量 +1' },
-    belt:   { stat: 'weight',  val: 20, label: '負重 +20' },
-    ear:    { stat: 'mpR',     val: 1,  label: 'MP自然恢復量 +1' },
-    pet:    { stat: 'petHit',  val: 1,  label: '寵物命中率 +1' },
-    doll:   { stat: 'allattr', val: 1,  label: '全屬性 +1' }   
+    amulet: { stat: 'hpR',     val: 1,  label: 'HP\u81ea\u7136\u6062\u5fa9\u91cf +1' },
+    ring:   { stat: 'mpR',     val: 1,  label: 'MP\u81ea\u7136\u6062\u5fa9\u91cf +1' },
+    belt:   { stat: 'weight',  val: 20, label: '\u8ca0\u91cd +20' },
+    ear:    { stat: 'mpR',     val: 1,  label: 'MP\u81ea\u7136\u6062\u5fa9\u91cf +1' },
+    pet:    { stat: 'petHit',  val: 1,  label: '\u5bf5\u7269\u547d\u4e2d\u7387 +1' },
+    doll:   { stat: 'allattr', val: 1,  label: '\u5168\u5c6c\u6027 +1' }   
 };
 
 
@@ -81,23 +81,23 @@ function equipCatKey(id, d) {
     if (!d) return null;
     if (d.type === 'wpn') {
         if (d.isArrow) return (typeof isRelic === 'function' && isRelic(d)) ? 'quiver' : null;   
-        if (d.isBow) return /十字弓|弩/.test(d.n || '') ? 'xbow' : 'bow';
+        if (d.isBow) return /\u5341\u5b57\u5f13|\u5f29/.test(d.n || '') ? 'xbow' : 'bow';
         if (d.qigu) return 'qigu';
         if (d.chainsword) return 'chainsword';
         if (typeof isWandWeapon === 'function' && isWandWeapon(d)) return 'wand';
         if (typeof WAND_LIGHTARROW_IDS !== 'undefined' && isResonanceWeapon(id)) return 'wand';   
         let tags = (typeof getWeaponTags === 'function') ? getWeaponTags(id) : [];
-        if (tags.indexOf('武士刀') >= 0) return 'katana';
-        if (tags.indexOf('雙刀') >= 0) return 'dual';
-        if (tags.indexOf('鋼爪') >= 0) return 'claw';
-        if (tags.indexOf('匕首') >= 0) return 'dagger';
-        if (tags.indexOf('雙手劍') >= 0) return 'sword2';
-        if (tags.indexOf('單手劍') >= 0) return 'sword1';
-        if (tags.indexOf('雙手鈍器') >= 0) return 'blunt2';
-        if (tags.indexOf('單手鈍器') >= 0) return 'blunt1';
-        if (tags.indexOf('矛') >= 0) return 'spear';
+        if (tags.indexOf('\u6b66\u58eb\u5200') >= 0) return 'katana';
+        if (tags.indexOf('\u96d9\u5200') >= 0) return 'dual';
+        if (tags.indexOf('\u92fc\u722a') >= 0) return 'claw';
+        if (tags.indexOf('\u5315\u9996') >= 0) return 'dagger';
+        if (tags.indexOf('\u96d9\u624b\u528d') >= 0) return 'sword2';
+        if (tags.indexOf('\u55ae\u624b\u528d') >= 0) return 'sword1';
+        if (tags.indexOf('\u96d9\u624b\u920d\u5668') >= 0) return 'blunt2';
+        if (tags.indexOf('\u55ae\u624b\u920d\u5668') >= 0) return 'blunt1';
+        if (tags.indexOf('\u77db') >= 0) return 'spear';
         
-        if (/水晶球/.test(d.n || '')) return 'wand';
+        if (/\u6c34\u6676\u7403/.test(d.n || '')) return 'wand';
         if (d.eff === 'pierce') return 'spear';
         if (d.eff === 'cleave') return 'sword2';
         if (d.eff === 'crush') return d.w2h ? 'blunt2' : 'blunt1';
@@ -234,10 +234,10 @@ function renderEquipBook() {
     let _b = EQUIP_CAT_BONUS[cat.key];
     let _done = cc.total > 0 && cc.got >= cc.total;
     let _bonusHtml = _b
-        ? `<div class="text-sm font-bold ${_done ? 'text-emerald-300' : 'text-slate-500'}">🏆 全收集加成：${_b.label}<span class="ml-1 text-xs font-normal">${_done ? '（已啟用）' : '（未完成）'}</span></div>`
-        : `<div class="text-sm text-slate-600">此部位無全收集加成</div>`;
+        ? `<div class="text-sm font-bold ${_done ? 'text-emerald-300' : 'text-slate-500'}">\ud83c\udfc6 \u5168\u6536\u96c6\u52a0\u6210\uff1a${_b.label}<span class="ml-1 text-xs font-normal">${_done ? '\uff08\u5df2\u555f\u7528\uff09' : '\uff08\u672a\u5b8c\u6210\uff09'}</span></div>`
+        : `<div class="text-sm text-slate-600">\u6b64\u90e8\u4f4d\u7121\u5168\u6536\u96c6\u52a0\u6210</div>`;
     let head = `<div class="lm-book-heading flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <div class="text-xl font-bold text-sky-200">${cat.group}・${cat.name}<span class="text-sm text-slate-400 font-normal ml-2">已收集 ${cc.got} / ${cc.total}</span></div>
+        <div class="text-xl font-bold text-sky-200">${cat.group}\u30fb${cat.name}<span class="text-sm text-slate-400 font-normal ml-2">\u5df2\u6536\u96c6 ${cc.got} / ${cc.total}</span></div>
         ${_bonusHtml}
     </div>`;
     let cells = ids.map(id => {
@@ -246,13 +246,13 @@ function renderEquipBook() {
         let silh = got ? '' : ' card-silhouette';
         let nameHtml = got
             ? `<div class="text-xs font-bold ${d.legend ? 'text-amber-300' : 'text-white'} truncate" title="${d.n}">${d.n}</div>`
-            : `<div class="text-xs font-bold text-slate-500">？？？</div>`;
+            : `<div class="text-xs font-bold text-slate-500">\uff1f\uff1f\uff1f</div>`;
         return `<div class="lm-book-tile relative bg-slate-800/70 border ${got ? 'border-slate-600' : 'border-slate-700/60'} rounded-lg p-2 flex flex-col items-center gap-1 w-[112px]${got ? ' tip-host cursor-help' : ''}"${got ? ` data-tip-id="${id}"` : ''}>
-            ${got && d.legend ? '<span class="absolute top-1 right-1 text-[9px] px-1 rounded text-amber-300 bg-black/50 font-bold">傳說</span>' : ''}
+            ${got && d.legend ? '<span class="absolute top-1 right-1 text-[9px] px-1 rounded text-amber-300 bg-black/50 font-bold">\u50b3\u8aaa</span>' : ''}
             <img src="${imgUrl}" alt="${d.n}" class="w-14 h-14 object-contain${silh}" onerror="this.onerror=null;this.src='assets/ui/missing-icon.png';">
             <div class="text-center w-full">${nameHtml}</div>
-            ${d.lmDropOptional ? '<small class="text-amber-300 text-[10px]">不計入完成條件</small>' : ''}
+            ${d.lmDropOptional ? '<small class="text-amber-300 text-[10px]">\u4e0d\u8a08\u5165\u5b8c\u6210\u689d\u4ef6</small>' : ''}
         </div>`;
     }).join('');
-    host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cells || '<div class="text-slate-500 p-8">此部位暫無可收集的裝備。</div>'}</div>`;
+    host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cells || '<div class="text-slate-500 p-8">\u6b64\u90e8\u4f4d\u66ab\u7121\u53ef\u6536\u96c6\u7684\u88dd\u5099\u3002</div>'}</div>`;
 }

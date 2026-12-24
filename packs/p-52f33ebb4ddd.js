@@ -45,14 +45,14 @@
             { k: 'rem_heart', x: 50.0, y: 63.36, w: 19.67, h: 8.82 },
             { k: 'rem_flesh', x: 50.0, y: 81.99, w: 19.67, h: 8.82 },
             { k: 'rem_claw',  x: 19.4, y: 44.98, w: 19.67, h: 8.82 },    
-            { k: 'holy',     x: 19.4, y: 80.76, w: 19.67, h: 8.82, gate: '__afkHolySlotOn', lbl: '聖物' }  ,
-            { k: 'engrave',  x: 50.0, y: 72.67, w: 19.67, h: 8.82, reb: 1, lbl: '遠征徽記' },      
-            { k: 'bracelet', x: 80.1, y: 58.46, w: 19.67, h: 8.82, reb: 1, lbl: '手環' },
-            { k: 'bracelet2', x: 80.1, y: 67.77, w: 19.67, h: 8.82, reb: 1, lbl: '手環' },    
-            { k: 'mio',      x: 19.4, y: 67.77, w: 19.67, h: 8.82, gate: '__afkMioSlotOn', lbl: '密奧' },
-            { k: 'sigil',    x: 50.0, y: 33.46, w: 19.67, h: 8.82, gate: '__afkSigilSlotOn', lbl: '聖紋' },    
-            { k: 'guard', x: 19.4, y: 58.46, w: 19.67, h: 8.82, gate: '__afkGuardSlotOn', lbl: '守護者', click: '__afkGuardSlotClick' },    
-            { k: 'tagcard', x: 80.1, y: 80.76, w: 19.67, h: 8.82, gate: '__afkTagSlotOn', lbl: '卡片標籤', click: '__afkTagSlotClick' }
+            { k: 'holy',     x: 19.4, y: 80.76, w: 19.67, h: 8.82, gate: '__afkHolySlotOn', lbl: '\u8056\u7269' }  ,
+            { k: 'engrave',  x: 50.0, y: 72.67, w: 19.67, h: 8.82, reb: 1, lbl: '\u9060\u5f81\u5fbd\u8a18' },      
+            { k: 'bracelet', x: 80.1, y: 58.46, w: 19.67, h: 8.82, reb: 1, lbl: '\u624b\u74b0' },
+            { k: 'bracelet2', x: 80.1, y: 67.77, w: 19.67, h: 8.82, reb: 1, lbl: '\u624b\u74b0' },    
+            { k: 'mio',      x: 19.4, y: 67.77, w: 19.67, h: 8.82, gate: '__afkMioSlotOn', lbl: '\u5bc6\u5967' },
+            { k: 'sigil',    x: 50.0, y: 33.46, w: 19.67, h: 8.82, gate: '__afkSigilSlotOn', lbl: '\u8056\u7d0b' },    
+            { k: 'guard', x: 19.4, y: 58.46, w: 19.67, h: 8.82, gate: '__afkGuardSlotOn', lbl: '\u5b88\u8b77\u8005', click: '__afkGuardSlotClick' },    
+            { k: 'tagcard', x: 80.1, y: 80.76, w: 19.67, h: 8.82, gate: '__afkTagSlotOn', lbl: '\u5361\u7247\u6a19\u7c64', click: '__afkTagSlotClick' }
         ]
     ];
 
@@ -61,15 +61,15 @@
     function el(id) { return document.getElementById(id); }
 
     const EQUIPMENT_TEMPLATE_CLASS = {
-        royal: '王族', knight: '騎士', mage: '法師', elf: '妖精',
-        dark: '黑妖', illusion: '幻術', dragon: '龍騎', warrior: '戰士'
+        royal: '\u738b\u65cf', knight: '\u9a0e\u58eb', mage: '\u6cd5\u5e2b', elf: '\u5996\u7cbe',
+        dark: '\u9ed1\u5996', illusion: '\u5e7b\u8853', dragon: '\u9f8d\u9a0e', warrior: '\u6230\u58eb'
     };
     function equipmentTemplateUrl() {
         const cls = typeof player !== 'undefined' && player ? EQUIPMENT_TEMPLATE_CLASS[player.cls] : '';
-        if (!cls) return 'public/assets/login/EQ%20UI/' + encodeURIComponent('原圖.webp') + '?v=20260713';
+        if (!cls) return 'public/assets/login/EQ%20UI/' + encodeURIComponent('\u539f\u5716.webp') + '?v=20260713';
         const avatar = String(player.avatar || '');
-        const female = avatar.startsWith('女') || avatar === '公主';   
-        return 'public/assets/login/EQ%20UI/' + encodeURIComponent((female ? '女' : '男') + cls + '.webp') + '?v=20260713';
+        const female = avatar.startsWith('\u5973') || avatar === '\u516c\u4e3b';   
+        return 'public/assets/login/EQ%20UI/' + encodeURIComponent((female ? '\u5973' : '\u7537') + cls + '.webp') + '?v=20260713';
     }
     function syncEquipmentBackground() {
         const background = el('equipment-window-frame')?.querySelector('.equipment-window-bg');
@@ -89,9 +89,9 @@
         if (weight) {
             const weightPct = Math.max(0, Math.round(Number(d.weightPct) || 0));
             const loadTier = Math.max(0, Math.min(3, Number(d.loadTier) || 0));
-            weight.textContent = `負重 ${weightPct} %`;
+            weight.textContent = `\u8ca0\u91cd ${weightPct} %`;
             weight.dataset.loadTier = String(loadTier);
-            weight.setAttribute('aria-label', `目前負重 ${weightPct}%`);
+            weight.setAttribute('aria-label', `\u76ee\u524d\u8ca0\u91cd ${weightPct}%`);
         }
     }
 
@@ -106,7 +106,7 @@
             const slot = document.createElement('button');
             slot.type = 'button';
             slot.dataset.slot = actualKey;
-            slot.setAttribute('aria-label', data ? data.n + ((item.en || 0) > 0 ? ' +' + capEn(item.en, data) : '') : (pos.lbl || ({helm:'頭盔',ear1:'耳環',ear2:'耳環',amulet:'項鍊',gloves:'手套',cloak:'斗篷',tshirt:'內衣',wpn:'武器',shield:'盾牌',armor:'盔甲',ring1:'戒指',ring2:'戒指',ring3:'戒指',ring4:'戒指',belt:'腰帶',shin:'脛甲',boots:'長靴',doll:'魔法娃娃',arrow:'箭矢',eye:'魔眼',rem_eye:'席琳之眼',rem_soul:'席琳之魂',rem_blood:'席琳之血',rem_scale:'席琳之鱗',rem_bone:'席琳之骨',rem_fang:'席琳之牙',rem_heart:'席琳之心',rem_flesh:'席琳之肉',rem_claw:'席琳之爪'})[actualKey] || actualKey) + '：尚未裝備');
+            slot.setAttribute('aria-label', data ? data.n + ((item.en || 0) > 0 ? ' +' + capEn(item.en, data) : '') : (pos.lbl || ({helm:'\u982d\u76d4',ear1:'\u8033\u74b0',ear2:'\u8033\u74b0',amulet:'\u9805\u934a',gloves:'\u624b\u5957',cloak:'\u6597\u7bf7',tshirt:'\u5167\u8863',wpn:'\u6b66\u5668',shield:'\u76fe\u724c',armor:'\u76d4\u7532',ring1:'\u6212\u6307',ring2:'\u6212\u6307',ring3:'\u6212\u6307',ring4:'\u6212\u6307',belt:'\u8170\u5e36',shin:'\u811b\u7532',boots:'\u9577\u9774',doll:'\u9b54\u6cd5\u5a03\u5a03',arrow:'\u7bad\u77e2',eye:'\u9b54\u773c',rem_eye:'\u5e2d\u7433\u4e4b\u773c',rem_soul:'\u5e2d\u7433\u4e4b\u9b42',rem_blood:'\u5e2d\u7433\u4e4b\u8840',rem_scale:'\u5e2d\u7433\u4e4b\u9c57',rem_bone:'\u5e2d\u7433\u4e4b\u9aa8',rem_fang:'\u5e2d\u7433\u4e4b\u7259',rem_heart:'\u5e2d\u7433\u4e4b\u5fc3',rem_flesh:'\u5e2d\u7433\u4e4b\u8089',rem_claw:'\u5e2d\u7433\u4e4b\u722a'})[actualKey] || actualKey) + '\uff1a\u5c1a\u672a\u88dd\u5099');
             slot.className = 'equipment-visual-slot' + (item ? ' is-filled' : ' is-empty');
             slot.style.cssText = `left:${pos.x}%;top:${pos.y}%;width:${pos.w}%;height:${pos.h}%;`;
             if (item && data) {
@@ -156,7 +156,7 @@
                     unequipItem(actualKey);
                 };
             } else {
-                slot.title = pos.lbl ? (pos.lbl + '：尚未裝備') : '尚未裝備'; if (pos.lbl) { const _l = document.createElement('span'); _l.className = 'equipment-slot-lbl'; _l.textContent = pos.lbl; slot.appendChild(_l); }    
+                slot.title = pos.lbl ? (pos.lbl + '\uff1a\u5c1a\u672a\u88dd\u5099') : '\u5c1a\u672a\u88dd\u5099'; if (pos.lbl) { const _l = document.createElement('span'); _l.className = 'equipment-slot-lbl'; _l.textContent = pos.lbl; slot.appendChild(_l); }    
             }
             if (pos.click && typeof window[pos.click] === 'function') { slot.onclick = function () { window[pos.click](player); }; slot.ondblclick = null; slot.classList.remove('tip-host'); slot.removeAttribute('data-tip-uid'); slot.removeAttribute('data-tip-src'); slot.title = pos.lbl || ''; }    
             host.appendChild(slot);
@@ -255,12 +255,12 @@
         if (background) {
             background.onerror = function () {
                 this.onerror = null;
-                this.src = 'public/assets/login/EQ%20UI/' + encodeURIComponent('原圖.webp') + '?v=20260713';
+                this.src = 'public/assets/login/EQ%20UI/' + encodeURIComponent('\u539f\u5716.webp') + '?v=20260713';
             };
             syncEquipmentBackground();
         }
-        el('equipment-window-prev').setAttribute('aria-label', '裝備第 1 頁');
-        el('equipment-window-next').setAttribute('aria-label', '裝備第 2 頁');
+        el('equipment-window-prev').setAttribute('aria-label', '\u88dd\u5099\u7b2c 1 \u9801');
+        el('equipment-window-next').setAttribute('aria-label', '\u88dd\u5099\u7b2c 2 \u9801');
         el('equipment-window-prev').onclick = function () { page = 0; refreshEquipmentWindow(); };
         el('equipment-window-next').onclick = function () { page = 1; refreshEquipmentWindow(); };
         window.addEventListener('resize', fitEquipmentWindowToViewport);

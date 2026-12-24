@@ -10,10 +10,10 @@ window.GiranBattleFx = (() => {
     light:'#ffe8a1',dark:'#c097f1',lightning:'#a6acff',arcane:'#dfa9ee',steel:'#e8cdb7'
   };
   const names = [
-    ['lightning', /雷|電|霆/], ['fire', /焰|炎|火|熾|灼|燃燒|流星|熔/], ['water', /冰|雪|霜|水|海潮|寒/],
-    ['wind', /氣旋|風|疾走|旋刃/], ['earth', /大地|地裂|崩裂|岩|震裂|巨石|沙暴|石化/],
-    ['dark', /黑闇|黑暗|闇|暗影|黑霧|冥|幽|吸血|詛咒|毒|夜|骸/],
-    ['light', /聖|光|治癒|回復|恢復|復活|庇護|屏障|保護|結界|返生/]
+    ['lightning', /\u96f7|\u96fb|\u9706/], ['fire', /\u7130|\u708e|\u706b|\u71be|\u707c|\u71c3\u71d2|\u6d41\u661f|\u7194/], ['water', /\u51b0|\u96ea|\u971c|\u6c34|\u6d77\u6f6e|\u5bd2/],
+    ['wind', /\u6c23\u65cb|\u98a8|\u75be\u8d70|\u65cb\u5203/], ['earth', /\u5927\u5730|\u5730\u88c2|\u5d29\u88c2|\u5ca9|\u9707\u88c2|\u5de8\u77f3|\u6c99\u66b4|\u77f3\u5316/],
+    ['dark', /\u9ed1\u95c7|\u9ed1\u6697|\u95c7|\u6697\u5f71|\u9ed1\u9727|\u51a5|\u5e7d|\u5438\u8840|\u8a5b\u5492|\u6bd2|\u591c|\u9ab8/],
+    ['light', /\u8056|\u5149|\u6cbb\u7652|\u56de\u5fa9|\u6062\u5fa9|\u5fa9\u6d3b|\u5e87\u8b77|\u5c4f\u969c|\u4fdd\u8b77|\u7d50\u754c|\u8fd4\u751f/]
   ];
   const mappedElements = {fire:'fire',water:'water',ice:'water',wind:'wind',earth:'earth',
     light:'light',holy:'light',dark:'dark',shadow:'dark',lightning:'lightning',thunder:'lightning'};
@@ -155,12 +155,12 @@ window.GiranBattleFx = (() => {
       mappedElements[skill?.ele] || mappedElements[fromOps] || textual ||
       (options.kind==='heal'||options.kind==='buff'||options.kind==='guard'?'light':
         skill?.plan?.channel==='melee'||skill?.weaponDmg?'steel':'arcane');
-    const ult=!!(options.ultimate||['大絕','龍魔法'].includes(skill?.type)||skill?.ultimate||
-      /^(?:究極光裂術|流星雨|寒冰氣息|雷霆風暴)$/.test(name));
+    const ult=!!(options.ultimate||['\u5927\u7d55','\u9f8d\u9b54\u6cd5'].includes(skill?.type)||skill?.ultimate||
+      /^(?:\u7a76\u6975\u5149\u88c2\u8853|\u6d41\u661f\u96e8|\u5bd2\u51b0\u6c23\u606f|\u96f7\u9706\u98a8\u66b4)$/.test(name));
     const hash=seed(options.id||skill?.id||known?.id||name);
     return {e,ult,skill,hash,area:!!(options.area||skill?.target==='all'||
       ops.some(op=>op.all||op.target==='others'||op.target==='area')||
-      (/治癒能量風暴|全部治癒術/.test(name))),
+      (/\u6cbb\u7652\u80fd\u91cf\u98a8\u66b4|\u5168\u90e8\u6cbb\u7652\u8853/.test(name))),
       cast:ult?205:125+(hash%5)*10, impact:ult?710:380+((hash>>>9)%6)*26};
   }
 
@@ -225,7 +225,7 @@ window.GiranBattleFx = (() => {
     const targets=records.map(rec=>({who:rec.who,r:rec.rect||actorRect(rec.who)})).filter(t=>validRect(t.r));
     const source=options.source||actorRect(caster)||localCaster();
     if(!targets.length && !validRect(source) && !options.self)return false;
-    const p=profile(name,options), secondary=name==='能量感測'?mappedElements[targets[0]?.who?.e]:null;
+    const p=profile(name,options), secondary=name==='\u80fd\u91cf\u611f\u6e2c'?mappedElements[targets[0]?.who?.e]:null;
     if(secondary)p.e=secondary;
     const art=elements[p.e], scale=Math.max(.72,Math.min(1.12,bounds.width/412));
     if(targets.length>1 && options.area!==false)p.area=true;
@@ -474,7 +474,7 @@ window.GiranBattleFx = (() => {
       banner.style.top=(bounds.top+Math.min(62,bounds.height*.25))+'px';
       banner.style.maxWidth=(bounds.width-22)+'px';
       const line=document.createElement('span'),title=document.createElement('strong');
-      line.textContent=opts?.sub||(level==='world'?'世界王降臨':level==='dungeon'?'副本頭目降臨':'頭目現身');
+      line.textContent=opts?.sub||(level==='world'?'\u4e16\u754c\u738b\u964d\u81e8':level==='dungeon'?'\u526f\u672c\u982d\u76ee\u964d\u81e8':'\u982d\u76ee\u73fe\u8eab');
       title.textContent=name;
       banner.append(line,title);
       const discard=transient(banner,ms,5);

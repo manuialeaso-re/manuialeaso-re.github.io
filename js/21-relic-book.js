@@ -83,8 +83,8 @@ function renderRelicBook() {
     let totGot = 0, totAll = 0;
     for (let k in RELIC_CAT_ITEMS) { totGot += RELIC_CAT_ITEMS[k].filter(relicDexHas).length; totAll += RELIC_CAT_ITEMS[k].length; }
     let head = `<div class="lm-book-heading flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <div class="text-xl font-bold c-relic">${cat.group}・${cat.name}<span class="text-sm text-slate-400 font-normal ml-2">已收集 ${cc.got} / ${cc.total}</span></div>
-        <div class="text-sm text-slate-400">🏺 遺物總收集 <span class="c-relic font-bold">${totGot} / ${totAll}</span></div>
+        <div class="text-xl font-bold c-relic">${cat.group}\u30fb${cat.name}<span class="text-sm text-slate-400 font-normal ml-2">\u5df2\u6536\u96c6 ${cc.got} / ${cc.total}</span></div>
+        <div class="text-sm text-slate-400">\ud83c\udffa \u907a\u7269\u7e3d\u6536\u96c6 <span class="c-relic font-bold">${totGot} / ${totAll}</span></div>
     </div>`;
     let cells = ids.map(id => {
         let d = DB.items[id]; let got = relicDexHas(id);
@@ -92,12 +92,12 @@ function renderRelicBook() {
         let silh = got ? '' : ' card-silhouette';
         let nameHtml = got
             ? `<div class="text-xs font-bold c-relic truncate" title="${d.n}">${d.n}</div>`
-            : `<div class="text-xs font-bold text-slate-500">？？？</div>`;
+            : `<div class="text-xs font-bold text-slate-500">\uff1f\uff1f\uff1f</div>`;
         return `<div class="lm-book-tile relative bg-slate-800/70 border ${got ? 'border-sky-700/70' : 'border-slate-700/60'} rounded-lg p-2 flex flex-col items-center gap-1 w-[112px]${got ? ' tip-host cursor-help' : ''}"${got ? ` data-tip-id="${id}"` : ''}>
-            ${got ? '<span class="absolute top-1 right-1 text-[9px] px-1 rounded c-relic bg-black/50 font-bold">遺物</span>' : ''}
+            ${got ? '<span class="absolute top-1 right-1 text-[9px] px-1 rounded c-relic bg-black/50 font-bold">\u907a\u7269</span>' : ''}
             ${got ? '<span class="relic-glow-wrap">' : ''}<img src="${imgUrl}" alt="${d.n}" class="w-14 h-14 object-contain${got ? ' relic-glow' : ''}${silh}" onerror="this.onerror=null;this.src='assets/ui/missing-icon.png';">${got ? '</span>' : ''}
             <div class="text-center w-full">${nameHtml}</div>
         </div>`;
     }).join('');
-    host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cells || '<div class="text-slate-500 p-8">此部位暫無可收集的遺物。</div>'}</div>`;
+    host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cells || '<div class="text-slate-500 p-8">\u6b64\u90e8\u4f4d\u66ab\u7121\u53ef\u6536\u96c6\u7684\u907a\u7269\u3002</div>'}</div>`;
 }

@@ -1,8 +1,8 @@
 'use strict';
 window.GiranJournal=(()=>{
   const key='lineage_giran_journal_v1',queue=[];
-  const sinks=new Map([['combat-log','戰鬥'],['sys-log','系統'],['exp-log','經驗']]);
-  const limits={'戰鬥':400,'系統':600,'掉寶':400,'經驗':400};
+  const sinks=new Map([['combat-log','\u6230\u9b25'],['sys-log','\u7cfb\u7d71'],['exp-log','\u7d93\u9a57']]);
+  const limits={'\u6230\u9b25':400,'\u7cfb\u7d71':600,'\u6389\u5bf6':400,'\u7d93\u9a57':400};
   let flushScheduled=false,writeError='',listener=null;
   const template=document.createElement('template');
   function add(entry){queue.push(entry);if(listener)listener(entry);}
@@ -75,10 +75,10 @@ window.GiranJournal=(()=>{
   
   let lastFlush=0;const FLUSH_GAP=15000;
   function trimQueue(){
-    const cap=limits['戰鬥'];let n=0;
-    for(const e of queue)if(e.kind==='戰鬥')n++;
+    const cap=limits['\u6230\u9b25'];let n=0;
+    for(const e of queue)if(e.kind==='\u6230\u9b25')n++;
     if(n<=cap)return;
-    let drop=n-cap;const kept=queue.filter(e=>!(e.kind==='戰鬥'&&drop-->0));
+    let drop=n-cap;const kept=queue.filter(e=>!(e.kind==='\u6230\u9b25'&&drop-->0));
     queue.length=0;queue.push(...kept);
   }
   function scheduleFlush(){
@@ -87,21 +87,21 @@ window.GiranJournal=(()=>{
     flushScheduled=true;Promise.resolve().then(()=>locked(flush)).catch(()=>{}).finally(()=>{flushScheduled=false;});
   }
   function category(row){
-    if(row.kind!=='系統')return row.kind;
+    if(row.kind!=='\u7cfb\u7d71')return row.kind;
     const t=row.text||'';
-    if(/留下了\s*.+[×x]\s*\d+|結晶\s*從.+殘骸中浮現/.test(t))return '掉寶';
-    if(/^(?:你)?(?:獲得|取得|得到)了?\s*(?:[\d,.萬億]+\s*點?(?:巔峰)?經驗|(?:巔峰)?經驗值?\s*[\d,.萬億]+)/.test(t))return '經驗';
-    if(/(?:掉落了|罕見掉落！|掛機期間獲得[：:]|^你獲得了|^獲得物品|^獲得道具|^獲得[：:]|^拾取|^撿到|^.{1,48} 給你 .+ [。！]$)/.test(t))return '掉寶';
+    if(/\u7559\u4e0b\u4e86\s*.+[×x]\s*\d+|\u7d50\u6676\s*\u5f9e.+\u6b98\u9ab8\u4e2d\u6d6e\u73fe/.test(t))return '\u6389\u5bf6';
+    if(/^(?:\u4f60)?(?:\u7372\u5f97|\u53d6\u5f97|\u5f97\u5230)\u4e86?\s*(?:[\d,.\u842c\u5104]+\s*\u9ede?(?:\u5dd4\u5cf0)?\u7d93\u9a57|(?:\u5dd4\u5cf0)?\u7d93\u9a57\u503c?\s*[\d,.\u842c\u5104]+)/.test(t))return '\u7d93\u9a57';
+    if(/(?:\u6389\u843d\u4e86|\u7f55\u898b\u6389\u843d\uff01|\u639b\u6a5f\u671f\u9593\u7372\u5f97[\uff1a:]|^\u4f60\u7372\u5f97\u4e86|^\u7372\u5f97\u7269\u54c1|^\u7372\u5f97\u9053\u5177|^\u7372\u5f97[\uff1a:]|^\u62fe\u53d6|^\u64bf\u5230|^.{1,48} \u7d66\u4f60 .+ [\u3002\uff01]$)/.test(t))return '\u6389\u5bf6';
     return row.kind;
   }
   function tone(row){
     const type=category(row),t=row.text||'';
-    if(type==='掉寶')return 'loot';
-    if(type==='經驗')return 'experience';
-    if(/^[^：:「」]{1,32}[：:]\s*「/.test(t))return 'dialogue';
-    if(type==='戰鬥'){
-      if(/暴擊|爆擊|會心/.test(t))return 'critical';
-      if(/治癒|治療|恢復.*(?:HP|生命)/i.test(t))return 'healing';
+    if(type==='\u6389\u5bf6')return 'loot';
+    if(type==='\u7d93\u9a57')return 'experience';
+    if(/^[^\uff1a:\u300c\u300d]{1,32}[\uff1a:]\s*\u300c/.test(t))return 'dialogue';
+    if(type==='\u6230\u9b25'){
+      if(/\u66b4\u64ca|\u7206\u64ca|\u6703\u5fc3/.test(t))return 'critical';
+      if(/\u6cbb\u7652|\u6cbb\u7642|\u6062\u5fa9.*(?:HP|\u751f\u547d)/i.test(t))return 'healing';
       return 'combat';
     }
     return 'system';
@@ -109,12 +109,12 @@ window.GiranJournal=(()=>{
   function markup(id,html){
     const kind=sinks.get(id);
     if(!kind||typeof player==='undefined'||!player?.cls||!html.startsWith('<div'))return html;
-    add({at:Date.now(),role:player.name||player.cls,map:mapState.current,kind:kind==='系統'&&html.includes('sys-item-gain')?'掉寶':kind,html});
+    add({at:Date.now(),role:player.name||player.cls,map:mapState.current,kind:kind==='\u7cfb\u7d71'&&html.includes('sys-item-gain')?'\u6389\u5bf6':kind,html});
     scheduleFlush();return html.replace(/^<div\b/,'<div data-giran-recorded');
   }
   function read(){
     const data=JSON.parse(localStorage.getItem(key)||'[]');
-    if(!Array.isArray(data))throw Error('本機紀錄格式無法辨識，請先匯出完整備份。');
+    if(!Array.isArray(data))throw Error('\u672c\u6a5f\u7d00\u9304\u683c\u5f0f\u7121\u6cd5\u8fa8\u8b58\uff0c\u8acb\u5148\u532f\u51fa\u5b8c\u6574\u5099\u4efd\u3002');
     return data;
   }
   function retain(rows){
@@ -124,12 +124,12 @@ window.GiranJournal=(()=>{
   }
   function parseFile(text){
     const rows=JSON.parse(text);
-    if(!Array.isArray(rows))throw Error('請選擇「下載戰鬥與系統紀錄」匯出的 JSON 檔案。');
+    if(!Array.isArray(rows))throw Error('\u8acb\u9078\u64c7\u300c\u4e0b\u8f09\u6230\u9b25\u8207\u7cfb\u7d71\u7d00\u9304\u300d\u532f\u51fa\u7684 JSON \u6a94\u6848\u3002');
     for(const [i,r] of rows.entries()){
       const dated=Number.isSafeInteger(r?.at)&&r.at>=0&&r.at<=8640000000000000;
       if(!r||!Object.hasOwn(limits,r.kind)||!dated&&!(r.at===null&&r.undated===true)||
          typeof r.role!=='string'||typeof r.map!=='string'||typeof r.text!=='string'||!r.text.trim())
-        throw Error('第 '+(i+1)+' 筆紀錄的時間、角色、地圖、種類或內容有誤。');
+        throw Error('\u7b2c '+(i+1)+' \u7b46\u7d00\u9304\u7684\u6642\u9593\u3001\u89d2\u8272\u3001\u5730\u5716\u3001\u7a2e\u985e\u6216\u5167\u5bb9\u6709\u8aa4\u3002');
     }
     return rows.map(({at,role,map,kind,text,classes,marks})=>{
       const row={at,role,map,kind,text,...(at===null?{undated:true}:{})};
@@ -173,7 +173,7 @@ window.GiranJournal=(()=>{
       const kind=sinks.get(event.target.id);if(!kind)continue;
       for(const row of event.addedNodes){
         if(row.nodeType!==1||row.hasAttribute('data-giran-recorded'))continue;
-        const entry={at:Date.now(),role:player.name||player.cls,map:mapState.current,kind:row.querySelector('.sys-item-gain')&&kind==='系統'?'掉寶':kind};
+        const entry={at:Date.now(),role:player.name||player.cls,map:mapState.current,kind:row.querySelector('.sys-item-gain')&&kind==='\u7cfb\u7d71'?'\u6389\u5bf6':kind};
         capture(entry,row);if(entry.text)add(entry);
       }
     }
@@ -192,7 +192,7 @@ window.GiranJournal=(()=>{
       raw=JSON.stringify(retain(list));localStorage.setItem(key,raw);queue.length=0;writeError='';
     }catch(error){
       writeError=error.message;
-      if(queue.length>limits['戰鬥']+limits['系統']){const recent=retain(queue);queue.length=0;queue.push(...recent);}
+      if(queue.length>limits['\u6230\u9b25']+limits['\u7cfb\u7d71']){const recent=retain(queue);queue.length=0;queue.push(...recent);}
     }
     return raw;
   }

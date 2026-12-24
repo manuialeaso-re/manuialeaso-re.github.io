@@ -8,10 +8,10 @@
   if (typeof DB === 'undefined' || !DB.items) return;
   var ID = 'relic_cj_charm', MAP = 'growth_mushroom', RATE = 0.0001;
   if (!DB.items[ID]) DB.items[ID] = {
-    n: 'CJ的幸運符', type: 'acc', slot: 'ear', relic: true, noEnhance: true, ac: 0,
+    n: 'CJ\u7684\u5e78\u904b\u7b26', type: 'acc', slot: 'ear', relic: true, noEnhance: true, ac: 0,
     relicDropX2: true, relicNoStack: true, req: 'all', p: 10000, gachaWeight: 0,
     img: 'assets/icons/gpt/cj_charm.webp',
-    d: '【遺物】蘑菇秘境深處撿到的幸運符，背面歪歪扭扭刻著「CJ」。遺物掉落判定 ×4。效果只算一個：戴兩個不會加倍，也不跟幸運暴走兔腳疊加（取比較高的）。'
+    d: '\u3010\u907a\u7269\u3011\u8611\u83c7\u79d8\u5883\u6df1\u8655\u64bf\u5230\u7684\u5e78\u904b\u7b26\uff0c\u80cc\u9762\u6b6a\u6b6a\u626d\u626d\u523b\u8457\u300cCJ\u300d\u3002\u907a\u7269\u6389\u843d\u5224\u5b9a ×4\u3002\u6548\u679c\u53ea\u7b97\u4e00\u500b\uff1a\u6234\u5169\u500b\u4e0d\u6703\u52a0\u500d\uff0c\u4e5f\u4e0d\u8ddf\u5e78\u904b\u66b4\u8d70\u5154\u8173\u758a\u52a0\uff08\u53d6\u6bd4\u8f03\u9ad8\u7684\uff09\u3002'
   };
   
   var wrap = function () {
@@ -27,7 +27,7 @@
   
   if (typeof W.relicPurposeLabels === 'function') {
     var oRL = W.relicPurposeLabels;
-    W.relicPurposeLabels = function (d) { var r = oRL.apply(this, arguments); try { if (d && d.relicNoStack && Array.isArray(r)) r = r.map(function (x) { return /^遺物尋寶/.test(x) ? '遺物尋寶（遺物掉落判定次數×4；戴兩個不會加倍，不跟幸運暴走兔腳疊加）' : x; }); } catch (e) {} return r; };
+    W.relicPurposeLabels = function (d) { var r = oRL.apply(this, arguments); try { if (d && d.relicNoStack && Array.isArray(r)) r = r.map(function (x) { return /^\u907a\u7269\u5c0b\u5bf6/.test(x) ? '\u907a\u7269\u5c0b\u5bf6\uff08\u907a\u7269\u6389\u843d\u5224\u5b9a\u6b21\u6578×4\uff1b\u6234\u5169\u500b\u4e0d\u6703\u52a0\u500d\uff0c\u4e0d\u8ddf\u5e78\u904b\u66b4\u8d70\u5154\u8173\u758a\u52a0\uff09' : x; }); } catch (e) {} return r; };
     try { (0, eval)('relicPurposeLabels = window.relicPurposeLabels'); } catch (e) {}
   }
   
@@ -42,7 +42,7 @@
     var f = function (id) { if (inKill > 0 && id !== ID && onMap()) return null; return o.apply(this, arguments); };
     f.__afkCj = true; W.gainItem = f; try { (0, eval)('gainItem = window.gainItem'); } catch (e) {}
     var oL = W.logSys;
-    if (typeof oL === 'function' && !oL.__afkCj) { var g = function (h) { if (inKill > 0 && onMap() && /留下了|掉了/.test(String(h)) && String(h).indexOf(DB.items[ID].n) < 0) return; return oL.apply(this, arguments); }; g.__afkCj = true; W.logSys = g; try { (0, eval)('logSys = window.logSys'); } catch (e) {} }
+    if (typeof oL === 'function' && !oL.__afkCj) { var g = function (h) { if (inKill > 0 && onMap() && /\u7559\u4e0b\u4e86|\u6389\u4e86/.test(String(h)) && String(h).indexOf(DB.items[ID].n) < 0) return; return oL.apply(this, arguments); }; g.__afkCj = true; W.logSys = g; try { (0, eval)('logSys = window.logSys'); } catch (e) {} }
   };
   W.addEventListener('load', function () { setTimeout(function () { wrapKill(); wrapGain(); }, 80); });
   
@@ -78,7 +78,7 @@
     try { Object.keys((p.afkCurLog && p.afkCurLog.h) || {}).forEach(function (k) { var t = Number(k) * 3600000; if (t >= W0 - 3600000 && t <= W1) on++; }); } catch (e) {}
     try {
       JSON.parse(localStorage.getItem('afk_hist_' + currentSlot) || '[]').forEach(function (h) {
-        if (!h || h.checkpoint || h.map !== '時光屋' || h.source === 'background') return;
+        if (!h || h.checkpoint || h.map !== '\u6642\u5149\u5c4b' || h.source === 'background') return;
         var a = Math.max(W0, Number(h.closeTs) || 0), b = Math.min(W1, Number(h.loginTs) || 0);
         if (b > a) off += Math.min(b - a, Number(h.settledMs) || 0) / 3600000;
       });
@@ -117,7 +117,7 @@
     try { localStorage.removeItem(KEY + currentSlot); } catch (e) {}
     if (n > 0) {
       try { gainItem(PROOF, n, true, true); } catch (e) {}
-      try { logSys('<span class="text-cyan-300 font-bold">補發次元獵殺證明 ' + n.toLocaleString() + ' 張。</span><span class="text-slate-300">11-30 到 12-02 中午時光屋沒有正常掉落，依你這段期間的掛機時數（' + (h.on + h.off) + ' 小時）與目前的擊殺速度補上。</span>'); } catch (e) {}
+      try { logSys('<span class="text-cyan-300 font-bold">\u88dc\u767c\u6b21\u5143\u7375\u6bba\u8b49\u660e ' + n.toLocaleString() + ' \u5f35\u3002</span><span class="text-slate-300">11-30 \u5230 12-02 \u4e2d\u5348\u6642\u5149\u5c4b\u6c92\u6709\u6b63\u5e38\u6389\u843d\uff0c\u4f9d\u4f60\u9019\u6bb5\u671f\u9593\u7684\u639b\u6a5f\u6642\u6578\uff08' + (h.on + h.off) + ' \u5c0f\u6642\uff09\u8207\u76ee\u524d\u7684\u64ca\u6bba\u901f\u5ea6\u88dc\u4e0a\u3002</span>'); } catch (e) {}
     }
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
   }

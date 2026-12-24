@@ -138,7 +138,7 @@
   var consoleBlock = function (k) {
     try { if (!BLOCK_KEYS.test(k) || typeof W.__afkAcGate !== 'function' || !W.__afkAcGate()) return false; } catch (e) { return false; }
     try { if (W.__afkAcNoteTamper) W.__afkAcNoteTamper('lsWrite', k); } catch (e) {}
-    try { console.warn('炸雞勇者'); } catch (e) {}
+    try { console.warn('\u70b8\u96de\u52c7\u8005'); } catch (e) {}
     return true;
   };
 
@@ -186,15 +186,15 @@
       if (s.slice(0, 4) === 'LZ1:') {
         if (typeof LZString === 'undefined') return { ok: false, why: 'nolz', soft: true };
         s = (key && typeof _lzGet === 'function' && oGet.call(LS, key) === raw) ? _lzGet(key) : LZString.decompressFromUTF16(s.slice(4));   
-        if (s == null || s === '') return { ok: false, why: '解壓失敗' };
+        if (s == null || s === '') return { ok: false, why: '\u89e3\u58d3\u5931\u6557' };
       }
       if (typeof _saveUnwrap !== 'function') return { ok: false, why: 'nocodec', soft: true };
       var u = _saveUnwrap(s);
-      if (u.signed && !u.ok) return { ok: false, why: '簽章不符' };
+      if (u.signed && !u.ok) return { ok: false, why: '\u7c3d\u7ae0\u4e0d\u7b26' };
       var d = JSON.parse(u.payload);
-      if (!d || !d.p || !d.p.cls) return { ok: false, why: '內容不完整' };
+      if (!d || !d.p || !d.p.cls) return { ok: false, why: '\u5167\u5bb9\u4e0d\u5b8c\u6574' };
       return { ok: true, p: d.p };
-    } catch (e) { return { ok: false, why: '內容損壞' }; }
+    } catch (e) { return { ok: false, why: '\u5167\u5bb9\u640d\u58de' }; }
   }
   function fp(p) { try { return typeof _roleFingerprint === 'function' ? _roleFingerprint(p) : String(p.enSeed || '') + '|' + (p._roleEpoch || ''); } catch (e) { return ''; } }
 
@@ -383,24 +383,24 @@
             var pick = null, blocked = false;
             for (var i = 0; i < cands.length; i++) { var p = decode(cands[i].raw).p; if (ledgerOk(p)) { pick = cands[i]; break; } blocked = true; }
             if (!pick) {
-              toast('⚠ 存檔 ' + b.slot + ' 讀不出來（' + b.why + '）' + (blocked ? '，自動備份之後有存過倉庫，不能用自動備份還原。' : '，也沒有可用的自動備份。') + '請用先前「匯出進度」的檔案匯入還原。');
+              toast('\u26a0 \u5b58\u6a94 ' + b.slot + ' \u8b80\u4e0d\u51fa\u4f86\uff08' + b.why + '\uff09' + (blocked ? '\uff0c\u81ea\u52d5\u5099\u4efd\u4e4b\u5f8c\u6709\u5b58\u904e\u5009\u5eab\uff0c\u4e0d\u80fd\u7528\u81ea\u52d5\u5099\u4efd\u9084\u539f\u3002' : '\uff0c\u4e5f\u6c92\u6709\u53ef\u7528\u7684\u81ea\u52d5\u5099\u4efd\u3002') + '\u8acb\u7528\u5148\u524d\u300c\u532f\u51fa\u9032\u5ea6\u300d\u7684\u6a94\u6848\u532f\u5165\u9084\u539f\u3002');
               return;
             }
             var when = new Date(pick.ts), hh = ('0' + when.getHours()).slice(-2), mm = ('0' + when.getMinutes()).slice(-2);
-            var msg = '存檔 ' + b.slot + ' 讀不出來（' + b.why + '）。\n\n找到這個角色的自動備份：\n' + (pick.name || '未命名') + '　Lv.' + pick.lv + '（' + (when.getMonth() + 1) + '/' + when.getDate() + ' ' + hh + ':' + mm + ' 存的）\n\n要用這份自動備份還原嗎？\n（讀不出來的原檔會另外收著，不會刪掉）';
+            var msg = '\u5b58\u6a94 ' + b.slot + ' \u8b80\u4e0d\u51fa\u4f86\uff08' + b.why + '\uff09\u3002\n\n\u627e\u5230\u9019\u500b\u89d2\u8272\u7684\u81ea\u52d5\u5099\u4efd\uff1a\n' + (pick.name || '\u672a\u547d\u540d') + '\u3000Lv.' + pick.lv + '\uff08' + (when.getMonth() + 1) + '/' + when.getDate() + ' ' + hh + ':' + mm + ' \u5b58\u7684\uff09\n\n\u8981\u7528\u9019\u4efd\u81ea\u52d5\u5099\u4efd\u9084\u539f\u55ce\uff1f\n\uff08\u8b80\u4e0d\u51fa\u4f86\u7684\u539f\u6a94\u6703\u53e6\u5916\u6536\u8457\uff0c\u4e0d\u6703\u522a\u6389\uff09';
             var yes = false; try { yes = W.confirm(msg); } catch (e) {}
             if (!yes) return;
-            if (oGet.call(LS, 'lineage_idle_save_' + b.slot) !== b.raw) { toast('存檔 ' + b.slot + ' 在這段期間被改過，沒有還原。'); return; }
+            if (oGet.call(LS, 'lineage_idle_save_' + b.slot) !== b.raw) { toast('\u5b58\u6a94 ' + b.slot + ' \u5728\u9019\u6bb5\u671f\u9593\u88ab\u6539\u904e\uff0c\u6c92\u6709\u9084\u539f\u3002'); return; }
             try {
               var put = pick.raw;
               if (put.slice(0, 4) !== 'LZ1:' && typeof LZString !== 'undefined') { try { put = 'LZ1:' + LZString.compressToUTF16(put); } catch (e) { put = pick.raw; } }
-              if (typeof _lzSetStoredRaw === 'function') { if (_lzSetStoredRaw('lineage_idle_save_' + b.slot, put) === false) throw Error('儲存空間不足'); }
+              if (typeof _lzSetStoredRaw === 'function') { if (_lzSetStoredRaw('lineage_idle_save_' + b.slot, put) === false) throw Error('\u5132\u5b58\u7a7a\u9593\u4e0d\u8db3'); }
               else LS.setItem('lineage_idle_save_' + b.slot, put);
               try { if (W.__afkReloadLedger) W.__afkReloadLedger.bump(decode(pick.raw).p); } catch (e) {}
-              stat.restored.push('lineage_idle_save_' + b.slot + '(備份)');
-              try { sessionStorage.setItem(TOAST_KEY, '✅ 存檔 ' + b.slot + ' 已用 ' + hh + ':' + mm + ' 的自動備份還原。'); } catch (e) {}
+              stat.restored.push('lineage_idle_save_' + b.slot + '(\u5099\u4efd)');
+              try { sessionStorage.setItem(TOAST_KEY, '\u2705 \u5b58\u6a94 ' + b.slot + ' \u5df2\u7528 ' + hh + ':' + mm + ' \u7684\u81ea\u52d5\u5099\u4efd\u9084\u539f\u3002'); } catch (e) {}
               needReload = true;
-            } catch (e) { note(e); toast('⚠ 還原失敗：' + (e && e.message || e)); }
+            } catch (e) { note(e); toast('\u26a0 \u9084\u539f\u5931\u6557\uff1a' + (e && e.message || e)); }
           });
         });
       });
@@ -423,10 +423,10 @@
   
   var p1 = reconcile().then(function (fixed) {
     if (fixed.length && tampered.length) {
-      if (reloadOnce('⚠ 偵測到存檔資料在遊戲外被直接修改過，已改回遊戲最後存下的內容。')) return 'reload';
+      if (reloadOnce('\u26a0 \u5075\u6e2c\u5230\u5b58\u6a94\u8cc7\u6599\u5728\u904a\u6232\u5916\u88ab\u76f4\u63a5\u4fee\u6539\u904e\uff0c\u5df2\u6539\u56de\u904a\u6232\u6700\u5f8c\u5b58\u4e0b\u7684\u5167\u5bb9\u3002')) return 'reload';
     } else if (fixed.length) {
       var n = fixed.filter(function (k) { return SLOT.test(k); }).length;
-      if (reloadOnce('✅ 偵測到瀏覽器上次沒有正常存完（當掉、被系統關掉或斷電），已從備份補回最新進度' + (n ? '（' + n + ' 個角色存檔）' : '') + '。')) return 'reload';
+      if (reloadOnce('\u2705 \u5075\u6e2c\u5230\u700f\u89bd\u5668\u4e0a\u6b21\u6c92\u6709\u6b63\u5e38\u5b58\u5b8c\uff08\u7576\u6389\u3001\u88ab\u7cfb\u7d71\u95dc\u6389\u6216\u65b7\u96fb\uff09\uff0c\u5df2\u5f9e\u5099\u4efd\u88dc\u56de\u6700\u65b0\u9032\u5ea6' + (n ? '\uff08' + n + ' \u500b\u89d2\u8272\u5b58\u6a94\uff09' : '') + '\u3002')) return 'reload';
     }
   }).catch(function (e) { note(e); });
   p1.then(function (r) {
@@ -436,8 +436,8 @@
     var go = function () {
       setTimeout(function () {
         scanBroken().then(function () {
-          if (needReload && !(typeof player !== 'undefined' && player && player.cls)) reloadOnce('✅ 存檔已用自動備份還原。');
-          else if (needReload) toast('✅ 存檔已用自動備份還原，請重新整理頁面再進遊戲。');
+          if (needReload && !(typeof player !== 'undefined' && player && player.cls)) reloadOnce('\u2705 \u5b58\u6a94\u5df2\u7528\u81ea\u52d5\u5099\u4efd\u9084\u539f\u3002');
+          else if (needReload) toast('\u2705 \u5b58\u6a94\u5df2\u7528\u81ea\u52d5\u5099\u4efd\u9084\u539f\uff0c\u8acb\u91cd\u65b0\u6574\u7406\u9801\u9762\u518d\u9032\u904a\u6232\u3002');
         }).then(done, function (e) { note(e); done(); });
       }, 600);
     };
@@ -469,7 +469,7 @@
         Object.keys(pendEdit).forEach(function (k) { var r = pendEdit[k]; if ((Number(a[k]) || 0) !== (Number(b[k]) || 0) || (b['#' + k] && b['#' + k] === vfp(r.newV))) r.ok = true; });
         return;
       }
-      if (e.key == null) { reconcile().then(function (f) { if (f && f.length) reloadOnce('⚠ 偵測到存檔資料在遊戲外被清除，已從備份補回。'); }).catch(note); return; }
+      if (e.key == null) { reconcile().then(function (f) { if (f && f.length) reloadOnce('\u26a0 \u5075\u6e2c\u5230\u5b58\u6a94\u8cc7\u6599\u5728\u904a\u6232\u5916\u88ab\u6e05\u9664\uff0c\u5df2\u5f9e\u5099\u4efd\u88dc\u56de\u3002'); }).catch(note); return; }
       if (!WATCH.test(e.key)) return;
       var k = e.key, rec = { oldV: e.oldValue, newV: e.newValue, ok: false };
       if (pendEdit[k]) rec.oldV = pendEdit[k].oldV;   
@@ -486,7 +486,7 @@
           try { bump(k, rec.oldV); } catch (x) {}               
           try { var L = JSON.parse(oGet.call(LS, TAMPER_LOG) || '[]'); if (!Array.isArray(L)) L = []; L.unshift({ t: Date.now(), keys: [k], live: 1 }); oSet.call(LS, TAMPER_LOG, JSON.stringify(L.slice(0, 20))); } catch (x) {}
           (stat.tampered = stat.tampered || []).push(k);
-          toast('⚠ 偵測到存檔資料在遊戲外被直接修改（' + k + '），已改回原本的內容。');
+          toast('\u26a0 \u5075\u6e2c\u5230\u5b58\u6a94\u8cc7\u6599\u5728\u904a\u6232\u5916\u88ab\u76f4\u63a5\u4fee\u6539\uff08' + k + '\uff09\uff0c\u5df2\u6539\u56de\u539f\u672c\u7684\u5167\u5bb9\u3002');
         } catch (x) { note(x); }
       }, 400);
     } catch (x) { note(x); }
@@ -501,7 +501,7 @@
   function oldTabHint() {
     var now = Date.now(); if (now - hintAt < HINT_GAP) return; hintAt = now;
     stat.oldTab = (stat.oldTab || 0) + 1;
-    toast('🔄 偵測到你還開著別的遊戲分頁或視窗，而且那邊還是<b>舊版</b>。請把其他遊戲分頁<b>重新整理</b>一次（或關掉），兩邊的存檔才不會互相打架。<br><small>（點一下關閉）</small>');
+    toast('\ud83d\udd04 \u5075\u6e2c\u5230\u4f60\u9084\u958b\u8457\u5225\u7684\u904a\u6232\u5206\u9801\u6216\u8996\u7a97\uff0c\u800c\u4e14\u90a3\u908a\u9084\u662f<b>\u820a\u7248</b>\u3002\u8acb\u628a\u5176\u4ed6\u904a\u6232\u5206\u9801<b>\u91cd\u65b0\u6574\u7406</b>\u4e00\u6b21\uff08\u6216\u95dc\u6389\uff09\uff0c\u5169\u908a\u7684\u5b58\u6a94\u624d\u4e0d\u6703\u4e92\u76f8\u6253\u67b6\u3002<br><small>\uff08\u9ede\u4e00\u4e0b\u95dc\u9589\uff09</small>');
   }
   function readTabs() { try { var o = JSON.parse(oGet.call(LS, TABV) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
   function beat() {

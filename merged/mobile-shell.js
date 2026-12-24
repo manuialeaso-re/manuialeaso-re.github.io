@@ -8,11 +8,11 @@
   const nativeSwitch = window.switchTab;
   const oldMobile = window.__afkm || {};
   const groups = {
-    adventure: {title:'冒險', icon:'swords', tabs:[]},
-    character: {title:'角色', icon:'person', tabs:[['stats','能力'],['equip','裝備'],['skill','技能'],['team','隊伍']]},
-    bag: {title:'背包', icon:'bag', tabs:[['items','道具'],['weapons','武器'],['armors','防具']]},
-    logs: {title:'日誌', icon:'log', tabs:[['combat','戰鬥'],['sys','系統'],['exp','經驗'],['world','世界']]},
-    more: {title:'更多', icon:'grid', tabs:[]}
+    adventure: {title:'\u5192\u96aa', icon:'swords', tabs:[]},
+    character: {title:'\u89d2\u8272', icon:'person', tabs:[['stats','\u80fd\u529b'],['equip','\u88dd\u5099'],['skill','\u6280\u80fd'],['team','\u968a\u4f0d']]},
+    bag: {title:'\u80cc\u5305', icon:'bag', tabs:[['items','\u9053\u5177'],['weapons','\u6b66\u5668'],['armors','\u9632\u5177']]},
+    logs: {title:'\u65e5\u8a8c', icon:'log', tabs:[['combat','\u6230\u9b25'],['sys','\u7cfb\u7d71'],['exp','\u7d93\u9a57'],['world','\u4e16\u754c']]},
+    more: {title:'\u66f4\u591a', icon:'grid', tabs:[]}
   };
   const paths = {
     compass:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm4 5-2 6-6 2 2-6 6-2Z',
@@ -32,24 +32,24 @@
   const stats = {navigation:0, reconciliations:0, discoveries:0, layouts:0};
   const header = document.createElement('header');
   header.id = 'lm-header';
-  header.innerHTML = '<div class="lm-hud"><button type="button" id="lm-player" aria-label="查看角色能力"><span class="lm-avatar"><img id="lm-portrait" alt="">'+icon('person')+'</span></button>'+
-    '<div class="lm-hud-data"><div class="lm-identity"><button type="button" id="lm-rename" aria-label="修改角色名稱"><strong id="lm-player-name">冒險者</strong><span>改名</span></button><small id="lm-player-level">Lv —</small></div>'+
-    '<div class="lm-status-summary"><button type="button" id="lm-castle" aria-label="城堡與統一狀態">城堡 —</button><span id="lm-classic" hidden>經典</span></div><div class="lm-defenses" role="group" aria-label="防禦與魔法防禦"><span aria-label="防禦 AC">AC <b id="lm-ac">—</b></span><span aria-label="魔法防禦 MR">魔防 <b id="lm-mr">—</b></span><span aria-label="正義值">正義 <b id="lm-law">—</b></span></div></div>'+
-    '<a id="lm-recovery" href="recovery.html" aria-label="存檔與修復">'+icon('shield')+'<span>存檔</span></a></div>'+
-    '<div class="lm-vitals-row"><div class="lm-vitals"><div class="lm-vital lm-hp" role="group" aria-label="生命 HP"><i id="lm-hp-fill"></i><span><b id="lm-hp-text">—</b></span></div><div class="lm-vital lm-mp" role="group" aria-label="魔力 MP"><i id="lm-mp-fill"></i><span><b id="lm-mp-text">—</b></span></div></div></div>'+
-    '<div class="lm-worldbar"><div class="lm-world-events"><span>世界事件</span><span id="lm-event-text">目前沒有事件</span></div></div>'+
-    '<div class="lm-currencies" aria-label="持有貨幣"><div class="lm-currency"><span><img src="assets/icons/items/金幣.png" alt="">金幣</span><strong id="lm-gold">—</strong></div><div class="lm-currency lm-diamond"><span><img src="assets/icons/items/龍之鑽石.png" alt="">龍鑽</span><strong id="lm-diamonds">—</strong></div><div class="lm-currency lm-blood"><span><img src="assets/icons/items/龍之鑽石.png" alt="">血龍鑽</span><strong id="lm-blood-diamonds">—</strong></div></div>'+
-    '<div class="lm-experience"><span>EXP</span><div><i id="lm-exp-fill"></i></div><b id="lm-exp-text">—</b></div>';
+  header.innerHTML = '<div class="lm-hud"><button type="button" id="lm-player" aria-label="\u67e5\u770b\u89d2\u8272\u80fd\u529b"><span class="lm-avatar"><img id="lm-portrait" alt="">'+icon('person')+'</span></button>'+
+    '<div class="lm-hud-data"><div class="lm-identity"><button type="button" id="lm-rename" aria-label="\u4fee\u6539\u89d2\u8272\u540d\u7a31"><strong id="lm-player-name">\u5192\u96aa\u8005</strong><span>\u6539\u540d</span></button><small id="lm-player-level">Lv \u2014</small></div>'+
+    '<div class="lm-status-summary"><button type="button" id="lm-castle" aria-label="\u57ce\u5821\u8207\u7d71\u4e00\u72c0\u614b">\u57ce\u5821 \u2014</button><span id="lm-classic" hidden>\u7d93\u5178</span></div><div class="lm-defenses" role="group" aria-label="\u9632\u79a6\u8207\u9b54\u6cd5\u9632\u79a6"><span aria-label="\u9632\u79a6 AC">AC <b id="lm-ac">\u2014</b></span><span aria-label="\u9b54\u6cd5\u9632\u79a6 MR">\u9b54\u9632 <b id="lm-mr">\u2014</b></span><span aria-label="\u6b63\u7fa9\u503c">\u6b63\u7fa9 <b id="lm-law">\u2014</b></span></div></div>'+
+    '<a id="lm-recovery" href="recovery.html" aria-label="\u5b58\u6a94\u8207\u4fee\u5fa9">'+icon('shield')+'<span>\u5b58\u6a94</span></a></div>'+
+    '<div class="lm-vitals-row"><div class="lm-vitals"><div class="lm-vital lm-hp" role="group" aria-label="\u751f\u547d HP"><i id="lm-hp-fill"></i><span><b id="lm-hp-text">\u2014</b></span></div><div class="lm-vital lm-mp" role="group" aria-label="\u9b54\u529b MP"><i id="lm-mp-fill"></i><span><b id="lm-mp-text">\u2014</b></span></div></div></div>'+
+    '<div class="lm-worldbar"><div class="lm-world-events"><span>\u4e16\u754c\u4e8b\u4ef6</span><span id="lm-event-text">\u76ee\u524d\u6c92\u6709\u4e8b\u4ef6</span></div></div>'+
+    '<div class="lm-currencies" aria-label="\u6301\u6709\u8ca8\u5e63"><div class="lm-currency"><span><img src="assets/icons/items/\u91d1\u5e63.png" alt="">\u91d1\u5e63</span><strong id="lm-gold">\u2014</strong></div><div class="lm-currency lm-diamond"><span><img src="assets/icons/items/\u9f8d\u4e4b\u947d\u77f3.png" alt="">\u9f8d\u947d</span><strong id="lm-diamonds">\u2014</strong></div><div class="lm-currency lm-blood"><span><img src="assets/icons/items/\u9f8d\u4e4b\u947d\u77f3.png" alt="">\u8840\u9f8d\u947d</span><strong id="lm-blood-diamonds">\u2014</strong></div></div>'+
+    '<div class="lm-experience"><span>EXP</span><div><i id="lm-exp-fill"></i></div><b id="lm-exp-text">\u2014</b></div>';
   const equipmentFrame=$('equipment-window-frame');
-  if(equipmentFrame){const back=document.createElement('button');back.id='lm-equipment-back';back.type='button';back.setAttribute('aria-label','返回角色能力');back.addEventListener('click',()=>go('character','stats'));equipmentFrame.appendChild(back);}
+  if(equipmentFrame){const back=document.createElement('button');back.id='lm-equipment-back';back.type='button';back.setAttribute('aria-label','\u8fd4\u56de\u89d2\u8272\u80fd\u529b');back.addEventListener('click',()=>go('character','stats'));equipmentFrame.appendChild(back);}
   const subnav = document.createElement('nav');
-  subnav.id = 'lm-subnav'; subnav.setAttribute('aria-label','功能分類');
+  subnav.id = 'lm-subnav'; subnav.setAttribute('aria-label','\u529f\u80fd\u5206\u985e');
   const nav = document.createElement('nav');
-  nav.id = 'lm-nav'; nav.setAttribute('aria-label','遊戲主選單');
+  nav.id = 'lm-nav'; nav.setAttribute('aria-label','\u904a\u6232\u4e3b\u9078\u55ae');
   const navArt = {
-    character:'assets/logo/王族icon.webp', bag:'assets/icons/items/上鎖的歐西里斯初級寶箱.png',
-    adventure:'assets/icons/weapons/長劍.png', logs:'assets/icons/items/古代的卷軸.png',
-    more:'assets/icons/items/甘地妖魔魔法書.png'
+    character:'assets/logo/\u738b\u65cficon.webp', bag:'assets/icons/items/\u4e0a\u9396\u7684\u6b50\u897f\u91cc\u65af\u521d\u7d1a\u5bf6\u7bb1.png',
+    adventure:'assets/icons/weapons/\u9577\u528d.png', logs:'assets/icons/items/\u53e4\u4ee3\u7684\u5377\u8ef8.png',
+    more:'assets/icons/items/\u7518\u5730\u5996\u9b54\u9b54\u6cd5\u66f8.png'
   };
   ['character','bag','adventure','logs','more'].forEach(id => {
     const group=groups[id];
@@ -60,54 +60,54 @@
     nav.appendChild(b);
   });
   const more = document.createElement('section');
-  more.id = 'lm-more'; more.setAttribute('aria-label','更多功能');
-  more.innerHTML = '<label class="lm-menu-search">'+icon('grid')+'<input id="lm-menu-search" type="search" placeholder="搜尋功能、收藏、小說…" aria-label="搜尋功能"></label>'+
-    '<section class="lm-menu-group" data-menu-group="common"><h3>常用</h3><div class="lm-menu-items lm-menu-grid"></div></section>'+
-    '<section class="lm-menu-group" data-menu-group="other"><h3>其他功能</h3><div class="lm-menu-items lm-menu-grid"></div></section>'+
-    '<p id="lm-menu-empty" hidden>沒有符合的功能，試試其他關鍵字。</p>';
+  more.id = 'lm-more'; more.setAttribute('aria-label','\u66f4\u591a\u529f\u80fd');
+  more.innerHTML = '<label class="lm-menu-search">'+icon('grid')+'<input id="lm-menu-search" type="search" placeholder="\u641c\u5c0b\u529f\u80fd\u3001\u6536\u85cf\u3001\u5c0f\u8aaa\u2026" aria-label="\u641c\u5c0b\u529f\u80fd"></label>'+
+    '<section class="lm-menu-group" data-menu-group="common"><h3>\u5e38\u7528</h3><div class="lm-menu-items lm-menu-grid"></div></section>'+
+    '<section class="lm-menu-group" data-menu-group="other"><h3>\u5176\u4ed6\u529f\u80fd</h3><div class="lm-menu-items lm-menu-grid"></div></section>'+
+    '<p id="lm-menu-empty" hidden>\u6c92\u6709\u7b26\u5408\u7684\u529f\u80fd\uff0c\u8a66\u8a66\u5176\u4ed6\u95dc\u9375\u5b57\u3002</p>';
   
   const menu = [
-    ['遊戲設定','自動戰鬥、藥水與功能選項','automation'],
-    ['切換角色／登出','儲存進度後回到首頁','logout'],
-    ['統計與存檔','冒險紀錄、匯出進度','audit'],
-    ['血盟','血盟成員與共同冒險','clan'],
+    ['\u904a\u6232\u8a2d\u5b9a','\u81ea\u52d5\u6230\u9b25\u3001\u85e5\u6c34\u8207\u529f\u80fd\u9078\u9805','automation'],
+    ['\u5207\u63db\u89d2\u8272\uff0f\u767b\u51fa','\u5132\u5b58\u9032\u5ea6\u5f8c\u56de\u5230\u9996\u9801','logout'],
+    ['\u7d71\u8a08\u8207\u5b58\u6a94','\u5192\u96aa\u7d00\u9304\u3001\u532f\u51fa\u9032\u5ea6','audit'],
+    ['\u8840\u76df','\u8840\u76df\u6210\u54e1\u8207\u5171\u540c\u5192\u96aa','clan'],
     ...(document.documentElement.dataset.playMode === 'dimension' ? [] : [
-      ['多人隊伍','房間、好友與隊伍聊天','giran-room'],
-      ['冒險地圖','選擇區域、目的地與回城','giran-map']
+      ['\u591a\u4eba\u968a\u4f0d','\u623f\u9593\u3001\u597d\u53cb\u8207\u968a\u4f0d\u804a\u5929','giran-room'],
+      ['\u5192\u96aa\u5730\u5716','\u9078\u64c7\u5340\u57df\u3001\u76ee\u7684\u5730\u8207\u56de\u57ce','giran-map']
     ]),
-    ['社交','互動與角色資訊','pvp'],
-    ['自動販賣','整理規則與出售預覽','btn-autosell'],
-    ['收藏圖鑑','卡片、裝備與冒險收藏','btn-collection'],
-    ['次元裂縫小說','閱讀故事，保留閱讀進度','m-afk-nav-novel'],
-    ['冒險小百科','規則、道具與玩法查詢','m-afk-nav-wiki'],
-    ['遊戲廳','前往遊戲廳與休閒活動','m-afk-nav-gamehall'],
+    ['\u793e\u4ea4','\u4e92\u52d5\u8207\u89d2\u8272\u8cc7\u8a0a','pvp'],
+    ['\u81ea\u52d5\u8ca9\u8ce3','\u6574\u7406\u898f\u5247\u8207\u51fa\u552e\u9810\u89bd','btn-autosell'],
+    ['\u6536\u85cf\u5716\u9451','\u5361\u7247\u3001\u88dd\u5099\u8207\u5192\u96aa\u6536\u85cf','btn-collection'],
+    ['\u6b21\u5143\u88c2\u7e2b\u5c0f\u8aaa','\u95b1\u8b80\u6545\u4e8b\uff0c\u4fdd\u7559\u95b1\u8b80\u9032\u5ea6','m-afk-nav-novel'],
+    ['\u5192\u96aa\u5c0f\u767e\u79d1','\u898f\u5247\u3001\u9053\u5177\u8207\u73a9\u6cd5\u67e5\u8a62','m-afk-nav-wiki'],
+    ['\u904a\u6232\u5ef3','\u524d\u5f80\u904a\u6232\u5ef3\u8207\u4f11\u9592\u6d3b\u52d5','m-afk-nav-gamehall'],
     
-    ['掉落查詢','怪物掉落與道具取得方式','m-afk-nav-dex'],
-    ['木人場','打木樁測試輸出','m-afk-nav-train'],
-    ['廢品標記管理','整理標記為廢品的道具','m-afk-nav-junkmgr'],
-    ['遺物整理','重複的遺物一次賣掉或回收','m-afk-nav-relicbatch'],
-    ['外掛與介面','外掛開關與顯示偏好','afk-toggles-entry'],
-    ['手機顯示','縮放、字體大小、輕量模式','display'],
-    ['存檔與修復','備份、檢查與安全復原','recovery']
+    ['\u6389\u843d\u67e5\u8a62','\u602a\u7269\u6389\u843d\u8207\u9053\u5177\u53d6\u5f97\u65b9\u5f0f','m-afk-nav-dex'],
+    ['\u6728\u4eba\u5834','\u6253\u6728\u6a01\u6e2c\u8a66\u8f38\u51fa','m-afk-nav-train'],
+    ['\u5ee2\u54c1\u6a19\u8a18\u7ba1\u7406','\u6574\u7406\u6a19\u8a18\u70ba\u5ee2\u54c1\u7684\u9053\u5177','m-afk-nav-junkmgr'],
+    ['\u907a\u7269\u6574\u7406','\u91cd\u8907\u7684\u907a\u7269\u4e00\u6b21\u8ce3\u6389\u6216\u56de\u6536','m-afk-nav-relicbatch'],
+    ['\u5916\u639b\u8207\u4ecb\u9762','\u5916\u639b\u958b\u95dc\u8207\u986f\u793a\u504f\u597d','afk-toggles-entry'],
+    ['\u624b\u6a5f\u986f\u793a','\u7e2e\u653e\u3001\u5b57\u9ad4\u5927\u5c0f\u3001\u8f15\u91cf\u6a21\u5f0f','display'],
+    ['\u5b58\u6a94\u8207\u4fee\u5fa9','\u5099\u4efd\u3001\u6aa2\u67e5\u8207\u5b89\u5168\u5fa9\u539f','recovery']
   ];
   const menuArt={
-    'btn-collection':'assets/icons/items/古代的卷軸.png',
-    'pvp':'assets/icons/weapons/銀長劍.png',
-    'clan':'assets/logo/王族icon.webp',
-    'audit':'assets/icons/items/品質鑽石.png',
-    'm-afk-nav-gamehall':'assets/icons/items/勇敢藥水.png',
-    'btn-autosell':'assets/icons/items/金幣.png',
-    'automation':'assets/icons/items/上鎖的歐西里斯初級寶箱.png',
-    'afk-toggles-entry':'assets/icons/items/古代的卷軸.png',
-    'm-afk-nav-wiki':'assets/icons/items/甘地妖魔魔法書.png',
-    'm-afk-nav-novel':'assets/icons/items/古代的卷軸.png',
-    'display':'assets/logo/王族icon.webp',
-    'recovery':'assets/icons/items/品質鑽石.png',
-    'logout':'assets/icons/items/瞬間移動卷軸.png',
-    'm-afk-nav-dex':'assets/icons/items/丹特斯的召書.png',
-    'm-afk-nav-train':'assets/icons/items/不死族的骨頭.png',
-    'm-afk-nav-junkmgr':'assets/icons/items/金幣.png',
-    'm-afk-nav-relicbatch':'assets/icons/items/上鎖的庫庫爾坎高級寶箱.png'
+    'btn-collection':'assets/icons/items/\u53e4\u4ee3\u7684\u5377\u8ef8.png',
+    'pvp':'assets/icons/weapons/\u9280\u9577\u528d.png',
+    'clan':'assets/logo/\u738b\u65cficon.webp',
+    'audit':'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png',
+    'm-afk-nav-gamehall':'assets/icons/items/\u52c7\u6562\u85e5\u6c34.png',
+    'btn-autosell':'assets/icons/items/\u91d1\u5e63.png',
+    'automation':'assets/icons/items/\u4e0a\u9396\u7684\u6b50\u897f\u91cc\u65af\u521d\u7d1a\u5bf6\u7bb1.png',
+    'afk-toggles-entry':'assets/icons/items/\u53e4\u4ee3\u7684\u5377\u8ef8.png',
+    'm-afk-nav-wiki':'assets/icons/items/\u7518\u5730\u5996\u9b54\u9b54\u6cd5\u66f8.png',
+    'm-afk-nav-novel':'assets/icons/items/\u53e4\u4ee3\u7684\u5377\u8ef8.png',
+    'display':'assets/logo/\u738b\u65cficon.webp',
+    'recovery':'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png',
+    'logout':'assets/icons/items/\u77ac\u9593\u79fb\u52d5\u5377\u8ef8.png',
+    'm-afk-nav-dex':'assets/icons/items/\u4e39\u7279\u65af\u7684\u53ec\u66f8.png',
+    'm-afk-nav-train':'assets/icons/items/\u4e0d\u6b7b\u65cf\u7684\u9aa8\u982d.png',
+    'm-afk-nav-junkmgr':'assets/icons/items/\u91d1\u5e63.png',
+    'm-afk-nav-relicbatch':'assets/icons/items/\u4e0a\u9396\u7684\u5eab\u5eab\u723e\u574e\u9ad8\u7d1a\u5bf6\u7bb1.png'
   };
   function openMenuAction(action){
     if(action==='recovery'){$('lm-recovery').click();return;}
@@ -117,7 +117,7 @@
     const original=$(action);if(original)original.click();
     else if(action==='m-afk-nav-novel'&&window.__afkNovel)window.__afkNovel.open();
     else if(nativeButton(action))chooseTab(action);
-    else if(typeof window.alert==='function')window.alert('這個功能目前未啟用，請先在外掛選項確認。');
+    else if(typeof window.alert==='function')window.alert('\u9019\u500b\u529f\u80fd\u76ee\u524d\u672a\u555f\u7528\uff0c\u8acb\u5148\u5728\u5916\u639b\u9078\u9805\u78ba\u8a8d\u3002');
   }
   menu.forEach(([label, desc, action]) => {
     const b = document.createElement('button'); b.type='button'; b.dataset.action=action;
@@ -137,7 +137,7 @@
     more.querySelector('[data-menu-group="'+category+'"] .lm-menu-items').appendChild(b);
   });
   const logs = document.createElement('section'); logs.id='lm-logs';
-  logs.setAttribute('aria-label','冒險日誌');
+  logs.setAttribute('aria-label','\u5192\u96aa\u65e5\u8a8c');
   const combatLog=$('combat-log'),filterKeys=['enemy','player','mercenary','summon','pet','class'];
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('[data-market-section]');
@@ -148,8 +148,8 @@
   });
   if(combatLog){
     const options=document.createElement('details');options.id='lm-log-options';
-    options.innerHTML='<summary>戰鬥訊息篩選</summary><div class="lm-log-filter-buttons"></div>';
-    const empty=document.createElement('div');empty.id='lm-log-empty';empty.innerHTML='<span>目前已隱藏全部戰鬥訊息</span><button type="button">顯示全部</button>';
+    options.innerHTML='<summary>\u6230\u9b25\u8a0a\u606f\u7be9\u9078</summary><div class="lm-log-filter-buttons"></div>';
+    const empty=document.createElement('div');empty.id='lm-log-empty';empty.innerHTML='<span>\u76ee\u524d\u5df2\u96b1\u85cf\u5168\u90e8\u6230\u9b25\u8a0a\u606f</span><button type="button">\u986f\u793a\u5168\u90e8</button>';
     const viewKeys=['hp','status'];   
     const refresh=()=>{
       for(const key of viewKeys){const src=$('cf-btn-'+key),btn=options.querySelector('[data-log-view="'+key+'"]');if(src&&btn)btn.setAttribute('aria-pressed',String(!src.classList.contains('cf-off')));}
@@ -164,7 +164,7 @@
   const detail = document.createElement('section'); detail.id='lm-detail';
   detail.setAttribute('role','dialog'); detail.setAttribute('aria-modal','true');
   detail.setAttribute('aria-labelledby','lm-detail-title');
-  detail.innerHTML='<header id="lm-detail-header"><button type="button" id="lm-back">‹ 返回</button><h2 id="lm-detail-title"></h2><button type="button" id="lm-home">回主頁</button></header><div id="lm-detail-body"></div>';
+  detail.innerHTML='<header id="lm-detail-header"><button type="button" id="lm-back">\u2039 \u8fd4\u56de</button><h2 id="lm-detail-title"></h2><button type="button" id="lm-home">\u56de\u4e3b\u9801</button></header><div id="lm-detail-body"></div>';
   body.append(header,subnav,nav,detail); game.append(more,logs);
   $('lm-player').addEventListener('click',()=>go('character','stats'));
   $('lm-rename').addEventListener('click',openRename);
@@ -173,8 +173,8 @@
     if(!enabled||stack.length||window._editingName||typeof window.startEditName!=='function')return;
     window.startEditName();
     const input=$('name-edit-input');if(!input)return;
-    const modal=document.createElement('section');modal.id='lm-rename-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-label','修改角色名稱');
-    modal.innerHTML='<form class="lm-rename-form"><label for="name-edit-input">角色名稱</label><p>最多 12 個字</p><div class="lm-rename-actions"><button type="button" data-rename-cancel>取消</button><button type="submit">確認修改</button></div></form>';
+    const modal=document.createElement('section');modal.id='lm-rename-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-label','\u4fee\u6539\u89d2\u8272\u540d\u7a31');
+    modal.innerHTML='<form class="lm-rename-form"><label for="name-edit-input">\u89d2\u8272\u540d\u7a31</label><p>\u6700\u591a 12 \u500b\u5b57</p><div class="lm-rename-actions"><button type="button" data-rename-cancel>\u53d6\u6d88</button><button type="submit">\u78ba\u8a8d\u4fee\u6539</button></div></form>';
     input.removeAttribute('onkeydown');input.removeAttribute('onclick');input.setAttribute('autocomplete','off');
     const form=modal.querySelector('form');form.insertBefore(input,form.querySelector('p'));
     const close=()=>{window.cancelEditName?.();modal.remove();queueHud();scheduleSync();};
@@ -186,7 +186,7 @@
   const squad=$('squad-panel');
   function syncTeam(){
     if(!squad)return;const empty=squad.style.display==='none';squad.dataset.mobileEmpty=String(empty);
-    let note=$('lm-team-empty');if(!note){note=document.createElement('p');note.id='lm-team-empty';note.textContent='目前沒有出戰的隊友、召喚物、寵物或守衛。';squad.querySelector('#squad-body')?.appendChild(note);}note.hidden=!empty;
+    let note=$('lm-team-empty');if(!note){note=document.createElement('p');note.id='lm-team-empty';note.textContent='\u76ee\u524d\u6c92\u6709\u51fa\u6230\u7684\u968a\u53cb\u3001\u53ec\u559a\u7269\u3001\u5bf5\u7269\u6216\u5b88\u885b\u3002';squad.querySelector('#squad-body')?.appendChild(note);}note.hidden=!empty;
   }
   if(squad){new MutationObserver(syncTeam).observe(squad,{attributes:true,attributeFilter:['style']});syncTeam();}
   $('lm-menu-search').addEventListener('input',e=>{
@@ -210,26 +210,26 @@
       const value=$(source)?.textContent.trim()||fallback;
       if($(dest).textContent!==value)$(dest).textContent=value;
     };
-    if(!window._editingName)text('lm-player-name','st-class','冒險者');
-    const level='Lv '+($('st-lv')?.textContent.trim()||'—')+' · '+($('st-classname')?.textContent.trim()||'');
+    if(!window._editingName)text('lm-player-name','st-class','\u5192\u96aa\u8005');
+    const level='Lv '+($('st-lv')?.textContent.trim()||'\u2014')+' · '+($('st-classname')?.textContent.trim()||'');
     if($('lm-player-level').textContent!==level)$('lm-player-level').textContent=level;
-    text('lm-gold','st-gold','—');text('lm-hp-text','txt-hp','—');text('lm-mp-text','txt-mp','—');
-    text('lm-exp-text','txt-exp','—');
-    text('lm-ac','st-ac','—');text('lm-mr','st-mr','—');{const el=$('lm-law');if(el&&typeof player!=='undefined'&&player){const v=typeof pvpClampAlignment==='function'?pvpClampAlignment(player.alignmentValue):Math.round(Number(player.alignmentValue)||0),t=Number(v).toLocaleString('en-US');if(el.textContent!==t){el.textContent=t;try{el.style.color=typeof pvpAlignmentColor==='function'?pvpAlignmentColor(v):'';}catch(e){}}}}
+    text('lm-gold','st-gold','\u2014');text('lm-hp-text','txt-hp','\u2014');text('lm-mp-text','txt-mp','\u2014');
+    text('lm-exp-text','txt-exp','\u2014');
+    text('lm-ac','st-ac','\u2014');text('lm-mr','st-mr','\u2014');{const el=$('lm-law');if(el&&typeof player!=='undefined'&&player){const v=typeof pvpClampAlignment==='function'?pvpClampAlignment(player.alignmentValue):Math.round(Number(player.alignmentValue)||0),t=Number(v).toLocaleString('en-US');if(el.textContent!==t){el.textContent=t;try{el.style.color=typeof pvpAlignmentColor==='function'?pvpAlignmentColor(v):'';}catch(e){}}}}
     if(Date.now()-currencyUpdatedAt>=1000){
       currencyUpdatedAt=Date.now();
-      const amount=(id,value)=>{const node=$(id),n=Number(value),label=Number.isFinite(n)?Math.max(0,Math.floor(n)).toLocaleString():'—';if(node.textContent!==label)node.textContent=label;};
+      const amount=(id,value)=>{const node=$(id),n=Number(value),label=Number.isFinite(n)?Math.max(0,Math.floor(n)).toLocaleString():'\u2014';if(node.textContent!==label)node.textContent=label;};
       try{amount('lm-diamonds',window.pandoraGetSharedDiamonds?.());}catch{amount('lm-diamonds',undefined);}
       const inventory=typeof player!=='undefined'&&Array.isArray(player?.inv)?player.inv:null;
       amount('lm-blood-diamonds',inventory?inventory.reduce((sum,item)=>sum+(item?.id==='afk_blood_dia'?(Number(item.cnt)||1):0),0):undefined);
     }
     const shown=node=>node&&!node.hidden&&node.style.display!=='none'&&(!!node.style.display||!node.classList.contains('hidden'));
     const nativeCastle=$('victory-badge'),castle=$('lm-castle'),castleText=shown(nativeCastle)?$('victory-badge-text')?.textContent.trim()||nativeCastle.textContent.trim():'';
-    if(castle.textContent!==(castleText||'城堡 —'))castle.textContent=castleText||'城堡 —';
-    castle.disabled=!castleText;castle.title=castleText?(nativeCastle.title||castleText):'尚未持有城堡';
+    if(castle.textContent!==(castleText||'\u57ce\u5821 \u2014'))castle.textContent=castleText||'\u57ce\u5821 \u2014';
+    castle.disabled=!castleText;castle.title=castleText?(nativeCastle.title||castleText):'\u5c1a\u672a\u6301\u6709\u57ce\u5821';
     $('lm-classic').hidden=!shown($('classic-badge'));
     const events=$('afk-ev-badges'),eventText=events?[...events.children].filter(shown).map(el=>el.textContent.trim()).filter(Boolean).join(' · '):'';
-    if($('lm-event-text').textContent!==(eventText||'目前沒有事件'))$('lm-event-text').textContent=eventText||'目前沒有事件';
+    if($('lm-event-text').textContent!==(eventText||'\u76ee\u524d\u6c92\u6709\u4e8b\u4ef6'))$('lm-event-text').textContent=eventText||'\u76ee\u524d\u6c92\u6709\u4e8b\u4ef6';
     {const bar=document.querySelector('.lm-world-events'),hide=!!(typeof player!=='undefined'&&player&&player.classicMode);if(bar&&bar.hidden!==hide){bar.hidden=hide;bar.style.display=hide?'none':'';}}   
     $('lm-event-text').classList.toggle('is-active',!!eventText);
     for(const kind of ['hp','mp','exp']){
@@ -306,8 +306,8 @@
       if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     }
     subnav.replaceChildren();
-    const entries=groups[id].tabs.length?groups[id].tabs.concat(id==='bag'&&window.__afkWallet?.on()?[['wallet','貨幣']]:[]).filter(x=>x[0]!=='exp'||!!window.__afkExpLog):
-      (id==='more'&&tab?[['','功能總覽'],[tab,menu.find(x=>x[2]===tab)?.[0]||'內容']]:[]);
+    const entries=groups[id].tabs.length?groups[id].tabs.concat(id==='bag'&&window.__afkWallet?.on()?[['wallet','\u8ca8\u5e63']]:[]).filter(x=>x[0]!=='exp'||!!window.__afkExpLog):
+      (id==='more'&&tab?[['','\u529f\u80fd\u7e3d\u89bd'],[tab,menu.find(x=>x[2]===tab)?.[0]||'\u5167\u5bb9']]:[]);
     for(const [value,label] of entries){
       const b=document.createElement('button');b.type='button';b.textContent=label;
       b.dataset.tab=value;b.setAttribute('aria-pressed',String(value===tab));
@@ -395,12 +395,12 @@
     'card-book':'closeCardBook','equip-book':'closeEquipBook','misc-book':'closeMiscBook',
     'relic-book':'closeRelicBook'
   };
-  const titles={'item-modal':'物品詳情','town-interaction-container':'城鎮對話','warehouse-window':'共用倉庫',
-    'collection-panel':'收藏圖鑑','card-book':'卡片圖鑑','equip-book':'裝備圖鑑','misc-book':'道具圖鑑',
-    'afk-hb-modal':'旅人頻道','relic-book':'遺物圖鑑','afk-poly-book':'變身收藏','afk-special-book':'特殊收藏','autosell-rule-modal':'自動販賣','autosell-preview-modal':'出售預覽',
-    'm-logout-modal':'角色與登出','m-stat-modal':'角色資訊','afk-confirm-modal':'確認操作','afk-alert-modal':'提示',
-    'afk-radio-menu':'遊戲電台','m-wiki-modal':'冒險小百科','afk-toggles-overlay':'介面設定','afk-ms-overlay':'手機顯示',
-    'afk-novel':'次元裂縫 · 小說','afk-gd-ov':'守護者之誓'};
+  const titles={'item-modal':'\u7269\u54c1\u8a73\u60c5','town-interaction-container':'\u57ce\u93ae\u5c0d\u8a71','warehouse-window':'\u5171\u7528\u5009\u5eab',
+    'collection-panel':'\u6536\u85cf\u5716\u9451','card-book':'\u5361\u7247\u5716\u9451','equip-book':'\u88dd\u5099\u5716\u9451','misc-book':'\u9053\u5177\u5716\u9451',
+    'afk-hb-modal':'\u65c5\u4eba\u983b\u9053','relic-book':'\u907a\u7269\u5716\u9451','afk-poly-book':'\u8b8a\u8eab\u6536\u85cf','afk-special-book':'\u7279\u6b8a\u6536\u85cf','autosell-rule-modal':'\u81ea\u52d5\u8ca9\u8ce3','autosell-preview-modal':'\u51fa\u552e\u9810\u89bd',
+    'm-logout-modal':'\u89d2\u8272\u8207\u767b\u51fa','m-stat-modal':'\u89d2\u8272\u8cc7\u8a0a','afk-confirm-modal':'\u78ba\u8a8d\u64cd\u4f5c','afk-alert-modal':'\u63d0\u793a',
+    'afk-radio-menu':'\u904a\u6232\u96fb\u53f0','m-wiki-modal':'\u5192\u96aa\u5c0f\u767e\u79d1','afk-toggles-overlay':'\u4ecb\u9762\u8a2d\u5b9a','afk-ms-overlay':'\u624b\u6a5f\u986f\u793a',
+    'afk-novel':'\u6b21\u5143\u88c2\u7e2b · \u5c0f\u8aaa','afk-gd-ov':'\u5b88\u8b77\u8005\u4e4b\u8a93'};
   let recentLayers=[];
   if(window.AFK_NAV){
     const push=AFK_NAV.push;
@@ -443,7 +443,7 @@
     if(fn&&typeof window[fn]==='function'){window[fn]();return;}
     const b=[...r.el.querySelectorAll('button,[role="button"]')].find(b=>{
       const label=((b.getAttribute('aria-label')||'')+' '+b.textContent).trim();
-      return /^(取消|關閉|返回|Close|Cancel|✕|×|✖|X)(\s|$|視窗|頁面)/i.test(label);
+      return /^(\u53d6\u6d88|\u95dc\u9589|\u8fd4\u56de|Close|Cancel|\u2715|×|\u2716|X)(\s|$|\u8996\u7a97|\u9801\u9762)/i.test(label);
     });
     if(b){b.click();return;}
     
@@ -471,8 +471,8 @@
     game.inert=on;header.inert=on;nav.inert=on;subnav.inert=on;
     for(const r of stack)if(r.wrapper){r.wrapper.hidden=r!==top;r.wrapper.inert=r!==top;}
     if(top){
-      const label=(top.el.id==='town-interaction-container'&&top.el.querySelector('.pandora-market-panel')?'黑市 · 潘朵拉':'')||titles[top.el.id]||top.el.getAttribute('aria-label')||
-        top.el.querySelector('h1,h2,h3')?.textContent.trim()||'功能詳情';
+      const label=(top.el.id==='town-interaction-container'&&top.el.querySelector('.pandora-market-panel')?'\u9ed1\u5e02 · \u6f58\u6735\u62c9':'')||titles[top.el.id]||top.el.getAttribute('aria-label')||
+        top.el.querySelector('h1,h2,h3')?.textContent.trim()||'\u529f\u80fd\u8a73\u60c5';
       $('lm-detail-title').textContent=label.slice(0,36);
     }
   }

@@ -2,14 +2,14 @@
 window.GiranMagicMerchant=(()=>{
   const id='npc_giran_magic_merchant',price=10000,duration=1800;
   const towns=[...Object.keys(GiranTravelData),'town_elf','town_gludio','town_pirate_village','town_silent','town_ivory_tower','town_pride'];
-  const types={melee:['giran_fire_ward','近戰','火焰武器','近戰傷害 +4'],ranged:['giran_wind_ward','遠戰','風之神射','遠距命中 +6']};
+  const types={melee:['giran_fire_ward','\u8fd1\u6230','\u706b\u7130\u6b66\u5668','\u8fd1\u6230\u50b7\u5bb3 +4'],ranged:['giran_wind_ward','\u9060\u6230','\u98a8\u4e4b\u795e\u5c04','\u9060\u8ddd\u547d\u4e2d +6']};
   NPC_SPR['792']={g:'792',f:6,shadow:false};
-  for(const town of towns)__afkLore.addNpc(town,{id,n:'倫德羅',title:'魔法商人',type:'guide'},'792',[52,35]);
-  for(const [key,_,name] of Object.values(types))BUFF_NAMES[key]='倫德羅的'+name;
-  const common={giran_earth_guard:'大地防護',giran_life_spring:'生命之泉',giran_water_guard:'水之防護',giran_iron_morale:'鋼鐵士氣'};
+  for(const town of towns)__afkLore.addNpc(town,{id,n:'\u502b\u5fb7\u7f85',title:'\u9b54\u6cd5\u5546\u4eba',type:'guide'},'792',[52,35]);
+  for(const [key,_,name] of Object.values(types))BUFF_NAMES[key]='\u502b\u5fb7\u7f85\u7684'+name;
+  const common={giran_earth_guard:'\u5927\u5730\u9632\u8b77',giran_life_spring:'\u751f\u547d\u4e4b\u6cc9',giran_water_guard:'\u6c34\u4e4b\u9632\u8b77',giran_iron_morale:'\u92fc\u9435\u58eb\u6c23'};
   Object.assign(BUFF_NAMES,common);
   const weaponKeys=Object.values(types).map(t=>t[0]);
-  const effects={...common,giran_fire_ward:'火焰武器',giran_wind_ward:'風之神射'};
+  const effects={...common,giran_fire_ward:'\u706b\u7130\u6b66\u5668',giran_wind_ward:'\u98a8\u4e4b\u795e\u5c04'};
   const allKeys=[...Object.keys(effects),'haste','sk_soul_up'];
   function own(p,key){
     const b=p?.buffs;if(!b)return 0;
@@ -41,11 +41,11 @@ window.GiranMagicMerchant=(()=>{
     return active(p,'giran_water_guard')&&!attacker?.magicMelee&&GiranCombat.usesBow(attacker)?5:0;
   }
   function buy(choice,town){
-    if(!Object.hasOwn(types,choice))throw Error('請選擇要施放的魔法');
-    if(!towns.includes(town)||mapState.current!==town||!currentSlot||player.dead||document.body.classList.contains('giran-guest'))throw Error('請自己的隊長到村莊找倫德羅');
-    if(player.gold<price)throw Error('金幣不足，需要 10,000 金幣');
+    if(!Object.hasOwn(types,choice))throw Error('\u8acb\u9078\u64c7\u8981\u65bd\u653e\u7684\u9b54\u6cd5');
+    if(!towns.includes(town)||mapState.current!==town||!currentSlot||player.dead||document.body.classList.contains('giran-guest'))throw Error('\u8acb\u81ea\u5df1\u7684\u968a\u9577\u5230\u6751\u838a\u627e\u502b\u5fb7\u7f85');
+    if(player.gold<price)throw Error('\u91d1\u5e63\u4e0d\u8db3\uff0c\u9700\u8981 10,000 \u91d1\u5e63');
     const [key,,name]=types[choice];
-    LineageGrowth.transaction('倫德羅的強化魔法',()=>{
+    LineageGrowth.transaction('\u502b\u5fb7\u7f85\u7684\u5f37\u5316\u9b54\u6cd5',()=>{
       player.gold-=price;
       player.buffs.haste=Math.max(player.buffs.haste||0,duration);
       player.buffs.sk_soul_up=Math.max(player.buffs.sk_soul_up||0,duration);
@@ -54,7 +54,7 @@ window.GiranMagicMerchant=(()=>{
     window.__afkTpAbsorb?.();
     window.GiranPartyEffects?.sync(player);
     const members=1+GiranPartyView.combatAllies().filter(a=>a&&!a._downed&&!a.dead).length;
-    const msg='倫德羅為隊伍 '+members+' 人施放了'+name+'與六項共同強化。';
+    const msg='\u502b\u5fb7\u7f85\u70ba\u968a\u4f0d '+members+' \u4eba\u65bd\u653e\u4e86'+name+'\u8207\u516d\u9805\u5171\u540c\u5f37\u5316\u3002';
     logSys(msg);
     const merchant=document.querySelector('[data-world-npc="'+id+'"] img'),leader=document.querySelector('.g-town-unit img');
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -66,17 +66,17 @@ window.GiranMagicMerchant=(()=>{
     const host=document.getElementById('interaction-content');host.replaceChildren();
     const box=document.createElement('div');box.className='g-travel';
     const title=document.createElement('p'),detail=document.createElement('p'),balance=document.createElement('span'),list=document.createElement('div'),result=document.createElement('output');
-    title.textContent='由隊長付費，全隊獲得七項魔法，持續 30 分鐘。';
-    detail.textContent='共同強化包含加速術、靈魂昇華、大地防護、生命之泉、水之防護與鋼鐵士氣。';
+    title.textContent='\u7531\u968a\u9577\u4ed8\u8cbb\uff0c\u5168\u968a\u7372\u5f97\u4e03\u9805\u9b54\u6cd5\uff0c\u6301\u7e8c 30 \u5206\u9418\u3002';
+    detail.textContent='\u5171\u540c\u5f37\u5316\u5305\u542b\u52a0\u901f\u8853\u3001\u9748\u9b42\u6607\u83ef\u3001\u5927\u5730\u9632\u8b77\u3001\u751f\u547d\u4e4b\u6cc9\u3001\u6c34\u4e4b\u9632\u8b77\u8207\u92fc\u9435\u58eb\u6c23\u3002';
     result.setAttribute('aria-live','polite');box.append(title,detail,balance,result,list);host.append(box);
     function draw(){
-      const active=Object.values(types).filter(([key])=>player.buffs[key]>0).map(([key,,name])=>name+'剩餘 '+Math.ceil(player.buffs[key]/60)+' 分鐘');
-      balance.textContent=['持有 '+player.gold.toLocaleString()+' 金幣',...active].join(' · ');
+      const active=Object.values(types).filter(([key])=>player.buffs[key]>0).map(([key,,name])=>name+'\u5269\u9918 '+Math.ceil(player.buffs[key]/60)+' \u5206\u9418');
+      balance.textContent=['\u6301\u6709 '+player.gold.toLocaleString()+' \u91d1\u5e63',...active].join(' · ');
       list.replaceChildren();
       for(const [choice,[,label,name,desc]] of Object.entries(types)){
         const b=document.createElement('button'),heading=document.createElement('b'),fee=document.createElement('span');
         b.type='button';b.disabled=player.gold<price||document.body.classList.contains('giran-guest');
-        heading.textContent=label+' · '+name;fee.textContent=desc+' · 10,000 金幣';b.append(heading,fee);
+        heading.textContent=label+' · '+name;fee.textContent=desc+' · 10,000 \u91d1\u5e63';b.append(heading,fee);
         b.onclick=()=>{try{result.textContent=buy(choice,town);}catch(e){result.textContent=e.message;}draw();};list.append(b);
       }
     }

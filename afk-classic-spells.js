@@ -18,112 +18,112 @@
   
   var SK = {
     
-    sk_cls_masstele:   { n: '集體傳送術', type: 'manual', tier: 9, reqM: 36, mp: 50, mEff: 'teleport', desc: '全隊立刻轉往下一群怪，冷卻 30 秒。' },
-    sk_cls_potfrost:   { n: '藥水霜化術', type: 'atk', tier: 9, reqM: 36, mp: 45, dmgType: 'magic', ele: 'water', target: 'all', status: { kind: 'afkPotFrost', force: true, dur: 20 }, noRecastStatus: 'afkPotFrost', desc: '範圍內敵人必定命中：前 5 秒 HP 完全不能恢復，之後 15 秒 HP 恢復減半；期間 AC +150（跟污濁之水一樣），可以和污濁之水疊加。' },
-    sk_cls_greatreveal:{ n: '強力無所遁形術', type: 'buff', tier: 9, reqM: 36, mp: 40, dur: 640, noRefresh: true, desc: '團隊光環：全隊近距離、遠距離命中 +8，打隱身的怪必中，持續 640 秒。' },
-    sk_cls_ultrarez:   { n: '終極返生術', type: 'passive', tier: 10, reqM: 40, desc: '被動：你倒下時直接滿血滿魔復活；隊員倒下時也會被你直接以滿血滿魔救起。冷卻 600 秒（你和隊員共用）。' },
-    sk_cls_massslow:   { n: '集體緩速術', type: 'atk', tier: 10, reqM: 40, mp: 60, dmgType: 'magic', target: 'all', status: { kind: 'slow', pbase: 150, dur: 30 }, noRecastStatus: 'slow', desc: '範圍內全部敵人緩速 30 秒，頭目 15 秒；次元（站立）模式下所有敵人的攻擊速度再減緩 200%（攻擊間隔變 3 倍）。' },
-    sk_cls_polymorph:  { n: '變形術', type: 'atk', tier: 9, reqM: 36, mp: 40, dmgType: 'magic', status: { kind: 'afkFrog', pbase: 120, dur: 5 }, noRecastStatus: 'afkFrog', desc: '把一名敵人變成青蛙 5 秒，期間不能攻擊、不能施法；對頭目改成 AC +50、魔防 −50，持續 30 秒。' },
-    sk_cls_createwpn:  { n: '創造魔法武器', type: 'buff', tier: 10, reqM: 40, mp: 50, dur: 1800, d: { extraDmg: 3, extraHit: 3 }, desc: '主手武器 30 分鐘內傷害 +3、命中 +3；每次物理攻擊命中再追加一段等於該次傷害 150% 的無屬性傷害。' },
+    sk_cls_masstele:   { n: '\u96c6\u9ad4\u50b3\u9001\u8853', type: 'manual', tier: 9, reqM: 36, mp: 50, mEff: 'teleport', desc: '\u5168\u968a\u7acb\u523b\u8f49\u5f80\u4e0b\u4e00\u7fa4\u602a\uff0c\u51b7\u537b 30 \u79d2\u3002' },
+    sk_cls_potfrost:   { n: '\u85e5\u6c34\u971c\u5316\u8853', type: 'atk', tier: 9, reqM: 36, mp: 45, dmgType: 'magic', ele: 'water', target: 'all', status: { kind: 'afkPotFrost', force: true, dur: 20 }, noRecastStatus: 'afkPotFrost', desc: '\u7bc4\u570d\u5167\u6575\u4eba\u5fc5\u5b9a\u547d\u4e2d\uff1a\u524d 5 \u79d2 HP \u5b8c\u5168\u4e0d\u80fd\u6062\u5fa9\uff0c\u4e4b\u5f8c 15 \u79d2 HP \u6062\u5fa9\u6e1b\u534a\uff1b\u671f\u9593 AC +150\uff08\u8ddf\u6c61\u6fc1\u4e4b\u6c34\u4e00\u6a23\uff09\uff0c\u53ef\u4ee5\u548c\u6c61\u6fc1\u4e4b\u6c34\u758a\u52a0\u3002' },
+    sk_cls_greatreveal:{ n: '\u5f37\u529b\u7121\u6240\u9041\u5f62\u8853', type: 'buff', tier: 9, reqM: 36, mp: 40, dur: 640, noRefresh: true, desc: '\u5718\u968a\u5149\u74b0\uff1a\u5168\u968a\u8fd1\u8ddd\u96e2\u3001\u9060\u8ddd\u96e2\u547d\u4e2d +8\uff0c\u6253\u96b1\u8eab\u7684\u602a\u5fc5\u4e2d\uff0c\u6301\u7e8c 640 \u79d2\u3002' },
+    sk_cls_ultrarez:   { n: '\u7d42\u6975\u8fd4\u751f\u8853', type: 'passive', tier: 10, reqM: 40, desc: '\u88ab\u52d5\uff1a\u4f60\u5012\u4e0b\u6642\u76f4\u63a5\u6eff\u8840\u6eff\u9b54\u5fa9\u6d3b\uff1b\u968a\u54e1\u5012\u4e0b\u6642\u4e5f\u6703\u88ab\u4f60\u76f4\u63a5\u4ee5\u6eff\u8840\u6eff\u9b54\u6551\u8d77\u3002\u51b7\u537b 600 \u79d2\uff08\u4f60\u548c\u968a\u54e1\u5171\u7528\uff09\u3002' },
+    sk_cls_massslow:   { n: '\u96c6\u9ad4\u7de9\u901f\u8853', type: 'atk', tier: 10, reqM: 40, mp: 60, dmgType: 'magic', target: 'all', status: { kind: 'slow', pbase: 150, dur: 30 }, noRecastStatus: 'slow', desc: '\u7bc4\u570d\u5167\u5168\u90e8\u6575\u4eba\u7de9\u901f 30 \u79d2\uff0c\u982d\u76ee 15 \u79d2\uff1b\u6b21\u5143\uff08\u7ad9\u7acb\uff09\u6a21\u5f0f\u4e0b\u6240\u6709\u6575\u4eba\u7684\u653b\u64ca\u901f\u5ea6\u518d\u6e1b\u7de9 200%\uff08\u653b\u64ca\u9593\u9694\u8b8a 3 \u500d\uff09\u3002' },
+    sk_cls_polymorph:  { n: '\u8b8a\u5f62\u8853', type: 'atk', tier: 9, reqM: 36, mp: 40, dmgType: 'magic', status: { kind: 'afkFrog', pbase: 120, dur: 5 }, noRecastStatus: 'afkFrog', desc: '\u628a\u4e00\u540d\u6575\u4eba\u8b8a\u6210\u9752\u86d9 5 \u79d2\uff0c\u671f\u9593\u4e0d\u80fd\u653b\u64ca\u3001\u4e0d\u80fd\u65bd\u6cd5\uff1b\u5c0d\u982d\u76ee\u6539\u6210 AC +50\u3001\u9b54\u9632 \u221250\uff0c\u6301\u7e8c 30 \u79d2\u3002' },
+    sk_cls_createwpn:  { n: '\u5275\u9020\u9b54\u6cd5\u6b66\u5668', type: 'buff', tier: 10, reqM: 40, mp: 50, dur: 1800, d: { extraDmg: 3, extraHit: 3 }, desc: '\u4e3b\u624b\u6b66\u5668 30 \u5206\u9418\u5167\u50b7\u5bb3 +3\u3001\u547d\u4e2d +3\uff1b\u6bcf\u6b21\u7269\u7406\u653b\u64ca\u547d\u4e2d\u518d\u8ffd\u52a0\u4e00\u6bb5\u7b49\u65bc\u8a72\u6b21\u50b7\u5bb3 150% \u7684\u7121\u5c6c\u6027\u50b7\u5bb3\u3002' },
     
-    sk_cls_eledown:    { n: '弱化屬性', type: 'atk', tier: 4, reqE: 40, mp: 30, dmgType: 'magic', status: { kind: 'afkEleDown', pbase: 150, dur: 30 }, noRecastStatus: 'afkEleDown', desc: '目標地、水、火、風四屬性抗性 −20，持續 30 秒。' },
-    sk_cls_firebreath: { n: '烈炎氣息', type: 'buff', tier: 4, reqE: 40, mp: 40, dur: 1200, reqEle: 'fire', d: { meleeDmg: 3, meleeHit: 3 }, desc: '團隊光環：你或任一隊員維持，全隊近距離傷害 +3、近距離命中 +3。' },
-    sk_cls_windshackle:{ n: '風之枷鎖', type: 'atk', tier: 5, reqE: 50, mp: 30, dmgType: 'magic', ele: 'wind', reqEle: 'wind', status: { kind: 'afkShackle', pbase: 150, dur: 16 }, noRecastStatus: 'afkShackle', desc: '目標攻擊速度 −25%，持續 16 秒。' },
-    sk_cls_lifecall:   { n: '生命呼喚', type: 'manual', tier: 5, reqE: 50, mp: 60, reqEle: 'water', mEff: 'afkLifeCall', desc: '復活一名倒下的傭兵並補滿 HP，冷卻 60 秒。學會後有傭兵倒下時會自動施放。' },
+    sk_cls_eledown:    { n: '\u5f31\u5316\u5c6c\u6027', type: 'atk', tier: 4, reqE: 40, mp: 30, dmgType: 'magic', status: { kind: 'afkEleDown', pbase: 150, dur: 30 }, noRecastStatus: 'afkEleDown', desc: '\u76ee\u6a19\u5730\u3001\u6c34\u3001\u706b\u3001\u98a8\u56db\u5c6c\u6027\u6297\u6027 \u221220\uff0c\u6301\u7e8c 30 \u79d2\u3002' },
+    sk_cls_firebreath: { n: '\u70c8\u708e\u6c23\u606f', type: 'buff', tier: 4, reqE: 40, mp: 40, dur: 1200, reqEle: 'fire', d: { meleeDmg: 3, meleeHit: 3 }, desc: '\u5718\u968a\u5149\u74b0\uff1a\u4f60\u6216\u4efb\u4e00\u968a\u54e1\u7dad\u6301\uff0c\u5168\u968a\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +3\u3001\u8fd1\u8ddd\u96e2\u547d\u4e2d +3\u3002' },
+    sk_cls_windshackle:{ n: '\u98a8\u4e4b\u67b7\u9396', type: 'atk', tier: 5, reqE: 50, mp: 30, dmgType: 'magic', ele: 'wind', reqEle: 'wind', status: { kind: 'afkShackle', pbase: 150, dur: 16 }, noRecastStatus: 'afkShackle', desc: '\u76ee\u6a19\u653b\u64ca\u901f\u5ea6 \u221225%\uff0c\u6301\u7e8c 16 \u79d2\u3002' },
+    sk_cls_lifecall:   { n: '\u751f\u547d\u547c\u559a', type: 'manual', tier: 5, reqE: 50, mp: 60, reqEle: 'water', mEff: 'afkLifeCall', desc: '\u5fa9\u6d3b\u4e00\u540d\u5012\u4e0b\u7684\u50ad\u5175\u4e26\u88dc\u6eff HP\uff0c\u51b7\u537b 60 \u79d2\u3002\u5b78\u6703\u5f8c\u6709\u50ad\u5175\u5012\u4e0b\u6642\u6703\u81ea\u52d5\u65bd\u653e\u3002' },
     
-    sk_cls_inspire:    { n: '激勵士氣', type: 'buff', label: '增益', cat: 'royal', reqRoy: 55, mp: 30, dur: 640, noRefresh: true, desc: '團隊光環：全隊攻擊速度 +10%，持續 640 秒。' },
-    sk_cls_impact:     { n: '衝擊士氣', type: 'buff', label: '增益', cat: 'royal', reqRoy: 60, mp: 30, dur: 640, noRefresh: true, desc: '團隊光環：全隊近距離、遠距離、魔法爆擊率 +5%，持續 640 秒。' },
-    sk_cls_cover:      { n: '援護盟友', type: 'manual', label: '輔助', cat: 'royal', reqRoy: 45, mp: 30, mEff: 'afkCover', desc: '傭兵全部回到你身邊，各回復 20% HP，冷卻 60 秒。學會後有傭兵 HP 低於一半時會自動施放。' },
+    sk_cls_inspire:    { n: '\u6fc0\u52f5\u58eb\u6c23', type: 'buff', label: '\u589e\u76ca', cat: 'royal', reqRoy: 55, mp: 30, dur: 640, noRefresh: true, desc: '\u5718\u968a\u5149\u74b0\uff1a\u5168\u968a\u653b\u64ca\u901f\u5ea6 +10%\uff0c\u6301\u7e8c 640 \u79d2\u3002' },
+    sk_cls_impact:     { n: '\u885d\u64ca\u58eb\u6c23', type: 'buff', label: '\u589e\u76ca', cat: 'royal', reqRoy: 60, mp: 30, dur: 640, noRefresh: true, desc: '\u5718\u968a\u5149\u74b0\uff1a\u5168\u968a\u8fd1\u8ddd\u96e2\u3001\u9060\u8ddd\u96e2\u3001\u9b54\u6cd5\u7206\u64ca\u7387 +5%\uff0c\u6301\u7e8c 640 \u79d2\u3002' },
+    sk_cls_cover:      { n: '\u63f4\u8b77\u76df\u53cb', type: 'manual', label: '\u8f14\u52a9', cat: 'royal', reqRoy: 45, mp: 30, mEff: 'afkCover', desc: '\u50ad\u5175\u5168\u90e8\u56de\u5230\u4f60\u8eab\u908a\uff0c\u5404\u56de\u5fa9 20% HP\uff0c\u51b7\u537b 60 \u79d2\u3002\u5b78\u6703\u5f8c\u6709\u50ad\u5175 HP \u4f4e\u65bc\u4e00\u534a\u6642\u6703\u81ea\u52d5\u65bd\u653e\u3002' },
     
-    sk_cls_darkblind:  { n: '暗黑盲咒', type: 'atk', tier: 2, reqD: 30, mp: 25, dmgType: 'magic', target: 'all', status: { kind: 'afkDarkBlind', pbase: 120, dur: 5 }, noRecastStatus: 'afkDarkBlind', desc: '範圍內敵人失明 5 秒，期間不能攻擊、不能施法，頭目無效。' },
+    sk_cls_darkblind:  { n: '\u6697\u9ed1\u76f2\u5492', type: 'atk', tier: 2, reqD: 30, mp: 25, dmgType: 'magic', target: 'all', status: { kind: 'afkDarkBlind', pbase: 120, dur: 5 }, noRecastStatus: 'afkDarkBlind', desc: '\u7bc4\u570d\u5167\u6575\u4eba\u5931\u660e 5 \u79d2\uff0c\u671f\u9593\u4e0d\u80fd\u653b\u64ca\u3001\u4e0d\u80fd\u65bd\u6cd5\uff0c\u982d\u76ee\u7121\u6548\u3002' },
     
-    sk_cls_illucrit:   { n: '暴擊', type: 'buff', tier: 1, reqI: 10, mp: 10, dur: 15, noRefresh: true, desc: '15 秒內的下一下物理攻擊必定爆擊；用掉或時間到之後才能再施放。' },
-    sk_cls_wpnbreak:   { n: '武器破壞者', type: 'atk', tier: 3, reqI: 30, mp: 30, dmgType: 'magic', status: { kind: 'afkWpnBreak', pbase: 150, dur: 20 }, noRecastStatus: 'afkWpnBreak', desc: '目標的物理攻擊力 −15%，持續 20 秒。' },
+    sk_cls_illucrit:   { n: '\u66b4\u64ca', type: 'buff', tier: 1, reqI: 10, mp: 10, dur: 15, noRefresh: true, desc: '15 \u79d2\u5167\u7684\u4e0b\u4e00\u4e0b\u7269\u7406\u653b\u64ca\u5fc5\u5b9a\u7206\u64ca\uff1b\u7528\u6389\u6216\u6642\u9593\u5230\u4e4b\u5f8c\u624d\u80fd\u518d\u65bd\u653e\u3002' },
+    sk_cls_wpnbreak:   { n: '\u6b66\u5668\u7834\u58de\u8005', type: 'atk', tier: 3, reqI: 30, mp: 30, dmgType: 'magic', status: { kind: 'afkWpnBreak', pbase: 150, dur: 20 }, noRecastStatus: 'afkWpnBreak', desc: '\u76ee\u6a19\u7684\u7269\u7406\u653b\u64ca\u529b \u221215%\uff0c\u6301\u7e8c 20 \u79d2\u3002' },
     
-    sk_cls_shockskin:  { n: '衝擊之膚', type: 'passive', tier: 2, reqDk: 30, desc: '被動：被近距離攻擊打到時，10% 機率讓對方暈眩 2 秒（頭目無效）。' },
-    sk_cls_icebreath:  { n: '寒冰噴吐', type: 'atk', tier: 3, reqDk: 45, mp: 0, hpCost: 25, dmgType: 'magic', ele: 'water', target: 'all', multiDmg: [[7, 9]], status: { kind: 'freeze', force: true, pct: 15, dur: 3 }, desc: '對全部敵人造成水屬性傷害，15% 機率冰凍 3 秒（頭目不會被冰凍）。' }
+    sk_cls_shockskin:  { n: '\u885d\u64ca\u4e4b\u819a', type: 'passive', tier: 2, reqDk: 30, desc: '\u88ab\u52d5\uff1a\u88ab\u8fd1\u8ddd\u96e2\u653b\u64ca\u6253\u5230\u6642\uff0c10% \u6a5f\u7387\u8b93\u5c0d\u65b9\u6688\u7729 2 \u79d2\uff08\u982d\u76ee\u7121\u6548\uff09\u3002' },
+    sk_cls_icebreath:  { n: '\u5bd2\u51b0\u5674\u5410', type: 'atk', tier: 3, reqDk: 45, mp: 0, hpCost: 25, dmgType: 'magic', ele: 'water', target: 'all', multiDmg: [[7, 9]], status: { kind: 'freeze', force: true, pct: 15, dur: 3 }, desc: '\u5c0d\u5168\u90e8\u6575\u4eba\u9020\u6210\u6c34\u5c6c\u6027\u50b7\u5bb3\uff0c15% \u6a5f\u7387\u51b0\u51cd 3 \u79d2\uff08\u982d\u76ee\u4e0d\u6703\u88ab\u51b0\u51cd\uff09\u3002' }
   };
   
   var SI = 'assets/state-icons/', SKI = 'assets/icons/skills/';
   var ICON = {
     
-    sk_cls_masstele: SKI + '集體傳送術.png', sk_cls_darkblind: SKI + '暗黑盲咒.png', sk_cls_potfrost: SKI + '藥水霜化術.png',
-    sk_cls_greatreveal: SKI + '強力無所遁形術.png', sk_cls_ultrarez: SKI + '終極返生術.png', sk_cls_massslow: SKI + '集體緩速術.png',
-    sk_cls_polymorph: SKI + '變形術.png', sk_cls_createwpn: SKI + '創造魔法武器.png', sk_cls_eledown: SKI + '弱化屬性.png',
-    sk_cls_windshackle: SKI + '風之枷鎖.png', sk_cls_lifecall: SKI + '生命呼喚.png', sk_cls_cover: SKI + '援護盟友.png',
+    sk_cls_masstele: SKI + '\u96c6\u9ad4\u50b3\u9001\u8853.png', sk_cls_darkblind: SKI + '\u6697\u9ed1\u76f2\u5492.png', sk_cls_potfrost: SKI + '\u85e5\u6c34\u971c\u5316\u8853.png',
+    sk_cls_greatreveal: SKI + '\u5f37\u529b\u7121\u6240\u9041\u5f62\u8853.png', sk_cls_ultrarez: SKI + '\u7d42\u6975\u8fd4\u751f\u8853.png', sk_cls_massslow: SKI + '\u96c6\u9ad4\u7de9\u901f\u8853.png',
+    sk_cls_polymorph: SKI + '\u8b8a\u5f62\u8853.png', sk_cls_createwpn: SKI + '\u5275\u9020\u9b54\u6cd5\u6b66\u5668.png', sk_cls_eledown: SKI + '\u5f31\u5316\u5c6c\u6027.png',
+    sk_cls_windshackle: SKI + '\u98a8\u4e4b\u67b7\u9396.png', sk_cls_lifecall: SKI + '\u751f\u547d\u547c\u559a.png', sk_cls_cover: SKI + '\u63f4\u8b77\u76df\u53cb.png',
     
-    sk_cls_firebreath: SKI + '烈炎氣息.png', sk_cls_inspire: SKI + '激勵士氣.png', sk_cls_impact: SKI + '衝擊士氣.png',
-    sk_cls_wpnbreak: SKI + '武器破壞者.png', sk_cls_shockskin: SKI + '衝擊之膚.png',
-    sk_cls_illucrit: SKI + '暴擊.png', sk_cls_icebreath: SKI + '寒冰噴吐.png'
+    sk_cls_firebreath: SKI + '\u70c8\u708e\u6c23\u606f.png', sk_cls_inspire: SKI + '\u6fc0\u52f5\u58eb\u6c23.png', sk_cls_impact: SKI + '\u885d\u64ca\u58eb\u6c23.png',
+    sk_cls_wpnbreak: SKI + '\u6b66\u5668\u7834\u58de\u8005.png', sk_cls_shockskin: SKI + '\u885d\u64ca\u4e4b\u819a.png',
+    sk_cls_illucrit: SKI + '\u66b4\u64ca.png', sk_cls_icebreath: SKI + '\u5bd2\u51b0\u5674\u5410.png'
   };
   Object.keys(ICON).forEach(function (id) { if (SK[id]) SK[id].img = ICON[id]; });
   Object.keys(SK).forEach(function (id) { if (!DB.skills[id]) DB.skills[id] = SK[id]; });
   
-  try { if (DB.skills.sk_soul_up) { DB.skills.sk_soul_up.dur = 1200; DB.skills.sk_soul_up.effTxt = 'HP、MP 上限 +50%'; DB.skills.sk_soul_up.img = SKI + '靈魂昇華_原版.png'; } } catch (e) {}
+  try { if (DB.skills.sk_soul_up) { DB.skills.sk_soul_up.dur = 1200; DB.skills.sk_soul_up.effTxt = 'HP\u3001MP \u4e0a\u9650 +50%'; DB.skills.sk_soul_up.img = SKI + '\u9748\u9b42\u6607\u83ef_\u539f\u7248.png'; } } catch (e) {}
 
   
   var BK = {
-    bk_cls_masstele:    ['魔法書(集體傳送術)', 120000, 'sk_cls_masstele'],
-    bk_cls_potfrost:    ['魔法書(藥水霜化術)', 120000, 'sk_cls_potfrost'],
-    bk_cls_greatreveal: ['魔法書(強力無所遁形術)', 120000, 'sk_cls_greatreveal'],
-    bk_cls_ultrarez:    ['魔法書(終極返生術)', 250000, 'sk_cls_ultrarez'],
-    bk_cls_massslow:    ['魔法書(集體緩速術)', 250000, 'sk_cls_massslow'],
-    bk_cls_polymorph:   ['魔法書(變形術)', 120000, 'sk_cls_polymorph'],
-    bk_cls_createwpn:   ['魔法書(創造魔法武器)', 250000, 'sk_cls_createwpn'],
-    bk_cls_eledown:     ['精靈水晶(弱化屬性)', 30000, 'sk_cls_eledown'],
-    bk_cls_firebreath:  ['精靈水晶(烈炎氣息)', 30000, 'sk_cls_firebreath'],
-    bk_cls_windshackle: ['精靈水晶(風之枷鎖)', 60000, 'sk_cls_windshackle'],
-    bk_cls_lifecall:    ['精靈水晶(生命呼喚)', 60000, 'sk_cls_lifecall'],
-    bk_cls_inspire:     ['魔法書(激勵士氣)', 12400, 'sk_cls_inspire'],
-    bk_cls_impact:      ['魔法書(衝擊士氣)', 12400, 'sk_cls_impact'],
-    bk_cls_cover:       ['魔法書(援護盟友)', 12400, 'sk_cls_cover'],
-    bk_cls_darkblind:   ['黑暗精靈水晶(暗黑盲咒)', 2500, 'sk_cls_darkblind'],
-    bk_cls_illucrit:    ['記憶水晶(暴擊)', 1800, 'sk_cls_illucrit'],
-    bk_cls_wpnbreak:    ['記憶水晶(武器破壞者)', 10800, 'sk_cls_wpnbreak'],
-    bk_cls_shockskin:   ['龍騎士書板(衝擊之膚)', 10800, 'sk_cls_shockskin'],
-    bk_cls_icebreath:   ['龍騎士書板(寒冰噴吐)', 43200, 'sk_cls_icebreath']
+    bk_cls_masstele:    ['\u9b54\u6cd5\u66f8(\u96c6\u9ad4\u50b3\u9001\u8853)', 120000, 'sk_cls_masstele'],
+    bk_cls_potfrost:    ['\u9b54\u6cd5\u66f8(\u85e5\u6c34\u971c\u5316\u8853)', 120000, 'sk_cls_potfrost'],
+    bk_cls_greatreveal: ['\u9b54\u6cd5\u66f8(\u5f37\u529b\u7121\u6240\u9041\u5f62\u8853)', 120000, 'sk_cls_greatreveal'],
+    bk_cls_ultrarez:    ['\u9b54\u6cd5\u66f8(\u7d42\u6975\u8fd4\u751f\u8853)', 250000, 'sk_cls_ultrarez'],
+    bk_cls_massslow:    ['\u9b54\u6cd5\u66f8(\u96c6\u9ad4\u7de9\u901f\u8853)', 250000, 'sk_cls_massslow'],
+    bk_cls_polymorph:   ['\u9b54\u6cd5\u66f8(\u8b8a\u5f62\u8853)', 120000, 'sk_cls_polymorph'],
+    bk_cls_createwpn:   ['\u9b54\u6cd5\u66f8(\u5275\u9020\u9b54\u6cd5\u6b66\u5668)', 250000, 'sk_cls_createwpn'],
+    bk_cls_eledown:     ['\u7cbe\u9748\u6c34\u6676(\u5f31\u5316\u5c6c\u6027)', 30000, 'sk_cls_eledown'],
+    bk_cls_firebreath:  ['\u7cbe\u9748\u6c34\u6676(\u70c8\u708e\u6c23\u606f)', 30000, 'sk_cls_firebreath'],
+    bk_cls_windshackle: ['\u7cbe\u9748\u6c34\u6676(\u98a8\u4e4b\u67b7\u9396)', 60000, 'sk_cls_windshackle'],
+    bk_cls_lifecall:    ['\u7cbe\u9748\u6c34\u6676(\u751f\u547d\u547c\u559a)', 60000, 'sk_cls_lifecall'],
+    bk_cls_inspire:     ['\u9b54\u6cd5\u66f8(\u6fc0\u52f5\u58eb\u6c23)', 12400, 'sk_cls_inspire'],
+    bk_cls_impact:      ['\u9b54\u6cd5\u66f8(\u885d\u64ca\u58eb\u6c23)', 12400, 'sk_cls_impact'],
+    bk_cls_cover:       ['\u9b54\u6cd5\u66f8(\u63f4\u8b77\u76df\u53cb)', 12400, 'sk_cls_cover'],
+    bk_cls_darkblind:   ['\u9ed1\u6697\u7cbe\u9748\u6c34\u6676(\u6697\u9ed1\u76f2\u5492)', 2500, 'sk_cls_darkblind'],
+    bk_cls_illucrit:    ['\u8a18\u61b6\u6c34\u6676(\u66b4\u64ca)', 1800, 'sk_cls_illucrit'],
+    bk_cls_wpnbreak:    ['\u8a18\u61b6\u6c34\u6676(\u6b66\u5668\u7834\u58de\u8005)', 10800, 'sk_cls_wpnbreak'],
+    bk_cls_shockskin:   ['\u9f8d\u9a0e\u58eb\u66f8\u677f(\u885d\u64ca\u4e4b\u819a)', 10800, 'sk_cls_shockskin'],
+    bk_cls_icebreath:   ['\u9f8d\u9a0e\u58eb\u66f8\u677f(\u5bd2\u51b0\u5674\u5410)', 43200, 'sk_cls_icebreath']
   };
   var II = 'assets/icons/items/';
-  var OWN_BOOK = ['魔法書(集體傳送術)', '魔法書(藥水霜化術)', '魔法書(強力無所遁形術)', '魔法書(終極返生術)', '魔法書(集體緩速術)', '魔法書(變形術)',
-    '魔法書(創造魔法武器)', '魔法書(援護盟友)', '精靈水晶(弱化屬性)', '精靈水晶(風之枷鎖)', '精靈水晶(生命呼喚)',
-    '精靈水晶(烈炎氣息)', '魔法書(激勵士氣)', '魔法書(衝擊士氣)', '記憶水晶(暴擊)', '記憶水晶(武器破壞者)', '龍騎士書板(衝擊之膚)', '龍騎士書板(寒冰噴吐)'];
+  var OWN_BOOK = ['\u9b54\u6cd5\u66f8(\u96c6\u9ad4\u50b3\u9001\u8853)', '\u9b54\u6cd5\u66f8(\u85e5\u6c34\u971c\u5316\u8853)', '\u9b54\u6cd5\u66f8(\u5f37\u529b\u7121\u6240\u9041\u5f62\u8853)', '\u9b54\u6cd5\u66f8(\u7d42\u6975\u8fd4\u751f\u8853)', '\u9b54\u6cd5\u66f8(\u96c6\u9ad4\u7de9\u901f\u8853)', '\u9b54\u6cd5\u66f8(\u8b8a\u5f62\u8853)',
+    '\u9b54\u6cd5\u66f8(\u5275\u9020\u9b54\u6cd5\u6b66\u5668)', '\u9b54\u6cd5\u66f8(\u63f4\u8b77\u76df\u53cb)', '\u7cbe\u9748\u6c34\u6676(\u5f31\u5316\u5c6c\u6027)', '\u7cbe\u9748\u6c34\u6676(\u98a8\u4e4b\u67b7\u9396)', '\u7cbe\u9748\u6c34\u6676(\u751f\u547d\u547c\u559a)',
+    '\u7cbe\u9748\u6c34\u6676(\u70c8\u708e\u6c23\u606f)', '\u9b54\u6cd5\u66f8(\u6fc0\u52f5\u58eb\u6c23)', '\u9b54\u6cd5\u66f8(\u885d\u64ca\u58eb\u6c23)', '\u8a18\u61b6\u6c34\u6676(\u66b4\u64ca)', '\u8a18\u61b6\u6c34\u6676(\u6b66\u5668\u7834\u58de\u8005)', '\u9f8d\u9a0e\u58eb\u66f8\u677f(\u885d\u64ca\u4e4b\u819a)', '\u9f8d\u9a0e\u58eb\u66f8\u677f(\u5bd2\u51b0\u5674\u5410)'];
   var BOOK_IMG = function (n) {   
     if (OWN_BOOK.indexOf(n) >= 0) return II + n + '.png';
-    if (/^魔法書/.test(n)) return II + '魔法書(集體傳送術).png';
-    if (/^精靈水晶/.test(n)) return II + '精靈水晶(烈炎武器).png';
-    if (/^黑暗精靈水晶/.test(n)) return II + '黑暗精靈水晶(燃燒鬥志).png';
-    if (/^記憶水晶/.test(n)) return II + '記憶水晶(心靈破壞).png';
-    if (/^龍騎士書板/.test(n)) return II + '龍騎士書板(岩漿噴吐).png';
+    if (/^\u9b54\u6cd5\u66f8/.test(n)) return II + '\u9b54\u6cd5\u66f8(\u96c6\u9ad4\u50b3\u9001\u8853).png';
+    if (/^\u7cbe\u9748\u6c34\u6676/.test(n)) return II + '\u7cbe\u9748\u6c34\u6676(\u70c8\u708e\u6b66\u5668).png';
+    if (/^\u9ed1\u6697\u7cbe\u9748\u6c34\u6676/.test(n)) return II + '\u9ed1\u6697\u7cbe\u9748\u6c34\u6676(\u71c3\u71d2\u9b25\u5fd7).png';
+    if (/^\u8a18\u61b6\u6c34\u6676/.test(n)) return II + '\u8a18\u61b6\u6c34\u6676(\u5fc3\u9748\u7834\u58de).png';
+    if (/^\u9f8d\u9a0e\u58eb\u66f8\u677f/.test(n)) return II + '\u9f8d\u9a0e\u58eb\u66f8\u677f(\u5ca9\u6f3f\u5674\u5410).png';
     return '';
   };
   Object.keys(BK).forEach(function (id) {
     if (DB.items[id]) return;
     var b = BK[id], sk = DB.skills[b[2]];
-    DB.items[id] = { type: 'skillbk', n: b[0], p: b[1], sk: b[2], gachaWeight: 0, d: '封存著原版魔法「' + sk.n + '」的奧祕，只有頭目身上才找得到。', img: BOOK_IMG(b[0]) };
+    DB.items[id] = { type: 'skillbk', n: b[0], p: b[1], sk: b[2], gachaWeight: 0, d: '\u5c01\u5b58\u8457\u539f\u7248\u9b54\u6cd5\u300c' + sk.n + '\u300d\u7684\u5967\u7955\uff0c\u53ea\u6709\u982d\u76ee\u8eab\u4e0a\u624d\u627e\u5f97\u5230\u3002', img: BOOK_IMG(b[0]) };
   });
 
   
   var HI = 0.5, LO = 1;
   var DROPS = {
-    bk_cls_masstele:    [['大魔法師 歐林', HI], ['大魔法師 哈汀', HI]],
-    bk_cls_potfrost:    [['卡士柏', HI], ['須曼', HI], ['死亡騎士', HI], ['吉爾塔斯', HI]],
-    bk_cls_greatreveal: [['夢魘', HI], ['變形怪首領', HI]],
-    bk_cls_ultrarez:    [['黑長者', HI], ['叛亂的黑暗長老', HI], ['長老會議', HI]],
-    bk_cls_massslow:    [['長老．巴洛斯', HI], ['冰之女王', HI]],
-    bk_cls_polymorph:   [['變形怪首領', HI]],
-    bk_cls_createwpn:   [['黑暗大法師 哈汀', HI]],
-    bk_cls_eledown:     [['德雷克', LO], ['夢幻之島火精靈王', LO], ['夢幻之島水精靈王', LO], ['夢幻之島風精靈王', LO], ['夢幻之島地精靈王', LO]],
-    bk_cls_firebreath:  [['伊弗利特', LO], ['火龍的雷歐', LO]],
-    bk_cls_windshackle: [['吉爾塔斯', LO], ['長老．巴陸德', LO], ['災厄的風精靈王', LO]],
-    bk_cls_lifecall:    [['夢幻之島水精靈王', LO], ['破滅的水精靈王', LO]],
-    bk_cls_inspire:     [['飛龍', HI], ['龍之谷的古老飛龍', HI]],
-    bk_cls_impact:      [['不死鳥', HI], ['冰之女王', HI]],
-    bk_cls_cover:       [['反王肯恩', HI], ['暴走的古代高崙', HI]],
-    bk_cls_darkblind:   [['暗殺軍王史雷佛', LO]],
-    bk_cls_illucrit:    [['不幸的幻象眼魔', LO]],
-    bk_cls_wpnbreak:    [['歪曲的吉安尼', LO]],
-    bk_cls_shockskin:   [['黑鱗的幼龍', LO], ['斷劍的龍騎士', LO]],
-    bk_cls_icebreath:   [['破滅的法利昂', LO], ['法利昂', LO]]
+    bk_cls_masstele:    [['\u5927\u9b54\u6cd5\u5e2b \u6b50\u6797', HI], ['\u5927\u9b54\u6cd5\u5e2b \u54c8\u6c40', HI]],
+    bk_cls_potfrost:    [['\u5361\u58eb\u67cf', HI], ['\u9808\u66fc', HI], ['\u6b7b\u4ea1\u9a0e\u58eb', HI], ['\u5409\u723e\u5854\u65af', HI]],
+    bk_cls_greatreveal: [['\u5922\u9b58', HI], ['\u8b8a\u5f62\u602a\u9996\u9818', HI]],
+    bk_cls_ultrarez:    [['\u9ed1\u9577\u8005', HI], ['\u53db\u4e82\u7684\u9ed1\u6697\u9577\u8001', HI], ['\u9577\u8001\u6703\u8b70', HI]],
+    bk_cls_massslow:    [['\u9577\u8001\uff0e\u5df4\u6d1b\u65af', HI], ['\u51b0\u4e4b\u5973\u738b', HI]],
+    bk_cls_polymorph:   [['\u8b8a\u5f62\u602a\u9996\u9818', HI]],
+    bk_cls_createwpn:   [['\u9ed1\u6697\u5927\u6cd5\u5e2b \u54c8\u6c40', HI]],
+    bk_cls_eledown:     [['\u5fb7\u96f7\u514b', LO], ['\u5922\u5e7b\u4e4b\u5cf6\u706b\u7cbe\u9748\u738b', LO], ['\u5922\u5e7b\u4e4b\u5cf6\u6c34\u7cbe\u9748\u738b', LO], ['\u5922\u5e7b\u4e4b\u5cf6\u98a8\u7cbe\u9748\u738b', LO], ['\u5922\u5e7b\u4e4b\u5cf6\u5730\u7cbe\u9748\u738b', LO]],
+    bk_cls_firebreath:  [['\u4f0a\u5f17\u5229\u7279', LO], ['\u706b\u9f8d\u7684\u96f7\u6b50', LO]],
+    bk_cls_windshackle: [['\u5409\u723e\u5854\u65af', LO], ['\u9577\u8001\uff0e\u5df4\u9678\u5fb7', LO], ['\u707d\u5384\u7684\u98a8\u7cbe\u9748\u738b', LO]],
+    bk_cls_lifecall:    [['\u5922\u5e7b\u4e4b\u5cf6\u6c34\u7cbe\u9748\u738b', LO], ['\u7834\u6ec5\u7684\u6c34\u7cbe\u9748\u738b', LO]],
+    bk_cls_inspire:     [['\u98db\u9f8d', HI], ['\u9f8d\u4e4b\u8c37\u7684\u53e4\u8001\u98db\u9f8d', HI]],
+    bk_cls_impact:      [['\u4e0d\u6b7b\u9ce5', HI], ['\u51b0\u4e4b\u5973\u738b', HI]],
+    bk_cls_cover:       [['\u53cd\u738b\u80af\u6069', HI], ['\u66b4\u8d70\u7684\u53e4\u4ee3\u9ad8\u5d19', HI]],
+    bk_cls_darkblind:   [['\u6697\u6bba\u8ecd\u738b\u53f2\u96f7\u4f5b', LO]],
+    bk_cls_illucrit:    [['\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54', LO]],
+    bk_cls_wpnbreak:    [['\u6b6a\u66f2\u7684\u5409\u5b89\u5c3c', LO]],
+    bk_cls_shockskin:   [['\u9ed1\u9c57\u7684\u5e7c\u9f8d', LO], ['\u65b7\u528d\u7684\u9f8d\u9a0e\u58eb', LO]],
+    bk_cls_icebreath:   [['\u7834\u6ec5\u7684\u6cd5\u5229\u6602', LO], ['\u6cd5\u5229\u6602', LO]]
   };
   if (typeof MOB_DROPS !== 'undefined') Object.keys(DROPS).forEach(function (bk) {
     DROPS[bk].forEach(function (r) {
@@ -197,7 +197,7 @@
   }
 
   
-  var KINDS = { afkFrog: '變成青蛙', afkDarkBlind: '暗黑失明', afkPotFrost: '藥水霜化', afkEleDown: '屬性弱化', afkShackle: '風之枷鎖', afkWpnBreak: '武器破壞', afkMassSlow: '集體緩速' };
+  var KINDS = { afkFrog: '\u8b8a\u6210\u9752\u86d9', afkDarkBlind: '\u6697\u9ed1\u5931\u660e', afkPotFrost: '\u85e5\u6c34\u971c\u5316', afkEleDown: '\u5c6c\u6027\u5f31\u5316', afkShackle: '\u98a8\u4e4b\u67b7\u9396', afkWpnBreak: '\u6b66\u5668\u7834\u58de', afkMassSlow: '\u96c6\u9ad4\u7de9\u901f' };
   try { Object.keys(KINDS).forEach(function (k) { STATUS_NAME[k] = KINDS[k]; }); } catch (e) {}
   try { ['afkDarkBlind'].forEach(function (k) { if (BOSS_IMMUNE.indexOf(k) < 0) BOSS_IMMUNE.push(k); }); var bi = BOSS_IMMUNE.indexOf('afkFrog'); if (bi >= 0) BOSS_IMMUNE.splice(bi, 1); } catch (e) {}
   var freeMode = function () { try { var G = W.GiranCombat; return !!(G && G.inWorld() && G.field && G.field.ready()); } catch (e) { return false; } };
@@ -208,21 +208,21 @@
   var oApply = W.applyMobStatus;
   if (typeof oApply === 'function') {
     W.applyMobStatus = function (m, st, skillName) {
-      if (m && m.boss && st && st.kind === 'afkDarkBlind') { try { log('<span class="' + col(m) + '">' + m.n + '</span> 是頭目，' + (skillName || '這個法術') + '沒有效果。', 'miss'); } catch (e) {} return; }
+      if (m && m.boss && st && st.kind === 'afkDarkBlind') { try { log('<span class="' + col(m) + '">' + m.n + '</span> \u662f\u982d\u76ee\uff0c' + (skillName || '\u9019\u500b\u6cd5\u8853') + '\u6c92\u6709\u6548\u679c\u3002', 'miss'); } catch (e) {} return; }
       
       if (m && m.boss && st && st.kind === 'afkFrog') {
         if (!(m._afkPolyUntil > T())) { m.ac = N(m.ac) + POLY.ac; m.mr = N(m.mr) - POLY.mr; }
         m._afkPolyUntil = T() + POLY.dur;
-        log('<span class="' + col(m) + '">' + m.n + '</span> 被變形術扭曲了形體：AC +' + POLY.ac + '、魔防 −' + POLY.mr + '，持續 30 秒。');
+        log('<span class="' + col(m) + '">' + m.n + '</span> \u88ab\u8b8a\u5f62\u8853\u626d\u66f2\u4e86\u5f62\u9ad4\uff1aAC +' + POLY.ac + '\u3001\u9b54\u9632 \u2212' + POLY.mr + '\uff0c\u6301\u7e8c 30 \u79d2\u3002');
         return;
       }
       if (m && st && KINDS[st.kind]) { if (!m.st) m.st = (typeof newMobStatus === 'function') ? newMobStatus() : {}; ensureKinds(m.st); }
       var r = oApply.apply(this, arguments);
       try {
         
-        if (m && m.boss && st && st.kind === 'slow' && skillName === '集體緩速術' && m.st && m.st.slow > 150) m.st.slow = 150;
+        if (m && m.boss && st && st.kind === 'slow' && skillName === '\u96c6\u9ad4\u7de9\u901f\u8853' && m.st && m.st.slow > 150) m.st.slow = 150;
         
-        if (m && st && st.kind === 'slow' && skillName === '集體緩速術' && m.st && m.st.slow > 0 && !freeMode()) { ensureKinds(m.st); m.st.afkMassSlow = Math.max(N(m.st.afkMassSlow), m.st.slow); }
+        if (m && st && st.kind === 'slow' && skillName === '\u96c6\u9ad4\u7de9\u901f\u8853' && m.st && m.st.slow > 0 && !freeMode()) { ensureKinds(m.st); m.st.afkMassSlow = Math.max(N(m.st.afkMassSlow), m.st.slow); }
         if (m && m.st && st && st.kind === 'afkPotFrost' && m.st.afkPotFrost > 0) {
           if (!m._afkPfSaved) { m._afkPfSaved = { nbr: !!m._noBossRegen, rh: m.regenHp || 0 }; } m._noBossRegen = true; m.regenHp = 0;
           m._afkPfStop = T() + 50;   
@@ -279,10 +279,10 @@
   takenMods.push(function (ent, mob, kind) {
     try {
       if (kind === 'magic' || !mob) return 1;
-      if (!mob.boss && mob.curHp > 0 && knows(ent, 'sk_cls_shockskin') && !/弓|射手|弩|投擲|狙擊|槍手/.test(mob.n || '') && Math.random() < 0.10) {
+      if (!mob.boss && mob.curHp > 0 && knows(ent, 'sk_cls_shockskin') && !/\u5f13|\u5c04\u624b|\u5f29|\u6295\u64f2|\u72d9\u64ca|\u69cd\u624b/.test(mob.n || '') && Math.random() < 0.10) {
         if (!mob.st) mob.st = newMobStatus();
         mob.st.stun = Math.max(N(mob.st.stun), 20);
-        log('<span class="text-sky-300">【衝擊之膚】</span><span class="' + col(mob) + '">' + mob.n + '</span> 被反震得暈眩了 2 秒。');
+        log('<span class="text-sky-300">\u3010\u885d\u64ca\u4e4b\u819a\u3011</span><span class="' + col(mob) + '">' + mob.n + '</span> \u88ab\u53cd\u9707\u5f97\u6688\u7729\u4e86 2 \u79d2\u3002');
       }
       if (mob.st && N(mob.st.afkWpnBreak) > 0) return 0.85;
     } catch (e) {}
@@ -335,32 +335,32 @@
   function mpCost(sk) { var p = P(); try { return p.d.getMpCost(sk.mp, sk.tier); } catch (e) { return N(sk.mp); } }
   function canUse(sid, quiet) {
     var p = P(), sk = DB.skills[sid]; if (!p || !sk || p.dead || !knows(p, sid)) return false;
-    if (p.statuses && (p.statuses.silence > 0 || p.statuses.magicseal > 0 || p.statuses.stun > 0 || p.statuses.freeze > 0 || p.statuses.stone > 0 || p.statuses.sleep > 0 || p.statuses.paralyze > 0)) { if (!quiet) try { logSys('你目前無法施法。'); } catch (e) {} return false; }
+    if (p.statuses && (p.statuses.silence > 0 || p.statuses.magicseal > 0 || p.statuses.stun > 0 || p.statuses.freeze > 0 || p.statuses.stone > 0 || p.statuses.sleep > 0 || p.statuses.paralyze > 0)) { if (!quiet) try { logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u65bd\u6cd5\u3002'); } catch (e) {} return false; }
     var need; try { need = skillReqLv(sk, sid); } catch (e) { need = undefined; }
-    if (need === undefined || p.lv < need) { if (!quiet) try { logSys('等級不足，無法使用此技能。'); } catch (e) {} return false; }
-    if (sk.reqEle && p.elfEle !== sk.reqEle) { if (!quiet) try { logSys('屬性不符，無法使用此技能。'); } catch (e) {} return false; }
-    if (N(p.manualCd && p.manualCd[sid]) > 0) { if (!quiet) try { logSys('技能冷卻中。'); } catch (e) {} return false; }
-    if (N(p.mp) < mpCost(sk)) { if (!quiet) try { logSys('MP 不足。'); } catch (e) {} return false; }
+    if (need === undefined || p.lv < need) { if (!quiet) try { logSys('\u7b49\u7d1a\u4e0d\u8db3\uff0c\u7121\u6cd5\u4f7f\u7528\u6b64\u6280\u80fd\u3002'); } catch (e) {} return false; }
+    if (sk.reqEle && p.elfEle !== sk.reqEle) { if (!quiet) try { logSys('\u5c6c\u6027\u4e0d\u7b26\uff0c\u7121\u6cd5\u4f7f\u7528\u6b64\u6280\u80fd\u3002'); } catch (e) {} return false; }
+    if (N(p.manualCd && p.manualCd[sid]) > 0) { if (!quiet) try { logSys('\u6280\u80fd\u51b7\u537b\u4e2d\u3002'); } catch (e) {} return false; }
+    if (N(p.mp) < mpCost(sk)) { if (!quiet) try { logSys('MP \u4e0d\u8db3\u3002'); } catch (e) {} return false; }
     return true;
   }
   function pay(sid) { var p = P(), sk = DB.skills[sid]; p.mp -= mpCost(sk); if (!p.manualCd) p.manualCd = {}; p.manualCd[sid] = CD[sid]; try { calcStats(); updateUI(); } catch (e) {} }
   function lifeCall(quiet) {
     if (!canUse('sk_cls_lifecall', quiet)) return false;
     var a = allies().filter(function (x) { return x._downed; })[0];
-    if (!a) { if (!quiet) try { logSys('沒有倒下的傭兵。'); } catch (e) {} return false; }
+    if (!a) { if (!quiet) try { logSys('\u6c92\u6709\u5012\u4e0b\u7684\u50ad\u5175\u3002'); } catch (e) {} return false; }
     pay('sk_cls_lifecall');
-    try { _reviveAllyDone(a, '生命呼喚'); } catch (e) { a._downed = false; }
+    try { _reviveAllyDone(a, '\u751f\u547d\u547c\u559a'); } catch (e) { a._downed = false; }
     a.curHp = a.mhp || a.curHp;
-    log('<span class="text-emerald-300 font-bold">生命呼喚！</span>' + (a._allyName || '傭兵') + ' 被生命之力喚回，HP 全滿。', 'heal');
+    log('<span class="text-emerald-300 font-bold">\u751f\u547d\u547c\u559a\uff01</span>' + (a._allyName || '\u50ad\u5175') + ' \u88ab\u751f\u547d\u4e4b\u529b\u559a\u56de\uff0cHP \u5168\u6eff\u3002', 'heal');
     return true;
   }
   function cover(quiet) {
     if (!canUse('sk_cls_cover', quiet)) return false;
     var list = allies().filter(function (x) { return !x._downed && N(x.curHp) > 0; });
-    if (!list.length) { if (!quiet) try { logSys('沒有可援護的傭兵。'); } catch (e) {} return false; }
+    if (!list.length) { if (!quiet) try { logSys('\u6c92\u6709\u53ef\u63f4\u8b77\u7684\u50ad\u5175\u3002'); } catch (e) {} return false; }
     pay('sk_cls_cover');
     list.forEach(function (a) { a.curHp = Math.min(N(a.mhp), N(a.curHp) + Math.floor(N(a.mhp) * 0.2)); });
-    log('<span class="text-amber-300 font-bold">援護盟友！</span>傭兵全部回到你身邊，各回復 20% HP。', 'heal');
+    log('<span class="text-amber-300 font-bold">\u63f4\u8b77\u76df\u53cb\uff01</span>\u50ad\u5175\u5168\u90e8\u56de\u5230\u4f60\u8eab\u908a\uff0c\u5404\u56de\u5fa9 20% HP\u3002', 'heal');
     return true;
   }
   var oManual = W.manualCast;
@@ -387,8 +387,8 @@
         if (p && !p.dead && !duel && rezReady()) {
           p._afkUltraRezAt = T() + REZ_CD;
           p.hp = p.mhp; p.mp = p.mmp;
-          log('<span class="text-yellow-300 font-bold">終極返生術 發動！你倒下的瞬間以滿血滿魔重新站起。</span>', 'heal');
-          try { if (typeof playSelfFx === 'function') playSelfFx('返生術'); } catch (e) {}
+          log('<span class="text-yellow-300 font-bold">\u7d42\u6975\u8fd4\u751f\u8853 \u767c\u52d5\uff01\u4f60\u5012\u4e0b\u7684\u77ac\u9593\u4ee5\u6eff\u8840\u6eff\u9b54\u91cd\u65b0\u7ad9\u8d77\u3002</span>', 'heal');
+          try { if (typeof playSelfFx === 'function') playSelfFx('\u8fd4\u751f\u8853'); } catch (e) {}
           try { updateUI(); } catch (e) {}
           return;
         }
@@ -401,9 +401,9 @@
     var p = P(); if (!p || p.dead || !rezReady()) return;
     var a = allies().filter(function (x) { return x._downed; })[0]; if (!a) return;
     p._afkUltraRezAt = T() + REZ_CD;
-    try { _reviveAllyDone(a, '終極返生術'); } catch (e) { a._downed = false; }
+    try { _reviveAllyDone(a, '\u7d42\u6975\u8fd4\u751f\u8853'); } catch (e) { a._downed = false; }
     a.curHp = a.mhp || a.curHp; a.mp = a.mmp || a.mp;
-    log('<span class="text-yellow-300 font-bold">終極返生術 發動！</span>' + (a._allyName || '傭兵') + ' 以滿血滿魔重新站起。', 'heal');
+    log('<span class="text-yellow-300 font-bold">\u7d42\u6975\u8fd4\u751f\u8853 \u767c\u52d5\uff01</span>' + (a._allyName || '\u50ad\u5175') + ' \u4ee5\u6eff\u8840\u6eff\u9b54\u91cd\u65b0\u7ad9\u8d77\u3002', 'heal');
   }
 
   

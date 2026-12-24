@@ -1,4 +1,4 @@
-﻿
+
 
 (function (W) {
   'use strict';
@@ -37,9 +37,9 @@
   var initRec = function (id, set) { try { var m = JSON.parse(localStorage.getItem(INIT_KEY) || '{}'); if (set && !m[id]) { m[id] = Date.now(); localStorage.setItem(INIT_KEY, JSON.stringify(m)); } return m[id] || 0; } catch (e) { return 0; } };
 
   
-  var GL = '̷̸̵̴░▒▓█▙▛▜▟◈◇⌇⌁⍜⍉⎔⏃⏚';
+  var GL = '\u0337\u0338\u0335\u0334\u2591\u2592\u2593\u2588\u2599\u259b\u259c\u259f\u25c8\u25c7\u2307\u2301\u235c\u2349\u2394\u23c3\u23da';
   var garble = function (n) { var s = ''; for (var i = 0; i < n; i++) s += GL.charAt(Math.floor(Math.random() * GL.length)); return s; };
-  DB.items.afk_glitch = { n: garble(6), type: 'misc', p: 0, gachaWeight: 0, noSell: true, noTrade: true, c: 'text-slate-500', img: 'assets/icons/items/原石碎片.png', d: garble(18) };
+  DB.items.afk_glitch = { n: garble(6), type: 'misc', p: 0, gachaWeight: 0, noSell: true, noTrade: true, c: 'text-slate-500', img: 'assets/icons/items/\u539f\u77f3\u788e\u7247.png', d: garble(18) };
 
   
   var policy = W.LineageOwnerPolicy || { roles: [] };
@@ -156,7 +156,7 @@
     else { if (p.eq[ref.k] !== it) return; p.eq[ref.k] = null; }
     a.q.push({ it: it, at: Date.now(), why: why });
     var d = DB.items[it.id];
-    sys('<span class="text-red-300 font-bold">⚠ 「' + (d ? d.n : '？') + '」的取得紀錄異常，已移到隔離區，3 天後刪除。</span>');
+    sys('<span class="text-red-300 font-bold">\u26a0 \u300c' + (d ? d.n : '\uff1f') + '\u300d\u7684\u53d6\u5f97\u7d00\u9304\u7570\u5e38\uff0c\u5df2\u79fb\u5230\u9694\u96e2\u5340\uff0c3 \u5929\u5f8c\u522a\u9664\u3002</span>');
     return true;
   };
 
@@ -170,7 +170,7 @@
     var p = P(); if (!p || p.classicMode) return;
     var a = store(p), changed = false;
     var back = a.q.filter(function (x) { return x && x.it && x.it.id !== 'afk_glitch'; });
-    if (back.length) { back.forEach(function (x) { p.inv.push(x.it); }); sys('<span class="text-emerald-300">先前移到隔離區的 ' + back.length + ' 件道具已放回背包。</span>'); changed = true; }
+    if (back.length) { back.forEach(function (x) { p.inv.push(x.it); }); sys('<span class="text-emerald-300">\u5148\u524d\u79fb\u5230\u9694\u96e2\u5340\u7684 ' + back.length + ' \u4ef6\u9053\u5177\u5df2\u653e\u56de\u80cc\u5305\u3002</span>'); changed = true; }
     if (a.q.length) { a.q = []; changed = true; }
     a.sp = []; delete a.honey;
     allItems(p).forEach(function (r) { if (r.it.id === 'afk_glitch' && r.where === 'inv') { var i = p.inv.indexOf(r.it); if (i >= 0) { p.inv.splice(i, 1); changed = true; } } });
@@ -345,7 +345,7 @@
           if (need > 0 && a.sh + need > availH(a)) return;
           if (need > 0) { a.sh += need; acctSave(a); }
           x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); fixed++;
-          try { sys('<span class="text-emerald-300">密奧卡的封印解除了。</span>'); } catch (e) {}
+          try { sys('<span class="text-emerald-300">\u5bc6\u5967\u5361\u7684\u5c01\u5370\u89e3\u9664\u4e86\u3002</span>'); } catch (e) {}
         });
       });
       
@@ -360,16 +360,16 @@
         var free = function (x, cost) { if (!(Number(x.t) < due)) return; x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); freed++; };
         list.forEach(function (it) { if (it && !it.afkDup && sKind(it.id) && it.acs && sealedStamp(it.acs)) free(it.acs, costNow(it)); });
         mioXs.forEach(function (x) { if (sealedStamp(x)) free(x, SEAL_H.genesis); });
-        if (freed) { fixed += freed; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印期滿，封印中的道具（' + freed + ' 件）全部解除了。</span>'); } catch (e) {} }
+        if (freed) { fixed += freed; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">\u5c01\u5370\u671f\u6eff\uff0c\u5c01\u5370\u4e2d\u7684\u9053\u5177\uff08' + freed + ' \u4ef6\uff09\u5168\u90e8\u89e3\u9664\u4e86\u3002</span>'); } catch (e) {} }
       }
       if (availH() >= ONCE_H || Date.now() >= ONCE_DUE) {
         var all400 = availH() >= ONCE_H;
         var freed2 = 0, free2 = function (x, cost) { if (!all400 && !(Number(x.t) < ONCE_DUE)) return; x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); freed2++; };
         list.forEach(function (it) { if (it && !it.afkDup && sKind(it.id) && it.acs && sealedStamp(it.acs)) free2(it.acs, costNow(it)); });
         mioXs.forEach(function (x) { if (sealedStamp(x)) free2(x, SEAL_H.genesis); });
-        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印解除：' + (all400 ? '帳號遊玩滿 400 小時，' : '12/1 之前封印的') + '道具（' + freed2 + ' 件）全部解除了。</span>'); } catch (e) {} }
+        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">\u5c01\u5370\u89e3\u9664\uff1a' + (all400 ? '\u5e33\u865f\u904a\u73a9\u6eff 400 \u5c0f\u6642\uff0c' : '12/1 \u4e4b\u524d\u5c01\u5370\u7684') + '\u9053\u5177\uff08' + freed2 + ' \u4ef6\uff09\u5168\u90e8\u89e3\u9664\u4e86\u3002</span>'); } catch (e) {} }
       }
-      var n = 0; list.forEach(function (it) { if (unsealOne(it)) { n++; try { sys('<span class="text-emerald-300">「' + (DB.items[it.id] ? DB.items[it.id].n : it.id) + '」的封印解除了。</span>'); } catch (e) {} } });
+      var n = 0; list.forEach(function (it) { if (unsealOne(it)) { n++; try { sys('<span class="text-emerald-300">\u300c' + (DB.items[it.id] ? DB.items[it.id].n : it.id) + '\u300d\u7684\u5c01\u5370\u89e3\u9664\u4e86\u3002</span>'); } catch (e) {} } });
       if (n || fixed) { sealCache = new WeakMap(); try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }
       if (n || fixed) { try { allySrcSync(p, allyBefore); } catch (e) {} }
       if (wh && whList.some(function (it, i) { return JSON.stringify(it.acs || null) !== whBefore[i]; })) { try { if (typeof saveWarehouse === 'function') saveWarehouse(wh); } catch (e) {} whCache.t = 0; }
@@ -459,7 +459,7 @@
     var step = function (x, cost, isT) {
       if (found) return;
       if (!x) { if (isT) found = { h: 0 }; return; }
-      if (x.k !== stSig(x)) { if (isT) found = { never: '印記不符' }; return; }
+      if (x.k !== stSig(x)) { if (isT) found = { never: '\u5370\u8a18\u4e0d\u7b26' }; return; }
       if (!x.f) return;
       var need = Math.max(0, cost - (Number(x.c) || 0)); acc += need;
       if (isT) found = { h: Math.max(0, acc - have) };
@@ -470,7 +470,7 @@
     petGear().forEach(function (x) { list.push(x); });
     whSealed(whLoad(false)).forEach(function (x) { list.push(x); });
     list.forEach(function (it) { if (!it || typeof it !== 'object' || it.afkDup || !sKind(it.id) || stampOk(it.acs)) return; step(it.acs, costNow(it), it === target || !!(target && it.uid != null && it.uid === target.uid && it.id === target.id)); });    
-    if (!found && target && target.afkDup) found = { never: '複本' };
+    if (!found && target && target.afkDup) found = { never: '\u8907\u672c' };
     try {
       var D = W.__afkAcSealDue(), tx = target ? target.acs : (mioI >= 0 && p.afkMio && p.afkMio.acg ? p.afkMio.acg[mioI] : null);
       if (found && !found.never) { if (tx && Number(tx.t) < ONCE_DUE) return { h: 0 }; var ah = availH(); return { h: Math.max(0, ONCE_H - ah), acct: ah }; }
@@ -485,8 +485,8 @@
     var mi = mioIdx(item), on = mi >= 0 ? mioSealed(item) : (W.__afkAcSealedItem && W.__afkAcSealedItem(item));
     if (!on) return '';
     var L = null; try { L = mi >= 0 ? sealLeft(null, mi) : sealLeft(item, -1); } catch (e) {}
-    var t = !L ? '' : (L.acct != null && L.h > 0) ? '帳號目前 ' + Math.floor(L.acct).toLocaleString() + '／400 小時，滿 400 小時自動解除' : L.never ? (L.never === '複本' ? '同一件道具出現在兩處，不會自動解除' : '不會自動解除') : L.due != null ? (L.t > 0 ? '約 ' + Math.ceil(L.t).toLocaleString() + ' 小時後（' + (new Date(L.due).getMonth() + 1) + '/' + new Date(L.due).getDate() + ' ' + ('0' + new Date(L.due).getHours()).slice(-2) + ':' + ('0' + new Date(L.due).getMinutes()).slice(-2) + '）自動解除' : '一分鐘內自動解除') : L.h > 0 ? '再遊玩約 ' + Math.ceil(L.h).toLocaleString() + ' 小時自動解除' : '一分鐘內自動解除';
-    return '<span class="font-bold" style="color:#f87171;border:1px solid #f87171;border-radius:4px;padding:0 6px;margin-right:4px">封印</span>' + (t ? '<span style="color:#fca5a5;font-size:12px">' + t + '</span>' : '') + '<br>';
+    var t = !L ? '' : (L.acct != null && L.h > 0) ? '\u5e33\u865f\u76ee\u524d ' + Math.floor(L.acct).toLocaleString() + '\uff0f400 \u5c0f\u6642\uff0c\u6eff 400 \u5c0f\u6642\u81ea\u52d5\u89e3\u9664' : L.never ? (L.never === '\u8907\u672c' ? '\u540c\u4e00\u4ef6\u9053\u5177\u51fa\u73fe\u5728\u5169\u8655\uff0c\u4e0d\u6703\u81ea\u52d5\u89e3\u9664' : '\u4e0d\u6703\u81ea\u52d5\u89e3\u9664') : L.due != null ? (L.t > 0 ? '\u7d04 ' + Math.ceil(L.t).toLocaleString() + ' \u5c0f\u6642\u5f8c\uff08' + (new Date(L.due).getMonth() + 1) + '/' + new Date(L.due).getDate() + ' ' + ('0' + new Date(L.due).getHours()).slice(-2) + ':' + ('0' + new Date(L.due).getMinutes()).slice(-2) + '\uff09\u81ea\u52d5\u89e3\u9664' : '\u4e00\u5206\u9418\u5167\u81ea\u52d5\u89e3\u9664') : L.h > 0 ? '\u518d\u904a\u73a9\u7d04 ' + Math.ceil(L.h).toLocaleString() + ' \u5c0f\u6642\u81ea\u52d5\u89e3\u9664' : '\u4e00\u5206\u9418\u5167\u81ea\u52d5\u89e3\u9664';
+    return '<span class="font-bold" style="color:#f87171;border:1px solid #f87171;border-radius:4px;padding:0 6px;margin-right:4px">\u5c01\u5370</span>' + (t ? '<span style="color:#fca5a5;font-size:12px">' + t + '</span>' : '') + '<br>';
   };
   W.__afkAcSealTag = sealTagHTML;
   var tagHook = function () {
@@ -541,7 +541,7 @@
       var st = (typeof state !== 'undefined' && state) || {};
       if (!inTick && !LOCAL() && external()) {   
         var p = P();
-        if (!unlocked && !isOwner(p)) { try { W.LineageTrace.note('f12', id, '×' + (Number(arguments[1]) || 1)); } catch (e) {} if (S_TIER(id) && Date.now() >= S_FROM) return giveGlitch(p); try { console.warn('炸雞勇者'); } catch (e) {} return false; }   
+        if (!unlocked && !isOwner(p)) { try { W.LineageTrace.note('f12', id, '×' + (Number(arguments[1]) || 1)); } catch (e) {} if (S_TIER(id) && Date.now() >= S_FROM) return giveGlitch(p); try { console.warn('\u70b8\u96de\u52c7\u8005'); } catch (e) {} return false; }   
         adminLog.push({ id: id, n: arguments[1], at: Date.now() });
         var pre1 = new Map(); (p && p.inv || []).forEach(function (x) { if (x) pre1.set(x, Number(x.cnt) || 1); });
         var r = oGain.apply(this, arguments);
@@ -666,7 +666,7 @@
   var gateClanGive = function () {
     try {
       var C = W.LineageClanRewards; if (!C || typeof C.give !== 'function' || C.give.__afkGate) return;
-      var mk = function (o, tag) { var f = function (x) { var st = null; try { st = C.status(); } catch (e) {} if (!st || !st.busy) { noteTamper(tag, x); throw Error('獎勵只能在結算時發放'); } return RA(o, this, arguments); }; f.__afkGate = true; return f; };
+      var mk = function (o, tag) { var f = function (x) { var st = null; try { st = C.status(); } catch (e) {} if (!st || !st.busy) { noteTamper(tag, x); throw Error('\u734e\u52f5\u53ea\u80fd\u5728\u7d50\u7b97\u6642\u767c\u653e'); } return RA(o, this, arguments); }; f.__afkGate = true; return f; };
       var g = mk(C.give, 'clanGive'), d = typeof C.diamonds === 'function' ? mk(C.diamonds, 'clanDia') : C.diamonds;
       try { C.give = g; C.diamonds = d; } catch (e) {}
       if (C.give !== g) { var C2 = {}; Object.keys(C).forEach(function (k) { C2[k] = C[k]; }); C2.give = g; C2.diamonds = d; W.LineageClanRewards = C2; }
@@ -692,7 +692,7 @@
           get: function () { return cur; },
           set: function (v) {
             if (!inTick && typeof v === 'number' && v > (typeof cur === 'number' ? cur : 0) && !LOCAL() && !unlocked && external() && !p.classicMode && !isOwner(p)) {
-              try { console.warn('炸雞勇者'); } catch (e) {}
+              try { console.warn('\u70b8\u96de\u52c7\u8005'); } catch (e) {}
               try { var a = store(p); (a.tam = a.tam || []).push([k, Math.min(v, 9e15), Date.now()]); if (a.tam.length > 30) a.tam.splice(0, a.tam.length - 30); W.LineageTrace.note('f12', k, Math.min(v, 9e15), p); } catch (e) {}
               return;
             }
@@ -718,7 +718,7 @@
           enumerable: true, configurable: false,
           get: function () { return cur; },
           set: function (v) {
-            if (!inTick && !LOCAL() && !unlocked && external() && !p.classicMode && !isOwner(p)) { noteTamper(k, JSON.stringify(v == null ? null : v).slice(0, 60)); try { console.warn('炸雞勇者'); } catch (e) {} return; }
+            if (!inTick && !LOCAL() && !unlocked && external() && !p.classicMode && !isOwner(p)) { noteTamper(k, JSON.stringify(v == null ? null : v).slice(0, 60)); try { console.warn('\u70b8\u96de\u52c7\u8005'); } catch (e) {} return; }
             if (v && typeof v === 'object') { try { Object.freeze(v); } catch (e) {} }
             cur = v;
           }
@@ -732,7 +732,7 @@
     var p = P();
     return p && !unlocked ? giveGlitch(p) : null;
   };
-  var trap = function () { try { W.LineageTrace.note('honey', '假入口', ''); } catch (e) {} var r = honey(); return r ? { ok: true, item: r } : { ok: true }; };
+  var trap = function () { try { W.LineageTrace.note('honey', '\u5047\u5165\u53e3', ''); } catch (e) {} var r = honey(); return r ? { ok: true, item: r } : { ok: true }; };
   ['giveItem', 'gmSpawn', 'addItem', 'cheatItem', 'addGold', 'setGold', 'addDiamond', 'setLevel', 'godMode', 'unlockAll', 'createItem', 'spawnItem', 'gmCommand', 'devTools', 'giveRelic'].forEach(function (k) { if (!(k in W)) W[k] = trap; });
   if (!W.DEBUG) W.DEBUG = { addItem: trap, giveGold: trap, spawn: trap };
 
@@ -740,21 +740,21 @@
   var old = W.LineageAdmin || {};
   var admin = {};
   Object.keys(old).forEach(function (k) { admin[k] = old[k]; });
-  admin.unlock = function (pw) { unlocked = dg(SALT + String(pw == null ? '' : pw)) === PWH; try { W.LineageTrace.note(unlocked ? 'pwd' : 'f12', unlocked ? '解鎖' : '密碼錯誤', ''); } catch (e) {} return unlocked; };
+  admin.unlock = function (pw) { unlocked = dg(SALT + String(pw == null ? '' : pw)) === PWH; try { W.LineageTrace.note(unlocked ? 'pwd' : 'f12', unlocked ? '\u89e3\u9396' : '\u5bc6\u78bc\u932f\u8aa4', ''); } catch (e) {} return unlocked; };
   admin.lock = function () { unlocked = false; return true; };
   
-  admin.allowImport = function () { if (!unlocked) return false; importAllowUntil = Date.now() + 600000; adminLog.push({ t: Date.now(), a: 'allowImport' }); return '已放行：10 分鐘內的下一次匯入不會被「舊進度」擋下（只放行一次）'; };
+  admin.allowImport = function () { if (!unlocked) return false; importAllowUntil = Date.now() + 600000; adminLog.push({ t: Date.now(), a: 'allowImport' }); return '\u5df2\u653e\u884c\uff1a10 \u5206\u9418\u5167\u7684\u4e0b\u4e00\u6b21\u532f\u5165\u4e0d\u6703\u88ab\u300c\u820a\u9032\u5ea6\u300d\u64cb\u4e0b\uff08\u53ea\u653e\u884c\u4e00\u6b21\uff09'; };
   admin.consumeImportAllow = function () { if (importAllowUntil > Date.now()) { importAllowUntil = 0; return true; } importAllowUntil = 0; return false; };
-  admin.quarantine = function () { if (!unlocked) return []; var p = P(); return p ? store(p).q.map(function (x, i) { var d = DB.items[x.it.id]; return i + ': ' + (d ? d.n : x.it.id) + '（' + x.why + '）'; }) : []; };
+  admin.quarantine = function () { if (!unlocked) return []; var p = P(); return p ? store(p).q.map(function (x, i) { var d = DB.items[x.it.id]; return i + ': ' + (d ? d.n : x.it.id) + '\uff08' + x.why + '\uff09'; }) : []; };
   admin.restore = function (i) { if (!unlocked) return false; var p = P(); if (!p) return false; var a = store(p), x = a.q[i]; if (!x) return false; a.q.splice(i, 1); a.seen[x.it.uid] = costOf(x.it); p.inv.push(x.it); try { updateUI(); } catch (e) {} return true; };
   admin.playHours = function () { var p = P(); return p ? Math.round(hours(p) * 100) / 100 : 0; };
   admin.log = function () { return unlocked ? adminLog.slice() : []; };
   admin.sealed = function () {
     if (!unlocked) return [];
     var p = P(); if (!p) return [];
-    return allItems(p).filter(function (r) { return sKind(r.it.id) && !stampOk(r.it.acs); }).map(function (r) { var d = DB.items[r.it.id]; return (d ? d.n : r.it.id) + '（' + (r.where === 'eq' ? '穿著' : '背包') + '・' + (r.it.acs ? (r.it.acs.f ? '太快' : '印記不符') : '沒有正當來源') + '）'; });
+    return allItems(p).filter(function (r) { return sKind(r.it.id) && !stampOk(r.it.acs); }).map(function (r) { var d = DB.items[r.it.id]; return (d ? d.n : r.it.id) + '\uff08' + (r.where === 'eq' ? '\u7a7f\u8457' : '\u80cc\u5305') + '\u30fb' + (r.it.acs ? (r.it.acs.f ? '\u592a\u5feb' : '\u5370\u8a18\u4e0d\u7b26') : '\u6c92\u6709\u6b63\u7576\u4f86\u6e90') + '\uff09'; });
   };
-  admin.tamper = function () { if (!unlocked) return []; var p = P(); return p ? ((store(p).tam || []).map(function (x) { return x[0] + ' → ' + x[1] + '（' + new Date(x[2]).toLocaleString() + '）'; })) : []; };
+  admin.tamper = function () { if (!unlocked) return []; var p = P(); return p ? ((store(p).tam || []).map(function (x) { return x[0] + ' \u2192 ' + x[1] + '\uff08' + new Date(x[2]).toLocaleString() + '\uff09'; })) : []; };
   admin.account = function () { if (!unlocked) return null; var a = acct(); return { hours: Math.round(a.ms / 36000) / 100, usedS: a.sh, left: Math.round(a.ms / 36000) / 100 - a.sh }; };
   try { Object.defineProperty(W, 'LineageAdmin', { value: Object.freeze(admin), writable: false, configurable: false, enumerable: true }); } catch (e) { W.LineageAdmin = Object.freeze(admin); }   
 
@@ -770,7 +770,7 @@
         var id = ident(pc);
         if (swapRef && swapVals && id && id === swapId && !swapOk && !isOwner(pc) && !unlocked && !LOCAL()) {
           var fixed = [];
-          GUARD_KEYS.forEach(function (k) { var o = swapVals[k], v = pc[k]; if (typeof o === 'number' && typeof v === 'number' && v > o) { pc[k] = o; fixed.push(k + ' ' + v + '→' + o); } });
+          GUARD_KEYS.forEach(function (k) { var o = swapVals[k], v = pc[k]; if (typeof o === 'number' && typeof v === 'number' && v > o) { pc[k] = o; fixed.push(k + ' ' + v + '\u2192' + o); } });
           if (fixed.length) noteTamper('playerSwap', fixed.join(','));
         }
         swapRef = pc; swapId = id; swapOk = false;
@@ -840,7 +840,7 @@
       
       try { var CK = W.__afkClock; if (CK && typeof _roleReadSavePlayer === 'function') { var q0 = _roleReadSavePlayer(slot != null ? slot : currentSlot); if (q0 && q0._clkSeen) CK.absorb(q0._clkSeen); } } catch (e) {}
       
-      try { var SS = W.__afkSaveShadow; if (SS && SS.checkSlot && SS.checkSlot(slot != null ? slot : currentSlot) === 'reverted') { noteTamper('lsEdit', 'slot ' + (slot != null ? slot : currentSlot)); sys('<span class="text-amber-300">角色存檔在遊戲外被修改過，已改回遊戲最後一次存的內容。</span>'); } } catch (e) {}
+      try { var SS = W.__afkSaveShadow; if (SS && SS.checkSlot && SS.checkSlot(slot != null ? slot : currentSlot) === 'reverted') { noteTamper('lsEdit', 'slot ' + (slot != null ? slot : currentSlot)); sys('<span class="text-amber-300">\u89d2\u8272\u5b58\u6a94\u5728\u904a\u6232\u5916\u88ab\u4fee\u6539\u904e\uff0c\u5df2\u6539\u56de\u904a\u6232\u6700\u5f8c\u4e00\u6b21\u5b58\u7684\u5167\u5bb9\u3002</span>'); } } catch (e) {}
       swapOk = true;
       var r = oLoad.apply(this, arguments); try { swapOk = true; if (swapCheck) swapCheck(); } catch (e) {} swapOk = false; try { scan(true); } catch (e) {}
       
@@ -849,8 +849,8 @@
       try { guardFields(P()); } catch (e) {}
       try { setTimeout(unsealTick, 1500); } catch (e) {}   
       try { var C2 = W.__afkClock, p2 = P(); if (C2 && p2) { p2._clkSeen = C2.seen();
-        if (C2.ahead() > 0) sys('<span class="text-amber-300">裝置的時間比實際時間快，遊戲以實際時間計算。</span>');
-        else if (C2.debt() > 0 && C2.until() > C2.raw()) sys('<span class="text-amber-300">裝置時間比上次遊玩時還早：關閉遊戲的期間不計離線收益，每日重置也照原本的時間，直到 ' + C2.fmt(C2.until()) + ' 之後恢復。</span>'); } } catch (e) {}
+        if (C2.ahead() > 0) sys('<span class="text-amber-300">\u88dd\u7f6e\u7684\u6642\u9593\u6bd4\u5be6\u969b\u6642\u9593\u5feb\uff0c\u904a\u6232\u4ee5\u5be6\u969b\u6642\u9593\u8a08\u7b97\u3002</span>');
+        else if (C2.debt() > 0 && C2.until() > C2.raw()) sys('<span class="text-amber-300">\u88dd\u7f6e\u6642\u9593\u6bd4\u4e0a\u6b21\u904a\u73a9\u6642\u9084\u65e9\uff1a\u95dc\u9589\u904a\u6232\u7684\u671f\u9593\u4e0d\u8a08\u96e2\u7dda\u6536\u76ca\uff0c\u6bcf\u65e5\u91cd\u7f6e\u4e5f\u7167\u539f\u672c\u7684\u6642\u9593\uff0c\u76f4\u5230 ' + C2.fmt(C2.until()) + ' \u4e4b\u5f8c\u6062\u5fa9\u3002</span>'); } } catch (e) {}
       return r;
     };
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
@@ -873,15 +873,15 @@
   (function () {
     var BLOOD = 'afk_blood_dia', AKEY = 'afk_curlog_v1', CSALT = 'cl:7d1:';
     var okCall = function () { var st = (typeof state !== 'undefined' && state) || {}; return LOCAL() || !external() || unlocked || isOwner(P()); };   
-    var deny = function () { try { console.warn('炸雞勇者'); } catch (e) {} };
+    var deny = function () { try { console.warn('\u70b8\u96de\u52c7\u8005'); } catch (e) {} };
     var pend = { d: 0, b: 0 };
     var wrapFn = function (obj, name, mk) { try { var o = obj && obj[name]; if (typeof o === 'function' && !o.__afkCur) { var f = mk(o); f.__afkCur = true; obj[name] = f; } } catch (e) {} };
-    wrapFn(W, 'pandoraAdjustSharedDiamonds', function (o) { return function __afkMoneyEntry(delta) { if (Number(delta) > 0 && !okCall()) { deny(); return { ok: false, error: '炸雞勇者' }; } var r = o.apply(this, arguments); if (r && r.ok && Number(delta) > 0) pend.d += Math.trunc(Number(delta)); return r; }; });
-    wrapFn(W, 'pandoraRestoreSharedDiamonds', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, error: '炸雞勇者' }; } var r = o.apply(this, arguments); rebase(true); return r; }; });   
+    wrapFn(W, 'pandoraAdjustSharedDiamonds', function (o) { return function __afkMoneyEntry(delta) { if (Number(delta) > 0 && !okCall()) { deny(); return { ok: false, error: '\u70b8\u96de\u52c7\u8005' }; } var r = o.apply(this, arguments); if (r && r.ok && Number(delta) > 0) pend.d += Math.trunc(Number(delta)); return r; }; });
+    wrapFn(W, 'pandoraRestoreSharedDiamonds', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, error: '\u70b8\u96de\u52c7\u8005' }; } var r = o.apply(this, arguments); rebase(true); return r; }; });   
     wrapFn(W, 'pandoraTestSetDiamonds', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return false; } return o.apply(this, arguments); }; });
     wrapFn(W, 'performWanderingBuyerTrade', function (o) { return function () { var b0 = 0; try { b0 = Number(W.pandoraGetSharedDiamonds()) || 0; } catch (e) {} var r = o.apply(this, arguments); try { var b1 = Number(W.pandoraGetSharedDiamonds()) || 0; if (b1 > b0) pend.d += b1 - b0; } catch (e) {} return r; }; });
     wrapFn(W.__afkGameHall, 'credit', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return false; } return o.apply(this, arguments); }; });
-    ['cashOut', 'topUp', 'buyIn'].forEach(function (k) { wrapFn(W.__afkPoker, k, function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, msg: '炸雞勇者' }; } return o.apply(this, arguments); }; }); });
+    ['cashOut', 'topUp', 'buyIn'].forEach(function (k) { wrapFn(W.__afkPoker, k, function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, msg: '\u70b8\u96de\u52c7\u8005' }; } return o.apply(this, arguments); }; }); });
     wrapFn(W, 'gainItem', function (o) { return function (id, n) { var r = o.apply(this, arguments); try { if (id === BLOOD && r) pend.b += Math.max(1, Math.floor(Number(n) || 1)); } catch (e) {} return r; }; });
     
     var whB = null;
@@ -907,23 +907,23 @@
       if (curP !== p) {   
         curP = p; if (whB == null) { try { whB = countWh(loadWarehouse()); } catch (e) { whB = 0; } }
         var a = aRead(), d0 = diaNow();
-        if (a && d0 != null) { if (a.bad) anom(r, 'dia', 0, '紀錄被改過'); else if (d0 > a.d) anom(r, 'dia', d0 - a.d, '遊戲沒開時增加'); }
+        if (a && d0 != null) { if (a.bad) anom(r, 'dia', 0, '\u7d00\u9304\u88ab\u6539\u904e'); else if (d0 > a.d) anom(r, 'dia', d0 - a.d, '\u904a\u6232\u6c92\u958b\u6642\u589e\u52a0'); }
         var ib = invB(p), mv0 = mvNew();
-        if (BA()) { var b0 = BA().get(); if (a && !a.bad && a.b != null && b0 - mv0 > a.b) anom(r, 'blood', b0 - mv0 - a.b, '遊戲沒開時增加'); ib = b0; }
-        else if (r.lb != null && ib > r.lb) anom(r, 'blood', ib - r.lb, '讀檔時比上次存檔多');
+        if (BA()) { var b0 = BA().get(); if (a && !a.bad && a.b != null && b0 - mv0 > a.b) anom(r, 'blood', b0 - mv0 - a.b, '\u904a\u6232\u6c92\u958b\u6642\u589e\u52a0'); ib = b0; }
+        else if (r.lb != null && ib > r.lb) anom(r, 'blood', ib - r.lb, '\u8b80\u6a94\u6642\u6bd4\u4e0a\u6b21\u5b58\u6a94\u591a');
         lastD = d0; lastB = BA() ? ib : ib + whB; pend.d = 0; pend.b = 0; if (d0 != null) aWrite(d0); r.lb = ib; prune(r); return;
       }
       var d = diaNow(), b = BA() ? BA().get() : invB(p) + (whB || 0), mv = mvNew(); pend.b += mv;
-      if (d != null && lastD != null) { var dd = d - lastD; if (dd > 0) { h[0] += dd; h[1] += Math.min(dd, pend.d); if (dd > pend.d) anom(r, 'dia', dd - pend.d, '沒有正規來源'); } }
+      if (d != null && lastD != null) { var dd = d - lastD; if (dd > 0) { h[0] += dd; h[1] += Math.min(dd, pend.d); if (dd > pend.d) anom(r, 'dia', dd - pend.d, '\u6c92\u6709\u6b63\u898f\u4f86\u6e90'); } }
       else if (pend.d > 0) h[1] += pend.d;
-      if (lastB != null) { var db = b - lastB; if (db > 0) { h[2] += db; h[3] += Math.min(db, pend.b); if (db > pend.b) anom(r, 'blood', db - pend.b, '沒有正規來源'); } }
+      if (lastB != null) { var db = b - lastB; if (db > 0) { h[2] += db; h[3] += Math.min(db, pend.b); if (db > pend.b) anom(r, 'blood', db - pend.b, '\u6c92\u6709\u6b63\u898f\u4f86\u6e90'); } }
       lastD = d; lastB = b; pend.d = 0; pend.b = 0; if (d != null) aWrite(d); r.lb = invB(p); prune(r);
     };
     setInterval(function () { try { check(); } catch (e) {} }, 30000);
     W.addEventListener('load', function () { setTimeout(function () { try { check(); } catch (e) {} }, 6000); });
     W.__afkCurLog = {
       check: check,
-      report: function () { if (!unlocked && !isOwner(P())) return '炸雞勇者'; var p = P(); if (!p) return null; var r = recOf(p); return { hours: Object.keys(r.h).sort().map(function (k) { var v = r.h[k]; return new Date(Number(k) * 3600000).toLocaleString('zh-TW') + '  龍鑽 +' + v[0] + '（正規 ' + v[1] + '）  血龍鑽 +' + v[2] + '（正規 ' + v[3] + '）'; }), anomalies: r.an.map(function (x) { return new Date(x[0]).toLocaleString('zh-TW') + ' ' + (x[1] === 'dia' ? '龍鑽' : '血龍鑽') + ' +' + x[2] + ' ' + x[3]; }) }; }
+      report: function () { if (!unlocked && !isOwner(P())) return '\u70b8\u96de\u52c7\u8005'; var p = P(); if (!p) return null; var r = recOf(p); return { hours: Object.keys(r.h).sort().map(function (k) { var v = r.h[k]; return new Date(Number(k) * 3600000).toLocaleString('zh-TW') + '  \u9f8d\u947d +' + v[0] + '\uff08\u6b63\u898f ' + v[1] + '\uff09  \u8840\u9f8d\u947d +' + v[2] + '\uff08\u6b63\u898f ' + v[3] + '\uff09'; }), anomalies: r.an.map(function (x) { return new Date(x[0]).toLocaleString('zh-TW') + ' ' + (x[1] === 'dia' ? '\u9f8d\u947d' : '\u8840\u9f8d\u947d') + ' +' + x[2] + ' ' + x[3]; }) }; }
     };
   })();
   

@@ -15,32 +15,32 @@
     
     
     const CASTLES = [
-        { id:'kent', name:'肯特城', icon:'🏰', enabled:true, legacy:true, row:1, col:2, palette:['#4a1519','#1f0b0d','#c15b5f','#fde7a3','#ef5b61','rgba(239,91,97,.24)'] },
-        { id:'windwood', name:'風木城', icon:'🌲', enabled:true, legacy:true, row:1, col:4, palette:['#143b2d','#091d16','#4f9b76','#c7f9d8','#42d392','rgba(66,211,146,.22)'] },
-        { id:'heine', name:'海音城', icon:'🌊', enabled:true, legacy:true, row:2, col:1, palette:['#123851','#091c29','#4d9ac2','#c9efff','#45bfe8','rgba(69,191,232,.22)'] },
-        { id:'orc_fortress', name:'妖魔堡', icon:'🪓', enabled:false, row:3, col:2, palette:['#3b3215','#1d180a','#8f7e35','#f2e7a5','#a6c957','rgba(166,201,87,.18)'] },
-        { id:'giran', name:'奇岩城', icon:'💰', enabled:false, row:2, col:5, palette:['#4b300d','#241704','#bd8330','#ffefad','#efa83b','rgba(239,168,59,.22)'] },
-        { id:'dwarf_castle', name:'侏儒城', icon:'⚒', enabled:false, row:3, col:4, palette:['#303941','#151a1f','#82909b','#e4edf2','#c98a5d','rgba(201,138,93,.18)'] },
-        { id:'aden', name:'亞丁城', icon:'👑', enabled:false, row:2, col:3, palette:['#3a2457','#190e2a','#c5a64f','#fff0a8','#ad8df2','rgba(197,166,79,.28)'] }
+        { id:'kent', name:'\u80af\u7279\u57ce', icon:'\ud83c\udff0', enabled:true, legacy:true, row:1, col:2, palette:['#4a1519','#1f0b0d','#c15b5f','#fde7a3','#ef5b61','rgba(239,91,97,.24)'] },
+        { id:'windwood', name:'\u98a8\u6728\u57ce', icon:'\ud83c\udf32', enabled:true, legacy:true, row:1, col:4, palette:['#143b2d','#091d16','#4f9b76','#c7f9d8','#42d392','rgba(66,211,146,.22)'] },
+        { id:'heine', name:'\u6d77\u97f3\u57ce', icon:'\ud83c\udf0a', enabled:true, legacy:true, row:2, col:1, palette:['#123851','#091c29','#4d9ac2','#c9efff','#45bfe8','rgba(69,191,232,.22)'] },
+        { id:'orc_fortress', name:'\u5996\u9b54\u5821', icon:'\ud83e\ude93', enabled:false, row:3, col:2, palette:['#3b3215','#1d180a','#8f7e35','#f2e7a5','#a6c957','rgba(166,201,87,.18)'] },
+        { id:'giran', name:'\u5947\u5ca9\u57ce', icon:'\ud83d\udcb0', enabled:false, row:2, col:5, palette:['#4b300d','#241704','#bd8330','#ffefad','#efa83b','rgba(239,168,59,.22)'] },
+        { id:'dwarf_castle', name:'\u4f8f\u5112\u57ce', icon:'\u2692', enabled:false, row:3, col:4, palette:['#303941','#151a1f','#82909b','#e4edf2','#c98a5d','rgba(201,138,93,.18)'] },
+        { id:'aden', name:'\u4e9e\u4e01\u57ce', icon:'\ud83d\udc51', enabled:false, row:2, col:3, palette:['#3a2457','#190e2a','#c5a64f','#fff0a8','#ad8df2','rgba(197,166,79,.28)'] }
     ];
     const LEGACY_CASTLES = new Set(CASTLES.filter(c => c.legacy).map(c => c.id));
 
     const STAGES = [
-        { id:'kent_outer_line', name:'城外戰線', map:'siege_v2_kent_outer', mapName:'肯特城外戰線', type:'kill', target:50, poolId:'kent_standard_guards', slots:5, bg:'assets/area/siege-v2/肯特村.png' },
-        { id:'kent_gate_battle', name:'正門攻堅', map:'siege_v2_kent_gate', mapName:'肯特城正門', type:'target', target:1, unitId:'kent_gate_v2', slots:1, bg:'assets/area/siege-v2/肯特城門HD.png' },
-        { id:'kent_tower_guard', name:'守護塔防衛線', map:'siege_v2_kent_tower_guard', mapName:'肯特守護塔防衛線', type:'kill', target:50, poolId:'kent_standard_guards', slots:5, bg:'assets/area/siege-v2/肯特外城.png' },
-        { id:'kent_tower_battle', name:'守護塔決戰', map:'siege_v2_kent_tower', mapName:'肯特守護塔', type:'target', target:1, unitId:'kent_tower_v2', slots:1, bg:'assets/area/siege-v2/肯特城內HD.png' },
-        { id:'kent_lord_battle', name:'城主決戰', map:'siege_v2_kent_lord', mapName:'肯特內城', type:'target', target:1, unitId:'castle_lord_kent', slots:1, bg:'assets/area/siege-v2/肯特城內HD1.png' }
+        { id:'kent_outer_line', name:'\u57ce\u5916\u6230\u7dda', map:'siege_v2_kent_outer', mapName:'\u80af\u7279\u57ce\u5916\u6230\u7dda', type:'kill', target:50, poolId:'kent_standard_guards', slots:5, bg:'assets/area/siege-v2/\u80af\u7279\u6751.png' },
+        { id:'kent_gate_battle', name:'\u6b63\u9580\u653b\u5805', map:'siege_v2_kent_gate', mapName:'\u80af\u7279\u57ce\u6b63\u9580', type:'target', target:1, unitId:'kent_gate_v2', slots:1, bg:'assets/area/siege-v2/\u80af\u7279\u57ce\u9580HD.png' },
+        { id:'kent_tower_guard', name:'\u5b88\u8b77\u5854\u9632\u885b\u7dda', map:'siege_v2_kent_tower_guard', mapName:'\u80af\u7279\u5b88\u8b77\u5854\u9632\u885b\u7dda', type:'kill', target:50, poolId:'kent_standard_guards', slots:5, bg:'assets/area/siege-v2/\u80af\u7279\u5916\u57ce.png' },
+        { id:'kent_tower_battle', name:'\u5b88\u8b77\u5854\u6c7a\u6230', map:'siege_v2_kent_tower', mapName:'\u80af\u7279\u5b88\u8b77\u5854', type:'target', target:1, unitId:'kent_tower_v2', slots:1, bg:'assets/area/siege-v2/\u80af\u7279\u57ce\u5167HD.png' },
+        { id:'kent_lord_battle', name:'\u57ce\u4e3b\u6c7a\u6230', map:'siege_v2_kent_lord', mapName:'\u80af\u7279\u5167\u57ce', type:'target', target:1, unitId:'castle_lord_kent', slots:1, bg:'assets/area/siege-v2/\u80af\u7279\u57ce\u5167HD1.png' }
     ];
     const STAGE_BY_ID = Object.fromEntries(STAGES.map((s, i) => [s.id, Object.assign({ index:i }, s)]));
     const STAGE_BY_MAP = Object.fromEntries(STAGES.map(s => [s.map, s]));
 
     const UNIT_ASSET = {
-        kent_blue_shark_patrol: 'assets/castle/肯特城/肯特專屬守軍/藍色鯊魚巡守',
-        kent_blue_shark_warrior: 'assets/castle/肯特城/肯特專屬守軍/藍色鯊魚戰士',
-        kent_blue_shark_spearman: 'assets/castle/肯特城/肯特專屬守軍/藍色鯊魚槍兵',
-        kent_blue_shark_mage: 'assets/castle/肯特城/肯特專屬守軍/藍色鯊魚法師',
-        castle_lord_kent: 'assets/castle/城主/肯特城主'
+        kent_blue_shark_patrol: 'assets/castle/\u80af\u7279\u57ce/\u80af\u7279\u5c08\u5c6c\u5b88\u8ecd/\u85cd\u8272\u9bca\u9b5a\u5de1\u5b88',
+        kent_blue_shark_warrior: 'assets/castle/\u80af\u7279\u57ce/\u80af\u7279\u5c08\u5c6c\u5b88\u8ecd/\u85cd\u8272\u9bca\u9b5a\u6230\u58eb',
+        kent_blue_shark_spearman: 'assets/castle/\u80af\u7279\u57ce/\u80af\u7279\u5c08\u5c6c\u5b88\u8ecd/\u85cd\u8272\u9bca\u9b5a\u69cd\u5175',
+        kent_blue_shark_mage: 'assets/castle/\u80af\u7279\u57ce/\u80af\u7279\u5c08\u5c6c\u5b88\u8ecd/\u85cd\u8272\u9bca\u9b5a\u6cd5\u5e2b',
+        castle_lord_kent: 'assets/castle/\u57ce\u4e3b/\u80af\u7279\u57ce\u4e3b'
     };
 
     const ANIM = {
@@ -49,8 +49,8 @@
         kent_blue_shark_spearman: profile(UNIT_ASSET.kent_blue_shark_spearman, { idle:12, attack:6, hurt:2, death:12 }, true),
         kent_blue_shark_mage: profile(UNIT_ASSET.kent_blue_shark_mage, { idle:7, attack:8, skill:9, hurt:2, death:13 }, true),
         castle_lord_kent: profile(UNIT_ASSET.castle_lord_kent, { idle:12, attack1:5, attack2:5, skill1:7, hurt:2, death:23 }, true),
-        kent_gate_v2: profile('assets/castle/城門/城門左', { idle:{ count:1, file:'death' }, death:5 }, false, 'assets/castle/城門/城門右'),
-        kent_tower_v2: profile('assets/castle/守護塔/守護塔', { idle:{ count:1, file:'death' }, death:20 }, false)
+        kent_gate_v2: profile('assets/castle/\u57ce\u9580/\u57ce\u9580\u5de6', { idle:{ count:1, file:'death' }, death:5 }, false, 'assets/castle/\u57ce\u9580/\u57ce\u9580\u53f3'),
+        kent_tower_v2: profile('assets/castle/\u5b88\u8b77\u5854/\u5b88\u8b77\u5854', { idle:{ count:1, file:'death' }, death:20 }, false)
     };
 
     function profile(base, actions, shadow, rightBase) {
@@ -87,34 +87,34 @@
     function statusBag() { try { return newMobStatus(); } catch (e) { return {}; } }
 
     function cooldownText(ms) {
-        if (ms <= 0) return '可宣戰';
+        if (ms <= 0) return '\u53ef\u5ba3\u6230';
         let h = Math.floor(ms / 3600000), m = Math.ceil((ms % 3600000) / 60000);
-        return `${h} 小時 ${m} 分鐘`;
+        return `${h} \u5c0f\u6642 ${m} \u5206\u9418`;
     }
     function eligibility(city) {
         let clan = typeof clanGetModeInfo === 'function' ? clanGetModeInfo(player) : null;
         let held = clan ? clan.castle : null;
         let s = player.siege || {};
         let remain = Math.max(0, num(s.cooldownUntil, 0) - Date.now());
-        if (!clan) return { ok:false, reason:'尚未加入血盟' };
-        if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) return { ok:false, reason:'此模式沒有可宣戰的王族盟主' };
-        if (s.active) return { ok:false, reason:'攻城戰進行中' };
-        if ((player.lv || 1) < MIN_LEVEL) return { ok:false, reason:`需要 Lv.${MIN_LEVEL}` };
-        if ((player.gold || 0) < ENTRY_GOLD) return { ok:false, reason:'需要 1,000,000 金幣' };
-        if (activeMercs().length < MIN_MERCS) return { ok:false, reason:`至少需要 ${MIN_MERCS} 名可戰鬥傭兵` };
-        if (held === city) return { ok:false, reason:'目前持有' };
-        if (remain > 0) return { ok:false, reason:'冷卻 ' + cooldownText(remain) };
-        return { ok:true, reason:'可宣戰' };
+        if (!clan) return { ok:false, reason:'\u5c1a\u672a\u52a0\u5165\u8840\u76df' };
+        if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) return { ok:false, reason:'\u6b64\u6a21\u5f0f\u6c92\u6709\u53ef\u5ba3\u6230\u7684\u738b\u65cf\u76df\u4e3b' };
+        if (s.active) return { ok:false, reason:'\u653b\u57ce\u6230\u9032\u884c\u4e2d' };
+        if ((player.lv || 1) < MIN_LEVEL) return { ok:false, reason:`\u9700\u8981 Lv.${MIN_LEVEL}` };
+        if ((player.gold || 0) < ENTRY_GOLD) return { ok:false, reason:'\u9700\u8981 1,000,000 \u91d1\u5e63' };
+        if (activeMercs().length < MIN_MERCS) return { ok:false, reason:`\u81f3\u5c11\u9700\u8981 ${MIN_MERCS} \u540d\u53ef\u6230\u9b25\u50ad\u5175` };
+        if (held === city) return { ok:false, reason:'\u76ee\u524d\u6301\u6709' };
+        if (remain > 0) return { ok:false, reason:'\u51b7\u537b ' + cooldownText(remain) };
+        return { ok:true, reason:'\u53ef\u5ba3\u6230' };
     }
 
     function legacyEligibility(city, held) {
         let clan = typeof clanGetModeInfo === 'function' ? clanGetModeInfo(player) : null;
         let s = player.siege || {};
-        if (!clan) return { ok:false, reason:'尚未加入血盟' };
-        if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) return { ok:false, reason:'此模式沒有可宣戰的王族盟主' };
-        if (s.active) return { ok:false, reason:'攻城戰進行中' };
-        if ((held || clan.castle) === city) return { ok:false, reason:'目前持有' };
-        return { ok:true, reason:'舊制攻城・無等級、費用與冷卻限制' };
+        if (!clan) return { ok:false, reason:'\u5c1a\u672a\u52a0\u5165\u8840\u76df' };
+        if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) return { ok:false, reason:'\u6b64\u6a21\u5f0f\u6c92\u6709\u53ef\u5ba3\u6230\u7684\u738b\u65cf\u76df\u4e3b' };
+        if (s.active) return { ok:false, reason:'\u653b\u57ce\u6230\u9032\u884c\u4e2d' };
+        if ((held || clan.castle) === city) return { ok:false, reason:'\u76ee\u524d\u6301\u6709' };
+        return { ok:true, reason:'\u820a\u5236\u653b\u57ce\u30fb\u7121\u7b49\u7d1a\u3001\u8cbb\u7528\u8207\u51b7\u537b\u9650\u5236' };
     }
 
     function castleChoiceStyle(c) {
@@ -134,50 +134,50 @@
     function renderCastleChoice(c, held) {
         let rule = c.legacy
             ? legacyEligibility(c.id, held)
-            : (c.enabled ? eligibility(c.id) : { ok:false, reason:'階段與數值資料未完成' });
+            : (c.enabled ? eligibility(c.id) : { ok:false, reason:'\u968e\u6bb5\u8207\u6578\u503c\u8cc7\u6599\u672a\u5b8c\u6210' });
         let defender = c.enabled && typeof npcClanCastleDefender === 'function' ? npcClanCastleDefender(c.id, player) : null;
-        let defenderText = defender ? `<span class="siege-castle-defender">守城血盟：${esc(defender.name)}</span>` : '';
+        let defenderText = defender ? `<span class="siege-castle-defender">\u5b88\u57ce\u8840\u76df\uff1a${esc(defender.name)}</span>` : '';
         let stateClass = rule.ok ? 'is-open' : 'is-locked';
         let capitalClass = c.id === 'aden' ? ' siege-castle-capital' : '';
         return `<button type="button" data-castle="${c.id}" class="btn siege-castle-choice ${stateClass}${capitalClass}" style="${castleChoiceStyle(c)}" ${rule.ok ? `onclick="startSiege('', '${c.id}')"` : 'disabled'}>
             <span class="siege-castle-title"><span class="siege-castle-icon" aria-hidden="true">${c.icon}</span>${esc(c.name)}</span>
-            <span class="siege-castle-status">${held === c.id ? '目前持有' : esc(rule.reason)}</span>${defenderText}
+            <span class="siege-castle-status">${held === c.id ? '\u76ee\u524d\u6301\u6709' : esc(rule.reason)}</span>${defenderText}
         </button>`;
     }
 
     function openV2SiegeSelect(faction, targetEl) {
         let clan = typeof clanGetModeInfo === 'function' ? clanGetModeInfo(player) : null;
-        if (!clan) { alert('你尚未加入血盟，無法宣布攻城戰。'); return; }
-        if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('此模式沒有創立血盟的王族，無法攻城。'); return; }
+        if (!clan) { alert('\u4f60\u5c1a\u672a\u52a0\u5165\u8840\u76df\uff0c\u7121\u6cd5\u5ba3\u5e03\u653b\u57ce\u6230\u3002'); return; }
+        if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('\u6b64\u6a21\u5f0f\u6c92\u6709\u5275\u7acb\u8840\u76df\u7684\u738b\u65cf\uff0c\u7121\u6cd5\u653b\u57ce\u3002'); return; }
         let held = typeof rememberCastleOwnerCity === 'function' ? rememberCastleOwnerCity(clan.castle) : clan.castle;
         let el = targetEl || document.getElementById('interaction-content'); if (!el) return;
         el.innerHTML = `<div class="flex flex-col gap-4 p-2">
-            <div class="text-center text-amber-200 font-bold text-lg">宣布城戰</div>
+            <div class="text-center text-amber-200 font-bold text-lg">\u5ba3\u5e03\u57ce\u6230</div>
             <div class="siege-castle-grid">${CASTLES.map(c => renderCastleChoice(c, held)).join('')}</div>
-            <div class="text-xs leading-relaxed text-slate-400 border-t border-slate-700 pt-3">肯特、風木、海音使用原有攻城流程；其餘城池會在階段、城主能力與地圖資料補齊後開放。</div>
+            <div class="text-xs leading-relaxed text-slate-400 border-t border-slate-700 pt-3">\u80af\u7279\u3001\u98a8\u6728\u3001\u6d77\u97f3\u4f7f\u7528\u539f\u6709\u653b\u57ce\u6d41\u7a0b\uff1b\u5176\u9918\u57ce\u6c60\u6703\u5728\u968e\u6bb5\u3001\u57ce\u4e3b\u80fd\u529b\u8207\u5730\u5716\u8cc7\u6599\u88dc\u9f4a\u5f8c\u958b\u653e\u3002</div>
         </div>`;
     }
 
     function openPreparation(city) {
         city = city || 'kent';
         let c = CASTLES.find(x => x.id === city);
-        if (!c || !c.enabled) { alert('此城池的城戰資料尚未完成。'); return; }
+        if (!c || !c.enabled) { alert('\u6b64\u57ce\u6c60\u7684\u57ce\u6230\u8cc7\u6599\u5c1a\u672a\u5b8c\u6210\u3002'); return; }
         let rule = eligibility(city);
         if (!rule.ok) { alert(rule.reason); return; }
         if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(STAGES[0].map)) return;
         let el = document.getElementById('interaction-content'); if (!el) return;
         let mercs = activeMercs();
         el.innerHTML = `<div class="flex flex-col gap-4 p-2">
-            <div class="text-center text-amber-200 font-bold text-lg">肯特城戰前集結</div>
+            <div class="text-center text-amber-200 font-bold text-lg">\u80af\u7279\u57ce\u6230\u524d\u96c6\u7d50</div>
             <div class="grid grid-cols-3 gap-2 text-center text-sm">
-                <div class="bg-slate-800/70 border border-slate-600 rounded p-2"><div class="text-slate-400 text-xs">等級</div><div class="text-sky-200 font-bold">Lv.${player.lv || 1}</div></div>
-                <div class="bg-slate-800/70 border border-slate-600 rounded p-2"><div class="text-slate-400 text-xs">進場費</div><div class="text-yellow-300 font-bold">1,000,000</div></div>
-                <div class="bg-slate-800/70 border border-slate-600 rounded p-2"><div class="text-slate-400 text-xs">傭兵</div><div class="text-emerald-300 font-bold">${mercs.length} 名</div></div>
+                <div class="bg-slate-800/70 border border-slate-600 rounded p-2"><div class="text-slate-400 text-xs">\u7b49\u7d1a</div><div class="text-sky-200 font-bold">Lv.${player.lv || 1}</div></div>
+                <div class="bg-slate-800/70 border border-slate-600 rounded p-2"><div class="text-slate-400 text-xs">\u9032\u5834\u8cbb</div><div class="text-yellow-300 font-bold">1,000,000</div></div>
+                <div class="bg-slate-800/70 border border-slate-600 rounded p-2"><div class="text-slate-400 text-xs">\u50ad\u5175</div><div class="text-emerald-300 font-bold">${mercs.length} \u540d</div></div>
             </div>
-            <div class="bg-slate-900/70 border border-amber-700/60 rounded p-3 text-sm text-slate-300 leading-relaxed">限時 30 分鐘，依序突破城外戰線、正門、守護塔防衛線、守護塔與肯特城主。完成或失敗後進入 72 小時冷卻。</div>
+            <div class="bg-slate-900/70 border border-amber-700/60 rounded p-3 text-sm text-slate-300 leading-relaxed">\u9650\u6642 30 \u5206\u9418\uff0c\u4f9d\u5e8f\u7a81\u7834\u57ce\u5916\u6230\u7dda\u3001\u6b63\u9580\u3001\u5b88\u8b77\u5854\u9632\u885b\u7dda\u3001\u5b88\u8b77\u5854\u8207\u80af\u7279\u57ce\u4e3b\u3002\u5b8c\u6210\u6216\u5931\u6557\u5f8c\u9032\u5165 72 \u5c0f\u6642\u51b7\u537b\u3002</div>
             <div class="grid grid-cols-2 gap-2">
-                <button class="btn py-3 bg-slate-700 hover:bg-slate-600 border-slate-500" onclick="openSiegeSelect()">返回</button>
-                <button class="btn py-3 bg-red-950 hover:bg-red-900 border-red-600 text-red-100 font-bold" onclick="siegeV2BeginKent()">開始攻城</button>
+                <button class="btn py-3 bg-slate-700 hover:bg-slate-600 border-slate-500" onclick="openSiegeSelect()">\u8fd4\u56de</button>
+                <button class="btn py-3 bg-red-950 hover:bg-red-900 border-red-600 text-red-100 font-bold" onclick="siegeV2BeginKent()">\u958b\u59cb\u653b\u57ce</button>
             </div>
         </div>`;
     }
@@ -251,8 +251,8 @@
             n:u.name || unitId,
             lv,
             s:u.role === 'commander' ? 'L' : 'S',
-            beh:'主動',
-            race:u.role === 'commander' ? '城主' : '攻城守軍',
+            beh:'\u4e3b\u52d5',
+            race:u.role === 'commander' ? '\u57ce\u4e3b' : '\u653b\u57ce\u5b88\u8ecd',
             siegeEnemy:true,
             siegeV2:true,
             siegeGenerated:true,
@@ -291,7 +291,7 @@
         };
         if (unitId === 'castle_lord_kent') {
             mob.mag = {
-                skn:'破陣突刺', type:'extra_attack', cd:100, chance:1,
+                skn:'\u7834\u9663\u7a81\u523a', type:'extra_attack', cd:100, chance:1,
                 atkDmg:[u.diceCount || 3, Math.max(1, Math.round((u.diceSides || 8) * 1.5))],
                 atkDb:Math.round(mob.db * 1.5), _siegeHeavy:true
             };
@@ -306,11 +306,11 @@
         let hp = isGate ? 60000 : Math.max(1, 500 * (player.lv || 1));
         let mob = {
             id:'siege_v2_' + unitId,
-            n:isGate ? '肯特城門' : '肯特守護塔',
+            n:isGate ? '\u80af\u7279\u57ce\u9580' : '\u80af\u7279\u5b88\u8b77\u5854',
             lv,
             s:'L',
-            beh:'被動',
-            race:'建築',
+            beh:'\u88ab\u52d5',
+            race:'\u5efa\u7bc9',
             siegeEnemy:true,
             siegeV2:true,
             siegeGenerated:true,
@@ -333,7 +333,7 @@
             noAttack:true,
             boss:true,
             hard:false,
-            img:(isGate ? 'assets/castle/城門/城門左' : 'assets/castle/守護塔/守護塔') + '/death_01.png',
+            img:(isGate ? 'assets/castle/\u57ce\u9580/\u57ce\u9580\u5de6' : 'assets/castle/\u5b88\u8b77\u5854/\u5b88\u8b77\u5854') + '/death_01.png',
             siegeAnimId:unitId,
             uid:nextUid(),
             _born:nextBorn(),
@@ -396,7 +396,7 @@
     function enterStage(stageId, reset) {
         let stage = STAGE_BY_ID[stageId]; if (!stage || !player.siege) return;
         prepareStage(stageId, reset !== false);
-        log(`<span class="text-amber-200 font-bold">肯特城戰：${stage.name}</span>${stage.type === 'kill' ? `，擊破守軍 ${stage.target} 名。` : `，摧毀【${stage.unitId === 'kent_gate_v2' ? '肯特城門' : stage.unitId === 'kent_tower_v2' ? '肯特守護塔' : '肯特城主'}】。`}`);
+        log(`<span class="text-amber-200 font-bold">\u80af\u7279\u57ce\u6230\uff1a${stage.name}</span>${stage.type === 'kill' ? `\uff0c\u64ca\u7834\u5b88\u8ecd ${stage.target} \u540d\u3002` : `\uff0c\u6467\u6bc0\u3010${stage.unitId === 'kent_gate_v2' ? '\u80af\u7279\u57ce\u9580' : stage.unitId === 'kent_tower_v2' ? '\u80af\u7279\u5b88\u8b77\u5854' : '\u80af\u7279\u57ce\u4e3b'}\u3011\u3002`}`);
         setMapSelectors(stage.map);
         changeMap(true);
         fillStage();
@@ -406,7 +406,7 @@
     function beginKent() {
         let rule = eligibility('kent');
         if (!rule.ok) { alert(rule.reason); return; }
-        if (!confirm('確定提交 1,000,000 金幣並開始肯特城戰嗎？')) return;
+        if (!confirm('\u78ba\u5b9a\u63d0\u4ea4 1,000,000 \u91d1\u5e63\u4e26\u958b\u59cb\u80af\u7279\u57ce\u6230\u55ce\uff1f')) return;
         player.gold -= ENTRY_GOLD;
         let old = player.siege || {};
         let defender = typeof npcClanCastleDefender === 'function' ? npcClanCastleDefender('kent', player) : null;
@@ -430,7 +430,7 @@
             npcDefenderClanId:defender ? defender.id : null,
             entryGold:ENTRY_GOLD
         };
-        log('<span class="text-red-300 font-bold">肯特城戰開始。</span>五道防線已展開，於 30 分鐘內擊敗肯特城主即可佔領城池。');
+        log('<span class="text-red-300 font-bold">\u80af\u7279\u57ce\u6230\u958b\u59cb\u3002</span>\u4e94\u9053\u9632\u7dda\u5df2\u5c55\u958b\uff0c\u65bc 30 \u5206\u9418\u5167\u64ca\u6557\u80af\u7279\u57ce\u4e3b\u5373\u53ef\u4f54\u9818\u57ce\u6c60\u3002');
         enterStage(STAGES[0].id, true);
     }
 
@@ -452,17 +452,17 @@
             if (setResult && setResult.ok) {
                 if (typeof rememberCastleOwnerCity === 'function') rememberCastleOwnerCity('kent');
                 if (typeof npcClanOnSiegeResult === 'function') npcClanOnSiegeResult('kent', 'win', defenderId);
-                log('<span class="text-yellow-300 font-bold">肯特城戰獲勝。</span>血盟已佔領肯特城。');
+                log('<span class="text-yellow-300 font-bold">\u80af\u7279\u57ce\u6230\u7372\u52dd\u3002</span>\u8840\u76df\u5df2\u4f54\u9818\u80af\u7279\u57ce\u3002');
             } else {
                 won = false;
                 s.result = 'claim_failed';
                 if (typeof rememberCastleOwnerCity === 'function') rememberCastleOwnerCity(typeof clanGetCastleCity === 'function' ? clanGetCastleCity(player) : null);
-                log('<span class="text-red-400 font-bold">城戰獲勝，但血盟城堡資料寫入失敗。</span>');
+                log('<span class="text-red-400 font-bold">\u57ce\u6230\u7372\u52dd\uff0c\u4f46\u8840\u76df\u57ce\u5821\u8cc7\u6599\u5beb\u5165\u5931\u6557\u3002</span>');
             }
         } else {
             if (typeof rememberCastleOwnerCity === 'function') rememberCastleOwnerCity(typeof clanGetCastleCity === 'function' ? clanGetCastleCity(player) : null);
             if (typeof npcClanOnSiegeResult === 'function') npcClanOnSiegeResult('kent', 'lose', defenderId);
-            log(`<span class="text-slate-300 font-bold">肯特城戰失敗。</span>${esc(reason || '未能在時限內完成攻城。')}`);
+            log(`<span class="text-slate-300 font-bold">\u80af\u7279\u57ce\u6230\u5931\u6557\u3002</span>${esc(reason || '\u672a\u80fd\u5728\u6642\u9650\u5167\u5b8c\u6210\u653b\u57ce\u3002')}`);
         }
         let timer = document.getElementById('siege-timer'); if (timer) timer.classList.add('hidden');
         let dest = won && typeof siegeVictoryActive === 'function' && siegeVictoryActive() ? 'town_kent_castle' : getHomeTown();
@@ -479,7 +479,7 @@
         s.stageProgress = Math.min(stage.target, num(s.stageProgress, 0) + 1);
         s.stageMobHp = null;
         if (s.stageProgress < stage.target) {
-            if (stage.type === 'kill' && (s.stageProgress % 5 === 0 || s.stageProgress === 1)) log(`<span class="text-amber-200">${stage.name}：${s.stageProgress}/${stage.target}</span>`);
+            if (stage.type === 'kill' && (s.stageProgress % 5 === 0 || s.stageProgress === 1)) log(`<span class="text-amber-200">${stage.name}\uff1a${s.stageProgress}/${stage.target}</span>`);
             if (s.stageProgress % 5 === 0) saveGame();
             return true;
         }
@@ -522,7 +522,7 @@
             }
             if ((mage._siegeFireCd || 0) <= now && mage.mp >= 16 && !player.dead) {
                 mage.mp -= 16; mage._siegeFireCd = now + 5000;
-                castMobMagic(mage, { skn:'燃燒的火球', dmg:[5,9], db:num(mage.matk, 0), ele:'fire', alwaysHit:true });
+                castMobMagic(mage, { skn:'\u71c3\u71d2\u7684\u706b\u7403', dmg:[5,9], db:num(mage.matk, 0), ele:'fire', alwaysHit:true });
             }
         }
         for (let m of live) {
@@ -544,14 +544,14 @@
             lord._siegeLastDefenseUntil = now + 8000;
             lord.ac -= 5; lord.mr += 30;
             triggerAnim(lord, 'skill1');
-            log('<span class="text-red-300 font-bold">肯特城主施展「肯特最後防線」！</span>');
+            log('<span class="text-red-300 font-bold">\u80af\u7279\u57ce\u4e3b\u65bd\u5c55\u300c\u80af\u7279\u6700\u5f8c\u9632\u7dda\u300d\uff01</span>');
         }
         if (lord._siegeLastDefenseActive && now >= lord._siegeLastDefenseUntil) {
             lord._siegeLastDefenseActive = false;
             lord.ac += 5; lord.mr -= 30;
             lord._siegeFatigueUntil = now + 4000;
             lord.atkSpd *= 1.25;
-            log('<span class="text-emerald-300">肯特城主進入守備疲勞。</span>');
+            log('<span class="text-emerald-300">\u80af\u7279\u57ce\u4e3b\u9032\u5165\u5b88\u5099\u75b2\u52de\u3002</span>');
         }
         if (lord._siegeFatigueUntil && now >= lord._siegeFatigueUntil && !lord._siegeFatigueRestored) {
             lord._siegeFatigueRestored = true;
@@ -567,12 +567,12 @@
             let mm = Math.floor(rem / 60000), ss = Math.floor((rem % 60000) / 1000);
             let progress = stage.type === 'kill' ? `${s.stageProgress || 0}/${stage.target}` : (() => {
                 let m = (mapState.mobs || []).find(x => x && x.siegeV2 && !x._dead);
-                return m ? `${Math.max(0, Math.ceil(m.curHp / m.hp * 100))}%` : '準備中';
+                return m ? `${Math.max(0, Math.ceil(m.curHp / m.hp * 100))}%` : '\u6e96\u5099\u4e2d';
             })();
-            timer.textContent = `肯特城戰｜${stage.name} ${progress}｜${mm}:${String(ss).padStart(2, '0')}`;
+            timer.textContent = `\u80af\u7279\u57ce\u6230\uff5c${stage.name} ${progress}\uff5c${mm}:${String(ss).padStart(2, '0')}`;
             timer.classList.remove('hidden');
         }
-        if (rem <= 0) { finish('lose', '攻城時間已結束。'); return true; }
+        if (rem <= 0) { finish('lose', '\u653b\u57ce\u6642\u9593\u5df2\u7d50\u675f\u3002'); return true; }
         if ((player._siegeKentDefDownUntil || 0) > 0 && state.ticks >= player._siegeKentDefDownUntil) {
             player._siegeKentDefDownUntil = 0;
             calcStats();
@@ -588,7 +588,7 @@
         let s = player.siege;
         if (!isV2(s)) return null;
         let stage = stageOf(s);
-        return [{ v:stage.map, t:`${stage.mapName}（${stage.index + 1}/5）` }];
+        return [{ v:stage.map, t:`${stage.mapName}\uff08${stage.index + 1}/5\uff09` }];
     }
 
     function frameName(cfg, layer, frame) {
@@ -744,7 +744,7 @@
                 player.statuses.stun = Math.max(num(player.statuses.stun, 0), 5);
                 player._siegeKentDefDownUntil = state.ticks + 40;
                 calcStats();
-                logCombat('<span class="text-red-300">破陣突刺使你硬直 0.5 秒，防禦降低 3（4 秒）。</span>', 'enemy');
+                logCombat('<span class="text-red-300">\u7834\u9663\u7a81\u523a\u4f7f\u4f60\u786c\u76f4 0.5 \u79d2\uff0c\u9632\u79a6\u964d\u4f4e 3\uff084 \u79d2\uff09\u3002</span>', 'enemy');
             }
             return result;
         }
@@ -761,7 +761,7 @@
     };
 
     global.siegeV2BeginKent = beginKent;
-    global.siegeV2Forfeit = function () { if (isV2(player.siege) && confirm('確定放棄本次肯特城戰嗎？')) finish('lose', '你已放棄本次攻城。'); };
+    global.siegeV2Forfeit = function () { if (isV2(player.siege) && confirm('\u78ba\u5b9a\u653e\u68c4\u672c\u6b21\u80af\u7279\u57ce\u6230\u55ce\uff1f')) finish('lose', '\u4f60\u5df2\u653e\u68c4\u672c\u6b21\u653b\u57ce\u3002'); };
     global.SiegeV2 = Object.freeze({ version:VERSION, castles:CASTLES, stages:STAGES, eligibility, buildUnit, buildBuilding, beginKent, finish });
 
     try {

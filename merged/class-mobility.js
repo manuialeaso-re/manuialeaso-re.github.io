@@ -12,62 +12,62 @@
  const status=(st,seconds,targets,normalOnly)=>({kind:'status',status:st,seconds,targets:targets||1,normalOnly:!!normalOnly});
  
  const DEF={
-  knight:{a:{name:'衝鋒',cd:8,act:'dash',range:6,
+  knight:{a:{name:'\u885d\u92d2',cd:8,act:'dash',range:6,
     free:S=>[hit(S)],stand:S=>[hit(S)],
-    text:'攻擊目標。'},
-   b:{name:'盾擊',cd:12,act:'push',push:3,
+    text:'\u653b\u64ca\u76ee\u6a19\u3002'},
+   b:{name:'\u76fe\u64ca',cd:12,act:'push',push:3,
     free:S=>[hit(S),status('stun',1,1,true)],stand:S=>[hit(S),status('stun',1,1,true)],
-    text:'攻擊並打斷目標 1 秒（頭目不受打斷）。'}},
-  royal:{a:{name:'號令衝鋒',cd:15,act:'sprint',sprint:50,sprintSec:3,
+    text:'\u653b\u64ca\u4e26\u6253\u65b7\u76ee\u6a19 1 \u79d2\uff08\u982d\u76ee\u4e0d\u53d7\u6253\u65b7\uff09\u3002'}},
+  royal:{a:{name:'\u865f\u4ee4\u885d\u92d2',cd:15,act:'sprint',sprint:50,sprintSec:3,
     free:S=>[hit(S),buff('nextDamage',.3,6,'team')],stand:S=>[hit(S),buff('nextDamage',.3,6,'team')],
-    text:'攻擊目標，全隊下一擊傷害 +30%。'},
-   b:{name:'王權震懾',cd:15,act:'aura',radius:2,slow:.4,slowSec:4,
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u5168\u968a\u4e0b\u4e00\u64ca\u50b7\u5bb3 +30%\u3002'},
+   b:{name:'\u738b\u6b0a\u9707\u61fe',cd:15,act:'aura',radius:2,slow:.4,slowSec:4,
     free:S=>[hit(S),status('slow',4,9)],stand:S=>[hit(S),status('slow',4,9)],
-    text:'攻擊目標，並讓周圍的怪物緩速 4 秒。'}},
-  elf:{a:{name:'後躍射擊',cd:10,act:'leap',leap:3,
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u4e26\u8b93\u5468\u570d\u7684\u602a\u7269\u7de9\u901f 4 \u79d2\u3002'}},
+  elf:{a:{name:'\u5f8c\u8e8d\u5c04\u64ca',cd:10,act:'leap',leap:3,
     free:S=>[hit(S),buff('dodge',20,2)],stand:S=>[hit(S),buff('dodge',20,2)],
-    text:'射出一箭，2 秒內迴避 +20。'},
-   b:{name:'纏足箭',cd:12,act:'snare',slow:.4,slowSec:5,
+    text:'\u5c04\u51fa\u4e00\u7bad\uff0c2 \u79d2\u5167\u8ff4\u907f +20\u3002'},
+   b:{name:'\u7e8f\u8db3\u7bad',cd:12,act:'snare',slow:.4,slowSec:5,
     free:S=>[hit(S),status('slow',5)],stand:S=>[hit(S),status('slow',5)],
-    text:'射出一箭並讓目標緩速 5 秒。'}},
-  mage:{a:{name:'閃現',cd:12,act:'leap',leap:5,
+    text:'\u5c04\u51fa\u4e00\u7bad\u4e26\u8b93\u76ee\u6a19\u7de9\u901f 5 \u79d2\u3002'}},
+  mage:{a:{name:'\u9583\u73fe',cd:12,act:'leap',leap:5,
     free:S=>[hit(S),buff('reduction',.3,2)],stand:S=>[hit(S),buff('reduction',.3,2)],
-    text:'施放一記攻擊魔法，2 秒內受到的傷害 −30%。'},
-   b:{name:'冰霜領域',cd:18,act:'zone',slow:.4,zoneSec:6,
+    text:'\u65bd\u653e\u4e00\u8a18\u653b\u64ca\u9b54\u6cd5\uff0c2 \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 \u221230%\u3002'},
+   b:{name:'\u51b0\u971c\u9818\u57df',cd:18,act:'zone',slow:.4,zoneSec:6,
     free:S=>[hit(S),status('slow',6,9)],stand:S=>[hit(S),status('slow',6,9)],
-    text:'攻擊目標，並讓周圍的怪物緩速 6 秒。'}},
-  dark:{a:{name:'影步',cd:10,act:'behind',range:6,
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u4e26\u8b93\u5468\u570d\u7684\u602a\u7269\u7de9\u901f 6 \u79d2\u3002'}},
+  dark:{a:{name:'\u5f71\u6b65',cd:10,act:'behind',range:6,
     free:S=>[buff('damage',.4,3),buff('critDamage',15,3),hit(S)],stand:S=>[buff('damage',.4,3),buff('critDamage',15,3),hit(S)],
-    text:'接下來 3 秒傷害 +40%、爆擊傷害 +15%，並攻擊目標。'},
-   b:{name:'蝕足毒',cd:12,act:'snare',slow:.4,slowSec:6,
+    text:'\u63a5\u4e0b\u4f86 3 \u79d2\u50b7\u5bb3 +40%\u3001\u7206\u64ca\u50b7\u5bb3 +15%\uff0c\u4e26\u653b\u64ca\u76ee\u6a19\u3002'},
+   b:{name:'\u8755\u8db3\u6bd2',cd:12,act:'snare',slow:.4,slowSec:6,
     free:S=>[hit(S),{kind:'dot',scale:1.2,seconds:6,targets:1,poison:true,perSecond:false}],stand:S=>[hit(S),{kind:'dot',scale:1.2,seconds:6,targets:1,poison:true,perSecond:false}],
-    text:'攻擊目標並讓它中毒 6 秒。'}},
-  warrior:{a:{name:'衝撞',cd:10,act:'dash',range:6,push:2,
+    text:'\u653b\u64ca\u76ee\u6a19\u4e26\u8b93\u5b83\u4e2d\u6bd2 6 \u79d2\u3002'}},
+  warrior:{a:{name:'\u885d\u649e',cd:10,act:'dash',range:6,push:2,
     free:S=>[hit(S)],stand:S=>[hit(S)],
-    text:'攻擊目標。'},
-   b:{name:'躍斬',cd:14,act:'dash',range:5,
+    text:'\u653b\u64ca\u76ee\u6a19\u3002'},
+   b:{name:'\u8e8d\u65ac',cd:14,act:'dash',range:5,
     free:S=>[hit(S,{secondaryCount:3,secondaryScale:S*.5})],stand:S=>[hit(S,{secondaryCount:1,secondaryScale:S*.5})],
-    text:'攻擊目標，旁邊 1 隻受到一半傷害。'}},
-  dragon:{a:{name:'龍爪鉤鎖',cd:10,act:'pull',range:6,
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u65c1\u908a 1 \u96bb\u53d7\u5230\u4e00\u534a\u50b7\u5bb3\u3002'}},
+  dragon:{a:{name:'\u9f8d\u722a\u9264\u9396',cd:10,act:'pull',range:6,
     free:S=>[hit(S),buff('nextDamage',.3,6)],stand:S=>[hit(S),buff('nextDamage',.3,6)],
-    text:'攻擊目標，下一擊傷害 +30%。'},
-   b:{name:'龍翼突進',cd:14,act:'dash',range:6,
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u4e0b\u4e00\u64ca\u50b7\u5bb3 +30%\u3002'},
+   b:{name:'\u9f8d\u7ffc\u7a81\u9032',cd:14,act:'dash',range:6,
     free:S=>[hit(S,{secondaryCount:2,secondaryScale:S*.5})],stand:S=>[hit(S,{secondaryCount:1,secondaryScale:S*.5})],
-    text:'攻擊目標，旁邊 1 隻受到一半傷害。'}},
-  illusion:{a:{name:'鏡像換位',cd:10,act:'flank',range:6,
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u65c1\u908a 1 \u96bb\u53d7\u5230\u4e00\u534a\u50b7\u5bb3\u3002'}},
+  illusion:{a:{name:'\u93e1\u50cf\u63db\u4f4d',cd:10,act:'flank',range:6,
     free:S=>[buff('damage',.3,3),hit(S)],stand:S=>[buff('damage',.3,3),hit(S)],
-    text:'接下來 3 秒傷害 +30%，並攻擊目標。'},
-   b:{name:'迷幻泥沼',cd:16,act:'zone',slow:.5,zoneSec:6,
+    text:'\u63a5\u4e0b\u4f86 3 \u79d2\u50b7\u5bb3 +30%\uff0c\u4e26\u653b\u64ca\u76ee\u6a19\u3002'},
+   b:{name:'\u8ff7\u5e7b\u6ce5\u6cbc',cd:16,act:'zone',slow:.5,zoneSec:6,
     free:S=>[hit(S),status('blind',6,9,true)],stand:S=>[hit(S),status('blind',6,9,true)],
-    text:'攻擊目標，並讓周圍的怪物致盲 6 秒（頭目不受影響）。'}}
+    text:'\u653b\u64ca\u76ee\u6a19\uff0c\u4e26\u8b93\u5468\u570d\u7684\u602a\u7269\u81f4\u76f2 6 \u79d2\uff08\u982d\u76ee\u4e0d\u53d7\u5f71\u97ff\uff09\u3002'}}
  };
- const CLS={'騎士':'knight','王族':'royal','妖精':'elf','法師':'mage','黑暗妖精':'dark','戰士':'warrior','龍騎士':'dragon','幻術士':'illusion'};
- const pureHit=s=>s.type==='法術'&&s.plan.ops.length&&s.plan.ops.every(o=>o.kind==='hit'||o.kind==='require')&&s.plan.ops.some(o=>o.kind==='hit');
+ const CLS={'\u9a0e\u58eb':'knight','\u738b\u65cf':'royal','\u5996\u7cbe':'elf','\u6cd5\u5e2b':'mage','\u9ed1\u6697\u5996\u7cbe':'dark','\u6230\u58eb':'warrior','\u9f8d\u9a0e\u58eb':'dragon','\u5e7b\u8853\u58eb':'illusion'};
+ const pureHit=s=>s.type==='\u6cd5\u8853'&&s.plan.ops.length&&s.plan.ops.every(o=>o.kind==='hit'||o.kind==='require')&&s.plan.ops.some(o=>o.kind==='hit');
  
  function pick(t){
   const list=t.skills;if(t.requiresFusionTransfer){
-   const a=list.find(s=>s.stage===1&&s.type==='法術'&&/擊$/.test(s.name)&&pureHit(s)&&!s.plan.ops.some(o=>o.kind==='require'));
-   const b=list.find(s=>/合源突襲$/.test(s.name));return [a,b];}
+   const a=list.find(s=>s.stage===1&&s.type==='\u6cd5\u8853'&&/\u64ca$/.test(s.name)&&pureHit(s)&&!s.plan.ops.some(o=>o.kind==='require'));
+   const b=list.find(s=>/\u5408\u6e90\u7a81\u8972$/.test(s.name));return [a,b];}
   const free=list.filter(s=>pureHit(s)&&!s.plan.ops.some(o=>o.kind==='require'));
   const a=free.find(s=>s.stage===1)||free[0]||null;
   const b=free.filter(s=>s!==a).sort((x,y)=>y.stage-x.stage)[0]||null;return [a,b];
@@ -83,10 +83,10 @@
    const h=s.plan.ops.find(o=>o.kind==='hit');let S=N(h.scale)||1;if(s.plan.ops.some(o=>o.kind==='require'))S=+(S*.7).toFixed(2);
    const base={mp:s.plan.mp||.03,hp:s.plan.hp||0,cd:def.cd,duration:s.plan.duration||6,channel:s.plan.channel||t.channel||'melee',allowControl:false};
    const stand={...base,ops:def.stand(S)},free={...base,ops:def.free(S)};
-   const old=s.name,name=t.requiresFusionTransfer?t.name+'・'+def.name:def.name;
-   const text='【位移技能】'+def.text+' 傷害 '+S+'P，冷卻 '+def.cd+' 秒。';
+   const old=s.name,name=t.requiresFusionTransfer?t.name+'\u30fb'+def.name:def.name;
+   const text='\u3010\u4f4d\u79fb\u6280\u80fd\u3011'+def.text+' \u50b7\u5bb3 '+S+'P\uff0c\u51b7\u537b '+def.cd+' \u79d2\u3002';
    const live=C.skills.get(s.id);
-   for(const o of [s,live]){if(!o)continue;o.name=name;o.description=text;o.plan=stand;o.mobility=key+'.'+slot;o.replaced=old;o.cost=Math.round(stand.mp*100)+'% M；冷卻'+def.cd+'秒';}
+   for(const o of [s,live]){if(!o)continue;o.name=name;o.description=text;o.plan=stand;o.mobility=key+'.'+slot;o.replaced=old;o.cost=Math.round(stand.mp*100)+'% M\uff1b\u51b7\u537b'+def.cd+'\u79d2';}
    MOB.set(s.id,{def,stand,free,tree:t.id});report.push([t.id,t.name,old,name]);
   }
  }
@@ -129,12 +129,12 @@
  function before(def,t){
   const f=F(),L=f?.leader;if(!L||!t)return '';const tp=G().point(t);if(!tp)return '';
   const d=dist(L,tp);
-  if(def.act==='dash'){if(d>def.range)return '目標超出 '+def.range+' 格';if(d>1){let [x,y]=slide(f,L,tp.x,tp.y,def.range,1);if(Math.max(Math.abs(tp.x-x),Math.abs(tp.y-y))>1){const c=bestCell(f,L,tp,1,(cx,cy)=>-dist({x:cx,y:cy},L)+(seeable(f,{x:cx,y:cy},tp)?0:-50));if(c)[x,y]=c;}leaderMove(f,x,y,hd(tp.x-x,tp.y-y));}}
-  if(def.act==='behind'||def.act==='flank'){if(d>def.range)return '目標超出 '+def.range+' 格';
+  if(def.act==='dash'){if(d>def.range)return '\u76ee\u6a19\u8d85\u51fa '+def.range+' \u683c';if(d>1){let [x,y]=slide(f,L,tp.x,tp.y,def.range,1);if(Math.max(Math.abs(tp.x-x),Math.abs(tp.y-y))>1){const c=bestCell(f,L,tp,1,(cx,cy)=>-dist({x:cx,y:cy},L)+(seeable(f,{x:cx,y:cy},tp)?0:-50));if(c)[x,y]=c;}leaderMove(f,x,y,hd(tp.x-x,tp.y-y));}}
+  if(def.act==='behind'||def.act==='flank'){if(d>def.range)return '\u76ee\u6a19\u8d85\u51fa '+def.range+' \u683c';
    const face=N(tp.heading),bx=def.act==='behind'?-DIRS[face][0]:Math.sign(tp.x-L.x)||1,by=def.act==='behind'?-DIRS[face][1]:Math.sign(tp.y-L.y)||0;
    const c=bestCell(f,L,tp,1,(x,y)=>(x-tp.x)*bx+(y-tp.y)*by-(x===tp.x&&y===tp.y?99:0)+(seeable(f,{x,y},tp)?0:-50));
    if(c)leaderMove(f,c[0],c[1],hd(tp.x-c[0],tp.y-c[1]));}
-  if(def.act==='pull'&&!t.boss&&d>1){if(d>def.range)return '目標超出 '+def.range+' 格';const [x,y]=slide(f,tp,L.x,L.y,def.range,1);place(f,tp,x,y,hd(L.x-x,L.y-y));}
+  if(def.act==='pull'&&!t.boss&&d>1){if(d>def.range)return '\u76ee\u6a19\u8d85\u51fa '+def.range+' \u683c';const [x,y]=slide(f,tp,L.x,L.y,def.range,1);place(f,tp,x,y,hd(L.x-x,L.y-y));}
   return '';
  }
  function after(def,t){
@@ -156,7 +156,7 @@
   
   s.plan={...m.free,ops:[]};const why=CC.reason(player,s,t);
   if(why){s.plan=m.stand;return {ok:false,reason:why};}
-  if(!t){s.plan=m.stand;return {ok:false,reason:'目前沒有目標'};}
+  if(!t){s.plan=m.stand;return {ok:false,reason:'\u76ee\u524d\u6c92\u6709\u76ee\u6a19'};}
   const far=before(m.def,t);if(far){s.plan=m.stand;return {ok:false,reason:far};}
   s.plan=m.free;let r;
   try{r=orig.call(this,id,t,selected);}finally{s.plan=m.stand;}

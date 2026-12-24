@@ -1,4 +1,4 @@
-﻿
+
 
 
 
@@ -14,67 +14,67 @@
 
 const PET_BOOK = {
     
-    '牧羊犬':   { kind:'phys', tier:0, lv0:5, hp0:30, mp0:5,  hpUp:[5,8],  mpUp:[1,2], hpReg:5, mpReg:0, apm:50,    capm:0,     stun:0.58, cha:6,  evo:'高等牧羊犬', sk:[] },
-    '貓':       { kind:'mag',  tier:0, lv0:5, hp0:20, mp0:30, hpUp:[3,6],  mpUp:[3,5], hpReg:2, mpReg:5, apm:55.38, capm:51.43, stun:0.58, cha:6,  evo:'高等貓', sk:[{ n:'貓寒冷戰慄', mp:7, kind:'magic', d:[1,10], ele:'none', drainHalf:true }] },
-    '熊':       { kind:'phys', tier:0, lv0:5, hp0:50, mp0:0,  hpUp:[8,15], mpUp:[1,2], hpReg:8, mpReg:0, apm:38.8,  capm:0,     stun:0.67, cha:6,  evo:'高等熊', sk:[] },
-    '杜賓狗':   { kind:'phys', tier:0, lv0:5, hp0:20, mp0:5,  hpUp:[3,6],  mpUp:[1,2], hpReg:5, mpReg:0, apm:60,    capm:0,     stun:0.58, cha:6,  evo:'高等杜賓狗', sk:[] },
-    '狼':       { kind:'phys', tier:0, lv0:5, hp0:30, mp0:5,  hpUp:[3,8],  mpUp:[1,2], hpReg:5, mpReg:0, apm:57.6,  capm:0,     stun:0.58, cha:6,  evo:'高等狼', sk:[] },
-    '浣熊':     { kind:'mag',  tier:0, lv0:5, hp0:30, mp0:20, hpUp:[3,9],  mpUp:[2,4], hpReg:2, mpReg:5, apm:49.66, capm:72,    stun:0.58, cha:6,  evo:'高等浣熊', sk:[{ n:'浣熊緩速術', mp:15, kind:'debuff', debuff:'slow', acc:50 }] },
-    '小獵犬':   { kind:'mag',  tier:0, lv0:5, hp0:30, mp0:20, hpUp:[4,8],  mpUp:[2,4], hpReg:2, mpReg:5, apm:60,    capm:43.64, stun:0.58, cha:6,  evo:'高等小獵犬', sk:[{ n:'小獵犬地獄之牙', mp:6, kind:'magic', d:[1,15], ele:'earth' }] },
-    '聖伯納犬': { kind:'mag',  tier:0, lv0:5, hp0:30, mp0:30, hpUp:[6,10], mpUp:[2,4], hpReg:2, mpReg:5, apm:40,    capm:38.92, stun:0.58, cha:6,  evo:'高等聖伯納犬', sk:[{ n:'聖伯納犬風刃', mp:6, kind:'magic', d:[1,15], ele:'wind' }] },
-    '狐狸':     { kind:'mag',  tier:0, lv0:5, hp0:15, mp0:30, hpUp:[3,9],  mpUp:[2,3], hpReg:2, mpReg:5, apm:48,    capm:40,    stun:0.58, cha:6,  evo:'高等狐狸', sk:[{ n:'狐狸火箭', mp:6, kind:'magic', d:[1,15], ele:'fire' }] },
-    '暴走兔':   { kind:'mag',  tier:0, lv0:5, hp0:20, mp0:30, hpUp:[3,8],  mpUp:[2,5], hpReg:2, mpReg:5, apm:51.43, capm:51.43, stun:0.58, cha:6,  evo:'高等暴走兔', sk:[{ n:'暴走兔冰錐', mp:8, kind:'magic', d:[1,20], ele:'water' }] },
-    '哈士奇':   { kind:'phys', tier:0, lv0:5, hp0:50, mp0:5,  hpUp:[8,12], mpUp:[1,2], hpReg:5, mpReg:0, apm:55.38, capm:0,     stun:0.5,  cha:6,  evo:'高等哈士奇', sk:[] },
-    '柯利':     { kind:'phys', tier:0, lv0:5, hp0:40, mp0:5,  hpUp:[8,11], mpUp:[3,4], hpReg:5, mpReg:0, apm:60,    capm:0,     stun:0.54, cha:6,  evo:'高等柯利', sk:[] },
-    '虎男':     { kind:'spec', tier:0, lv0:5, hp0:40, mp0:5,  hpUp:[8,14], mpUp:[3,5], hpReg:5, mpReg:0, apm:72,    capm:0,     stun:0.58, cha:12, evo:'真‧虎男', sk:[] },
-    '高麗幼犬': { kind:'spec', tier:0, lv0:5, hp0:30, mp0:30, hpUp:[3,6],  mpUp:[3,5], hpReg:5, mpReg:5, apm:45,    capm:51.43, stun:0.58, cha:12, evo:'高麗犬', sk:[{ n:'瘋狂咬擊', mp:10, kind:'magic', d:[2,10], ele:'none' }] },
-    '袋鼠':     { kind:'spec', tier:0, lv0:5, hp0:25, mp0:5,  hpUp:[3,8],  mpUp:[2,5], hpReg:2, mpReg:3, apm:90,    capm:72,    stun:0.58, cha:12, drPierce:0.35, evo:'高等袋鼠', sk:[{ n:'袋鼠火焰拳', mp:6, kind:'magic', d:[1,18], ele:'fire' }] },
-    '熊貓':     { kind:'spec', tier:0, lv0:5, hp0:30, mp0:10, hpUp:[8,11], mpUp:[2,4], hpReg:2, mpReg:3, apm:60,    capm:68.57, stun:0.58, cha:12, evo:'高等熊貓', sk:[{ n:'熊貓爆擊', mp:9, kind:'extra', crit:true, add:0 }] },
-    '猴子':     { kind:'spec', tier:0, lv0:5, hp0:30, mp0:30, hpUp:[3,8],  mpUp:[3,5], hpReg:2, mpReg:3, apm:51.43, capm:51.43, stun:0.58, cha:12, evo:'超級猴子', sk:[{ n:'猴子氣功波', mp:8, kind:'magic', d:[1,20], ele:'none' }] },
-    '頑皮龍':   { kind:'spec', tier:0, lv0:5, hp0:40, mp0:10, hpUp:[8,14], mpUp:[3,5], hpReg:5, mpReg:8, apm:53.33, capm:48,    stun:0.58, cha:15, evo:'高等頑皮龍', sk:[{ n:'頑皮龍火球', mp:10, kind:'magic', d:[2,10], ele:'fire' }] },
-    '淘氣龍':   { kind:'spec', tier:0, lv0:5, hp0:40, mp0:10, hpUp:[8,14], mpUp:[3,5], hpReg:8, mpReg:1, apm:60,    capm:0,     stun:0.58, cha:15, evo:'高等淘氣龍', sk:[] },
+    '\u7267\u7f8a\u72ac':   { kind:'phys', tier:0, lv0:5, hp0:30, mp0:5,  hpUp:[5,8],  mpUp:[1,2], hpReg:5, mpReg:0, apm:50,    capm:0,     stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u7267\u7f8a\u72ac', sk:[] },
+    '\u8c93':       { kind:'mag',  tier:0, lv0:5, hp0:20, mp0:30, hpUp:[3,6],  mpUp:[3,5], hpReg:2, mpReg:5, apm:55.38, capm:51.43, stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u8c93', sk:[{ n:'\u8c93\u5bd2\u51b7\u6230\u6144', mp:7, kind:'magic', d:[1,10], ele:'none', drainHalf:true }] },
+    '\u718a':       { kind:'phys', tier:0, lv0:5, hp0:50, mp0:0,  hpUp:[8,15], mpUp:[1,2], hpReg:8, mpReg:0, apm:38.8,  capm:0,     stun:0.67, cha:6,  evo:'\u9ad8\u7b49\u718a', sk:[] },
+    '\u675c\u8cd3\u72d7':   { kind:'phys', tier:0, lv0:5, hp0:20, mp0:5,  hpUp:[3,6],  mpUp:[1,2], hpReg:5, mpReg:0, apm:60,    capm:0,     stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u675c\u8cd3\u72d7', sk:[] },
+    '\u72fc':       { kind:'phys', tier:0, lv0:5, hp0:30, mp0:5,  hpUp:[3,8],  mpUp:[1,2], hpReg:5, mpReg:0, apm:57.6,  capm:0,     stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u72fc', sk:[] },
+    '\u6d63\u718a':     { kind:'mag',  tier:0, lv0:5, hp0:30, mp0:20, hpUp:[3,9],  mpUp:[2,4], hpReg:2, mpReg:5, apm:49.66, capm:72,    stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u6d63\u718a', sk:[{ n:'\u6d63\u718a\u7de9\u901f\u8853', mp:15, kind:'debuff', debuff:'slow', acc:50 }] },
+    '\u5c0f\u7375\u72ac':   { kind:'mag',  tier:0, lv0:5, hp0:30, mp0:20, hpUp:[4,8],  mpUp:[2,4], hpReg:2, mpReg:5, apm:60,    capm:43.64, stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u5c0f\u7375\u72ac', sk:[{ n:'\u5c0f\u7375\u72ac\u5730\u7344\u4e4b\u7259', mp:6, kind:'magic', d:[1,15], ele:'earth' }] },
+    '\u8056\u4f2f\u7d0d\u72ac': { kind:'mag',  tier:0, lv0:5, hp0:30, mp0:30, hpUp:[6,10], mpUp:[2,4], hpReg:2, mpReg:5, apm:40,    capm:38.92, stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac', sk:[{ n:'\u8056\u4f2f\u7d0d\u72ac\u98a8\u5203', mp:6, kind:'magic', d:[1,15], ele:'wind' }] },
+    '\u72d0\u72f8':     { kind:'mag',  tier:0, lv0:5, hp0:15, mp0:30, hpUp:[3,9],  mpUp:[2,3], hpReg:2, mpReg:5, apm:48,    capm:40,    stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u72d0\u72f8', sk:[{ n:'\u72d0\u72f8\u706b\u7bad', mp:6, kind:'magic', d:[1,15], ele:'fire' }] },
+    '\u66b4\u8d70\u5154':   { kind:'mag',  tier:0, lv0:5, hp0:20, mp0:30, hpUp:[3,8],  mpUp:[2,5], hpReg:2, mpReg:5, apm:51.43, capm:51.43, stun:0.58, cha:6,  evo:'\u9ad8\u7b49\u66b4\u8d70\u5154', sk:[{ n:'\u66b4\u8d70\u5154\u51b0\u9310', mp:8, kind:'magic', d:[1,20], ele:'water' }] },
+    '\u54c8\u58eb\u5947':   { kind:'phys', tier:0, lv0:5, hp0:50, mp0:5,  hpUp:[8,12], mpUp:[1,2], hpReg:5, mpReg:0, apm:55.38, capm:0,     stun:0.5,  cha:6,  evo:'\u9ad8\u7b49\u54c8\u58eb\u5947', sk:[] },
+    '\u67ef\u5229':     { kind:'phys', tier:0, lv0:5, hp0:40, mp0:5,  hpUp:[8,11], mpUp:[3,4], hpReg:5, mpReg:0, apm:60,    capm:0,     stun:0.54, cha:6,  evo:'\u9ad8\u7b49\u67ef\u5229', sk:[] },
+    '\u864e\u7537':     { kind:'spec', tier:0, lv0:5, hp0:40, mp0:5,  hpUp:[8,14], mpUp:[3,5], hpReg:5, mpReg:0, apm:72,    capm:0,     stun:0.58, cha:12, evo:'\u771f\u2027\u864e\u7537', sk:[] },
+    '\u9ad8\u9e97\u5e7c\u72ac': { kind:'spec', tier:0, lv0:5, hp0:30, mp0:30, hpUp:[3,6],  mpUp:[3,5], hpReg:5, mpReg:5, apm:45,    capm:51.43, stun:0.58, cha:12, evo:'\u9ad8\u9e97\u72ac', sk:[{ n:'\u760b\u72c2\u54ac\u64ca', mp:10, kind:'magic', d:[2,10], ele:'none' }] },
+    '\u888b\u9f20':     { kind:'spec', tier:0, lv0:5, hp0:25, mp0:5,  hpUp:[3,8],  mpUp:[2,5], hpReg:2, mpReg:3, apm:90,    capm:72,    stun:0.58, cha:12, drPierce:0.35, evo:'\u9ad8\u7b49\u888b\u9f20', sk:[{ n:'\u888b\u9f20\u706b\u7130\u62f3', mp:6, kind:'magic', d:[1,18], ele:'fire' }] },
+    '\u718a\u8c93':     { kind:'spec', tier:0, lv0:5, hp0:30, mp0:10, hpUp:[8,11], mpUp:[2,4], hpReg:2, mpReg:3, apm:60,    capm:68.57, stun:0.58, cha:12, evo:'\u9ad8\u7b49\u718a\u8c93', sk:[{ n:'\u718a\u8c93\u7206\u64ca', mp:9, kind:'extra', crit:true, add:0 }] },
+    '\u7334\u5b50':     { kind:'spec', tier:0, lv0:5, hp0:30, mp0:30, hpUp:[3,8],  mpUp:[3,5], hpReg:2, mpReg:3, apm:51.43, capm:51.43, stun:0.58, cha:12, evo:'\u8d85\u7d1a\u7334\u5b50', sk:[{ n:'\u7334\u5b50\u6c23\u529f\u6ce2', mp:8, kind:'magic', d:[1,20], ele:'none' }] },
+    '\u9811\u76ae\u9f8d':   { kind:'spec', tier:0, lv0:5, hp0:40, mp0:10, hpUp:[8,14], mpUp:[3,5], hpReg:5, mpReg:8, apm:53.33, capm:48,    stun:0.58, cha:15, evo:'\u9ad8\u7b49\u9811\u76ae\u9f8d', sk:[{ n:'\u9811\u76ae\u9f8d\u706b\u7403', mp:10, kind:'magic', d:[2,10], ele:'fire' }] },
+    '\u6dd8\u6c23\u9f8d':   { kind:'spec', tier:0, lv0:5, hp0:40, mp0:10, hpUp:[8,14], mpUp:[3,5], hpReg:8, mpReg:1, apm:60,    capm:0,     stun:0.58, cha:15, evo:'\u9ad8\u7b49\u6dd8\u6c23\u9f8d', sk:[] },
     
-    '高等牧羊犬':   { kind:'phys', tier:1, lv0:1, hpUp:[5,8],   mpUp:[1,2], hpReg:8,  mpReg:0,  apm:55.38, capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
-    '高等貓':       { kind:'mag',  tier:1, lv0:1, hpUp:[3,6],   mpUp:[3,5], hpReg:2,  mpReg:10, apm:57.6,  capm:51.43, stun:0.58, cha:6,  evo:null, sk:[{ n:'高等貓寒冷戰慄', mp:10, kind:'magic', d:[2,10], ele:'none', drainHalf:true }] },
-    '高等熊':       { kind:'phys', tier:1, lv0:1, hpUp:[10,15], mpUp:[1,2], hpReg:10, mpReg:0,  apm:45,    capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
-    '高等杜賓狗':   { kind:'phys', tier:1, lv0:1, hpUp:[4,6],   mpUp:[1,2], hpReg:8,  mpReg:0,  apm:65.45, capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
-    '高等狼':       { kind:'phys', tier:1, lv0:1, hpUp:[3,9],   mpUp:[1,2], hpReg:8,  mpReg:0,  apm:65.45, capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
-    '高等浣熊':     { kind:'mag',  tier:1, lv0:1, hpUp:[5,9],   mpUp:[3,5], hpReg:2,  mpReg:5,  apm:65.45, capm:80,    stun:0.58, cha:6,  evo:null, sk:[{ n:'高等浣熊弱化術', mp:5, kind:'debuff', debuff:'weaken', w:30, acc:60 }, { n:'高等浣熊疾病術', mp:10, kind:'debuff', debuff:'disease', w:30, acc:55 }, { n:'高等浣熊緩速術', mp:15, kind:'debuff', debuff:'slow', w:50, acc:50 }] },
-    '高等小獵犬':   { kind:'mag',  tier:1, lv0:1, hpUp:[4,8],   mpUp:[2,4], hpReg:2,  mpReg:8,  apm:60,    capm:53.33, stun:0.58, cha:6,  evo:null, sk:[{ n:'高等小獵犬地獄之牙', mp:10, kind:'magic', d:[2,15], ele:'earth' }] },
-    '高等聖伯納犬': { kind:'mag',  tier:1, lv0:1, hpUp:[6,10],  mpUp:[2,4], hpReg:2,  mpReg:8,  apm:55.38, capm:48,    stun:0.58, cha:6,  evo:null, sk:[{ n:'高等聖伯納犬風刃', mp:10, kind:'magic', d:[2,15], ele:'wind' }] },
-    '高等狐狸':     { kind:'mag',  tier:1, lv0:1, hpUp:[3,9],   mpUp:[2,4], hpReg:2,  mpReg:8,  apm:49.66, capm:48,    stun:0.5,  cha:6,  evo:null, sk:[{ n:'高等狐狸火箭', mp:10, kind:'magic', d:[2,15], ele:'fire' }] },
-    '高等暴走兔':   { kind:'mag',  tier:1, lv0:1, hpUp:[3,8],   mpUp:[2,5], hpReg:2,  mpReg:10, apm:55.38, capm:51.43, stun:0.58, cha:6,  evo:null, sk:[{ n:'高等暴走兔冰錐', mp:15, kind:'magic', d:[2,20], ele:'water' }] },
-    '高等哈士奇':   { kind:'phys', tier:1, lv0:1, hpUp:[10,15], mpUp:[1,2], hpReg:8,  mpReg:0,  apm:55.38, capm:0,     stun:0.5,  cha:6,  evo:null, sk:[] },
-    '高等柯利':     { kind:'phys', tier:1, lv0:1, hpUp:[10,14], mpUp:[3,4], hpReg:8,  mpReg:0,  apm:60,    capm:0,     stun:0.54, cha:6,  evo:null, sk:[] },
-    '真‧虎男':     { kind:'spec', tier:1, lv0:1, hpUp:[10,15], mpUp:[3,5], hpReg:5,  mpReg:5,  apm:72,    capm:60,    stun:0.58, cha:12, evo:null, sk:[{ n:'爆裂勾爪', mp:5, kind:'extra', add:5 }] },
-    '高麗犬':       { kind:'spec', tier:1, lv0:1, hpUp:[3,8],   mpUp:[3,5], hpReg:2,  mpReg:10, apm:60,    capm:51.43, stun:0.58, cha:12, evo:null, sk:[{ n:'瘋狂咬擊', mp:10, kind:'magic', d:[2,10], ele:'none', w:50 }, { n:'汪汪咬擊', mp:10, kind:'magic', d:[3,10], ele:'none', w:50 }] },
-    '高等袋鼠':     { kind:'spec', tier:1, lv0:1, hpUp:[3,8],   mpUp:[3,5], hpReg:2,  mpReg:5,  apm:90,    capm:72,    stun:0.58, cha:12, drPierce:0.35, evo:null, sk:[{ n:'高等袋鼠火焰拳', mp:12, kind:'magic', d:[2,18], ele:'fire' }] },
-    '高等熊貓':     { kind:'spec', tier:1, lv0:1, hpUp:[8,16],  mpUp:[2,4], hpReg:2,  mpReg:5,  apm:60,    capm:68.57, stun:0.58, cha:12, evo:null, sk:[{ n:'高等熊貓爆擊', mp:18, kind:'extra', crit:true, add:10 }] },
-    '超級猴子':     { kind:'spec', tier:1, lv0:1, hpUp:[3,8],   mpUp:[3,5], hpReg:2,  mpReg:5,  apm:51.43, capm:51.43, stun:0.58, cha:12, evo:null, sk:[{ n:'超級猴子氣功波', mp:15, kind:'magic', d:[2,20], ele:'none' }] },
-    '高等頑皮龍':   { kind:'spec', tier:1, lv0:1, hpUp:[10,15], mpUp:[3,5], hpReg:5,  mpReg:8,  apm:55.38, capm:51.43, stun:0.58, cha:15, evo:null, sk:[{ n:'頑皮龍火球', mp:10, kind:'magic', d:[2,10], ele:'fire', w:50 }, { n:'頑皮龍大火球', mp:12, kind:'magic', d:[2,12], ele:'fire', w:50 }] },
-    '高等淘氣龍':   { kind:'spec', tier:1, lv0:1, hpUp:[10,15], mpUp:[3,5], hpReg:8,  mpReg:1,  apm:65.45, capm:0,     stun:0.58, cha:15, evo:null, sk:[] },
+    '\u9ad8\u7b49\u7267\u7f8a\u72ac':   { kind:'phys', tier:1, lv0:1, hpUp:[5,8],   mpUp:[1,2], hpReg:8,  mpReg:0,  apm:55.38, capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
+    '\u9ad8\u7b49\u8c93':       { kind:'mag',  tier:1, lv0:1, hpUp:[3,6],   mpUp:[3,5], hpReg:2,  mpReg:10, apm:57.6,  capm:51.43, stun:0.58, cha:6,  evo:null, sk:[{ n:'\u9ad8\u7b49\u8c93\u5bd2\u51b7\u6230\u6144', mp:10, kind:'magic', d:[2,10], ele:'none', drainHalf:true }] },
+    '\u9ad8\u7b49\u718a':       { kind:'phys', tier:1, lv0:1, hpUp:[10,15], mpUp:[1,2], hpReg:10, mpReg:0,  apm:45,    capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
+    '\u9ad8\u7b49\u675c\u8cd3\u72d7':   { kind:'phys', tier:1, lv0:1, hpUp:[4,6],   mpUp:[1,2], hpReg:8,  mpReg:0,  apm:65.45, capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
+    '\u9ad8\u7b49\u72fc':       { kind:'phys', tier:1, lv0:1, hpUp:[3,9],   mpUp:[1,2], hpReg:8,  mpReg:0,  apm:65.45, capm:0,     stun:0.58, cha:6,  evo:null, sk:[] },
+    '\u9ad8\u7b49\u6d63\u718a':     { kind:'mag',  tier:1, lv0:1, hpUp:[5,9],   mpUp:[3,5], hpReg:2,  mpReg:5,  apm:65.45, capm:80,    stun:0.58, cha:6,  evo:null, sk:[{ n:'\u9ad8\u7b49\u6d63\u718a\u5f31\u5316\u8853', mp:5, kind:'debuff', debuff:'weaken', w:30, acc:60 }, { n:'\u9ad8\u7b49\u6d63\u718a\u75be\u75c5\u8853', mp:10, kind:'debuff', debuff:'disease', w:30, acc:55 }, { n:'\u9ad8\u7b49\u6d63\u718a\u7de9\u901f\u8853', mp:15, kind:'debuff', debuff:'slow', w:50, acc:50 }] },
+    '\u9ad8\u7b49\u5c0f\u7375\u72ac':   { kind:'mag',  tier:1, lv0:1, hpUp:[4,8],   mpUp:[2,4], hpReg:2,  mpReg:8,  apm:60,    capm:53.33, stun:0.58, cha:6,  evo:null, sk:[{ n:'\u9ad8\u7b49\u5c0f\u7375\u72ac\u5730\u7344\u4e4b\u7259', mp:10, kind:'magic', d:[2,15], ele:'earth' }] },
+    '\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac': { kind:'mag',  tier:1, lv0:1, hpUp:[6,10],  mpUp:[2,4], hpReg:2,  mpReg:8,  apm:55.38, capm:48,    stun:0.58, cha:6,  evo:null, sk:[{ n:'\u9ad8\u7b49\u8056\u4f2f\u7d0d\u72ac\u98a8\u5203', mp:10, kind:'magic', d:[2,15], ele:'wind' }] },
+    '\u9ad8\u7b49\u72d0\u72f8':     { kind:'mag',  tier:1, lv0:1, hpUp:[3,9],   mpUp:[2,4], hpReg:2,  mpReg:8,  apm:49.66, capm:48,    stun:0.5,  cha:6,  evo:null, sk:[{ n:'\u9ad8\u7b49\u72d0\u72f8\u706b\u7bad', mp:10, kind:'magic', d:[2,15], ele:'fire' }] },
+    '\u9ad8\u7b49\u66b4\u8d70\u5154':   { kind:'mag',  tier:1, lv0:1, hpUp:[3,8],   mpUp:[2,5], hpReg:2,  mpReg:10, apm:55.38, capm:51.43, stun:0.58, cha:6,  evo:null, sk:[{ n:'\u9ad8\u7b49\u66b4\u8d70\u5154\u51b0\u9310', mp:15, kind:'magic', d:[2,20], ele:'water' }] },
+    '\u9ad8\u7b49\u54c8\u58eb\u5947':   { kind:'phys', tier:1, lv0:1, hpUp:[10,15], mpUp:[1,2], hpReg:8,  mpReg:0,  apm:55.38, capm:0,     stun:0.5,  cha:6,  evo:null, sk:[] },
+    '\u9ad8\u7b49\u67ef\u5229':     { kind:'phys', tier:1, lv0:1, hpUp:[10,14], mpUp:[3,4], hpReg:8,  mpReg:0,  apm:60,    capm:0,     stun:0.54, cha:6,  evo:null, sk:[] },
+    '\u771f\u2027\u864e\u7537':     { kind:'spec', tier:1, lv0:1, hpUp:[10,15], mpUp:[3,5], hpReg:5,  mpReg:5,  apm:72,    capm:60,    stun:0.58, cha:12, evo:null, sk:[{ n:'\u7206\u88c2\u52fe\u722a', mp:5, kind:'extra', add:5 }] },
+    '\u9ad8\u9e97\u72ac':       { kind:'spec', tier:1, lv0:1, hpUp:[3,8],   mpUp:[3,5], hpReg:2,  mpReg:10, apm:60,    capm:51.43, stun:0.58, cha:12, evo:null, sk:[{ n:'\u760b\u72c2\u54ac\u64ca', mp:10, kind:'magic', d:[2,10], ele:'none', w:50 }, { n:'\u6c6a\u6c6a\u54ac\u64ca', mp:10, kind:'magic', d:[3,10], ele:'none', w:50 }] },
+    '\u9ad8\u7b49\u888b\u9f20':     { kind:'spec', tier:1, lv0:1, hpUp:[3,8],   mpUp:[3,5], hpReg:2,  mpReg:5,  apm:90,    capm:72,    stun:0.58, cha:12, drPierce:0.35, evo:null, sk:[{ n:'\u9ad8\u7b49\u888b\u9f20\u706b\u7130\u62f3', mp:12, kind:'magic', d:[2,18], ele:'fire' }] },
+    '\u9ad8\u7b49\u718a\u8c93':     { kind:'spec', tier:1, lv0:1, hpUp:[8,16],  mpUp:[2,4], hpReg:2,  mpReg:5,  apm:60,    capm:68.57, stun:0.58, cha:12, evo:null, sk:[{ n:'\u9ad8\u7b49\u718a\u8c93\u7206\u64ca', mp:18, kind:'extra', crit:true, add:10 }] },
+    '\u8d85\u7d1a\u7334\u5b50':     { kind:'spec', tier:1, lv0:1, hpUp:[3,8],   mpUp:[3,5], hpReg:2,  mpReg:5,  apm:51.43, capm:51.43, stun:0.58, cha:12, evo:null, sk:[{ n:'\u8d85\u7d1a\u7334\u5b50\u6c23\u529f\u6ce2', mp:15, kind:'magic', d:[2,20], ele:'none' }] },
+    '\u9ad8\u7b49\u9811\u76ae\u9f8d':   { kind:'spec', tier:1, lv0:1, hpUp:[10,15], mpUp:[3,5], hpReg:5,  mpReg:8,  apm:55.38, capm:51.43, stun:0.58, cha:15, evo:null, sk:[{ n:'\u9811\u76ae\u9f8d\u706b\u7403', mp:10, kind:'magic', d:[2,10], ele:'fire', w:50 }, { n:'\u9811\u76ae\u9f8d\u5927\u706b\u7403', mp:12, kind:'magic', d:[2,12], ele:'fire', w:50 }] },
+    '\u9ad8\u7b49\u6dd8\u6c23\u9f8d':   { kind:'spec', tier:1, lv0:1, hpUp:[10,15], mpUp:[3,5], hpReg:8,  mpReg:1,  apm:65.45, capm:0,     stun:0.58, cha:15, evo:null, sk:[] },
     
-    '黃金龍':       { kind:'spec', tier:2, lv0:1, hpUp:[8,12],  mpUp:[2,4], hpReg:8,  mpReg:4,  apm:72,    capm:45,    stun:0.58, cha:20, evo:null, sk:[{ n:'火焰噴射', mp:15, kind:'magic', d:[1,15], ele:'fire', aoe:true, w:50 }, { n:'火球', mp:10, kind:'magic', d:[2,10], ele:'fire', w:50 }] },
+    '\u9ec3\u91d1\u9f8d':       { kind:'spec', tier:2, lv0:1, hpUp:[8,12],  mpUp:[2,4], hpReg:8,  mpReg:4,  apm:72,    capm:45,    stun:0.58, cha:20, evo:null, sk:[{ n:'\u706b\u7130\u5674\u5c04', mp:15, kind:'magic', d:[1,15], ele:'fire', aoe:true, w:50 }, { n:'\u706b\u7403', mp:10, kind:'magic', d:[2,10], ele:'fire', w:50 }] },
     
-    '厄運蜥蜴': { kind:'spec', tier:0, goldenAtk:1.60, goldenMagic:1.60, lv0:5, hp0:150, mp0:40, hpUp:[12,24], mpUp:[5,8],  hpReg:15, mpReg:10, apm:72, capm:48, stun:0.58, cha:15, evo:null, sk:[{ n:'火焰噴射', mp:20, kind:'magic', d:[1,25], ele:'fire',  aoe:true, w:90 }, { n:'炎爪', mp:0, kind:'dot', dot:'burn',   dps:10, dur:6, w:10 }] },
-    '災厄蜥蜴': { kind:'spec', tier:0, goldenAtk:2.05, goldenMagic:2.05, acMod:-5, mrBonus:20, lv0:5, hp0:160, mp0:20, hpUp:[12,26], mpUp:[5,7],  hpReg:15, mpReg:10, apm:60, capm:48, stun:0.50, cha:15, evo:null, sk:[{ n:'大地震裂', mp:20, kind:'magic', d:[1,25], ele:'earth', aoe:true, w:90 }, { n:'堅硬', mp:0, kind:'selfbuff', dr:10, dur:6, w:10 }] },
-    '破滅蜥蜴': { kind:'spec', tier:0, goldenAtk:2.10, goldenMagic:1.05, drPierce:0.35, lv0:5, hp0:150, mp0:40, hpUp:[12,22], mpUp:[5,7],  hpReg:15, mpReg:10, apm:90, capm:48, stun:0.58, cha:15, evo:null, sk:[{ n:'龍捲風', mp:20, kind:'magic', d:[1,25], ele:'wind',  aoe:true, w:90 }, { n:'風刃', mp:0, kind:'dot', dot:'bleed',  dps:10, dur:6, w:10 }] },
-    '詛咒蜥蜴': { kind:'spec', tier:0, goldenAtk:1.35, goldenMagic:2.60, lv0:5, hp0:120, mp0:60, hpUp:[10,20], mpUp:[6,10], hpReg:10, mpReg:15, apm:60, capm:48, stun:0.58, cha:15, evo:null, sk:[{ n:'冰雪暴', mp:20, kind:'magic', d:[1,25], ele:'water', aoe:true, freezeCh:3, w:90 }, { n:'汙濁', mp:0, kind:'dot', dot:'poison', dps:10, dur:6, w:10 }] }
+    '\u5384\u904b\u8725\u8734': { kind:'spec', tier:0, goldenAtk:1.60, goldenMagic:1.60, lv0:5, hp0:150, mp0:40, hpUp:[12,24], mpUp:[5,8],  hpReg:15, mpReg:10, apm:72, capm:48, stun:0.58, cha:15, evo:null, sk:[{ n:'\u706b\u7130\u5674\u5c04', mp:20, kind:'magic', d:[1,25], ele:'fire',  aoe:true, w:90 }, { n:'\u708e\u722a', mp:0, kind:'dot', dot:'burn',   dps:10, dur:6, w:10 }] },
+    '\u707d\u5384\u8725\u8734': { kind:'spec', tier:0, goldenAtk:2.05, goldenMagic:2.05, acMod:-5, mrBonus:20, lv0:5, hp0:160, mp0:20, hpUp:[12,26], mpUp:[5,7],  hpReg:15, mpReg:10, apm:60, capm:48, stun:0.50, cha:15, evo:null, sk:[{ n:'\u5927\u5730\u9707\u88c2', mp:20, kind:'magic', d:[1,25], ele:'earth', aoe:true, w:90 }, { n:'\u5805\u786c', mp:0, kind:'selfbuff', dr:10, dur:6, w:10 }] },
+    '\u7834\u6ec5\u8725\u8734': { kind:'spec', tier:0, goldenAtk:2.10, goldenMagic:1.05, drPierce:0.35, lv0:5, hp0:150, mp0:40, hpUp:[12,22], mpUp:[5,7],  hpReg:15, mpReg:10, apm:90, capm:48, stun:0.58, cha:15, evo:null, sk:[{ n:'\u9f8d\u6372\u98a8', mp:20, kind:'magic', d:[1,25], ele:'wind',  aoe:true, w:90 }, { n:'\u98a8\u5203', mp:0, kind:'dot', dot:'bleed',  dps:10, dur:6, w:10 }] },
+    '\u8a5b\u5492\u8725\u8734': { kind:'spec', tier:0, goldenAtk:1.35, goldenMagic:2.60, lv0:5, hp0:120, mp0:60, hpUp:[10,20], mpUp:[6,10], hpReg:10, mpReg:15, apm:60, capm:48, stun:0.58, cha:15, evo:null, sk:[{ n:'\u51b0\u96ea\u66b4', mp:20, kind:'magic', d:[1,25], ele:'water', aoe:true, freezeCh:3, w:90 }, { n:'\u6c59\u6fc1', mp:0, kind:'dot', dot:'poison', dps:10, dur:6, w:10 }] }
 };
 const PET_KIND_WEIGHT = { phys: 4, spec: 3, mag: 2 };   
-const PET_KIND_LABEL = { phys: '物理型', spec: '特殊型', mag: '魔法型' };
+const PET_KIND_LABEL = { phys: '\u7269\u7406\u578b', spec: '\u7279\u6b8a\u578b', mag: '\u9b54\u6cd5\u578b' };
 const PET_STORAGE_MAX = 60;     
 const PET_CARRY_MAX = 4;      
 
 
 const PET_LURES = {
-    lure_general:  { n: '一般誘捕',     mobs: { '狼':'狼', '牧羊犬':'牧羊犬', '杜賓狗':'杜賓狗', '哈士奇':'哈士奇', '熊':'熊', '貓':'貓', '浣熊':'浣熊', '聖伯納犬':'聖伯納犬', '狐狸':'狐狸', '小獵犬':'小獵犬', '柯利':'柯利' } },   
-    lure_rabbit:   { n: '暴走兔誘捕',   mobs: { '暴走兔':'暴走兔' } },
-    lure_tiger:    { n: '虎男誘捕',     mobs: { '老虎':'虎男' } },
-    lure_kangaroo: { n: '袋鼠誘捕',     mobs: { '袋鼠':'袋鼠' } },
-    lure_panda:    { n: '熊貓誘捕',     mobs: { '熊貓':'熊貓' } },
-    lure_monkey:   { n: '猴子誘捕',     mobs: { '猴子':'猴子' } },
-    lure_koreadog: { n: '高麗幼犬誘捕', mobs: { '高麗幼犬':'高麗幼犬' } }
+    lure_general:  { n: '\u4e00\u822c\u8a98\u6355',     mobs: { '\u72fc':'\u72fc', '\u7267\u7f8a\u72ac':'\u7267\u7f8a\u72ac', '\u675c\u8cd3\u72d7':'\u675c\u8cd3\u72d7', '\u54c8\u58eb\u5947':'\u54c8\u58eb\u5947', '\u718a':'\u718a', '\u8c93':'\u8c93', '\u6d63\u718a':'\u6d63\u718a', '\u8056\u4f2f\u7d0d\u72ac':'\u8056\u4f2f\u7d0d\u72ac', '\u72d0\u72f8':'\u72d0\u72f8', '\u5c0f\u7375\u72ac':'\u5c0f\u7375\u72ac', '\u67ef\u5229':'\u67ef\u5229' } },   
+    lure_rabbit:   { n: '\u66b4\u8d70\u5154\u8a98\u6355',   mobs: { '\u66b4\u8d70\u5154':'\u66b4\u8d70\u5154' } },
+    lure_tiger:    { n: '\u864e\u7537\u8a98\u6355',     mobs: { '\u8001\u864e':'\u864e\u7537' } },
+    lure_kangaroo: { n: '\u888b\u9f20\u8a98\u6355',     mobs: { '\u888b\u9f20':'\u888b\u9f20' } },
+    lure_panda:    { n: '\u718a\u8c93\u8a98\u6355',     mobs: { '\u718a\u8c93':'\u718a\u8c93' } },
+    lure_monkey:   { n: '\u7334\u5b50\u8a98\u6355',     mobs: { '\u7334\u5b50':'\u7334\u5b50' } },
+    lure_koreadog: { n: '\u9ad8\u9e97\u5e7c\u72ac\u8a98\u6355', mobs: { '\u9ad8\u9e97\u5e7c\u72ac':'\u9ad8\u9e97\u5e7c\u72ac' } }
 };
 
 
@@ -117,8 +117,8 @@ function petDerive(p) {
     let hpAc = hpAvg > 11 ? -2 : (hpAvg > 8 ? -1 : (hpAvg <= 5 ? 1 : 0));
     let hpDr = hpAvg > 11 ? 2 : (hpAvg > 8 ? 1 : 0);
     let power = _petPowerCurve(def, lv);
-    if ((def.goldenAtk || def.goldenMagic) && PET_BOOK['黃金龍']) {
-        let golden = _petPowerCurve(PET_BOOK['黃金龍'], lv);
+    if ((def.goldenAtk || def.goldenMagic) && PET_BOOK['\u9ec3\u91d1\u9f8d']) {
+        let golden = _petPowerCurve(PET_BOOK['\u9ec3\u91d1\u9f8d'], lv);
         if (def.goldenAtk) power.avgAtk = Math.max(power.avgAtk, golden.avgAtk);
         if (def.goldenMagic) power.skillFlat = Math.max(power.skillFlat, golden.skillFlat);
     }
@@ -285,10 +285,10 @@ function _petRosterRead(key) {
         let raw = _lzGet(key);
         if (raw == null) return [];
         let un = _saveUnwrap(raw);
-        if (!un.ok) { console.warn('petRoster 簽章不符，拒讀'); return null; }   
+        if (!un.ok) { console.warn('petRoster \u7c3d\u7ae0\u4e0d\u7b26\uff0c\u62d2\u8b80'); return null; }   
         let arr = JSON.parse(un.payload);
         return Array.isArray(arr) ? arr : [];
-    } catch (e) { console.warn('petRoster 解析失敗', e); return null; }
+    } catch (e) { console.warn('petRoster \u89e3\u6790\u5931\u6557', e); return null; }
 }
 function petRoster() {
     if (typeof player === 'undefined' || !player) return _petRoster;
@@ -409,7 +409,7 @@ function petRosterSave() {
         let key = _petBucketKey();
         let cur = _petRosterRead(key);
         let bucketOk = (cur !== null);
-        if (!bucketOk) { console.warn('petRoster 桶毀損，僅覆寫 _bak 之後仍以本地為準'); cur = []; }
+        if (!bucketOk) { console.warn('petRoster \u6876\u6bc0\u640d\uff0c\u50c5\u8986\u5beb _bak \u4e4b\u5f8c\u4ecd\u4ee5\u672c\u5730\u70ba\u6e96'); cur = []; }
         let tombs = _petMergeFromBucket(cur, key);
         
         
@@ -428,7 +428,7 @@ function petRosterSave() {
             if (dropN) {
                 _petRoster = _petRoster.filter(p => !(p && drop[p.uid]));
                 Object.keys(drop).forEach(u => { delete _petPendingAddUids[u]; });
-                logSys(`<span class="text-red-400">寵物保管已滿（上限 ${PET_STORAGE_MAX} 隻·其他角色／分頁剛剛存入），${names.join('、')} 本次取得已取消。</span>`);
+                logSys(`<span class="text-red-400">\u5bf5\u7269\u4fdd\u7ba1\u5df2\u6eff\uff08\u4e0a\u9650 ${PET_STORAGE_MAX} \u96bb·\u5176\u4ed6\u89d2\u8272\uff0f\u5206\u9801\u525b\u525b\u5b58\u5165\uff09\uff0c${names.join('\u3001')} \u672c\u6b21\u53d6\u5f97\u5df2\u53d6\u6d88\u3002</span>`);
                 return false;
             }
             
@@ -440,7 +440,7 @@ function petRosterSave() {
         _petPendingAddUids = {};   
         _petRosterDirty = false;
         return true;
-    } catch (e) { console.warn('petRosterSave 失敗', e); return false; }
+    } catch (e) { console.warn('petRosterSave \u5931\u6557', e); return false; }
 }
 
 
@@ -532,7 +532,7 @@ function _petEnforceCarry(capOnly) {
         if (n >= cap   || (!capOnly && used + need > cha)) {
             p.outOwner = null; p.outSlot = null; p.outV = _petNowStamp(); _petRosterDirty = true;
             
-            try { logSys(`<span class="text-amber-300">⚠ ${n >= cap ? `超過攜帶上限 ${cap} 隻` : `魅力不足（${petDisplayName(p)} 需 ${need}·已用 ${used}／目前魅力 ${cha}）`}，${petDisplayName(p)} 已自動返回寵物保管。</span>`); } catch (e) {}
+            try { logSys(`<span class="text-amber-300">\u26a0 ${n >= cap ? `\u8d85\u904e\u651c\u5e36\u4e0a\u9650 ${cap} \u96bb` : `\u9b45\u529b\u4e0d\u8db3\uff08${petDisplayName(p)} \u9700 ${need}·\u5df2\u7528 ${used}\uff0f\u76ee\u524d\u9b45\u529b ${cha}\uff09`}\uff0c${petDisplayName(p)} \u5df2\u81ea\u52d5\u8fd4\u56de\u5bf5\u7269\u4fdd\u7ba1\u3002</span>`); } catch (e) {}
         }
         else { used += need; n++; }
     });
@@ -547,13 +547,13 @@ function petNewInstance(form, lv) {
 
 function petStoreAdd(form, srcLabel, deferCommit) {
     let list = petRoster();
-    if (list.length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">寵物保管已滿（上限 ${PET_STORAGE_MAX} 隻），無法收留 ${form}。</span>`); return false; }
+    if (list.length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">\u5bf5\u7269\u4fdd\u7ba1\u5df2\u6eff\uff08\u4e0a\u9650 ${PET_STORAGE_MAX} \u96bb\uff09\uff0c\u7121\u6cd5\u6536\u7559 ${form}\u3002</span>`); return false; }
     let p = petNewInstance(form);
     if (!p) return false;
     list.push(p); _petPendingAddUids[p.uid] = 1;   
     petMarkDirty();
-    if (!deferCommit && !petRosterSave()) { _petRoster = list.filter(x => x.uid !== p.uid); delete _petPendingAddUids[p.uid]; petMarkDirty(); logSys('<span class="text-red-400">寵物保管寫入失敗，本次取得已取消。</span>'); return false; }
-    if (!deferCommit) logSys(`<span class="text-green-300 font-bold">🐾 ${srcLabel || '捕獲成功'}！${form}（Lv.${p.lv}）已送往寵物保管。</span>`);
+    if (!deferCommit && !petRosterSave()) { _petRoster = list.filter(x => x.uid !== p.uid); delete _petPendingAddUids[p.uid]; petMarkDirty(); logSys('<span class="text-red-400">\u5bf5\u7269\u4fdd\u7ba1\u5beb\u5165\u5931\u6557\uff0c\u672c\u6b21\u53d6\u5f97\u5df2\u53d6\u6d88\u3002</span>'); return false; }
+    if (!deferCommit) logSys(`<span class="text-green-300 font-bold">\ud83d\udc3e ${srcLabel || '\u6355\u7372\u6210\u529f'}\uff01${form}\uff08Lv.${p.lv}\uff09\u5df2\u9001\u5f80\u5bf5\u7269\u4fdd\u7ba1\u3002</span>`);
     try { renderTabs(); } catch (e) {}
     return p;
 }
@@ -575,13 +575,13 @@ function _petCommitMutation(s) {
     if (typeof saveGame === 'function' && saveGame()) return true;
     _petMutationRestore(s);
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
-    logSys('<span class="text-red-400 font-bold">寵物與角色進度未能同步儲存，本次操作已取消。</span>');
+    logSys('<span class="text-red-400 font-bold">\u5bf5\u7269\u8207\u89d2\u8272\u9032\u5ea6\u672a\u80fd\u540c\u6b65\u5132\u5b58\uff0c\u672c\u6b21\u64cd\u4f5c\u5df2\u53d6\u6d88\u3002</span>');
     return false;
 }
 function _petCommitRosterOnly(before) {
     if (petRosterSave()) return true;
     _petRoster = before; petMarkDirty();
-    logSys('<span class="text-red-400 font-bold">寵物保管寫入失敗，本次變更已取消。</span>');
+    logSys('<span class="text-red-400 font-bold">\u5bf5\u7269\u4fdd\u7ba1\u5beb\u5165\u5931\u6557\uff0c\u672c\u6b21\u8b8a\u66f4\u5df2\u53d6\u6d88\u3002</span>');
     return false;
 }
 
@@ -617,31 +617,31 @@ function petUseLureItem(d, silent) {
     let key = d.lure, cfg = PET_LURES[key];
     if (!cfg) return false;
     player.buffs[key] = d.dur || 600;
-    if (!silent) logSys(`你使用了 ${d.n}，獲得增益 <span class="text-pink-300 font-bold">${cfg.n}</span>，持續 ${d.dur || 600} 秒。擊殺對應動物即可捕獲！`);
+    if (!silent) logSys(`\u4f60\u4f7f\u7528\u4e86 ${d.n}\uff0c\u7372\u5f97\u589e\u76ca <span class="text-pink-300 font-bold">${cfg.n}</span>\uff0c\u6301\u7e8c ${d.dur || 600} \u79d2\u3002\u64ca\u6bba\u5c0d\u61c9\u52d5\u7269\u5373\u53ef\u6355\u7372\uff01`);
     try { updateUI(); } catch (e) {}
     return true;   
 }
 function petUseDragonEgg(item) {   
-    if (petRoster().length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">寵物保管已滿（上限 ${PET_STORAGE_MAX} 隻），無法孵化。</span>`); return; }
+    if (petRoster().length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">\u5bf5\u7269\u4fdd\u7ba1\u5df2\u6eff\uff08\u4e0a\u9650 ${PET_STORAGE_MAX} \u96bb\uff09\uff0c\u7121\u6cd5\u5b75\u5316\u3002</span>`); return; }
     let snap = _petMutationSnapshot();
-    let form = (DB.items[item.id] && DB.items[item.id].eggPet) || '頑皮龍';
+    let form = (DB.items[item.id] && DB.items[item.id].eggPet) || '\u9811\u76ae\u9f8d';
     item.cnt--; if (item.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== item.uid);
     let added = petStoreAdd(form, null, true);
     if (!added || !_petCommitMutation(snap)) return;
-    logSys(`<span class="text-amber-300 font-bold">蛋殼裂開了！</span>一隻幼龍探出頭來……`);
-    logSys(`<span class="text-green-300 font-bold">🐾 孵化成功！${form}（Lv.${added.lv}）已送往寵物保管。</span>`);
+    logSys(`<span class="text-amber-300 font-bold">\u86cb\u6bbc\u88c2\u958b\u4e86\uff01</span>\u4e00\u96bb\u5e7c\u9f8d\u63a2\u51fa\u982d\u4f86\u2026\u2026`);
+    logSys(`<span class="text-green-300 font-bold">\ud83d\udc3e \u5b75\u5316\u6210\u529f\uff01${form}\uff08Lv.${added.lv}\uff09\u5df2\u9001\u5f80\u5bf5\u7269\u4fdd\u7ba1\u3002</span>`);
     try { renderTabs(); updateUI(); } catch (e) {}
     try { if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal(); } catch (e) {}
 }
 function petUseCursedEgg(item, petName, crackMsg) {   
-    petName = petName || '詛咒蜥蜴';
-    if (petRoster().length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">寵物保管已滿（上限 ${PET_STORAGE_MAX} 隻），無法使用——蛋沒有消失。</span>`); return; }
+    petName = petName || '\u8a5b\u5492\u8725\u8734';
+    if (petRoster().length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">\u5bf5\u7269\u4fdd\u7ba1\u5df2\u6eff\uff08\u4e0a\u9650 ${PET_STORAGE_MAX} \u96bb\uff09\uff0c\u7121\u6cd5\u4f7f\u7528\u2014\u2014\u86cb\u6c92\u6709\u6d88\u5931\u3002</span>`); return; }
     let snap = _petMutationSnapshot();
     item.cnt--; if (item.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== item.uid);
     let added = petStoreAdd(petName, null, true);
     if (!added || !_petCommitMutation(snap)) return;
-    logSys(crackMsg || `<span class="text-purple-300 font-bold">蛋殼在詛咒的氣息中碎裂……</span>`);
-    logSys(`<span class="text-green-300 font-bold">🐾 孵化成功！${petName}（Lv.${added.lv}）已送往寵物保管。</span>`);
+    logSys(crackMsg || `<span class="text-purple-300 font-bold">\u86cb\u6bbc\u5728\u8a5b\u5492\u7684\u6c23\u606f\u4e2d\u788e\u88c2\u2026\u2026</span>`);
+    logSys(`<span class="text-green-300 font-bold">\ud83d\udc3e \u5b75\u5316\u6210\u529f\uff01${petName}\uff08Lv.${added.lv}\uff09\u5df2\u9001\u5f80\u5bf5\u7269\u4fdd\u7ba1\u3002</span>`);
     try { renderTabs(); updateUI(); } catch (e) {}
     try { if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal(); } catch (e) {}
 }
@@ -652,12 +652,12 @@ function petCaptureOnKill(mob) {
         if (!(player.buffs[key] > 0) && !player._allLures) continue;   
         let form = PET_LURES[key].mobs[mob.n];
         if (!form) continue;
-        if (petRoster().length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">寵物保管已滿，${PET_LURES[key].n} 未消耗——請先整理保管。</span>`); return; }
+        if (petRoster().length >= PET_STORAGE_MAX) { logSys(`<span class="text-red-400">\u5bf5\u7269\u4fdd\u7ba1\u5df2\u6eff\uff0c${PET_LURES[key].n} \u672a\u6d88\u8017\u2014\u2014\u8acb\u5148\u6574\u7406\u4fdd\u7ba1\u3002</span>`); return; }
         let snap = _petMutationSnapshot();
         if (!player._allLures) player.buffs[key] = 0;   
         let added = petStoreAdd(form, null, true);
         if (!added || !_petCommitMutation(snap)) return;
-        logSys(`<span class="text-green-300 font-bold">🐾 誘捕成功！${form}（Lv.${added.lv}）已送往寵物保管。</span>`);
+        logSys(`<span class="text-green-300 font-bold">\ud83d\udc3e \u8a98\u6355\u6210\u529f\uff01${form}\uff08Lv.${added.lv}\uff09\u5df2\u9001\u5f80\u5bf5\u7269\u4fdd\u7ba1\u3002</span>`);
         return;
     }
 }
@@ -668,7 +668,7 @@ function _petFindFresh(uidv) { _petRosterResync(); return _petFind(uidv); }
 function _petOwnedByOther(p) { return !!(p && _petOutStateKey(p) && _petOutStateKey(p) !== _petCurrentOwnerKey()); }
 function _petRejectForeignMutation(p) {
     if (!_petOwnedByOther(p)) return false;
-    logSys(`<span class="text-amber-300">${petDisplayName(p)} 正由其他角色出戰，為避免多視窗資料錯亂，請先由原角色收回寵物。</span>`);
+    logSys(`<span class="text-amber-300">${petDisplayName(p)} \u6b63\u7531\u5176\u4ed6\u89d2\u8272\u51fa\u6230\uff0c\u70ba\u907f\u514d\u591a\u8996\u7a97\u8cc7\u6599\u932f\u4e82\uff0c\u8acb\u5148\u7531\u539f\u89d2\u8272\u6536\u56de\u5bf5\u7269\u3002</span>`);
     return true;
 }
 function petDeployToggle(uidv) {
@@ -677,14 +677,14 @@ function petDeployToggle(uidv) {
     let before = JSON.parse(JSON.stringify(petRoster()));
     let slot = String(currentSlot), owner = _petCurrentOwnerKey(), isOut = !!owner && String(p.outOwner || '') === owner;
     if (!isOut && _petRejectForeignMutation(p)) return;   
-    if (isOut) { p.outOwner = null; p.outSlot = null; p.outV = _petNowStamp(); logSys(`${petDisplayName(p)} 返回了寵物保管。`); }
+    if (isOut) { p.outOwner = null; p.outSlot = null; p.outV = _petNowStamp(); logSys(`${petDisplayName(p)} \u8fd4\u56de\u4e86\u5bf5\u7269\u4fdd\u7ba1\u3002`); }
     else {
         let outs = petsOutList();
-        if (outs.length >= (window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  ) { logSys(`<span class="text-red-400">最多同時攜帶 ${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  } 隻寵物。</span>`); return; }
+        if (outs.length >= (window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  ) { logSys(`<span class="text-red-400">\u6700\u591a\u540c\u6642\u651c\u5e36 ${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  } \u96bb\u5bf5\u7269\u3002</span>`); return; }
         let need = petChaNeed(p);
-        if (petChaUsed() + need > (player.d.cha || 0)) { logSys(`<span class="text-red-400">魅力不足：攜帶 ${p.form} 需要魅力 ${need}（目前已用 ${petChaUsed()}/${player.d.cha || 0}）。</span>`); return; }
+        if (petChaUsed() + need > (player.d.cha || 0)) { logSys(`<span class="text-red-400">\u9b45\u529b\u4e0d\u8db3\uff1a\u651c\u5e36 ${p.form} \u9700\u8981\u9b45\u529b ${need}\uff08\u76ee\u524d\u5df2\u7528 ${petChaUsed()}/${player.d.cha || 0}\uff09\u3002</span>`); return; }
         p.outOwner = owner; p.outSlot = slot; p.outV = _petNowStamp(); p.hp = Math.max(1, p.hp);
-        logSys(`<span class="text-green-300 font-bold">${petDisplayName(p)} 加入了隊伍！</span>`);
+        logSys(`<span class="text-green-300 font-bold">${petDisplayName(p)} \u52a0\u5165\u4e86\u968a\u4f0d\uff01</span>`);
     }
     petMarkDirty(); if (!_petCommitRosterOnly(before)) return;
     try { renderSquadPanel(); } catch (e) {}
@@ -693,7 +693,7 @@ function petDeployToggle(uidv) {
 function petRelease(uidv) {   
     let p = _petFindFresh(uidv); if (!p) return;
     if (_petRejectForeignMutation(p)) return;
-    if (p.locked) { logSys(`<span class="text-amber-300">${petDisplayName(p)} 已鎖定，無法放生。</span>`); return; }
+    if (p.locked) { logSys(`<span class="text-amber-300">${petDisplayName(p)} \u5df2\u9396\u5b9a\uff0c\u7121\u6cd5\u653e\u751f\u3002</span>`); return; }
     let _d = document.getElementById('interaction-content'); if (_d) renderPetStorageNPC(_d, uidv);
 }
 function petReleaseConfirm(uidv, yes) {
@@ -701,7 +701,7 @@ function petReleaseConfirm(uidv, yes) {
     if (!yes) { if (_d) renderPetStorageNPC(_d); return; }
     let p = _petFindFresh(uidv); if (!p) { if (_d) renderPetStorageNPC(_d); return; }
     if (_petRejectForeignMutation(p)) { if (_d) renderPetStorageNPC(_d); return; }
-    if (p.locked) { logSys(`<span class="text-amber-300">${petDisplayName(p)} 已鎖定，無法放生。</span>`); if (_d) renderPetStorageNPC(_d); return; }
+    if (p.locked) { logSys(`<span class="text-amber-300">${petDisplayName(p)} \u5df2\u9396\u5b9a\uff0c\u7121\u6cd5\u653e\u751f\u3002</span>`); if (_d) renderPetStorageNPC(_d); return; }
     
     let snap = _petMutationSnapshot();
     let _gearBack = [];   
@@ -713,9 +713,9 @@ function petReleaseConfirm(uidv, yes) {
     _petReleasedUids[uidv] = true;   
     try { petRosterSave(); } catch (e) {}
     if (_gearBack.length) {
-        logSys(`<span class="text-amber-200">牠身上的 ${_gearBack.map(g => (DB.items[g.id] ? DB.items[g.id].n : g.id) + ((g.en || 0) > 0 ? '+' + g.en : '')).join('、')} 已放回你的背包。</span>`);
+        logSys(`<span class="text-amber-200">\u7260\u8eab\u4e0a\u7684 ${_gearBack.map(g => (DB.items[g.id] ? DB.items[g.id].n : g.id) + ((g.en || 0) > 0 ? '+' + g.en : '')).join('\u3001')} \u5df2\u653e\u56de\u4f60\u7684\u80cc\u5305\u3002</span>`);
     }
-    logSys(`<span class="text-slate-300">你放生了 ${petDisplayName(p)}（Lv.${p.lv}），牠頭也不回地跑進了森林……</span>`);
+    logSys(`<span class="text-slate-300">\u4f60\u653e\u751f\u4e86 ${petDisplayName(p)}\uff08Lv.${p.lv}\uff09\uff0c\u7260\u982d\u4e5f\u4e0d\u56de\u5730\u8dd1\u9032\u4e86\u68ee\u6797\u2026\u2026</span>`);
     try { renderSquadPanel(); } catch (e) {}
     if (_d) renderPetStorageNPC(_d);
 }
@@ -726,7 +726,7 @@ function petToggleLock(uidv) {
     p.locked = !p.locked;
     petMarkDirty();
     if (!_petCommitRosterOnly(before)) return;
-    logSys(`<span class="${p.locked ? 'text-amber-300' : 'text-slate-300'}">${petDisplayName(p)} 已${p.locked ? '鎖定，不會顯示放生選項' : '解除鎖定'}。</span>`);
+    logSys(`<span class="${p.locked ? 'text-amber-300' : 'text-slate-300'}">${petDisplayName(p)} \u5df2${p.locked ? '\u9396\u5b9a\uff0c\u4e0d\u6703\u986f\u793a\u653e\u751f\u9078\u9805' : '\u89e3\u9664\u9396\u5b9a'}\u3002</span>`);
     let _d = document.getElementById('interaction-content'); if (_d) renderPetStorageNPC(_d);
 }
 
@@ -735,20 +735,20 @@ function petEvoOptions(p) {
     let def = p && PET_BOOK[p.form]; if (!def) return [];
     if ((def.tier || 0) !== 0 || !def.evo) return [];   
     let opts = [{ fruitId: 'item_evo_fruit', target: def.evo }];   
-    if (PET_BOOK['黃金龍']) opts.push({ fruitId: 'item_victory_fruit', target: '黃金龍' });   
+    if (PET_BOOK['\u9ec3\u91d1\u9f8d']) opts.push({ fruitId: 'item_victory_fruit', target: '\u9ec3\u91d1\u9f8d' });   
     return opts;
 }
 function petEvolve(uidv, fruitId) {   
     let p = _petFindFresh(uidv); if (!p) return;
     if (_petRejectForeignMutation(p)) return;
     let def = PET_BOOK[p.form]; if (!def) return;
-    if ((p.lv || 1) < 30) { logSys('<span class="text-red-400">寵物等級 30 以上才能進化。</span>'); return; }
+    if ((p.lv || 1) < 30) { logSys('<span class="text-red-400">\u5bf5\u7269\u7b49\u7d1a 30 \u4ee5\u4e0a\u624d\u80fd\u9032\u5316\u3002</span>'); return; }
     let opts = petEvoOptions(p);
-    if (!opts.length) { logSys('<span class="text-red-400">此寵物已是最終型態，無法再進化。</span>'); return; }
+    if (!opts.length) { logSys('<span class="text-red-400">\u6b64\u5bf5\u7269\u5df2\u662f\u6700\u7d42\u578b\u614b\uff0c\u7121\u6cd5\u518d\u9032\u5316\u3002</span>'); return; }
     let avail = opts.filter(o => player.inv.some(i => i.id === o.fruitId && (i.cnt || 0) > 0));
     if (!avail.length) {
-        let names = opts.map(o => DB.items[o.fruitId] ? DB.items[o.fruitId].n : o.fruitId).join(' 或 ');
-        logSys(`<span class="text-red-400">身上沒有 ${names}，無法進化。</span>`); return;
+        let names = opts.map(o => DB.items[o.fruitId] ? DB.items[o.fruitId].n : o.fruitId).join(' \u6216 ');
+        logSys(`<span class="text-red-400">\u8eab\u4e0a\u6c92\u6709 ${names}\uff0c\u7121\u6cd5\u9032\u5316\u3002</span>`); return;
     }
     let chosen = fruitId ? avail.find(o => o.fruitId === fruitId) : (avail.length === 1 ? avail[0] : null);
     if (!chosen) { if (avail.length > 1) petEvoChoose(p, avail); return; }   
@@ -762,7 +762,7 @@ function petEvolve(uidv, fruitId) {
     p.hp = p.mhp; p.mp = p.mmp;
     petMarkDirty();
     if (!_petCommitMutation(snap)) return;
-    logSys(`<span class="c-legend font-bold">✨ 進化成功！</span><span class="text-amber-200">${from} 進化為 </span><span class="text-amber-300 font-bold">${p.form}</span><span class="text-amber-200">（Lv.1·HP/MP 為進化前的 50%）！</span>`);
+    logSys(`<span class="c-legend font-bold">\u2728 \u9032\u5316\u6210\u529f\uff01</span><span class="text-amber-200">${from} \u9032\u5316\u70ba </span><span class="text-amber-300 font-bold">${p.form}</span><span class="text-amber-200">\uff08Lv.1·HP/MP \u70ba\u9032\u5316\u524d\u7684 50%\uff09\uff01</span>`);
     try { renderTabs(); renderSquadPanel(); } catch (e) {}
     let _d = document.getElementById('interaction-content'); if (_d) renderPetStorageNPC(_d);
 }
@@ -772,7 +772,7 @@ function petEvoChoose(p, avail) {
         let fN = DB.items[o.fruitId] ? DB.items[o.fruitId].n : o.fruitId;
         let cnt = player.inv.filter(i => i.id === o.fruitId).reduce((s, i) => s + (i.cnt || 0), 0);
         return `<button onclick="document.getElementById('pet-evo-overlay').remove(); petEvolve('${p.uid}','${o.fruitId}')" class="btn" style="display:block;width:100%;text-align:left;padding:9px 12px;margin:5px 0;border:1px solid #eab308;border-radius:6px;background:linear-gradient(135deg,#713f12,#ca8a04);color:#fef9c3;font-weight:bold;">
-            進化為 ${o.target}<br><span style="font-size:11px;opacity:.85;font-weight:normal;">消耗 ${fN}（擁有 ${cnt}）</span></button>`;
+            \u9032\u5316\u70ba ${o.target}<br><span style="font-size:11px;opacity:.85;font-weight:normal;">\u6d88\u8017 ${fN}\uff08\u64c1\u6709 ${cnt}\uff09</span></button>`;
     }).join('');
     let ov = document.createElement('div');
     ov.id = 'pet-evo-overlay';
@@ -780,19 +780,19 @@ function petEvoChoose(p, avail) {
     ov.addEventListener('click', ev => { if (ev.target === ov) ov.remove(); });
     ov.innerHTML = `<div style="width:320px;background:#0b1220;border:1px solid #6d28d9;border-radius:8px;padding:14px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="text-purple-300 font-bold">🐾 ${petDisplayName(p)}：選擇進化方向</span>
-            <button onclick="document.getElementById('pet-evo-overlay').remove()" class="btn" style="padding:2px 10px;border:1px solid #475569;border-radius:4px;">✕</button>
+            <span class="text-purple-300 font-bold">\ud83d\udc3e ${petDisplayName(p)}\uff1a\u9078\u64c7\u9032\u5316\u65b9\u5411</span>
+            <button onclick="document.getElementById('pet-evo-overlay').remove()" class="btn" style="padding:2px 10px;border:1px solid #475569;border-radius:4px;">\u2715</button>
         </div>
-        <div class="text-slate-400" style="font-size:11px;margin-bottom:6px;">你同時擁有兩種果實，請選擇要用哪一種進化（進化後 Lv.1·HP/MP 為進化前的 50%）：</div>
+        <div class="text-slate-400" style="font-size:11px;margin-bottom:6px;">\u4f60\u540c\u6642\u64c1\u6709\u5169\u7a2e\u679c\u5be6\uff0c\u8acb\u9078\u64c7\u8981\u7528\u54ea\u4e00\u7a2e\u9032\u5316\uff08\u9032\u5316\u5f8c Lv.1·HP/MP \u70ba\u9032\u5316\u524d\u7684 50%\uff09\uff1a</div>
         ${btns}
     </div>`;
     document.body.appendChild(ov);
 }
-function petDisplayName(p) { return (p.name ? p.name + '（' + p.form + '）' : p.form); }
+function petDisplayName(p) { return (p.name ? p.name + '\uff08' + p.form + '\uff09' : p.form); }
 function petSetPotPct(uidv, v) { let p = _petFindFresh(uidv); if (!p || _petRejectForeignMutation(p)) return; p.potPct = Math.max(0, Math.min(95, parseInt(v, 10) || 0)); petMarkDirty(); }
 
 
-const PET_GEAR_SLOT = { wpn: { slot: 'petwpn', n: '寵物武器' }, arm: { slot: 'petarm', n: '寵物防具' } };
+const PET_GEAR_SLOT = { wpn: { slot: 'petwpn', n: '\u5bf5\u7269\u6b66\u5668' }, arm: { slot: 'petarm', n: '\u5bf5\u7269\u9632\u5177' } };
 function _petGearPack(it) {   
     let o = { id: it.id, uid: it.uid, en: it.en || 0 };
     for (let k of ['bless', 'anc', 'attr', 'lock']) { if (it[k] !== undefined && it[k] !== null && it[k] !== false) o[k] = it[k]; }
@@ -821,12 +821,12 @@ function petGearOpen(uidv, key) {
     ov.addEventListener('click', ev => { if (ev.target === ov) ov.remove(); });
     ov.innerHTML = `<div style="width:340px;max-height:70vh;overflow-y:auto;background:#0b1220;border:1px solid #6d28d9;border-radius:8px;padding:12px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span class="text-purple-300 font-bold">🐾 ${petDisplayName(p)}：${cfg.n}</span>
-            <button onclick="document.getElementById('pet-gear-overlay').remove()" class="btn" style="padding:2px 10px;border:1px solid #475569;border-radius:4px;">✕</button>
+            <span class="text-purple-300 font-bold">\ud83d\udc3e ${petDisplayName(p)}\uff1a${cfg.n}</span>
+            <button onclick="document.getElementById('pet-gear-overlay').remove()" class="btn" style="padding:2px 10px;border:1px solid #475569;border-radius:4px;">\u2715</button>
         </div>
-        <div class="text-slate-400" style="font-size:11px;margin-bottom:6px;">目前：<b class="text-amber-300">${cur && DB.items[cur.id] ? DB.items[cur.id].n + ((cur.en || 0) > 0 ? '+' + cur.en : '') : '（無）'}</b></div>
-        ${cur ? `<button onclick="petGearUnequip('${p.uid}','${key}')" class="btn" style="display:block;width:100%;text-align:left;padding:5px 10px;margin:2px 0;border:1px solid #b91c1c;border-radius:4px;background:#1f0a0a;color:#fecaca;font-weight:bold;">卸下 ${DB.items[cur.id] ? DB.items[cur.id].n : ''}${(cur.en || 0) > 0 ? '+' + cur.en : ''}</button>` : ''}
-        ${rows || '<div class="text-slate-500" style="text-align:center;padding:12px 0;">背包沒有可用的' + cfg.n + '——可到 亞丁 諾斯 處鍛造。</div>'}
+        <div class="text-slate-400" style="font-size:11px;margin-bottom:6px;">\u76ee\u524d\uff1a<b class="text-amber-300">${cur && DB.items[cur.id] ? DB.items[cur.id].n + ((cur.en || 0) > 0 ? '+' + cur.en : '') : '\uff08\u7121\uff09'}</b></div>
+        ${cur ? `<button onclick="petGearUnequip('${p.uid}','${key}')" class="btn" style="display:block;width:100%;text-align:left;padding:5px 10px;margin:2px 0;border:1px solid #b91c1c;border-radius:4px;background:#1f0a0a;color:#fecaca;font-weight:bold;">\u5378\u4e0b ${DB.items[cur.id] ? DB.items[cur.id].n : ''}${(cur.en || 0) > 0 ? '+' + cur.en : ''}</button>` : ''}
+        ${rows || '<div class="text-slate-500" style="text-align:center;padding:12px 0;">\u80cc\u5305\u6c92\u6709\u53ef\u7528\u7684' + cfg.n + '\u2014\u2014\u53ef\u5230 \u4e9e\u4e01 \u8afe\u65af \u8655\u935b\u9020\u3002</div>'}
     </div>`;
     document.body.appendChild(ov);
 }
@@ -834,7 +834,7 @@ function petGearEquip(uidv, key, invUid) {
     let p = _petFindFresh(uidv); if (!p || !PET_GEAR_SLOT[key]) return;
     if (_petRejectForeignMutation(p)) return;
     let idx = (player.inv || []).findIndex(i => i.uid === invUid);
-    if (idx < 0) { logSys('<span class="text-red-400">找不到該物品。</span>'); return; }
+    if (idx < 0) { logSys('<span class="text-red-400">\u627e\u4e0d\u5230\u8a72\u7269\u54c1\u3002</span>'); return; }
     let item = player.inv[idx];
     let dd = DB.items[item.id];
     if (!dd || dd.slot !== PET_GEAR_SLOT[key].slot) return;
@@ -852,7 +852,7 @@ function petGearEquip(uidv, key, invUid) {
     p.eqV = _petNowStamp();   
     petMarkDirty();
     if (!_petCommitMutation(snap)) return;   
-    logSys(`<span class="text-green-300">${petDisplayName(p)} 裝上了 <b>${dd.n}${(item.en || 0) > 0 ? '+' + item.en : ''}</b>。</span>`);
+    logSys(`<span class="text-green-300">${petDisplayName(p)} \u88dd\u4e0a\u4e86 <b>${dd.n}${(item.en || 0) > 0 ? '+' + item.en : ''}</b>\u3002</span>`);
     let ov = document.getElementById('pet-gear-overlay'); if (ov) ov.remove();
     let _d = document.getElementById('interaction-content'); if (_d && _d.querySelector('[data-petui]')) renderPetStorageNPC(_d);
     try { renderSquadPanel(); } catch (e) {}
@@ -867,7 +867,7 @@ function petGearUnequip(uidv, key) {
     p.eqV = _petNowStamp();   
     petMarkDirty();
     if (!_petCommitMutation(snap)) return;
-    logSys(`<span class="text-slate-300">已卸下 ${petDisplayName(p)} 的 ${DB.items[g.id] ? DB.items[g.id].n : g.id}${(g.en || 0) > 0 ? '+' + g.en : ''}，放回背包。</span>`);
+    logSys(`<span class="text-slate-300">\u5df2\u5378\u4e0b ${petDisplayName(p)} \u7684 ${DB.items[g.id] ? DB.items[g.id].n : g.id}${(g.en || 0) > 0 ? '+' + g.en : ''}\uff0c\u653e\u56de\u80cc\u5305\u3002</span>`);
     let ov = document.getElementById('pet-gear-overlay'); if (ov) ov.remove();
     let _d = document.getElementById('interaction-content'); if (_d && _d.querySelector('[data-petui]')) renderPetStorageNPC(_d);
     try { renderSquadPanel(); } catch (e) {}
@@ -897,7 +897,7 @@ function petsGainExp(playerGain) {
             p.mhp += hg; p.mmp += mg; p.hp += hg; p.mp += mg;
         }
         if (p.lv >= _cap) p.exp = 0;
-        if (up > 0) { logCombat(`<span class="text-yellow-300 font-bold">寵物 ${petDisplayName(p)} 升級了！目前 Lv.${p.lv}</span>`, 'player-special'); petMarkDirty(); try { renderSquadPanel(); } catch (e) {} }
+        if (up > 0) { logCombat(`<span class="text-yellow-300 font-bold">\u5bf5\u7269 ${petDisplayName(p)} \u5347\u7d1a\u4e86\uff01\u76ee\u524d Lv.${p.lv}</span>`, 'player-special'); petMarkDirty(); try { renderSquadPanel(); } catch (e) {} }
     });
     petMarkDirty();
 }
@@ -919,12 +919,12 @@ function petsTick() {
         let d = petDerive(p); if (!d) return;
         
         if (p._downed) {
-            if (!wild) { _petReviveDone(p, '安全區'); return; }
+            if (!wild) { _petReviveDone(p, '\u5b89\u5168\u5340'); return; }
             if (window.__afkDreamCost && window.__afkDreamCost.onCd()) return; 
             p._reviveCd = (p._reviveCd || 0) - 1;
             if (p._reviveCd <= 0 || (typeof playerHasAutoReviveEarring === 'function' && playerHasAutoReviveEarring())) {   
                 let sc = player.inv.find(i => i.id === 'scroll_revive' && (i.cnt || 0) > 0);
-                if (sc) { sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid); _petReviveDone(p, '復活卷軸（自動）'); }
+                if (sc) { sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid); _petReviveDone(p, '\u5fa9\u6d3b\u5377\u8ef8\uff08\u81ea\u52d5\uff09'); }
             }
             return;
         }
@@ -975,7 +975,7 @@ function _petDown(p, cause) {
     if (!p || p._downed) return;
     p.hp = 0; p._downed = true; p._reviveCd = 50;   
     _petAnimAct(p, 'death');   
-    logCombat(`<span class="text-red-400 font-bold">寵物 ${p.form} 倒下了！</span>${cause ? `（${cause}）` : '（5 秒後可用復活卷軸自動復活，或立即施放返生術）'}`, 'enemy-attack', 'enemy');
+    logCombat(`<span class="text-red-400 font-bold">\u5bf5\u7269 ${p.form} \u5012\u4e0b\u4e86\uff01</span>${cause ? `\uff08${cause}\uff09` : '\uff085 \u79d2\u5f8c\u53ef\u7528\u5fa9\u6d3b\u5377\u8ef8\u81ea\u52d5\u5fa9\u6d3b\uff0c\u6216\u7acb\u5373\u65bd\u653e\u8fd4\u751f\u8853\uff09'}`, 'enemy-attack', 'enemy');
     petMarkDirty();
     try { renderSquadPanel(); } catch (e) {}
 }
@@ -986,7 +986,7 @@ function _petStatusTick(p) {
         if ((st[x[0]] || 0) > 0 && state.ticks % Math.max(1, st[x[2]] || 10) === 0) { let rd=Math.max(1,st[x[1]]||1); if (window.AFK_RELIC_COMPANIONS) rd=window.AFK_RELIC_COMPANIONS.incoming(p,rd,null,{kind:'dot',dotKind:x[0],direct:false}); p.hp-=rd; if (window.AFK_RELIC_COMPANIONS) window.AFK_RELIC_COMPANIONS.afterIncoming(p,rd,null); }  
     }
     ['freeze','stun','stone','sleep','paralyze','silence','magicseal','slowAtk','poison','burn','scald','bleed','weaken','disease','blind','potionFrost','foulWater'].forEach(k => { if ((st[k] || 0) > 0) st[k]--; });   
-    if (p.hp <= 0) _petDown(p, '持續傷害');
+    if (p.hp <= 0) _petDown(p, '\u6301\u7e8c\u50b7\u5bb3');
 }
 function _petPickTarget(p, mode = 'basic') {
     if (window.GiranCombat && (GiranCombat.inWorld() || window.GiranRoam?.manual())) {
@@ -1045,12 +1045,12 @@ function petAttackOnce(p, d, target, forceCrit, addDmg, skName) {
             let _pw = p && p.eq && p.eq.wpn ? DB.items[p.eq.wpn.id] : null;
             if (_pw && _pw.petBleed && target.curHp > 0 && typeof applyBleed === 'function') applyBleed(target, dmg, 5, 'pet');   
             _petAnimAct(p, 'attack', target.uid);
-            logCombat(`寵物 [${p.form}] ${skName ? `<span class="text-pink-300 font-bold">${skName}</span> ` : ''}攻擊 <span class="${getMobColor(target.lv)}">${target.n}</span>，造成 ${dmg}${heavy ? '（重擊）' : ''} 點傷害！`, 'player-special');
+            logCombat(`\u5bf5\u7269 [${p.form}] ${skName ? `<span class="text-pink-300 font-bold">${skName}</span> ` : ''}\u653b\u64ca <span class="${getMobColor(target.lv)}">${target.n}</span>\uff0c\u9020\u6210 ${dmg}${heavy ? '\uff08\u91cd\u64ca\uff09' : ''} \u9ede\u50b7\u5bb3\uff01`, 'player-special');
             _petAfterDamage(target);
         } else {
             _petAnimAct(p, 'attack', target.uid);
             if (typeof vfxMiss === 'function') vfxMiss(target);
-            logCombat(`寵物 [${p.form}] 的攻擊未命中。`, 'miss');
+            logCombat(`\u5bf5\u7269 [${p.form}] \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss');
         }
     } catch (e) {}
     if (_snap && typeof _dpsDealt === 'function') { let _dd = _dpsDealt(_snap); if (_dd > 0) _dps.pet += _dd; }
@@ -1084,8 +1084,8 @@ function petCastSkill(p, d, target) {
                 if (sk.debuff === 'slow') target.st.slow = Math.max(target.st.slow || 0, 100);
                 if (sk.debuff === 'weaken') target.st.weaken = Math.max(target.st.weaken || 0, 100);
                 if (sk.debuff === 'disease') target.st.disease = Math.max(target.st.disease || 0, 100);
-                logCombat(`寵物 [${p.form}] 施放 <span class="text-pink-300 font-bold">${sk.n}</span>，<span class="${getMobColor(target.lv)}">${target.n}</span> 陷入${sk.debuff === 'slow' ? '緩速' : sk.debuff === 'weaken' ? '弱化' : '疾病'}！（命中率 ${Math.round(ch)}%）`, 'player-special');
-            } else logCombat(`寵物 [${p.form}] 施放 <span class="text-pink-300 font-bold">${sk.n}</span>，但被抵抗了。（命中率 ${Math.round(ch)}%）`, 'miss');
+                logCombat(`\u5bf5\u7269 [${p.form}] \u65bd\u653e <span class="text-pink-300 font-bold">${sk.n}</span>\uff0c<span class="${getMobColor(target.lv)}">${target.n}</span> \u9677\u5165${sk.debuff === 'slow' ? '\u7de9\u901f' : sk.debuff === 'weaken' ? '\u5f31\u5316' : '\u75be\u75c5'}\uff01\uff08\u547d\u4e2d\u7387 ${Math.round(ch)}%\uff09`, 'player-special');
+            } else logCombat(`\u5bf5\u7269 [${p.form}] \u65bd\u653e <span class="text-pink-300 font-bold">${sk.n}</span>\uff0c\u4f46\u88ab\u62b5\u6297\u4e86\u3002\uff08\u547d\u4e2d\u7387 ${Math.round(ch)}%\uff09`, 'miss');
         } else if (sk.kind === 'dot') {   
             let _t = (sk.dur || 6) * 10, _dm = (sk.dps || 10) + Math.floor(Math.max(1, p.lv || 1) / 5);
             if (sk.dot === 'burn') target._burnDot = { left: _t, dmg: _dm, tick: 10, src: 'pet' };
@@ -1105,12 +1105,12 @@ function petCastSkill(p, d, target) {
                 st2.poisonSrc = 'pet';
             }
             mobWake(target);
-            logCombat(`寵物 [${p.form}] 施放 <span class="text-pink-300 font-bold">${sk.n}</span>，<span class="${getMobColor(target.lv)}">${target.n}</span> 陷入${sk.dot === 'burn' ? '灼燒' : sk.dot === 'bleed' ? '出血' : '中毒'}！（每秒 ${_dm} 點·持續 ${sk.dur || 6} 秒）`, 'player-special');
+            logCombat(`\u5bf5\u7269 [${p.form}] \u65bd\u653e <span class="text-pink-300 font-bold">${sk.n}</span>\uff0c<span class="${getMobColor(target.lv)}">${target.n}</span> \u9677\u5165${sk.dot === 'burn' ? '\u707c\u71d2' : sk.dot === 'bleed' ? '\u51fa\u8840' : '\u4e2d\u6bd2'}\uff01\uff08\u6bcf\u79d2 ${_dm} \u9ede·\u6301\u7e8c ${sk.dur || 6} \u79d2\uff09`, 'player-special');
         } else if (sk.kind === 'selfbuff') {   
             let _hd = (sk.dr || 10) + Math.floor(Math.max(1, p.lv || 1) / 10);
             p._hardenDr = _hd;
             p._hardenUntil = (state.ticks || 0) + (sk.dur || 6) * 10;
-            logCombat(`寵物 [${p.form}] 施放 <span class="text-pink-300 font-bold">${sk.n}</span>，傷害減免 +${_hd}！（持續 ${sk.dur || 6} 秒）`, 'player-special');
+            logCombat(`\u5bf5\u7269 [${p.form}] \u65bd\u653e <span class="text-pink-300 font-bold">${sk.n}</span>\uff0c\u50b7\u5bb3\u6e1b\u514d +${_hd}\uff01\uff08\u6301\u7e8c ${sk.dur || 6} \u79d2\uff09`, 'player-special');
         } else {   
             let targets = sk.aoe ? mapState.mobs.filter(m => m && m.curHp > 0) : [target];
             let texts = [];
@@ -1124,16 +1124,16 @@ function petCastSkill(p, d, target) {
                 let magicMult = (d.damageMult || 1) * (d.magicMult || 1);
                 dmg = Math.max(1, (d.magicMult || 1) > 1 ? Math.ceil(dmg * magicMult) : Math.floor(dmg * magicMult));   
                 if (typeof _relicPetSkillMult === 'function') dmg = Math.max(1, Math.floor(dmg * _relicPetSkillMult()));   
-                if (sk.n && sk.n.includes('冰錐') && typeof equipSkillDmgMult === 'function') dmg = Math.max(1, Math.floor(dmg * equipSkillDmgMult(DB.skills.sk_ice_spike, 'sk_ice_spike')));   
+                if (sk.n && sk.n.includes('\u51b0\u9310') && typeof equipSkillDmgMult === 'function') dmg = Math.max(1, Math.floor(dmg * equipSkillDmgMult(DB.skills.sk_ice_spike, 'sk_ice_spike')));   
                 if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.companionDamage(player,p,m,dmg,{kind:'pet',damageType:'magic',skillId:sk.n,element:sk.ele||'none'}); m.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,dmg,{nativeRefund:'terror',kind:'magic'}):dmg));       if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, dmg, 'magic'); m.justHit = sk.ele || 'none'; mobWake(m);   
                 let _fz = false;   
                 if (sk.freezeCh && m.curHp > 0 && Math.random() * 100 < sk.freezeCh && (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(m))   && !(m.boss && typeof BOSS_IMMUNE !== 'undefined' && BOSS_IMMUNE.includes('freeze'))) {
                     m.st = m.st || newMobStatus(); m.st.freeze = Math.max(m.st.freeze || 0, 40); _fz = true;
                 }
-                texts.push(`<span class="${getMobColor(m.lv)}">${m.n}</span> ${dmg}${_fz ? '<span class="text-sky-300 font-bold">（冰凍！）</span>' : ''}`);
+                texts.push(`<span class="${getMobColor(m.lv)}">${m.n}</span> ${dmg}${_fz ? '<span class="text-sky-300 font-bold">\uff08\u51b0\u51cd\uff01\uff09</span>' : ''}`);
                 if (sk.drainHalf) { let heal = Math.floor(dmg / 2); if (heal > 0) p.hp = Math.min(petMhpEff(p), p.hp + heal); }
             });
-            logCombat(`寵物 [${p.form}] 施放 <span class="text-pink-300 font-bold">${sk.n}</span> → ${texts.join('、')}${sk.drainHalf ? '（吸收傷害一半 HP）' : ''}`, 'player-special');
+            logCombat(`\u5bf5\u7269 [${p.form}] \u65bd\u653e <span class="text-pink-300 font-bold">${sk.n}</span> \u2192 ${texts.join('\u3001')}${sk.drainHalf ? '\uff08\u5438\u6536\u50b7\u5bb3\u4e00\u534a HP\uff09' : ''}`, 'player-special');
             targets.forEach(m => _petAfterDamage(m));
         }
     } catch (e) {}
@@ -1155,7 +1155,7 @@ function enemyAttackPet(mob, p) {
     mob._facePartyKey = null; delete mob._faceTgt;   
     let d = petDerive(p); if (!d) return;
     
-    if (roll(1, 100) <= Math.min(window.__afkEvadeCap || 100, effResistPct(d.er))  ) { logCombat(`寵物 <span class="text-sky-300 font-bold">${p.form}</span> 迴避了 <span class="${getMobColor(mob.lv)}">${mob.n}</span> 的攻擊。`, 'evade', 'enemy'); return; }
+    if (roll(1, 100) <= Math.min(window.__afkEvadeCap || 100, effResistPct(d.er))  ) { logCombat(`\u5bf5\u7269 <span class="text-sky-300 font-bold">${p.form}</span> \u8ff4\u907f\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u653b\u64ca\u3002`, 'evade', 'enemy'); return; }
     let st = mob.st || newMobStatus();
     if (st.terror > 0 && Math.random() < 0.90) return;
     let mobHitBonus = (mob.hit || 0) - (st.blindVal || 0) - (st.weaken > 0 ? 2 : 0) - (st.disease > 0 ? 4 : 0) + tamerAuraHit(mob);
@@ -1163,7 +1163,7 @@ function enemyAttackPet(mob, p) {
     let hv = stretchHitValue(mob.lv + mobHitBonus - (p.lv || 1) + (d.ac - (typeof teamAcBonus === 'function' ? teamAcBonus(p, true) : 0)) + (_pst.disease > 0 ? 8 : 0));
     let r = roll(1, 20), hit = false, heavy = false;
     if (r === 20) { hit = true; heavy = true; } else if (r !== 1 && hv >= r) hit = true;
-    if (!hit) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 對寵物 <span class="text-sky-300 font-bold">${p.form}</span> 的攻擊未命中。`, 'miss', 'enemy'); return; }
+    if (!hit) { logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u5c0d\u5bf5\u7269 <span class="text-sky-300 font-bold">${p.form}</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss', 'enemy'); return; }
     let dc = (mob.dmg && mob.dmg[0]) || 1, ds = (mob.dmg && mob.dmg[1]) || 1;
     let dmg = (heavy ? dc * ds : roll(dc, ds)) + ((mob.db || 0) - (st.weaken > 0 ? 4 : 0) - (st.broken > 0 ? 2 : 0));
     if (mob._sherine) dmg = Math.floor(dmg * (mob._sherineMad ? 3 : 2));
@@ -1177,7 +1177,7 @@ function enemyAttackPet(mob, p) {
     if (window.AFK_RELIC_COMPANIONS) dmg=window.AFK_RELIC_COMPANIONS.incoming(p,dmg,mob,{kind:'melee',heavy:heavy}); p.hp -= dmg; if (window.AFK_RELIC_COMPANIONS) window.AFK_RELIC_COMPANIONS.afterIncoming(p,dmg,mob);  
     _petAnimAct(p, 'hurt');
     if (!p._stunCycle) { p._atkCd = (p._atkCd || 0) + d.stunTicks; p._stunCycle = true; }   
-    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 攻擊寵物 <span class="text-sky-300 font-bold">${p.form}</span>，造成 ${dmg} 點傷害。`, 'enemy-attack', 'enemy');
+    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u653b\u64ca\u5bf5\u7269 <span class="text-sky-300 font-bold">${p.form}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'enemy-attack', 'enemy');
     if (p.hp <= 0) {
         _petDown(p);
     }
@@ -1187,24 +1187,24 @@ function applyMobMagicToPet(mob, sk, p) {
     if (!mob || mob.curHp <= 0 || !sk || !p || p._downed || (p.hp || 0) <= 0) return;
     let d = petDerive(p); if (!d) return;
     let st = p._statuses || (p._statuses = newMobStatus());
-    let mr = d.mr || 0, nm = '寵物·' + p.form;
+    let mr = d.mr || 0, nm = '\u5bf5\u7269·' + p.form;
     let shMul = (mob._sherine ? (mob._sherineMad ? 3 : 2) : 1) * (mob._grace ? 2 : 1);
     let chance = (base, src) => Math.random() * 100 < Math.max(0, (((src && src.pbase) !== undefined ? src.pbase : (sk.pbase !== undefined ? sk.pbase : base)) - mr) / 2);
     const ordinary = dur => Math.max(1,Math.round(dur*(1-Math.min(.75,window.LineageClassCombat?.value(p,'control')||0))));
-    let applyPure = (type, dur, label, base) => { if (chance(base)) { st[type] = Math.max(st[type] || 0, ordinary(dur)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，${nm}${label}！`, 'enemy'); } };
-    if (sk.type === 'stone') { applyPure('stone', 60, '被石化了', 100); return; }
-    if (sk.type === 'paralyze') { applyPure('paralyze', 60, '被麻痺了', 50); return; }
-    if (sk.type === 'silence') { applyPure('silence', 60, '被沉默了', 60); return; }
-    if (sk.type === 'magicseal') { applyPure('magicseal', 60, '的魔法被封印了', 100); return; }
-    if (sk.type === 'freeze') { applyPure('freeze', 60, '被冰凍了', 200); return; }
-    if (sk.type === 'sleep') { applyPure('sleep', (sk.dur || 6) * 10, '陷入沉睡', 150); return; }
-    if (sk.type === 'stun') { applyPure('stun', 60, '被暈眩了', 150); return; }
-    if (sk.type === 'slowatk') { applyPure('slowAtk', (sk.dur || 8) * 10, '的攻擊速度大幅減慢', 150); return; }
-    if (sk.type === 'weaken') { applyPure('weaken', (sk.dur || 15) * 10, '陷入弱化', 150); return; }
-    if (sk.type === 'disease') { applyPure('disease', (sk.dur || 20) * 10, '陷入疾病', 150); return; }
-    if (sk.type === 'potionfrost') { applyPure('potionFrost', (sk.dur || 8) * 10, '陷入藥水霜化', 150); return; }
-    if (sk.type === 'foulwater') { st.foulWater = Math.max(st.foulWater || 0, (sk.dur || 8) * 10); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '汙濁之水'}，${nm} 陷入汙濁之水！（受到的治癒效果減半·持續 ${sk.dur || 8} 秒）`, 'enemy'); return; }   
-    if (sk.type === 'frost_breath') { applyPure('slowAtk', (sk.dur || 8) * 10, '的攻擊速度大幅減慢', 200); return; }
+    let applyPure = (type, dur, label, base) => { if (chance(base)) { st[type] = Math.max(st[type] || 0, ordinary(dur)); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c${nm}${label}\uff01`, 'enemy'); } };
+    if (sk.type === 'stone') { applyPure('stone', 60, '\u88ab\u77f3\u5316\u4e86', 100); return; }
+    if (sk.type === 'paralyze') { applyPure('paralyze', 60, '\u88ab\u9ebb\u75fa\u4e86', 50); return; }
+    if (sk.type === 'silence') { applyPure('silence', 60, '\u88ab\u6c89\u9ed8\u4e86', 60); return; }
+    if (sk.type === 'magicseal') { applyPure('magicseal', 60, '\u7684\u9b54\u6cd5\u88ab\u5c01\u5370\u4e86', 100); return; }
+    if (sk.type === 'freeze') { applyPure('freeze', 60, '\u88ab\u51b0\u51cd\u4e86', 200); return; }
+    if (sk.type === 'sleep') { applyPure('sleep', (sk.dur || 6) * 10, '\u9677\u5165\u6c89\u7761', 150); return; }
+    if (sk.type === 'stun') { applyPure('stun', 60, '\u88ab\u6688\u7729\u4e86', 150); return; }
+    if (sk.type === 'slowatk') { applyPure('slowAtk', (sk.dur || 8) * 10, '\u7684\u653b\u64ca\u901f\u5ea6\u5927\u5e45\u6e1b\u6162', 150); return; }
+    if (sk.type === 'weaken') { applyPure('weaken', (sk.dur || 15) * 10, '\u9677\u5165\u5f31\u5316', 150); return; }
+    if (sk.type === 'disease') { applyPure('disease', (sk.dur || 20) * 10, '\u9677\u5165\u75be\u75c5', 150); return; }
+    if (sk.type === 'potionfrost') { applyPure('potionFrost', (sk.dur || 8) * 10, '\u9677\u5165\u85e5\u6c34\u971c\u5316', 150); return; }
+    if (sk.type === 'foulwater') { st.foulWater = Math.max(st.foulWater || 0, (sk.dur || 8) * 10); logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u6c59\u6fc1\u4e4b\u6c34'}\uff0c${nm} \u9677\u5165\u6c59\u6fc1\u4e4b\u6c34\uff01\uff08\u53d7\u5230\u7684\u6cbb\u7652\u6548\u679c\u6e1b\u534a·\u6301\u7e8c ${sk.dur || 8} \u79d2\uff09`, 'enemy'); return; }   
+    if (sk.type === 'frost_breath') { applyPure('slowAtk', (sk.dur || 8) * 10, '\u7684\u653b\u64ca\u901f\u5ea6\u5927\u5e45\u6e1b\u6162', 200); return; }
     if (sk.type === 'scald') { if (chance(200)) { st.scald=(sk.dur||15)*10; st.scaldDmg=shMul*(sk.d||100); st.scaldTick=(sk.tick||3)*10; } return; }
     if (sk.type === 'poison') { if (chance(100)) { st.poison=(sk.dur||6)*10; st.poisonDmg=shMul*(sk.d||1); st.poisonTick=(sk.tick||1)*10; } return; }
     if (sk.type === 'burn') { st.burn=(sk.dur||6)*10; st.burnDmg=shMul*(sk.d||1); st.burnTick=(sk.tick||1)*10; return; }
@@ -1220,7 +1220,7 @@ function applyMobMagicToPet(mob, sk, p) {
     if (petDevotionGuardOn(p)) dmg = 0;   
     if (window.AFK_RELIC_COMPANIONS) dmg=window.AFK_RELIC_COMPANIONS.incoming(p,dmg,mob,{kind:'magic',element:sk.ele||'none',skill:sk}); p.hp -= dmg; if (window.AFK_RELIC_COMPANIONS) window.AFK_RELIC_COMPANIONS.afterIncoming(p,dmg,mob);   _petAnimAct(p, 'hurt');
     if (!p._stunCycle) { p._atkCd = (p._atkCd || 0) + d.stunTicks; p._stunCycle = true; }
-    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 施放${sk.skn || '魔法'}，對 ${nm} 造成 ${dmg} 點魔法傷害。`, 'enemy');
+    logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u65bd\u653e${sk.skn || '\u9b54\u6cd5'}\uff0c\u5c0d ${nm} \u9020\u6210 ${dmg} \u9ede\u9b54\u6cd5\u50b7\u5bb3\u3002`, 'enemy');
     if (sk.vamp || sk.vampFull) { let heal = sk.vampFull ? dmg : roll(sk.vamp[0], sk.vamp[1]); mob.curHp = Math.min(mob.hp, mob.curHp + heal); }
     if (sk.sec) {
         let s = sk.sec;
@@ -1255,7 +1255,7 @@ function petTryPotion(p) {
         if ((player.gold || 0) < _need * _unit) return;
         player.gold -= _need * _unit;
         gainItem(potId, _need, true, true);
-        logSys(`自動消耗 ${_need * _unit} 金幣購買了 ${_need} 瓶${pdef.n}（供寵物飲用）。`);
+        logSys(`\u81ea\u52d5\u6d88\u8017 ${_need * _unit} \u91d1\u5e63\u8cfc\u8cb7\u4e86 ${_need} \u74f6${pdef.n}\uff08\u4f9b\u5bf5\u7269\u98f2\u7528\uff09\u3002`);
         stack = player.inv.find(i => i.id === potId && (i.cnt || 0) > 0);
         if (!stack) return;
     }
@@ -1267,14 +1267,14 @@ function petTryPotion(p) {
     p.hp = Math.min(petMhpEff(p), p.hp + h);
     if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.foreignHealDone(p,h,'onPotion');  
     p._potCd = 10;
-    logCombat(`寵物 <span class="text-emerald-300 font-bold">${p.form}</span> 飲用 ${pdef.n}，恢復 ${h} 點 HP。`, 'heal');
+    logCombat(`\u5bf5\u7269 <span class="text-emerald-300 font-bold">${p.form}</span> \u98f2\u7528 ${pdef.n}\uff0c\u6062\u5fa9 ${h} \u9ede HP\u3002`, 'heal');
     petMarkDirty();
 }
 function _petReviveDone(p, via) {
     p._downed = false; p._reviveCd = 0;
     p.hp = Math.max(1, Math.floor(petMhpEff(p) * 0.5)); p.mp = p.mmp + (((typeof petDerive === 'function' && petDerive(p)) || {}).mmpBonus || 0);   
     p._animAct = null; p._statuses = newMobStatus();
-    logCombat(`<span class="text-green-300 font-bold">寵物 ${p.form} 復活了！</span>（${via}）`, 'heal');
+    logCombat(`<span class="text-green-300 font-bold">\u5bf5\u7269 ${p.form} \u5fa9\u6d3b\u4e86\uff01</span>\uff08${via}\uff09`, 'heal');
     petDevotionGrant(p);   
     petMarkDirty();
     try { renderSquadPanel(); } catch (e) {}
@@ -1283,7 +1283,7 @@ function _petReviveDone(p, via) {
 function petDevotionGrant(p) {
     if (!(player && player.eq && player.eq.amulet && (DB.items[player.eq.amulet.id] || {}).petReviveBuff)) return;
     p._reviveGuardUntil = ((typeof state !== 'undefined' && state.ticks) || 0) + 80;
-    logCombat(`<span class="font-bold text-pink-300">【珍愛夥伴的執念】</span>守護 ${p.form}：8 秒內受到傷害 −100%、額外傷害 +8。`, 'player-special');
+    logCombat(`<span class="font-bold text-pink-300">\u3010\u73cd\u611b\u5925\u4f34\u7684\u57f7\u5ff5\u3011</span>\u5b88\u8b77 ${p.form}\uff1a8 \u79d2\u5167\u53d7\u5230\u50b7\u5bb3 \u2212100%\u3001\u984d\u5916\u50b7\u5bb3 +8\u3002`, 'player-special');
 }
 function petDevotionGuardOn(p) { return !!(p && (p._reviveGuardUntil || 0) > (((typeof state !== 'undefined' && state.ticks) || 0))); }
 
@@ -1300,27 +1300,27 @@ function petsReviveAtTown() {
         p._statuses = newMobStatus();
     });
     petMarkDirty();
-    if (n) { try { logCombat(`<span class="text-green-300 font-bold">回到安全區，${n} 隻倒下的寵物已恢復。</span>`, 'heal'); } catch (e) {} }
+    if (n) { try { logCombat(`<span class="text-green-300 font-bold">\u56de\u5230\u5b89\u5168\u5340\uff0c${n} \u96bb\u5012\u4e0b\u7684\u5bf5\u7269\u5df2\u6062\u5fa9\u3002</span>`, 'heal'); } catch (e) {} }
     try { renderSquadPanel(); } catch (e) {}
 }
 function petRevive(uidv, method) {   
     let p = _petFind(uidv); if (!p || !p._downed) return;
     if (method === 'rez') {
-        if (!(player.skills || []).includes('sk_resurrection')) { logSys('<span class="text-red-400">你尚未習得 返生術。</span>'); return; }
+        if (!(player.skills || []).includes('sk_resurrection')) { logSys('<span class="text-red-400">\u4f60\u5c1a\u672a\u7fd2\u5f97 \u8fd4\u751f\u8853\u3002</span>'); return; }
         
         
         
         let _rk = DB.skills.sk_resurrection;
         let cost = (player.d && typeof player.d.getMpCost === 'function' && _rk) ? player.d.getMpCost(_rk.mp, _rk.tier) : 50;
-        if (player.mp < cost) { logSys('<span class="text-red-400">MP 不足，無法施放返生術。</span>'); return; }
+        if (player.mp < cost) { logSys('<span class="text-red-400">MP \u4e0d\u8db3\uff0c\u7121\u6cd5\u65bd\u653e\u8fd4\u751f\u8853\u3002</span>'); return; }
         player.mp -= cost;
-        _petReviveDone(p, '返生術');
+        _petReviveDone(p, '\u8fd4\u751f\u8853');
     } else {
-        if ((p._reviveCd || 0) > 0) { logSys(`<span class="text-red-400">復活卷軸尚需 ${Math.ceil(p._reviveCd / 10)} 秒才能對 ${p.form} 生效。</span>`); return; }
+        if ((p._reviveCd || 0) > 0) { logSys(`<span class="text-red-400">\u5fa9\u6d3b\u5377\u8ef8\u5c1a\u9700 ${Math.ceil(p._reviveCd / 10)} \u79d2\u624d\u80fd\u5c0d ${p.form} \u751f\u6548\u3002</span>`); return; }
         let sc = player.inv.find(i => i.id === 'scroll_revive' && (i.cnt || 0) > 0);
-        if (!sc) { logSys('<span class="text-red-400">身上沒有復活卷軸。</span>'); return; }
+        if (!sc) { logSys('<span class="text-red-400">\u8eab\u4e0a\u6c92\u6709\u5fa9\u6d3b\u5377\u8ef8\u3002</span>'); return; }
         sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid);
-        _petReviveDone(p, '復活卷軸');
+        _petReviveDone(p, '\u5fa9\u6d3b\u5377\u8ef8');
     }
 }
 
@@ -1347,7 +1347,7 @@ function _petStorageRestoreScroll(div, pos) {
 }
 function renderPetStorageNPC(div, confirmUid) {
     
-    let hostName = ((document.getElementById('interaction-npc-name') || {}).innerText || '').trim() || '包武';
+    let hostName = ((document.getElementById('interaction-npc-name') || {}).innerText || '').trim() || '\u5305\u6b66';
     let scrollState = _petStorageScrollState(div);
     let list = petRoster();
     let cha = (player.d && player.d.cha) || 0;
@@ -1358,35 +1358,35 @@ function renderPetStorageNPC(div, confirmUid) {
         let need = def.cha || 6;
         let _evoOpts = petEvoOptions(p);   
         let canEvo = _evoOpts.length > 0;
-        let _evoTip = _evoOpts.map(o => (DB.items[o.fruitId] ? DB.items[o.fruitId].n : o.fruitId) + '→' + o.target).join('　或　');
+        let _evoTip = _evoOpts.map(o => (DB.items[o.fruitId] ? DB.items[o.fruitId].n : o.fruitId) + '\u2192' + o.target).join('\u3000\u6216\u3000');
         let thumb = 'assets/anim/' + encodeURIComponent(p.form) + '/d6/idle_0.png';
         let expPct = Math.min(100, Math.floor((p.exp || 0) / petExpReq(p.lv) * 100));
         let isOut = !!_petCurrentOwnerKey() && String(p.outOwner || '') === _petCurrentOwnerKey();
         let otherOut = !!_petOutStateKey(p) && !isOut;
         if (confirmUid === p.uid && !p.locked) {
             return `<div class="flex items-center justify-between gap-2 bg-red-950/60 border border-red-700 rounded px-2 py-2 text-sm">
-                <span class="text-red-300 font-bold">確定要放生 ${petDisplayName(p)}（Lv.${p.lv}）嗎？放生後將永遠消失！</span>
+                <span class="text-red-300 font-bold">\u78ba\u5b9a\u8981\u653e\u751f ${petDisplayName(p)}\uff08Lv.${p.lv}\uff09\u55ce\uff1f\u653e\u751f\u5f8c\u5c07\u6c38\u9060\u6d88\u5931\uff01</span>
                 <span class="flex gap-2 shrink-0">
-                    <button onclick="petReleaseConfirm('${p.uid}',true)" class="btn px-3 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fecaca;border-color:#dc2626;">確定放生</button>
-                    <button onclick="petReleaseConfirm('${p.uid}',false)" class="btn px-3 py-1 text-xs font-bold">取消</button>
+                    <button onclick="petReleaseConfirm('${p.uid}',true)" class="btn px-3 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fecaca;border-color:#dc2626;">\u78ba\u5b9a\u653e\u751f</button>
+                    <button onclick="petReleaseConfirm('${p.uid}',false)" class="btn px-3 py-1 text-xs font-bold">\u53d6\u6d88</button>
                 </span>
             </div>`;
         }
-        return `<div class="flex items-center gap-2 bg-slate-800 border ${isOut ? 'border-emerald-600' : 'border-slate-600'} rounded px-2 py-1.5 text-sm"${otherOut ? ' style="opacity:.5;filter:grayscale(.9);" title="其他角色出戰中，無法選取——請由原角色收回"' : ''}>
-            <button type="button" onclick="petToggleLock('${p.uid}')" ${otherOut ? 'disabled' : ''} class="btn shrink-0" style="width:24px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;font-size:14px;background:${p.locked ? 'linear-gradient(135deg,#713f12,#a16207)' : '#1e293b'};border-color:${p.locked ? '#eab308' : '#475569'};color:${p.locked ? '#fef3c7' : '#94a3b8'};${otherOut ? 'opacity:.4;' : ''}" title="${otherOut ? '其他角色出戰中，無法修改' : (p.locked ? '解除鎖定' : '鎖定寵物並隱藏放生選項')}" aria-label="${p.locked ? '解除鎖定' : '鎖定寵物'}">${p.locked ? '🔒' : '🔓'}</button>
+        return `<div class="flex items-center gap-2 bg-slate-800 border ${isOut ? 'border-emerald-600' : 'border-slate-600'} rounded px-2 py-1.5 text-sm"${otherOut ? ' style="opacity:.5;filter:grayscale(.9);" title="\u5176\u4ed6\u89d2\u8272\u51fa\u6230\u4e2d\uff0c\u7121\u6cd5\u9078\u53d6\u2014\u2014\u8acb\u7531\u539f\u89d2\u8272\u6536\u56de"' : ''}>
+            <button type="button" onclick="petToggleLock('${p.uid}')" ${otherOut ? 'disabled' : ''} class="btn shrink-0" style="width:24px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;font-size:14px;background:${p.locked ? 'linear-gradient(135deg,#713f12,#a16207)' : '#1e293b'};border-color:${p.locked ? '#eab308' : '#475569'};color:${p.locked ? '#fef3c7' : '#94a3b8'};${otherOut ? 'opacity:.4;' : ''}" title="${otherOut ? '\u5176\u4ed6\u89d2\u8272\u51fa\u6230\u4e2d\uff0c\u7121\u6cd5\u4fee\u6539' : (p.locked ? '\u89e3\u9664\u9396\u5b9a' : '\u9396\u5b9a\u5bf5\u7269\u4e26\u96b1\u85cf\u653e\u751f\u9078\u9805')}" aria-label="${p.locked ? '\u89e3\u9664\u9396\u5b9a' : '\u9396\u5b9a\u5bf5\u7269'}">${p.locked ? '\ud83d\udd12' : '\ud83d\udd13'}</button>
             <span class="shrink-0" style="width:44px;height:40px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${thumb}" alt="" style="max-width:44px;max-height:40px;image-rendering:pixelated;" onerror="this.style.display='none'"></span>
             <span class="flex-1 min-w-0">
                 <span class="font-bold ${isOut ? 'text-emerald-300' : 'text-white'}">${p.form}</span>
                 <span class="text-amber-300"> Lv.${p.lv}</span>
-                <span class="text-slate-400 text-xs">（${(window.__afkPet3 && window.__afkPet3.label && window.__afkPet3.label(p)) || PET_KIND_LABEL[def.kind] || ''}·魅力${need}${isOut ? '·本角色出戰中' : (otherOut ? '·其他角色出戰中' : '')}）</span><br>
-                <span class="text-xs text-slate-300">HP ${Math.min(p.hp, petMhpEff(p))}/${petMhpEff(p)}　MP ${p.mp}/${p.mmp + (d.mmpBonus || 0)}　EXP ${expPct}%　攻1D${Math.max(1, Math.round(d.dice * (d.damageMult || 1) * (d.attackMult || 1)))}+${Math.round((d.flat + cb.dmg) * (d.damageMult || 1) * (d.attackMult || 1))} 命中${d.hit + cb.hit} AC${d.ac} 減免${d.dr} ER${d.er} MR${d.mr}</span>${(window.__afkPet3 && window.__afkPet3.rowHtml) ? window.__afkPet3.rowHtml(p, otherOut) : ''}
+                <span class="text-slate-400 text-xs">\uff08${(window.__afkPet3 && window.__afkPet3.label && window.__afkPet3.label(p)) || PET_KIND_LABEL[def.kind] || ''}·\u9b45\u529b${need}${isOut ? '·\u672c\u89d2\u8272\u51fa\u6230\u4e2d' : (otherOut ? '·\u5176\u4ed6\u89d2\u8272\u51fa\u6230\u4e2d' : '')}\uff09</span><br>
+                <span class="text-xs text-slate-300">HP ${Math.min(p.hp, petMhpEff(p))}/${petMhpEff(p)}\u3000MP ${p.mp}/${p.mmp + (d.mmpBonus || 0)}\u3000EXP ${expPct}%\u3000\u653b1D${Math.max(1, Math.round(d.dice * (d.damageMult || 1) * (d.attackMult || 1)))}+${Math.round((d.flat + cb.dmg) * (d.damageMult || 1) * (d.attackMult || 1))} \u547d\u4e2d${d.hit + cb.hit} AC${d.ac} \u6e1b\u514d${d.dr} ER${d.er} MR${d.mr}</span>${(window.__afkPet3 && window.__afkPet3.rowHtml) ? window.__afkPet3.rowHtml(p, otherOut) : ''}
             </span>
             <span class="flex gap-1 shrink-0 flex-wrap justify-end" style="max-width:210px">
-                ${!otherOut && canEvo && p.lv >= 30 ? `<button onclick="petEvolve('${p.uid}')" class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#713f12,#ca8a04);color:#fef9c3;border-color:#eab308;" title="進化：${_evoTip}（兩種果實都有可選擇）">進化</button>` : ''}
-                <button onclick="petGearOpen('${p.uid}','wpn')" ${otherOut ? 'disabled' : ''} class="btn px-2 py-1 text-xs font-bold" style="border-color:${p.eq && p.eq.wpn ? '#f59e0b' : '#475569'};color:${p.eq && p.eq.wpn ? '#fcd34d' : '#94a3b8'};${otherOut ? 'opacity:.4;' : ''}" title="${p.eq && p.eq.wpn && DB.items[p.eq.wpn.id] ? DB.items[p.eq.wpn.id].n + ((p.eq.wpn.en || 0) > 0 ? '+' + p.eq.wpn.en : '') : '未裝備寵物武器'}">武器</button>
-                <button onclick="petGearOpen('${p.uid}','arm')" ${otherOut ? 'disabled' : ''} class="btn px-2 py-1 text-xs font-bold" style="border-color:${p.eq && p.eq.arm ? '#f59e0b' : '#475569'};color:${p.eq && p.eq.arm ? '#fcd34d' : '#94a3b8'};${otherOut ? 'opacity:.4;' : ''}" title="${p.eq && p.eq.arm && DB.items[p.eq.arm.id] ? DB.items[p.eq.arm.id].n + ((p.eq.arm.en || 0) > 0 ? '+' + p.eq.arm.en : '') : '未裝備寵物防具'}">防具</button>
-                <button onclick="petDeployToggle('${p.uid}')" ${otherOut ? 'disabled' : ''} class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,${isOut ? '#374151,#4b5563' : (otherOut ? '#334155,#475569' : '#065f46,#059669')});color:${isOut ? '#e5e7eb' : (otherOut ? '#94a3b8' : '#a7f3d0')};border-color:${isOut ? '#6b7280' : (otherOut ? '#64748b' : '#10b981')};${otherOut ? 'opacity:.65;' : ''}">${isOut ? '收回' : (otherOut ? '使用中' : '出戰')}</button>
-                ${otherOut || p.locked ? '' : `<button onclick="petRelease('${p.uid}')" class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#7f1d1d,#991b1b);color:#fecaca;border-color:#b91c1c;">放生</button>`}
+                ${!otherOut && canEvo && p.lv >= 30 ? `<button onclick="petEvolve('${p.uid}')" class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#713f12,#ca8a04);color:#fef9c3;border-color:#eab308;" title="\u9032\u5316\uff1a${_evoTip}\uff08\u5169\u7a2e\u679c\u5be6\u90fd\u6709\u53ef\u9078\u64c7\uff09">\u9032\u5316</button>` : ''}
+                <button onclick="petGearOpen('${p.uid}','wpn')" ${otherOut ? 'disabled' : ''} class="btn px-2 py-1 text-xs font-bold" style="border-color:${p.eq && p.eq.wpn ? '#f59e0b' : '#475569'};color:${p.eq && p.eq.wpn ? '#fcd34d' : '#94a3b8'};${otherOut ? 'opacity:.4;' : ''}" title="${p.eq && p.eq.wpn && DB.items[p.eq.wpn.id] ? DB.items[p.eq.wpn.id].n + ((p.eq.wpn.en || 0) > 0 ? '+' + p.eq.wpn.en : '') : '\u672a\u88dd\u5099\u5bf5\u7269\u6b66\u5668'}">\u6b66\u5668</button>
+                <button onclick="petGearOpen('${p.uid}','arm')" ${otherOut ? 'disabled' : ''} class="btn px-2 py-1 text-xs font-bold" style="border-color:${p.eq && p.eq.arm ? '#f59e0b' : '#475569'};color:${p.eq && p.eq.arm ? '#fcd34d' : '#94a3b8'};${otherOut ? 'opacity:.4;' : ''}" title="${p.eq && p.eq.arm && DB.items[p.eq.arm.id] ? DB.items[p.eq.arm.id].n + ((p.eq.arm.en || 0) > 0 ? '+' + p.eq.arm.en : '') : '\u672a\u88dd\u5099\u5bf5\u7269\u9632\u5177'}">\u9632\u5177</button>
+                <button onclick="petDeployToggle('${p.uid}')" ${otherOut ? 'disabled' : ''} class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,${isOut ? '#374151,#4b5563' : (otherOut ? '#334155,#475569' : '#065f46,#059669')});color:${isOut ? '#e5e7eb' : (otherOut ? '#94a3b8' : '#a7f3d0')};border-color:${isOut ? '#6b7280' : (otherOut ? '#64748b' : '#10b981')};${otherOut ? 'opacity:.65;' : ''}">${isOut ? '\u6536\u56de' : (otherOut ? '\u4f7f\u7528\u4e2d' : '\u51fa\u6230')}</button>
+                ${otherOut || p.locked ? '' : `<button onclick="petRelease('${p.uid}')" class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#7f1d1d,#991b1b);color:#fecaca;border-color:#b91c1c;">\u653e\u751f</button>`}
             </span>
         </div>`;
     }).join('');
@@ -1394,14 +1394,14 @@ function renderPetStorageNPC(div, confirmUid) {
     let vicCnt = player.inv.filter(i => i.id === 'item_victory_fruit').reduce((s, i) => s + (i.cnt || 0), 0);
     div.innerHTML = `
     <div class="flex flex-col gap-3 p-1" data-petui="1">
-        <div class="text-slate-300 text-sm leading-relaxed">${hostName}：我幫你照顧捕獲的寵物。<b class="text-amber-300">最多保管 ${PET_STORAGE_MAX} 隻，同一模式的角色共通</b>。其他角色出戰中的寵物會顯示「使用中」，<b class="text-amber-200">必須先由原角色收回，不能直接轉移</b>。使用誘捕道具後擊殺對應的動物即可捕獲；點「出戰」讓寵物加入隊伍（最多 ${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  } 隻·依寵物需求消耗魅力）。<b class="text-amber-300">只有「一般型態」的寵物（Lv30 以上）可進化，且有兩條路</b>：用「進化果實」→對應的高等型態，或用「勝利果實」→黃金龍；兩種果實都帶在身上時，進化前可自行選擇要走哪條路。高等型態與黃金龍都是最終型態、不會再進化——身上沒有果實可是不能進化的喔。</div>
+        <div class="text-slate-300 text-sm leading-relaxed">${hostName}\uff1a\u6211\u5e6b\u4f60\u7167\u9867\u6355\u7372\u7684\u5bf5\u7269\u3002<b class="text-amber-300">\u6700\u591a\u4fdd\u7ba1 ${PET_STORAGE_MAX} \u96bb\uff0c\u540c\u4e00\u6a21\u5f0f\u7684\u89d2\u8272\u5171\u901a</b>\u3002\u5176\u4ed6\u89d2\u8272\u51fa\u6230\u4e2d\u7684\u5bf5\u7269\u6703\u986f\u793a\u300c\u4f7f\u7528\u4e2d\u300d\uff0c<b class="text-amber-200">\u5fc5\u9808\u5148\u7531\u539f\u89d2\u8272\u6536\u56de\uff0c\u4e0d\u80fd\u76f4\u63a5\u8f49\u79fb</b>\u3002\u4f7f\u7528\u8a98\u6355\u9053\u5177\u5f8c\u64ca\u6bba\u5c0d\u61c9\u7684\u52d5\u7269\u5373\u53ef\u6355\u7372\uff1b\u9ede\u300c\u51fa\u6230\u300d\u8b93\u5bf5\u7269\u52a0\u5165\u968a\u4f0d\uff08\u6700\u591a ${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  } \u96bb·\u4f9d\u5bf5\u7269\u9700\u6c42\u6d88\u8017\u9b45\u529b\uff09\u3002<b class="text-amber-300">\u53ea\u6709\u300c\u4e00\u822c\u578b\u614b\u300d\u7684\u5bf5\u7269\uff08Lv30 \u4ee5\u4e0a\uff09\u53ef\u9032\u5316\uff0c\u4e14\u6709\u5169\u689d\u8def</b>\uff1a\u7528\u300c\u9032\u5316\u679c\u5be6\u300d\u2192\u5c0d\u61c9\u7684\u9ad8\u7b49\u578b\u614b\uff0c\u6216\u7528\u300c\u52dd\u5229\u679c\u5be6\u300d\u2192\u9ec3\u91d1\u9f8d\uff1b\u5169\u7a2e\u679c\u5be6\u90fd\u5e36\u5728\u8eab\u4e0a\u6642\uff0c\u9032\u5316\u524d\u53ef\u81ea\u884c\u9078\u64c7\u8981\u8d70\u54ea\u689d\u8def\u3002\u9ad8\u7b49\u578b\u614b\u8207\u9ec3\u91d1\u9f8d\u90fd\u662f\u6700\u7d42\u578b\u614b\u3001\u4e0d\u6703\u518d\u9032\u5316\u2014\u2014\u8eab\u4e0a\u6c92\u6709\u679c\u5be6\u53ef\u662f\u4e0d\u80fd\u9032\u5316\u7684\u5594\u3002</div>
         <div class="flex items-center gap-4 bg-slate-800/60 border border-slate-600 rounded p-3 text-sm flex-wrap">
-            <span>保管：<span class="text-amber-300 font-bold">${list.length}/${PET_STORAGE_MAX}</span></span>
-            <span>出戰：<span class="text-emerald-300 font-bold">${petsOutList().length}/${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  }</span></span>
-            <span>魅力：<span class="${petChaUsed() > cha ? 'text-red-400' : 'text-green-400'} font-bold">${petChaUsed()}/${cha}</span></span>
-            <span>進化果實×<span class="text-amber-300 font-bold">${evoCnt}</span>　勝利果實×<span class="text-amber-300 font-bold">${vicCnt}</span></span>
+            <span>\u4fdd\u7ba1\uff1a<span class="text-amber-300 font-bold">${list.length}/${PET_STORAGE_MAX}</span></span>
+            <span>\u51fa\u6230\uff1a<span class="text-emerald-300 font-bold">${petsOutList().length}/${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX)  }</span></span>
+            <span>\u9b45\u529b\uff1a<span class="${petChaUsed() > cha ? 'text-red-400' : 'text-green-400'} font-bold">${petChaUsed()}/${cha}</span></span>
+            <span>\u9032\u5316\u679c\u5be6×<span class="text-amber-300 font-bold">${evoCnt}</span>\u3000\u52dd\u5229\u679c\u5be6×<span class="text-amber-300 font-bold">${vicCnt}</span></span>
         </div>
-        <div class="flex flex-col gap-1 overflow-y-auto pr-1" data-pet-storage-list="1" style="max-height:380px">${rows || '<div class="text-slate-500 text-sm text-center py-6">保管箱空空如也——去使用誘捕道具捕捉寵物吧！</div>'}</div>
+        <div class="flex flex-col gap-1 overflow-y-auto pr-1" data-pet-storage-list="1" style="max-height:380px">${rows || '<div class="text-slate-500 text-sm text-center py-6">\u4fdd\u7ba1\u7bb1\u7a7a\u7a7a\u5982\u4e5f\u2014\u2014\u53bb\u4f7f\u7528\u8a98\u6355\u9053\u5177\u6355\u6349\u5bf5\u7269\u5427\uff01</div>'}</div>
     </div>`;
     _petStorageRestoreScroll(div, scrollState);
 }
@@ -1420,19 +1420,19 @@ function renderPetTeamHTML() {
         if (p._downed) {
             return `<div class="bg-slate-800/80 border border-red-800 rounded text-xs flex items-center gap-2" style="padding:3px 6px;">
                 <img src="${thumb}" alt="" style="width:26px;height:22px;object-fit:contain;image-rendering:pixelated;filter:grayscale(1);" onerror="this.style.display='none'">
-                <span class="flex-1" style="font-size:12px;line-height:1.3;"><span class="text-red-400 font-bold">🐾 ${p.form}</span> <span class="text-slate-400">Lv.${p.lv}·倒地</span><br>
-                <span class="text-slate-400">${(p._reviveCd || 0) > 0 ? `卷軸復活倒數 ${Math.ceil(p._reviveCd / 10)} 秒` : '可用卷軸復活'}</span></span>
+                <span class="flex-1" style="font-size:12px;line-height:1.3;"><span class="text-red-400 font-bold">\ud83d\udc3e ${p.form}</span> <span class="text-slate-400">Lv.${p.lv}·\u5012\u5730</span><br>
+                <span class="text-slate-400">${(p._reviveCd || 0) > 0 ? `\u5377\u8ef8\u5fa9\u6d3b\u5012\u6578 ${Math.ceil(p._reviveCd / 10)} \u79d2` : '\u53ef\u7528\u5377\u8ef8\u5fa9\u6d3b'}</span></span>
                 <span class="flex gap-1">
-                    <button onclick="petRevive('${p.uid}','rez')" class="btn font-bold" style="padding:0 6px;font-size:12px;height:18px;background:linear-gradient(135deg,#065f46,#059669);color:#a7f3d0;border-color:#10b981;">返生術</button>
-                    <button onclick="petRevive('${p.uid}','scroll')" class="btn font-bold" style="padding:0 6px;font-size:12px;height:18px;">卷軸</button>
+                    <button onclick="petRevive('${p.uid}','rez')" class="btn font-bold" style="padding:0 6px;font-size:12px;height:18px;background:linear-gradient(135deg,#065f46,#059669);color:#a7f3d0;border-color:#10b981;">\u8fd4\u751f\u8853</button>
+                    <button onclick="petRevive('${p.uid}','scroll')" class="btn font-bold" style="padding:0 6px;font-size:12px;height:18px;">\u5377\u8ef8</button>
                 </span>
             </div>`;
         }
         return `<div class="bg-slate-800/80 border border-slate-600 rounded text-xs" style="padding:3px 6px;">
             <div class="flex items-center gap-2">
                 <img src="${thumb}" alt="" style="width:26px;height:22px;object-fit:contain;image-rendering:pixelated;" onerror="this.style.display='none'">
-                <span class="flex-1 min-w-0" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="text-emerald-300 font-bold">🐾 ${p.form}</span> <span class="text-amber-300">Lv.${p.lv}</span> <span class="text-slate-400" style="font-size:12px;">EXP ${expPct}%</span></span>
-                <span class="text-slate-400 whitespace-nowrap" style="font-size:12px;">HP&lt;<input type="number" inputmode="numeric" aria-label="寵物喝水 HP 門檻" min="0" max="95" value="${p.potPct || 0}" oninput="petSetPotPct('${p.uid}',this.value)" onchange="petSetPotPct('${p.uid}',this.value)" class="w-11 bg-slate-900 border border-slate-600 rounded px-1 text-center" style="font-size:12px;height:22px;padding-top:0;padding-bottom:0;">%喝水</span>
+                <span class="flex-1 min-w-0" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="text-emerald-300 font-bold">\ud83d\udc3e ${p.form}</span> <span class="text-amber-300">Lv.${p.lv}</span> <span class="text-slate-400" style="font-size:12px;">EXP ${expPct}%</span></span>
+                <span class="text-slate-400 whitespace-nowrap" style="font-size:12px;">HP&lt;<input type="number" inputmode="numeric" aria-label="\u5bf5\u7269\u559d\u6c34 HP \u9580\u6abb" min="0" max="95" value="${p.potPct || 0}" oninput="petSetPotPct('${p.uid}',this.value)" onchange="petSetPotPct('${p.uid}',this.value)" class="w-11 bg-slate-900 border border-slate-600 rounded px-1 text-center" style="font-size:12px;height:22px;padding-top:0;padding-bottom:0;">%\u559d\u6c34</span>
             </div>
             <div class="compact-dual-vitals" style="margin-top:2px;">
                 <div class="bar-bg compact-team-bar" title="HP ${p.hp}/${_mhpE}"><div class="bar-fill" style="width:${hpPct}%;background:linear-gradient(90deg,#dc2626,#f87171);"></div><div class="bar-text text-white">${p.hp}/${_mhpE}</div></div>
@@ -1610,7 +1610,7 @@ function _petAnimApply() {
 setInterval(() => { if (typeof state !== 'undefined' && state && state.ff) return; if (document.hidden) return; _petAnimApply(); }, 1000 / PET_ANIM_FPS);   
 
 
-const _PET_LEGACY_COLLARS = { 'new_item_184': '杜賓狗', 'new_item_185': '狼', 'new_item_collar_husky': '哈士奇', 'new_item_238': '牧羊犬', 'new_collar_rabbit': '暴走兔', 'new_collar_fox': '狐狸', 'new_collar_beagle': '小獵犬', 'new_collar_stbernard': '聖伯納犬' };
+const _PET_LEGACY_COLLARS = { 'new_item_184': '\u675c\u8cd3\u72d7', 'new_item_185': '\u72fc', 'new_item_collar_husky': '\u54c8\u58eb\u5947', 'new_item_238': '\u7267\u7f8a\u72ac', 'new_collar_rabbit': '\u66b4\u8d70\u5154', 'new_collar_fox': '\u72d0\u72f8', 'new_collar_beagle': '\u5c0f\u7375\u72ac', 'new_collar_stbernard': '\u8056\u4f2f\u7d0d\u72ac' };
 const _PET_LEGACY_REMOVE = ['new_item_143', 'new_item_142', 'new_fruit_rabbit', 'new_fruit_fox', 'new_fruit_beagle', 'new_fruit_stbernard'];   
 function petMigrateLegacy() {
     try {
@@ -1621,7 +1621,7 @@ function petMigrateLegacy() {
             if (typeof _pg.cnt === 'undefined') _pg.cnt = 1;
             if (!invMergeBack(_pg)) player.inv.push(_pg);
             player.eq.pet = null; delete player.eq.pet;
-            logSys(`<span class="text-amber-200">寵物裝備改為每隻寵物個別穿戴：原「寵物裝備」欄上的 ${DB.items[_pg.id] ? DB.items[_pg.id].n : _pg.id}${(_pg.en || 0) > 0 ? '+' + _pg.en : ''} 已放回背包，請至寵物保管（亞丁 包武／古魯丁 奧斯丁）為寵物裝上。</span>`);
+            logSys(`<span class="text-amber-200">\u5bf5\u7269\u88dd\u5099\u6539\u70ba\u6bcf\u96bb\u5bf5\u7269\u500b\u5225\u7a7f\u6234\uff1a\u539f\u300c\u5bf5\u7269\u88dd\u5099\u300d\u6b04\u4e0a\u7684 ${DB.items[_pg.id] ? DB.items[_pg.id].n : _pg.id}${(_pg.en || 0) > 0 ? '+' + _pg.en : ''} \u5df2\u653e\u56de\u80cc\u5305\uff0c\u8acb\u81f3\u5bf5\u7269\u4fdd\u7ba1\uff08\u4e9e\u4e01 \u5305\u6b66\uff0f\u53e4\u9b6f\u4e01 \u5967\u65af\u4e01\uff09\u70ba\u5bf5\u7269\u88dd\u4e0a\u3002</span>`);
         }
         let converted = 0, lost = 0;
         let convert = (id, cnt) => {
@@ -1636,7 +1636,7 @@ function petMigrateLegacy() {
         let dead = Object.keys(_PET_LEGACY_COLLARS).concat(_PET_LEGACY_REMOVE);
         const sweep = list => (list || []).filter(i => { if (!i || !dead.includes(i.id)) return !!i; if (!_PET_LEGACY_COLLARS[i.id]) return false; let left = convert(i.id, i.cnt || 1); if (left > 0) { i.cnt = left; return true; } return false; });
         player.inv = sweep(player.inv);
-        try { let wh = loadWarehouse(); if (_whLoadOk !== false && (wh.items || []).some(i => i && dead.includes(i.id))) { wh.items = sweep(wh.items); saveWarehouse(wh); } } catch (e) { console.warn('倉庫舊寵物道具', e); }
+        try { let wh = loadWarehouse(); if (_whLoadOk !== false && (wh.items || []).some(i => i && dead.includes(i.id))) { wh.items = sweep(wh.items); saveWarehouse(wh); } } catch (e) { console.warn('\u5009\u5eab\u820a\u5bf5\u7269\u9053\u5177', e); }
         
         if (Array.isArray(player.petStorage)) {
             player.petStorage = sweep(player.petStorage).filter(s => _PET_LEGACY_COLLARS[s.id]);
@@ -1646,7 +1646,7 @@ function petMigrateLegacy() {
         if (player.buffs && player.buffs.taming) delete player.buffs.taming;   
         if (converted || lost) {
             petMarkDirty(); petRosterSave();
-            logSys(`<span class="text-amber-300 font-bold">🐾 夥伴系統改版：</span>你的 ${converted} 個項圈已轉換為寵物並送往包武的寵物保管${lost ? `（保管已滿，還有 ${lost} 個項圈先留著，空出位置後重新進遊戲就會轉換）` : ''}。肉、哨子與舊版進化果實已停用回收。`);
+            logSys(`<span class="text-amber-300 font-bold">\ud83d\udc3e \u5925\u4f34\u7cfb\u7d71\u6539\u7248\uff1a</span>\u4f60\u7684 ${converted} \u500b\u9805\u5708\u5df2\u8f49\u63db\u70ba\u5bf5\u7269\u4e26\u9001\u5f80\u5305\u6b66\u7684\u5bf5\u7269\u4fdd\u7ba1${lost ? `\uff08\u4fdd\u7ba1\u5df2\u6eff\uff0c\u9084\u6709 ${lost} \u500b\u9805\u5708\u5148\u7559\u8457\uff0c\u7a7a\u51fa\u4f4d\u7f6e\u5f8c\u91cd\u65b0\u9032\u904a\u6232\u5c31\u6703\u8f49\u63db\uff09` : ''}\u3002\u8089\u3001\u54e8\u5b50\u8207\u820a\u7248\u9032\u5316\u679c\u5be6\u5df2\u505c\u7528\u56de\u6536\u3002`);
         }
-    } catch (e) { console.warn('petMigrateLegacy 失敗', e); }
+    } catch (e) { console.warn('petMigrateLegacy \u5931\u6557', e); }
 }

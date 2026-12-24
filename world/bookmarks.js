@@ -21,20 +21,20 @@ window.GiranBookmarks=(()=>{
   }
   function add(label){
     const g=player.giranWorld,labelText=String(label||'').trim().slice(0,32);
-    if(!labelText)throw Error('請為這個地點取名。');
+    if(!labelText)throw Error('\u8acb\u70ba\u9019\u500b\u5730\u9ede\u53d6\u540d\u3002');
     const t=terrain();
-    if(!canTravel()||!acceptKey(mapState.current)||!g||g.key!==mapState.current||!t?.camera||t.resolving||t.pending||t.hasTileEntry&&t.kind!=='tiles')throw Error('請在可自由探索的地圖站穩後再記憶位置。');
+    if(!canTravel()||!acceptKey(mapState.current)||!g||g.key!==mapState.current||!t?.camera||t.resolving||t.pending||t.hasTileEntry&&t.kind!=='tiles')throw Error('\u8acb\u5728\u53ef\u81ea\u7531\u63a2\u7d22\u7684\u5730\u5716\u7ad9\u7a69\u5f8c\u518d\u8a18\u61b6\u4f4d\u7f6e\u3002');
     const list=player.giranBookmarks||=[];
-    if(list.some(p=>p.name===labelText))throw Error('已經有同名書籤。');
+    if(list.some(p=>p.name===labelText))throw Error('\u5df2\u7d93\u6709\u540c\u540d\u66f8\u7c64\u3002');
     list.push({id:LineageClientCrypto.uuid(),name:labelText,color:0,...g});
     saveGame();
   }
   function owned(id){return player.giranBookmarks?.find(b=>b.id===id);}
   function travel(id){
     const b=owned(id);
-    if(!canTravel()||restrained()||!b||!acceptKey(b.key)||!GiranGates.allowed(b.key))throw Error('目前無法傳送至這個位置。');
-    if(terrain()?.key!==mapState.current||!terrain()?.camera)throw Error('請等候目前地圖載入。');
-    if(!GiranGates.travel({...b,tx:b.x,ty:b.y},terrain()))throw Error('目前無法傳送至這個位置。');
+    if(!canTravel()||restrained()||!b||!acceptKey(b.key)||!GiranGates.allowed(b.key))throw Error('\u76ee\u524d\u7121\u6cd5\u50b3\u9001\u81f3\u9019\u500b\u4f4d\u7f6e\u3002');
+    if(terrain()?.key!==mapState.current||!terrain()?.camera)throw Error('\u8acb\u7b49\u5019\u76ee\u524d\u5730\u5716\u8f09\u5165\u3002');
+    if(!GiranGates.travel({...b,tx:b.x,ty:b.y},terrain()))throw Error('\u76ee\u524d\u7121\u6cd5\u50b3\u9001\u81f3\u9019\u500b\u4f4d\u7f6e\u3002');
     player.giranWorld={key:b.key,map:b.map,sourceMap:b.sourceMap,x:b.x,y:b.y};
     playTeleportFx();
     saveGame();return b;
@@ -45,10 +45,10 @@ window.GiranBookmarks=(()=>{
     return !!group && regionMapList(group).some(row=>row.v===entry.v && !mapOptDisabled(row));
   }
   function mapReason(entry,fromRegionList=false){
-    if(!entry||mapOptDisabled(entry)||document.body.classList.contains('giran-guest'))return entry&&GiranDirectory.lockReason(entry)||'此地無法直達';
-    if(!canTravel())return player.dead?'請先復活':'目前挑戰中無法傳送';
-    if(restrained())return '目前無法行動';
-    if(!fromRegionList&&!selectable(entry))return '此地目前未開放傳送';
+    if(!entry||mapOptDisabled(entry)||document.body.classList.contains('giran-guest'))return entry&&GiranDirectory.lockReason(entry)||'\u6b64\u5730\u7121\u6cd5\u76f4\u9054';
+    if(!canTravel())return player.dead?'\u8acb\u5148\u5fa9\u6d3b':'\u76ee\u524d\u6311\u6230\u4e2d\u7121\u6cd5\u50b3\u9001';
+    if(restrained())return '\u76ee\u524d\u7121\u6cd5\u884c\u52d5';
+    if(!fromRegionList&&!selectable(entry))return '\u6b64\u5730\u76ee\u524d\u672a\u958b\u653e\u50b3\u9001';
     return '';
   }
   function goToMap(entry){
@@ -74,7 +74,7 @@ window.GiranBookmarks=(()=>{
       else {
         const forceBoss=!silent&&hasTeleportRing();
         doTeleport(forceBoss);
-        if(!silent)logSys('使用瞬間移動卷軸，當前的怪物消失了'+(forceBoss?'；傳送控制戒指引動了強敵的氣息……':'')+'。');
+        if(!silent)logSys('\u4f7f\u7528\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\uff0c\u7576\u524d\u7684\u602a\u7269\u6d88\u5931\u4e86'+(forceBoss?'\uff1b\u50b3\u9001\u63a7\u5236\u6212\u6307\u5f15\u52d5\u4e86\u5f37\u6575\u7684\u6c23\u606f\u2026\u2026':'')+'\u3002');
       }
       finish();saveGame();return true;
     }
@@ -84,7 +84,7 @@ window.GiranBookmarks=(()=>{
       doTeleport(false);finish();return true;
     }
     if(!scene?.leader||t?.key!==key||!t.camera||t.pending||t.resolving||t.kind!=='tiles'||(!town&&scene.map!==key)){
-      if(!silent)logSys('地圖載入中，請稍後再使用瞬間移動卷軸。');return false;
+      if(!silent)logSys('\u5730\u5716\u8f09\u5165\u4e2d\uff0c\u8acb\u7a0d\u5f8c\u518d\u4f7f\u7528\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\u3002');return false;
     }
     const generation=t.generation;
     if(flight?.owner===owner&&flight.terrain===t&&flight.generation===generation)return false;
@@ -96,12 +96,12 @@ window.GiranBookmarks=(()=>{
         let cell;
         try{cell=await t.randomLanding(scene.leader,GiranGates.landingArea(t),current);}
         catch(error){
-          window.GiranDiagnostics?.record('瞬間移動',error.message);
-          if(current()&&!silent)logSys('落點地形載入失敗，已保留卷軸。');
+          window.GiranDiagnostics?.record('\u77ac\u9593\u79fb\u52d5',error.message);
+          if(current()&&!silent)logSys('\u843d\u9ede\u5730\u5f62\u8f09\u5165\u5931\u6557\uff0c\u5df2\u4fdd\u7559\u5377\u8ef8\u3002');
           return false;
         }
         if(!cell||!current()){
-          if(current()&&!silent)logSys('此處找不到可行走的落點，已保留卷軸。');
+          if(current()&&!silent)logSys('\u6b64\u8655\u627e\u4e0d\u5230\u53ef\u884c\u8d70\u7684\u843d\u9ede\uff0c\u5df2\u4fdd\u7559\u5377\u8ef8\u3002');
           return false;
         }
         const forceBoss=!town&&!silent&&hasTeleportRing();
@@ -109,7 +109,7 @@ window.GiranBookmarks=(()=>{
         finish();
         try{
           if(town)playTeleportFx();else doTeleport(forceBoss,true);
-          if(!silent)logSys('使用瞬間移動卷軸，抵達'+GiranUI.placeName(key)+'（'+cell.join('，')+'）'+(forceBoss?'，傳送控制戒指引動了強敵的氣息。':'。'));
+          if(!silent)logSys('\u4f7f\u7528\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\uff0c\u62b5\u9054'+GiranUI.placeName(key)+'\uff08'+cell.join('\uff0c')+'\uff09'+(forceBoss?'\uff0c\u50b3\u9001\u63a7\u5236\u6212\u6307\u5f15\u52d5\u4e86\u5f37\u6575\u7684\u6c23\u606f\u3002':'\u3002'));
         }finally{saveGame();}
         return true;
       }finally{if(flight===trip)flight=null;}
@@ -121,16 +121,16 @@ window.GiranBookmarks=(()=>{
     const container=panel.querySelector('ul');container.replaceChildren();
     for(const b of player.giranBookmarks||[]){
       const row=document.createElement('li'),label=document.createElement('span'),go=document.createElement('button'),remove=document.createElement('button');
-      label.textContent=b.name+'　'+(DB.towns[b.key]?.n||mapDisplayName(b.key));go.type=remove.type='button';go.textContent='傳送';remove.textContent='移除';
-      go.onclick=()=>run(()=>{travel(b.id);return '隊伍已傳送至「'+b.name+'」。';});
-      remove.onclick=()=>run(()=>{player.giranBookmarks=player.giranBookmarks.filter(x=>x.id!==b.id);saveGame();return '已移除「'+b.name+'」。';});
+      label.textContent=b.name+'\u3000'+(DB.towns[b.key]?.n||mapDisplayName(b.key));go.type=remove.type='button';go.textContent='\u50b3\u9001';remove.textContent='\u79fb\u9664';
+      go.onclick=()=>run(()=>{travel(b.id);return '\u968a\u4f0d\u5df2\u50b3\u9001\u81f3\u300c'+b.name+'\u300d\u3002';});
+      remove.onclick=()=>run(()=>{player.giranBookmarks=player.giranBookmarks.filter(x=>x.id!==b.id);saveGame();return '\u5df2\u79fb\u9664\u300c'+b.name+'\u300d\u3002';});
       row.append(label,go,remove);container.append(row);
     }
   }
   function run(action){const msg=panel.querySelector('output');try{msg.textContent=action();draw();}catch(e){msg.textContent=e.message;}}
   if(panel){
     panel.addEventListener('toggle',()=>{if(panel.open)draw();});
-    panel.querySelector('button').onclick=()=>run(()=>{const input=panel.querySelector('input');add(input.value);input.value='';return '已記住所站的位置。';});
+    panel.querySelector('button').onclick=()=>run(()=>{const input=panel.querySelector('input');add(input.value);input.value='';return '\u5df2\u8a18\u4f4f\u6240\u7ad9\u7684\u4f4d\u7f6e\u3002';});
   }
   return {add,travel,mapReason,goToMap,activate,escapeSpell,randomScroll,canTravel,enterPassage,draw,get pending(){return escaping;},
     get scrollFlight(){return flight?.owner===player&&flight.key===mapState.current?flight.done:null;}};

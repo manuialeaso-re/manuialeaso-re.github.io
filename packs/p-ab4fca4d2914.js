@@ -28,10 +28,10 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
     
     var UI_SECTIONS = {
         
-        '版面微調': ['uiscale'],
-        '畫面': ['invlist', 'eqlist', 'npclist'],
-        '資訊顯示': ['notip', 'killlog'],
-        '效能與省電': ['fpscap', 'lowend', 'autoreload', 'synccompress']
+        '\u7248\u9762\u5fae\u8abf': ['uiscale'],
+        '\u756b\u9762': ['invlist', 'eqlist', 'npclist'],
+        '\u8cc7\u8a0a\u986f\u793a': ['notip', 'killlog'],
+        '\u6548\u80fd\u8207\u7701\u96fb': ['fpscap', 'lowend', 'autoreload', 'synccompress']
     };
     Object.keys(UI_SECTIONS).forEach(function (group) { UI_SECTIONS[group].forEach(function (id) { UI_GROUPS[id] = group; }); });
     
@@ -39,7 +39,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
     function adjustable(r) { return !!r && !!UI_GROUPS[r.id] && !r.locked; }
     
     
-    var RIFT = 'riftpack', RIFT_GROUPS = { '遊戲內容': 1, '遊戲玩法': 1, '遊戲平衡': 1, '隱藏規則': 1, '劇情': 1, '成長': 1 };
+    var RIFT = 'riftpack', RIFT_GROUPS = { '\u904a\u6232\u5167\u5bb9': 1, '\u904a\u6232\u73a9\u6cd5': 1, '\u904a\u6232\u5e73\u8861': 1, '\u96b1\u85cf\u898f\u5247': 1, '\u5287\u60c5': 1, '\u6210\u9577': 1 };
 
     function find(id) { return byId[id] || null; }
     var memo = Object.create(null), memoOk = true;
@@ -61,8 +61,8 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
     
     
     
-    var SEAL_NAME = '次元裂縫';
-    var SEAL_ORDER = ['遊戲內容', '遊戲玩法', '隱藏規則', '遊戲介面', '查詢與資訊', '自動化', '效能', '存檔工具', '系統與其他', '其他'];
+    var SEAL_NAME = '\u6b21\u5143\u88c2\u7e2b';
+    var SEAL_ORDER = ['\u904a\u6232\u5167\u5bb9', '\u904a\u6232\u73a9\u6cd5', '\u96b1\u85cf\u898f\u5247', '\u904a\u6232\u4ecb\u9762', '\u67e5\u8a62\u8207\u8cc7\u8a0a', '\u81ea\u52d5\u5316', '\u6548\u80fd', '\u5b58\u6a94\u5de5\u5177', '\u7cfb\u7d71\u8207\u5176\u4ed6', '\u5176\u4ed6'];
     var SEAL = {};
     [
         'readability', 'autoreload', 'droplog', 'dropcount', 'worldchat', 'buyerprice', 'marketnocard', 'relicplus', 'relicfx', 'ttmi-items',
@@ -85,7 +85,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
                 id: spec.id,
                 name: spec.name || spec.id,
                 desc: spec.desc || '',
-                group: spec.group || '其他',
+                group: spec.group || '\u5176\u4ed6',
                 def: spec.def !== false,  
                 locked: spec.locked || '', 
                 parent: spec.parent || '',  
@@ -126,7 +126,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
         var BOOT = 'afk_classic_boot', RES = 'afk_classic_resume';
         var boot = false;
         try { boot = sessionStorage.getItem(BOOT) === '1'; } catch (e) {}
-        var GATE = { '遊戲內容': 1, '遊戲玩法': 1, '劇情': 1, '成長': 1, '隱藏規則': 1, '遊戲平衡': 1 };
+        var GATE = { '\u904a\u6232\u5167\u5bb9': 1, '\u904a\u6232\u73a9\u6cd5': 1, '\u5287\u60c5': 1, '\u6210\u9577': 1, '\u96b1\u85cf\u898f\u5247': 1, '\u904a\u6232\u5e73\u8861': 1 };
         var KEEP = {};   
         ('offline offlinenodeath offlinechase newbiepvp castlewar maps corrupt traditional wpnfix magefix stunfix autosupply autocancel hotcast ' +
          'retrial attrbatch cursebatch trackmaps bosstrack matwh redguard ' +
@@ -155,7 +155,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
                 if (document.getElementById('afk-classic-cover')) return;
                 var d = document.createElement('div'); d.id = 'afk-classic-cover';
                 d.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#05070b;color:#a39a8e;display:flex;align-items:center;justify-content:center;font:15px/1.6 system-ui,sans-serif;text-align:center;padding:20px';
-                d.textContent = c ? '🕰️ 正在切換成經典模式，馬上進入角色…' : '🔄 正在切換回一般模式，馬上進入角色…';
+                d.textContent = c ? '\ud83d\udd70\ufe0f \u6b63\u5728\u5207\u63db\u6210\u7d93\u5178\u6a21\u5f0f\uff0c\u99ac\u4e0a\u9032\u5165\u89d2\u8272\u2026' : '\ud83d\udd04 \u6b63\u5728\u5207\u63db\u56de\u4e00\u822c\u6a21\u5f0f\uff0c\u99ac\u4e0a\u9032\u5165\u89d2\u8272\u2026';
                 (document.body || document.documentElement).appendChild(d);
                 setTimeout(function () { try { d.remove(); } catch (e) {} }, 20000);
             } catch (e) {}
@@ -216,7 +216,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
                     if (!slotSummary(info.slot)) { drop(); return; }
                     currentSlot = info.slot;
                     window.loadGame();
-                } catch (e) { try { console.warn('[AFK-toggles] 經典切換後進入角色失敗：', e); } catch (e2) {} }
+                } catch (e) { try { console.warn('[AFK-toggles] \u7d93\u5178\u5207\u63db\u5f8c\u9032\u5165\u89d2\u8272\u5931\u6557\uff1a', e); } catch (e2) {} }
                 setTimeout(drop, 600);
             };
             setTimeout(enter, 800);
@@ -233,110 +233,110 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
     
     
     [
-        { id: 'vfxnum15', name: '傷害數字同時 15 個（舊版）', desc: '畫面上同時最多 15 個傷害數字。不勾＝最多 8 個（較省電，手機較順）。', group: '遊戲介面', def: false },
-        { id: 'statlist', name: '能力面板條列式', desc: '以條列方式顯示詳細能力。', group: '遊戲介面', def: true },
-        { id: 'uiscale', name: '電腦畫面縮放', desc: '依視窗大小自動縮放，也可手動調整比例與框格大小。', group: '遊戲介面', def: true },
-        { id: 'mobile-scale', name: '手機字體與輕量顯示', desc: '開啟手機字體大小及輕量模式設定。', group: '遊戲介面', def: true },
-        { id: 'noptr', name: '避免下拉重新整理', desc: '避免手機操作清單時誤觸整頁重新整理。', group: '遊戲介面', def: true },
-        { id: 'touchtip', name: '長按查看資料', desc: '手機長按物品或技能時顯示詳細資料。', group: '遊戲介面', def: true },
-        { id: 'notip', name: '關閉物品滑過提示', desc: '滑鼠移到物品上不彈出資料框；技能與手機長按說明保留。', group: '遊戲介面', def: false },
-        { id: 'clickaway', name: '點窗外關閉資訊', desc: '點擊物品資訊框外側即可關閉。', group: '遊戲介面', def: true },
-        { id: 'staticglow', name: '特殊物品固定淡光', desc: '使用穩定的淡光標示特殊物品。', group: '遊戲介面', def: true },
+        { id: 'vfxnum15', name: '\u50b7\u5bb3\u6578\u5b57\u540c\u6642 15 \u500b\uff08\u820a\u7248\uff09', desc: '\u756b\u9762\u4e0a\u540c\u6642\u6700\u591a 15 \u500b\u50b7\u5bb3\u6578\u5b57\u3002\u4e0d\u52fe\uff1d\u6700\u591a 8 \u500b\uff08\u8f03\u7701\u96fb\uff0c\u624b\u6a5f\u8f03\u9806\uff09\u3002', group: '\u904a\u6232\u4ecb\u9762', def: false },
+        { id: 'statlist', name: '\u80fd\u529b\u9762\u677f\u689d\u5217\u5f0f', desc: '\u4ee5\u689d\u5217\u65b9\u5f0f\u986f\u793a\u8a73\u7d30\u80fd\u529b\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'uiscale', name: '\u96fb\u8166\u756b\u9762\u7e2e\u653e', desc: '\u4f9d\u8996\u7a97\u5927\u5c0f\u81ea\u52d5\u7e2e\u653e\uff0c\u4e5f\u53ef\u624b\u52d5\u8abf\u6574\u6bd4\u4f8b\u8207\u6846\u683c\u5927\u5c0f\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'mobile-scale', name: '\u624b\u6a5f\u5b57\u9ad4\u8207\u8f15\u91cf\u986f\u793a', desc: '\u958b\u555f\u624b\u6a5f\u5b57\u9ad4\u5927\u5c0f\u53ca\u8f15\u91cf\u6a21\u5f0f\u8a2d\u5b9a\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'noptr', name: '\u907f\u514d\u4e0b\u62c9\u91cd\u65b0\u6574\u7406', desc: '\u907f\u514d\u624b\u6a5f\u64cd\u4f5c\u6e05\u55ae\u6642\u8aa4\u89f8\u6574\u9801\u91cd\u65b0\u6574\u7406\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'touchtip', name: '\u9577\u6309\u67e5\u770b\u8cc7\u6599', desc: '\u624b\u6a5f\u9577\u6309\u7269\u54c1\u6216\u6280\u80fd\u6642\u986f\u793a\u8a73\u7d30\u8cc7\u6599\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'notip', name: '\u95dc\u9589\u7269\u54c1\u6ed1\u904e\u63d0\u793a', desc: '\u6ed1\u9f20\u79fb\u5230\u7269\u54c1\u4e0a\u4e0d\u5f48\u51fa\u8cc7\u6599\u6846\uff1b\u6280\u80fd\u8207\u624b\u6a5f\u9577\u6309\u8aaa\u660e\u4fdd\u7559\u3002', group: '\u904a\u6232\u4ecb\u9762', def: false },
+        { id: 'clickaway', name: '\u9ede\u7a97\u5916\u95dc\u9589\u8cc7\u8a0a', desc: '\u9ede\u64ca\u7269\u54c1\u8cc7\u8a0a\u6846\u5916\u5074\u5373\u53ef\u95dc\u9589\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'staticglow', name: '\u7279\u6b8a\u7269\u54c1\u56fa\u5b9a\u6de1\u5149', desc: '\u4f7f\u7528\u7a69\u5b9a\u7684\u6de1\u5149\u6a19\u793a\u7279\u6b8a\u7269\u54c1\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
         
-        { id: 'dollcursor', name: '關閉魔法娃娃游標', desc: '隱藏跟隨游標的魔法娃娃。', group: '遊戲介面', def: true },
-        { id: 'killlog', name: '合併擊殺與掉落紀錄', desc: '將同次擊殺和掉落合併成一行。', group: '遊戲介面', def: true },
-        { id: 'fpscap', name: '畫面幀率上限', desc: '套用「省電模式」內的幀率上限，降低畫面耗電；戰鬥計算照常。', group: '遊戲介面', def: true },
-        { id: 'lowend', name: '自動省電顯示', desc: '首次偵測低階裝置時自動套用省電顯示，之後可在「省電模式」調整。', group: '遊戲介面', def: true },
-        { id: 'riftpack', name: '次元裂縫', desc: '次元裂縫的遊戲內容、玩法、平衡、劇情與職業進化，統一啟用。', group: '遊戲內容', seal: true },
-        { id: 'mobile', name: '手機版面', desc: '手機專用版面：底部分頁切換、浮動日誌、避開頂端橫幅', group: '遊戲介面' },
-        { id: 'npclabel', name: '村莊名牌不出界', desc: '村莊裡站得靠邊的 NPC，名字不會被畫面邊緣切掉', group: '遊戲介面' },
-        { id: 'mobname', name: '怪物名稱顯示', desc: '怪物名字要一直顯示、只在鎖定時顯示，還是滑過才顯示', group: '遊戲介面' },
-        { id: 'statpts', name: '能力值來源分解', desc: '能力值旁列出「初始／升級／藥水」各給了多少點', group: '遊戲介面' },
-        { id: 'itemsearch', name: '背包名稱搜尋', desc: '背包分頁加搜尋框，打字就找得到東西', group: '遊戲介面' },
-        { id: 'invlist', name: '背包條列式', desc: '背包改成一行一件，比格子好找', group: '遊戲介面' },
-        { id: 'warehouse', name: '倉庫擴充', desc: '倉庫可一鍵存入／取出全部金幣，遺物與席琳遺骸分開列', group: '遊戲介面' },
-        { id: 'eqlist', name: '裝備條列式', desc: '裝備分頁改成部位條列，不用看 12 格圖', group: '遊戲介面' },
-        { id: 'npclist', name: '村莊 NPC 條列式', desc: '村莊改成 NPC 清單，點名字就能互動', group: '遊戲介面' },
-        { id: 'mapbar', name: '手機地圖列壓縮', desc: '冒險地圖的標題列壓成兩排，少佔畫面', group: '遊戲介面' },
-        { id: 'battlehud', name: '手機戰鬥狀態列', desc: '戰鬥畫面上方多一排：等級、防禦、金幣、經驗與血魔量', group: '遊戲介面' },
-        { id: 'nozoom', name: '手機取消雙擊放大', desc: '連點兩下不會放大畫面（兩指縮放照常）', group: '遊戲介面' },
-        { id: 'statusicon', name: '手機狀態圖示縮小', desc: '手機上的狀態圖示縮成一半，不會蓋住戰鬥畫面', group: '遊戲介面' },
-        { id: 'battlebuffs', name: '手機戰鬥狀態欄', desc: '戰鬥框下方直接顯示增益、異常與魔物追蹤', group: '遊戲介面' },
-        { id: 'skillbar', name: '手機主動技能列', desc: '戰鬥框下方多一列已學會的手動技能按鈕（絕對屏障、迷魅術…），不用切到技能分頁', group: '遊戲介面' },
-        { id: 'petui', name: '手機寵物保管排版', desc: '寵物保管的每一列改成兩排，一次看得到好幾隻', group: '遊戲介面' },
-        { id: 'trackinfo', name: '狀態欄補充', desc: '「狀態」欄補上魔物追蹤剩餘時間、龍裔、血盟 Buff、生效中的套裝，以及找王／迴避王', group: '遊戲介面' },
-        { id: 'locksafe', name: '上鎖裝備不被收購', desc: '潘朵拉的收購與遺物布告欄不會拿走你上鎖的裝備', group: '遊戲介面' },
-        { id: 'relicguard', name: '快速廢品不選遺物', desc: '背包「快速廢品」按全選時自動跳過遺物', group: '遊戲介面' },
-        { id: 'junkmgr', name: '廢品標記管理', desc: '查看與刪除「以後掉到同款就自動標廢品」的記憶（自動化分頁開啟）', group: '遊戲介面' },
-        { id: 'backnav', name: '手機返回鍵', desc: '按返回鍵回上一層，不會直接關掉 App', group: '遊戲介面' },
-        { id: 'dex', name: '怪物/掉落查詢', desc: '查怪物、地圖與掉落物（首頁入口）', group: '查詢與資訊' },
-        { id: 'wiki', name: '小百科', desc: '查職業、裝備、機制、地圖等資料（首頁入口）', group: '查詢與資訊' },
-        { id: 'readability', name: '文字與對話框整理', desc: '統一說明字級、加大操作區，讓長說明與對話框在手機和平板內完整捲動。', group: '遊戲介面' },
-        { id: 'slotinfo', name: '選角掛機資訊', desc: '選角畫面顯示每個角色掛在哪張圖、掛了多久', group: '查詢與資訊', parent: 'offline' },
-        { id: 'loadslots', name: '選角 16 格分頁', desc: '選角畫面從 8 格擴充到 16 格', group: '查詢與資訊' },
-        { id: 'history', name: '離線掛機紀錄', desc: '在設定選單查最近幾次的離線結算紀錄', group: '查詢與資訊', parent: 'offline' },
-        { id: 'diag', name: '快取診斷', desc: '回報問題時用的取證工具（設定選單）', group: '查詢與資訊', parent: 'storage' },
-        { id: 'autobuy', name: '自動購買魔法屏障', desc: '魔法屏障卷軸用完自動買', group: '自動化' },
-        { id: 'training', name: '木人場', desc: '木人場：實際打一段時間量出你的每秒傷害（自動化分頁開啟）', group: '遊戲玩法' },
-        { id: 'bossring', name: '傳送控制戒指自動找 BOSS', desc: '傳送控制戒指放背包就生效（不必裝備）；場上沒 BOSS 就自動用瞬移卷軸找一隻', group: '自動化' },
-        { id: 'bossavoid', name: '只迴避指定頭目', desc: '「迴避頭目(瞬移卷軸)」原本全部都躲；開了可以每張地圖各自挑要躲哪幾隻', group: '自動化' },
+        { id: 'dollcursor', name: '\u95dc\u9589\u9b54\u6cd5\u5a03\u5a03\u6e38\u6a19', desc: '\u96b1\u85cf\u8ddf\u96a8\u6e38\u6a19\u7684\u9b54\u6cd5\u5a03\u5a03\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'killlog', name: '\u5408\u4f75\u64ca\u6bba\u8207\u6389\u843d\u7d00\u9304', desc: '\u5c07\u540c\u6b21\u64ca\u6bba\u548c\u6389\u843d\u5408\u4f75\u6210\u4e00\u884c\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'fpscap', name: '\u756b\u9762\u5e40\u7387\u4e0a\u9650', desc: '\u5957\u7528\u300c\u7701\u96fb\u6a21\u5f0f\u300d\u5167\u7684\u5e40\u7387\u4e0a\u9650\uff0c\u964d\u4f4e\u756b\u9762\u8017\u96fb\uff1b\u6230\u9b25\u8a08\u7b97\u7167\u5e38\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'lowend', name: '\u81ea\u52d5\u7701\u96fb\u986f\u793a', desc: '\u9996\u6b21\u5075\u6e2c\u4f4e\u968e\u88dd\u7f6e\u6642\u81ea\u52d5\u5957\u7528\u7701\u96fb\u986f\u793a\uff0c\u4e4b\u5f8c\u53ef\u5728\u300c\u7701\u96fb\u6a21\u5f0f\u300d\u8abf\u6574\u3002', group: '\u904a\u6232\u4ecb\u9762', def: true },
+        { id: 'riftpack', name: '\u6b21\u5143\u88c2\u7e2b', desc: '\u6b21\u5143\u88c2\u7e2b\u7684\u904a\u6232\u5167\u5bb9\u3001\u73a9\u6cd5\u3001\u5e73\u8861\u3001\u5287\u60c5\u8207\u8077\u696d\u9032\u5316\uff0c\u7d71\u4e00\u555f\u7528\u3002', group: '\u904a\u6232\u5167\u5bb9', seal: true },
+        { id: 'mobile', name: '\u624b\u6a5f\u7248\u9762', desc: '\u624b\u6a5f\u5c08\u7528\u7248\u9762\uff1a\u5e95\u90e8\u5206\u9801\u5207\u63db\u3001\u6d6e\u52d5\u65e5\u8a8c\u3001\u907f\u958b\u9802\u7aef\u6a6b\u5e45', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'npclabel', name: '\u6751\u838a\u540d\u724c\u4e0d\u51fa\u754c', desc: '\u6751\u838a\u88e1\u7ad9\u5f97\u9760\u908a\u7684 NPC\uff0c\u540d\u5b57\u4e0d\u6703\u88ab\u756b\u9762\u908a\u7de3\u5207\u6389', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'mobname', name: '\u602a\u7269\u540d\u7a31\u986f\u793a', desc: '\u602a\u7269\u540d\u5b57\u8981\u4e00\u76f4\u986f\u793a\u3001\u53ea\u5728\u9396\u5b9a\u6642\u986f\u793a\uff0c\u9084\u662f\u6ed1\u904e\u624d\u986f\u793a', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'statpts', name: '\u80fd\u529b\u503c\u4f86\u6e90\u5206\u89e3', desc: '\u80fd\u529b\u503c\u65c1\u5217\u51fa\u300c\u521d\u59cb\uff0f\u5347\u7d1a\uff0f\u85e5\u6c34\u300d\u5404\u7d66\u4e86\u591a\u5c11\u9ede', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'itemsearch', name: '\u80cc\u5305\u540d\u7a31\u641c\u5c0b', desc: '\u80cc\u5305\u5206\u9801\u52a0\u641c\u5c0b\u6846\uff0c\u6253\u5b57\u5c31\u627e\u5f97\u5230\u6771\u897f', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'invlist', name: '\u80cc\u5305\u689d\u5217\u5f0f', desc: '\u80cc\u5305\u6539\u6210\u4e00\u884c\u4e00\u4ef6\uff0c\u6bd4\u683c\u5b50\u597d\u627e', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'warehouse', name: '\u5009\u5eab\u64f4\u5145', desc: '\u5009\u5eab\u53ef\u4e00\u9375\u5b58\u5165\uff0f\u53d6\u51fa\u5168\u90e8\u91d1\u5e63\uff0c\u907a\u7269\u8207\u5e2d\u7433\u907a\u9ab8\u5206\u958b\u5217', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'eqlist', name: '\u88dd\u5099\u689d\u5217\u5f0f', desc: '\u88dd\u5099\u5206\u9801\u6539\u6210\u90e8\u4f4d\u689d\u5217\uff0c\u4e0d\u7528\u770b 12 \u683c\u5716', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'npclist', name: '\u6751\u838a NPC \u689d\u5217\u5f0f', desc: '\u6751\u838a\u6539\u6210 NPC \u6e05\u55ae\uff0c\u9ede\u540d\u5b57\u5c31\u80fd\u4e92\u52d5', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'mapbar', name: '\u624b\u6a5f\u5730\u5716\u5217\u58d3\u7e2e', desc: '\u5192\u96aa\u5730\u5716\u7684\u6a19\u984c\u5217\u58d3\u6210\u5169\u6392\uff0c\u5c11\u4f54\u756b\u9762', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'battlehud', name: '\u624b\u6a5f\u6230\u9b25\u72c0\u614b\u5217', desc: '\u6230\u9b25\u756b\u9762\u4e0a\u65b9\u591a\u4e00\u6392\uff1a\u7b49\u7d1a\u3001\u9632\u79a6\u3001\u91d1\u5e63\u3001\u7d93\u9a57\u8207\u8840\u9b54\u91cf', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'nozoom', name: '\u624b\u6a5f\u53d6\u6d88\u96d9\u64ca\u653e\u5927', desc: '\u9023\u9ede\u5169\u4e0b\u4e0d\u6703\u653e\u5927\u756b\u9762\uff08\u5169\u6307\u7e2e\u653e\u7167\u5e38\uff09', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'statusicon', name: '\u624b\u6a5f\u72c0\u614b\u5716\u793a\u7e2e\u5c0f', desc: '\u624b\u6a5f\u4e0a\u7684\u72c0\u614b\u5716\u793a\u7e2e\u6210\u4e00\u534a\uff0c\u4e0d\u6703\u84cb\u4f4f\u6230\u9b25\u756b\u9762', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'battlebuffs', name: '\u624b\u6a5f\u6230\u9b25\u72c0\u614b\u6b04', desc: '\u6230\u9b25\u6846\u4e0b\u65b9\u76f4\u63a5\u986f\u793a\u589e\u76ca\u3001\u7570\u5e38\u8207\u9b54\u7269\u8ffd\u8e64', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'skillbar', name: '\u624b\u6a5f\u4e3b\u52d5\u6280\u80fd\u5217', desc: '\u6230\u9b25\u6846\u4e0b\u65b9\u591a\u4e00\u5217\u5df2\u5b78\u6703\u7684\u624b\u52d5\u6280\u80fd\u6309\u9215\uff08\u7d55\u5c0d\u5c4f\u969c\u3001\u8ff7\u9b45\u8853\u2026\uff09\uff0c\u4e0d\u7528\u5207\u5230\u6280\u80fd\u5206\u9801', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'petui', name: '\u624b\u6a5f\u5bf5\u7269\u4fdd\u7ba1\u6392\u7248', desc: '\u5bf5\u7269\u4fdd\u7ba1\u7684\u6bcf\u4e00\u5217\u6539\u6210\u5169\u6392\uff0c\u4e00\u6b21\u770b\u5f97\u5230\u597d\u5e7e\u96bb', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'trackinfo', name: '\u72c0\u614b\u6b04\u88dc\u5145', desc: '\u300c\u72c0\u614b\u300d\u6b04\u88dc\u4e0a\u9b54\u7269\u8ffd\u8e64\u5269\u9918\u6642\u9593\u3001\u9f8d\u88d4\u3001\u8840\u76df Buff\u3001\u751f\u6548\u4e2d\u7684\u5957\u88dd\uff0c\u4ee5\u53ca\u627e\u738b\uff0f\u8ff4\u907f\u738b', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'locksafe', name: '\u4e0a\u9396\u88dd\u5099\u4e0d\u88ab\u6536\u8cfc', desc: '\u6f58\u6735\u62c9\u7684\u6536\u8cfc\u8207\u907a\u7269\u5e03\u544a\u6b04\u4e0d\u6703\u62ff\u8d70\u4f60\u4e0a\u9396\u7684\u88dd\u5099', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'relicguard', name: '\u5feb\u901f\u5ee2\u54c1\u4e0d\u9078\u907a\u7269', desc: '\u80cc\u5305\u300c\u5feb\u901f\u5ee2\u54c1\u300d\u6309\u5168\u9078\u6642\u81ea\u52d5\u8df3\u904e\u907a\u7269', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'junkmgr', name: '\u5ee2\u54c1\u6a19\u8a18\u7ba1\u7406', desc: '\u67e5\u770b\u8207\u522a\u9664\u300c\u4ee5\u5f8c\u6389\u5230\u540c\u6b3e\u5c31\u81ea\u52d5\u6a19\u5ee2\u54c1\u300d\u7684\u8a18\u61b6\uff08\u81ea\u52d5\u5316\u5206\u9801\u958b\u555f\uff09', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'backnav', name: '\u624b\u6a5f\u8fd4\u56de\u9375', desc: '\u6309\u8fd4\u56de\u9375\u56de\u4e0a\u4e00\u5c64\uff0c\u4e0d\u6703\u76f4\u63a5\u95dc\u6389 App', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'dex', name: '\u602a\u7269/\u6389\u843d\u67e5\u8a62', desc: '\u67e5\u602a\u7269\u3001\u5730\u5716\u8207\u6389\u843d\u7269\uff08\u9996\u9801\u5165\u53e3\uff09', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a' },
+        { id: 'wiki', name: '\u5c0f\u767e\u79d1', desc: '\u67e5\u8077\u696d\u3001\u88dd\u5099\u3001\u6a5f\u5236\u3001\u5730\u5716\u7b49\u8cc7\u6599\uff08\u9996\u9801\u5165\u53e3\uff09', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a' },
+        { id: 'readability', name: '\u6587\u5b57\u8207\u5c0d\u8a71\u6846\u6574\u7406', desc: '\u7d71\u4e00\u8aaa\u660e\u5b57\u7d1a\u3001\u52a0\u5927\u64cd\u4f5c\u5340\uff0c\u8b93\u9577\u8aaa\u660e\u8207\u5c0d\u8a71\u6846\u5728\u624b\u6a5f\u548c\u5e73\u677f\u5167\u5b8c\u6574\u6372\u52d5\u3002', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'slotinfo', name: '\u9078\u89d2\u639b\u6a5f\u8cc7\u8a0a', desc: '\u9078\u89d2\u756b\u9762\u986f\u793a\u6bcf\u500b\u89d2\u8272\u639b\u5728\u54ea\u5f35\u5716\u3001\u639b\u4e86\u591a\u4e45', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a', parent: 'offline' },
+        { id: 'loadslots', name: '\u9078\u89d2 16 \u683c\u5206\u9801', desc: '\u9078\u89d2\u756b\u9762\u5f9e 8 \u683c\u64f4\u5145\u5230 16 \u683c', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a' },
+        { id: 'history', name: '\u96e2\u7dda\u639b\u6a5f\u7d00\u9304', desc: '\u5728\u8a2d\u5b9a\u9078\u55ae\u67e5\u6700\u8fd1\u5e7e\u6b21\u7684\u96e2\u7dda\u7d50\u7b97\u7d00\u9304', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a', parent: 'offline' },
+        { id: 'diag', name: '\u5feb\u53d6\u8a3a\u65b7', desc: '\u56de\u5831\u554f\u984c\u6642\u7528\u7684\u53d6\u8b49\u5de5\u5177\uff08\u8a2d\u5b9a\u9078\u55ae\uff09', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a', parent: 'storage' },
+        { id: 'autobuy', name: '\u81ea\u52d5\u8cfc\u8cb7\u9b54\u6cd5\u5c4f\u969c', desc: '\u9b54\u6cd5\u5c4f\u969c\u5377\u8ef8\u7528\u5b8c\u81ea\u52d5\u8cb7', group: '\u81ea\u52d5\u5316' },
+        { id: 'training', name: '\u6728\u4eba\u5834', desc: '\u6728\u4eba\u5834\uff1a\u5be6\u969b\u6253\u4e00\u6bb5\u6642\u9593\u91cf\u51fa\u4f60\u7684\u6bcf\u79d2\u50b7\u5bb3\uff08\u81ea\u52d5\u5316\u5206\u9801\u958b\u555f\uff09', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'bossring', name: '\u50b3\u9001\u63a7\u5236\u6212\u6307\u81ea\u52d5\u627e BOSS', desc: '\u50b3\u9001\u63a7\u5236\u6212\u6307\u653e\u80cc\u5305\u5c31\u751f\u6548\uff08\u4e0d\u5fc5\u88dd\u5099\uff09\uff1b\u5834\u4e0a\u6c92 BOSS \u5c31\u81ea\u52d5\u7528\u77ac\u79fb\u5377\u8ef8\u627e\u4e00\u96bb', group: '\u81ea\u52d5\u5316' },
+        { id: 'bossavoid', name: '\u53ea\u8ff4\u907f\u6307\u5b9a\u982d\u76ee', desc: '\u300c\u8ff4\u907f\u982d\u76ee(\u77ac\u79fb\u5377\u8ef8)\u300d\u539f\u672c\u5168\u90e8\u90fd\u8eb2\uff1b\u958b\u4e86\u53ef\u4ee5\u6bcf\u5f35\u5730\u5716\u5404\u81ea\u6311\u8981\u8eb2\u54ea\u5e7e\u96bb', group: '\u81ea\u52d5\u5316' },
         
-        { id: 'lzcache', name: '資料記憶體暫存', desc: '戰鬥比較不卡、離線結算快好幾倍；會多用一點記憶體', group: '系統與其他' },
-        { id: 'autoreload', name: '定時自動重新整理', desc: '每 4 小時在安全時機存檔、重新整理並自動回到原角色，清掉瀏覽器累積的記憶體（長時間掛機用）', group: '系統與其他' },
-        { id: 'droplog', name: '補跑時的擊殺／掉落記錄', desc: '卡頓或切到背景後遊戲會快速補跑，原版補跑中不寫記錄（背包有、記錄沒有）；開了會補上，行首有 ⏩，長時間補跑另附逐筆累計的掉落彙整', group: '遊戲介面' },
-        { id: 'dropcount', name: '本圖掉落實際數量', desc: '統計分頁的「掉落物」清單，每個物品後面標上這次在本圖實際打到幾個（×N），離開地圖自動清除', group: '查詢與資訊' },
-        { id: 'worldchat', name: '世界頻道擴充', desc: '世界頻道 8 區塊、58 種話題約 3.9 萬句（網咖、攻城嗆聲、衝裝交易、冷笑話、迷因、老玩家講古、PK 約戰、脫口秀地獄笑話，各區再細分宿舍、上班摸魚、間諜、拍賣、直播、星座、師徒、紅人懺悔、社畜等），每 4 小時換一區、一區內不重複；每分鐘約 18 句，收購者每分鐘 3 句；頻道輸入列旁可一鍵關閉閒聊', group: '遊戲介面' },
-        { id: 'buyerprice', name: '收購 NPC 新定價', desc: '裝備：低於安定值 200 萬、安定值 500 萬、之後每 +1 加 500 萬；+10 以上、8 級以上法術書、卡片改收龍鑽；收購者每小時換一輪', group: '遊戲玩法' },
-        { id: 'marketnocard', name: '黑市不賣卡片', desc: '潘朵拉黑市隨機上架不再出現卡片（卡片改由龍鑽收購 NPC 收）；自己掛的收購單照常', group: '遊戲玩法' },
-        { id: 'relicplus', name: '遺物強化', desc: '到燃柳村找哈瑪大師強化遺物；武器與防具最高 +15，飾品最高 +10，並可進階為昇華支配。', group: '遊戲玩法' },
-        { id: 'relicfx', name: '遺物強化特效', desc: '啟用各件遺物的分階特效、屬性印記與毒血規則；遺物治療每件至少間隔 5 秒。完整效果可在小百科查閱。', group: '遊戲玩法' },
-        { id: 'ttmi-items', name: '亞丁古物與材料工坊', desc: '亞丁古物商人洛依、工匠薩克與時空裂痕補給。', group: '遊戲內容' },
-        { id: 'dreamhell', name: '席琳夢域鏡模式', desc: '席琳神殿多一個祈禱選項：怪物 HP×50、隨時狂暴、會回血、出生隨機免疫；經驗×10、金幣×3，掉落×50、裝備 50% 祝福，並掉落昇華支配材料。另外統一控制改技能、改戰鬥機制的規則（在各模式照原本生效），關掉就全部回到原作', group: '遊戲玩法' },
-        { id: 'dreamstar', name: '暗夢星迴（單機）', desc: '只在席琳夢域鏡：時空裂痕入口多一個暗夢星迴，只出裂縫夢境者投影頭目，有相消、聖結界、反射、四屬性風暴、15 分自爆等時間軸；掉昇華支配材料、昇華支配遺物、夢域塵', group: '遊戲玩法' },
-        { id: 'corrupt', name: '四大龍副本', desc: '威頓村可挑戰四座龍巢；龍王有七階變身，巢穴持續造成屬性傷害，並有反射與治療詛咒。', group: '遊戲玩法' },
-        { id: 'guardring', name: '守護者之戒', desc: '轉生後在海音找伊席蘿蒂：五名騎士各自的劇情與副本，收集材料升級守護者之戒，配戴一枚當主誓約', group: '遊戲內容' },
-        { id: 'cardplus', name: '白金／鑽石卡', desc: '卡片多兩階：白金（瘋狂席琳掉落）與鑽石（席琳夢域鏡掉落），地區加成往上一階；圖鑑全滿在席琳夢域鏡加成 ×3；鑽白金幻化可自選鑽石卡', group: '遊戲玩法' },
-        { id: 'card-ascension', name: '鑽石變身與高階卡合成', desc: '鑽石卡解鎖怪物變身；集滿任一地區的鑽石卡可用重複卡合成神話，再逐階解鎖天上與時空。', group: '遊戲玩法', parent: 'cardplus' },
-        { id: 'card-aura', name: '變身光環', desc: '顯示鑽石、神話、天上與時空變身的光環；關閉後保留全部能力。', group: '遊戲介面', parent: 'card-ascension' },
-        { id: 'rebirth', name: '輪迴轉生', desc: 'Lv100 集齊六種時空材料後可轉生：回到 Lv1、保留屬性，能力上限 200，面板能力 +50，治療藥水基礎回復量變為 3 倍。', group: '遊戲玩法' },
-        { id: 'arts', name: '轉生技藝', desc: '轉生後到燃柳村找奧拉奇里亞，每個職業兩門技藝二選一（免費）；轉生後招傭兵另有同袍戰陣（每 4 人全隊多 1 次普攻，上限 5 次）。需要「輪迴轉生」。', group: '遊戲玩法' },
-        { id: 'uifix', name: '切換地區先到村莊', desc: '用左邊的地區選單切換地區時，優先飛到該地區的村莊（安全區）；沒有村莊的地區照原本規則', group: '遊戲介面' },
-        { id: 'castlewar', name: '七城攻城與統一天下', desc: '七座城都能攻、打下的城一直持有（最多 7 座）；3／5／7 座有每小時收成；持有 2 座以上會有血盟對你宣戰，敵人越殺越強，統一天下後擊殺 1 萬名讓全伺服器投降', group: '遊戲玩法' },
-        { id: 'sets', name: '套裝補齊', desc: '補上反王、賽尼斯、火焰之影、泡水、暴走的變異、屍魂、營養滿分、懷念的骷髏／侏儒／歐西斯與活動飾品套裝；新首領反王肯恩、賽尼斯(首領)、變異實驗體；火焰之影在炎魔鐵匠製作', group: '遊戲玩法' },
-        { id: 'polys', name: '變身補齊', desc: '補上道具變身、日出之國、特殊死騎、90 級卷軸變身，以及只能用變形控制戒指選的其他變身', group: '遊戲玩法' },
-        { id: 'maps', name: '地圖補齊', desc: '補上 37 張地圖（風龍棲息地、龍之谷地監7樓、闇龍的傷痕、死亡廢墟、亡者之墓、高崙研究所、冰之女王的宮殿、暗影神殿1~3樓、蜘蛛森林、修練地監、慾望洞穴與四領域、魔族實驗室、船舶之墓、地底湖等）；遊戲沒有的怪物借用相近怪物的外型與掉落', group: '遊戲玩法' },
-        { id: 'hitstun', name: '受擊硬直加強與平衡', desc: '被直接打中時，主手、副手、自動施放的攻擊技能都會延後（各自每個週期最多一次）；每次最多延後該動作間隔的 40%，被圍毆時動作頻率最低約剩 71%。傭兵同樣有 40% 上限', group: '遊戲玩法' },
-        { id: 'ringany', name: '控制戒指不用裝備', desc: '召喚控制戒指、傳送控制戒指、變形控制戒指放在背包或倉庫就生效', group: '遊戲玩法' },
-        { id: 'resist', name: '抗性新制', desc: '屬性抗性（你、傭兵、怪物都一樣）：0＝受到屬性傷害 +50%、50＝正常、500＝減傷 80%，超出 500 顯示 500(+X)，+300＝99%、+500＝屬性免疫改算物理；無屬性抗性在最後扣物理傷害（每點 -1，另依門檻 1%～36%）；百分比減傷特效上限 75%（含傭兵）', group: '遊戲玩法' },
-        { id: 'stunfix', name: '鈍擊暈眩與完全停擺', desc: '單手鈍器的鈍擊改成暈眩 1 秒（100% 無法行動）；頭目 50% 免疫，沒免疫時再各 50% 機率時間 -50%、-30%。任何怪物連續暈眩 10 秒進入 15 秒完全停擺：不行動、不回血、不放技能，連副本定時技能也停', group: '遊戲玩法' },
-        { id: 'mapsync', name: '地圖選單自我校正', desc: '回城／出發後地區與地圖下拉若與所在地不符，自動校正（不改回城規則）', group: '遊戲介面' },
-        { id: 'perf', name: '卡頓修正', desc: '合併日誌與位置量測，減少重複畫面更新並限制動畫快取；可分別調整下方選項。', group: '系統與其他' },
-        { id: 'perf-log', name: '日誌批次寫入', desc: '戰鬥／系統／世界日誌每一幀合併寫入一次', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-logmerge', name: '傭兵戰鬥紀錄合併', desc: '傭兵與召喚物的出手、治療每 2 秒合併成一行（每人一行，列出次數與總傷害）；關掉就恢復逐筆顯示', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-mem', name: '動畫快取記憶體上限', desc: '不在畫面上的動畫圖片最多保留約 200MB，長時間掛機記憶體不再一直長（舊怪再出現時會重新載入）', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-dom', name: '內容相同就不重寫', desc: '能力分頁、狀態列等數值沒變時不重建畫面', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-tabs', name: '背包分頁按需重建', desc: '撿物時只重建正在看的分頁；其他分頁切過去時才更新（大背包差最多）', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-vfx', name: '特效讀位置合併', desc: '傷害數字／未命中／法術起點的位置量測合併到下一幀、寵物圖層快取戰場大小', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-pot', name: '治癒藥水不重算', desc: '喝治癒藥水只補 HP，不再整套重算能力值（離線補跑最多省約兩成時間）', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-dex', name: '收集冊完成度快取', desc: '重算能力值時不再逐件翻裝備／道具收集冊，記住每類的收集數（收集到新東西才重數）', group: '系統與其他', parent: 'perf' },
-        { id: 'perf-render', name: '畫面重繪減量', desc: '拿掉角色／怪物圖上看不出來的濾鏡、日誌裡的發光動畫改靜態、日誌每 0.2 秒更新一次、濺血同時最多 40 顆；降低 CPU／顯示卡負擔', group: '系統與其他', parent: 'perf' },
-        { id: 'pwa', name: '安裝成 App / 離線快取', desc: '把遊戲裝成手機／電腦上的 App，圖片存在本機不用每次重抓', group: '系統與其他' },
-        { id: 'storage', name: '設定選單', desc: '首頁的 ⚙ 設定選單，可檢查存檔大小', group: '系統與其他' },
-        { id: 'synccompress', name: '存檔即時壓縮', desc: '避免存檔爆掉害角色或倉庫消失；代價是存檔時多花一點時間（建議開著）', group: '系統與其他', def: true },   
-        { id: 'powersave', name: '省電模式', desc: '提供完整效果、流暢顯示與極省電三種設定；也可分別關閉動畫、光暈、特效及聲音。', group: '系統與其他' },
-        { id: 'skin', name: '首頁外掛入口/資訊', desc: '整理首頁的外掛入口，並顯示原作者連結', group: '系統與其他' },
+        { id: 'lzcache', name: '\u8cc7\u6599\u8a18\u61b6\u9ad4\u66ab\u5b58', desc: '\u6230\u9b25\u6bd4\u8f03\u4e0d\u5361\u3001\u96e2\u7dda\u7d50\u7b97\u5feb\u597d\u5e7e\u500d\uff1b\u6703\u591a\u7528\u4e00\u9ede\u8a18\u61b6\u9ad4', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'autoreload', name: '\u5b9a\u6642\u81ea\u52d5\u91cd\u65b0\u6574\u7406', desc: '\u6bcf 4 \u5c0f\u6642\u5728\u5b89\u5168\u6642\u6a5f\u5b58\u6a94\u3001\u91cd\u65b0\u6574\u7406\u4e26\u81ea\u52d5\u56de\u5230\u539f\u89d2\u8272\uff0c\u6e05\u6389\u700f\u89bd\u5668\u7d2f\u7a4d\u7684\u8a18\u61b6\u9ad4\uff08\u9577\u6642\u9593\u639b\u6a5f\u7528\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'droplog', name: '\u88dc\u8dd1\u6642\u7684\u64ca\u6bba\uff0f\u6389\u843d\u8a18\u9304', desc: '\u5361\u9813\u6216\u5207\u5230\u80cc\u666f\u5f8c\u904a\u6232\u6703\u5feb\u901f\u88dc\u8dd1\uff0c\u539f\u7248\u88dc\u8dd1\u4e2d\u4e0d\u5beb\u8a18\u9304\uff08\u80cc\u5305\u6709\u3001\u8a18\u9304\u6c92\u6709\uff09\uff1b\u958b\u4e86\u6703\u88dc\u4e0a\uff0c\u884c\u9996\u6709 \u23e9\uff0c\u9577\u6642\u9593\u88dc\u8dd1\u53e6\u9644\u9010\u7b46\u7d2f\u8a08\u7684\u6389\u843d\u5f59\u6574', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'dropcount', name: '\u672c\u5716\u6389\u843d\u5be6\u969b\u6578\u91cf', desc: '\u7d71\u8a08\u5206\u9801\u7684\u300c\u6389\u843d\u7269\u300d\u6e05\u55ae\uff0c\u6bcf\u500b\u7269\u54c1\u5f8c\u9762\u6a19\u4e0a\u9019\u6b21\u5728\u672c\u5716\u5be6\u969b\u6253\u5230\u5e7e\u500b\uff08×N\uff09\uff0c\u96e2\u958b\u5730\u5716\u81ea\u52d5\u6e05\u9664', group: '\u67e5\u8a62\u8207\u8cc7\u8a0a' },
+        { id: 'worldchat', name: '\u4e16\u754c\u983b\u9053\u64f4\u5145', desc: '\u4e16\u754c\u983b\u9053 8 \u5340\u584a\u300158 \u7a2e\u8a71\u984c\u7d04 3.9 \u842c\u53e5\uff08\u7db2\u5496\u3001\u653b\u57ce\u55c6\u8072\u3001\u885d\u88dd\u4ea4\u6613\u3001\u51b7\u7b11\u8a71\u3001\u8ff7\u56e0\u3001\u8001\u73a9\u5bb6\u8b1b\u53e4\u3001PK \u7d04\u6230\u3001\u812b\u53e3\u79c0\u5730\u7344\u7b11\u8a71\uff0c\u5404\u5340\u518d\u7d30\u5206\u5bbf\u820d\u3001\u4e0a\u73ed\u6478\u9b5a\u3001\u9593\u8adc\u3001\u62cd\u8ce3\u3001\u76f4\u64ad\u3001\u661f\u5ea7\u3001\u5e2b\u5f92\u3001\u7d05\u4eba\u61fa\u6094\u3001\u793e\u755c\u7b49\uff09\uff0c\u6bcf 4 \u5c0f\u6642\u63db\u4e00\u5340\u3001\u4e00\u5340\u5167\u4e0d\u91cd\u8907\uff1b\u6bcf\u5206\u9418\u7d04 18 \u53e5\uff0c\u6536\u8cfc\u8005\u6bcf\u5206\u9418 3 \u53e5\uff1b\u983b\u9053\u8f38\u5165\u5217\u65c1\u53ef\u4e00\u9375\u95dc\u9589\u9592\u804a', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'buyerprice', name: '\u6536\u8cfc NPC \u65b0\u5b9a\u50f9', desc: '\u88dd\u5099\uff1a\u4f4e\u65bc\u5b89\u5b9a\u503c 200 \u842c\u3001\u5b89\u5b9a\u503c 500 \u842c\u3001\u4e4b\u5f8c\u6bcf +1 \u52a0 500 \u842c\uff1b+10 \u4ee5\u4e0a\u30018 \u7d1a\u4ee5\u4e0a\u6cd5\u8853\u66f8\u3001\u5361\u7247\u6539\u6536\u9f8d\u947d\uff1b\u6536\u8cfc\u8005\u6bcf\u5c0f\u6642\u63db\u4e00\u8f2a', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'marketnocard', name: '\u9ed1\u5e02\u4e0d\u8ce3\u5361\u7247', desc: '\u6f58\u6735\u62c9\u9ed1\u5e02\u96a8\u6a5f\u4e0a\u67b6\u4e0d\u518d\u51fa\u73fe\u5361\u7247\uff08\u5361\u7247\u6539\u7531\u9f8d\u947d\u6536\u8cfc NPC \u6536\uff09\uff1b\u81ea\u5df1\u639b\u7684\u6536\u8cfc\u55ae\u7167\u5e38', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'relicplus', name: '\u907a\u7269\u5f37\u5316', desc: '\u5230\u71c3\u67f3\u6751\u627e\u54c8\u746a\u5927\u5e2b\u5f37\u5316\u907a\u7269\uff1b\u6b66\u5668\u8207\u9632\u5177\u6700\u9ad8 +15\uff0c\u98fe\u54c1\u6700\u9ad8 +10\uff0c\u4e26\u53ef\u9032\u968e\u70ba\u6607\u83ef\u652f\u914d\u3002', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'relicfx', name: '\u907a\u7269\u5f37\u5316\u7279\u6548', desc: '\u555f\u7528\u5404\u4ef6\u907a\u7269\u7684\u5206\u968e\u7279\u6548\u3001\u5c6c\u6027\u5370\u8a18\u8207\u6bd2\u8840\u898f\u5247\uff1b\u907a\u7269\u6cbb\u7642\u6bcf\u4ef6\u81f3\u5c11\u9593\u9694 5 \u79d2\u3002\u5b8c\u6574\u6548\u679c\u53ef\u5728\u5c0f\u767e\u79d1\u67e5\u95b1\u3002', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'ttmi-items', name: '\u4e9e\u4e01\u53e4\u7269\u8207\u6750\u6599\u5de5\u574a', desc: '\u4e9e\u4e01\u53e4\u7269\u5546\u4eba\u6d1b\u4f9d\u3001\u5de5\u5320\u85a9\u514b\u8207\u6642\u7a7a\u88c2\u75d5\u88dc\u7d66\u3002', group: '\u904a\u6232\u5167\u5bb9' },
+        { id: 'dreamhell', name: '\u5e2d\u7433\u5922\u57df\u93e1\u6a21\u5f0f', desc: '\u5e2d\u7433\u795e\u6bbf\u591a\u4e00\u500b\u7948\u79b1\u9078\u9805\uff1a\u602a\u7269 HP×50\u3001\u96a8\u6642\u72c2\u66b4\u3001\u6703\u56de\u8840\u3001\u51fa\u751f\u96a8\u6a5f\u514d\u75ab\uff1b\u7d93\u9a57×10\u3001\u91d1\u5e63×3\uff0c\u6389\u843d×50\u3001\u88dd\u5099 50% \u795d\u798f\uff0c\u4e26\u6389\u843d\u6607\u83ef\u652f\u914d\u6750\u6599\u3002\u53e6\u5916\u7d71\u4e00\u63a7\u5236\u6539\u6280\u80fd\u3001\u6539\u6230\u9b25\u6a5f\u5236\u7684\u898f\u5247\uff08\u5728\u5404\u6a21\u5f0f\u7167\u539f\u672c\u751f\u6548\uff09\uff0c\u95dc\u6389\u5c31\u5168\u90e8\u56de\u5230\u539f\u4f5c', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'dreamstar', name: '\u6697\u5922\u661f\u8ff4\uff08\u55ae\u6a5f\uff09', desc: '\u53ea\u5728\u5e2d\u7433\u5922\u57df\u93e1\uff1a\u6642\u7a7a\u88c2\u75d5\u5165\u53e3\u591a\u4e00\u500b\u6697\u5922\u661f\u8ff4\uff0c\u53ea\u51fa\u88c2\u7e2b\u5922\u5883\u8005\u6295\u5f71\u982d\u76ee\uff0c\u6709\u76f8\u6d88\u3001\u8056\u7d50\u754c\u3001\u53cd\u5c04\u3001\u56db\u5c6c\u6027\u98a8\u66b4\u300115 \u5206\u81ea\u7206\u7b49\u6642\u9593\u8ef8\uff1b\u6389\u6607\u83ef\u652f\u914d\u6750\u6599\u3001\u6607\u83ef\u652f\u914d\u907a\u7269\u3001\u5922\u57df\u5875', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'corrupt', name: '\u56db\u5927\u9f8d\u526f\u672c', desc: '\u5a01\u9813\u6751\u53ef\u6311\u6230\u56db\u5ea7\u9f8d\u5de2\uff1b\u9f8d\u738b\u6709\u4e03\u968e\u8b8a\u8eab\uff0c\u5de2\u7a74\u6301\u7e8c\u9020\u6210\u5c6c\u6027\u50b7\u5bb3\uff0c\u4e26\u6709\u53cd\u5c04\u8207\u6cbb\u7642\u8a5b\u5492\u3002', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'guardring', name: '\u5b88\u8b77\u8005\u4e4b\u6212', desc: '\u8f49\u751f\u5f8c\u5728\u6d77\u97f3\u627e\u4f0a\u5e2d\u863f\u8482\uff1a\u4e94\u540d\u9a0e\u58eb\u5404\u81ea\u7684\u5287\u60c5\u8207\u526f\u672c\uff0c\u6536\u96c6\u6750\u6599\u5347\u7d1a\u5b88\u8b77\u8005\u4e4b\u6212\uff0c\u914d\u6234\u4e00\u679a\u7576\u4e3b\u8a93\u7d04', group: '\u904a\u6232\u5167\u5bb9' },
+        { id: 'cardplus', name: '\u767d\u91d1\uff0f\u947d\u77f3\u5361', desc: '\u5361\u7247\u591a\u5169\u968e\uff1a\u767d\u91d1\uff08\u760b\u72c2\u5e2d\u7433\u6389\u843d\uff09\u8207\u947d\u77f3\uff08\u5e2d\u7433\u5922\u57df\u93e1\u6389\u843d\uff09\uff0c\u5730\u5340\u52a0\u6210\u5f80\u4e0a\u4e00\u968e\uff1b\u5716\u9451\u5168\u6eff\u5728\u5e2d\u7433\u5922\u57df\u93e1\u52a0\u6210 ×3\uff1b\u947d\u767d\u91d1\u5e7b\u5316\u53ef\u81ea\u9078\u947d\u77f3\u5361', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'card-ascension', name: '\u947d\u77f3\u8b8a\u8eab\u8207\u9ad8\u968e\u5361\u5408\u6210', desc: '\u947d\u77f3\u5361\u89e3\u9396\u602a\u7269\u8b8a\u8eab\uff1b\u96c6\u6eff\u4efb\u4e00\u5730\u5340\u7684\u947d\u77f3\u5361\u53ef\u7528\u91cd\u8907\u5361\u5408\u6210\u795e\u8a71\uff0c\u518d\u9010\u968e\u89e3\u9396\u5929\u4e0a\u8207\u6642\u7a7a\u3002', group: '\u904a\u6232\u73a9\u6cd5', parent: 'cardplus' },
+        { id: 'card-aura', name: '\u8b8a\u8eab\u5149\u74b0', desc: '\u986f\u793a\u947d\u77f3\u3001\u795e\u8a71\u3001\u5929\u4e0a\u8207\u6642\u7a7a\u8b8a\u8eab\u7684\u5149\u74b0\uff1b\u95dc\u9589\u5f8c\u4fdd\u7559\u5168\u90e8\u80fd\u529b\u3002', group: '\u904a\u6232\u4ecb\u9762', parent: 'card-ascension' },
+        { id: 'rebirth', name: '\u8f2a\u8ff4\u8f49\u751f', desc: 'Lv100 \u96c6\u9f4a\u516d\u7a2e\u6642\u7a7a\u6750\u6599\u5f8c\u53ef\u8f49\u751f\uff1a\u56de\u5230 Lv1\u3001\u4fdd\u7559\u5c6c\u6027\uff0c\u80fd\u529b\u4e0a\u9650 200\uff0c\u9762\u677f\u80fd\u529b +50\uff0c\u6cbb\u7642\u85e5\u6c34\u57fa\u790e\u56de\u5fa9\u91cf\u8b8a\u70ba 3 \u500d\u3002', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'arts', name: '\u8f49\u751f\u6280\u85dd', desc: '\u8f49\u751f\u5f8c\u5230\u71c3\u67f3\u6751\u627e\u5967\u62c9\u5947\u91cc\u4e9e\uff0c\u6bcf\u500b\u8077\u696d\u5169\u9580\u6280\u85dd\u4e8c\u9078\u4e00\uff08\u514d\u8cbb\uff09\uff1b\u8f49\u751f\u5f8c\u62db\u50ad\u5175\u53e6\u6709\u540c\u888d\u6230\u9663\uff08\u6bcf 4 \u4eba\u5168\u968a\u591a 1 \u6b21\u666e\u653b\uff0c\u4e0a\u9650 5 \u6b21\uff09\u3002\u9700\u8981\u300c\u8f2a\u8ff4\u8f49\u751f\u300d\u3002', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'uifix', name: '\u5207\u63db\u5730\u5340\u5148\u5230\u6751\u838a', desc: '\u7528\u5de6\u908a\u7684\u5730\u5340\u9078\u55ae\u5207\u63db\u5730\u5340\u6642\uff0c\u512a\u5148\u98db\u5230\u8a72\u5730\u5340\u7684\u6751\u838a\uff08\u5b89\u5168\u5340\uff09\uff1b\u6c92\u6709\u6751\u838a\u7684\u5730\u5340\u7167\u539f\u672c\u898f\u5247', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'castlewar', name: '\u4e03\u57ce\u653b\u57ce\u8207\u7d71\u4e00\u5929\u4e0b', desc: '\u4e03\u5ea7\u57ce\u90fd\u80fd\u653b\u3001\u6253\u4e0b\u7684\u57ce\u4e00\u76f4\u6301\u6709\uff08\u6700\u591a 7 \u5ea7\uff09\uff1b3\uff0f5\uff0f7 \u5ea7\u6709\u6bcf\u5c0f\u6642\u6536\u6210\uff1b\u6301\u6709 2 \u5ea7\u4ee5\u4e0a\u6703\u6709\u8840\u76df\u5c0d\u4f60\u5ba3\u6230\uff0c\u6575\u4eba\u8d8a\u6bba\u8d8a\u5f37\uff0c\u7d71\u4e00\u5929\u4e0b\u5f8c\u64ca\u6bba 1 \u842c\u540d\u8b93\u5168\u4f3a\u670d\u5668\u6295\u964d', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'sets', name: '\u5957\u88dd\u88dc\u9f4a', desc: '\u88dc\u4e0a\u53cd\u738b\u3001\u8cfd\u5c3c\u65af\u3001\u706b\u7130\u4e4b\u5f71\u3001\u6ce1\u6c34\u3001\u66b4\u8d70\u7684\u8b8a\u7570\u3001\u5c4d\u9b42\u3001\u71df\u990a\u6eff\u5206\u3001\u61f7\u5ff5\u7684\u9ab7\u9acf\uff0f\u4f8f\u5112\uff0f\u6b50\u897f\u65af\u8207\u6d3b\u52d5\u98fe\u54c1\u5957\u88dd\uff1b\u65b0\u9996\u9818\u53cd\u738b\u80af\u6069\u3001\u8cfd\u5c3c\u65af(\u9996\u9818)\u3001\u8b8a\u7570\u5be6\u9a57\u9ad4\uff1b\u706b\u7130\u4e4b\u5f71\u5728\u708e\u9b54\u9435\u5320\u88fd\u4f5c', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'polys', name: '\u8b8a\u8eab\u88dc\u9f4a', desc: '\u88dc\u4e0a\u9053\u5177\u8b8a\u8eab\u3001\u65e5\u51fa\u4e4b\u570b\u3001\u7279\u6b8a\u6b7b\u9a0e\u300190 \u7d1a\u5377\u8ef8\u8b8a\u8eab\uff0c\u4ee5\u53ca\u53ea\u80fd\u7528\u8b8a\u5f62\u63a7\u5236\u6212\u6307\u9078\u7684\u5176\u4ed6\u8b8a\u8eab', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'maps', name: '\u5730\u5716\u88dc\u9f4a', desc: '\u88dc\u4e0a 37 \u5f35\u5730\u5716\uff08\u98a8\u9f8d\u68f2\u606f\u5730\u3001\u9f8d\u4e4b\u8c37\u5730\u76e37\u6a13\u3001\u95c7\u9f8d\u7684\u50b7\u75d5\u3001\u6b7b\u4ea1\u5ee2\u589f\u3001\u4ea1\u8005\u4e4b\u5893\u3001\u9ad8\u5d19\u7814\u7a76\u6240\u3001\u51b0\u4e4b\u5973\u738b\u7684\u5bae\u6bbf\u3001\u6697\u5f71\u795e\u6bbf1~3\u6a13\u3001\u8718\u86db\u68ee\u6797\u3001\u4fee\u7df4\u5730\u76e3\u3001\u617e\u671b\u6d1e\u7a74\u8207\u56db\u9818\u57df\u3001\u9b54\u65cf\u5be6\u9a57\u5ba4\u3001\u8239\u8236\u4e4b\u5893\u3001\u5730\u5e95\u6e56\u7b49\uff09\uff1b\u904a\u6232\u6c92\u6709\u7684\u602a\u7269\u501f\u7528\u76f8\u8fd1\u602a\u7269\u7684\u5916\u578b\u8207\u6389\u843d', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'hitstun', name: '\u53d7\u64ca\u786c\u76f4\u52a0\u5f37\u8207\u5e73\u8861', desc: '\u88ab\u76f4\u63a5\u6253\u4e2d\u6642\uff0c\u4e3b\u624b\u3001\u526f\u624b\u3001\u81ea\u52d5\u65bd\u653e\u7684\u653b\u64ca\u6280\u80fd\u90fd\u6703\u5ef6\u5f8c\uff08\u5404\u81ea\u6bcf\u500b\u9031\u671f\u6700\u591a\u4e00\u6b21\uff09\uff1b\u6bcf\u6b21\u6700\u591a\u5ef6\u5f8c\u8a72\u52d5\u4f5c\u9593\u9694\u7684 40%\uff0c\u88ab\u570d\u6bc6\u6642\u52d5\u4f5c\u983b\u7387\u6700\u4f4e\u7d04\u5269 71%\u3002\u50ad\u5175\u540c\u6a23\u6709 40% \u4e0a\u9650', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'ringany', name: '\u63a7\u5236\u6212\u6307\u4e0d\u7528\u88dd\u5099', desc: '\u53ec\u559a\u63a7\u5236\u6212\u6307\u3001\u50b3\u9001\u63a7\u5236\u6212\u6307\u3001\u8b8a\u5f62\u63a7\u5236\u6212\u6307\u653e\u5728\u80cc\u5305\u6216\u5009\u5eab\u5c31\u751f\u6548', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'resist', name: '\u6297\u6027\u65b0\u5236', desc: '\u5c6c\u6027\u6297\u6027\uff08\u4f60\u3001\u50ad\u5175\u3001\u602a\u7269\u90fd\u4e00\u6a23\uff09\uff1a0\uff1d\u53d7\u5230\u5c6c\u6027\u50b7\u5bb3 +50%\u300150\uff1d\u6b63\u5e38\u3001500\uff1d\u6e1b\u50b7 80%\uff0c\u8d85\u51fa 500 \u986f\u793a 500(+X)\uff0c+300\uff1d99%\u3001+500\uff1d\u5c6c\u6027\u514d\u75ab\u6539\u7b97\u7269\u7406\uff1b\u7121\u5c6c\u6027\u6297\u6027\u5728\u6700\u5f8c\u6263\u7269\u7406\u50b7\u5bb3\uff08\u6bcf\u9ede -1\uff0c\u53e6\u4f9d\u9580\u6abb 1%\uff5e36%\uff09\uff1b\u767e\u5206\u6bd4\u6e1b\u50b7\u7279\u6548\u4e0a\u9650 75%\uff08\u542b\u50ad\u5175\uff09', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'stunfix', name: '\u920d\u64ca\u6688\u7729\u8207\u5b8c\u5168\u505c\u64fa', desc: '\u55ae\u624b\u920d\u5668\u7684\u920d\u64ca\u6539\u6210\u6688\u7729 1 \u79d2\uff08100% \u7121\u6cd5\u884c\u52d5\uff09\uff1b\u982d\u76ee 50% \u514d\u75ab\uff0c\u6c92\u514d\u75ab\u6642\u518d\u5404 50% \u6a5f\u7387\u6642\u9593 -50%\u3001-30%\u3002\u4efb\u4f55\u602a\u7269\u9023\u7e8c\u6688\u7729 10 \u79d2\u9032\u5165 15 \u79d2\u5b8c\u5168\u505c\u64fa\uff1a\u4e0d\u884c\u52d5\u3001\u4e0d\u56de\u8840\u3001\u4e0d\u653e\u6280\u80fd\uff0c\u9023\u526f\u672c\u5b9a\u6642\u6280\u80fd\u4e5f\u505c', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'mapsync', name: '\u5730\u5716\u9078\u55ae\u81ea\u6211\u6821\u6b63', desc: '\u56de\u57ce\uff0f\u51fa\u767c\u5f8c\u5730\u5340\u8207\u5730\u5716\u4e0b\u62c9\u82e5\u8207\u6240\u5728\u5730\u4e0d\u7b26\uff0c\u81ea\u52d5\u6821\u6b63\uff08\u4e0d\u6539\u56de\u57ce\u898f\u5247\uff09', group: '\u904a\u6232\u4ecb\u9762' },
+        { id: 'perf', name: '\u5361\u9813\u4fee\u6b63', desc: '\u5408\u4f75\u65e5\u8a8c\u8207\u4f4d\u7f6e\u91cf\u6e2c\uff0c\u6e1b\u5c11\u91cd\u8907\u756b\u9762\u66f4\u65b0\u4e26\u9650\u5236\u52d5\u756b\u5feb\u53d6\uff1b\u53ef\u5206\u5225\u8abf\u6574\u4e0b\u65b9\u9078\u9805\u3002', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'perf-log', name: '\u65e5\u8a8c\u6279\u6b21\u5beb\u5165', desc: '\u6230\u9b25\uff0f\u7cfb\u7d71\uff0f\u4e16\u754c\u65e5\u8a8c\u6bcf\u4e00\u5e40\u5408\u4f75\u5beb\u5165\u4e00\u6b21', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-logmerge', name: '\u50ad\u5175\u6230\u9b25\u7d00\u9304\u5408\u4f75', desc: '\u50ad\u5175\u8207\u53ec\u559a\u7269\u7684\u51fa\u624b\u3001\u6cbb\u7642\u6bcf 2 \u79d2\u5408\u4f75\u6210\u4e00\u884c\uff08\u6bcf\u4eba\u4e00\u884c\uff0c\u5217\u51fa\u6b21\u6578\u8207\u7e3d\u50b7\u5bb3\uff09\uff1b\u95dc\u6389\u5c31\u6062\u5fa9\u9010\u7b46\u986f\u793a', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-mem', name: '\u52d5\u756b\u5feb\u53d6\u8a18\u61b6\u9ad4\u4e0a\u9650', desc: '\u4e0d\u5728\u756b\u9762\u4e0a\u7684\u52d5\u756b\u5716\u7247\u6700\u591a\u4fdd\u7559\u7d04 200MB\uff0c\u9577\u6642\u9593\u639b\u6a5f\u8a18\u61b6\u9ad4\u4e0d\u518d\u4e00\u76f4\u9577\uff08\u820a\u602a\u518d\u51fa\u73fe\u6642\u6703\u91cd\u65b0\u8f09\u5165\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-dom', name: '\u5167\u5bb9\u76f8\u540c\u5c31\u4e0d\u91cd\u5beb', desc: '\u80fd\u529b\u5206\u9801\u3001\u72c0\u614b\u5217\u7b49\u6578\u503c\u6c92\u8b8a\u6642\u4e0d\u91cd\u5efa\u756b\u9762', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-tabs', name: '\u80cc\u5305\u5206\u9801\u6309\u9700\u91cd\u5efa', desc: '\u64bf\u7269\u6642\u53ea\u91cd\u5efa\u6b63\u5728\u770b\u7684\u5206\u9801\uff1b\u5176\u4ed6\u5206\u9801\u5207\u904e\u53bb\u6642\u624d\u66f4\u65b0\uff08\u5927\u80cc\u5305\u5dee\u6700\u591a\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-vfx', name: '\u7279\u6548\u8b80\u4f4d\u7f6e\u5408\u4f75', desc: '\u50b7\u5bb3\u6578\u5b57\uff0f\u672a\u547d\u4e2d\uff0f\u6cd5\u8853\u8d77\u9ede\u7684\u4f4d\u7f6e\u91cf\u6e2c\u5408\u4f75\u5230\u4e0b\u4e00\u5e40\u3001\u5bf5\u7269\u5716\u5c64\u5feb\u53d6\u6230\u5834\u5927\u5c0f', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-pot', name: '\u6cbb\u7652\u85e5\u6c34\u4e0d\u91cd\u7b97', desc: '\u559d\u6cbb\u7652\u85e5\u6c34\u53ea\u88dc HP\uff0c\u4e0d\u518d\u6574\u5957\u91cd\u7b97\u80fd\u529b\u503c\uff08\u96e2\u7dda\u88dc\u8dd1\u6700\u591a\u7701\u7d04\u5169\u6210\u6642\u9593\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-dex', name: '\u6536\u96c6\u518a\u5b8c\u6210\u5ea6\u5feb\u53d6', desc: '\u91cd\u7b97\u80fd\u529b\u503c\u6642\u4e0d\u518d\u9010\u4ef6\u7ffb\u88dd\u5099\uff0f\u9053\u5177\u6536\u96c6\u518a\uff0c\u8a18\u4f4f\u6bcf\u985e\u7684\u6536\u96c6\u6578\uff08\u6536\u96c6\u5230\u65b0\u6771\u897f\u624d\u91cd\u6578\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'perf-render', name: '\u756b\u9762\u91cd\u7e6a\u6e1b\u91cf', desc: '\u62ff\u6389\u89d2\u8272\uff0f\u602a\u7269\u5716\u4e0a\u770b\u4e0d\u51fa\u4f86\u7684\u6ffe\u93e1\u3001\u65e5\u8a8c\u88e1\u7684\u767c\u5149\u52d5\u756b\u6539\u975c\u614b\u3001\u65e5\u8a8c\u6bcf 0.2 \u79d2\u66f4\u65b0\u4e00\u6b21\u3001\u6ffa\u8840\u540c\u6642\u6700\u591a 40 \u9846\uff1b\u964d\u4f4e CPU\uff0f\u986f\u793a\u5361\u8ca0\u64d4', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', parent: 'perf' },
+        { id: 'pwa', name: '\u5b89\u88dd\u6210 App / \u96e2\u7dda\u5feb\u53d6', desc: '\u628a\u904a\u6232\u88dd\u6210\u624b\u6a5f\uff0f\u96fb\u8166\u4e0a\u7684 App\uff0c\u5716\u7247\u5b58\u5728\u672c\u6a5f\u4e0d\u7528\u6bcf\u6b21\u91cd\u6293', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'storage', name: '\u8a2d\u5b9a\u9078\u55ae', desc: '\u9996\u9801\u7684 \u2699 \u8a2d\u5b9a\u9078\u55ae\uff0c\u53ef\u6aa2\u67e5\u5b58\u6a94\u5927\u5c0f', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'synccompress', name: '\u5b58\u6a94\u5373\u6642\u58d3\u7e2e', desc: '\u907f\u514d\u5b58\u6a94\u7206\u6389\u5bb3\u89d2\u8272\u6216\u5009\u5eab\u6d88\u5931\uff1b\u4ee3\u50f9\u662f\u5b58\u6a94\u6642\u591a\u82b1\u4e00\u9ede\u6642\u9593\uff08\u5efa\u8b70\u958b\u8457\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', def: true },   
+        { id: 'powersave', name: '\u7701\u96fb\u6a21\u5f0f', desc: '\u63d0\u4f9b\u5b8c\u6574\u6548\u679c\u3001\u6d41\u66a2\u986f\u793a\u8207\u6975\u7701\u96fb\u4e09\u7a2e\u8a2d\u5b9a\uff1b\u4e5f\u53ef\u5206\u5225\u95dc\u9589\u52d5\u756b\u3001\u5149\u6688\u3001\u7279\u6548\u53ca\u8072\u97f3\u3002', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'skin', name: '\u9996\u9801\u5916\u639b\u5165\u53e3/\u8cc7\u8a0a', desc: '\u6574\u7406\u9996\u9801\u7684\u5916\u639b\u5165\u53e3\uff0c\u4e26\u986f\u793a\u539f\u4f5c\u8005\u9023\u7d50', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
         
         
-        { id: 'nobanner', name: '隱藏非官方版本橫幅', desc: '藏掉頂端那條「非官方轉載版本」橫幅，把畫面空間讓回來（開啟時會先確認）', group: '系統與其他' },
-        { id: 'offline', name: '離線快速結算', desc: '關掉遊戲回來自動結算掛機收益', group: '遊戲玩法' },
-        { id: 'traditional', name: '傳統模式(偽)', desc: '打到或做出來的裝備自帶隨機強化值（在選角卡右上角逐角色開關）', group: '遊戲玩法' },
-        { id: 'dograce', name: '賽狗場', desc: '賭哪隻狗第一，押金幣或龍鑽、中了自動入袋（自動化分頁開啟）', group: '遊戲玩法' },
-        { id: 'guardmats', name: '四龍眼淚改在四龍副本掉', desc: '地／火／水／風龍之渴望的眼淚只在席琳夢域鏡的四龍副本，由小怪掉落', group: '遊戲內容', seal: true },
-        { id: 'exprebirth', name: '轉生後經驗藥水無效', desc: '轉生後，增加狩獵經驗的藥水、料理不再生效（魔法娃娃、符文、聖紋、組隊加成照樣有效）', group: '遊戲玩法', seal: true },
-        { id: 'pettank', name: '寵物頑強抵抗', desc: '出戰寵物替隊伍其他人承受怪物傷害的 10%（AC −800、魔防 800 以上：20%，承受的那份先減 200）；寵物 HP 低於 30% 就停止', group: '遊戲玩法', seal: true },
-        { id: 'bosslines', name: '頭目台詞', desc: '頭目登場、血量剩一半、剩四分之一、倒下時，在戰鬥日誌說一句話', group: '遊戲介面', seal: true },
-        { id: 'gamehall', name: '遊戲廳（百家樂、沙海法老的寶庫）', desc: '設定分頁「🔌 外掛」列的「🎰 遊戲廳」：德州撲克、百家樂、沙海法老的寶庫（埃及拉霸）、賽狗場集中在一起；用金幣、龍之鑽石或血龍鑽下注', group: '遊戲內容', def: true, seal: true },
-        { id: 'anyclass', name: '裝備不限職業/性別', desc: '所有裝備都不看職業與性別，任何角色都能裝；關掉後穿不上的會自動卸回背包', group: '遊戲玩法', def: false }
+        { id: 'nobanner', name: '\u96b1\u85cf\u975e\u5b98\u65b9\u7248\u672c\u6a6b\u5e45', desc: '\u85cf\u6389\u9802\u7aef\u90a3\u689d\u300c\u975e\u5b98\u65b9\u8f49\u8f09\u7248\u672c\u300d\u6a6b\u5e45\uff0c\u628a\u756b\u9762\u7a7a\u9593\u8b93\u56de\u4f86\uff08\u958b\u555f\u6642\u6703\u5148\u78ba\u8a8d\uff09', group: '\u7cfb\u7d71\u8207\u5176\u4ed6' },
+        { id: 'offline', name: '\u96e2\u7dda\u5feb\u901f\u7d50\u7b97', desc: '\u95dc\u6389\u904a\u6232\u56de\u4f86\u81ea\u52d5\u7d50\u7b97\u639b\u6a5f\u6536\u76ca', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'traditional', name: '\u50b3\u7d71\u6a21\u5f0f(\u507d)', desc: '\u6253\u5230\u6216\u505a\u51fa\u4f86\u7684\u88dd\u5099\u81ea\u5e36\u96a8\u6a5f\u5f37\u5316\u503c\uff08\u5728\u9078\u89d2\u5361\u53f3\u4e0a\u89d2\u9010\u89d2\u8272\u958b\u95dc\uff09', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'dograce', name: '\u8cfd\u72d7\u5834', desc: '\u8ced\u54ea\u96bb\u72d7\u7b2c\u4e00\uff0c\u62bc\u91d1\u5e63\u6216\u9f8d\u947d\u3001\u4e2d\u4e86\u81ea\u52d5\u5165\u888b\uff08\u81ea\u52d5\u5316\u5206\u9801\u958b\u555f\uff09', group: '\u904a\u6232\u73a9\u6cd5' },
+        { id: 'guardmats', name: '\u56db\u9f8d\u773c\u6dda\u6539\u5728\u56db\u9f8d\u526f\u672c\u6389', desc: '\u5730\uff0f\u706b\uff0f\u6c34\uff0f\u98a8\u9f8d\u4e4b\u6e34\u671b\u7684\u773c\u6dda\u53ea\u5728\u5e2d\u7433\u5922\u57df\u93e1\u7684\u56db\u9f8d\u526f\u672c\uff0c\u7531\u5c0f\u602a\u6389\u843d', group: '\u904a\u6232\u5167\u5bb9', seal: true },
+        { id: 'exprebirth', name: '\u8f49\u751f\u5f8c\u7d93\u9a57\u85e5\u6c34\u7121\u6548', desc: '\u8f49\u751f\u5f8c\uff0c\u589e\u52a0\u72e9\u7375\u7d93\u9a57\u7684\u85e5\u6c34\u3001\u6599\u7406\u4e0d\u518d\u751f\u6548\uff08\u9b54\u6cd5\u5a03\u5a03\u3001\u7b26\u6587\u3001\u8056\u7d0b\u3001\u7d44\u968a\u52a0\u6210\u7167\u6a23\u6709\u6548\uff09', group: '\u904a\u6232\u73a9\u6cd5', seal: true },
+        { id: 'pettank', name: '\u5bf5\u7269\u9811\u5f37\u62b5\u6297', desc: '\u51fa\u6230\u5bf5\u7269\u66ff\u968a\u4f0d\u5176\u4ed6\u4eba\u627f\u53d7\u602a\u7269\u50b7\u5bb3\u7684 10%\uff08AC \u2212800\u3001\u9b54\u9632 800 \u4ee5\u4e0a\uff1a20%\uff0c\u627f\u53d7\u7684\u90a3\u4efd\u5148\u6e1b 200\uff09\uff1b\u5bf5\u7269 HP \u4f4e\u65bc 30% \u5c31\u505c\u6b62', group: '\u904a\u6232\u73a9\u6cd5', seal: true },
+        { id: 'bosslines', name: '\u982d\u76ee\u53f0\u8a5e', desc: '\u982d\u76ee\u767b\u5834\u3001\u8840\u91cf\u5269\u4e00\u534a\u3001\u5269\u56db\u5206\u4e4b\u4e00\u3001\u5012\u4e0b\u6642\uff0c\u5728\u6230\u9b25\u65e5\u8a8c\u8aaa\u4e00\u53e5\u8a71', group: '\u904a\u6232\u4ecb\u9762', seal: true },
+        { id: 'gamehall', name: '\u904a\u6232\u5ef3\uff08\u767e\u5bb6\u6a02\u3001\u6c99\u6d77\u6cd5\u8001\u7684\u5bf6\u5eab\uff09', desc: '\u8a2d\u5b9a\u5206\u9801\u300c\ud83d\udd0c \u5916\u639b\u300d\u5217\u7684\u300c\ud83c\udfb0 \u904a\u6232\u5ef3\u300d\uff1a\u5fb7\u5dde\u64b2\u514b\u3001\u767e\u5bb6\u6a02\u3001\u6c99\u6d77\u6cd5\u8001\u7684\u5bf6\u5eab\uff08\u57c3\u53ca\u62c9\u9738\uff09\u3001\u8cfd\u72d7\u5834\u96c6\u4e2d\u5728\u4e00\u8d77\uff1b\u7528\u91d1\u5e63\u3001\u9f8d\u4e4b\u947d\u77f3\u6216\u8840\u9f8d\u947d\u4e0b\u6ce8', group: '\u904a\u6232\u5167\u5bb9', def: true, seal: true },
+        { id: 'anyclass', name: '\u88dd\u5099\u4e0d\u9650\u8077\u696d/\u6027\u5225', desc: '\u6240\u6709\u88dd\u5099\u90fd\u4e0d\u770b\u8077\u696d\u8207\u6027\u5225\uff0c\u4efb\u4f55\u89d2\u8272\u90fd\u80fd\u88dd\uff1b\u95dc\u6389\u5f8c\u7a7f\u4e0d\u4e0a\u7684\u6703\u81ea\u52d5\u5378\u56de\u80cc\u5305', group: '\u904a\u6232\u73a9\u6cd5', def: false }
     ].forEach(api.register);
 
     
@@ -376,30 +376,30 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
         });
 
         var html = '<div style="padding:16px 18px;border-bottom:1px solid #293c35;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;">'
-            + '<div><div style="font-size:17px;font-weight:700;">🎚️ 介面設定</div>'
-            + '<div style="font-size:12px;color:#b2bdad;margin-top:3px;">版型與基本操作已整合，這裡只調整介面與效能偏好。改完按「重新整理」套用。</div></div>'
-            + '<button id="afk-tg-close" style="flex:none;background:#293c35;border:1px solid #71826b;color:#e2ddc9;border-radius:2px;padding:6px 12px;cursor:pointer;">關閉</button></div>'
+            + '<div><div style="font-size:17px;font-weight:700;">\ud83c\udf9a\ufe0f \u4ecb\u9762\u8a2d\u5b9a</div>'
+            + '<div style="font-size:12px;color:#b2bdad;margin-top:3px;">\u7248\u578b\u8207\u57fa\u672c\u64cd\u4f5c\u5df2\u6574\u5408\uff0c\u9019\u88e1\u53ea\u8abf\u6574\u4ecb\u9762\u8207\u6548\u80fd\u504f\u597d\u3002\u6539\u5b8c\u6309\u300c\u91cd\u65b0\u6574\u7406\u300d\u5957\u7528\u3002</div></div>'
+            + '<button id="afk-tg-close" style="flex:none;background:#293c35;border:1px solid #71826b;color:#e2ddc9;border-radius:2px;padding:6px 12px;cursor:pointer;">\u95dc\u9589</button></div>'
             
             
             + '<div style="padding:9px 14px 0;flex:0 0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">'
-            + '<input id="afk-tg-search" type="search" placeholder="搜尋介面設定"'
+            + '<input id="afk-tg-search" type="search" placeholder="\u641c\u5c0b\u4ecb\u9762\u8a2d\u5b9a"'
             + ' style="flex:1 1 150px;min-width:0;background:#10201f;border:1px solid #71826b;color:#e2ddc9;border-radius:2px;padding:6px 10px;font-size:16px;font-family:inherit;">'
             + '<button id="afk-tg-onlychanged"'
             + ' style="flex:none;background:#293c35;border:1px solid #71826b;color:#cbd5e1;border-radius:2px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit;">'
-            + '只看我改過的（' + changedCount() + '）</button></div>'
+            + '\u53ea\u770b\u6211\u6539\u904e\u7684\uff08' + changedCount() + '\uff09</button></div>'
             + '<div id="afk-tg-list" style="padding:10px 14px;flex:1 1 auto;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;">'
-            + '<div id="afk-tg-empty" style="display:none;color:#b2bdad;padding:14px;text-align:center;">目前全部都是預設值。</div>';
+            + '<div id="afk-tg-empty" style="display:none;color:#b2bdad;padding:14px;text-align:center;">\u76ee\u524d\u5168\u90e8\u90fd\u662f\u9810\u8a2d\u503c\u3002</div>';
 
         if (!options.length) {
-            html += '<div style="color:#b2bdad;padding:14px;text-align:center;">目前沒有可調整的介面選項。</div>';
+            html += '<div style="color:#b2bdad;padding:14px;text-align:center;">\u76ee\u524d\u6c92\u6709\u53ef\u8abf\u6574\u7684\u4ecb\u9762\u9078\u9805\u3002</div>';
         } else {
             var sealRank = function (g) { var i = SEAL_ORDER.indexOf(g.slice(SEAL_NAME.length + 1)); return i < 0 ? SEAL_ORDER.length : i; };
-            var gks = Object.keys(groups), plain = gks.filter(function (g) { return g.indexOf(SEAL_NAME + '｜') !== 0; }),
-                sealed = gks.filter(function (g) { return g.indexOf(SEAL_NAME + '｜') === 0; }).sort(function (a, b) { return sealRank(a) - sealRank(b); });
+            var gks = Object.keys(groups), plain = gks.filter(function (g) { return g.indexOf(SEAL_NAME + '\uff5c') !== 0; }),
+                sealed = gks.filter(function (g) { return g.indexOf(SEAL_NAME + '\uff5c') === 0; }).sort(function (a, b) { return sealRank(a) - sealRank(b); });
             plain.concat(sealed).forEach(function (g) {
-                var isSeal = g.indexOf(SEAL_NAME + '｜') === 0;
-                if (isSeal && g === sealed[0]) html += '<div data-tgseal="1" style="margin:22px 2px 4px;padding:9px 12px;border-radius:2px;background:linear-gradient(90deg,#3b0764,#1e1b4b);border:1px solid #7c3aed;color:#e9d5ff;font-weight:800;font-size:15px;letter-spacing:2px;">🔮 ' + esc(SEAL_NAME) + '</div>';
-                html += isSeal ? '<div data-tggroup="' + esc(g) + '" style="font-size:11px;color:#c4b5fd;font-weight:700;margin:10px 4px 5px 8px;">・' + esc(g.slice(SEAL_NAME.length + 1)) + '</div>'
+                var isSeal = g.indexOf(SEAL_NAME + '\uff5c') === 0;
+                if (isSeal && g === sealed[0]) html += '<div data-tgseal="1" style="margin:22px 2px 4px;padding:9px 12px;border-radius:2px;background:linear-gradient(90deg,#3b0764,#1e1b4b);border:1px solid #7c3aed;color:#e9d5ff;font-weight:800;font-size:15px;letter-spacing:2px;">\ud83d\udd2e ' + esc(SEAL_NAME) + '</div>';
+                html += isSeal ? '<div data-tggroup="' + esc(g) + '" style="font-size:11px;color:#c4b5fd;font-weight:700;margin:10px 4px 5px 8px;">\u30fb' + esc(g.slice(SEAL_NAME.length + 1)) + '</div>'
                     : '<div data-tggroup="' + esc(g) + '" style="font-size:12px;color:#d9c68e;font-weight:700;margin:12px 4px 6px;">' + esc(g) + '</div>';
                 groups[g].forEach(function (r) {
                     var on = api.enabled(r.id);
@@ -409,7 +409,7 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
                         + '<input type="checkbox" data-tgid="' + esc(r.id) + '" ' + (on ? 'checked' : '') + (r.locked ? ' disabled' : '')
                         + ' style="width:18px;height:18px;flex:none;accent-color:#b99a58;">'
                         + '<span style="flex:1;min-width:0;"><span style="font-weight:600;">' + esc(r.name) + '</span>'
-                        + (r.locked ? '<span style="font-size:11px;color:#fbbf24;margin-left:6px;">暫停使用</span>' : '')
+                        + (r.locked ? '<span style="font-size:11px;color:#fbbf24;margin-left:6px;">\u66ab\u505c\u4f7f\u7528</span>' : '')
                         + (r.desc ? '<span style="display:block;font-size:11px;color:#b2bdad;margin-top:2px;">' + esc(r.desc) + '</span>' : '')
                         + (r.locked ? '<span style="display:block;font-size:11px;color:#fbbf24;margin-top:2px;">' + esc(r.locked) + '</span>' : '')
                         + '</span></label>';
@@ -417,10 +417,10 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
             });
         }
         html += '</div>'
-            + '<div id="afk-tg-note" style="display:none;padding:10px 16px;color:#fbbf24;font-size:13px;border-top:1px solid #293c35;flex:0 0 auto;">已變更，按下方「重新整理」套用。</div>'
+            + '<div id="afk-tg-note" style="display:none;padding:10px 16px;color:#fbbf24;font-size:13px;border-top:1px solid #293c35;flex:0 0 auto;">\u5df2\u8b8a\u66f4\uff0c\u6309\u4e0b\u65b9\u300c\u91cd\u65b0\u6574\u7406\u300d\u5957\u7528\u3002</div>'
             + '<div style="padding:12px 16px;border-top:1px solid #293c35;display:flex;gap:10px;justify-content:flex-end;flex:0 0 auto;">'
-            + '<button id="afk-tg-reset" style="background:#293c35;border:1px solid #71826b;color:#e2ddc9;border-radius:2px;padding:8px 14px;cursor:pointer;">介面恢復預設</button>'
-            + '<button id="afk-tg-reload" style="background:#816633;border:none;color:#fff0bb;font-weight:700;border-radius:2px;padding:8px 16px;cursor:pointer;">重新整理</button></div>';
+            + '<button id="afk-tg-reset" style="background:#293c35;border:1px solid #71826b;color:#e2ddc9;border-radius:2px;padding:8px 14px;cursor:pointer;">\u4ecb\u9762\u6062\u5fa9\u9810\u8a2d</button>'
+            + '<button id="afk-tg-reload" style="background:#816633;border:none;color:#fff0bb;font-weight:700;border-radius:2px;padding:8px 16px;cursor:pointer;">\u91cd\u65b0\u6574\u7406</button></div>';
 
         card.innerHTML = html;
         ov.appendChild(card);
@@ -479,16 +479,16 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
                 h.style.display = any ? '' : 'none';
             });
             var sealHead = card.querySelector('[data-tgseal]');   
-            if (sealHead) sealHead.style.display = [].slice.call(card.querySelectorAll('[data-tggroup^="' + SEAL_NAME + '｜"]')).some(function (h) { return h.style.display !== 'none'; }) ? '' : 'none';
+            if (sealHead) sealHead.style.display = [].slice.call(card.querySelectorAll('[data-tggroup^="' + SEAL_NAME + '\uff5c"]')).some(function (h) { return h.style.display !== 'none'; }) ? '' : 'none';
             if (emptyEl) {
-                emptyEl.textContent = query ? '找不到符合的介面設定。' : '目前全部都是預設值。';
+                emptyEl.textContent = query ? '\u627e\u4e0d\u5230\u7b26\u5408\u7684\u4ecb\u9762\u8a2d\u5b9a\u3002' : '\u76ee\u524d\u5168\u90e8\u90fd\u662f\u9810\u8a2d\u503c\u3002';
                 emptyEl.style.display = (options.length && n === 0) ? '' : 'none';
             }
         }
 
         ocBtn.addEventListener('click', function () {
             onlyChanged = !onlyChanged;
-            ocBtn.textContent = onlyChanged ? '看全部（改過 ' + changedCount() + ' 項）' : '只看我改過的（' + changedCount() + '）';
+            ocBtn.textContent = onlyChanged ? '\u770b\u5168\u90e8\uff08\u6539\u904e ' + changedCount() + ' \u9805\uff09' : '\u53ea\u770b\u6211\u6539\u904e\u7684\uff08' + changedCount() + '\uff09';
             ocBtn.style.background = onlyChanged ? '#0e7490' : '#293c35';
             ocBtn.style.color = onlyChanged ? '#e0f2fe' : '#cbd5e1';
             applyFilter();
@@ -538,9 +538,9 @@ try { Object.defineProperty(window, '__afkOnlineClosed', { value: true, writable
         if (!document.body) return false;
         var btn = document.createElement('button');
         btn.id = 'afk-toggles-entry';
-        btn.textContent = '🎚️ 介面';
-        btn.title = '介面設定';   
-        btn.title = '外掛開關';
+        btn.textContent = '\ud83c\udf9a\ufe0f \u4ecb\u9762';
+        btn.title = '\u4ecb\u9762\u8a2d\u5b9a';   
+        btn.title = '\u5916\u639b\u958b\u95dc';
         btn.style.cssText = 'position:fixed;left:6px;top:calc(var(--orig-bar-h,0px) + 6px);z-index:100001;background:rgba(15,23,42,.92);border:1px solid #64748b;color:#e2ddc9;border-radius:2px;padding:4px 9px;font-size:14px;font-weight:700;line-height:1.35;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5);';
         
         btn.addEventListener('click', function () {

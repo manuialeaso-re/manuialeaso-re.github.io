@@ -6,17 +6,17 @@
   'use strict';
   if (window.AFK_CARD_ASCENSION) return;
   var TOGGLE = 'card-ascension';
-  if (window.AFK_TOGGLES) AFK_TOGGLES.register({id:TOGGLE,name:'鑽石變身與高階卡合成',desc:'鑽石卡解鎖怪物變身，重複卡可合成神話、天上與時空卡。',group:'遊戲玩法',parent:'cardplus'});
+  if (window.AFK_TOGGLES) AFK_TOGGLES.register({id:TOGGLE,name:'\u947d\u77f3\u8b8a\u8eab\u8207\u9ad8\u968e\u5361\u5408\u6210',desc:'\u947d\u77f3\u5361\u89e3\u9396\u602a\u7269\u8b8a\u8eab\uff0c\u91cd\u8907\u5361\u53ef\u5408\u6210\u795e\u8a71\u3001\u5929\u4e0a\u8207\u6642\u7a7a\u5361\u3002',group:'\u904a\u6232\u73a9\u6cd5',parent:'cardplus'});
   var enabled = function () { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled(TOGGLE); };
   if (typeof CARD_MOB_INFO === 'undefined' || !window.useItem || !window.findPolyForm) {
     console.warn('[AFK-card-ascension] Card or polymorph system missing.'); return;
   }
   var TIERS = ['mythic','celestial','spacetime','samsara'];
   var RULES = {
-    mythic:{n:'神話',rate:.5,color:'#fb923c',mat:'變身鐵卡',fail:'材料：5 張變身鐵卡。失敗什麼都沒有。'},
-    celestial:{n:'天上',rate:.3,color:'#fde68a',mat:'怪物白金卡',fail:'材料：5 張怪物白金卡。失敗得到 1 枚鑽石卡碎片（5 枚換 1 張尚未收藏的鑽石卡）。'},
-    spacetime:{n:'時空',rate:.1,color:'#c4b5fd',mat:'怪物鑽石卡',fail:'材料：5 張怪物鑽石卡。失敗：下次時空合成成功率 +5%（可累加，最高 50%），再得到 1 枚時空變身碎片。'},
-    samsara:{n:'聖衣',rate:.05,color:'#fcd34d',mat:'怪物鑽石卡',fail:'材料：5 張怪物鑽石卡。失敗得到 1 枚時空變身碎片。第一次取得是封印聖衣，再取得同一件解除封印。沒回安全區連續戰鬥 30 分鐘會解除變身，冷卻 30 分鐘。'}
+    mythic:{n:'\u795e\u8a71',rate:.5,color:'#fb923c',mat:'\u8b8a\u8eab\u9435\u5361',fail:'\u6750\u6599\uff1a5 \u5f35\u8b8a\u8eab\u9435\u5361\u3002\u5931\u6557\u4ec0\u9ebc\u90fd\u6c92\u6709\u3002'},
+    celestial:{n:'\u5929\u4e0a',rate:.3,color:'#fde68a',mat:'\u602a\u7269\u767d\u91d1\u5361',fail:'\u6750\u6599\uff1a5 \u5f35\u602a\u7269\u767d\u91d1\u5361\u3002\u5931\u6557\u5f97\u5230 1 \u679a\u947d\u77f3\u5361\u788e\u7247\uff085 \u679a\u63db 1 \u5f35\u5c1a\u672a\u6536\u85cf\u7684\u947d\u77f3\u5361\uff09\u3002'},
+    spacetime:{n:'\u6642\u7a7a',rate:.1,color:'#c4b5fd',mat:'\u602a\u7269\u947d\u77f3\u5361',fail:'\u6750\u6599\uff1a5 \u5f35\u602a\u7269\u947d\u77f3\u5361\u3002\u5931\u6557\uff1a\u4e0b\u6b21\u6642\u7a7a\u5408\u6210\u6210\u529f\u7387 +5%\uff08\u53ef\u7d2f\u52a0\uff0c\u6700\u9ad8 50%\uff09\uff0c\u518d\u5f97\u5230 1 \u679a\u6642\u7a7a\u8b8a\u8eab\u788e\u7247\u3002'},
+    samsara:{n:'\u8056\u8863',rate:.05,color:'#fcd34d',mat:'\u602a\u7269\u947d\u77f3\u5361',fail:'\u6750\u6599\uff1a5 \u5f35\u602a\u7269\u947d\u77f3\u5361\u3002\u5931\u6557\u5f97\u5230 1 \u679a\u6642\u7a7a\u8b8a\u8eab\u788e\u7247\u3002\u7b2c\u4e00\u6b21\u53d6\u5f97\u662f\u5c01\u5370\u8056\u8863\uff0c\u518d\u53d6\u5f97\u540c\u4e00\u4ef6\u89e3\u9664\u5c01\u5370\u3002\u6c92\u56de\u5b89\u5168\u5340\u9023\u7e8c\u6230\u9b25 30 \u5206\u9418\u6703\u89e3\u9664\u8b8a\u8eab\uff0c\u51b7\u537b 30 \u5206\u9418\u3002'}
   };
   
   var DSHARD = 'afk_card_diamond_shard', STSHARD = 'afk_card_spacetime_shard', ST_BONUS = .05, ST_CAP = .5, DSHARD_COST = 5, ST_PICK = 30, ST_UNSEAL = 10;
@@ -85,23 +85,23 @@
   function samsaraTick(actor, step, safe) {
     actor = actor || player; if (!actor || !actor.cardAscension) return false;
     var s = actor.cardAscension, f = actor.poly, on = !!(f && f.cardAscensionTier === 'samsara' && actor.buffs && actor.buffs.poly > 0);
-    if (f && f.cardAscensionTier === 'samsara' && typeof f.n === 'string' && f.n.indexOf('輪迴・') === 0) f.n = f.n.slice(3);   
+    if (f && f.cardAscensionTier === 'samsara' && typeof f.n === 'string' && f.n.indexOf('\u8f2a\u8ff4\u30fb') === 0) f.n = f.n.slice(3);   
     if (safe || !on) { if (s.samsaraFight) s.samsaraFight = 0; return false; }
     try { var rf = rowFor(f); if (rf && repairedCloth(rf.id, actor)) { if (s.samsaraFight) s.samsaraFight = 0; return false; } } catch (e) {}
     s.samsaraFight = (Number(s.samsaraFight) || 0) + step;
     if (s.samsaraFight < SAMSARA_FIGHT) return false;
     s.samsaraFight = 0; s.samsaraCdUntil = Date.now() + SAMSARA_CD;
     actor.poly = null; actor.buffs.poly = 0;
-    say('三十分鐘的鏖戰燃盡了聖衣的星光，聖衣自你身上剝離。（冷卻 30 分鐘，期間只能借用其他形貌）');
+    say('\u4e09\u5341\u5206\u9418\u7684\u93d6\u6230\u71c3\u76e1\u4e86\u8056\u8863\u7684\u661f\u5149\uff0c\u8056\u8863\u81ea\u4f60\u8eab\u4e0a\u525d\u96e2\u3002\uff08\u51b7\u537b 30 \u5206\u9418\uff0c\u671f\u9593\u53ea\u80fd\u501f\u7528\u5176\u4ed6\u5f62\u8c8c\uff09');
     try { if (typeof calcStats === 'function') calcStats(); } catch (e) {}
     return true;
   }
   
-  function clothTierName(id) { try { var CP = window.LineageClothProgression, t = CP && CP.label ? CP.label(player, id) : '已解除封印'; if (/^(神聖衣|血魔聖衣|鐵聖衣)$/.test(t) && window.__afkT3Opened && window.__afkT3Opened(player)) t = '匣之聖衣（' + t + '）'; return t; } catch (e) { return '已解除封印'; } }
+  function clothTierName(id) { try { var CP = window.LineageClothProgression, t = CP && CP.label ? CP.label(player, id) : '\u5df2\u89e3\u9664\u5c01\u5370'; if (/^(\u795e\u8056\u8863|\u8840\u9b54\u8056\u8863|\u9435\u8056\u8863)$/.test(t) && window.__afkT3Opened && window.__afkT3Opened(player)) t = '\u5323\u4e4b\u8056\u8863\uff08' + t + '\uff09'; return t; } catch (e) { return '\u5df2\u89e3\u9664\u5c01\u5370'; } }
   
   function holyCloth(id, actor) { var c = actor && actor.cardAscension && actor.cardAscension.cloth && actor.cardAscension.cloth[id]; return !!(c && c.ex) && owned(id, actor) && !sealed(id, actor); }
   function clothStarsOf(id, actor) { var s = actor && actor.cardAscension && actor.cardAscension.clothStars; return Math.max(0, Math.min(3, Number(s && s[id]) || 0)); }
-  function starTxt(n) { var t = ''; for (var i = 0; i < 3; i++) t += i < n ? '★' : '☆'; return t; }
+  function starTxt(n) { var t = ''; for (var i = 0; i < 3; i++) t += i < n ? '\u2605' : '\u2606'; return t; }
   window.__afkClothStarTxt = function (id, actor) { return starTxt(clothStarsOf(id, actor || player)); };
   window.__afkClothThumb = function (name, on, actor) {
     actor = actor || player;
@@ -169,11 +169,11 @@
     var h=2166136261;for(var i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return (h>>>0)/4294967296;
   }
   function ready() {
-    if (!enabled()) return '請先開啟鑽石變身與高階卡合成。';
-    if (!player || !player.cls) return '請先載入角色。';
-    if (player.dead) return '請先復活。';
-    if (typeof inAbsBarrier==='function' && inAbsBarrier()) return '絕對屏障期間無法使用道具。';
-    if (typeof _roleSaveAllowed==='function' && !_roleSaveAllowed()) return '角色存檔已變更，請重新載入角色。';
+    if (!enabled()) return '\u8acb\u5148\u958b\u555f\u947d\u77f3\u8b8a\u8eab\u8207\u9ad8\u968e\u5361\u5408\u6210\u3002';
+    if (!player || !player.cls) return '\u8acb\u5148\u8f09\u5165\u89d2\u8272\u3002';
+    if (player.dead) return '\u8acb\u5148\u5fa9\u6d3b\u3002';
+    if (typeof inAbsBarrier==='function' && inAbsBarrier()) return '\u7d55\u5c0d\u5c4f\u969c\u671f\u9593\u7121\u6cd5\u4f7f\u7528\u9053\u5177\u3002';
+    if (typeof _roleSaveAllowed==='function' && !_roleSaveAllowed()) return '\u89d2\u8272\u5b58\u6a94\u5df2\u8b8a\u66f4\uff0c\u8acb\u91cd\u65b0\u8f09\u5165\u89d2\u8272\u3002';
     return '';
   }
   function refresh() {
@@ -185,8 +185,8 @@
   }
   function transaction(action) {
     var error=ready();if(error)return {ok:false,msg:error};
-    if(typeof catchupActive==='function'&&catchupActive())return {ok:false,msg:'正在結算戰鬥進度，請稍後再合成或兌換。'};
-    if(busy)return {ok:false,msg:'上一筆合成尚未完成。'};
+    if(typeof catchupActive==='function'&&catchupActive())return {ok:false,msg:'\u6b63\u5728\u7d50\u7b97\u6230\u9b25\u9032\u5ea6\uff0c\u8acb\u7a0d\u5f8c\u518d\u5408\u6210\u6216\u514c\u63db\u3002'};
+    if(busy)return {ok:false,msg:'\u4e0a\u4e00\u7b46\u5408\u6210\u5c1a\u672a\u5b8c\u6210\u3002'};
     busy=true;
     var inv=clone(player.inv),old=clone(player.cardAscension),dex=clone(player.cardDex),misc=clone(player.miscDex),dexV=player.cardDexV,result,committed=false;
     
@@ -202,7 +202,7 @@
     }
     try {
       result=action();
-      if(!result || !result.ok)return result||{ok:false,msg:'目前無法完成，請稍後再試。'};
+      if(!result || !result.ok)return result||{ok:false,msg:'\u76ee\u524d\u7121\u6cd5\u5b8c\u6210\uff0c\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002'};
       syncUnlocks(player);
       if(typeof saveGame==='function' && saveGame()===false) {
         
@@ -210,7 +210,7 @@
         var saved=null;try { saved=JSON.parse(_saveUnwrap(_lzGet('lineage_idle_save_'+currentSlot)).payload).p; } catch(e){}
         if(!saved || JSON.stringify(saved.cardAscension)!==JSON.stringify(player.cardAscension) || JSON.stringify(saved.inv)!==JSON.stringify(player.inv)) {
           rollback();
-          return {ok:false,msg:'進度未能儲存，材料已保留；請備份進度後再試。'};
+          return {ok:false,msg:'\u9032\u5ea6\u672a\u80fd\u5132\u5b58\uff0c\u6750\u6599\u5df2\u4fdd\u7559\uff1b\u8acb\u5099\u4efd\u9032\u5ea6\u5f8c\u518d\u8a66\u3002'};
         }
       }
       committed=true;
@@ -218,7 +218,7 @@
     } catch(e) {
       rollback();
       console.warn('[AFK-card-ascension] Transaction failed.',e);
-      return {ok:false,msg:'本次操作未完成，材料已保留。'};
+      return {ok:false,msg:'\u672c\u6b21\u64cd\u4f5c\u672a\u5b8c\u6210\uff0c\u6750\u6599\u5df2\u4fdd\u7559\u3002'};
     } finally {
       if(typeof cardSave==='function')window.saveCardDex=cardSave;
       if(typeof miscSave==='function')window.saveMiscDex=miscSave;
@@ -232,7 +232,7 @@
     if(!ns.length)throw Error('No ordinary diamond refund pool');
     var n=ns[Math.floor(rng(player,tier,seq,purpose)*ns.length)];
     acquireCard(n,5,1);
-    return {kind:'diamond',id:cardId(n,5),n:n+' 的鑽石卡'};
+    return {kind:'diamond',id:cardId(n,5),n:n+' \u7684\u947d\u77f3\u5361'};
   }
   
   var MAX_COPIES=8;
@@ -244,7 +244,7 @@
     if(!ns.length)return randomDiamond(tier,purpose);
     var n=ns[Math.floor(rng(player,tier,seq,purpose)*ns.length)];
     acquireCard(n,5,1);
-    return {kind:'diamond',id:cardId(n,5),n:n+' 的鑽石卡'};
+    return {kind:'diamond',id:cardId(n,5),n:n+' \u7684\u947d\u77f3\u5361'};
   }
   function grant(row, starDuplicate) {
     var s=data(player,true);if(!s.copies||typeof s.copies!=='object')s.copies={};
@@ -261,25 +261,25 @@
   }
   function rewardText(r,tierName){
     if(!r)return '';
-    if(r.kind==='star')return '「'+r.n+'」的魂影又凝實了一分（卡冊 '+r.stars+' 星'+(r.stars>=7?'·滿星':'')+'）。';
-    if(r.kind==='duplicate')return '「'+(byId[r.cardId]?byId[r.cardId].n:'這張卡')+'」已'+(byId[r.cardId]&&byId[r.cardId].tier==='samsara'?'解除封印':'滿 7 星')+'，返還「'+r.n+'」。';
-    if(r.kind==='unlock')return '卡冊中「'+r.n+'」的一頁亮了起來——這副形貌從此屬於你。';
-    if(r.kind==='sealed')return '「'+r.n+'」降臨了，卻仍沉睡在封印之中（效果減半／封印聖衣）；再得一次，方能喚醒。';
-    if(r.kind==='unseal')return '封印碎裂，「'+r.n+'」睜開雙眼，完整的力量回到了它身上。';
-    if(r.kind==='multi')return r.list.map(function(x){return '「'+x.n+'」';}).join('、');
-    return '你得到了「'+r.n+'」。';
+    if(r.kind==='star')return '\u300c'+r.n+'\u300d\u7684\u9b42\u5f71\u53c8\u51dd\u5be6\u4e86\u4e00\u5206\uff08\u5361\u518a '+r.stars+' \u661f'+(r.stars>=7?'·\u6eff\u661f':'')+'\uff09\u3002';
+    if(r.kind==='duplicate')return '\u300c'+(byId[r.cardId]?byId[r.cardId].n:'\u9019\u5f35\u5361')+'\u300d\u5df2'+(byId[r.cardId]&&byId[r.cardId].tier==='samsara'?'\u89e3\u9664\u5c01\u5370':'\u6eff 7 \u661f')+'\uff0c\u8fd4\u9084\u300c'+r.n+'\u300d\u3002';
+    if(r.kind==='unlock')return '\u5361\u518a\u4e2d\u300c'+r.n+'\u300d\u7684\u4e00\u9801\u4eae\u4e86\u8d77\u4f86\u2014\u2014\u9019\u526f\u5f62\u8c8c\u5f9e\u6b64\u5c6c\u65bc\u4f60\u3002';
+    if(r.kind==='sealed')return '\u300c'+r.n+'\u300d\u964d\u81e8\u4e86\uff0c\u537b\u4ecd\u6c89\u7761\u5728\u5c01\u5370\u4e4b\u4e2d\uff08\u6548\u679c\u6e1b\u534a\uff0f\u5c01\u5370\u8056\u8863\uff09\uff1b\u518d\u5f97\u4e00\u6b21\uff0c\u65b9\u80fd\u559a\u9192\u3002';
+    if(r.kind==='unseal')return '\u5c01\u5370\u788e\u88c2\uff0c\u300c'+r.n+'\u300d\u775c\u958b\u96d9\u773c\uff0c\u5b8c\u6574\u7684\u529b\u91cf\u56de\u5230\u4e86\u5b83\u8eab\u4e0a\u3002';
+    if(r.kind==='multi')return r.list.map(function(x){return '\u300c'+x.n+'\u300d';}).join('\u3001');
+    return '\u4f60\u5f97\u5230\u4e86\u300c'+r.n+'\u300d\u3002';
   }
   function status(actor) {
     actor=actor||player;var s=data(actor),ns=monsterNames();
     return {diamonds:ns.filter(function(n){return diamondOwned(n,actor);}).length,total:ns.length,completedRegions:completedRegions(actor),excess:excessCount(actor),fragments:itemCount(FRAGMENT,actor),diamondShards:itemCount(DSHARD,actor),spacetimeShards:itemCount(STSHARD,actor),tiers:TIERS.map(function(t){var fail=Math.min(10,integer((s.failures||{})[t]));return {tier:t,n:RULES[t].n,rate:rateOf(t,actor),unlocked:unlocked(t,actor),failures:fail,guaranteed:fail>=10,attempts:integer((s.attempts||{})[t]),mat:matCount(t,actor),owned:poolOf(t).filter(function(r){return owned(r.id,actor);}).length,total:poolOf(t).length};})};
   }
   function synthStep(tier) {
-      if(TIERS.indexOf(tier)<0 || !catalog[tier].length)return {ok:false,msg:'此階卡片尚未開放。'};
-      if(!unlocked(tier,player))return {ok:false,msg:tier==='mythic'?'請先讓任一地區的怪物圖鑑全部達到白金卡。':tier==='samsara'?'請先收集全部 '+poolOf('spacetime').length+' 種時空變身。':'請先收集一半的神話變身（'+Math.ceil(catalog.mythic.length/2)+' 種）。'};
-      if(matCount(tier,player)<5)return {ok:false,msg:'需要 5 張未鎖定的'+RULES[tier].mat+'。'};
+      if(TIERS.indexOf(tier)<0 || !catalog[tier].length)return {ok:false,msg:'\u6b64\u968e\u5361\u7247\u5c1a\u672a\u958b\u653e\u3002'};
+      if(!unlocked(tier,player))return {ok:false,msg:tier==='mythic'?'\u8acb\u5148\u8b93\u4efb\u4e00\u5730\u5340\u7684\u602a\u7269\u5716\u9451\u5168\u90e8\u9054\u5230\u767d\u91d1\u5361\u3002':tier==='samsara'?'\u8acb\u5148\u6536\u96c6\u5168\u90e8 '+poolOf('spacetime').length+' \u7a2e\u6642\u7a7a\u8b8a\u8eab\u3002':'\u8acb\u5148\u6536\u96c6\u4e00\u534a\u7684\u795e\u8a71\u8b8a\u8eab\uff08'+Math.ceil(catalog.mythic.length/2)+' \u7a2e\uff09\u3002'};
+      if(matCount(tier,player)<5)return {ok:false,msg:'\u9700\u8981 5 \u5f35\u672a\u9396\u5b9a\u7684'+RULES[tier].mat+'\u3002'};
       var s=data(player,true),seq=integer(s.attempts[tier])+1,pity=integer(s.failures[tier])>=10;
       var success=pity || rng(player,tier,seq,'success')<rateOf(tier,player);
-      if(!take(matCards(tier,player),5))return {ok:false,msg:'材料數量已改變，請重試。'};
+      if(!take(matCards(tier,player),5))return {ok:false,msg:'\u6750\u6599\u6578\u91cf\u5df2\u6539\u8b8a\uff0c\u8acb\u91cd\u8a66\u3002'};
       s.attempts[tier]=seq;s.failures[tier]=success?0:Math.min(10,integer(s.failures[tier])+1);
       var reward=null;
       if(success){
@@ -288,17 +288,17 @@
         if(tier==='spacetime')s.bonus.spacetime=0;
       }
       else if(tier==='mythic'){reward=null;}
-      else if(tier==='celestial'){gainItem(DSHARD,1,true,true);reward={kind:'item',id:DSHARD,n:'鑽石卡碎片'};}
+      else if(tier==='celestial'){gainItem(DSHARD,1,true,true);reward={kind:'item',id:DSHARD,n:'\u947d\u77f3\u5361\u788e\u7247'};}
       else if(tier==='spacetime'){
         s.bonus.spacetime=Math.min(ST_CAP-RULES.spacetime.rate,(Number(s.bonus.spacetime)||0)+ST_BONUS);
-        gainItem(STSHARD,1,true,true);reward={kind:'item',id:STSHARD,n:'時空變身碎片'};
+        gainItem(STSHARD,1,true,true);reward={kind:'item',id:STSHARD,n:'\u6642\u7a7a\u8b8a\u8eab\u788e\u7247'};
       }
-      else if(tier==='samsara'){gainItem(STSHARD,1,true,true);reward={kind:'item',id:STSHARD,n:'時空變身碎片'};}
+      else if(tier==='samsara'){gainItem(STSHARD,1,true,true);reward={kind:'item',id:STSHARD,n:'\u6642\u7a7a\u8b8a\u8eab\u788e\u7247'};}
       return {ok:true,tier:tier,success:success,guaranteed:pity,spent:5,failures:s.failures[tier],reward:reward};
   }
   function synthesize(tier) {
     var result=transaction(function(){return synthStep(tier);});
-    if(result.ok){say(result.success?rewardText(result.reward):'光芒潰散，五張'+RULES[tier].mat+'在掌中化為塵埃'+(result.reward?'；餘燼裡留下了「'+result.reward.n+'」。':'。')+(tier==='spacetime'?'時空的縫隙又鬆動了些（下次成功率 '+Math.round(rateOf('spacetime',player)*100)+'%）。':''));}
+    if(result.ok){say(result.success?rewardText(result.reward):'\u5149\u8292\u6f70\u6563\uff0c\u4e94\u5f35'+RULES[tier].mat+'\u5728\u638c\u4e2d\u5316\u70ba\u5875\u57c3'+(result.reward?'\uff1b\u9918\u71fc\u88e1\u7559\u4e0b\u4e86\u300c'+result.reward.n+'\u300d\u3002':'\u3002')+(tier==='spacetime'?'\u6642\u7a7a\u7684\u7e2b\u9699\u53c8\u9b06\u52d5\u4e86\u4e9b\uff08\u4e0b\u6b21\u6210\u529f\u7387 '+Math.round(rateOf('spacetime',player)*100)+'%\uff09\u3002':''));}
     else if(result.msg)say(result.msg);
     return result;
   }
@@ -315,55 +315,55 @@
       var runs=result.runs,ok=runs.filter(function(r){return r.success;}),items={};
       runs.forEach(function(r){if(r.reward&&r.reward.kind==='item')items[r.reward.n]=(items[r.reward.n]||0)+1;});
       var lines=ok.map(function(r){return rewardText(r.reward);}).filter(Boolean);
-      var head='一口氣合成'+RULES[tier].n+'卡 '+runs.length+' 次（用掉 '+result.spent+' 張'+RULES[tier].mat+'）：成功 '+ok.length+' 次、失敗 '+(runs.length-ok.length)+' 次。';
-      var tail=Object.keys(items).map(function(n){return '「'+n+'」×'+items[n];}).join('、');
-      say(head+(lines.length?'<br>'+lines.join('<br>'):'')+(tail?'<br>失敗的餘燼留下：'+tail+'。':''));
+      var head='\u4e00\u53e3\u6c23\u5408\u6210'+RULES[tier].n+'\u5361 '+runs.length+' \u6b21\uff08\u7528\u6389 '+result.spent+' \u5f35'+RULES[tier].mat+'\uff09\uff1a\u6210\u529f '+ok.length+' \u6b21\u3001\u5931\u6557 '+(runs.length-ok.length)+' \u6b21\u3002';
+      var tail=Object.keys(items).map(function(n){return '\u300c'+n+'\u300d×'+items[n];}).join('\u3001');
+      say(head+(lines.length?'<br>'+lines.join('<br>'):'')+(tail?'<br>\u5931\u6557\u7684\u9918\u71fc\u7559\u4e0b\uff1a'+tail+'\u3002':''));
     }else if(result.msg)say(result.msg);
     return result;
   }
   function acquire(id) {
-    return transaction(function(){var row=byId[id];if(!row)return {ok:false,msg:'找不到這張卡片。'};return {ok:true,reward:grant(row)};});
+    return transaction(function(){var row=byId[id];if(!row)return {ok:false,msg:'\u627e\u4e0d\u5230\u9019\u5f35\u5361\u7247\u3002'};return {ok:true,reward:grant(row)};});
   }
   
   
   function grantClothVoucher(id,mode) {
     var row=byId[id];
-    if(!window.AFK_CARD_CODEX||!window.AFK_CARD_CODEX.isOpen(player))return {ok:false,msg:'變身卡冊還沒開放'};
-    if(!row||row.tier!=='samsara'||row.unique)return {ok:false,msg:'請選擇一件聖衣'};
+    if(!window.AFK_CARD_CODEX||!window.AFK_CARD_CODEX.isOpen(player))return {ok:false,msg:'\u8b8a\u8eab\u5361\u518a\u9084\u6c92\u958b\u653e'};
+    if(!row||row.tier!=='samsara'||row.unique)return {ok:false,msg:'\u8acb\u9078\u64c7\u4e00\u4ef6\u8056\u8863'};
     var s=data(player,true);
-    if(mode==='pick'){if(owned(id,player))return {ok:false,msg:'你已經有這件聖衣了'};}
-    else {if(!owned(id,player))return {ok:false,msg:'你還沒有這件聖衣'};if(!s.sealed||!s.sealed[id])return {ok:false,msg:'這件聖衣已經解除封印了'};}
+    if(mode==='pick'){if(owned(id,player))return {ok:false,msg:'\u4f60\u5df2\u7d93\u6709\u9019\u4ef6\u8056\u8863\u4e86'};}
+    else {if(!owned(id,player))return {ok:false,msg:'\u4f60\u9084\u6c92\u6709\u9019\u4ef6\u8056\u8863'};if(!s.sealed||!s.sealed[id])return {ok:false,msg:'\u9019\u4ef6\u8056\u8863\u5df2\u7d93\u89e3\u9664\u5c01\u5370\u4e86'};}
     var result=grant(row,false);syncUnlocks(player);
     return {ok:true,reward:result,text:rewardText(result)};
   }
   function grantSignInCard(tier,id) {
     var row=byId[id];
-    if(!window.AFK_CARD_CODEX.isOpen(player)||!['mythic','celestial','spacetime'].includes(tier)||!row||row.tier!==tier||row.unique||row.id==='spacetime_giltas')throw Error('無法領取這張簽到卡');
+    if(!window.AFK_CARD_CODEX.isOpen(player)||!['mythic','celestial','spacetime'].includes(tier)||!row||row.tier!==tier||row.unique||row.id==='spacetime_giltas')throw Error('\u7121\u6cd5\u9818\u53d6\u9019\u5f35\u7c3d\u5230\u5361');
     var result=grant(row,true);syncUnlocks(player);
     return rewardText(result);
   }
   function exchangeFragments() {
     var result=transaction(function(){
       var pool=player.inv.filter(function(it){return it.id===FRAGMENT&&!it.lock;});
-      if(!take(pool,10))return {ok:false,msg:'需要 10 枚未鎖定的天上自選碎片。'};
-      gainItem(CHOICE,1,true,true);return {ok:true,spent:10,reward:{id:CHOICE,n:'天上卡自選'}};
+      if(!take(pool,10))return {ok:false,msg:'\u9700\u8981 10 \u679a\u672a\u9396\u5b9a\u7684\u5929\u4e0a\u81ea\u9078\u788e\u7247\u3002'};
+      gainItem(CHOICE,1,true,true);return {ok:true,spent:10,reward:{id:CHOICE,n:'\u5929\u4e0a\u5361\u81ea\u9078'}};
     });
-    say(result.ok?'十枚碎片拼回了一道天光，換得一張天上卡自選。':result.msg);return result;
+    say(result.ok?'\u5341\u679a\u788e\u7247\u62fc\u56de\u4e86\u4e00\u9053\u5929\u5149\uff0c\u63db\u5f97\u4e00\u5f35\u5929\u4e0a\u5361\u81ea\u9078\u3002':result.msg);return result;
   }
   function exchangeDiamondShards() {
     var result=transaction(function(){
       var pool=player.inv.filter(function(it){return it.id===DSHARD&&!it.lock;});
-      if(!take(pool,DSHARD_COST))return {ok:false,msg:'需要 '+DSHARD_COST+' 枚未鎖定的鑽石卡碎片。'};
+      if(!take(pool,DSHARD_COST))return {ok:false,msg:'\u9700\u8981 '+DSHARD_COST+' \u679a\u672a\u9396\u5b9a\u7684\u947d\u77f3\u5361\u788e\u7247\u3002'};
       return {ok:true,spent:DSHARD_COST,reward:randomMissingDiamond('celestial','shard')};
     });
-    say(result.ok?'碎片相互吸引、熔為一體——「'+result.reward.n+'」。':result.msg);return result;
+    say(result.ok?'\u788e\u7247\u76f8\u4e92\u5438\u5f15\u3001\u7194\u70ba\u4e00\u9ad4\u2014\u2014\u300c'+result.reward.n+'\u300d\u3002':result.msg);return result;
   }
   function chooseSpacetime(id) {
     var result=transaction(function(){
-      var row=byId[id];if(!row||row.tier!=='spacetime'||row.unique)return {ok:false,msg:'請選擇一種時空變身。'};
-      if(sealed(id,player))return {ok:false,msg:'這個變身還在封印中，請改用 '+ST_UNSEAL+' 枚碎片解除封印。'};
+      var row=byId[id];if(!row||row.tier!=='spacetime'||row.unique)return {ok:false,msg:'\u8acb\u9078\u64c7\u4e00\u7a2e\u6642\u7a7a\u8b8a\u8eab\u3002'};
+      if(sealed(id,player))return {ok:false,msg:'\u9019\u500b\u8b8a\u8eab\u9084\u5728\u5c01\u5370\u4e2d\uff0c\u8acb\u6539\u7528 '+ST_UNSEAL+' \u679a\u788e\u7247\u89e3\u9664\u5c01\u5370\u3002'};
       var pool=player.inv.filter(function(it){return it.id===STSHARD&&!it.lock;});
-      if(!take(pool,ST_PICK))return {ok:false,msg:'需要 '+ST_PICK+' 枚未鎖定的時空變身碎片。'};
+      if(!take(pool,ST_PICK))return {ok:false,msg:'\u9700\u8981 '+ST_PICK+' \u679a\u672a\u9396\u5b9a\u7684\u6642\u7a7a\u8b8a\u8eab\u788e\u7247\u3002'};
       var s=data(player,true);
       if(!owned(id,player)){s.owned[id]=true;if(!s.copies)s.copies={};s.copies[id]=1;s.sealed[id]=true;return {ok:true,reward:{kind:'sealed',id:id,n:row.n}};}
       return {ok:true,reward:grant(row)};
@@ -372,9 +372,9 @@
   }
   function unsealSpacetime(id) {
     var result=transaction(function(){
-      var row=byId[id];if(!row||row.tier!=='spacetime'||!sealed(id,player))return {ok:false,msg:'這個時空變身沒有封印。'};
+      var row=byId[id];if(!row||row.tier!=='spacetime'||!sealed(id,player))return {ok:false,msg:'\u9019\u500b\u6642\u7a7a\u8b8a\u8eab\u6c92\u6709\u5c01\u5370\u3002'};
       var pool=player.inv.filter(function(it){return it.id===STSHARD&&!it.lock;});
-      if(!take(pool,ST_UNSEAL))return {ok:false,msg:'需要 '+ST_UNSEAL+' 枚未鎖定的時空變身碎片。'};
+      if(!take(pool,ST_UNSEAL))return {ok:false,msg:'\u9700\u8981 '+ST_UNSEAL+' \u679a\u672a\u9396\u5b9a\u7684\u6642\u7a7a\u8b8a\u8eab\u788e\u7247\u3002'};
       delete data(player,true).sealed[id];return {ok:true,reward:{kind:'unseal',id:id,n:row.n}};
     });
     say(result.ok?rewardText(result.reward):result.msg);if(result.ok&&document.getElementById('afk-card-ascension-modal'))openSpacetimePick();return result;
@@ -382,9 +382,9 @@
   function chooseReward(uid,id) {
     var result=transaction(function(){
       var it=player.inv.find(function(x){return x.uid===uid;}),row=byId[id];
-      if(!it || (it.id!==CHOICE && it.id!==ANYCHOICE) || it.lock || count(it)<1)return {ok:false,msg:'請先準備未鎖定的自選卡。'};
-      if(it.id===ANYCHOICE){if(!row || row.unique || ['mythic','spacetime','celestial'].indexOf(row.tier)<0)return {ok:false,msg:'請選擇一張神話、時空或天上卡。'};}
-      else if(!row || row.tier!=='celestial')return {ok:false,msg:'請選擇一張天上卡。'};
+      if(!it || (it.id!==CHOICE && it.id!==ANYCHOICE) || it.lock || count(it)<1)return {ok:false,msg:'\u8acb\u5148\u6e96\u5099\u672a\u9396\u5b9a\u7684\u81ea\u9078\u5361\u3002'};
+      if(it.id===ANYCHOICE){if(!row || row.unique || ['mythic','spacetime','celestial'].indexOf(row.tier)<0)return {ok:false,msg:'\u8acb\u9078\u64c7\u4e00\u5f35\u795e\u8a71\u3001\u6642\u7a7a\u6216\u5929\u4e0a\u5361\u3002'};}
+      else if(!row || row.tier!=='celestial')return {ok:false,msg:'\u8acb\u9078\u64c7\u4e00\u5f35\u5929\u4e0a\u5361\u3002'};
       take([it],1);return {ok:true,reward:grant(row)};
     });
     say(result.ok?rewardText(result.reward):result.msg);
@@ -393,11 +393,11 @@
   function chooseDiamondReward(uid,name) {
     var result=transaction(function(){
       var it=player.inv.find(function(x){return x.uid===uid;});
-      if(!it||it.id!==DIAMOND_CHOICE||it.lock||count(it)<1)return {ok:false,msg:'請先準備未鎖定的鑽石卡自選。'};
-      if(!isMonster(name)||diamondOwned(name,player)||!DB.items[cardId(name,5)])return {ok:false,msg:'請選擇尚未登錄鑽石卡的怪物。'};
-      take([it],1);acquireCard(name,5,1);return {ok:true,reward:{id:cardId(name,5),n:name+' 的鑽石卡'}};
+      if(!it||it.id!==DIAMOND_CHOICE||it.lock||count(it)<1)return {ok:false,msg:'\u8acb\u5148\u6e96\u5099\u672a\u9396\u5b9a\u7684\u947d\u77f3\u5361\u81ea\u9078\u3002'};
+      if(!isMonster(name)||diamondOwned(name,player)||!DB.items[cardId(name,5)])return {ok:false,msg:'\u8acb\u9078\u64c7\u5c1a\u672a\u767b\u9304\u947d\u77f3\u5361\u7684\u602a\u7269\u3002'};
+      take([it],1);acquireCard(name,5,1);return {ok:true,reward:{id:cardId(name,5),n:name+' \u7684\u947d\u77f3\u5361'}};
     });
-    say(result.ok?'「'+result.reward.n+'」被收進了卡冊。':result.msg);if(result.ok)closeCollection();return result;
+    say(result.ok?'\u300c'+result.reward.n+'\u300d\u88ab\u6536\u9032\u4e86\u5361\u518a\u3002':result.msg);if(result.ok)closeCollection();return result;
   }
   function registerCatalog(input) {
     TIERS.forEach(function(t){(input&&input[t]||[]).forEach(function(spec){
@@ -408,8 +408,8 @@
       if(byName[row.form.n] && byName[row.form.n].id!==row.id)throw Error('Duplicate card form name '+row.form.n);
       byId[row.id]=row;byName[row.form.n]=row;catalog[t].push(row);
       var itemId='afk_asc_card_'+row.id;row.itemId=itemId;
-      DB.items[itemId]={n:row.n+'的'+RULES[t].n+'卡',type:'misc',eff:'afk_asc_card',cardAscensionId:row.id,p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/'+({mythic:'金卡',celestial:'白金卡',spacetime:'鑽白金幻化',samsara:'鑽石卡'}[t]||'鑽石卡')+'.png',
-        d:'封存著「'+row.n+'」形貌的'+RULES[t].n+'卡。'+(t==='samsara'?'使用後取得封印聖衣；再取得一次即可解除封印，解封後重複取得返還 1 張隨機鑽石卡。':'使用後永久解鎖這個變身；再次取得在卡冊升 1 星，滿 7 星後返還 1 張隨機鑽石卡。')};
+      DB.items[itemId]={n:row.n+'\u7684'+RULES[t].n+'\u5361',type:'misc',eff:'afk_asc_card',cardAscensionId:row.id,p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/'+({mythic:'\u91d1\u5361',celestial:'\u767d\u91d1\u5361',spacetime:'\u947d\u767d\u91d1\u5e7b\u5316',samsara:'\u947d\u77f3\u5361'}[t]||'\u947d\u77f3\u5361')+'.png',
+        d:'\u5c01\u5b58\u8457\u300c'+row.n+'\u300d\u5f62\u8c8c\u7684'+RULES[t].n+'\u5361\u3002'+(t==='samsara'?'\u4f7f\u7528\u5f8c\u53d6\u5f97\u5c01\u5370\u8056\u8863\uff1b\u518d\u53d6\u5f97\u4e00\u6b21\u5373\u53ef\u89e3\u9664\u5c01\u5370\uff0c\u89e3\u5c01\u5f8c\u91cd\u8907\u53d6\u5f97\u8fd4\u9084 1 \u5f35\u96a8\u6a5f\u947d\u77f3\u5361\u3002':'\u4f7f\u7528\u5f8c\u6c38\u4e45\u89e3\u9396\u9019\u500b\u8b8a\u8eab\uff1b\u518d\u6b21\u53d6\u5f97\u5728\u5361\u518a\u5347 1 \u661f\uff0c\u6eff 7 \u661f\u5f8c\u8fd4\u9084 1 \u5f35\u96a8\u6a5f\u947d\u77f3\u5361\u3002')};
       if(typeof MISC_BOOK_EXCLUDED!=='undefined')MISC_BOOK_EXCLUDED[itemId]=true;
     });});
     return TIERS.reduce(function(n,t){return n+catalog[t].length;},0);
@@ -449,12 +449,12 @@
     if(actor&&actor.poly&&(actor.poly.cardAscensionId||actor.poly.cardMonster)){actor.poly=null;if(actor.buffs)actor.buffs.poly=0;return true;}return false;
   }
 
-  DB.items[ANYCHOICE]={n:'變身卡自選（神話／時空／天上）',type:'misc',eff:'afk_asc_choice',p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/白金卡.png',d:'映著三種光的空白卡面。可自選一張神話、時空或天上卡：沒有的永久解鎖，已有的升 1 星。'};
-  DB.items[CHOICE]={n:'天上卡自選',type:'misc',eff:'afk_asc_choice',p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/白金卡.png',d:'以天界羽毛凝成的空白卡面，等待被寫上一個名字。可自選一張天上卡：沒有的永久解鎖，已有的升 1 星。'};
-  DB.items[FRAGMENT]={n:'天上自選碎片',type:'misc',eff:'afk_asc_fragment',p:0,gachaWeight:0,c:'text-violet-300',img:'assets/icons/items/格利芬羽毛.png',d:'碎裂的天界卡面，邊緣仍透著微光。集滿 10 枚使用，換取 1 張天上卡自選。'};
-  DB.items[DIAMOND_CHOICE]={n:'鑽石卡自選（未收藏）',type:'misc',eff:'afk_asc_diamond_choice',p:0,gachaWeight:0,c:'c-card-diamond',img:'assets/icons/items/鑽石卡.png',d:'映著萬千魔物倒影的鑽石券。自選一隻尚未登錄鑽石卡的怪物（已登錄普卡至白金卡仍可選）；若已全數登錄，此券會留到有新卡可選。'};
-  DB.items[DSHARD]={n:'鑽石卡碎片',type:'misc',eff:'afk_asc_dshard',p:0,gachaWeight:0,c:'c-card-diamond',img:'assets/icons/items/品質鑽石.png',d:'天上卡合成失敗時迸落的鑽石碎屑，仍殘留著魔物的魂影。集滿 5 枚使用，合成 1 張隨機的尚未收藏鑽石卡。'};
-  DB.items[STSHARD]={n:'時空變身碎片',type:'misc',eff:'afk_asc_stshard',p:0,gachaWeight:0,c:'text-violet-300',img:'assets/icons/items/時空裂痕碎片.png',d:'自時空裂隙剝落的碎片，握在掌中能感覺光陰倒流。時空／聖衣卡合成失敗時取得：30 枚可指定 1 種時空變身（封印型態，效果減半），10 枚可解除 1 種時空變身的封印。'};
+  DB.items[ANYCHOICE]={n:'\u8b8a\u8eab\u5361\u81ea\u9078\uff08\u795e\u8a71\uff0f\u6642\u7a7a\uff0f\u5929\u4e0a\uff09',type:'misc',eff:'afk_asc_choice',p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/\u767d\u91d1\u5361.png',d:'\u6620\u8457\u4e09\u7a2e\u5149\u7684\u7a7a\u767d\u5361\u9762\u3002\u53ef\u81ea\u9078\u4e00\u5f35\u795e\u8a71\u3001\u6642\u7a7a\u6216\u5929\u4e0a\u5361\uff1a\u6c92\u6709\u7684\u6c38\u4e45\u89e3\u9396\uff0c\u5df2\u6709\u7684\u5347 1 \u661f\u3002'};
+  DB.items[CHOICE]={n:'\u5929\u4e0a\u5361\u81ea\u9078',type:'misc',eff:'afk_asc_choice',p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/\u767d\u91d1\u5361.png',d:'\u4ee5\u5929\u754c\u7fbd\u6bdb\u51dd\u6210\u7684\u7a7a\u767d\u5361\u9762\uff0c\u7b49\u5f85\u88ab\u5beb\u4e0a\u4e00\u500b\u540d\u5b57\u3002\u53ef\u81ea\u9078\u4e00\u5f35\u5929\u4e0a\u5361\uff1a\u6c92\u6709\u7684\u6c38\u4e45\u89e3\u9396\uff0c\u5df2\u6709\u7684\u5347 1 \u661f\u3002'};
+  DB.items[FRAGMENT]={n:'\u5929\u4e0a\u81ea\u9078\u788e\u7247',type:'misc',eff:'afk_asc_fragment',p:0,gachaWeight:0,c:'text-violet-300',img:'assets/icons/items/\u683c\u5229\u82ac\u7fbd\u6bdb.png',d:'\u788e\u88c2\u7684\u5929\u754c\u5361\u9762\uff0c\u908a\u7de3\u4ecd\u900f\u8457\u5fae\u5149\u3002\u96c6\u6eff 10 \u679a\u4f7f\u7528\uff0c\u63db\u53d6 1 \u5f35\u5929\u4e0a\u5361\u81ea\u9078\u3002'};
+  DB.items[DIAMOND_CHOICE]={n:'\u947d\u77f3\u5361\u81ea\u9078\uff08\u672a\u6536\u85cf\uff09',type:'misc',eff:'afk_asc_diamond_choice',p:0,gachaWeight:0,c:'c-card-diamond',img:'assets/icons/items/\u947d\u77f3\u5361.png',d:'\u6620\u8457\u842c\u5343\u9b54\u7269\u5012\u5f71\u7684\u947d\u77f3\u5238\u3002\u81ea\u9078\u4e00\u96bb\u5c1a\u672a\u767b\u9304\u947d\u77f3\u5361\u7684\u602a\u7269\uff08\u5df2\u767b\u9304\u666e\u5361\u81f3\u767d\u91d1\u5361\u4ecd\u53ef\u9078\uff09\uff1b\u82e5\u5df2\u5168\u6578\u767b\u9304\uff0c\u6b64\u5238\u6703\u7559\u5230\u6709\u65b0\u5361\u53ef\u9078\u3002'};
+  DB.items[DSHARD]={n:'\u947d\u77f3\u5361\u788e\u7247',type:'misc',eff:'afk_asc_dshard',p:0,gachaWeight:0,c:'c-card-diamond',img:'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png',d:'\u5929\u4e0a\u5361\u5408\u6210\u5931\u6557\u6642\u8ff8\u843d\u7684\u947d\u77f3\u788e\u5c51\uff0c\u4ecd\u6b98\u7559\u8457\u9b54\u7269\u7684\u9b42\u5f71\u3002\u96c6\u6eff 5 \u679a\u4f7f\u7528\uff0c\u5408\u6210 1 \u5f35\u96a8\u6a5f\u7684\u5c1a\u672a\u6536\u85cf\u947d\u77f3\u5361\u3002'};
+  DB.items[STSHARD]={n:'\u6642\u7a7a\u8b8a\u8eab\u788e\u7247',type:'misc',eff:'afk_asc_stshard',p:0,gachaWeight:0,c:'text-violet-300',img:'assets/icons/items/\u6642\u7a7a\u88c2\u75d5\u788e\u7247.png',d:'\u81ea\u6642\u7a7a\u88c2\u9699\u525d\u843d\u7684\u788e\u7247\uff0c\u63e1\u5728\u638c\u4e2d\u80fd\u611f\u89ba\u5149\u9670\u5012\u6d41\u3002\u6642\u7a7a\uff0f\u8056\u8863\u5361\u5408\u6210\u5931\u6557\u6642\u53d6\u5f97\uff1a30 \u679a\u53ef\u6307\u5b9a 1 \u7a2e\u6642\u7a7a\u8b8a\u8eab\uff08\u5c01\u5370\u578b\u614b\uff0c\u6548\u679c\u6e1b\u534a\uff09\uff0c10 \u679a\u53ef\u89e3\u9664 1 \u7a2e\u6642\u7a7a\u8b8a\u8eab\u7684\u5c01\u5370\u3002'};
   [CHOICE,ANYCHOICE,FRAGMENT,DIAMOND_CHOICE,DSHARD,STSHARD].forEach(function(id){
     if(typeof miscCatKey!=='function'||typeof MISC_CAT_ITEMS==='undefined')return;
     var k=miscCatKey(id,DB.items[id]);if(k&&MISC_CAT_ITEMS[k]&&!MISC_ITEM_CAT[id]){MISC_CAT_ITEMS[k].push(id);MISC_ITEM_CAT[id]=k;if(typeof OBTAINABLE_MISC!=='undefined')OBTAINABLE_MISC[id]=true;}
@@ -524,7 +524,7 @@
   }
 
   
-  var PICK_GROUPS=[['normal','一般變身'],['level','等級變身'],['mythic','神話'],['celestial','天上'],['spacetime','時空'],['samsara','聖衣'],['holy','神聖衣']];   
+  var PICK_GROUPS=[['normal','\u4e00\u822c\u8b8a\u8eab'],['level','\u7b49\u7d1a\u8b8a\u8eab'],['mythic','\u795e\u8a71'],['celestial','\u5929\u4e0a'],['spacetime','\u6642\u7a7a'],['samsara','\u8056\u8863'],['holy','\u795e\u8056\u8863']];   
   
   
   
@@ -539,15 +539,15 @@
   function selectionList() {
     var out=[],seen=Object.create(null),ring=hasPolyRing(),lv=Number(player.lv)||1;
     function add(f,c,g,sub,why){if(!f||seen[f.n])return;seen[f.n]=true;out.push({form:f,color:c||f.c||'c-card-diamond',group:g,sub:sub||'',off:why||''});}
-    function gate(f,needRing){if(!polyLit(f.n))return '未點亮';if(needRing&&!ring)return '需攜帶變形控制戒指';if(lv<f.lv)return '需 Lv'+f.lv;if(!polyFormMatchesEquippedWeapon(f))return '目前武器不能使用';return '';}
-    POLY_TIERS.forEach(function(t){t.forms.forEach(function(f){if(!isMonster(f.n))add(f,t.color,'level','Lv'+t.min+(t.max>=999?'+':'～'+t.max),gate(f,true));});});
-    CONTROL_ONLY_POLY_FORMS.forEach(function(f){if(!isMonster(f.n))add(f,f.c,'normal','控制戒指專用',gate(f,true));});
+    function gate(f,needRing){if(!polyLit(f.n))return '\u672a\u9ede\u4eae';if(needRing&&!ring)return '\u9700\u651c\u5e36\u8b8a\u5f62\u63a7\u5236\u6212\u6307';if(lv<f.lv)return '\u9700 Lv'+f.lv;if(!polyFormMatchesEquippedWeapon(f))return '\u76ee\u524d\u6b66\u5668\u4e0d\u80fd\u4f7f\u7528';return '';}
+    POLY_TIERS.forEach(function(t){t.forms.forEach(function(f){if(!isMonster(f.n))add(f,t.color,'level','Lv'+t.min+(t.max>=999?'+':'\uff5e'+t.max),gate(f,true));});});
+    CONTROL_ONLY_POLY_FORMS.forEach(function(f){if(!isMonster(f.n))add(f,f.c,'normal','\u63a7\u5236\u6212\u6307\u5c08\u7528',gate(f,true));});
     var mons=monsterNames();
-    mons.filter(function(n){return diamondOwned(n,player);}).forEach(function(n){add(monsterForm(n),'c-card-diamond','normal','已登錄鑽石卡');});
+    mons.filter(function(n){return diamondOwned(n,player);}).forEach(function(n){add(monsterForm(n),'c-card-diamond','normal','\u5df2\u767b\u9304\u947d\u77f3\u5361');});
     mons.map(function(n){return [n,nativeLv(n)];}).sort(function(a,b){return a[1]-b[1];}).forEach(function(x){
       var b=x[1]<10?[1,9]:x[1]<80?[Math.floor(x[1]/10)*10,Math.floor(x[1]/10)*10+9]:[80,999];
-      add(monsterForm(x[0]),'c-card-diamond','normal','怪物型態 Lv'+b[0]+(b[1]>=999?'+':'～'+b[1]),!polyLit(x[0])?'未點亮':lv<x[1]?'需 Lv'+x[1]:'');});
-    TIERS.forEach(function(t){catalog[t].forEach(function(r){add(clone(r.form),'text-yellow-300',t==='samsara'&&holyCloth(r.id,player)?'holy':t,'',owned(r.id,player)?'':'未點亮');});});
+      add(monsterForm(x[0]),'c-card-diamond','normal','\u602a\u7269\u578b\u614b Lv'+b[0]+(b[1]>=999?'+':'\uff5e'+b[1]),!polyLit(x[0])?'\u672a\u9ede\u4eae':lv<x[1]?'\u9700 Lv'+x[1]:'');});
+    TIERS.forEach(function(t){catalog[t].forEach(function(r){add(clone(r.form),'text-yellow-300',t==='samsara'&&holyCloth(r.id,player)?'holy':t,'',owned(r.id,player)?'':'\u672a\u9ede\u4eae');});});
     return out;
   }
   
@@ -558,14 +558,14 @@
       var sec=function(v){return Math.max(0,Number(v)||0).toFixed(2);},atk=null,cast=null,stun=null;
       if(f.atkApm!=null)atk=60/Math.max(1,f.atkApm);
       else if(f.apm){var fam=null;try{fam=player&&player.eq&&player.eq.wpn&&typeof atkSpdFamily==='function'?atkSpdFamily(player.eq.wpn.id):null;}catch(e){}
-        var v=(fam&&f.apm[fam])||f.apm['單手劍'];if(!v){for(var k in f.apm){if(f.apm[k]>0){v=f.apm[k];break;}}}atk=Math.round(6000/Math.max(1,v||60))/100;}
+        var v=(fam&&f.apm[fam])||f.apm['\u55ae\u624b\u528d'];if(!v){for(var k in f.apm){if(f.apm[k]>0){v=f.apm[k];break;}}}atk=Math.round(6000/Math.max(1,v||60))/100;}
       else if(f.atk!=null)atk=Math.round(f.atk*6000/1440)/100;
       if(f.castApm!=null)cast=60/Math.max(1,f.castApm);else if(f.cast!=null)cast=f.cast/10;
       if(f.stun!=null)stun=f.stun/10;
       var mv=f.wlk>0?Math.round(1600/f.wlk):100;
-      var head=['攻擊間隔 '+(atk!=null?sec(atk)+'秒':'同原職業'),'施法速度 '+(cast==null?'同原職業':cast>0?sec(cast)+'秒':'無間隔（只看技能冷卻）'),'受擊硬直 '+(stun==null?'同原職業':stun>0?sec(stun)+'秒':'無'),'移動速度 '+mv+'%'];
-      var rest=String(base||'').split('・').filter(function(x){return x&&!/^(攻擊間隔|施法速度|受擊硬直|移動速度)/.test(x);});
-      return head.concat(rest).join('・');
+      var head=['\u653b\u64ca\u9593\u9694 '+(atk!=null?sec(atk)+'\u79d2':'\u540c\u539f\u8077\u696d'),'\u65bd\u6cd5\u901f\u5ea6 '+(cast==null?'\u540c\u539f\u8077\u696d':cast>0?sec(cast)+'\u79d2':'\u7121\u9593\u9694\uff08\u53ea\u770b\u6280\u80fd\u51b7\u537b\uff09'),'\u53d7\u64ca\u786c\u76f4 '+(stun==null?'\u540c\u539f\u8077\u696d':stun>0?sec(stun)+'\u79d2':'\u7121'),'\u79fb\u52d5\u901f\u5ea6 '+mv+'%'];
+      var rest=String(base||'').split('\u30fb').filter(function(x){return x&&!/^(\u653b\u64ca\u9593\u9694|\u65bd\u6cd5\u901f\u5ea6|\u53d7\u64ca\u786c\u76f4|\u79fb\u52d5\u901f\u5ea6)/.test(x);});
+      return head.concat(rest).join('\u30fb');
     };
     window.polyFormDesc.__afkFull=true;
   }
@@ -576,8 +576,8 @@
     if(!enabled())return oldOpen.apply(this,arguments);
     oldOpen.apply(this,arguments);
     var list=document.getElementById('poly-modal-list'),modal=document.getElementById('poly-modal');if(!list||!modal)return;
-    var header=modal.querySelector('.panel-header');if(header)header.textContent='選擇變身';
-    var search=document.getElementById('afk-card-poly-search');if(!search){search=document.createElement('input');search.id='afk-card-poly-search';search.className='afk-ca-search';search.placeholder='搜尋變身名稱（搜尋時列出全部分區）';list.before(search);}search.value='';
+    var header=modal.querySelector('.panel-header');if(header)header.textContent='\u9078\u64c7\u8b8a\u8eab';
+    var search=document.getElementById('afk-card-poly-search');if(!search){search=document.createElement('input');search.id='afk-card-poly-search';search.className='afk-ca-search';search.placeholder='\u641c\u5c0b\u8b8a\u8eab\u540d\u7a31\uff08\u641c\u5c0b\u6642\u5217\u51fa\u5168\u90e8\u5206\u5340\uff09';list.before(search);}search.value='';
     var tabs=document.getElementById('afk-card-poly-tabs');if(!tabs){tabs=document.createElement('div');tabs.id='afk-card-poly-tabs';tabs.className='afk-ca-tabs';list.before(tabs);}
     var avail=selectionList(),cnt={},use={};avail.forEach(function(x){cnt[x.group]=(cnt[x.group]||0)+1;if(!x.off)use[x.group]=(use[x.group]||0)+1;});
     var cur=player.poly&&player.buffs&&player.buffs.poly>0&&avail.find(function(x){return x.form.n===player.poly.n;});
@@ -586,22 +586,22 @@
       var lvTxt=(x.form.lv>1&&x.group!=='mythic'&&x.group!=='celestial'&&x.group!=='spacetime'&&x.group!=='samsara'&&x.group!=='holy'?' <small class="afk-ca-lv">Lv'+escape(x.form.lv)+'</small>':'');
       
       var clTag='',clThumb='';
-      if((x.group==='samsara'||x.group==='holy')&&!x.off){try{var cr=rowFor(x.form),CP=window.LineageClothProgression,tag=cr&&sealed(cr.id,player)?'封印':(cr&&CP&&CP.label?CP.label(player,cr.id):'');
-        if(/^(神聖衣|血魔聖衣|鐵聖衣)$/.test(tag)&&window.__afkT3Opened&&window.__afkT3Opened(player))tag='匣之聖衣';
+      if((x.group==='samsara'||x.group==='holy')&&!x.off){try{var cr=rowFor(x.form),CP=window.LineageClothProgression,tag=cr&&sealed(cr.id,player)?'\u5c01\u5370':(cr&&CP&&CP.label?CP.label(player,cr.id):'');
+        if(/^(\u795e\u8056\u8863|\u8840\u9b54\u8056\u8863|\u9435\u8056\u8863)$/.test(tag)&&window.__afkT3Opened&&window.__afkT3Opened(player))tag='\u5323\u4e4b\u8056\u8863';
         var stN=cr&&!sealed(cr.id,player)?clothStarsOf(cr.id,player):-1;if(stN>=0)tag+=' '+starTxt(stN);
-        try{var SC=window.__afkSaintCloth;if(cr&&SC&&SC.usesOf&&!sealed(cr.id,player)&&!holyCloth(cr.id,player))tag+=(SC.dim&&SC.dim(cr.id,player)?'・失去光輝':'・光輝 '+Math.max(0,SC.USES-SC.usesOf(cr.id,player))+'／'+SC.USES);}catch(e2){}   
-        if(tag)clTag='<small class="afk-ca-lv" style="color:'+(/神聖衣|血魔|鐵聖衣|匣之/.test(tag)?'#fde68a':/碎裂|待/.test(tag)?'#fca5a5':'#cbd5e1')+'">'+escape(tag)+'</small>';
+        try{var SC=window.__afkSaintCloth;if(cr&&SC&&SC.usesOf&&!sealed(cr.id,player)&&!holyCloth(cr.id,player))tag+=(SC.dim&&SC.dim(cr.id,player)?'\u30fb\u5931\u53bb\u5149\u8f1d':'\u30fb\u5149\u8f1d '+Math.max(0,SC.USES-SC.usesOf(cr.id,player))+'\uff0f'+SC.USES);}catch(e2){}   
+        if(tag)clTag='<small class="afk-ca-lv" style="color:'+(/\u795e\u8056\u8863|\u8840\u9b54|\u9435\u8056\u8863|\u5323\u4e4b/.test(tag)?'#fde68a':/\u788e\u88c2|\u5f85/.test(tag)?'#fca5a5':'#cbd5e1')+'">'+escape(tag)+'</small>';
         if(cr&&holyCloth(cr.id,player))clThumb=window.__afkClothThumb(x.form.n,true,player);
       }catch(e){}}
       if(iconView()){   
-        b.className='btn afk-ca-form afk-ca-tile'+(cur&&cur.form.n===x.form.n?' afk-ca-cur':'');b.title=x.form.n+(x.off?'（'+x.off+'）':'')+'\n'+polyFormDesc(x.form);
+        b.className='btn afk-ca-form afk-ca-tile'+(cur&&cur.form.n===x.form.n?' afk-ca-cur':'');b.title=x.form.n+(x.off?'\uff08'+x.off+'\uff09':'')+'\n'+polyFormDesc(x.form);
         b.innerHTML=(clThumb||(window.__afkFormThumb?window.__afkFormThumb(x.form.n,true).replace('<img ','<img loading="lazy" '):''))+'<strong class="'+escape(x.color)+'">'+escape(x.form.n)+'</strong>'+(lvTxt?'<small class="afk-ca-lv">'+lvTxt.replace(/<[^>]+>/g,'').trim()+'</small>':'')+clTag+(x.off?'<b class="afk-ca-off">'+escape(x.off)+'</b>':'');
       } else
-      b.innerHTML='<strong class="'+escape(x.color)+'">'+escape(x.form.n)+lvTxt+clTag+'</strong><span>'+(x.off?'<b class="afk-ca-off">'+escape(x.off)+'</b>・':'')+escape(polyFormDesc(x.form))+'</span>';
+      b.innerHTML='<strong class="'+escape(x.color)+'">'+escape(x.form.n)+lvTxt+clTag+'</strong><span>'+(x.off?'<b class="afk-ca-off">'+escape(x.off)+'</b>\u30fb':'')+escape(polyFormDesc(x.form))+'</span>';
       if(x.off){b.disabled=true;b.classList.add('afk-ca-dim');b.dataset.off=x.off;}else b.onclick=function(){confirmPolySelect(uid,x.form.n);};return b;}
     function head(t){var h=document.createElement('div');h.className='afk-ca-sub';h.textContent=t;return h;}
     function draw(){var q=search.value.trim();list.innerHTML='';tabs.innerHTML='';
-      PICK_GROUPS.forEach(function(g){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-tab'+(g[0]===pickTab&&!q?' on':'');b.disabled=!cnt[g[0]];b.textContent=(g[0]==='holy'&&window.__afkT3Opened&&window.__afkT3Opened(player)?'匣之聖衣':g[1])+' '+(use[g[0]]||0)+'/'+(cnt[g[0]]||0);b.onclick=function(){pickTab=g[0];search.value='';draw();};tabs.appendChild(b);});
+      PICK_GROUPS.forEach(function(g){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-tab'+(g[0]===pickTab&&!q?' on':'');b.disabled=!cnt[g[0]];b.textContent=(g[0]==='holy'&&window.__afkT3Opened&&window.__afkT3Opened(player)?'\u5323\u4e4b\u8056\u8863':g[1])+' '+(use[g[0]]||0)+'/'+(cnt[g[0]]||0);b.onclick=function(){pickTab=g[0];search.value='';draw();};tabs.appendChild(b);});
       var shownN=function(n){try{var kn=window.__afkKnightNames;return kn&&kn.poly&&kn.poly.text?kn.poly.text(n):n;}catch(e){return n;}};   
       var rows=avail.filter(function(x){return q?(x.form.n.indexOf(q)>=0||shownN(x.form.n).indexOf(q)>=0):x.group===pickTab;});
       
@@ -610,11 +610,11 @@
       
       if(!q&&(pickTab==='samsara'||pickTab==='holy')){var info=document.createElement('div');info.className='afk-ca-tip';info.id='afk-ca-clothinfo';list.appendChild(info);
         var paintInfo=function(){if(!info.isConnected)return false;var cd=samsaraCd(player),ft=Math.floor((Number(data(player).samsaraFight)||0)/600),t;
-          if(cd>0){var s2=Math.ceil(cd/1000),mm=Math.floor(s2/60),ss=s2%60;t='聖衣冷卻中：還要 '+mm+' 分 '+(ss<10?'0':'')+ss+' 秒。冷卻中只能穿修復過的聖衣（星鑄師升階過的、神聖衣），其他聖衣要等冷卻結束。';}
-          else t='聖衣可以穿。沒回村莊連續戰鬥滿 30 分鐘會自動解除，並冷卻 30 分鐘（目前 '+ft+'／30 分鐘；回村莊就歸零）。修復過的聖衣沒有這個限制。';
+          if(cd>0){var s2=Math.ceil(cd/1000),mm=Math.floor(s2/60),ss=s2%60;t='\u8056\u8863\u51b7\u537b\u4e2d\uff1a\u9084\u8981 '+mm+' \u5206 '+(ss<10?'0':'')+ss+' \u79d2\u3002\u51b7\u537b\u4e2d\u53ea\u80fd\u7a7f\u4fee\u5fa9\u904e\u7684\u8056\u8863\uff08\u661f\u9444\u5e2b\u5347\u968e\u904e\u7684\u3001\u795e\u8056\u8863\uff09\uff0c\u5176\u4ed6\u8056\u8863\u8981\u7b49\u51b7\u537b\u7d50\u675f\u3002';}
+          else t='\u8056\u8863\u53ef\u4ee5\u7a7f\u3002\u6c92\u56de\u6751\u838a\u9023\u7e8c\u6230\u9b25\u6eff 30 \u5206\u9418\u6703\u81ea\u52d5\u89e3\u9664\uff0c\u4e26\u51b7\u537b 30 \u5206\u9418\uff08\u76ee\u524d '+ft+'\uff0f30 \u5206\u9418\uff1b\u56de\u6751\u838a\u5c31\u6b78\u96f6\uff09\u3002\u4fee\u5fa9\u904e\u7684\u8056\u8863\u6c92\u6709\u9019\u500b\u9650\u5236\u3002';
           if(info.textContent!==t)info.textContent=t;info.style.color=cd>0?'#fca5a5':'';return true;};
         paintInfo();var infoTimer=setInterval(function(){if(!paintInfo())clearInterval(infoTimer);},1000);}
-      if(rows.some(function(x){return x.off==='未點亮';})){var tip=document.createElement('div');tip.className='afk-ca-tip';tip.textContent='灰色「未點亮」＝還沒在變身收集冊登錄：打倒同等級的怪物會掉這種變身的變身卡，登錄後就能變（收藏 → 🦋 變身）。';list.appendChild(tip);}
+      if(rows.some(function(x){return x.off==='\u672a\u9ede\u4eae';})){var tip=document.createElement('div');tip.className='afk-ca-tip';tip.textContent='\u7070\u8272\u300c\u672a\u9ede\u4eae\u300d\uff1d\u9084\u6c92\u5728\u8b8a\u8eab\u6536\u96c6\u518a\u767b\u9304\uff1a\u6253\u5012\u540c\u7b49\u7d1a\u7684\u602a\u7269\u6703\u6389\u9019\u7a2e\u8b8a\u8eab\u7684\u8b8a\u8eab\u5361\uff0c\u767b\u9304\u5f8c\u5c31\u80fd\u8b8a\uff08\u6536\u85cf \u2192 \ud83e\udd8b \u8b8a\u8eab\uff09\u3002';list.appendChild(tip);}
       var lastG=null,secs=[],sec=null;
       rows.forEach(function(x){
         if(q&&x.group!==lastG){lastG=x.group;sec=null;list.appendChild(head((PICK_GROUPS.find(function(g){return g[0]===x.group;})||[0,''])[1]));}
@@ -623,30 +623,30 @@
           else sec={key:x.group+'|',host:list,n:0};
         }
         sec.n++;if(iconView()){if(!sec.grid){sec.grid=document.createElement('div');sec.grid.className='afk-ca-grid';sec.host.appendChild(sec.grid);}sec.grid.appendChild(btn(x));}else sec.host.appendChild(btn(x));});
-      secs.forEach(function(c){c.sum.textContent=c.name+'（可用 '+c.ok+'／'+c.n+'）';var curIn=cur&&c.host.querySelector('[data-card-form="'+String(cur.form.n).replace(/"/g,'')+'"]');c.host.open=!!q||!!curIn||(c.ok>0&&(secs.length===1||rows.length<=80||c.n<=12));});
-      if(!rows.length)list.textContent=avail.length?'找不到符合的變身。':'等級越高能變的怪物越多；也可以攜帶變形控制戒指。';
+      secs.forEach(function(c){c.sum.textContent=c.name+'\uff08\u53ef\u7528 '+c.ok+'\uff0f'+c.n+'\uff09';var curIn=cur&&c.host.querySelector('[data-card-form="'+String(cur.form.n).replace(/"/g,'')+'"]');c.host.open=!!q||!!curIn||(c.ok>0&&(secs.length===1||rows.length<=80||c.n<=12));});
+      if(!rows.length)list.textContent=avail.length?'\u627e\u4e0d\u5230\u7b26\u5408\u7684\u8b8a\u8eab\u3002':'\u7b49\u7d1a\u8d8a\u9ad8\u80fd\u8b8a\u7684\u602a\u7269\u8d8a\u591a\uff1b\u4e5f\u53ef\u4ee5\u651c\u5e36\u8b8a\u5f62\u63a7\u5236\u6212\u6307\u3002';
     }
     var vt=document.getElementById('afk-card-poly-view');if(!vt){vt=document.createElement('button');vt.id='afk-card-poly-view';vt.type='button';vt.className='btn afk-ca-viewbtn';search.after(vt);}
-    vt.textContent=iconView()?'☰ 改成列表（看說明）':'🖼 改成圖示';vt.onclick=function(){try{localStorage.setItem('afk_poly_view',iconView()?'list':'icon');}catch(e){}vt.textContent=iconView()?'☰ 改成列表（看說明）':'🖼 改成圖示';draw();};
+    vt.textContent=iconView()?'\u2630 \u6539\u6210\u5217\u8868\uff08\u770b\u8aaa\u660e\uff09':'\ud83d\uddbc \u6539\u6210\u5716\u793a';vt.onclick=function(){try{localStorage.setItem('afk_poly_view',iconView()?'list':'icon');}catch(e){}vt.textContent=iconView()?'\u2630 \u6539\u6210\u5217\u8868\uff08\u770b\u8aaa\u660e\uff09':'\ud83d\uddbc \u6539\u6210\u5716\u793a';draw();};
     search.oninput=draw;draw();
     var back=document.getElementById('afk-card-poly-back');if(back)back.remove();
-    if(player._afkPolyPick){back=document.createElement('button');back.id='afk-card-poly-back';back.type='button';back.className='btn';back.textContent='改回裝備的專屬變身（目前指定：'+player._afkPolyPick+'）';back.onclick=function(){clearPick();try{closePolyModal();}catch(e){}};tabs.before(back);}
+    if(player._afkPolyPick){back=document.createElement('button');back.id='afk-card-poly-back';back.type='button';back.className='btn';back.textContent='\u6539\u56de\u88dd\u5099\u7684\u5c08\u5c6c\u8b8a\u8eab\uff08\u76ee\u524d\u6307\u5b9a\uff1a'+player._afkPolyPick+'\uff09';back.onclick=function(){clearPick();try{closePolyModal();}catch(e){}};tabs.before(back);}
   };
   
   window.__afkPolyOverride=function(p){
     try{return !!(enabled()&&p&&typeof player!=='undefined'&&p===player&&p._afkPolyPick&&p.poly&&p.buffs&&p.buffs.poly>0&&p.poly.n===p._afkPolyPick);}catch(e){return false;}
   };
-  function clearPick(){if(!player)return;delete player._afkPolyPick;try{calcStats();renderTabs(true);updateUI();saveGame();}catch(e){}say('已改回裝備的專屬變身。');}
+  function clearPick(){if(!player)return;delete player._afkPolyPick;try{calcStats();renderTabs(true);updateUI();saveGame();}catch(e){}say('\u5df2\u6539\u56de\u88dd\u5099\u7684\u5c08\u5c6c\u8b8a\u8eab\u3002');}
   var oldConfirm=window.confirmPolySelect;
   window.confirmPolySelect=function(uid,name){
     if(!enabled())return oldConfirm.apply(this,arguments);
     var found=findPolyForm(name);
-    if(!(byName[name]?owned(byName[name].id,player):polyLit(name)||(isMonster(name)&&diamondOwned(name,player)))){say('「'+name+'」還沒點亮，點亮後才能變身。');return false;}
+    if(!(byName[name]?owned(byName[name].id,player):polyLit(name)||(isMonster(name)&&diamondOwned(name,player)))){say('\u300c'+name+'\u300d\u9084\u6c92\u9ede\u4eae\uff0c\u9ede\u4eae\u5f8c\u624d\u80fd\u8b8a\u8eab\u3002');return false;}
     if(!found||!relevant(found.form))return oldConfirm.apply(this,arguments);
     var error=ready(),it=player&&player.inv&&player.inv.find(function(x){return x.uid===uid;}),d=it&&DB.items[it.id];
     if(error){say(error);return false;}
-    if(!it || count(it)<1 || !d || !(d.eff==='poly'||d.ttmiAction==='poly'||d.ttmiControlledPoly)){say('你身上沒有變形卷軸。');return false;}
-    var f=resolve(found.form,player);if(!f){say(isMonster(name)?'等級還不夠變成「'+name+'」（需 Lv'+nativeLv(name)+'）。':'請先取得這張變身卡。');return false;}
+    if(!it || count(it)<1 || !d || !(d.eff==='poly'||d.ttmiAction==='poly'||d.ttmiControlledPoly)){say('\u4f60\u8eab\u4e0a\u6c92\u6709\u8b8a\u5f62\u5377\u8ef8\u3002');return false;}
+    var f=resolve(found.form,player);if(!f){say(isMonster(name)?'\u7b49\u7d1a\u9084\u4e0d\u5920\u8b8a\u6210\u300c'+name+'\u300d\uff08\u9700 Lv'+nativeLv(name)+'\uff09\u3002':'\u8acb\u5148\u53d6\u5f97\u9019\u5f35\u8b8a\u8eab\u5361\u3002');return false;}
     
     
     var lookup=window.findPolyForm,before=count(it);f.lv=0;f.controlOnly=false;
@@ -659,30 +659,30 @@
   window.useItem=function(uid,silent){
     var it=player&&player.inv&&player.inv.find(function(x){return x.uid===uid;}),d=it&&DB.items[it.id];if(!d)return oldUse.apply(this,arguments);
     if(!enabled()){
-      if(/^afk_asc_/.test(d.eff)){if(!silent)say('鑽石變身與高階卡合成功能目前停用，道具已保留。');return false;}
+      if(/^afk_asc_/.test(d.eff)){if(!silent)say('\u947d\u77f3\u8b8a\u8eab\u8207\u9ad8\u968e\u5361\u5408\u6210\u529f\u80fd\u76ee\u524d\u505c\u7528\uff0c\u9053\u5177\u5df2\u4fdd\u7559\u3002');return false;}
       return oldUse.apply(this,arguments);
     }
     if(/^afk_asc_/.test(d.eff)){
       if(silent)return;var error=ready();if(error){say(error);return;}
-      if(it.lock){say('這件道具已上鎖，請先解鎖。');return;}
+      if(it.lock){say('\u9019\u4ef6\u9053\u5177\u5df2\u4e0a\u9396\uff0c\u8acb\u5148\u89e3\u9396\u3002');return;}
       if(d.eff==='afk_asc_dshard'){exchangeDiamondShards();return;}
       if(d.eff==='afk_asc_stshard'){openSpacetimePick();return;}
       if(d.eff==='afk_asc_diamond_choice'){openDiamondChoice(uid);return;}
       if(d.eff==='afk_asc_choice'){openChoice(uid);return;}
       if(d.eff==='afk_asc_fragment'){exchangeFragments();return;}
-      var r=transaction(function(){var row=byId[d.cardAscensionId];if(!row)return {ok:false,msg:'這張卡片尚未開放。'};if(!take([it],1))return {ok:false,msg:'卡片數量不足。'};return {ok:true,reward:grant(row)};});
-      if(r.ok)say(r.reward.kind==='duplicate'?'此卡已解鎖，返還「'+r.reward.n+'」。':'已永久解鎖「'+r.reward.n+'」。');else if(r.msg)say(r.msg);return r;
+      var r=transaction(function(){var row=byId[d.cardAscensionId];if(!row)return {ok:false,msg:'\u9019\u5f35\u5361\u7247\u5c1a\u672a\u958b\u653e\u3002'};if(!take([it],1))return {ok:false,msg:'\u5361\u7247\u6578\u91cf\u4e0d\u8db3\u3002'};return {ok:true,reward:grant(row)};});
+      if(r.ok)say(r.reward.kind==='duplicate'?'\u6b64\u5361\u5df2\u89e3\u9396\uff0c\u8fd4\u9084\u300c'+r.reward.n+'\u300d\u3002':'\u5df2\u6c38\u4e45\u89e3\u9396\u300c'+r.reward.n+'\u300d\u3002');else if(r.msg)say(r.msg);return r;
     }
     if(d.eff==='poly'||d.ttmiAction==='poly'||d.ttmiControlledPoly){
       var err=ready();if(err){if(!silent)say(err);return;}
-      if(d.ttmiRiftOnly&&!(window.AFK_TTMI_ITEMS&&AFK_TTMI_ITEMS.inRift())){if(!silent)say('這件補給只在時空裂痕中才會回應你。');return;}
-      if(d.ttmiPolyForm&&isMonster(d.ttmiPolyForm)&&!formOk(d.ttmiPolyForm,player)){if(!silent)say('等級還不夠變成「'+d.ttmiPolyForm+'」（需 Lv'+nativeLv(d.ttmiPolyForm)+'）。');return;}
+      if(d.ttmiRiftOnly&&!(window.AFK_TTMI_ITEMS&&AFK_TTMI_ITEMS.inRift())){if(!silent)say('\u9019\u4ef6\u88dc\u7d66\u53ea\u5728\u6642\u7a7a\u88c2\u75d5\u4e2d\u624d\u6703\u56de\u61c9\u4f60\u3002');return;}
+      if(d.ttmiPolyForm&&isMonster(d.ttmiPolyForm)&&!formOk(d.ttmiPolyForm,player)){if(!silent)say('\u7b49\u7d1a\u9084\u4e0d\u5920\u8b8a\u6210\u300c'+d.ttmiPolyForm+'\u300d\uff08\u9700 Lv'+nativeLv(d.ttmiPolyForm)+'\uff09\u3002');return;}
       if(!d.ttmiPolyForm && !silent && (hasPolyRing()||selectionList().length)){
         if(!d.ttmiSourceId){openPolySelect(uid);return;}
         var selectionRing=window.hasPolyRing;window.hasPolyRing=function(){return true;};
         try{return oldUse.apply(this,arguments);}finally{window.hasPolyRing=selectionRing;}
       }
-      if(!d.ttmiPolyForm && !(silent&&player.poly&&canUseForm(player.poly,player)) && !polyRandomCandidates().length){if(!silent)say('眼下沒有可借用的形貌，卷軸已收回行囊。');return;}
+      if(!d.ttmiPolyForm && !(silent&&player.poly&&canUseForm(player.poly,player)) && !polyRandomCandidates().length){if(!silent)say('\u773c\u4e0b\u6c92\u6709\u53ef\u501f\u7528\u7684\u5f62\u8c8c\uff0c\u5377\u8ef8\u5df2\u6536\u56de\u884c\u56ca\u3002');return;}
       if(silent&&player.poly&&relevant(player.poly)&&canUseForm(player.poly,player)){
         
         
@@ -698,25 +698,25 @@
     if(!div||!enabled())return;
     var old=div.querySelector('#afk-card-ascension-synth');if(old)old.remove();
     var s=status(player),box=document.createElement('section');box.id='afk-card-ascension-synth';box.className='afk-ca-panel';
-    box.innerHTML='<h3>高階變身卡合成</h3><p class="afk-lore">「把五張卡的魂影放進爐裡吧。成與不成，皆是命數。」——至幻者</p><p>每次消耗 5 張背包內的材料卡，圖鑑已登錄的收藏保留。各階分別累計連敗；連敗 10 次後，第 11 次必定成功。</p><div>可用材料：'+s.tiers.map(function(t){return RULES[t.tier].mat+' <b>'+t.mat+'</b>';}).join('　')+'</div>';
+    box.innerHTML='<h3>\u9ad8\u968e\u8b8a\u8eab\u5361\u5408\u6210</h3><p class="afk-lore">\u300c\u628a\u4e94\u5f35\u5361\u7684\u9b42\u5f71\u653e\u9032\u7210\u88e1\u5427\u3002\u6210\u8207\u4e0d\u6210\uff0c\u7686\u662f\u547d\u6578\u3002\u300d\u2014\u2014\u81f3\u5e7b\u8005</p><p>\u6bcf\u6b21\u6d88\u8017 5 \u5f35\u80cc\u5305\u5167\u7684\u6750\u6599\u5361\uff0c\u5716\u9451\u5df2\u767b\u9304\u7684\u6536\u85cf\u4fdd\u7559\u3002\u5404\u968e\u5206\u5225\u7d2f\u8a08\u9023\u6557\uff1b\u9023\u6557 10 \u6b21\u5f8c\uff0c\u7b2c 11 \u6b21\u5fc5\u5b9a\u6210\u529f\u3002</p><div>\u53ef\u7528\u6750\u6599\uff1a'+s.tiers.map(function(t){return RULES[t.tier].mat+' <b>'+t.mat+'</b>';}).join('\u3000')+'</div>';
     s.tiers.forEach(function(t){var line=document.createElement('div');line.className='afk-ca-tier';
-      line.innerHTML='<strong style="color:'+RULES[t.tier].color+'">'+t.n+'卡</strong><span>成功率 '+Math.round(t.rate*100)+'%'+(t.tier==='spacetime'&&t.rate>RULES.spacetime.rate?'（失敗累加，最高 50%）':'')+' · '+(t.guaranteed?'本次必定成功':'連敗 '+t.failures+'/10')+'</span><small>'+escape(RULES[t.tier].fail)+'</small>';
+      line.innerHTML='<strong style="color:'+RULES[t.tier].color+'">'+t.n+'\u5361</strong><span>\u6210\u529f\u7387 '+Math.round(t.rate*100)+'%'+(t.tier==='spacetime'&&t.rate>RULES.spacetime.rate?'\uff08\u5931\u6557\u7d2f\u52a0\uff0c\u6700\u9ad8 50%\uff09':'')+' · '+(t.guaranteed?'\u672c\u6b21\u5fc5\u5b9a\u6210\u529f':'\u9023\u6557 '+t.failures+'/10')+'</span><small>'+escape(RULES[t.tier].fail)+'</small>';
       var b=document.createElement('button');b.type='button';b.className='btn';b.dataset.ascendTier=t.tier;b.disabled=!t.unlocked||t.mat<5||!t.total;
-      b.textContent=!t.unlocked?(t.tier==='mythic'?'任一地區圖鑑全白金後開放':t.tier==='samsara'?'時空變身收集滿 '+poolOf('spacetime').length+' 種後開放':'神話收集 '+Math.ceil(catalog.mythic.length/2)+' 種後開放'):'合成'+t.n+'卡'+(t.mat<5?'（材料 '+t.mat+'/5）':'')+' · 已收集 '+t.owned+'/'+t.total+' 種';
+      b.textContent=!t.unlocked?(t.tier==='mythic'?'\u4efb\u4e00\u5730\u5340\u5716\u9451\u5168\u767d\u91d1\u5f8c\u958b\u653e':t.tier==='samsara'?'\u6642\u7a7a\u8b8a\u8eab\u6536\u96c6\u6eff '+poolOf('spacetime').length+' \u7a2e\u5f8c\u958b\u653e':'\u795e\u8a71\u6536\u96c6 '+Math.ceil(catalog.mythic.length/2)+' \u7a2e\u5f8c\u958b\u653e'):'\u5408\u6210'+t.n+'\u5361'+(t.mat<5?'\uff08\u6750\u6599 '+t.mat+'/5\uff09':'')+' · \u5df2\u6536\u96c6 '+t.owned+'/'+t.total+' \u7a2e';
       b.onclick=function(){synthesize(t.tier);};line.appendChild(b);
       var times=Math.floor(t.mat/5);
-      if(t.unlocked&&t.total&&times>=2){var ball=document.createElement('button');ball.type='button';ball.className='btn';ball.dataset.ascendAll=t.tier;ball.textContent='全部合成（'+times+' 次，用掉 '+times*5+' 張）';
+      if(t.unlocked&&t.total&&times>=2){var ball=document.createElement('button');ball.type='button';ball.className='btn';ball.dataset.ascendAll=t.tier;ball.textContent='\u5168\u90e8\u5408\u6210\uff08'+times+' \u6b21\uff0c\u7528\u6389 '+times*5+' \u5f35\uff09';
         ball.onclick=function(){var go=function(){synthesizeAll(t.tier);};
-          if(window.AFK_UI&&AFK_UI.confirm)AFK_UI.confirm({title:'一口氣合成'+t.n+'卡',message:'把背包裡未鎖定的'+RULES[t.tier].mat+'全部拿去合成：最多 '+times+' 次、用掉 '+times*5+' 張。\n機率、連敗保底與失敗補償都跟一次一次按一樣。',okText:'全部合成',cancelText:'取消',onOk:go});
-          else if(confirm('把未鎖定的'+RULES[t.tier].mat+'全部拿去合成（'+times+' 次）？'))go();};
+          if(window.AFK_UI&&AFK_UI.confirm)AFK_UI.confirm({title:'\u4e00\u53e3\u6c23\u5408\u6210'+t.n+'\u5361',message:'\u628a\u80cc\u5305\u88e1\u672a\u9396\u5b9a\u7684'+RULES[t.tier].mat+'\u5168\u90e8\u62ff\u53bb\u5408\u6210\uff1a\u6700\u591a '+times+' \u6b21\u3001\u7528\u6389 '+times*5+' \u5f35\u3002\n\u6a5f\u7387\u3001\u9023\u6557\u4fdd\u5e95\u8207\u5931\u6557\u88dc\u511f\u90fd\u8ddf\u4e00\u6b21\u4e00\u6b21\u6309\u4e00\u6a23\u3002',okText:'\u5168\u90e8\u5408\u6210',cancelText:'\u53d6\u6d88',onOk:go});
+          else if(confirm('\u628a\u672a\u9396\u5b9a\u7684'+RULES[t.tier].mat+'\u5168\u90e8\u62ff\u53bb\u5408\u6210\uff08'+times+' \u6b21\uff09\uff1f'))go();};
         line.appendChild(ball);}
       box.appendChild(line);
     });
     var bottom=document.createElement('div');bottom.className='afk-ca-actions';
-    var open=document.createElement('button');open.type='button';open.className='btn';open.textContent='查看變身收藏';open.onclick=openCollection;bottom.appendChild(open);
-    var ex=document.createElement('button');ex.type='button';ex.className='btn';ex.textContent='碎片 '+s.fragments+'/10 · 兌換天上自選';ex.disabled=s.fragments<10;ex.onclick=exchangeFragments;if(s.fragments>0)bottom.appendChild(ex);
-    var ds=document.createElement('button');ds.type='button';ds.className='btn';ds.textContent='鑽石卡碎片 '+s.diamondShards+'/'+DSHARD_COST+' · 合成未收藏鑽石卡';ds.disabled=s.diamondShards<DSHARD_COST;ds.onclick=exchangeDiamondShards;bottom.appendChild(ds);
-    var st=document.createElement('button');st.type='button';st.className='btn';st.textContent='時空變身碎片 '+s.spacetimeShards+' · 指定（'+ST_PICK+'）／解除封印（'+ST_UNSEAL+'）';st.onclick=openSpacetimePick;bottom.appendChild(st);
+    var open=document.createElement('button');open.type='button';open.className='btn';open.textContent='\u67e5\u770b\u8b8a\u8eab\u6536\u85cf';open.onclick=openCollection;bottom.appendChild(open);
+    var ex=document.createElement('button');ex.type='button';ex.className='btn';ex.textContent='\u788e\u7247 '+s.fragments+'/10 · \u514c\u63db\u5929\u4e0a\u81ea\u9078';ex.disabled=s.fragments<10;ex.onclick=exchangeFragments;if(s.fragments>0)bottom.appendChild(ex);
+    var ds=document.createElement('button');ds.type='button';ds.className='btn';ds.textContent='\u947d\u77f3\u5361\u788e\u7247 '+s.diamondShards+'/'+DSHARD_COST+' · \u5408\u6210\u672a\u6536\u85cf\u947d\u77f3\u5361';ds.disabled=s.diamondShards<DSHARD_COST;ds.onclick=exchangeDiamondShards;bottom.appendChild(ds);
+    var st=document.createElement('button');st.type='button';st.className='btn';st.textContent='\u6642\u7a7a\u8b8a\u8eab\u788e\u7247 '+s.spacetimeShards+' · \u6307\u5b9a\uff08'+ST_PICK+'\uff09\uff0f\u89e3\u9664\u5c01\u5370\uff08'+ST_UNSEAL+'\uff09';st.onclick=openSpacetimePick;bottom.appendChild(st);
     box.appendChild(bottom);div.appendChild(box);
   }
   if(typeof window.renderCardSynth==='function'){
@@ -726,7 +726,7 @@
   function closeCollection(){var layer=modalLayer;modalLayer=null;if(layer&&window.AFK_UI)AFK_UI.closeLayer(layer);hideCollection();}
   function createModal(title){
     closeCollection();var m=document.createElement('div');m.id='afk-card-ascension-modal';m.className='afk-ca-overlay';
-    m.innerHTML='<section class="afk-ca-dialog" role="dialog" aria-modal="true" aria-labelledby="afk-card-ascension-title"><header><strong id="afk-card-ascension-title">'+escape(title)+'</strong><button type="button" data-close>關閉</button></header><div id="afk-card-ascension-body"></div></section>';
+    m.innerHTML='<section class="afk-ca-dialog" role="dialog" aria-modal="true" aria-labelledby="afk-card-ascension-title"><header><strong id="afk-card-ascension-title">'+escape(title)+'</strong><button type="button" data-close>\u95dc\u9589</button></header><div id="afk-card-ascension-body"></div></section>';
     m.onclick=function(e){if(e.target===m)closeCollection();};m.querySelector('[data-close]').onclick=closeCollection;document.body.appendChild(m);
     if(window.AFK_TOGGLES&&AFK_TOGGLES.applyBannerPad)AFK_TOGGLES.applyBannerPad(m);
     else if(window.AFK_BANNER){AFK_BANNER.remeasure();m.style.paddingTop='calc(var(--orig-bar-h, 0px) + 14px)';}
@@ -735,42 +735,42 @@
   }
   function drawCollection(){
     var host=document.getElementById('afk-card-ascension-collection');if(!host)return;host.innerHTML='';
-    TIERS.forEach(function(t){var h=document.createElement('h3');h.textContent=RULES[t].n+'卡';h.style.color=RULES[t].color;host.appendChild(h);
-      catalog[t].forEach(function(row){var el=document.createElement('div');el.className='afk-ca-tier';el.innerHTML='<strong>'+escape(row.n)+' · '+(!owned(row.id,player)?'未點亮':sealed(row.id,player)?'封印中':t==='samsara'?clothTierName(row.id):'★'+starsOf(row.id,player)+'/7')+'</strong><small>'+escape(row.desc)+'</small>';host.appendChild(el);});
+    TIERS.forEach(function(t){var h=document.createElement('h3');h.textContent=RULES[t].n+'\u5361';h.style.color=RULES[t].color;host.appendChild(h);
+      catalog[t].forEach(function(row){var el=document.createElement('div');el.className='afk-ca-tier';el.innerHTML='<strong>'+escape(row.n)+' · '+(!owned(row.id,player)?'\u672a\u9ede\u4eae':sealed(row.id,player)?'\u5c01\u5370\u4e2d':t==='samsara'?clothTierName(row.id):'\u2605'+starsOf(row.id,player)+'/7')+'</strong><small>'+escape(row.desc)+'</small>';host.appendChild(el);});
     });
   }
   function openCollection(){
     if(!enabled()||!player||!player.cls)return;
     if(syncUnlocks(player))saveGame();
-    var host=createModal('變身卡收藏');host.innerHTML='<p>取得鑽石卡可選擇該怪物變身；高階卡首次取得後永久解鎖。</p><div class="afk-ca-actions"><button type="button" class="btn" data-poly>使用卷軸變身</button></div><div id="afk-card-ascension-collection"></div>';
-    host.querySelector('[data-poly]').onclick=function(){var it=player.inv.find(function(x){return x.id==='scroll_poly'&&count(x)>0;});if(!it){say('你身上沒有變形卷軸。');return;}closeCollection();useItem(it.uid);};drawCollection();
+    var host=createModal('\u8b8a\u8eab\u5361\u6536\u85cf');host.innerHTML='<p>\u53d6\u5f97\u947d\u77f3\u5361\u53ef\u9078\u64c7\u8a72\u602a\u7269\u8b8a\u8eab\uff1b\u9ad8\u968e\u5361\u9996\u6b21\u53d6\u5f97\u5f8c\u6c38\u4e45\u89e3\u9396\u3002</p><div class="afk-ca-actions"><button type="button" class="btn" data-poly>\u4f7f\u7528\u5377\u8ef8\u8b8a\u8eab</button></div><div id="afk-card-ascension-collection"></div>';
+    host.querySelector('[data-poly]').onclick=function(){var it=player.inv.find(function(x){return x.id==='scroll_poly'&&count(x)>0;});if(!it){say('\u4f60\u8eab\u4e0a\u6c92\u6709\u8b8a\u5f62\u5377\u8ef8\u3002');return;}closeCollection();useItem(it.uid);};drawCollection();
   }
   function openChoice(uid){
     
     var src=player&&player.inv&&player.inv.find(function(x){return x.uid===uid;}),any=!!(src&&src.id===ANYCHOICE);
-    var host=createModal(any?'變身卡自選（神話／時空／天上）':'天上卡自選');host.innerHTML=any?'<p>選一張神話、時空或天上卡：沒有的會點亮卡冊，已有的升 1 星（最多 7 星）。</p>':'<p>選一張天上卡：沒有的會點亮卡冊，已有的升 1 星（最多 7 星）。</p>';
-    var TN={mythic:'神話',spacetime:'時空',celestial:'天上'};
-    (any?poolOf('mythic').concat(poolOf('spacetime'),poolOf('celestial')):catalog.celestial).forEach(function(row){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-form';b.dataset.choiceCard=row.id;b.innerHTML='<strong>'+(any?'〔'+TN[row.tier]+'〕':'')+escape(row.n)+(owned(row.id,player)?' · '+(starsOf(row.id,player)>=7?'已滿 7 星':starsOf(row.id,player)+' 星'):' · 未點亮')+'</strong><span>'+escape(row.desc)+'</span>';b.onclick=function(){chooseReward(uid,row.id);};host.appendChild(b);});
+    var host=createModal(any?'\u8b8a\u8eab\u5361\u81ea\u9078\uff08\u795e\u8a71\uff0f\u6642\u7a7a\uff0f\u5929\u4e0a\uff09':'\u5929\u4e0a\u5361\u81ea\u9078');host.innerHTML=any?'<p>\u9078\u4e00\u5f35\u795e\u8a71\u3001\u6642\u7a7a\u6216\u5929\u4e0a\u5361\uff1a\u6c92\u6709\u7684\u6703\u9ede\u4eae\u5361\u518a\uff0c\u5df2\u6709\u7684\u5347 1 \u661f\uff08\u6700\u591a 7 \u661f\uff09\u3002</p>':'<p>\u9078\u4e00\u5f35\u5929\u4e0a\u5361\uff1a\u6c92\u6709\u7684\u6703\u9ede\u4eae\u5361\u518a\uff0c\u5df2\u6709\u7684\u5347 1 \u661f\uff08\u6700\u591a 7 \u661f\uff09\u3002</p>';
+    var TN={mythic:'\u795e\u8a71',spacetime:'\u6642\u7a7a',celestial:'\u5929\u4e0a'};
+    (any?poolOf('mythic').concat(poolOf('spacetime'),poolOf('celestial')):catalog.celestial).forEach(function(row){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-form';b.dataset.choiceCard=row.id;b.innerHTML='<strong>'+(any?'\u3014'+TN[row.tier]+'\u3015':'')+escape(row.n)+(owned(row.id,player)?' · '+(starsOf(row.id,player)>=7?'\u5df2\u6eff 7 \u661f':starsOf(row.id,player)+' \u661f'):' · \u672a\u9ede\u4eae')+'</strong><span>'+escape(row.desc)+'</span>';b.onclick=function(){chooseReward(uid,row.id);};host.appendChild(b);});
   }
   function openSpacetimePick(){
     if(!enabled()||!player||!player.cls)return;
-    var n=itemCount(STSHARD,player),host=createModal('時空變身碎片（持有 '+n+' 枚）');
-    host.innerHTML='<p class="afk-lore">碎片裡的光陰仍在倒流，湊齊了，就能把某一段時空喚回現世。</p><p>'+ST_PICK+' 枚碎片：指定 1 種時空變身。還沒有的會以「封印型態」取得（六項能力、抗性、爆擊、首擊倍率與專屬效果都減半）；已解除封印的升 1 星。'+ST_UNSEAL+' 枚碎片：解除 1 種時空變身的封印。</p>';
+    var n=itemCount(STSHARD,player),host=createModal('\u6642\u7a7a\u8b8a\u8eab\u788e\u7247\uff08\u6301\u6709 '+n+' \u679a\uff09');
+    host.innerHTML='<p class="afk-lore">\u788e\u7247\u88e1\u7684\u5149\u9670\u4ecd\u5728\u5012\u6d41\uff0c\u6e4a\u9f4a\u4e86\uff0c\u5c31\u80fd\u628a\u67d0\u4e00\u6bb5\u6642\u7a7a\u559a\u56de\u73fe\u4e16\u3002</p><p>'+ST_PICK+' \u679a\u788e\u7247\uff1a\u6307\u5b9a 1 \u7a2e\u6642\u7a7a\u8b8a\u8eab\u3002\u9084\u6c92\u6709\u7684\u6703\u4ee5\u300c\u5c01\u5370\u578b\u614b\u300d\u53d6\u5f97\uff08\u516d\u9805\u80fd\u529b\u3001\u6297\u6027\u3001\u7206\u64ca\u3001\u9996\u64ca\u500d\u7387\u8207\u5c08\u5c6c\u6548\u679c\u90fd\u6e1b\u534a\uff09\uff1b\u5df2\u89e3\u9664\u5c01\u5370\u7684\u5347 1 \u661f\u3002'+ST_UNSEAL+' \u679a\u788e\u7247\uff1a\u89e3\u9664 1 \u7a2e\u6642\u7a7a\u8b8a\u8eab\u7684\u5c01\u5370\u3002</p>';
     poolOf('spacetime').forEach(function(row){
       var el=document.createElement('div');el.className='afk-ca-tier';var o=owned(row.id,player),se=sealed(row.id,player);
-      el.innerHTML='<strong style="color:#c4b5fd">'+escape(row.n)+'</strong><span>'+(!o?'未取得':se?'封印中':'★'+starsOf(row.id,player)+'/7')+'</span><small>'+escape(row.desc)+'</small>';
+      el.innerHTML='<strong style="color:#c4b5fd">'+escape(row.n)+'</strong><span>'+(!o?'\u672a\u53d6\u5f97':se?'\u5c01\u5370\u4e2d':'\u2605'+starsOf(row.id,player)+'/7')+'</span><small>'+escape(row.desc)+'</small>';
       var b=document.createElement('button');b.type='button';b.className='btn';
-      if(se){b.textContent='解除封印（'+ST_UNSEAL+'）';b.dataset.unseal=row.id;b.disabled=n<ST_UNSEAL;b.onclick=function(){unsealSpacetime(row.id);};}
-      else{b.textContent=(o?'升星':'指定')+'（'+ST_PICK+'）';b.dataset.stPick=row.id;b.disabled=n<ST_PICK||(o&&starsOf(row.id,player)>=7);b.onclick=function(){chooseSpacetime(row.id);};}
+      if(se){b.textContent='\u89e3\u9664\u5c01\u5370\uff08'+ST_UNSEAL+'\uff09';b.dataset.unseal=row.id;b.disabled=n<ST_UNSEAL;b.onclick=function(){unsealSpacetime(row.id);};}
+      else{b.textContent=(o?'\u5347\u661f':'\u6307\u5b9a')+'\uff08'+ST_PICK+'\uff09';b.dataset.stPick=row.id;b.disabled=n<ST_PICK||(o&&starsOf(row.id,player)>=7);b.onclick=function(){chooseSpacetime(row.id);};}
       el.appendChild(b);host.appendChild(el);
     });
   }
   function openDiamondChoice(uid){
     var ns=monsterNames().filter(function(n){return !diamondOwned(n,player);});
-    if(!ns.length){say('鑽石卡已全數登錄，此券已保留，等待新增可選卡片。');return;}
-    var host=createModal('鑽石卡自選（未收藏）');host.innerHTML='<input class="afk-ca-search" placeholder="搜尋怪物名稱"><div data-diamond-options></div>';
+    if(!ns.length){say('\u947d\u77f3\u5361\u5df2\u5168\u6578\u767b\u9304\uff0c\u6b64\u5238\u5df2\u4fdd\u7559\uff0c\u7b49\u5f85\u65b0\u589e\u53ef\u9078\u5361\u7247\u3002');return;}
+    var host=createModal('\u947d\u77f3\u5361\u81ea\u9078\uff08\u672a\u6536\u85cf\uff09');host.innerHTML='<input class="afk-ca-search" placeholder="\u641c\u5c0b\u602a\u7269\u540d\u7a31"><div data-diamond-options></div>';
     var search=host.querySelector('input'),list=host.querySelector('[data-diamond-options]');
-    function draw(){var q=search.value.trim();list.innerHTML='';ns.filter(function(n){return !q||n.indexOf(q)>=0;}).forEach(function(n){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-form';b.dataset.diamondChoice=n;b.textContent=n;b.onclick=function(){chooseDiamondReward(uid,n);};list.appendChild(b);});if(!list.children.length)list.textContent='找不到符合的怪物。';}
+    function draw(){var q=search.value.trim();list.innerHTML='';ns.filter(function(n){return !q||n.indexOf(q)>=0;}).forEach(function(n){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-form';b.dataset.diamondChoice=n;b.textContent=n;b.onclick=function(){chooseDiamondReward(uid,n);};list.appendChild(b);});if(!list.children.length)list.textContent='\u627e\u4e0d\u5230\u7b26\u5408\u7684\u602a\u7269\u3002';}
     search.oninput=draw;draw();
   }
    
@@ -788,8 +788,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'dollaffix', name: '詞條娃娃合成', group: '遊戲玩法',
-    desc: '有詞條（祝福／遠古系／屬性）的魔法娃娃不會被一般合成吃掉；魔法娃娃商人另開專區：2 個同階有詞條的娃娃 → 5% 升一階（沒有保底），詞條隨機繼承但全部回到一階；六階娃娃不再掉落，只能用五階合成' });
+  if (T && T.register) T.register({ id: 'dollaffix', name: '\u8a5e\u689d\u5a03\u5a03\u5408\u6210', group: '\u904a\u6232\u73a9\u6cd5',
+    desc: '\u6709\u8a5e\u689d\uff08\u795d\u798f\uff0f\u9060\u53e4\u7cfb\uff0f\u5c6c\u6027\uff09\u7684\u9b54\u6cd5\u5a03\u5a03\u4e0d\u6703\u88ab\u4e00\u822c\u5408\u6210\u5403\u6389\uff1b\u9b54\u6cd5\u5a03\u5a03\u5546\u4eba\u53e6\u958b\u5c08\u5340\uff1a2 \u500b\u540c\u968e\u6709\u8a5e\u689d\u7684\u5a03\u5a03 \u2192 5% \u5347\u4e00\u968e\uff08\u6c92\u6709\u4fdd\u5e95\uff09\uff0c\u8a5e\u689d\u96a8\u6a5f\u7e7c\u627f\u4f46\u5168\u90e8\u56de\u5230\u4e00\u968e\uff1b\u516d\u968e\u5a03\u5a03\u4e0d\u518d\u6389\u843d\uff0c\u53ea\u80fd\u7528\u4e94\u968e\u5408\u6210' });
   if (T && !T.enabled('dollaffix')) return;
   if (typeof DB === 'undefined' || typeof W.renderCardSynth !== 'function' || typeof DOLL_BY_TIER === 'undefined') return;
   var RATE = 0.5, PAIR = 2;   
@@ -879,7 +879,7 @@
   var synth = function (tier, all) {
     var p = P(); tier = +tier; if (!p || !(tier >= 1 && tier <= 5)) return null;
     var list = units(tier), n = all ? Math.floor(list.length / PAIR) : (list.length >= PAIR ? 1 : 0);
-    if (!n) { try { logSys('<span class="text-red-400 font-bold">第 ' + tier + ' 階有詞條的魔法娃娃不足 ' + PAIR + ' 個（未鎖定）。</span>'); } catch (e) {} return null; }
+    if (!n) { try { logSys('<span class="text-red-400 font-bold">\u7b2c ' + tier + ' \u968e\u6709\u8a5e\u689d\u7684\u9b54\u6cd5\u5a03\u5a03\u4e0d\u8db3 ' + PAIR + ' \u500b\uff08\u672a\u9396\u5b9a\uff09\u3002</span>'); } catch (e) {} return null; }
     if (p.dollSeq == null) p.dollSeq = 0;
     var groups = [];
     for (var g = 0; g < n; g++) { var mats = list.slice(g * PAIR, g * PAIR + PAIR); groups.push(mats.map(snap)); mats.forEach(take); }
@@ -889,11 +889,11 @@
     try {
       if (!all) {
         var r0 = res.made[0];
-        logSys(r0 ? '<span class="text-amber-200 font-bold">🪆 詞條娃娃合成成功！</span>獲得 ' + nm(r0) + '（詞條回到一階）。'
-          : '<span class="text-slate-400">🪆 詞條娃娃合成失敗…</span>退還其中 1 個。');
+        logSys(r0 ? '<span class="text-amber-200 font-bold">\ud83e\ude86 \u8a5e\u689d\u5a03\u5a03\u5408\u6210\u6210\u529f\uff01</span>\u7372\u5f97 ' + nm(r0) + '\uff08\u8a5e\u689d\u56de\u5230\u4e00\u968e\uff09\u3002'
+          : '<span class="text-slate-400">\ud83e\ude86 \u8a5e\u689d\u5a03\u5a03\u5408\u6210\u5931\u6557\u2026</span>\u9000\u9084\u5176\u4e2d 1 \u500b\u3002');
       } else {
-        logSys('<span class="text-amber-200 font-bold">🪆 詞條娃娃全部合成完成！</span><span class="text-slate-300">第 ' + tier + ' 階每次 ' + PAIR + ' 個，共 ' + res.tries + ' 次，成功 ' + res.ok + ' 次'
-          + (res.made.length ? '：' + res.made.slice(0, 6).map(nm).join('、') + (res.made.length > 6 ? ' 等' : '') : '') + '；失敗 ' + res.back + ' 次各退還 1 個。</span>');
+        logSys('<span class="text-amber-200 font-bold">\ud83e\ude86 \u8a5e\u689d\u5a03\u5a03\u5168\u90e8\u5408\u6210\u5b8c\u6210\uff01</span><span class="text-slate-300">\u7b2c ' + tier + ' \u968e\u6bcf\u6b21 ' + PAIR + ' \u500b\uff0c\u5171 ' + res.tries + ' \u6b21\uff0c\u6210\u529f ' + res.ok + ' \u6b21'
+          + (res.made.length ? '\uff1a' + res.made.slice(0, 6).map(nm).join('\u3001') + (res.made.length > 6 ? ' \u7b49' : '') : '') + '\uff1b\u5931\u6557 ' + res.back + ' \u6b21\u5404\u9000\u9084 1 \u500b\u3002</span>');
       }
     } catch (e) {}
     try { if (typeof calcStats === 'function') calcStats(); renderTabs(true); updateUI(); W.saveGame(); } catch (e) {}
@@ -909,18 +909,18 @@
     var counts = [1, 2, 3, 4, 5].map(count), cur = counts[ui.tier - 1], can = cur >= PAIR;
     var btn = function (on, cls) { return 'btn ' + (on ? cls : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'); };
     return '<div id="afk-dollaffix" class="px-4 pb-3 pt-2 border-t border-slate-700/60">'
-      + '<div class="text-sm text-slate-300 mb-2">✨ <b>詞條娃娃合成</b> <span class="text-xs text-slate-400">（打到的娃娃帶詞條，跟開盒子得到的不一樣，請在這裡合成）</span></div>'
+      + '<div class="text-sm text-slate-300 mb-2">\u2728 <b>\u8a5e\u689d\u5a03\u5a03\u5408\u6210</b> <span class="text-xs text-slate-400">\uff08\u6253\u5230\u7684\u5a03\u5a03\u5e36\u8a5e\u689d\uff0c\u8ddf\u958b\u76d2\u5b50\u5f97\u5230\u7684\u4e0d\u4e00\u6a23\uff0c\u8acb\u5728\u9019\u88e1\u5408\u6210\uff09</span></div>'
       + '<div class="text-xs text-amber-200/90 mb-2 space-y-1">'
-      + '<div>‧有詞條（祝福的／昇華的祝福／至高的祝福、遠古／永恆／不朽／太初、屬性）的娃娃<b>不會被上面的一般合成、6 階重組吃掉</b>。</div>'
-      + '<div>‧放入 <b>2 個同階、有詞條</b>的娃娃 → 成功率 <b>' + RATE + '%</b>、<b>沒有保底</b>；成功得到 1 個高一階的娃娃（隨機一隻），失敗退還其中 1 個（詞條不變）。</div>'
-      + '<div>‧成品的詞條從兩個材料裡<b>隨機繼承</b>，但<b>全部回到一階</b>：昇華的祝福、至高的祝福 → 祝福的；覺醒的、創世的 → 原名；屬性 2～5 階 → 同屬性 1 階。例：4 階＋4 階成功 → 5 階娃娃，詞條都是一階。</div>'
-      + '<div>‧6 階不能再升；<b>6 階娃娃不會從怪物身上掉落，只能用 5 階合成</b>（2 個 5 階）。想保留的娃娃先在背包「鎖定」。</div></div>'
+      + '<div>\u2027\u6709\u8a5e\u689d\uff08\u795d\u798f\u7684\uff0f\u6607\u83ef\u7684\u795d\u798f\uff0f\u81f3\u9ad8\u7684\u795d\u798f\u3001\u9060\u53e4\uff0f\u6c38\u6046\uff0f\u4e0d\u673d\uff0f\u592a\u521d\u3001\u5c6c\u6027\uff09\u7684\u5a03\u5a03<b>\u4e0d\u6703\u88ab\u4e0a\u9762\u7684\u4e00\u822c\u5408\u6210\u30016 \u968e\u91cd\u7d44\u5403\u6389</b>\u3002</div>'
+      + '<div>\u2027\u653e\u5165 <b>2 \u500b\u540c\u968e\u3001\u6709\u8a5e\u689d</b>\u7684\u5a03\u5a03 \u2192 \u6210\u529f\u7387 <b>' + RATE + '%</b>\u3001<b>\u6c92\u6709\u4fdd\u5e95</b>\uff1b\u6210\u529f\u5f97\u5230 1 \u500b\u9ad8\u4e00\u968e\u7684\u5a03\u5a03\uff08\u96a8\u6a5f\u4e00\u96bb\uff09\uff0c\u5931\u6557\u9000\u9084\u5176\u4e2d 1 \u500b\uff08\u8a5e\u689d\u4e0d\u8b8a\uff09\u3002</div>'
+      + '<div>\u2027\u6210\u54c1\u7684\u8a5e\u689d\u5f9e\u5169\u500b\u6750\u6599\u88e1<b>\u96a8\u6a5f\u7e7c\u627f</b>\uff0c\u4f46<b>\u5168\u90e8\u56de\u5230\u4e00\u968e</b>\uff1a\u6607\u83ef\u7684\u795d\u798f\u3001\u81f3\u9ad8\u7684\u795d\u798f \u2192 \u795d\u798f\u7684\uff1b\u89ba\u9192\u7684\u3001\u5275\u4e16\u7684 \u2192 \u539f\u540d\uff1b\u5c6c\u6027 2\uff5e5 \u968e \u2192 \u540c\u5c6c\u6027 1 \u968e\u3002\u4f8b\uff1a4 \u968e\uff0b4 \u968e\u6210\u529f \u2192 5 \u968e\u5a03\u5a03\uff0c\u8a5e\u689d\u90fd\u662f\u4e00\u968e\u3002</div>'
+      + '<div>\u20276 \u968e\u4e0d\u80fd\u518d\u5347\uff1b<b>6 \u968e\u5a03\u5a03\u4e0d\u6703\u5f9e\u602a\u7269\u8eab\u4e0a\u6389\u843d\uff0c\u53ea\u80fd\u7528 5 \u968e\u5408\u6210</b>\uff082 \u500b 5 \u968e\uff09\u3002\u60f3\u4fdd\u7559\u7684\u5a03\u5a03\u5148\u5728\u80cc\u5305\u300c\u9396\u5b9a\u300d\u3002</div></div>'
       + '<div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm space-y-2">'
-      + '<div>來源階級：<span class="inline-flex gap-1 ml-1 flex-wrap">' + [1, 2, 3, 4, 5].map(function (t) { return '<button type="button" data-afx-tier="' + t + '" class="btn px-2 py-0.5 text-xs ' + (ui.tier === t ? 'bg-sky-700 border-sky-400' : 'bg-slate-800 border-slate-600') + '">' + t + '階（' + counts[t - 1] + '）</button>'; }).join('') + '</span></div>'
-      + '<div class="flex justify-between text-xs text-slate-400"><span>第 ' + ui.tier + ' 階有詞條可合成：<span class="' + (can ? 'text-green-400' : 'text-red-400') + ' font-bold">' + cur + '</span> 個<span class="text-slate-500">（未鎖定）</span></span><span>成功率：<b class="text-amber-300">' + RATE + '%</b>　保底：<b class="text-slate-500">無</b></span></div>'
+      + '<div>\u4f86\u6e90\u968e\u7d1a\uff1a<span class="inline-flex gap-1 ml-1 flex-wrap">' + [1, 2, 3, 4, 5].map(function (t) { return '<button type="button" data-afx-tier="' + t + '" class="btn px-2 py-0.5 text-xs ' + (ui.tier === t ? 'bg-sky-700 border-sky-400' : 'bg-slate-800 border-slate-600') + '">' + t + '\u968e\uff08' + counts[t - 1] + '\uff09</button>'; }).join('') + '</span></div>'
+      + '<div class="flex justify-between text-xs text-slate-400"><span>\u7b2c ' + ui.tier + ' \u968e\u6709\u8a5e\u689d\u53ef\u5408\u6210\uff1a<span class="' + (can ? 'text-green-400' : 'text-red-400') + ' font-bold">' + cur + '</span> \u500b<span class="text-slate-500">\uff08\u672a\u9396\u5b9a\uff09</span></span><span>\u6210\u529f\u7387\uff1a<b class="text-amber-300">' + RATE + '%</b>\u3000\u4fdd\u5e95\uff1a<b class="text-slate-500">\u7121</b></span></div>'
       + '<div class="grid grid-cols-2 gap-2">'
-      + '<button type="button" data-afx-go="1" class="' + btn(can, 'bg-fuchsia-800 hover:bg-fuchsia-700 border-fuchsia-500') + ' w-full py-2 text-sm font-bold"' + (can ? '' : ' disabled') + '>合成</button>'
-      + '<button type="button" data-afx-go="all" class="' + btn(can, 'bg-fuchsia-900 hover:bg-fuchsia-800 border-fuchsia-500') + ' w-full py-2 text-sm font-bold"' + (can ? '' : ' disabled') + '>全部合成</button>'
+      + '<button type="button" data-afx-go="1" class="' + btn(can, 'bg-fuchsia-800 hover:bg-fuchsia-700 border-fuchsia-500') + ' w-full py-2 text-sm font-bold"' + (can ? '' : ' disabled') + '>\u5408\u6210</button>'
+      + '<button type="button" data-afx-go="all" class="' + btn(can, 'bg-fuchsia-900 hover:bg-fuchsia-800 border-fuchsia-500') + ' w-full py-2 text-sm font-bold"' + (can ? '' : ' disabled') + '>\u5168\u90e8\u5408\u6210</button>'
       + '</div></div></div>';
   };
   var oRender = W.renderCardSynth;
@@ -931,11 +931,11 @@
       var old = div.querySelector('#afk-dollaffix'); if (old) old.remove();
       var box = document.createElement('div'); box.innerHTML = section(); var el = box.firstChild; if (!el) return r;
       var anchor = null;
-      Array.prototype.forEach.call(div.querySelectorAll('div'), function (d) { if (!anchor && d.parentNode && /魔法娃娃合成/.test(d.textContent || '') && /6 階重組/.test(d.textContent || '') === false && d.querySelector('[onclick^="dollSynthAll"]')) anchor = d; });
+      Array.prototype.forEach.call(div.querySelectorAll('div'), function (d) { if (!anchor && d.parentNode && /\u9b54\u6cd5\u5a03\u5a03\u5408\u6210/.test(d.textContent || '') && /6 \u968e\u91cd\u7d44/.test(d.textContent || '') === false && d.querySelector('[onclick^="dollSynthAll"]')) anchor = d; });
       while (anchor && anchor.parentNode && anchor.parentNode !== div && div.contains(anchor.parentNode)) anchor = anchor.parentNode;
       if (anchor && anchor.parentNode === div) {
         var after = anchor.nextElementSibling;   
-        if (after && /6 階重組/.test(after.textContent || '')) anchor = after;
+        if (after && /6 \u968e\u91cd\u7d44/.test(after.textContent || '')) anchor = after;
         anchor.insertAdjacentElement('afterend', el);
       } else div.appendChild(el);
       if (!div.__afkAfxBound) {
@@ -1207,11 +1207,11 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'saintcloth', name: '聖衣光輝與升星', group: '遊戲玩法', parent: 'card-ascension',
-    desc: '解除封印的聖衣在四龍副本、最終女神戰、靈魂石訓練所裡變身 5 次會失去光輝（要雅典娜祝福恢復）；收集滿聖衣後用鑽石卡合成光輝碎片替聖衣升星（對最終頭目更強）；封印型態沒有翅膀' });
+  if (T && T.register) T.register({ id: 'saintcloth', name: '\u8056\u8863\u5149\u8f1d\u8207\u5347\u661f', group: '\u904a\u6232\u73a9\u6cd5', parent: 'card-ascension',
+    desc: '\u89e3\u9664\u5c01\u5370\u7684\u8056\u8863\u5728\u56db\u9f8d\u526f\u672c\u3001\u6700\u7d42\u5973\u795e\u6230\u3001\u9748\u9b42\u77f3\u8a13\u7df4\u6240\u88e1\u8b8a\u8eab 5 \u6b21\u6703\u5931\u53bb\u5149\u8f1d\uff08\u8981\u96c5\u5178\u5a1c\u795d\u798f\u6062\u5fa9\uff09\uff1b\u6536\u96c6\u6eff\u8056\u8863\u5f8c\u7528\u947d\u77f3\u5361\u5408\u6210\u5149\u8f1d\u788e\u7247\u66ff\u8056\u8863\u5347\u661f\uff08\u5c0d\u6700\u7d42\u982d\u76ee\u66f4\u5f37\uff09\uff1b\u5c01\u5370\u578b\u614b\u6c92\u6709\u7fc5\u8180' });
   if (T && !T.enabled('saintcloth')) return;
   var A = W.AFK_CARD_ASCENSION;
-  if (!A || !A.catalog || !A.catalog.samsara) { console.warn('[AFK-saint-cloth] 找不到聖衣，略過'); return; }
+  if (!A || !A.catalog || !A.catalog.samsara) { console.warn('[AFK-saint-cloth] \u627e\u4e0d\u5230\u8056\u8863\uff0c\u7565\u904e'); return; }
   var USES = 5, SHARD_COST = 10, SHARD_NEED = 5, STAR_MAX = 3, BLESS_COST = 15, STAR_PCT = 0.10;
   var SHARD = 'afk_cloth_shard', BLESS = 'afk_athena_bless';
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
@@ -1258,10 +1258,10 @@
     s.clothZone = z;
     if (origSealed(r.id, p)) return;
     var c = s.cloth[r.id] = s.cloth[r.id] || { uses: 0, dim: false };
-    if (c.dim) { sys('<span class="text-slate-300">' + esc(r.n) + ' 已經失去光輝，只能以封印的樣子穿上。用「雅典娜祝福」可以恢復。</span>'); return; }
+    if (c.dim) { sys('<span class="text-slate-300">' + esc(r.n) + ' \u5df2\u7d93\u5931\u53bb\u5149\u8f1d\uff0c\u53ea\u80fd\u4ee5\u5c01\u5370\u7684\u6a23\u5b50\u7a7f\u4e0a\u3002\u7528\u300c\u96c5\u5178\u5a1c\u795d\u798f\u300d\u53ef\u4ee5\u6062\u5fa9\u3002</span>'); return; }
     c.uses = (Number(c.uses) || 0) + 1;
-    if (c.uses > USES) { c.dim = true; c.uses = USES; sys('<span class="text-slate-300">' + esc(r.n) + ' 的光輝耗盡了，回到封印的樣子。用「雅典娜祝福」可以恢復。</span>'); try { calcStats(); } catch (e) {} return; }
-    sys('<span class="text-amber-200">' + esc(r.n) + ' 綻放光輝（解除封印 ' + c.uses + '／' + USES + ' 次' + (c.uses === USES ? '，這是最後一次' : '') + '）。</span>');
+    if (c.uses > USES) { c.dim = true; c.uses = USES; sys('<span class="text-slate-300">' + esc(r.n) + ' \u7684\u5149\u8f1d\u8017\u76e1\u4e86\uff0c\u56de\u5230\u5c01\u5370\u7684\u6a23\u5b50\u3002\u7528\u300c\u96c5\u5178\u5a1c\u795d\u798f\u300d\u53ef\u4ee5\u6062\u5fa9\u3002</span>'); try { calcStats(); } catch (e) {} return; }
+    sys('<span class="text-amber-200">' + esc(r.n) + ' \u7dbb\u653e\u5149\u8f1d\uff08\u89e3\u9664\u5c01\u5370 ' + c.uses + '\uff0f' + USES + ' \u6b21' + (c.uses === USES ? '\uff0c\u9019\u662f\u6700\u5f8c\u4e00\u6b21' : '') + '\uff09\u3002</span>');
   };
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
@@ -1274,14 +1274,14 @@
     var cl = actor.cardAscension && actor.cardAscension.cloth && actor.cardAscension.cloth[row.id];
     
     if (!(cl && cl.ex) || A.sealed(row.id, actor)) return null;
-    var hm = cl.special === 'blood' ? '血魔聖衣' : cl.special === 'iron' ? '鐵聖衣' : m + '・神';   
+    var hm = cl.special === 'blood' ? '\u8840\u9b54\u8056\u8863' : cl.special === 'iron' ? '\u9435\u8056\u8863' : m + '\u30fb\u795e';   
     
-    try { if (W.__afkT3Opened && W.__afkT3Opened(actor) && typeof ANIM_MANIFEST !== 'undefined' && ANIM_MANIFEST['assets/morphanim/' + m + '・匣']) hm = m + '・匣'; } catch (e) {}
+    try { if (W.__afkT3Opened && W.__afkT3Opened(actor) && typeof ANIM_MANIFEST !== 'undefined' && ANIM_MANIFEST['assets/morphanim/' + m + '\u30fb\u5323']) hm = m + '\u30fb\u5323'; } catch (e) {}
     return { key: 'morph:' + hm + sfx, domKey: 'morph:' + hm, base: 'assets/morphanim/' + encodeURIComponent(hm + sfx) + '/', wpn: wpn || null };
   };
   
   W.__afkHolyClothForm = function (actor, name) {
-    try { var s = typeof _animDirSfx === 'function' ? _animDirSfx(actor && actor._faceD != null ? actor._faceD : 2, false) : ''; return holyForm(actor, String(name || '').replace(/^輪迴・/, ''), s, null); } catch (e) { return null; }
+    try { var s = typeof _animDirSfx === 'function' ? _animDirSfx(actor && actor._faceD != null ? actor._faceD : 2, false) : ''; return holyForm(actor, String(name || '').replace(/^\u8f2a\u8ff4\u30fb/, ''), s, null); } catch (e) { return null; }
   };
   
   if (typeof W._actorBattleForm === 'function') {
@@ -1293,7 +1293,7 @@
         var m = String(f.domKey || '').slice(6), row = nameSet[m]; if (!row) return f;
         var sfx = f.key.slice(6 + m.length);
         if (!(A.sealed(row.id, actor) || inDungeon())) return holyForm(actor, m, sfx, f.wpn) || f;
-        var sm = m + '・封';
+        var sm = m + '\u30fb\u5c01';
         return { key: 'morph:' + sm + sfx, domKey: 'morph:' + sm, base: 'assets/morphanim/' + encodeURIComponent(sm + sfx) + '/', wpn: f.wpn || null };
       } catch (e) { return f; }
     };
@@ -1326,10 +1326,10 @@
   hookCut(); W.addEventListener('load', hookCut);
 
   
-  DB.items[SHARD] = { n: '聖衣光輝碎片', type: 'misc', p: 0, gachaWeight: 0, c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true,
-    d: '從十二件聖衣的光芒裡剝落的碎片。十二件聖衣都收集到後，用 ' + SHARD_COST + ' 張多餘的怪物鑽石卡合成；' + SHARD_NEED + ' 片可以隨機替一件聖衣升 1 星（最多 ' + STAR_MAX + ' 星）。在變身卡合成的「聖衣光輝」那一欄操作。' };
-  DB.items[BLESS] = { n: '雅典娜祝福', type: 'misc', p: 0, gachaWeight: 0, c: 'text-amber-200', img: 'assets/icons/items/伊娃的祝福.png', eff: 'afk_athena_bless',
-    d: '女神的祝福能讓黯淡的聖衣重新發光。使用後，恢復一件失去光輝的聖衣（優先恢復正在穿的那件），可以再解除封印 ' + USES + ' 次。用 ' + BLESS_COST + ' 張多餘的怪物鑽石卡換取。' };
+  DB.items[SHARD] = { n: '\u8056\u8863\u5149\u8f1d\u788e\u7247', type: 'misc', p: 0, gachaWeight: 0, c: 'text-yellow-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true,
+    d: '\u5f9e\u5341\u4e8c\u4ef6\u8056\u8863\u7684\u5149\u8292\u88e1\u525d\u843d\u7684\u788e\u7247\u3002\u5341\u4e8c\u4ef6\u8056\u8863\u90fd\u6536\u96c6\u5230\u5f8c\uff0c\u7528 ' + SHARD_COST + ' \u5f35\u591a\u9918\u7684\u602a\u7269\u947d\u77f3\u5361\u5408\u6210\uff1b' + SHARD_NEED + ' \u7247\u53ef\u4ee5\u96a8\u6a5f\u66ff\u4e00\u4ef6\u8056\u8863\u5347 1 \u661f\uff08\u6700\u591a ' + STAR_MAX + ' \u661f\uff09\u3002\u5728\u8b8a\u8eab\u5361\u5408\u6210\u7684\u300c\u8056\u8863\u5149\u8f1d\u300d\u90a3\u4e00\u6b04\u64cd\u4f5c\u3002' };
+  DB.items[BLESS] = { n: '\u96c5\u5178\u5a1c\u795d\u798f', type: 'misc', p: 0, gachaWeight: 0, c: 'text-amber-200', img: 'assets/icons/items/\u4f0a\u5a03\u7684\u795d\u798f.png', eff: 'afk_athena_bless',
+    d: '\u5973\u795e\u7684\u795d\u798f\u80fd\u8b93\u9eef\u6de1\u7684\u8056\u8863\u91cd\u65b0\u767c\u5149\u3002\u4f7f\u7528\u5f8c\uff0c\u6062\u5fa9\u4e00\u4ef6\u5931\u53bb\u5149\u8f1d\u7684\u8056\u8863\uff08\u512a\u5148\u6062\u5fa9\u6b63\u5728\u7a7f\u7684\u90a3\u4ef6\uff09\uff0c\u53ef\u4ee5\u518d\u89e3\u9664\u5c01\u5370 ' + USES + ' \u6b21\u3002\u7528 ' + BLESS_COST + ' \u5f35\u591a\u9918\u7684\u602a\u7269\u947d\u77f3\u5361\u63db\u53d6\u3002' };
   [SHARD, BLESS].forEach(function (id) { try { var k = miscCatKey(id, DB.items[id]); if (k && MISC_CAT_ITEMS[k] && !MISC_ITEM_CAT[id]) { MISC_CAT_ITEMS[k].push(id); MISC_ITEM_CAT[id] = k; if (typeof OBTAINABLE_MISC !== 'undefined') OBTAINABLE_MISC[id] = true; } } catch (e) {} });
   var invCount = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (n, it) { return n + (it && it.id === id && !it.lock ? (it.cnt == null ? 1 : Number(it.cnt) || 0) : 0); }, 0) : 0; };
   var take = function (id, n) { var p = P(); for (var i = 0; i < p.inv.length && n > 0; i++) { var it = p.inv[i]; if (!it || it.id !== id || it.lock) continue; var c = it.cnt == null ? 1 : it.cnt, q = Math.min(n, c); it.cnt = c - q; n -= q; } p.inv = p.inv.filter(function (it) { return !it || it.cnt == null || it.cnt > 0; }); };
@@ -1351,34 +1351,34 @@
   var fail = function (msg) { sys('<span class="text-amber-300">' + msg + '</span>'); return { ok: false, msg: msg }; };
   var API = {
     craftShard: function () {
-      if (!allCloth()) return fail('要先收集到十二件聖衣（封印型態也算）。');
-      if (!takeDiamonds(SHARD_COST)) return fail('需要 ' + SHARD_COST + ' 張多餘的怪物鑽石卡（圖鑑已登錄、背包裡、未上鎖）。');
+      if (!allCloth()) return fail('\u8981\u5148\u6536\u96c6\u5230\u5341\u4e8c\u4ef6\u8056\u8863\uff08\u5c01\u5370\u578b\u614b\u4e5f\u7b97\uff09\u3002');
+      if (!takeDiamonds(SHARD_COST)) return fail('\u9700\u8981 ' + SHARD_COST + ' \u5f35\u591a\u9918\u7684\u602a\u7269\u947d\u77f3\u5361\uff08\u5716\u9451\u5df2\u767b\u9304\u3001\u80cc\u5305\u88e1\u3001\u672a\u4e0a\u9396\uff09\u3002');
       gainItem(SHARD, 1, true, true);
-      return done('<span class="text-yellow-300">十張鑽石卡的光芒凝成了一片聖衣光輝碎片。</span>');
+      return done('<span class="text-yellow-300">\u5341\u5f35\u947d\u77f3\u5361\u7684\u5149\u8292\u51dd\u6210\u4e86\u4e00\u7247\u8056\u8863\u5149\u8f1d\u788e\u7247\u3002</span>');
     },
     lightStar: function () {
-      var p = P(); if (invCount(SHARD) < SHARD_NEED) return fail('需要 ' + SHARD_NEED + ' 片聖衣光輝碎片。');
+      var p = P(); if (invCount(SHARD) < SHARD_NEED) return fail('\u9700\u8981 ' + SHARD_NEED + ' \u7247\u8056\u8863\u5149\u8f1d\u788e\u7247\u3002');
       var pool = rows().filter(function (r) { return A.owned(r.id, p) && starsOf(r.id, p) < STAR_MAX; });
-      if (!pool.length) return fail('所有聖衣都已經是 ' + STAR_MAX + ' 星了。');
+      if (!pool.length) return fail('\u6240\u6709\u8056\u8863\u90fd\u5df2\u7d93\u662f ' + STAR_MAX + ' \u661f\u4e86\u3002');
       take(SHARD, SHARD_NEED);
       var r = pool[Math.floor(Math.random() * pool.length)], s = data(p); s.clothStars[r.id] = starsOf(r.id, p) + 1;
-      return done('<span class="text-yellow-300 font-bold">' + esc(r.n) + ' 被點亮了：' + s.clothStars[r.id] + ' 星</span><span class="text-amber-200">（穿著時對最終頭目造成的傷害 +' + s.clothStars[r.id] * 10 + '%、受到的傷害 −' + s.clothStars[r.id] * 10 + '%）。</span>');
+      return done('<span class="text-yellow-300 font-bold">' + esc(r.n) + ' \u88ab\u9ede\u4eae\u4e86\uff1a' + s.clothStars[r.id] + ' \u661f</span><span class="text-amber-200">\uff08\u7a7f\u8457\u6642\u5c0d\u6700\u7d42\u982d\u76ee\u9020\u6210\u7684\u50b7\u5bb3 +' + s.clothStars[r.id] * 10 + '%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + s.clothStars[r.id] * 10 + '%\uff09\u3002</span>');
     },
     craftBless: function () {
-      if (!takeDiamonds(BLESS_COST)) return fail('需要 ' + BLESS_COST + ' 張多餘的怪物鑽石卡（圖鑑已登錄、背包裡、未上鎖）。');
+      if (!takeDiamonds(BLESS_COST)) return fail('\u9700\u8981 ' + BLESS_COST + ' \u5f35\u591a\u9918\u7684\u602a\u7269\u947d\u77f3\u5361\uff08\u5716\u9451\u5df2\u767b\u9304\u3001\u80cc\u5305\u88e1\u3001\u672a\u4e0a\u9396\uff09\u3002');
       gainItem(BLESS, 1, true, true);
-      return done('<span class="text-amber-200">十五張鑽石卡化為女神的祝福：得到雅典娜祝福。</span>');
+      return done('<span class="text-amber-200">\u5341\u4e94\u5f35\u947d\u77f3\u5361\u5316\u70ba\u5973\u795e\u7684\u795d\u798f\uff1a\u5f97\u5230\u96c5\u5178\u5a1c\u795d\u798f\u3002</span>');
     },
     bless: function (id) {
-      var p = P(), s = data(p); if (!s) return fail('請先進入遊戲。');
+      var p = P(), s = data(p); if (!s) return fail('\u8acb\u5148\u9032\u5165\u904a\u6232\u3002');
       var cp=W.LineageClothProgression;
-      if(id&&cp&&!cp.canWear(id,p))return fail('碎裂或待確認的聖衣，請先找星鑄師處理。');
-      var dims = rows().filter(function (r) { return dim(r.id, p)&&(!cp||cp.canWear(r.id,p)); }); if (!dims.length) return fail('目前沒有可恢復光輝的聖衣；碎裂聖衣請找星鑄師回收。');
+      if(id&&cp&&!cp.canWear(id,p))return fail('\u788e\u88c2\u6216\u5f85\u78ba\u8a8d\u7684\u8056\u8863\uff0c\u8acb\u5148\u627e\u661f\u9444\u5e2b\u8655\u7406\u3002');
+      var dims = rows().filter(function (r) { return dim(r.id, p)&&(!cp||cp.canWear(r.id,p)); }); if (!dims.length) return fail('\u76ee\u524d\u6c92\u6709\u53ef\u6062\u5fa9\u5149\u8f1d\u7684\u8056\u8863\uff1b\u788e\u88c2\u8056\u8863\u8acb\u627e\u661f\u9444\u5e2b\u56de\u6536\u3002');
       var w = wornRow(p), r = (id && rowById(id) && dim(id, p)) ? rowById(id) : (w && dim(w.id, p) ? w : dims[0]);
-      if (invCount(BLESS) < 1) return fail('需要雅典娜祝福。');
+      if (invCount(BLESS) < 1) return fail('\u9700\u8981\u96c5\u5178\u5a1c\u795d\u798f\u3002');
       take(BLESS, 1); Object.assign(s.cloth[r.id],{ uses: 0, dim: false });
       if (w && w.id === r.id) s.clothOn = null;   
-      return done('<span class="text-amber-200 font-bold">雅典娜的祝福降臨，' + esc(r.n) + ' 恢復了光輝（可以再解除封印 ' + USES + ' 次）。</span>');
+      return done('<span class="text-amber-200 font-bold">\u96c5\u5178\u5a1c\u7684\u795d\u798f\u964d\u81e8\uff0c' + esc(r.n) + ' \u6062\u5fa9\u4e86\u5149\u8f1d\uff08\u53ef\u4ee5\u518d\u89e3\u9664\u5c01\u5370 ' + USES + ' \u6b21\uff09\u3002</span>');
     }
   };
   if (typeof W.useItem === 'function') {
@@ -1396,18 +1396,18 @@
     var p = P(); if (!p) return '';
     var list = rows().map(function (r) {
       var own = A.owned(r.id, p), se = own && origSealed(r.id, p), dm = own && dim(r.id, p), st = starsOf(r.id, p);
-      var tag = !own ? '<span style="color:#7a7168">未取得</span>' : se ? '<span style="color:#fca5a5">封印</span>' : dm ? '<span style="color:#94a3b8">失去光輝</span>' : '<span style="color:#fde047">光輝 ' + (USES - usesOf(r.id, p)) + '／' + USES + '</span>';
-      return '<div style="display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #33415555"><span>' + esc(r.n) + ' ' + (st ? '<span style="color:#fde047">' + '★'.repeat(st) + '</span>' : '') + '</span>' + tag + '</div>';
+      var tag = !own ? '<span style="color:#7a7168">\u672a\u53d6\u5f97</span>' : se ? '<span style="color:#fca5a5">\u5c01\u5370</span>' : dm ? '<span style="color:#94a3b8">\u5931\u53bb\u5149\u8f1d</span>' : '<span style="color:#fde047">\u5149\u8f1d ' + (USES - usesOf(r.id, p)) + '\uff0f' + USES + '</span>';
+      return '<div style="display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #33415555"><span>' + esc(r.n) + ' ' + (st ? '<span style="color:#fde047">' + '\u2605'.repeat(st) + '</span>' : '') + '</span>' + tag + '</div>';
     }).join('');
     var dc = diamondCount(), sh = invCount(SHARD), bl = invCount(BLESS), full = allCloth();
     var btn = function (act, label, ok) { return '<button type="button" class="btn" data-cloth-act="' + act + '"' + (ok ? '' : ' disabled') + ' style="margin:2px">' + label + '</button>'; };
-    return '<section id="afk-cloth-panel" class="afk-ca-panel"><h3>聖衣光輝</h3>'
-      + '<p class="afk-lore">「聖衣的光不會永遠亮著。每一次解開封印，都在消耗它的光輝。」</p>'
-      + '<p>解除封印的聖衣只有在四龍副本、最終女神戰、靈魂石訓練所裡變身（以解除封印的樣子）才算一次，其他地方穿上不會消耗；' + USES + ' 次後失去光輝、回到封印型態，用雅典娜祝福恢復。封印型態沒有翅膀，也能變身；冷卻中不能穿聖衣。</p>'
-      + '<p>多餘的鑽石卡 ' + dc + ' 張｜聖衣光輝碎片 ' + sh + '｜雅典娜祝福 ' + bl + '</p>'
-      + '<div>' + btn('shard', '合成光輝碎片（鑽石卡 ' + SHARD_COST + '）', full && dc >= SHARD_COST) + btn('star', '點亮聖衣（碎片 ' + SHARD_NEED + '）', sh >= SHARD_NEED) + btn('bless', '換雅典娜祝福（鑽石卡 ' + BLESS_COST + '）', dc >= BLESS_COST) + btn('use', '使用雅典娜祝福', bl > 0 && rows().some(function (r) { return dim(r.id, p); })) + '</div>'
-      + (full ? '' : '<p style="color:#94a3b8">光輝碎片要先收集到十二件聖衣（封印型態也算）。</p>')
-      + '<p style="color:#94a3b8">升星：每星對最終頭目（死亡女神 席琳與冥界的使徒）造成的傷害 +10%、受到的傷害 −10%（穿著那件聖衣時），最多 ' + STAR_MAX + ' 星。</p>'
+    return '<section id="afk-cloth-panel" class="afk-ca-panel"><h3>\u8056\u8863\u5149\u8f1d</h3>'
+      + '<p class="afk-lore">\u300c\u8056\u8863\u7684\u5149\u4e0d\u6703\u6c38\u9060\u4eae\u8457\u3002\u6bcf\u4e00\u6b21\u89e3\u958b\u5c01\u5370\uff0c\u90fd\u5728\u6d88\u8017\u5b83\u7684\u5149\u8f1d\u3002\u300d</p>'
+      + '<p>\u89e3\u9664\u5c01\u5370\u7684\u8056\u8863\u53ea\u6709\u5728\u56db\u9f8d\u526f\u672c\u3001\u6700\u7d42\u5973\u795e\u6230\u3001\u9748\u9b42\u77f3\u8a13\u7df4\u6240\u88e1\u8b8a\u8eab\uff08\u4ee5\u89e3\u9664\u5c01\u5370\u7684\u6a23\u5b50\uff09\u624d\u7b97\u4e00\u6b21\uff0c\u5176\u4ed6\u5730\u65b9\u7a7f\u4e0a\u4e0d\u6703\u6d88\u8017\uff1b' + USES + ' \u6b21\u5f8c\u5931\u53bb\u5149\u8f1d\u3001\u56de\u5230\u5c01\u5370\u578b\u614b\uff0c\u7528\u96c5\u5178\u5a1c\u795d\u798f\u6062\u5fa9\u3002\u5c01\u5370\u578b\u614b\u6c92\u6709\u7fc5\u8180\uff0c\u4e5f\u80fd\u8b8a\u8eab\uff1b\u51b7\u537b\u4e2d\u4e0d\u80fd\u7a7f\u8056\u8863\u3002</p>'
+      + '<p>\u591a\u9918\u7684\u947d\u77f3\u5361 ' + dc + ' \u5f35\uff5c\u8056\u8863\u5149\u8f1d\u788e\u7247 ' + sh + '\uff5c\u96c5\u5178\u5a1c\u795d\u798f ' + bl + '</p>'
+      + '<div>' + btn('shard', '\u5408\u6210\u5149\u8f1d\u788e\u7247\uff08\u947d\u77f3\u5361 ' + SHARD_COST + '\uff09', full && dc >= SHARD_COST) + btn('star', '\u9ede\u4eae\u8056\u8863\uff08\u788e\u7247 ' + SHARD_NEED + '\uff09', sh >= SHARD_NEED) + btn('bless', '\u63db\u96c5\u5178\u5a1c\u795d\u798f\uff08\u947d\u77f3\u5361 ' + BLESS_COST + '\uff09', dc >= BLESS_COST) + btn('use', '\u4f7f\u7528\u96c5\u5178\u5a1c\u795d\u798f', bl > 0 && rows().some(function (r) { return dim(r.id, p); })) + '</div>'
+      + (full ? '' : '<p style="color:#94a3b8">\u5149\u8f1d\u788e\u7247\u8981\u5148\u6536\u96c6\u5230\u5341\u4e8c\u4ef6\u8056\u8863\uff08\u5c01\u5370\u578b\u614b\u4e5f\u7b97\uff09\u3002</p>')
+      + '<p style="color:#94a3b8">\u5347\u661f\uff1a\u6bcf\u661f\u5c0d\u6700\u7d42\u982d\u76ee\uff08\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\u8207\u51a5\u754c\u7684\u4f7f\u5f92\uff09\u9020\u6210\u7684\u50b7\u5bb3 +10%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u221210%\uff08\u7a7f\u8457\u90a3\u4ef6\u8056\u8863\u6642\uff09\uff0c\u6700\u591a ' + STAR_MAX + ' \u661f\u3002</p>'
       + '<div style="font-size:12px;margin-top:4px">' + list + '</div></section>';
   };
   var redraw = function () {
@@ -1434,8 +1434,8 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'magefix', name: '法師修補（體力回復術）', group: '遊戲玩法', seal: true,
-    desc: '體力回復術：智力的治癒加成不封頂，另外每個受治療的成員再回復目前 HP 的 5%' });
+  if (T && T.register) T.register({ id: 'magefix', name: '\u6cd5\u5e2b\u4fee\u88dc\uff08\u9ad4\u529b\u56de\u5fa9\u8853\uff09', group: '\u904a\u6232\u73a9\u6cd5', seal: true,
+    desc: '\u9ad4\u529b\u56de\u5fa9\u8853\uff1a\u667a\u529b\u7684\u6cbb\u7652\u52a0\u6210\u4e0d\u5c01\u9802\uff0c\u53e6\u5916\u6bcf\u500b\u53d7\u6cbb\u7642\u7684\u6210\u54e1\u518d\u56de\u5fa9\u76ee\u524d HP \u7684 5%' });
   var on = function () { try { return (!T || T.enabled('magefix')) && !!(player && player.cls && !player.classicMode); } catch (e) { return false; } };
   var capBonus = function (int) { return 10 + Math.floor((int - 25) / 5); };   
   if (typeof W.rollHealingSpell === 'function') {
@@ -1475,7 +1475,7 @@
   var setHp = function (e, v) { if (isLeader(e)) e.hp = v; else if (e.curHp != null) e.curHp = v; else e.hp = v; };
   var alive = function (e) { return !!e && !e._downed && !(isLeader(e) && e.dead) && (hpOf(e) || 0) > 0; };
   var party = function () { var p = P(); if (!p) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed && (a.curHp || 0) > 0; })); };
-  var zodiacOf = function (e) { var f = e && e.poly; if (!f || f.cardAscensionTier !== 'samsara' || !(e.buffs && e.buffs.poly > 0)) return null; var m = /^(..座)/.exec(f.n || ''); return m ? m[1] : null; };
+  var zodiacOf = function (e) { var f = e && e.poly; if (!f || f.cardAscensionTier !== 'samsara' || !(e.buffs && e.buffs.poly > 0)) return null; var m = /^(..\u5ea7)/.exec(f.n || ''); return m ? m[1] : null; };
   var gloryOn = function () { return reborn(P()); };
   var RES5 = ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'];
   var ELE_KEY = { fire: 'resFire', water: 'resWater', wind: 'resWind', earth: 'resEarth' };
@@ -1529,7 +1529,7 @@
     st.textContent = '.afk-psh{position:absolute;left:0;bottom:0;height:3px;background:#60a5fa;box-shadow:0 0 4px #60a5fa;pointer-events:none;z-index:3}';
     document.head.appendChild(st);
   };
-  var fmtK = function (n) { n = Math.ceil(n); return n >= 1e8 ? (Math.round(n / 1e7) / 10) + '億' : n >= 1e4 ? (Math.round(n / 1e3) / 10) + '萬' : n.toLocaleString(); };
+  var fmtK = function (n) { n = Math.ceil(n); return n >= 1e8 ? (Math.round(n / 1e7) / 10) + '\u5104' : n >= 1e4 ? (Math.round(n / 1e3) / 10) + '\u842c' : n.toLocaleString(); };
   
   var paintOne = function (barId, e) {
     var fill = document.getElementById(barId); if (!fill || !fill.parentNode) return;
@@ -1540,12 +1540,12 @@
     if (!bar) { bar = document.createElement('div'); bar.className = 'afk-psh'; box.appendChild(bar); box._afkPsh = bar; box._afkPshW = null; }
     var w = Math.round(Math.min(100, sh / Math.max(1, Number(e.mhp) || 1) * 100) * 10) / 10;
     if (box._afkPshW !== w) { box._afkPshW = w; bar.style.width = w + '%'; }
-    var tt = Math.ceil(sh); if (box._afkPshT !== tt) { box._afkPshT = tt; box.title = '溢補護盾 ' + tt.toLocaleString() + '（受傷時先扣護盾，最多最大 HP 的 40%）'; }
+    var tt = Math.ceil(sh); if (box._afkPshT !== tt) { box._afkPshT = tt; box.title = '\u6ea2\u88dc\u8b77\u76fe ' + tt.toLocaleString() + '\uff08\u53d7\u50b7\u6642\u5148\u6263\u8b77\u76fe\uff0c\u6700\u591a\u6700\u5927 HP \u7684 40%\uff09'; }
   };
   var tagTxt = function (id, e) {
     var t = document.getElementById(id); if (!t) return;
-    var sh = Math.max(0, Number(e && e._afkShield) || 0), base = String(t.textContent || '').replace(/\s*🛡.*$/, '');
-    var want = sh > 0 ? base + ' 🛡' + fmtK(sh) : base;
+    var sh = Math.max(0, Number(e && e._afkShield) || 0), base = String(t.textContent || '').replace(/\s*\ud83d\udee1.*$/, '');
+    var want = sh > 0 ? base + ' \ud83d\udee1' + fmtK(sh) : base;
     if (t.textContent !== want) t.textContent = want;
   };
   var lastPaint = 0;
@@ -1693,7 +1693,7 @@
           w._afkReborn = true; d.getMpCost = w;
         }
         d.hpRegenFaster = Math.max(Number(d.hpRegenFaster) || 0, 13);   
-        if (p.cls === 'knight' && p.rebirthArt === 'w_arms' && zodiacOf(p) === '金牛座') {
+        if (p.cls === 'knight' && p.rebirthArt === 'w_arms' && zodiacOf(p) === '\u91d1\u725b\u5ea7') {
           d.ac = (Number(d.ac) || 0) - 100; d.mr = (Number(d.mr) || 0) + 100; d.dr = (Number(d.dr) || 0) + 10;
           RES5.forEach(function (k) { d[k] = (Number(d[k]) || 0) + 100; });
         }
@@ -1728,7 +1728,7 @@
         if (amount > 0 && actor && target && !opt.dotCapped && !opt.inherited) {
           if (actor.cls === 'knight' && reborn(actor) && actor.rebirthArt === 'w_arms') {
             var c = hitCount(actor, target);
-            if (zodiacOf(actor) === '雙子座') { if (c < 5) amount = amount * 30; }
+            if (zodiacOf(actor) === '\u96d9\u5b50\u5ea7') { if (c < 5) amount = amount * 30; }
             else if (c === 0) { var mx = diceMax(actor); if (mx > 0) amount = amount + mx * 10 - Math.ceil(mx / 2); }
           }
           if (wpnDouble && actor === P()) amount = amount * 2;
@@ -1762,7 +1762,7 @@
         var v = m.st.muddywater; if ((m.st[x[0]] || 0) < v) m.st[x[0]] = v;
         if (x[0] === 'blind' && st.hit) m.st.blindVal = Math.max(m.st.blindVal || 0, st.hit);
       });
-      try { if (typeof logCombat === 'function' && !(typeof state !== 'undefined' && state.ff)) logCombat('<span class="font-bold" style="color:#7dd3fc;">【污濁之水】</span>濁流滲進 ' + m.n + ' 的每一道傷口——緩速、石化、損壞、疾病、弱化、目盲、魔抗減半、魔法封印一併纏上。', 'magic'); } catch (e) {}
+      try { if (typeof logCombat === 'function' && !(typeof state !== 'undefined' && state.ff)) logCombat('<span class="font-bold" style="color:#7dd3fc;">\u3010\u6c61\u6fc1\u4e4b\u6c34\u3011</span>\u6fc1\u6d41\u6ef2\u9032 ' + m.n + ' \u7684\u6bcf\u4e00\u9053\u50b7\u53e3\u2014\u2014\u7de9\u901f\u3001\u77f3\u5316\u3001\u640d\u58de\u3001\u75be\u75c5\u3001\u5f31\u5316\u3001\u76ee\u76f2\u3001\u9b54\u6297\u6e1b\u534a\u3001\u9b54\u6cd5\u5c01\u5370\u4e00\u4f75\u7e8f\u4e0a\u3002', 'magic'); } catch (e) {}
     });
   };
   ['castSkill', 'allyCastMagic'].forEach(function (fn) {
@@ -1778,7 +1778,7 @@
   });
 
   window.__afkRebirthRules = { addShield: addShield, healWithShield: healWithShield, gloryOn: gloryOn, zodiacOf: zodiacOf, shieldCap: shieldCap, foulApply: foulApply, FOUL: FOUL };
-  console.log('[AFK-rebirth-rules] 已啟用：轉生魔法消耗與 SP、溢補護盾、敗者榮光、聖衣補血、魔法武器加倍、萬兵之道首擊');
+  console.log('[AFK-rebirth-rules] \u5df2\u555f\u7528\uff1a\u8f49\u751f\u9b54\u6cd5\u6d88\u8017\u8207 SP\u3001\u6ea2\u88dc\u8b77\u76fe\u3001\u6557\u8005\u69ae\u5149\u3001\u8056\u8863\u88dc\u8840\u3001\u9b54\u6cd5\u6b66\u5668\u52a0\u500d\u3001\u842c\u5175\u4e4b\u9053\u9996\u64ca');
 })();
 
 }catch(e){try{console.error("[pack] afk-rebirth-rules.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1790,8 +1790,8 @@
   var W = window, T = W.AFK_TOGGLES;
   
   if (T && T.register) {
-    T.register({ id: 'debuffresist', name: '負面效果一律計算抵抗、頭目不免疫', desc: '所有對怪物的負面效果都先過「魔法命中 vs 魔防」判定；頭目也會被冰凍、暈眩、石化、沉睡、麻痺、束縛。關掉照原版（部分效果必中、頭目免疫）', group: '遊戲玩法' });
-    T.register({ id: 'bossfoul', name: '頭目施放汙濁之水', desc: '頭目一般攻擊命中後 25% 對被打的人施放汙濁之水（治癒減半），要用魔法相消術解除，沒有存活頭目時散去', group: '遊戲玩法' });
+    T.register({ id: 'debuffresist', name: '\u8ca0\u9762\u6548\u679c\u4e00\u5f8b\u8a08\u7b97\u62b5\u6297\u3001\u982d\u76ee\u4e0d\u514d\u75ab', desc: '\u6240\u6709\u5c0d\u602a\u7269\u7684\u8ca0\u9762\u6548\u679c\u90fd\u5148\u904e\u300c\u9b54\u6cd5\u547d\u4e2d vs \u9b54\u9632\u300d\u5224\u5b9a\uff1b\u982d\u76ee\u4e5f\u6703\u88ab\u51b0\u51cd\u3001\u6688\u7729\u3001\u77f3\u5316\u3001\u6c89\u7761\u3001\u9ebb\u75fa\u3001\u675f\u7e1b\u3002\u95dc\u6389\u7167\u539f\u7248\uff08\u90e8\u5206\u6548\u679c\u5fc5\u4e2d\u3001\u982d\u76ee\u514d\u75ab\uff09', group: '\u904a\u6232\u73a9\u6cd5' });
+    T.register({ id: 'bossfoul', name: '\u982d\u76ee\u65bd\u653e\u6c59\u6fc1\u4e4b\u6c34', desc: '\u982d\u76ee\u4e00\u822c\u653b\u64ca\u547d\u4e2d\u5f8c 25% \u5c0d\u88ab\u6253\u7684\u4eba\u65bd\u653e\u6c59\u6fc1\u4e4b\u6c34\uff08\u6cbb\u7652\u6e1b\u534a\uff09\uff0c\u8981\u7528\u9b54\u6cd5\u76f8\u6d88\u8853\u89e3\u9664\uff0c\u6c92\u6709\u5b58\u6d3b\u982d\u76ee\u6642\u6563\u53bb', group: '\u904a\u6232\u73a9\u6cd5' });
   }
   var resistOn = !T || T.enabled('debuffresist'), foulOn = !T || T.enabled('bossfoul');
   W.__afkDebuffAllOff = !resistOn;   
@@ -1824,7 +1824,7 @@
       if (m && st && st.force && typeof abnormalMagicHit === 'function') {
         if (st.pct != null && Math.random() * 100 >= st.pct) return;
         if (!abnormalMagicHit(m, undefined, st.hitOff)) {
-          try { if (!S().ff) logCombat('<span class="' + getMobColor(m.lv) + '">' + m.n + '</span> 抵抗了' + (skillName || '異常狀態') + '。', 'miss'); } catch (e) {}
+          try { if (!S().ff) logCombat('<span class="' + getMobColor(m.lv) + '">' + m.n + '</span> \u62b5\u6297\u4e86' + (skillName || '\u7570\u5e38\u72c0\u614b') + '\u3002', 'miss'); } catch (e) {}
           return;
         }
         var st2 = {}; for (var k in st) st2[k] = st[k]; delete st2.pct;
@@ -1847,7 +1847,7 @@
   if (sk) {
     delete sk.bossOnly; sk.target = 'all';
     sk.status = { kind: 'muddywater', dur: DUR };
-    sk.desc = '對畫面中全體敵人施放（各自判定抵抗），持續 15 秒：頭目 HP 自然恢復減半，並同時染上緩速、石化、損壞、疾病、弱化、目盲、魔抗減半、魔法封印；冷卻 30 秒，冷卻中自動攻擊改放三重矢';
+    sk.desc = '\u5c0d\u756b\u9762\u4e2d\u5168\u9ad4\u6575\u4eba\u65bd\u653e\uff08\u5404\u81ea\u5224\u5b9a\u62b5\u6297\uff09\uff0c\u6301\u7e8c 15 \u79d2\uff1a\u982d\u76ee HP \u81ea\u7136\u6062\u5fa9\u6e1b\u534a\uff0c\u4e26\u540c\u6642\u67d3\u4e0a\u7de9\u901f\u3001\u77f3\u5316\u3001\u640d\u58de\u3001\u75be\u75c5\u3001\u5f31\u5316\u3001\u76ee\u76f2\u3001\u9b54\u6297\u6e1b\u534a\u3001\u9b54\u6cd5\u5c01\u5370\uff1b\u51b7\u537b 30 \u79d2\uff0c\u51b7\u537b\u4e2d\u81ea\u52d5\u653b\u64ca\u6539\u653e\u4e09\u91cd\u77e2';
   }
   var cdLeft = function (a) {
     var u = Number(a && a._afkFoulCdUntil) || 0, t = now();
@@ -1863,7 +1863,7 @@
         var w = m && !m._dead && m.curHp > 0 && m._reflectWall;
         if (w && w.block && PHYS[w.kind] && t <= (w.until || 0)) { m._reflectWall = null; n++; }
       });
-      if (n && typeof logCombat === 'function') logCombat('<span class="text-sky-300 font-bold">【污濁之水】</span>' + (who || '你') + '的污濁之水沖散了 ' + n + ' 隻敵人的物理免疫。', 'magic');
+      if (n && typeof logCombat === 'function') logCombat('<span class="text-sky-300 font-bold">\u3010\u6c61\u6fc1\u4e4b\u6c34\u3011</span>' + (who || '\u4f60') + '\u7684\u6c61\u6fc1\u4e4b\u6c34\u6c96\u6563\u4e86 ' + n + ' \u96bb\u6575\u4eba\u7684\u7269\u7406\u514d\u75ab\u3002', 'magic');
       if (n && typeof renderMobs === 'function') renderMobs();
     } catch (e) {}
     return n;
@@ -1886,7 +1886,7 @@
       return true;
     } catch (e) { return false; }
   };
-  try { if (sk && sk.desc && sk.desc.indexOf('物理免疫') < 0) sk.desc += '施放時沖散畫面上敵人的物理免疫。'; } catch (e) {}
+  try { if (sk && sk.desc && sk.desc.indexOf('\u7269\u7406\u514d\u75ab') < 0) sk.desc += '\u65bd\u653e\u6642\u6c96\u6563\u756b\u9762\u4e0a\u6575\u4eba\u7684\u7269\u7406\u514d\u75ab\u3002'; } catch (e) {}
   W.__afkFoulCd = function (a) { return cdLeft(a || (typeof player !== 'undefined' ? player : null)); };
   if (typeof W.castSkill === 'function') {
     var oCast = W.castSkill;
@@ -1899,7 +1899,7 @@
       }
       var r = oCast.apply(this, arguments);
       if (!r && forceBreak(player, true)) r = true;   
-      if (r) { player._afkFoulCdUntil = now() + CD; breakPhys('你'); }
+      if (r) { player._afkFoulCdUntil = now() + CD; breakPhys('\u4f60'); }
       return r;
     };
   }
@@ -1910,7 +1910,7 @@
       if (!isFoul || !ally) return oAlly.apply(this, arguments);
       if (cdLeft(ally) > 0) return false;
       var r = oAlly.apply(this, arguments);
-      if (r !== false) { ally._afkFoulCdUntil = now() + CD; breakPhys('協力·' + (ally._allyName || '傭兵')); }
+      if (r !== false) { ally._afkFoulCdUntil = now() + CD; breakPhys('\u5354\u529b·' + (ally._allyName || '\u50ad\u5175')); }
       return r;
     };
   }
@@ -1923,7 +1923,7 @@
       if (cdLeft(ally) > 0) return false;
       var r = oND.apply(this, arguments);
       if (r !== true && forceBreak(ally, false)) r = true;
-      if (r === true) { ally._afkFoulCdUntil = now() + CD; breakPhys('協力·' + (ally._allyName || '傭兵')); }
+      if (r === true) { ally._afkFoulCdUntil = now() + CD; breakPhys('\u5354\u529b·' + (ally._allyName || '\u50ad\u5175')); }
       return r;
     };
   }
@@ -1932,7 +1932,7 @@
   var PL = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var bossAlive = function () { try { return (mapState.mobs || []).some(function (m) { return m && m.boss && !m._dead && m.curHp > 0; }); } catch (e) { return false; } };
   var stOf = function (t) { var p = PL(); return t === p ? p.statuses : (t.statuses || (t.statuses = {})); };
-  var nameOf = function (t) { return t === PL() ? '你' : '協力·' + (t._allyName || '傭兵'); };
+  var nameOf = function (t) { return t === PL() ? '\u4f60' : '\u5354\u529b·' + (t._allyName || '\u50ad\u5175'); };
   var bossFoul = function (mob, t) {
     var p = PL(); if (!p || !mob || !mob.boss || mob._dead || !(mob.curHp > 0) || !t) return false;
     if (p.classicMode) return false;
@@ -1944,7 +1944,7 @@
     if (W.AFK_RELIC_DEFENSE_BRIDGE && W.AFK_RELIC_DEFENSE_BRIDGE.setStatus) W.AFK_RELIC_DEFENSE_BRIDGE.setStatus(t, 'foulWater', BF.ticks, mob); else st.foulWater = BF.ticks;
     if (!((st.foulWater || 0) > 0)) return false;
     t._afkBossFoul = true;
-    try { if (!S().ff && typeof logCombat === 'function') logCombat('<span class="' + (typeof getMobColor === 'function' ? getMobColor(mob.lv) : '') + '">' + mob.n + '</span> 施放汙濁之水，' + nameOf(t) + '陷入了<span class="font-bold" style="color:#67e8f9;">汙濁之水</span>！（受到的治癒效果減半，需要魔法相消術解除）', 'enemy'); } catch (e) {}
+    try { if (!S().ff && typeof logCombat === 'function') logCombat('<span class="' + (typeof getMobColor === 'function' ? getMobColor(mob.lv) : '') + '">' + mob.n + '</span> \u65bd\u653e\u6c59\u6fc1\u4e4b\u6c34\uff0c' + nameOf(t) + '\u9677\u5165\u4e86<span class="font-bold" style="color:#67e8f9;">\u6c59\u6fc1\u4e4b\u6c34</span>\uff01\uff08\u53d7\u5230\u7684\u6cbb\u7652\u6548\u679c\u6e1b\u534a\uff0c\u9700\u8981\u9b54\u6cd5\u76f8\u6d88\u8853\u89e3\u9664\uff09', 'enemy'); } catch (e) {}
     return true;
   };
   var clearBossFoul = function () {
@@ -1971,7 +1971,7 @@
   try { if (foulOn) setInterval(function () { try { sweep(); } catch (e) {} }, 2000); } catch (e) {}
 
   W.AFK_DEBUFF_RULES = { foulDur: DUR, foulCdTicks: CD, bossFoul: bossFoul, bossFoulSweep: sweep, bossFoulCfg: BF };
-  console.log('[AFK-debuff-rules] 已啟用：負面效果一律計算抵抗、頭目不再免疫；污濁之水改全體 15 秒、冷卻 30 秒（冷卻中改三重矢）；頭目會對隊伍施放汙濁之水');
+  console.log('[AFK-debuff-rules] \u5df2\u555f\u7528\uff1a\u8ca0\u9762\u6548\u679c\u4e00\u5f8b\u8a08\u7b97\u62b5\u6297\u3001\u982d\u76ee\u4e0d\u518d\u514d\u75ab\uff1b\u6c61\u6fc1\u4e4b\u6c34\u6539\u5168\u9ad4 15 \u79d2\u3001\u51b7\u537b 30 \u79d2\uff08\u51b7\u537b\u4e2d\u6539\u4e09\u91cd\u77e2\uff09\uff1b\u982d\u76ee\u6703\u5c0d\u968a\u4f0d\u65bd\u653e\u6c59\u6fc1\u4e4b\u6c34');
 })();
 
 }catch(e){try{console.error("[pack] afk-debuff-rules.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1982,11 +1982,11 @@
   'use strict';
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('dreamhell')) return;
-  if (typeof DB === 'undefined' || !DB.mobs || typeof window.enterOblivionMap !== 'function' || typeof window.spawnMob !== 'function') { console.warn('[AFK-finalboss] 缺少核心函式，略過'); return; }
+  if (typeof DB === 'undefined' || !DB.mobs || typeof window.enterOblivionMap !== 'function' || typeof window.spawnMob !== 'function') { console.warn('[AFK-finalboss] \u7f3a\u5c11\u6838\u5fc3\u51fd\u5f0f\uff0c\u7565\u904e'); return; }
 
-  var MAP = 'afk_final_sea', MAP_NAME = '死亡之海・席琳的沉沒神殿';
+  var MAP = 'afk_final_sea', MAP_NAME = '\u6b7b\u4ea1\u4e4b\u6d77\u30fb\u5e2d\u7433\u7684\u6c89\u6c92\u795e\u6bbf';
   var BOSS_ID = 'afk_final_shilen', ADD_ID = 'afk_final_apostle';
-  var BOSS_NAME = '死亡女神 席琳', ADD_NAME = '冥界的使徒';
+  var BOSS_NAME = '\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433', ADD_NAME = '\u51a5\u754c\u7684\u4f7f\u5f92';
   var FB = { hp: 450000000, addHp: 8000000, addMax: 2, ac: -100, dr: 40, mr: 500, res: 400, atk: [10, 50], db: 200, hit: 250, spd: 2, limit: 1200,
     tide: 0.05, mark: 0.30, scepter: 0.25, flood: 0.10, embrace: 0.07, addDr: 0.15, addHeal: 0.003, rage: 1.5,
     
@@ -2011,16 +2011,16 @@
   var dreamOn = function () { try { return !!(player && player.sherineDream && player.sherineMad); } catch (e) { return false; } };
   var log = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} };
   var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var tag = function (t, c) { return '<span class="font-bold" style="color:' + (c || '#7dd3fc') + ';">【' + t + '】</span>'; };
+  var tag = function (t, c) { return '<span class="font-bold" style="color:' + (c || '#7dd3fc') + ';">\u3010' + t + '\u3011</span>'; };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
 
   
   if (DB.mobs.ice_queen && !DB.mobs[BOSS_ID]) {
     var b = clone(DB.mobs.ice_queen);
-    b.n = BOSS_NAME; b.lv = 120; b.boss = true; b.e = 'water'; b.race = '神族';
+    b.n = BOSS_NAME; b.lv = 120; b.boss = true; b.e = 'water'; b.race = '\u795e\u65cf';
     b.exp = 0; b.goldMin = 0; b.goldMax = 0; b.noGold = true;
-    b.mag = { skn: '冥海之潮', cd: 60, chance: 0.4, dmg: [12, 150], db: 300, ele: 'water', alwaysHit: true, sec: { type: 'freeze', pbase: 200 } };
-    b.mag3 = { skn: '亡者之槍', cd: 40, dmg: [4, 600], db: 300, ele: 'water', alwaysHit: true };
+    b.mag = { skn: '\u51a5\u6d77\u4e4b\u6f6e', cd: 60, chance: 0.4, dmg: [12, 150], db: 300, ele: 'water', alwaysHit: true, sec: { type: 'freeze', pbase: 200 } };
+    b.mag3 = { skn: '\u4ea1\u8005\u4e4b\u69cd', cd: 40, dmg: [4, 600], db: 300, ele: 'water', alwaysHit: true };
     DB.mobs[BOSS_ID] = b;
   }
   if (DB.mobs.nm_033 && !DB.mobs[ADD_ID]) {
@@ -2041,14 +2041,14 @@
     
     
     var SAFE = { MOB_ANIM_BIG: 1, MOB_ANIM_SMALL: 1 };
-    [[BOSS_NAME, '冰之女王'], [ADD_NAME, '死神']].forEach(function (pr) {
+    [[BOSS_NAME, '\u51b0\u4e4b\u5973\u738b'], [ADD_NAME, '\u6b7b\u795e']].forEach(function (pr) {
       if (!names || !names.add) return;
       names.add(pr[0]); if (typeof MOB_ANIM_ALIAS !== 'undefined') delete MOB_ANIM_ALIAS[pr[0]];
       ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'].forEach(function (k, i) { var st = SETS[i]; if (st && st.has && SAFE[k] && st.has(pr[1])) st.add(pr[0]); });
       OBJS.forEach(function (o, i) { if (i === 1) return; if (o && o[pr[1]] != null && o[pr[0]] == null) o[pr[0]] = o[pr[1]]; });   
     });
     
-    try { ['席琳夢境', '席琳幻影', '席琳伴身'].forEach(function (tn) { var nm = tn + ' ' + BOSS_NAME; if (names && names.add) names.add(nm); if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (tn === '席琳夢境') MOB_ANIM_ALIAS[nm] = BOSS_NAME; else delete MOB_ANIM_ALIAS[nm]; }     SETS.forEach(function (st) { if (st && st.has && st.has(BOSS_NAME)) st.add(nm); }); OBJS.forEach(function (o, i) { if (i === 1) return; if (o && o[BOSS_NAME] != null && o[nm] == null) o[nm] = o[BOSS_NAME]; }); }); } catch (e) {}
+    try { ['\u5e2d\u7433\u5922\u5883', '\u5e2d\u7433\u5e7b\u5f71', '\u5e2d\u7433\u4f34\u8eab'].forEach(function (tn) { var nm = tn + ' ' + BOSS_NAME; if (names && names.add) names.add(nm); if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (tn === '\u5e2d\u7433\u5922\u5883') MOB_ANIM_ALIAS[nm] = BOSS_NAME; else delete MOB_ANIM_ALIAS[nm]; }     SETS.forEach(function (st) { if (st && st.has && st.has(BOSS_NAME)) st.add(nm); }); OBJS.forEach(function (o, i) { if (i === 1) return; if (o && o[BOSS_NAME] != null && o[nm] == null) o[nm] = o[BOSS_NAME]; }); }); } catch (e) {}
   } catch (e) {}
 
   
@@ -2060,7 +2060,7 @@
   var mode = function () { return S()._afkFinalMode || 'first'; };
   
   
-  var TIER = { first: { n: '席琳夢境', k: 1 }, tier2: { n: '席琳幻影', k: 1.25, hpK: 0.70 }, tier3: { n: '席琳伴身', k: 1.30, dk: 1.45 } };   
+  var TIER = { first: { n: '\u5e2d\u7433\u5922\u5883', k: 1 }, tier2: { n: '\u5e2d\u7433\u5e7b\u5f71', k: 1.25, hpK: 0.70 }, tier3: { n: '\u5e2d\u7433\u4f34\u8eab', k: 1.30, dk: 1.45 } };   
   
   var TDEF = { tier2: { ac: -200, dr: 50, mr: 700, res: 500 }, tier3: { ac: -300, dr: 80, mr: 800, res: 500 }, solo: { ac: -100, dr: 30, mr: 500, res: 400, hp: 400000000 },
     practice: { ac: -100, dr: 30, mr: 500, res: 400, hp: 400000000 } };   
@@ -2074,7 +2074,7 @@
   var bossOf = function () { return (mapState.mobs || []).filter(function (m) { return m && m._afkFinal && !m._dead && m.curHp > 0; })[0] || null; };
   var addsAlive = function () { return (mapState.mobs || []).filter(function (m) { return m && m._afkApostle && !m._dead && m.curHp > 0; }).length; };
   var members = function () { var out = []; if (!player.dead) out.push(player); GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }); return out; };
-  var nameOf = function (t) { return t === player ? '你' : '協力·' + (t._allyName || '傭兵'); };
+  var nameOf = function (t) { return t === player ? '\u4f60' : '\u5354\u529b·' + (t._allyName || '\u50ad\u5175'); };
   var hurt = function (t, dmg, why) {
     var mm = modeMult(); if (!(mm > 0)) return false;
     dmg = Math.max(1, Math.floor(dmg * mm));
@@ -2083,14 +2083,14 @@
     if (typeof window.__afkIncomingMod === 'function') { try { dmg = Math.max(1, Math.floor(window.__afkIncomingMod(t, dmg))); } catch (e) {} }   
     if (typeof window.__afkFbHurtMod === 'function') { try { dmg = window.__afkFbHurtMod(t, dmg, why); } catch (e) {} if (!(dmg > 0)) return false; }   
     if (t === player) { player.hp -= dmg; if (player.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); return true; } }
-    else { t.curHp -= dmg; if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; log('<span class="text-amber-400 font-bold">協力傭兵 ' + (t._allyName || '') + ' 被' + why + '擊倒。</span>'); } }
+    else { t.curHp -= dmg; if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; log('<span class="text-amber-400 font-bold">\u5354\u529b\u50ad\u5175 ' + (t._allyName || '') + ' \u88ab' + why + '\u64ca\u5012\u3002</span>'); } }
     return false;
   };
   var blastKey = function () { var md = mode(); if (md === 'first') return novice() ? 'r1' : 'r2a'; return { second: 'r2a', tier2: 'r2b', tier3: 'r2c' }[md] || null; };
   var blast = function (m) {
     var k = blastKey(), pct = k && FB.blast[k]; if (!pct || !player || player.dead) return;
-    log(tag('亡者自爆', '#f43f5e') + ADD_NAME + '倒下時炸開了冥界的魂火，全隊失去最大 HP ' + Math.round(pct * 100) + '%。');
-    var mm = modeMult(); pctAll(mm > 0 ? pct / mm : pct, '亡者自爆');   
+    log(tag('\u4ea1\u8005\u81ea\u7206', '#f43f5e') + ADD_NAME + '\u5012\u4e0b\u6642\u70b8\u958b\u4e86\u51a5\u754c\u7684\u9b42\u706b\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927 HP ' + Math.round(pct * 100) + '%\u3002');
+    var mm = modeMult(); pctAll(mm > 0 ? pct / mm : pct, '\u4ea1\u8005\u81ea\u7206');   
   };
   var pctAll = function (pct, why) { var dead = false; members().forEach(function (x) { if (!dead) dead = hurt(x, (x.mhp || 1) * pct, why); }); return dead; };
   var pick = function () { var t = members(); return t.length ? t[Math.floor(Math.random() * t.length)] : null; };
@@ -2120,12 +2120,12 @@
     var td = TDEF[mode()];
     if (td) { m.ac = td.ac; m.dr = td.dr; m.mr = td.mr; ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { m[k] = td.res; }); if (td.hp) m.hp = m.curHp = td.hp; }
     S()._afkFinalSpawned = true;
-    if (novice()) sys('<span class="font-bold" style="color:#fde68a">✨ 由於 玩家巴黎 獻上祝福，女神血量微微增加。</span>');
-    if (novice()) sys('<span class="text-cyan-200">初次輪迴：席琳還沒認真看待你——她的 HP 只有平常的一半左右，造成的傷害也比較低（隊伍人數越少，她的傷害越低）。</span>');
-    if (S()._afkFinalScale < 1) sys('<span class="text-cyan-200">隊伍 ' + S()._afkFinalParty + ' 人：席琳的 HP 調整為 ' + m.hp.toLocaleString() + '（' + S()._afkFinalParty + '／' + FB.base + '），冥界的使徒同比例。</span>');
+    if (novice()) sys('<span class="font-bold" style="color:#fde68a">\u2728 \u7531\u65bc \u73a9\u5bb6\u5df4\u9ece \u737b\u4e0a\u795d\u798f\uff0c\u5973\u795e\u8840\u91cf\u5fae\u5fae\u589e\u52a0\u3002</span>');
+    if (novice()) sys('<span class="text-cyan-200">\u521d\u6b21\u8f2a\u8ff4\uff1a\u5e2d\u7433\u9084\u6c92\u8a8d\u771f\u770b\u5f85\u4f60\u2014\u2014\u5979\u7684 HP \u53ea\u6709\u5e73\u5e38\u7684\u4e00\u534a\u5de6\u53f3\uff0c\u9020\u6210\u7684\u50b7\u5bb3\u4e5f\u6bd4\u8f03\u4f4e\uff08\u968a\u4f0d\u4eba\u6578\u8d8a\u5c11\uff0c\u5979\u7684\u50b7\u5bb3\u8d8a\u4f4e\uff09\u3002</span>');
+    if (S()._afkFinalScale < 1) sys('<span class="text-cyan-200">\u968a\u4f0d ' + S()._afkFinalParty + ' \u4eba\uff1a\u5e2d\u7433\u7684 HP \u8abf\u6574\u70ba ' + m.hp.toLocaleString() + '\uff08' + S()._afkFinalParty + '\uff0f' + FB.base + '\uff09\uff0c\u51a5\u754c\u7684\u4f7f\u5f92\u540c\u6bd4\u4f8b\u3002</span>');
     
-    try { if (window.__afkAcSealedOn && window.__afkAcSealedOn(player) > 0) setTimeout(function () { sys('<span class="font-bold" style="color:#e879f9;">' + BOSS_NAME + '：</span><span class="afk-lore">「非正規之人啊……」</span>'); }, 0); } catch (e) {}
-    sys('<span class="font-bold" style="color:#7dd3fc;">死亡之海的水面倒映著無數亡者的臉。沉沒神殿的最深處，' + BOSS_NAME + '緩緩睜開了眼睛。</span><span class="afk-lore">「孩子……你終於走到夢的盡頭了。……你也是被送來的嗎？」</span>');
+    try { if (window.__afkAcSealedOn && window.__afkAcSealedOn(player) > 0) setTimeout(function () { sys('<span class="font-bold" style="color:#e879f9;">' + BOSS_NAME + '\uff1a</span><span class="afk-lore">\u300c\u975e\u6b63\u898f\u4e4b\u4eba\u554a\u2026\u2026\u300d</span>'); }, 0); } catch (e) {}
+    sys('<span class="font-bold" style="color:#7dd3fc;">\u6b7b\u4ea1\u4e4b\u6d77\u7684\u6c34\u9762\u5012\u6620\u8457\u7121\u6578\u4ea1\u8005\u7684\u81c9\u3002\u6c89\u6c92\u795e\u6bbf\u7684\u6700\u6df1\u8655\uff0c' + BOSS_NAME + '\u7de9\u7de9\u775c\u958b\u4e86\u773c\u775b\u3002</span><span class="afk-lore">\u300c\u5b69\u5b50\u2026\u2026\u4f60\u7d42\u65bc\u8d70\u5230\u5922\u7684\u76e1\u982d\u4e86\u3002\u2026\u2026\u4f60\u4e5f\u662f\u88ab\u9001\u4f86\u7684\u55ce\uff1f\u300d</span>');
     if (typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(m); } catch (e) {} }
     if (!S().ff) { try { renderMobs(); } catch (e) {} }
   };
@@ -2152,9 +2152,9 @@
     if (!on() || !player || player.dead) return null;
     var m = bossOf(), limit = Math.max(0, Number(mode() === 'practice' ? (S()._afkPracSec || 300) : FB.limit) || 0);
     var left = Math.max(0, Math.ceil(limit - (m ? ageOf(m) / SEC : 0)));
-    var labels = { first: '女神夢境', tier2: '女神幻影', tier3: '女神伴身', second: '二轉決戰', solo: '單人試煉', practice: '單人練習' };
+    var labels = { first: '\u5973\u795e\u5922\u5883', tier2: '\u5973\u795e\u5e7b\u5f71', tier3: '\u5973\u795e\u4f34\u8eab', second: '\u4e8c\u8f49\u6c7a\u6230', solo: '\u55ae\u4eba\u8a66\u7149', practice: '\u55ae\u4eba\u7df4\u7fd2' };
     return { seconds: left, text: String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'),
-      label: labels[mode()] || '女神決戰', waiting: !m, tone: left <= 60 ? 'danger' : left <= 180 ? 'warning' : 'normal' };
+      label: labels[mode()] || '\u5973\u795e\u6c7a\u6230', waiting: !m, tone: left <= 60 ? 'danger' : left <= 180 ? 'warning' : 'normal' };
   };
   var renderClock = function () {
     var clock = document.getElementById('afk-final-clock'), data = clockState();
@@ -2181,8 +2181,8 @@
     clock.dataset.value = key; clock.dataset.tone = data.tone;
     clock.querySelector('.afk-final-clock-label').textContent = data.label;
     clock.querySelector('strong').textContent = data.text;
-    clock.querySelector('small').textContent = data.waiting ? '待開戰' : '剩餘';
-    clock.setAttribute('aria-label', data.label + '，剩餘 ' + data.text + (data.waiting ? '，等待女神登場' : ''));
+    clock.querySelector('small').textContent = data.waiting ? '\u5f85\u958b\u6230' : '\u5269\u9918';
+    clock.setAttribute('aria-label', data.label + '\uff0c\u5269\u9918 ' + data.text + (data.waiting ? '\uff0c\u7b49\u5f85\u5973\u795e\u767b\u5834' : ''));
   };
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderClock(); });
   var gateOf = function (m) {
@@ -2198,35 +2198,35 @@
   var cjStep = function (m, t) {
     var i = m._cjI || 0;
     if (m._cjUntil && t >= m._cjUntil) {
-      if (m._cjHits) log(tag('CJ 的祝福', '#fde68a') + '反彈了 ' + m._cjHits + ' 下攻擊，共 ' + (m._cjHits * CJ.dmg).toLocaleString() + ' 點真實傷害。');
+      if (m._cjHits) log(tag('CJ \u7684\u795d\u798f', '#fde68a') + '\u53cd\u5f48\u4e86 ' + m._cjHits + ' \u4e0b\u653b\u64ca\uff0c\u5171 ' + (m._cjHits * CJ.dmg).toLocaleString() + ' \u9ede\u771f\u5be6\u50b7\u5bb3\u3002');
       m._cjUntil = 0;
     }
     if (i < CJ.at.length && !m._cjUntil && m.curHp <= Math.ceil(m.hp * CJ.at[i])) {
       m._cjI = i + 1; m._cjUntil = t + CJ.sec * SEC; m._cjHits = 0;
-      sys('<span class="font-bold" style="color:#fde68a">✨ 由於 玩家CJ 獻上祝福，' + BOSS_NAME + ' 1 秒內不受任何傷害，打向她的攻擊會被反彈回去。</span>');
+      sys('<span class="font-bold" style="color:#fde68a">\u2728 \u7531\u65bc \u73a9\u5bb6CJ \u737b\u4e0a\u795d\u798f\uff0c' + BOSS_NAME + ' 1 \u79d2\u5167\u4e0d\u53d7\u4efb\u4f55\u50b7\u5bb3\uff0c\u6253\u5411\u5979\u7684\u653b\u64ca\u6703\u88ab\u53cd\u5f48\u56de\u53bb\u3002</span>');
     }
   };
   var cjReflect = function (actor) {
     var who = actor === player ? player : (player && (player.allies || []).indexOf(actor) >= 0 ? actor : player);
     if (!who) return;
     if (who === player) { if (player.dead) return; player.hp -= CJ.dmg; if (player.hp <= 0 && typeof killPlayer === 'function') killPlayer(); }
-    else { if (who._downed) return; who.curHp = Math.max(0, (Number(who.curHp) || 0) - CJ.dmg); if (who.curHp <= 0) { who._downed = true; who._reviveCd = 150; log('<span class="text-amber-400 font-bold">協力傭兵 ' + (who._allyName || '') + ' 被 CJ 的祝福反彈擊倒。</span>'); } }
+    else { if (who._downed) return; who.curHp = Math.max(0, (Number(who.curHp) || 0) - CJ.dmg); if (who.curHp <= 0) { who._downed = true; who._reviveCd = 150; log('<span class="text-amber-400 font-bold">\u5354\u529b\u50ad\u5175 ' + (who._allyName || '') + ' \u88ab CJ \u7684\u795d\u798f\u53cd\u5f48\u64ca\u5012\u3002</span>'); } }
   };
   (window.LineageAbsoluteDamageGates = window.LineageAbsoluteDamageGates || []).unshift(function (actor, target, amount) {
     if (!target || !target._afkFinal || !target._cjUntil || !on() || mode() !== 'second') return amount;
     if ((S().ticks || 0) >= target._cjUntil) return amount;
     if ((target._cjHits || 0) < CJ.max && amount > 0) { target._cjHits = (target._cjHits || 0) + 1; try { cjReflect(actor); } catch (e) {} }
-    try { if (window.__afkZeroMark) window.__afkZeroMark('CJ 的祝福，暫時打不到'); } catch (e) {}
+    try { if (window.__afkZeroMark) window.__afkZeroMark('CJ \u7684\u795d\u798f\uff0c\u66ab\u6642\u6253\u4e0d\u5230'); } catch (e) {}
     return 0;
   });
   var seal = function (m, g) {
     if (m._fbSealGate === g[1]) return;
     m._fbSealGate = g[1];
     var left = Math.max(0, Math.ceil((g[1] * SEC - ageOf(m)) / SEC));
-    log(tag('沉眠之海', '#0ea5e9') + BOSS_NAME + '沉入海底，傷害無法觸及她（' + left + ' 秒後浮上來）。海底傳來沉沒的歌聲……');
+    log(tag('\u6c89\u7720\u4e4b\u6d77', '#0ea5e9') + BOSS_NAME + '\u6c89\u5165\u6d77\u5e95\uff0c\u50b7\u5bb3\u7121\u6cd5\u89f8\u53ca\u5979\uff08' + left + ' \u79d2\u5f8c\u6d6e\u4e0a\u4f86\uff09\u3002\u6d77\u5e95\u50b3\u4f86\u6c89\u6c92\u7684\u6b4c\u8072\u2026\u2026');
   };
   (window.LineageAbsoluteDamageGates = window.LineageAbsoluteDamageGates || []).push(function(actor,target,amount){
-    if(target&&target._afkFinal){var g=gateOf(target);if(g){var floorHp=Math.max(1,Math.ceil(target.hp*g[0]));amount=Math.min(amount,Math.max(0,target.curHp-floorHp));if(!amount){seal(target,g);try{if(window.__afkZeroMark)window.__afkZeroMark('沉眠之海，暫時打不到');}catch(e){}}}}return amount;
+    if(target&&target._afkFinal){var g=gateOf(target);if(g){var floorHp=Math.max(1,Math.ceil(target.hp*g[0]));amount=Math.min(amount,Math.max(0,target.curHp-floorHp));if(!amount){seal(target,g);try{if(window.__afkZeroMark)window.__afkZeroMark('\u6c89\u7720\u4e4b\u6d77\uff0c\u66ab\u6642\u6253\u4e0d\u5230');}catch(e){}}}}return amount;
   });
   
   var hooked = false;
@@ -2257,7 +2257,7 @@
       if (x.d && !(x._afkSmokeSave && x._afkSmokeSave.d === x.d)) { var sv = { d: x.d }; HITS.forEach(function (k) { sv[k] = Number(x.d[k]) || 0; x.d[k] = sv[k] > 0 ? Math.floor(sv[k] * (1 - SMOKE.k)) : sv[k]; }); x._afkSmokeSave = sv; }
     });
     try { recomputeStats(); } catch (e) {}
-    log(tag('煙霧', '#94a3b8') + BOSS_NAME + '吐出灰色的煙霧籠罩神殿——全隊所有命中 −' + Math.round(SMOKE.k * 100) + '%（' + SMOKE.sec + ' 秒）。');
+    log(tag('\u7159\u9727', '#94a3b8') + BOSS_NAME + '\u5410\u51fa\u7070\u8272\u7684\u7159\u9727\u7c60\u7f69\u795e\u6bbf\u2014\u2014\u5168\u968a\u6240\u6709\u547d\u4e2d \u2212' + Math.round(SMOKE.k * 100) + '%\uff08' + SMOKE.sec + ' \u79d2\uff09\u3002');
   };
   var smokeTick = function () {
     var t = S().ticks || 0;
@@ -2279,27 +2279,27 @@
 
   
   var every = function (age, sec) { return age > 0 && age % (sec * SEC) === 0; };
-  var phaseName = ['', '水之女神的殘影', '死亡的權柄', '被放逐者之怒', '終焉'];
+  var phaseName = ['', '\u6c34\u4e4b\u5973\u795e\u7684\u6b98\u5f71', '\u6b7b\u4ea1\u7684\u6b0a\u67c4', '\u88ab\u653e\u9010\u8005\u4e4b\u6012', '\u7d42\u7109'];
   var timeline = function () {
     try { smokeTick(); } catch (e) {}
     if (!on() || player.dead) return;
     hookDamage();
-    if (mode() === 'practice' && S()._afkFinalSpawned && !bossOf()) { finish('win', '打倒席琳'); return; }   
+    if (mode() === 'practice' && S()._afkFinalSpawned && !bossOf()) { finish('win', '\u6253\u5012\u5e2d\u7433'); return; }   
     var m = bossOf(); if (!m) return;
     var t = S().ticks || 0, age = ageOf(m);
     if (mode() === 'second') cjStep(m, t);
     if (mode() === 'practice') {   
       if (!m._afkBrk) { m._afkBrk = true; S()._afkPracT0 = t; }
-      if (age >= (S()._afkPracSec || 1200) * SEC) { finish('time', '時間到'); return; }
+      if (age >= (S()._afkPracSec || 1200) * SEC) { finish('time', '\u6642\u9593\u5230'); return; }
     }
     var gt = gateOf(m);
     if (gt) { var fh = Math.max(1, Math.ceil(m.hp * gt[0])); if (m.curHp < fh) { m.curHp = fh; seal(m, gt); } }
     var sealed = gt && m._fbSealGate === gt[1] && m.curHp <= Math.max(1, Math.ceil(m.hp * gt[0]));
-    if (sealed && every(age, 5)) { if (pctAll(FB.sealTide, '沉沒的歌聲')) return; }
+    if (sealed && every(age, 5)) { if (pctAll(FB.sealTide, '\u6c89\u6c92\u7684\u6b4c\u8072')) return; }
     if (every(age, FB.gazeEvery)) {
       var late = age >= FB.gazeLateAt * SEC, gp = late ? FB.gazeLate : FB.gaze, gs = late ? FB.gazeLateSec : FB.gazeSec;
       S()._afkGazeUntil = t + gs * SEC; S()._afkGazePct = gp;
-      log(tag('席琳的凝視', '#e879f9') + (late ? '死亡女神的目光變得更冷、更沉，' : '死亡女神的目光掃過神殿，') + '所有人的手都沉重起來（造成的傷害 −' + Math.round(gp * 100) + '%，' + gs + ' 秒）。');
+      log(tag('\u5e2d\u7433\u7684\u51dd\u8996', '#e879f9') + (late ? '\u6b7b\u4ea1\u5973\u795e\u7684\u76ee\u5149\u8b8a\u5f97\u66f4\u51b7\u3001\u66f4\u6c89\uff0c' : '\u6b7b\u4ea1\u5973\u795e\u7684\u76ee\u5149\u6383\u904e\u795e\u6bbf\uff0c') + '\u6240\u6709\u4eba\u7684\u624b\u90fd\u6c89\u91cd\u8d77\u4f86\uff08\u9020\u6210\u7684\u50b7\u5bb3 \u2212' + Math.round(gp * 100) + '%\uff0c' + gs + ' \u79d2\uff09\u3002');
     }
     
     if (novice() && every(age, SMOKE.every)) smoke();   
@@ -2307,38 +2307,38 @@
     var ph = pct > 0.75 ? 1 : pct > 0.5 ? 2 : pct > 0.25 ? 3 : 4;
     if (ph > (m._fbPhase || 1)) {
       m._fbPhase = ph; m._fbPhaseAt = age;
-      var line = ['', '', '「死亡是我僅剩的東西了。」', '「被放逐的，是我；被遺忘的，也是我。現在輪到你們了。」', '「回去吧……別再往下沉了。」'][ph];
-      sys('<span class="font-bold" style="color:#7dd3fc;">' + tag('第' + ph + '段・' + phaseName[ph], '#7dd3fc') + line + '</span>');
+      var line = ['', '', '\u300c\u6b7b\u4ea1\u662f\u6211\u50c5\u5269\u7684\u6771\u897f\u4e86\u3002\u300d', '\u300c\u88ab\u653e\u9010\u7684\uff0c\u662f\u6211\uff1b\u88ab\u907a\u5fd8\u7684\uff0c\u4e5f\u662f\u6211\u3002\u73fe\u5728\u8f2a\u5230\u4f60\u5011\u4e86\u3002\u300d', '\u300c\u56de\u53bb\u5427\u2026\u2026\u5225\u518d\u5f80\u4e0b\u6c89\u4e86\u3002\u300d'][ph];
+      sys('<span class="font-bold" style="color:#7dd3fc;">' + tag('\u7b2c' + ph + '\u6bb5\u30fb' + phaseName[ph], '#7dd3fc') + line + '</span>');
       if (ph === 2) summon(2);
       if (ph === 3) m.rageDmgMult = (m._fbRage || 1) * FB.rage;
     }
     var pa = age - (m._fbPhaseAt || 0);
     if (ph === 1) {
-      if (every(age, 20)) { log(tag('潮汐之嘆', '#38bdf8') + '冰冷的潮水漫過腳踝，全隊失去最大 HP ' + Math.round(FB.tide * 100) + '%。'); if (pctAll(FB.tide, '潮汐之嘆')) return; }
-      if (every(age, 30)) { var s1 = pick(); if (s1) { log(tag('沉沒之鎖', '#38bdf8') + '水底伸出的鎖鏈纏住了' + nameOf(s1) + '。'); try { var B1 = window.AFK_RELIC_DEFENSE_BRIDGE; if (B1 && B1.setStatus) B1.setStatus(s1, 'stun', FB.chainTicks, m); else if (s1.statuses) s1.statuses.stun = FB.chainTicks; } catch (e) {}   } }
+      if (every(age, 20)) { log(tag('\u6f6e\u6c50\u4e4b\u5606', '#38bdf8') + '\u51b0\u51b7\u7684\u6f6e\u6c34\u6f2b\u904e\u8173\u8e1d\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927 HP ' + Math.round(FB.tide * 100) + '%\u3002'); if (pctAll(FB.tide, '\u6f6e\u6c50\u4e4b\u5606')) return; }
+      if (every(age, 30)) { var s1 = pick(); if (s1) { log(tag('\u6c89\u6c92\u4e4b\u9396', '#38bdf8') + '\u6c34\u5e95\u4f38\u51fa\u7684\u9396\u93c8\u7e8f\u4f4f\u4e86' + nameOf(s1) + '\u3002'); try { var B1 = window.AFK_RELIC_DEFENSE_BRIDGE; if (B1 && B1.setStatus) B1.setStatus(s1, 'stun', FB.chainTicks, m); else if (s1.statuses) s1.statuses.stun = FB.chainTicks; } catch (e) {}   } }
     } else if (ph === 2) {
-      if (every(pa, 60)) { var k2 = summon(2); if (k2) log(tag('亡者之潮', '#a78bfa') + BOSS_NAME + '自海底喚起 ' + k2 + ' 名' + ADD_NAME + '。（每名存活的使徒讓席琳受到的傷害 −15%）'); }
-      if (every(pa, 25)) { var s2 = pick(); if (s2) { log(tag('死亡的權柄', '#a78bfa') + BOSS_NAME + '指向' + nameOf(s2) + '，奪走其現有生命的 ' + Math.round(FB.scepter * 100) + '%。'); if (hurt(s2, (s2 === player ? player.hp : s2.curHp) * FB.scepter, '死亡的權柄')) return; } }
+      if (every(pa, 60)) { var k2 = summon(2); if (k2) log(tag('\u4ea1\u8005\u4e4b\u6f6e', '#a78bfa') + BOSS_NAME + '\u81ea\u6d77\u5e95\u559a\u8d77 ' + k2 + ' \u540d' + ADD_NAME + '\u3002\uff08\u6bcf\u540d\u5b58\u6d3b\u7684\u4f7f\u5f92\u8b93\u5e2d\u7433\u53d7\u5230\u7684\u50b7\u5bb3 \u221215%\uff09'); }
+      if (every(pa, 25)) { var s2 = pick(); if (s2) { log(tag('\u6b7b\u4ea1\u7684\u6b0a\u67c4', '#a78bfa') + BOSS_NAME + '\u6307\u5411' + nameOf(s2) + '\uff0c\u596a\u8d70\u5176\u73fe\u6709\u751f\u547d\u7684 ' + Math.round(FB.scepter * 100) + '%\u3002'); if (hurt(s2, (s2 === player ? player.hp : s2.curHp) * FB.scepter, '\u6b7b\u4ea1\u7684\u6b0a\u67c4')) return; } }
     } else if (ph === 3) {
-      if (every(pa, FB.waveEvery)) { m._fbWaveUntil = age + FB.waveSec * SEC; log(tag('死亡之潮', '#f43f5e') + '黑色的潮水湧進神殿，全隊每秒失去最大 HP ' + Math.round(FB.wavePct * 100) + '%（' + FB.waveSec + ' 秒）。'); }
-      if (every(pa, 15)) { var s3 = pick(); if (s3) { log(tag('死亡宣告', '#f43f5e') + nameOf(s3) + ' 的名字被刻上冥河的石碑，受到最大 HP ' + Math.round(FB.mark * 100) + '% 的傷害。'); if (hurt(s3, (s3.mhp || 1) * FB.mark, '死亡宣告')) return; } }
-      if (every(pa, 40)) { log(tag('冥河氾濫', '#f43f5e') + '冥河的水灌進神殿，全隊失去最大 HP ' + Math.round(FB.flood * 100) + '%。'); if (pctAll(FB.flood, '冥河氾濫')) return; }
+      if (every(pa, FB.waveEvery)) { m._fbWaveUntil = age + FB.waveSec * SEC; log(tag('\u6b7b\u4ea1\u4e4b\u6f6e', '#f43f5e') + '\u9ed1\u8272\u7684\u6f6e\u6c34\u6e67\u9032\u795e\u6bbf\uff0c\u5168\u968a\u6bcf\u79d2\u5931\u53bb\u6700\u5927 HP ' + Math.round(FB.wavePct * 100) + '%\uff08' + FB.waveSec + ' \u79d2\uff09\u3002'); }
+      if (every(pa, 15)) { var s3 = pick(); if (s3) { log(tag('\u6b7b\u4ea1\u5ba3\u544a', '#f43f5e') + nameOf(s3) + ' \u7684\u540d\u5b57\u88ab\u523b\u4e0a\u51a5\u6cb3\u7684\u77f3\u7891\uff0c\u53d7\u5230\u6700\u5927 HP ' + Math.round(FB.mark * 100) + '% \u7684\u50b7\u5bb3\u3002'); if (hurt(s3, (s3.mhp || 1) * FB.mark, '\u6b7b\u4ea1\u5ba3\u544a')) return; } }
+      if (every(pa, 40)) { log(tag('\u51a5\u6cb3\u6c3e\u6feb', '#f43f5e') + '\u51a5\u6cb3\u7684\u6c34\u704c\u9032\u795e\u6bbf\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927 HP ' + Math.round(FB.flood * 100) + '%\u3002'); if (pctAll(FB.flood, '\u51a5\u6cb3\u6c3e\u6feb')) return; }
       if (every(pa, 60)) summon(2);
     } else {
-      if (every(pa, FB.waveEvery)) { m._fbWaveUntil = age + FB.waveSec * SEC; log(tag('死亡之潮', '#f43f5e') + '黑色的潮水湧進神殿，全隊每秒失去最大 HP ' + Math.round(FB.wavePct * 100) + '%（' + FB.waveSec + ' 秒）。'); }
+      if (every(pa, FB.waveEvery)) { m._fbWaveUntil = age + FB.waveSec * SEC; log(tag('\u6b7b\u4ea1\u4e4b\u6f6e', '#f43f5e') + '\u9ed1\u8272\u7684\u6f6e\u6c34\u6e67\u9032\u795e\u6bbf\uff0c\u5168\u968a\u6bcf\u79d2\u5931\u53bb\u6700\u5927 HP ' + Math.round(FB.wavePct * 100) + '%\uff08' + FB.waveSec + ' \u79d2\uff09\u3002'); }
       if (every(pa, 10)) {
         var n4 = addsAlive();
-        log(tag('席琳的擁抱', '#e879f9') + '死亡女神張開雙臂，全隊失去最大 HP ' + Math.round(FB.embrace * 100) + '%' + (n4 ? '；' + n4 + ' 名使徒的魂火流回她的身體' : '') + '。');
+        log(tag('\u5e2d\u7433\u7684\u64c1\u62b1', '#e879f9') + '\u6b7b\u4ea1\u5973\u795e\u5f35\u958b\u96d9\u81c2\uff0c\u5168\u968a\u5931\u53bb\u6700\u5927 HP ' + Math.round(FB.embrace * 100) + '%' + (n4 ? '\uff1b' + n4 + ' \u540d\u4f7f\u5f92\u7684\u9b42\u706b\u6d41\u56de\u5979\u7684\u8eab\u9ad4' : '') + '\u3002');
         if (n4) m.curHp = Math.min(m.hp, m.curHp + Math.floor(m.hp * FB.addHeal * n4));
-        if (pctAll(FB.embrace, '席琳的擁抱')) return;
+        if (pctAll(FB.embrace, '\u5e2d\u7433\u7684\u64c1\u62b1')) return;
       }
       if (every(pa, 45)) summon(2);
     }
-    if ((m._fbWaveUntil || 0) > age && age % SEC === 0) { if (pctAll(FB.wavePct, '死亡之潮')) return; }
+    if ((m._fbWaveUntil || 0) > age && age % SEC === 0) { if (pctAll(FB.wavePct, '\u6b7b\u4ea1\u4e4b\u6f6e')) return; }
     if (age >= FB.limit * SEC) {
-      sys('<span class="text-red-500 font-bold">' + tag('萬物歸於死', '#ef4444') + '席琳闔上雙眼，死亡之海吞沒了神殿裡的一切生命。</span>');
+      sys('<span class="text-red-500 font-bold">' + tag('\u842c\u7269\u6b78\u65bc\u6b7b', '#ef4444') + '\u5e2d\u7433\u95d4\u4e0a\u96d9\u773c\uff0c\u6b7b\u4ea1\u4e4b\u6d77\u541e\u6c92\u4e86\u795e\u6bbf\u88e1\u7684\u4e00\u5207\u751f\u547d\u3002</span>');
       GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed) { x.curHp = 0; x._downed = true; x._reviveCd = 150; } });
-      finish('lose', '時間耗盡');
+      finish('lose', '\u6642\u9593\u8017\u76e1');
     }
   };
 
@@ -2373,7 +2373,7 @@
     if (md === 'tier2' || md === 'tier3') {
       s._afkFinal = false; s._afkFinalSpawned = false; s._afkFinalNovice = false; s.antharas = 0; s._antAdvance = false; s._afkFinalMode = null;
       renderClock();
-      try { if (window.__afkFinalTiers) window.__afkFinalTiers.finish(md, result, why); } catch (e) { console.warn('[AFK-finalboss] 終焉階層結算', e); }
+      try { if (window.__afkFinalTiers) window.__afkFinalTiers.finish(md, result, why); } catch (e) { console.warn('[AFK-finalboss] \u7d42\u7109\u968e\u5c64\u7d50\u7b97', e); }
       try { if (!player.dead) { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_aden'); changeMap(true); } } catch (e) {}
       try { calcStats(); updateUI(); saveGame(); } catch (e) {}
       return;
@@ -2381,7 +2381,7 @@
     if (md !== 'first') {
       s._afkFinal = false; s._afkFinalSpawned = false; s._afkFinalNovice = false; s.antharas = 0; s._antAdvance = false; s._afkFinalMode = null;
       renderClock();
-      try { if (window.__afkRebirth2) window.__afkRebirth2.finish(md, result, why); } catch (e) { console.warn('[AFK-finalboss] 二轉結算', e); }
+      try { if (window.__afkRebirth2) window.__afkRebirth2.finish(md, result, why); } catch (e) { console.warn('[AFK-finalboss] \u4e8c\u8f49\u7d50\u7b97', e); }
       try { if (!player.dead) { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_aden'); changeMap(true); } } catch (e) {}
       try { calcStats(); updateUI(); saveGame(); } catch (e) {}
       return;
@@ -2398,14 +2398,14 @@
     if (result === 'win' && !r.codexLit) { lit = lightCodex(player); r.codexLit = true; r.gifted = true; }
     if (player.rebirth > 0) { r.rebirthApplied = true; if (result !== 'win' && !r.gifted) { gift = samsaraGift(player); r.gifted = true; } }   
     if (result === 'win') {
-      sys('<span class="font-bold" style="color:#fde047;">🏆 ' + BOSS_NAME + '的身影化作千萬滴海水落下。</span><span class="afk-lore">「……原來，還有人願意走到這裡。去吧，回到生者的世界……別回頭看天上的光。」</span>'
-        + '<span class="text-amber-200">通關！得到光環「勝者的榮耀」：全能力 +50、五屬性抗性 +100、AC −50、魔防 +50、受到一般攻擊 10% 閃避、傷害減免 +10。' + (player.rebirth > 0 ? '' : '時空裂痕-冥王域的輪迴已向你敞開（轉生時六大主屬性會傳承）。') + '</span>');
+      sys('<span class="font-bold" style="color:#fde047;">\ud83c\udfc6 ' + BOSS_NAME + '\u7684\u8eab\u5f71\u5316\u4f5c\u5343\u842c\u6ef4\u6d77\u6c34\u843d\u4e0b\u3002</span><span class="afk-lore">\u300c\u2026\u2026\u539f\u4f86\uff0c\u9084\u6709\u4eba\u9858\u610f\u8d70\u5230\u9019\u88e1\u3002\u53bb\u5427\uff0c\u56de\u5230\u751f\u8005\u7684\u4e16\u754c\u2026\u2026\u5225\u56de\u982d\u770b\u5929\u4e0a\u7684\u5149\u3002\u300d</span>'
+        + '<span class="text-amber-200">\u901a\u95dc\uff01\u5f97\u5230\u5149\u74b0\u300c\u52dd\u8005\u7684\u69ae\u8000\u300d\uff1a\u5168\u80fd\u529b +50\u3001\u4e94\u5c6c\u6027\u6297\u6027 +100\u3001AC \u221250\u3001\u9b54\u9632 +50\u3001\u53d7\u5230\u4e00\u822c\u653b\u64ca 10% \u9583\u907f\u3001\u50b7\u5bb3\u6e1b\u514d +10\u3002' + (player.rebirth > 0 ? '' : '\u6642\u7a7a\u88c2\u75d5-\u51a5\u738b\u57df\u7684\u8f2a\u8ff4\u5df2\u5411\u4f60\u655e\u958b\uff08\u8f49\u751f\u6642\u516d\u5927\u4e3b\u5c6c\u6027\u6703\u50b3\u627f\uff09\u3002') + '</span>');
     } else {
-      sys('<span class="font-bold text-slate-200">你倒在沉沒神殿冰冷的石階上（' + (why || '挑戰失敗') + '）。</span><span class="afk-lore">「別害怕。絕望，也是一種重生的方式。」</span>'
-        + '<span class="text-fuchsia-200">得到光環「絕望轉生者」：升級時的 HP 成長以體質 200 計算。' + (player.rebirth > 0 ? '' : '時空裂痕-冥王域的輪迴已向你敞開。') + '</span>');
+      sys('<span class="font-bold text-slate-200">\u4f60\u5012\u5728\u6c89\u6c92\u795e\u6bbf\u51b0\u51b7\u7684\u77f3\u968e\u4e0a\uff08' + (why || '\u6311\u6230\u5931\u6557') + '\uff09\u3002</span><span class="afk-lore">\u300c\u5225\u5bb3\u6015\u3002\u7d55\u671b\uff0c\u4e5f\u662f\u4e00\u7a2e\u91cd\u751f\u7684\u65b9\u5f0f\u3002\u300d</span>'
+        + '<span class="text-fuchsia-200">\u5f97\u5230\u5149\u74b0\u300c\u7d55\u671b\u8f49\u751f\u8005\u300d\uff1a\u5347\u7d1a\u6642\u7684 HP \u6210\u9577\u4ee5\u9ad4\u8cea 200 \u8a08\u7b97\u3002' + (player.rebirth > 0 ? '' : '\u6642\u7a7a\u88c2\u75d5-\u51a5\u738b\u57df\u7684\u8f2a\u8ff4\u5df2\u5411\u4f60\u655e\u958b\u3002') + '</span>');
     }
-    if (lit >= 0) sys('<span class="text-amber-300 font-bold">勝者的榮耀照亮了卡冊：神話與天上變身全部點亮（新點亮 ' + lit + ' 張）。</span>');
-    if (gift) sys('<span class="text-amber-300 font-bold">席琳留下了一件解除封印的聖衣：' + gift + '。</span>');
+    if (lit >= 0) sys('<span class="text-amber-300 font-bold">\u52dd\u8005\u7684\u69ae\u8000\u7167\u4eae\u4e86\u5361\u518a\uff1a\u795e\u8a71\u8207\u5929\u4e0a\u8b8a\u8eab\u5168\u90e8\u9ede\u4eae\uff08\u65b0\u9ede\u4eae ' + lit + ' \u5f35\uff09\u3002</span>');
+    if (gift) sys('<span class="text-amber-300 font-bold">\u5e2d\u7433\u7559\u4e0b\u4e86\u4e00\u4ef6\u89e3\u9664\u5c01\u5370\u7684\u8056\u8863\uff1a' + gift + '\u3002</span>');
     try { if (!player.dead) { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_aden'); changeMap(true); } } catch (e) {}
     try { calcStats(); updateUI(); saveGame(); } catch (e) {}
   };
@@ -2425,7 +2425,7 @@
   }
   var oBossKill = window.antharasOnBossKill;
   if (typeof oBossKill === 'function') window.antharasOnBossKill = function (bossName) {
-    if (S()._afkFinal && (bossName === BOSS_NAME || / 死亡女神 席琳$/.test(String(bossName || '')))) { finish('win'); return; }
+    if (S()._afkFinal && (bossName === BOSS_NAME || / \u6b7b\u4ea1\u5973\u795e \u5e2d\u7433$/.test(String(bossName || '')))) { finish('win'); return; }
     if (S()._afkFinal) return;   
     return oBossKill.apply(this, arguments);
   };
@@ -2436,11 +2436,11 @@
     finally {
       try {
         var s = S();
-        if (s._afkFinal && (player.dead || mapState.current !== MAP)) finish('lose', player.dead ? '倒下' : '離開神殿');
+        if (s._afkFinal && (player.dead || mapState.current !== MAP)) finish('lose', player.dead ? '\u5012\u4e0b' : '\u96e2\u958b\u795e\u6bbf');
         if (player && player.afkPracStash && !(s._afkFinal && mode() === 'practice')) pracRestore();
         else if (S().ticks !== t0) timeline();
-        var r2 = player && player.afkFinal2; if (r2 && r2.pending && !s._afkFinal && window.__afkRebirth2) { window.__afkRebirth2.finish('second', 'lose', '中途離開'); try { calcStats(); saveGame(); } catch (e) {} }
-        var r = rec(); if (r && r.pending && !s._afkFinal) { player.afkFinal.pending = false; player.afkFinal.result = 'lose'; player.afkFinal.why = '中途離開'; sys('<span class="text-slate-300">與席琳的決戰中途中斷，視為挑戰失敗：得到光環「絕望轉生者」。</span>'); try { calcStats(); saveGame(); } catch (e) {} }
+        var r2 = player && player.afkFinal2; if (r2 && r2.pending && !s._afkFinal && window.__afkRebirth2) { window.__afkRebirth2.finish('second', 'lose', '\u4e2d\u9014\u96e2\u958b'); try { calcStats(); saveGame(); } catch (e) {} }
+        var r = rec(); if (r && r.pending && !s._afkFinal) { player.afkFinal.pending = false; player.afkFinal.result = 'lose'; player.afkFinal.why = '\u4e2d\u9014\u96e2\u958b'; sys('<span class="text-slate-300">\u8207\u5e2d\u7433\u7684\u6c7a\u6230\u4e2d\u9014\u4e2d\u65b7\uff0c\u8996\u70ba\u6311\u6230\u5931\u6557\uff1a\u5f97\u5230\u5149\u74b0\u300c\u7d55\u671b\u8f49\u751f\u8005\u300d\u3002</span>'); try { calcStats(); saveGame(); } catch (e) {} }
       } catch (e) { console.warn('[AFK-finalboss] tick', e); }
       try { renderClock(); } catch (e) { console.warn('[AFK-finalboss] countdown', e); }
     }
@@ -2449,22 +2449,22 @@
   
   window.afkFinalEnter = function () {
     if (!player) return;
-    if (!dreamOn()) { sys('<span class="text-red-400">只有在席琳夢域鏡的世界裡，才能走進死亡之海。</span>'); return; }
-    if (rec()) { sys('<span class="text-slate-300">你已經面對過死亡女神了。每個靈魂只有一次機會。</span>'); return; }
-    if (!(player.rebirth > 0) && (player.lv || 1) < 100) { sys('<span class="text-red-400">需要 Lv100 才能踏進死亡之海（已轉生的角色不受限）。</span>'); return; }
-    if (S().antharas || S().riftRun || S().prideClimb) { sys('<span class="text-amber-300">你正身在其他副本之中。</span>'); return; }
+    if (!dreamOn()) { sys('<span class="text-red-400">\u53ea\u6709\u5728\u5e2d\u7433\u5922\u57df\u93e1\u7684\u4e16\u754c\u88e1\uff0c\u624d\u80fd\u8d70\u9032\u6b7b\u4ea1\u4e4b\u6d77\u3002</span>'); return; }
+    if (rec()) { sys('<span class="text-slate-300">\u4f60\u5df2\u7d93\u9762\u5c0d\u904e\u6b7b\u4ea1\u5973\u795e\u4e86\u3002\u6bcf\u500b\u9748\u9b42\u53ea\u6709\u4e00\u6b21\u6a5f\u6703\u3002</span>'); return; }
+    if (!(player.rebirth > 0) && (player.lv || 1) < 100) { sys('<span class="text-red-400">\u9700\u8981 Lv100 \u624d\u80fd\u8e0f\u9032\u6b7b\u4ea1\u4e4b\u6d77\uff08\u5df2\u8f49\u751f\u7684\u89d2\u8272\u4e0d\u53d7\u9650\uff09\u3002</span>'); return; }
+    if (S().antharas || S().riftRun || S().prideClimb) { sys('<span class="text-amber-300">\u4f60\u6b63\u8eab\u5728\u5176\u4ed6\u526f\u672c\u4e4b\u4e2d\u3002</span>'); return; }
     var go = function () {
       player.afkFinal = { result: 'lose', pending: true, at: Date.now() };   
       var s = S(); s._afkFinal = true; s._afkFinalSpawned = false; s.antharas = 1; s._antAdvance = false; s._afkFinalMode = 'first';
       try { saveGame(); } catch (e) {}
-      sys('<span class="font-bold" style="color:#7dd3fc;">你沉入死亡之海。水壓碾過胸口，四周是無數睜著眼睛的亡者——' + MAP_NAME + '到了。</span><span class="text-amber-200">區內無法傳送；20 分鐘內打倒死亡女神，否則萬物歸於死。</span>');
+      sys('<span class="font-bold" style="color:#7dd3fc;">\u4f60\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77\u3002\u6c34\u58d3\u78be\u904e\u80f8\u53e3\uff0c\u56db\u5468\u662f\u7121\u6578\u775c\u8457\u773c\u775b\u7684\u4ea1\u8005\u2014\u2014' + MAP_NAME + '\u5230\u4e86\u3002</span><span class="text-amber-200">\u5340\u5167\u7121\u6cd5\u50b3\u9001\uff1b20 \u5206\u9418\u5167\u6253\u5012\u6b7b\u4ea1\u5973\u795e\uff0c\u5426\u5247\u842c\u7269\u6b78\u65bc\u6b7b\u3002</span>');
       enterOblivionMap(MAP);
       renderClock();
       try { if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal(); } catch (e) {}
       try { updateUI(); } catch (e) {}
     };
-    var msg = '⚠ 最終決戰：死亡女神 席琳\n\n每個角色只能挑戰一次——進場就算用掉，倒下、回村或中途重新整理都算失敗。\n打倒：光環「勝者的榮耀」（轉生時六大主屬性傳承），當場點亮神話＋天上全部卡冊。\n失敗：光環「絕望轉生者」，轉生時送一件解除封印的聖衣。\n兩種結果都會開放冥王域的輪迴轉生。\n\n確定要進入嗎？';
-    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '最終決戰', message: msg, okText: '沉入死亡之海', cancelText: '再準備一下', danger: true, onOk: go });
+    var msg = '\u26a0 \u6700\u7d42\u6c7a\u6230\uff1a\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\n\n\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u6311\u6230\u4e00\u6b21\u2014\u2014\u9032\u5834\u5c31\u7b97\u7528\u6389\uff0c\u5012\u4e0b\u3001\u56de\u6751\u6216\u4e2d\u9014\u91cd\u65b0\u6574\u7406\u90fd\u7b97\u5931\u6557\u3002\n\u6253\u5012\uff1a\u5149\u74b0\u300c\u52dd\u8005\u7684\u69ae\u8000\u300d\uff08\u8f49\u751f\u6642\u516d\u5927\u4e3b\u5c6c\u6027\u50b3\u627f\uff09\uff0c\u7576\u5834\u9ede\u4eae\u795e\u8a71\uff0b\u5929\u4e0a\u5168\u90e8\u5361\u518a\u3002\n\u5931\u6557\uff1a\u5149\u74b0\u300c\u7d55\u671b\u8f49\u751f\u8005\u300d\uff0c\u8f49\u751f\u6642\u9001\u4e00\u4ef6\u89e3\u9664\u5c01\u5370\u7684\u8056\u8863\u3002\n\u5169\u7a2e\u7d50\u679c\u90fd\u6703\u958b\u653e\u51a5\u738b\u57df\u7684\u8f2a\u8ff4\u8f49\u751f\u3002\n\n\u78ba\u5b9a\u8981\u9032\u5165\u55ce\uff1f';
+    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u6700\u7d42\u6c7a\u6230', message: msg, okText: '\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77', cancelText: '\u518d\u6e96\u5099\u4e00\u4e0b', danger: true, onOk: go });
     else if (confirm(msg)) go();
   };
 
@@ -2505,14 +2505,14 @@
   })();
   window.afkFinalPractice = function () {
     if (!player) return;
-    if (S()._afkFinal || S().antharas || S().riftRun || S().prideClimb) { sys('<span class="text-amber-300">你正身在其他副本之中。</span>'); return; }
+    if (S()._afkFinal || S().antharas || S().riftRun || S().prideClimb) { sys('<span class="text-amber-300">\u4f60\u6b63\u8eab\u5728\u5176\u4ed6\u526f\u672c\u4e4b\u4e2d\u3002</span>'); return; }
     var sel = document.getElementById('afk-prac-sec'), gz = document.getElementById('afk-prac-gaze');
     var sec = Number(sel && sel.value) || 1200; if (PRAC_SECS.indexOf(sec) < 0) sec = 1200;
     var s = S(); s._afkPracSec = sec; s._afkPracGaze = true; s._afkPracT0 = null;
     
     if ((player.allies || []).length) { player.afkPracStash = player.allies; player.allies = []; try { if (typeof renderSquadPanel === 'function') renderSquadPanel(); } catch (e) {} }
     try { if (window.__afkBrkExt) window.__afkBrkExt.start(); } catch (e) {}
-    startMode('practice', '<span class="font-bold" style="color:#a5f3fc;">你沉入死亡之海練習。席琳只是看著你，沒有出手。</span><span class="text-cyan-200">單人練習 ' + (sec / 60) + ' 分鐘（照單人試煉實戰）：沒有獎勵、不算挑戰紀錄，藥水與箭不消耗；打倒席琳、時間到或離開就結算。</span>');
+    startMode('practice', '<span class="font-bold" style="color:#a5f3fc;">\u4f60\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77\u7df4\u7fd2\u3002\u5e2d\u7433\u53ea\u662f\u770b\u8457\u4f60\uff0c\u6c92\u6709\u51fa\u624b\u3002</span><span class="text-cyan-200">\u55ae\u4eba\u7df4\u7fd2 ' + (sec / 60) + ' \u5206\u9418\uff08\u7167\u55ae\u4eba\u8a66\u7149\u5be6\u6230\uff09\uff1a\u6c92\u6709\u734e\u52f5\u3001\u4e0d\u7b97\u6311\u6230\u7d00\u9304\uff0c\u85e5\u6c34\u8207\u7bad\u4e0d\u6d88\u8017\uff1b\u6253\u5012\u5e2d\u7433\u3001\u6642\u9593\u5230\u6216\u96e2\u958b\u5c31\u7d50\u7b97\u3002</span>');
   };
   
   var pracRestore = function () {
@@ -2531,14 +2531,14 @@
     renderClock();
     var dps = tot / sec, fmt = function (v) { return Math.round(v).toLocaleString(); };
     var PH = TDEF.practice.hp, bossDmg = m ? Math.max(0, m.hp - Math.max(0, m.curHp)) : (result === 'win' ? PH : tot), bdps = bossDmg / sec, need = PH / FB.limit;
-    var mmss = function (x) { x = Math.round(x); return x >= 3600 ? '超過 1 小時' : Math.floor(x / 60) + ' 分 ' + (x % 60) + ' 秒'; };
-    var head = '<div class="text-sm leading-relaxed"><div class="font-bold text-sky-300 mb-1">🌊 單人練習結算（' + (why || (result === 'win' ? '打倒席琳' : '結束')) + '）</div>'
-      + '<div>時間 ' + mmss(sec) + '・總傷害 <b>' + fmt(tot) + '</b>・平均每秒 <b class="text-amber-300">' + fmt(dps) + '</b></div>'
-      + '<div class="mt-1">席琳實際掉血 <b>' + fmt(bossDmg) + '</b>（' + (Math.round(bossDmg / PH * 1000) / 10) + '%）・每秒 <b class="text-amber-300">' + fmt(bdps) + '</b></div>'
-      + '<div class="text-xs mt-1 ' + (bdps >= need ? 'text-emerald-300' : 'text-rose-300') + '">單人試煉要在 20 分鐘內打掉 ' + fmt(PH) + '，平均每秒至少 ' + fmt(need) + '。'
-      + (result === 'win' ? '你打倒了席琳。' : bdps >= need ? '照這個速度約 ' + mmss(PH / bdps) + ' 打得完。' : '照這個速度 20 分鐘只能打掉約 ' + Math.min(99, Math.round(bdps * FB.limit / PH * 100)) + '%，還打不完。') + '</div>'
-      + '<div class="text-slate-400 text-xs mt-1">總傷害含打使徒的部分；能不能打完看「席琳實際掉血」。</div></div>';
-    sys('<span class="text-sky-300 font-bold">單人練習結束：' + mmss(sec) + '，總傷害 ' + fmt(tot) + '，平均每秒 ' + fmt(dps) + '。</span>');
+    var mmss = function (x) { x = Math.round(x); return x >= 3600 ? '\u8d85\u904e 1 \u5c0f\u6642' : Math.floor(x / 60) + ' \u5206 ' + (x % 60) + ' \u79d2'; };
+    var head = '<div class="text-sm leading-relaxed"><div class="font-bold text-sky-300 mb-1">\ud83c\udf0a \u55ae\u4eba\u7df4\u7fd2\u7d50\u7b97\uff08' + (why || (result === 'win' ? '\u6253\u5012\u5e2d\u7433' : '\u7d50\u675f')) + '\uff09</div>'
+      + '<div>\u6642\u9593 ' + mmss(sec) + '\u30fb\u7e3d\u50b7\u5bb3 <b>' + fmt(tot) + '</b>\u30fb\u5e73\u5747\u6bcf\u79d2 <b class="text-amber-300">' + fmt(dps) + '</b></div>'
+      + '<div class="mt-1">\u5e2d\u7433\u5be6\u969b\u6389\u8840 <b>' + fmt(bossDmg) + '</b>\uff08' + (Math.round(bossDmg / PH * 1000) / 10) + '%\uff09\u30fb\u6bcf\u79d2 <b class="text-amber-300">' + fmt(bdps) + '</b></div>'
+      + '<div class="text-xs mt-1 ' + (bdps >= need ? 'text-emerald-300' : 'text-rose-300') + '">\u55ae\u4eba\u8a66\u7149\u8981\u5728 20 \u5206\u9418\u5167\u6253\u6389 ' + fmt(PH) + '\uff0c\u5e73\u5747\u6bcf\u79d2\u81f3\u5c11 ' + fmt(need) + '\u3002'
+      + (result === 'win' ? '\u4f60\u6253\u5012\u4e86\u5e2d\u7433\u3002' : bdps >= need ? '\u7167\u9019\u500b\u901f\u5ea6\u7d04 ' + mmss(PH / bdps) + ' \u6253\u5f97\u5b8c\u3002' : '\u7167\u9019\u500b\u901f\u5ea6 20 \u5206\u9418\u53ea\u80fd\u6253\u6389\u7d04 ' + Math.min(99, Math.round(bdps * FB.limit / PH * 100)) + '%\uff0c\u9084\u6253\u4e0d\u5b8c\u3002') + '</div>'
+      + '<div class="text-slate-400 text-xs mt-1">\u7e3d\u50b7\u5bb3\u542b\u6253\u4f7f\u5f92\u7684\u90e8\u5206\uff1b\u80fd\u4e0d\u80fd\u6253\u5b8c\u770b\u300c\u5e2d\u7433\u5be6\u969b\u6389\u8840\u300d\u3002</div></div>';
+    sys('<span class="text-sky-300 font-bold">\u55ae\u4eba\u7df4\u7fd2\u7d50\u675f\uff1a' + mmss(sec) + '\uff0c\u7e3d\u50b7\u5bb3 ' + fmt(tot) + '\uff0c\u5e73\u5747\u6bcf\u79d2 ' + fmt(dps) + '\u3002</span>');
     try { if (!player.dead) { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_aden'); changeMap(true); } } catch (e) {}
     try { calcStats(); updateUI(); saveGame(); } catch (e) {}
     try {
@@ -2548,34 +2548,34 @@
       ov.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:16px;';
       ov.innerHTML = '<div style="width:min(440px,94vw);max-height:90vh;display:flex;flex-direction:column;background:#0f172a;border:1px solid #155e75;border-radius:12px;padding:14px;">'
         + '<div style="overflow-y:auto;flex:1 1 auto;min-height:0">' + body + '</div>'
-        + '<button type="button" data-close="1" class="btn mt-3 py-2 bg-slate-800 border-slate-600" style="flex:none">關閉</button></div>';
+        + '<button type="button" data-close="1" class="btn mt-3 py-2 bg-slate-800 border-slate-600" style="flex:none">\u95dc\u9589</button></div>';
       var lay = null, close = function () { if (ov.parentNode) ov.remove(); };
       ov.addEventListener('click', function (e) { if (e.target === ov || (e.target.closest && e.target.closest('[data-close]'))) { if (lay && window.AFK_UI) AFK_UI.closeLayer(lay); else close(); } });
       document.body.appendChild(ov);
       lay = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(close) : null;
-    } catch (e) { console.warn('[AFK-finalboss] 練習結算', e); }
+    } catch (e) { console.warn('[AFK-finalboss] \u7df4\u7fd2\u7d50\u7b97', e); }
   };
   (window.__afkGoddessCards = window.__afkGoddessCards || []).push(function (box) {
     var busy = !!(S()._afkFinal || S().antharas || S().riftRun || S().prideClimb);
     box.insertAdjacentHTML('beforeend',
       '<div id="afk-prac-card" class="bg-slate-950/80 border border-cyan-800 rounded p-3 text-sm leading-relaxed">'
-      + '<div class="font-bold mb-1 text-cyan-300">🎯 單人練習：測自己的傷害</div>'
-      + '<div class="text-slate-200 text-xs">跟單人試煉一模一樣的席琳：HP 4 億、AC −100、減傷 30、魔防 500、四屬性抗性 400；席琳不出手，但會用凝視壓低你的傷害、召喚使徒（使徒在場時席琳受到的傷害降低，最後階段還會替她回血）。'
-      + '跟次元突破者的單人試煉一樣只有你自己：<b>傭兵不跟</b>（先寄放，結束後回到隊伍），寵物、召喚物、守衛照帶。任何角色都能進、次數不限；沒有獎勵、不算挑戰紀錄，藥水與箭不消耗。結束時列出每個人、每種傷害的細項。</div>'
-      + '<div class="flex flex-wrap gap-3 items-center mt-2 text-xs"><label>時間 <select id="afk-prac-sec" class="bg-slate-900 border border-slate-600 rounded px-1 py-0.5">'
-      + PRAC_SECS.map(function (v) { return '<option value="' + v + '"' + (v === 1200 ? ' selected' : '') + '>' + (v / 60) + ' 分鐘</option>'; }).join('') + '</select></label>'
+      + '<div class="font-bold mb-1 text-cyan-300">\ud83c\udfaf \u55ae\u4eba\u7df4\u7fd2\uff1a\u6e2c\u81ea\u5df1\u7684\u50b7\u5bb3</div>'
+      + '<div class="text-slate-200 text-xs">\u8ddf\u55ae\u4eba\u8a66\u7149\u4e00\u6a21\u4e00\u6a23\u7684\u5e2d\u7433\uff1aHP 4 \u5104\u3001AC \u2212100\u3001\u6e1b\u50b7 30\u3001\u9b54\u9632 500\u3001\u56db\u5c6c\u6027\u6297\u6027 400\uff1b\u5e2d\u7433\u4e0d\u51fa\u624b\uff0c\u4f46\u6703\u7528\u51dd\u8996\u58d3\u4f4e\u4f60\u7684\u50b7\u5bb3\u3001\u53ec\u559a\u4f7f\u5f92\uff08\u4f7f\u5f92\u5728\u5834\u6642\u5e2d\u7433\u53d7\u5230\u7684\u50b7\u5bb3\u964d\u4f4e\uff0c\u6700\u5f8c\u968e\u6bb5\u9084\u6703\u66ff\u5979\u56de\u8840\uff09\u3002'
+      + '\u8ddf\u6b21\u5143\u7a81\u7834\u8005\u7684\u55ae\u4eba\u8a66\u7149\u4e00\u6a23\u53ea\u6709\u4f60\u81ea\u5df1\uff1a<b>\u50ad\u5175\u4e0d\u8ddf</b>\uff08\u5148\u5bc4\u653e\uff0c\u7d50\u675f\u5f8c\u56de\u5230\u968a\u4f0d\uff09\uff0c\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u5b88\u885b\u7167\u5e36\u3002\u4efb\u4f55\u89d2\u8272\u90fd\u80fd\u9032\u3001\u6b21\u6578\u4e0d\u9650\uff1b\u6c92\u6709\u734e\u52f5\u3001\u4e0d\u7b97\u6311\u6230\u7d00\u9304\uff0c\u85e5\u6c34\u8207\u7bad\u4e0d\u6d88\u8017\u3002\u7d50\u675f\u6642\u5217\u51fa\u6bcf\u500b\u4eba\u3001\u6bcf\u7a2e\u50b7\u5bb3\u7684\u7d30\u9805\u3002</div>'
+      + '<div class="flex flex-wrap gap-3 items-center mt-2 text-xs"><label>\u6642\u9593 <select id="afk-prac-sec" class="bg-slate-900 border border-slate-600 rounded px-1 py-0.5">'
+      + PRAC_SECS.map(function (v) { return '<option value="' + v + '"' + (v === 1200 ? ' selected' : '') + '>' + (v / 60) + ' \u5206\u9418</option>'; }).join('') + '</select></label>'
       + '</div></div>'
-      + '<button type="button" class="btn py-2 text-sm font-bold ' + (busy ? 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed' : 'bg-cyan-950 hover:bg-cyan-900 border-cyan-600') + '" ' + (busy ? 'disabled' : '') + ' onclick="afkFinalPractice()">🎯 開始單人練習</button>');
+      + '<button type="button" class="btn py-2 text-sm font-bold ' + (busy ? 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed' : 'bg-cyan-950 hover:bg-cyan-900 border-cyan-600') + '" ' + (busy ? 'disabled' : '') + ' onclick="afkFinalPractice()">\ud83c\udfaf \u958b\u59cb\u55ae\u4eba\u7df4\u7fd2</button>');
   });
 
   
   
-  var GODDESS_NPC = 'npc_afk_goddess', GODDESS_T = '女神挑戰';
+  var GODDESS_NPC = 'npc_afk_goddess', GODDESS_T = '\u5973\u795e\u6311\u6230';
   window.__afkGoddessCards = window.__afkGoddessCards || [];
   var renderGoddess = function (div) {
     if (!div) return;
     div.innerHTML = '<div class="p-4 flex flex-col gap-3"><div class="flex gap-3 items-center"><img src="assets/ui/afk_final_shilen_portrait.webp" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #155e75;flex:none">'
-      + '<div class="afk-lore">「孩子……你終於走到夢的盡頭了。回去吧……別再往下沉了。」</div></div></div>';
+      + '<div class="afk-lore">\u300c\u5b69\u5b50\u2026\u2026\u4f60\u7d42\u65bc\u8d70\u5230\u5922\u7684\u76e1\u982d\u4e86\u3002\u56de\u53bb\u5427\u2026\u2026\u5225\u518d\u5f80\u4e0b\u6c89\u4e86\u3002\u300d</div></div></div>';
     var box = div.firstChild;
     window.__afkGoddessCards.forEach(function (fn) { try { fn(box); } catch (e) { console.warn('[AFK-finalboss] goddess card', e); } });
   };
@@ -2584,7 +2584,7 @@
   try {
     var KG = window.__afkNpcKit;
     if (KG) {
-      KG.addNpc('town_sherine', { id: GODDESS_NPC, n: BOSS_NAME, title: GODDESS_T, type: 'quest', classicHide: true, d: '沉在死亡之海底下的水之女神。一轉女神、二轉決戰、單人試煉、終焉階層都從她這裡進入。' });
+      KG.addNpc('town_sherine', { id: GODDESS_NPC, n: BOSS_NAME, title: GODDESS_T, type: 'quest', classicHide: true, d: '\u6c89\u5728\u6b7b\u4ea1\u4e4b\u6d77\u5e95\u4e0b\u7684\u6c34\u4e4b\u5973\u795e\u3002\u4e00\u8f49\u5973\u795e\u3001\u4e8c\u8f49\u6c7a\u6230\u3001\u55ae\u4eba\u8a66\u7149\u3001\u7d42\u7109\u968e\u5c64\u90fd\u5f9e\u5979\u9019\u88e1\u9032\u5165\u3002' });
       if (typeof NPC_SPR !== 'undefined' && !NPC_SPR.shilen_goddess) NPC_SPR.shilen_goddess = { g: 'shilen_goddess', f: 12, shadow: false };
       if (typeof NPC_SPR_FIXED !== 'undefined') NPC_SPR_FIXED[GODDESS_NPC] = 'shilen_goddess';
       try { if (typeof TOWN_NPC_POS_OVERRIDE !== 'undefined') (TOWN_NPC_POS_OVERRIDE.town_sherine = TOWN_NPC_POS_OVERRIDE.town_sherine || {})[GODDESS_NPC] = [60, 40]; } catch (e) {}
@@ -2597,15 +2597,15 @@
       var r;
       {
         var rr = rec(), ok = dreamOn() && !rr && ((player.rebirth > 0) || (player.lv || 1) >= 100);
-        var st = rr ? (rr.result === 'win' && !rr.pending ? '<span class="text-amber-300">已通關（勝者的榮耀）</span>' : '<span class="text-fuchsia-300">已挑戰（絕望轉生者）</span>') : (dreamOn() ? '<span class="text-sky-300">可挑戰一次</span>' : '<span class="text-slate-400">需在席琳夢域鏡中</span>');
+        var st = rr ? (rr.result === 'win' && !rr.pending ? '<span class="text-amber-300">\u5df2\u901a\u95dc\uff08\u52dd\u8005\u7684\u69ae\u8000\uff09</span>' : '<span class="text-fuchsia-300">\u5df2\u6311\u6230\uff08\u7d55\u671b\u8f49\u751f\u8005\uff09</span>') : (dreamOn() ? '<span class="text-sky-300">\u53ef\u6311\u6230\u4e00\u6b21</span>' : '<span class="text-slate-400">\u9700\u5728\u5e2d\u7433\u5922\u57df\u93e1\u4e2d</span>');
         box.insertAdjacentHTML('beforeend',
           '<div id="afk-final-card" class="bg-slate-950/80 border border-sky-700 rounded p-3 text-sm leading-relaxed">'
-          + '<div class="font-bold mb-1 text-sky-300">🌊 最終決戰：' + BOSS_NAME + '（' + st + '）</div>'
-          + '<div class="afk-lore">「你在夢裡殺過的每一個，都會回到我身邊。那麼你呢？」</div>'
-          + '<div class="text-slate-200 text-xs"><span class="afk-lore">殷海薩的神諭：「那一半的她要掀起第二次諸神之戰。沉下去，斬斷源頭。」</span><br>夢的最底層是死亡之海。席琳——殷海薩被放逐的長女、六龍之母、魔族追隨的女神、死亡世界的主人——在沉沒神殿等著你。'
-          + '每個角色只能挑戰一次；打倒得到「勝者的榮耀」，失敗得到「絕望轉生者」。<b>沒有挑戰過，冥王域不會為你開啟輪迴。</b></div></div>'
+          + '<div class="font-bold mb-1 text-sky-300">\ud83c\udf0a \u6700\u7d42\u6c7a\u6230\uff1a' + BOSS_NAME + '\uff08' + st + '\uff09</div>'
+          + '<div class="afk-lore">\u300c\u4f60\u5728\u5922\u88e1\u6bba\u904e\u7684\u6bcf\u4e00\u500b\uff0c\u90fd\u6703\u56de\u5230\u6211\u8eab\u908a\u3002\u90a3\u9ebc\u4f60\u5462\uff1f\u300d</div>'
+          + '<div class="text-slate-200 text-xs"><span class="afk-lore">\u6bb7\u6d77\u85a9\u7684\u795e\u8aed\uff1a\u300c\u90a3\u4e00\u534a\u7684\u5979\u8981\u6380\u8d77\u7b2c\u4e8c\u6b21\u8af8\u795e\u4e4b\u6230\u3002\u6c89\u4e0b\u53bb\uff0c\u65ac\u65b7\u6e90\u982d\u3002\u300d</span><br>\u5922\u7684\u6700\u5e95\u5c64\u662f\u6b7b\u4ea1\u4e4b\u6d77\u3002\u5e2d\u7433\u2014\u2014\u6bb7\u6d77\u85a9\u88ab\u653e\u9010\u7684\u9577\u5973\u3001\u516d\u9f8d\u4e4b\u6bcd\u3001\u9b54\u65cf\u8ffd\u96a8\u7684\u5973\u795e\u3001\u6b7b\u4ea1\u4e16\u754c\u7684\u4e3b\u4eba\u2014\u2014\u5728\u6c89\u6c92\u795e\u6bbf\u7b49\u8457\u4f60\u3002'
+          + '\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u6311\u6230\u4e00\u6b21\uff1b\u6253\u5012\u5f97\u5230\u300c\u52dd\u8005\u7684\u69ae\u8000\u300d\uff0c\u5931\u6557\u5f97\u5230\u300c\u7d55\u671b\u8f49\u751f\u8005\u300d\u3002<b>\u6c92\u6709\u6311\u6230\u904e\uff0c\u51a5\u738b\u57df\u4e0d\u6703\u70ba\u4f60\u958b\u555f\u8f2a\u8ff4\u3002</b></div></div>'
           + '<button type="button" class="btn py-3 text-base font-bold ' + (ok ? 'bg-sky-950 hover:bg-sky-900 border-sky-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed') + '" ' + (ok ? '' : 'disabled') + ' onclick="afkFinalEnter()">'
-          + (rr ? '已面對過死亡女神' : (!dreamOn() ? '需在席琳夢域鏡中' : (ok ? '🌊 沉入死亡之海（最終決戰）' : '需要 Lv100'))) + '</button>');
+          + (rr ? '\u5df2\u9762\u5c0d\u904e\u6b7b\u4ea1\u5973\u795e' : (!dreamOn() ? '\u9700\u5728\u5e2d\u7433\u5922\u57df\u93e1\u4e2d' : (ok ? '\ud83c\udf0a \u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77\uff08\u6700\u7d42\u6c7a\u6230\uff09' : '\u9700\u8981 Lv100'))) + '</button>');
         if (window.__afkRebirth2 && window.__afkRebirth2.card) box.insertAdjacentHTML('beforeend', window.__afkRebirth2.card());
       }
       return r;
@@ -2617,7 +2617,7 @@
   if (typeof oHades === 'function') {
     window.enterHades = function () {
       var r = rec();
-      if (!(player.rebirth > 0) && (!r || r.pending)) { sys('<span class="text-red-400">冥王域的門扉後傳來低語：「先去見我。」——沒有挑戰過最終頭目「' + BOSS_NAME + '」，無法輪迴轉生。（席琳神殿・席琳夢域鏡）</span>'); return; }
+      if (!(player.rebirth > 0) && (!r || r.pending)) { sys('<span class="text-red-400">\u51a5\u738b\u57df\u7684\u9580\u6249\u5f8c\u50b3\u4f86\u4f4e\u8a9e\uff1a\u300c\u5148\u53bb\u898b\u6211\u3002\u300d\u2014\u2014\u6c92\u6709\u6311\u6230\u904e\u6700\u7d42\u982d\u76ee\u300c' + BOSS_NAME + '\u300d\uff0c\u7121\u6cd5\u8f2a\u8ff4\u8f49\u751f\u3002\uff08\u5e2d\u7433\u795e\u6bbf\u30fb\u5e2d\u7433\u5922\u57df\u93e1\uff09</span>'); return; }
       return oHades.apply(this, arguments);
     };
     window.unlockHades = window.enterHades;
@@ -2626,7 +2626,7 @@
   if (typeof oReb === 'function') {
     window.doRebirth = function () {
       var before = player && player.rebirth || 0, r = oReb.apply(this, arguments);
-      try { if (!(before > 0) && player.rebirth > 0) applyRebirthGift(); } catch (e) { console.warn('[AFK-finalboss] 轉生', e); }
+      try { if (!(before > 0) && player.rebirth > 0) applyRebirthGift(); } catch (e) { console.warn('[AFK-finalboss] \u8f49\u751f', e); }
       return r;
     };
     
@@ -2646,9 +2646,9 @@
         var want = Math.min(cap, Math.floor(r.panel[k] || 0)), cur = (player.base[k] || 0) + (player.alloc[k] || 0) + (pn[k] || 0) + rfd;
         if (want > cur) player.base[k] = (player.base[k] || 0) + (want - cur);
       });
-      sys('<span class="text-amber-200 font-bold">勝者的榮耀：打倒席琳時的六大主屬性傳承到了新生的身軀。</span>');
+      sys('<span class="text-amber-200 font-bold">\u52dd\u8005\u7684\u69ae\u8000\uff1a\u6253\u5012\u5e2d\u7433\u6642\u7684\u516d\u5927\u4e3b\u5c6c\u6027\u50b3\u627f\u5230\u4e86\u65b0\u751f\u7684\u8eab\u8ec0\u3002</span>');
     }
-    if (r.result !== 'win' && !r.gifted) { var g = samsaraGift(player); r.gifted = true; if (g) sys('<span class="text-amber-300 font-bold">冥王域的盡頭，席琳留下的聖衣在等你：' + g + '（解除封印）。</span>'); }
+    if (r.result !== 'win' && !r.gifted) { var g = samsaraGift(player); r.gifted = true; if (g) sys('<span class="text-amber-300 font-bold">\u51a5\u738b\u57df\u7684\u76e1\u982d\uff0c\u5e2d\u7433\u7559\u4e0b\u7684\u8056\u8863\u5728\u7b49\u4f60\uff1a' + g + '\uff08\u89e3\u9664\u5c01\u5370\uff09\u3002</span>'); }
     try { calcStats(); player.hp = player.mhp; player.mp = player.mmp; updateUI(); saveGame(); } catch (e) {}
   }
 
@@ -2692,7 +2692,7 @@
     var oEPA = window.enemyPhysicalAttack;
     window.enemyPhysicalAttack = function (mob) {
       if (won() && !player.dead && Math.random() < 0.10) {
-        log('<span class="font-bold" style="color:#fde047;">【勝者的榮耀】</span>你輕身避開了 ' + ((mob && mob.n) || '敵人') + ' 的攻擊。');
+        log('<span class="font-bold" style="color:#fde047;">\u3010\u52dd\u8005\u7684\u69ae\u8000\u3011</span>\u4f60\u8f15\u8eab\u907f\u958b\u4e86 ' + ((mob && mob.n) || '\u6575\u4eba') + ' \u7684\u653b\u64ca\u3002');
         return;
       }
       return oEPA.apply(this, arguments);
@@ -2700,7 +2700,7 @@
   }
 
   window.__afkFinalBoss = { TIER: TIER, tierK: tierK, tierHpK: tierHpK, mode: mode, startMode: startMode, dreamOn: dreamOn, MAP: MAP, BOSS_NAME: BOSS_NAME, ADD_NAME: ADD_NAME, cfg: FB, hpScale: hpScale, partyN: partyN, rec: rec, won: won, lost: lost, on: on, finish: finish, timeline: timeline, summon: summon, applyRebirthGift: applyRebirthGift, clockState: clockState, renderClock: renderClock };
-  console.log('[AFK-finalboss] 已啟用：最終頭目 死亡女神 席琳（死亡之海・席琳的沉沒神殿）');
+  console.log('[AFK-finalboss] \u5df2\u555f\u7528\uff1a\u6700\u7d42\u982d\u76ee \u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\uff08\u6b7b\u4ea1\u4e4b\u6d77\u30fb\u5e2d\u7433\u7684\u6c89\u6c92\u795e\u6bbf\uff09');
 })();
 
 }catch(e){try{console.error("[pack] afk-finalboss.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -2710,7 +2710,7 @@
 (function () {
   'use strict';
   var FB = window.__afkFinalBoss, DS = window.__afkDreamStar;
-  if (!FB || !DS) { console.warn('[AFK-rebirth2] 找不到最終頭目或暗夢星迴，略過'); return; }
+  if (!FB || !DS) { console.warn('[AFK-rebirth2] \u627e\u4e0d\u5230\u6700\u7d42\u982d\u76ee\u6216\u6697\u5922\u661f\u8ff4\uff0c\u7565\u904e'); return; }
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var sys = function (h) { try { logSys(h); } catch (e) {} };
   var rec2 = function (p) { p = p || P(); return p && p.afkFinal2 && typeof p.afkFinal2 === 'object' ? p.afkFinal2 : null; };
@@ -2724,46 +2724,46 @@
   
 
   
-  var NEED = '席琳的血量依進場時的隊伍人數調整（人數 ÷ 16），不需要湊滿 16 人。建議配備：全員時空變身（或聖衣）、全身昇華支配 +1 以上；16 人大約要打：+1 約 19 分鐘、+3 約 16 分鐘、+5 約 13 分鐘。'
-    + '只有神話變身的隊伍，就算全身昇華 +5、神話卡冊全滿也打不完。';
-  var TIER_N = { mythic: '神話', celestial: '天上', spacetime: '時空', samsara: '聖衣' };
+  var NEED = '\u5e2d\u7433\u7684\u8840\u91cf\u4f9d\u9032\u5834\u6642\u7684\u968a\u4f0d\u4eba\u6578\u8abf\u6574\uff08\u4eba\u6578 ÷ 16\uff09\uff0c\u4e0d\u9700\u8981\u6e4a\u6eff 16 \u4eba\u3002\u5efa\u8b70\u914d\u5099\uff1a\u5168\u54e1\u6642\u7a7a\u8b8a\u8eab\uff08\u6216\u8056\u8863\uff09\u3001\u5168\u8eab\u6607\u83ef\u652f\u914d +1 \u4ee5\u4e0a\uff1b16 \u4eba\u5927\u7d04\u8981\u6253\uff1a+1 \u7d04 19 \u5206\u9418\u3001+3 \u7d04 16 \u5206\u9418\u3001+5 \u7d04 13 \u5206\u9418\u3002'
+    + '\u53ea\u6709\u795e\u8a71\u8b8a\u8eab\u7684\u968a\u4f0d\uff0c\u5c31\u7b97\u5168\u8eab\u6607\u83ef +5\u3001\u795e\u8a71\u5361\u518a\u5168\u6eff\u4e5f\u6253\u4e0d\u5b8c\u3002';
+  var TIER_N = { mythic: '\u795e\u8a71', celestial: '\u5929\u4e0a', spacetime: '\u6642\u7a7a', samsara: '\u8056\u8863' };
   var readiness = function (p) {
     var party = 1 + (p.allies || []).filter(function (a) { return a && !a._downed; }).length;
-    var f = p.poly && p.buffs && p.buffs.poly > 0 ? (TIER_N[p.poly.cardAscensionTier] || '一般') : '沒有變身';
+    var f = p.poly && p.buffs && p.buffs.poly > 0 ? (TIER_N[p.poly.cardAscensionTier] || '\u4e00\u822c') : '\u6c92\u6709\u8b8a\u8eab';
     var asc = null; Object.keys(p.eq || {}).forEach(function (k) { var it = p.eq[k]; if (!it || !it.id || k === 'doll' || k === 'pet') return; var m = String(it.id).match(/~a(\d)/), v = m ? Number(m[1]) : -1; asc = asc == null ? v : Math.min(asc, v); });
-    var ok = (f === '時空' || f === '聖衣') && asc != null && asc >= 1;
-    return { ok: ok, text: '你目前：隊伍 ' + party + ' 人（席琳 HP ' + Math.round(Math.min(1, party / 16) * 100) + '%）、變身 ' + f + '、全身最低 ' + (asc == null ? '—' : asc < 0 ? '未昇華' : '昇華支配 +' + asc) + (ok ? '（達到建議配備）' : '（未達建議配備）') };
+    var ok = (f === '\u6642\u7a7a' || f === '\u8056\u8863') && asc != null && asc >= 1;
+    return { ok: ok, text: '\u4f60\u76ee\u524d\uff1a\u968a\u4f0d ' + party + ' \u4eba\uff08\u5e2d\u7433 HP ' + Math.round(Math.min(1, party / 16) * 100) + '%\uff09\u3001\u8b8a\u8eab ' + f + '\u3001\u5168\u8eab\u6700\u4f4e ' + (asc == null ? '\u2014' : asc < 0 ? '\u672a\u6607\u83ef' : '\u6607\u83ef\u652f\u914d +' + asc) + (ok ? '\uff08\u9054\u5230\u5efa\u8b70\u914d\u5099\uff09' : '\uff08\u672a\u9054\u5efa\u8b70\u914d\u5099\uff09') };
   };
 
   
   var canSecond = function (p) { return !!p && p.rebirth >= 1 && p.rebirth < 2 && firstDone(p) && !rec2(p) && fates() >= 8; };
   window.afkFinalEnter2 = function () {
     var p = P(); if (!p) return;
-    if (!FB.dreamOn()) { sys('<span class="text-red-400">只有在席琳夢域鏡的世界裡，才能走進死亡之海。</span>'); return; }
-    if (rec2(p)) { sys('<span class="text-slate-300">二轉決戰每個角色只有一次。</span>'); return; }
-    if (!canSecond(p)) { sys('<span class="text-red-400">二轉決戰需要：已轉生一次、第一次最終決戰已挑戰過、集齊八職業的不屈的命運（目前 ' + fates() + '／8）。</span>'); return; }
-    if (typeof state !== 'undefined' && (state.antharas || state.riftRun || state.prideClimb)) { sys('<span class="text-amber-300">你正身在其他副本之中。</span>'); return; }
+    if (!FB.dreamOn()) { sys('<span class="text-red-400">\u53ea\u6709\u5728\u5e2d\u7433\u5922\u57df\u93e1\u7684\u4e16\u754c\u88e1\uff0c\u624d\u80fd\u8d70\u9032\u6b7b\u4ea1\u4e4b\u6d77\u3002</span>'); return; }
+    if (rec2(p)) { sys('<span class="text-slate-300">\u4e8c\u8f49\u6c7a\u6230\u6bcf\u500b\u89d2\u8272\u53ea\u6709\u4e00\u6b21\u3002</span>'); return; }
+    if (!canSecond(p)) { sys('<span class="text-red-400">\u4e8c\u8f49\u6c7a\u6230\u9700\u8981\uff1a\u5df2\u8f49\u751f\u4e00\u6b21\u3001\u7b2c\u4e00\u6b21\u6700\u7d42\u6c7a\u6230\u5df2\u6311\u6230\u904e\u3001\u96c6\u9f4a\u516b\u8077\u696d\u7684\u4e0d\u5c48\u7684\u547d\u904b\uff08\u76ee\u524d ' + fates() + '\uff0f8\uff09\u3002</span>'); return; }
+    if (typeof state !== 'undefined' && (state.antharas || state.riftRun || state.prideClimb)) { sys('<span class="text-amber-300">\u4f60\u6b63\u8eab\u5728\u5176\u4ed6\u526f\u672c\u4e4b\u4e2d\u3002</span>'); return; }
     var go = function () {
       p.afkFinal2 = { result: 'lose', pending: true, at: Date.now() };
-      FB.startMode('second', '<span class="font-bold" style="color:#f0abfc;">八顆不屈的命運在胸口發燙。死亡之海比上一次更冷——席琳記得你。</span><span class="text-amber-200">二轉決戰：席琳方所有傷害 +5%；區內無法傳送，20 分鐘內打倒她。</span>');
+      FB.startMode('second', '<span class="font-bold" style="color:#f0abfc;">\u516b\u9846\u4e0d\u5c48\u7684\u547d\u904b\u5728\u80f8\u53e3\u767c\u71d9\u3002\u6b7b\u4ea1\u4e4b\u6d77\u6bd4\u4e0a\u4e00\u6b21\u66f4\u51b7\u2014\u2014\u5e2d\u7433\u8a18\u5f97\u4f60\u3002</span><span class="text-amber-200">\u4e8c\u8f49\u6c7a\u6230\uff1a\u5e2d\u7433\u65b9\u6240\u6709\u50b7\u5bb3 +5%\uff1b\u5340\u5167\u7121\u6cd5\u50b3\u9001\uff0c20 \u5206\u9418\u5167\u6253\u5012\u5979\u3002</span>');
     };
     var rd = readiness(p);
-    var msg = '⚠ 二轉決戰：死亡女神 席琳\n\n' + NEED + '\n' + rd.text + '\n\n每個角色只有一次——進場就算用掉，倒下、回村或中途重新整理都算失敗。席琳方所有傷害 +5%。\n打倒：光環「次元突破者」——不能當傭兵、也不能招募傭兵，直到「單人試煉」：一個人再打倒席琳一次（只有一次；席琳不出手，HP 4 億、20 分鐘），打贏才能再當別人的傭兵。\n失敗：光環「封印輪迴」——失去進入席琳夢域鏡的資格（仍可當傭兵）。\n只有決戰勝利才會開放冥王域的第二次轉生。\n\n確定要進入嗎？';
-    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '二轉決戰', message: msg, okText: '沉入死亡之海', cancelText: '再準備一下', danger: true, onOk: go });
+    var msg = '\u26a0 \u4e8c\u8f49\u6c7a\u6230\uff1a\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\n\n' + NEED + '\n' + rd.text + '\n\n\u6bcf\u500b\u89d2\u8272\u53ea\u6709\u4e00\u6b21\u2014\u2014\u9032\u5834\u5c31\u7b97\u7528\u6389\uff0c\u5012\u4e0b\u3001\u56de\u6751\u6216\u4e2d\u9014\u91cd\u65b0\u6574\u7406\u90fd\u7b97\u5931\u6557\u3002\u5e2d\u7433\u65b9\u6240\u6709\u50b7\u5bb3 +5%\u3002\n\u6253\u5012\uff1a\u5149\u74b0\u300c\u6b21\u5143\u7a81\u7834\u8005\u300d\u2014\u2014\u4e0d\u80fd\u7576\u50ad\u5175\u3001\u4e5f\u4e0d\u80fd\u62db\u52df\u50ad\u5175\uff0c\u76f4\u5230\u300c\u55ae\u4eba\u8a66\u7149\u300d\uff1a\u4e00\u500b\u4eba\u518d\u6253\u5012\u5e2d\u7433\u4e00\u6b21\uff08\u53ea\u6709\u4e00\u6b21\uff1b\u5e2d\u7433\u4e0d\u51fa\u624b\uff0cHP 4 \u5104\u300120 \u5206\u9418\uff09\uff0c\u6253\u8d0f\u624d\u80fd\u518d\u7576\u5225\u4eba\u7684\u50ad\u5175\u3002\n\u5931\u6557\uff1a\u5149\u74b0\u300c\u5c01\u5370\u8f2a\u8ff4\u300d\u2014\u2014\u5931\u53bb\u9032\u5165\u5e2d\u7433\u5922\u57df\u93e1\u7684\u8cc7\u683c\uff08\u4ecd\u53ef\u7576\u50ad\u5175\uff09\u3002\n\u53ea\u6709\u6c7a\u6230\u52dd\u5229\u624d\u6703\u958b\u653e\u51a5\u738b\u57df\u7684\u7b2c\u4e8c\u6b21\u8f49\u751f\u3002\n\n\u78ba\u5b9a\u8981\u9032\u5165\u55ce\uff1f';
+    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u4e8c\u8f49\u6c7a\u6230', message: msg, okText: '\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77', cancelText: '\u518d\u6e96\u5099\u4e00\u4e0b', danger: true, onOk: go });
     else if (confirm(msg)) go();
   };
   window.afkFinalSolo = function () {
     var p = P(); if (!p) return;
-    if (!breaker(p)) { sys('<span class="text-slate-300">只有次元突破者需要這場試煉。</span>'); return; }
-    if (soloDone(p)) { sys('<span class="text-slate-300">單人試煉只有一次，你已經面對過了。</span>'); return; }
-    if (typeof state !== 'undefined' && (state.antharas || state.riftRun || state.prideClimb)) { sys('<span class="text-amber-300">你正身在其他副本之中。</span>'); return; }
+    if (!breaker(p)) { sys('<span class="text-slate-300">\u53ea\u6709\u6b21\u5143\u7a81\u7834\u8005\u9700\u8981\u9019\u5834\u8a66\u7149\u3002</span>'); return; }
+    if (soloDone(p)) { sys('<span class="text-slate-300">\u55ae\u4eba\u8a66\u7149\u53ea\u6709\u4e00\u6b21\uff0c\u4f60\u5df2\u7d93\u9762\u5c0d\u904e\u4e86\u3002</span>'); return; }
+    if (typeof state !== 'undefined' && (state.antharas || state.riftRun || state.prideClimb)) { sys('<span class="text-amber-300">\u4f60\u6b63\u8eab\u5728\u5176\u4ed6\u526f\u672c\u4e4b\u4e2d\u3002</span>'); return; }
     (p.allies || []).length && (p.allies = []);
     var go = function () {
     rec2(p).solo = { result: 'lose', pending: true, at: Date.now() };
-    FB.startMode('solo', '<span class="font-bold" style="color:#a5f3fc;">你一個人沉入死亡之海。席琳看著你，沒有出手。</span><span class="afk-lore">「次元的彼端只有你自己。讓我看看，你一個人能走多遠。」</span><span class="text-amber-200">單人試煉：席琳不出手；HP 4 億、AC −100、減傷 30、魔防 500、四屬性抗性 400；20 分鐘內打倒她（只有一次）。</span>');
+    FB.startMode('solo', '<span class="font-bold" style="color:#a5f3fc;">\u4f60\u4e00\u500b\u4eba\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77\u3002\u5e2d\u7433\u770b\u8457\u4f60\uff0c\u6c92\u6709\u51fa\u624b\u3002</span><span class="afk-lore">\u300c\u6b21\u5143\u7684\u5f7c\u7aef\u53ea\u6709\u4f60\u81ea\u5df1\u3002\u8b93\u6211\u770b\u770b\uff0c\u4f60\u4e00\u500b\u4eba\u80fd\u8d70\u591a\u9060\u3002\u300d</span><span class="text-amber-200">\u55ae\u4eba\u8a66\u7149\uff1a\u5e2d\u7433\u4e0d\u51fa\u624b\uff1bHP 4 \u5104\u3001AC \u2212100\u3001\u6e1b\u50b7 30\u3001\u9b54\u9632 500\u3001\u56db\u5c6c\u6027\u6297\u6027 400\uff1b20 \u5206\u9418\u5167\u6253\u5012\u5979\uff08\u53ea\u6709\u4e00\u6b21\uff09\u3002</span>');
     };
-    var msg = '⚠ 單人試煉：死亡女神 席琳\n\n只有一次——進場就算用掉，回村或中途重新整理都算失敗。\n席琳不會出手（傷害 −100%）。她的 HP 4 億、AC −100、減傷 30、魔防 500、四屬性抗性 400，20 分鐘時限（平均每秒約 33.3 萬）。\n她會用凝視壓低你的傷害；血量降到 75% 後召喚使徒，使徒在場時她受到的傷害降低，最後階段還會替她回血。\n傭兵不能跟，寵物、召喚物、守衛可以帶。沒把握的話，先去「單人練習」測一次。\n打贏：可以再當別人的傭兵，也可以招募傭兵。\n打輸：永遠不能當傭兵，但可以開始招募別人（次元突破者以外的角色）。\n\n確定要進入嗎？';
-    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '單人試煉', message: msg, okText: '一個人沉入死亡之海', cancelText: '再準備一下', danger: true, onOk: go });
+    var msg = '\u26a0 \u55ae\u4eba\u8a66\u7149\uff1a\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\n\n\u53ea\u6709\u4e00\u6b21\u2014\u2014\u9032\u5834\u5c31\u7b97\u7528\u6389\uff0c\u56de\u6751\u6216\u4e2d\u9014\u91cd\u65b0\u6574\u7406\u90fd\u7b97\u5931\u6557\u3002\n\u5e2d\u7433\u4e0d\u6703\u51fa\u624b\uff08\u50b7\u5bb3 \u2212100%\uff09\u3002\u5979\u7684 HP 4 \u5104\u3001AC \u2212100\u3001\u6e1b\u50b7 30\u3001\u9b54\u9632 500\u3001\u56db\u5c6c\u6027\u6297\u6027 400\uff0c20 \u5206\u9418\u6642\u9650\uff08\u5e73\u5747\u6bcf\u79d2\u7d04 33.3 \u842c\uff09\u3002\n\u5979\u6703\u7528\u51dd\u8996\u58d3\u4f4e\u4f60\u7684\u50b7\u5bb3\uff1b\u8840\u91cf\u964d\u5230 75% \u5f8c\u53ec\u559a\u4f7f\u5f92\uff0c\u4f7f\u5f92\u5728\u5834\u6642\u5979\u53d7\u5230\u7684\u50b7\u5bb3\u964d\u4f4e\uff0c\u6700\u5f8c\u968e\u6bb5\u9084\u6703\u66ff\u5979\u56de\u8840\u3002\n\u50ad\u5175\u4e0d\u80fd\u8ddf\uff0c\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u5b88\u885b\u53ef\u4ee5\u5e36\u3002\u6c92\u628a\u63e1\u7684\u8a71\uff0c\u5148\u53bb\u300c\u55ae\u4eba\u7df4\u7fd2\u300d\u6e2c\u4e00\u6b21\u3002\n\u6253\u8d0f\uff1a\u53ef\u4ee5\u518d\u7576\u5225\u4eba\u7684\u50ad\u5175\uff0c\u4e5f\u53ef\u4ee5\u62db\u52df\u50ad\u5175\u3002\n\u6253\u8f38\uff1a\u6c38\u9060\u4e0d\u80fd\u7576\u50ad\u5175\uff0c\u4f46\u53ef\u4ee5\u958b\u59cb\u62db\u52df\u5225\u4eba\uff08\u6b21\u5143\u7a81\u7834\u8005\u4ee5\u5916\u7684\u89d2\u8272\uff09\u3002\n\n\u78ba\u5b9a\u8981\u9032\u5165\u55ce\uff1f';
+    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u55ae\u4eba\u8a66\u7149', message: msg, okText: '\u4e00\u500b\u4eba\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77', cancelText: '\u518d\u6e96\u5099\u4e00\u4e0b', danger: true, onOk: go });
     else if (confirm(msg)) go();
   };
   var finish = function (md, result, why) {
@@ -2771,8 +2771,8 @@
     if (md === 'solo') {
       var r = rec2(p) || (p.afkFinal2 = { result: 'win' });
       r.solo = { result: result, pending: false, at: Date.now(), why: why || '' };
-      if (result === 'win') sys('<span class="font-bold" style="color:#a5f3fc;">🏆 你一個人打倒了死亡女神。</span><span class="afk-lore">「……原來次元的彼端，也有人願意回頭伸出手。」</span><span class="text-amber-200">次元突破者：可以再當別人的傭兵，也可以招募傭兵了。</span>');
-      else sys('<span class="text-slate-300">單人試煉失敗（' + (why || '挑戰失敗') + '）。</span><span class="afk-lore">「你選擇了一個人走。那就一直一個人走吧——但你可以帶著別人。」</span><span class="text-amber-200">你永遠不能當別人的傭兵了，但從現在起可以招募傭兵（次元突破者以外的角色）。</span>');
+      if (result === 'win') sys('<span class="font-bold" style="color:#a5f3fc;">\ud83c\udfc6 \u4f60\u4e00\u500b\u4eba\u6253\u5012\u4e86\u6b7b\u4ea1\u5973\u795e\u3002</span><span class="afk-lore">\u300c\u2026\u2026\u539f\u4f86\u6b21\u5143\u7684\u5f7c\u7aef\uff0c\u4e5f\u6709\u4eba\u9858\u610f\u56de\u982d\u4f38\u51fa\u624b\u3002\u300d</span><span class="text-amber-200">\u6b21\u5143\u7a81\u7834\u8005\uff1a\u53ef\u4ee5\u518d\u7576\u5225\u4eba\u7684\u50ad\u5175\uff0c\u4e5f\u53ef\u4ee5\u62db\u52df\u50ad\u5175\u4e86\u3002</span>');
+      else sys('<span class="text-slate-300">\u55ae\u4eba\u8a66\u7149\u5931\u6557\uff08' + (why || '\u6311\u6230\u5931\u6557') + '\uff09\u3002</span><span class="afk-lore">\u300c\u4f60\u9078\u64c7\u4e86\u4e00\u500b\u4eba\u8d70\u3002\u90a3\u5c31\u4e00\u76f4\u4e00\u500b\u4eba\u8d70\u5427\u2014\u2014\u4f46\u4f60\u53ef\u4ee5\u5e36\u8457\u5225\u4eba\u3002\u300d</span><span class="text-amber-200">\u4f60\u6c38\u9060\u4e0d\u80fd\u7576\u5225\u4eba\u7684\u50ad\u5175\u4e86\uff0c\u4f46\u5f9e\u73fe\u5728\u8d77\u53ef\u4ee5\u62db\u52df\u50ad\u5175\uff08\u6b21\u5143\u7a81\u7834\u8005\u4ee5\u5916\u7684\u89d2\u8272\uff09\u3002</span>');
       return;
     }
     var r2 = p.afkFinal2 = p.afkFinal2 || {};
@@ -2780,48 +2780,48 @@
     if (result === 'win') {
       
       (p.allies || []).length && (p.allies = []);
-      sys('<span class="font-bold" style="color:#f0abfc;">🌌 席琳的身影碎成無數次元的裂縫。</span><span class="afk-lore">「你已經不屬於這個世界了。走吧——去另一個天堂。」</span>'
-        + '<span class="text-fuchsia-200">得到光環「次元突破者」。從現在起不能當傭兵、也不能招募傭兵；自己單人再打倒一次席琳，才能再當別人的傭兵。冥王域的第二次轉生已開放。</span>');
+      sys('<span class="font-bold" style="color:#f0abfc;">\ud83c\udf0c \u5e2d\u7433\u7684\u8eab\u5f71\u788e\u6210\u7121\u6578\u6b21\u5143\u7684\u88c2\u7e2b\u3002</span><span class="afk-lore">\u300c\u4f60\u5df2\u7d93\u4e0d\u5c6c\u65bc\u9019\u500b\u4e16\u754c\u4e86\u3002\u8d70\u5427\u2014\u2014\u53bb\u53e6\u4e00\u500b\u5929\u5802\u3002\u300d</span>'
+        + '<span class="text-fuchsia-200">\u5f97\u5230\u5149\u74b0\u300c\u6b21\u5143\u7a81\u7834\u8005\u300d\u3002\u5f9e\u73fe\u5728\u8d77\u4e0d\u80fd\u7576\u50ad\u5175\u3001\u4e5f\u4e0d\u80fd\u62db\u52df\u50ad\u5175\uff1b\u81ea\u5df1\u55ae\u4eba\u518d\u6253\u5012\u4e00\u6b21\u5e2d\u7433\uff0c\u624d\u80fd\u518d\u7576\u5225\u4eba\u7684\u50ad\u5175\u3002\u51a5\u738b\u57df\u7684\u7b2c\u4e8c\u6b21\u8f49\u751f\u5df2\u958b\u653e\u3002</span>');
     } else {
       p.sherineDream = false; try { applySherineTheme(); } catch (e) {}
-      sys('<span class="font-bold text-slate-200">你再一次倒在沉沒神殿（' + (why || '挑戰失敗') + '）。</span><span class="afk-lore">「輪迴不是給你一次次重來的。這一次，我把門關上了。」</span>'
-        + '<span class="text-fuchsia-200">得到光環「封印輪迴」：失去進入席琳夢域鏡的資格（仍然可以當傭兵）。決戰失敗，無法第二次轉生。</span>');
+      sys('<span class="font-bold text-slate-200">\u4f60\u518d\u4e00\u6b21\u5012\u5728\u6c89\u6c92\u795e\u6bbf\uff08' + (why || '\u6311\u6230\u5931\u6557') + '\uff09\u3002</span><span class="afk-lore">\u300c\u8f2a\u8ff4\u4e0d\u662f\u7d66\u4f60\u4e00\u6b21\u6b21\u91cd\u4f86\u7684\u3002\u9019\u4e00\u6b21\uff0c\u6211\u628a\u9580\u95dc\u4e0a\u4e86\u3002\u300d</span>'
+        + '<span class="text-fuchsia-200">\u5f97\u5230\u5149\u74b0\u300c\u5c01\u5370\u8f2a\u8ff4\u300d\uff1a\u5931\u53bb\u9032\u5165\u5e2d\u7433\u5922\u57df\u93e1\u7684\u8cc7\u683c\uff08\u4ecd\u7136\u53ef\u4ee5\u7576\u50ad\u5175\uff09\u3002\u6c7a\u6230\u5931\u6557\uff0c\u7121\u6cd5\u7b2c\u4e8c\u6b21\u8f49\u751f\u3002</span>');
     }
   };
   var card = function () {
     var p = P(); if (!p || !(p.rebirth >= 1)) return '';
     var r = rec2(p), f = fates(), dream = FB.dreamOn(), st, btn = '';
-    if (r && !r.pending) st = r.result === 'win' ? '<span class="text-fuchsia-300">次元突破者' + (!soloDone(p) ? '（尚未單人試煉）' : r.solo.result === 'win' ? '（單人試煉通過）' : '（單人試煉失敗）') + '</span>' : '<span class="text-slate-300">封印輪迴</span>';
-    else st = canSecond(p) ? '<span class="text-sky-300">可挑戰一次</span>' : '<span class="text-slate-400">不屈的命運 ' + f + '／8' + (firstDone(p) ? '' : '、需先完成第一次決戰') + '</span>';
-    if (!r) { var ok = canSecond(p) && dream; btn = '<button type="button" class="btn py-3 text-base font-bold ' + (ok ? 'bg-fuchsia-950 hover:bg-fuchsia-900 border-fuchsia-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed') + '" ' + (ok ? '' : 'disabled') + ' onclick="afkFinalEnter2()">' + (ok ? '🌌 二轉決戰：沉入死亡之海' : (dream ? '條件未達成' : '需在席琳夢域鏡中')) + '</button>'; }
-    else if (breaker(p) && !soloDone(p)) btn = '<button type="button" class="btn py-3 text-base font-bold bg-cyan-950 hover:bg-cyan-900 border-cyan-500" onclick="afkFinalSolo()">🗡️ 單人試煉：再次打倒席琳（只有一次；席琳方傷害 −100%）</button>';
+    if (r && !r.pending) st = r.result === 'win' ? '<span class="text-fuchsia-300">\u6b21\u5143\u7a81\u7834\u8005' + (!soloDone(p) ? '\uff08\u5c1a\u672a\u55ae\u4eba\u8a66\u7149\uff09' : r.solo.result === 'win' ? '\uff08\u55ae\u4eba\u8a66\u7149\u901a\u904e\uff09' : '\uff08\u55ae\u4eba\u8a66\u7149\u5931\u6557\uff09') + '</span>' : '<span class="text-slate-300">\u5c01\u5370\u8f2a\u8ff4</span>';
+    else st = canSecond(p) ? '<span class="text-sky-300">\u53ef\u6311\u6230\u4e00\u6b21</span>' : '<span class="text-slate-400">\u4e0d\u5c48\u7684\u547d\u904b ' + f + '\uff0f8' + (firstDone(p) ? '' : '\u3001\u9700\u5148\u5b8c\u6210\u7b2c\u4e00\u6b21\u6c7a\u6230') + '</span>';
+    if (!r) { var ok = canSecond(p) && dream; btn = '<button type="button" class="btn py-3 text-base font-bold ' + (ok ? 'bg-fuchsia-950 hover:bg-fuchsia-900 border-fuchsia-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed') + '" ' + (ok ? '' : 'disabled') + ' onclick="afkFinalEnter2()">' + (ok ? '\ud83c\udf0c \u4e8c\u8f49\u6c7a\u6230\uff1a\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77' : (dream ? '\u689d\u4ef6\u672a\u9054\u6210' : '\u9700\u5728\u5e2d\u7433\u5922\u57df\u93e1\u4e2d')) + '</button>'; }
+    else if (breaker(p) && !soloDone(p)) btn = '<button type="button" class="btn py-3 text-base font-bold bg-cyan-950 hover:bg-cyan-900 border-cyan-500" onclick="afkFinalSolo()">\ud83d\udde1\ufe0f \u55ae\u4eba\u8a66\u7149\uff1a\u518d\u6b21\u6253\u5012\u5e2d\u7433\uff08\u53ea\u6709\u4e00\u6b21\uff1b\u5e2d\u7433\u65b9\u50b7\u5bb3 \u2212100%\uff09</button>';
     return '<div id="afk-final2-card" class="bg-slate-950/80 border border-fuchsia-800 rounded p-3 text-sm leading-relaxed">'
-      + '<div class="font-bold mb-1 text-fuchsia-300">🌌 二轉決戰：死亡女神 席琳（' + st + '）</div>'
-      + '<div class="afk-lore">「又是你。輪迴一次還不夠嗎？」</div>'
-      + (!r ? '<div class="text-amber-300 text-xs font-bold">⚠ ' + NEED + '</div><div class="text-xs ' + (readiness(p).ok ? 'text-emerald-300' : 'text-red-300') + '">' + readiness(p).text + '</div>' : '')
-      + '<div class="text-slate-200 text-xs">已轉生、第一次決戰已挑戰過、集齊八職業不屈的命運才能進入；席琳方所有傷害 +5%，每個角色一次。打倒＝「次元突破者」（不能當傭兵也不能招募，直到單人試煉：打贏＝恢復傭兵身分、打輸＝永遠不能當傭兵但可以招募）；失敗＝「封印輪迴」（失去席琳夢域鏡資格）。只有決戰勝利才開放冥王域的第二次轉生。</div>' + '<div class="text-cyan-200 text-xs mt-1"><b>單人試煉</b>（次元突破者才能進，只有一次）：一個人沉入死亡之海再打倒席琳一次。席琳不出手，但 HP 4 億、AC −100、減傷 30、魔防 500、四屬性抗性 400，20 分鐘內要打完（平均每秒約 33.3 萬）；她會用凝視壓低你的傷害，血量降到 75% 後開始召喚使徒，使徒在場時席琳受到的傷害降低、最後階段還會替她回血。傭兵不能跟，寵物、召喚物、守衛可以帶。打贏＝恢復傭兵身分；打輸＝永遠不能當傭兵，但可以招募別人。進場前可以先用下方的「單人練習」測自己打不打得完。</div>' + '</div>' + btn;
+      + '<div class="font-bold mb-1 text-fuchsia-300">\ud83c\udf0c \u4e8c\u8f49\u6c7a\u6230\uff1a\u6b7b\u4ea1\u5973\u795e \u5e2d\u7433\uff08' + st + '\uff09</div>'
+      + '<div class="afk-lore">\u300c\u53c8\u662f\u4f60\u3002\u8f2a\u8ff4\u4e00\u6b21\u9084\u4e0d\u5920\u55ce\uff1f\u300d</div>'
+      + (!r ? '<div class="text-amber-300 text-xs font-bold">\u26a0 ' + NEED + '</div><div class="text-xs ' + (readiness(p).ok ? 'text-emerald-300' : 'text-red-300') + '">' + readiness(p).text + '</div>' : '')
+      + '<div class="text-slate-200 text-xs">\u5df2\u8f49\u751f\u3001\u7b2c\u4e00\u6b21\u6c7a\u6230\u5df2\u6311\u6230\u904e\u3001\u96c6\u9f4a\u516b\u8077\u696d\u4e0d\u5c48\u7684\u547d\u904b\u624d\u80fd\u9032\u5165\uff1b\u5e2d\u7433\u65b9\u6240\u6709\u50b7\u5bb3 +5%\uff0c\u6bcf\u500b\u89d2\u8272\u4e00\u6b21\u3002\u6253\u5012\uff1d\u300c\u6b21\u5143\u7a81\u7834\u8005\u300d\uff08\u4e0d\u80fd\u7576\u50ad\u5175\u4e5f\u4e0d\u80fd\u62db\u52df\uff0c\u76f4\u5230\u55ae\u4eba\u8a66\u7149\uff1a\u6253\u8d0f\uff1d\u6062\u5fa9\u50ad\u5175\u8eab\u5206\u3001\u6253\u8f38\uff1d\u6c38\u9060\u4e0d\u80fd\u7576\u50ad\u5175\u4f46\u53ef\u4ee5\u62db\u52df\uff09\uff1b\u5931\u6557\uff1d\u300c\u5c01\u5370\u8f2a\u8ff4\u300d\uff08\u5931\u53bb\u5e2d\u7433\u5922\u57df\u93e1\u8cc7\u683c\uff09\u3002\u53ea\u6709\u6c7a\u6230\u52dd\u5229\u624d\u958b\u653e\u51a5\u738b\u57df\u7684\u7b2c\u4e8c\u6b21\u8f49\u751f\u3002</div>' + '<div class="text-cyan-200 text-xs mt-1"><b>\u55ae\u4eba\u8a66\u7149</b>\uff08\u6b21\u5143\u7a81\u7834\u8005\u624d\u80fd\u9032\uff0c\u53ea\u6709\u4e00\u6b21\uff09\uff1a\u4e00\u500b\u4eba\u6c89\u5165\u6b7b\u4ea1\u4e4b\u6d77\u518d\u6253\u5012\u5e2d\u7433\u4e00\u6b21\u3002\u5e2d\u7433\u4e0d\u51fa\u624b\uff0c\u4f46 HP 4 \u5104\u3001AC \u2212100\u3001\u6e1b\u50b7 30\u3001\u9b54\u9632 500\u3001\u56db\u5c6c\u6027\u6297\u6027 400\uff0c20 \u5206\u9418\u5167\u8981\u6253\u5b8c\uff08\u5e73\u5747\u6bcf\u79d2\u7d04 33.3 \u842c\uff09\uff1b\u5979\u6703\u7528\u51dd\u8996\u58d3\u4f4e\u4f60\u7684\u50b7\u5bb3\uff0c\u8840\u91cf\u964d\u5230 75% \u5f8c\u958b\u59cb\u53ec\u559a\u4f7f\u5f92\uff0c\u4f7f\u5f92\u5728\u5834\u6642\u5e2d\u7433\u53d7\u5230\u7684\u50b7\u5bb3\u964d\u4f4e\u3001\u6700\u5f8c\u968e\u6bb5\u9084\u6703\u66ff\u5979\u56de\u8840\u3002\u50ad\u5175\u4e0d\u80fd\u8ddf\uff0c\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u5b88\u885b\u53ef\u4ee5\u5e36\u3002\u6253\u8d0f\uff1d\u6062\u5fa9\u50ad\u5175\u8eab\u5206\uff1b\u6253\u8f38\uff1d\u6c38\u9060\u4e0d\u80fd\u7576\u50ad\u5175\uff0c\u4f46\u53ef\u4ee5\u62db\u52df\u5225\u4eba\u3002\u9032\u5834\u524d\u53ef\u4ee5\u5148\u7528\u4e0b\u65b9\u7684\u300c\u55ae\u4eba\u7df4\u7fd2\u300d\u6e2c\u81ea\u5df1\u6253\u4e0d\u6253\u5f97\u5b8c\u3002</div>' + '</div>' + btn;
   };
-  window.afkLineageW = function () { sys('<span class="text-fuchsia-200">次元的裂縫另一頭隱約傳來別的世界的聲音……天堂XXX 還在建設中，敬請期待。</span>'); };
+  window.afkLineageW = function () { sys('<span class="text-fuchsia-200">\u6b21\u5143\u7684\u88c2\u7e2b\u53e6\u4e00\u982d\u96b1\u7d04\u50b3\u4f86\u5225\u7684\u4e16\u754c\u7684\u8072\u97f3\u2026\u2026\u5929\u5802XXX \u9084\u5728\u5efa\u8a2d\u4e2d\uff0c\u656c\u8acb\u671f\u5f85\u3002</span>'); };
 
   
   
   var hasFateCount = function (x, id) { return x && x.id === id && (x.cnt == null || (Number.isInteger(x.cnt) && x.cnt >= 1)); };
   var rebirthReason = function (p) {
-    if (!p || p.dead || Number(p.rebirth) !== 1) return '需要存活且已完成一次轉生的角色。';
-    if (!breaker(p)) return '必須打贏二轉決戰，失敗或尚未完成不能第二次轉生。';
-    if (!Number.isFinite(p.lv) || p.lv < 150) return '第二次轉生需要 Lv150。';
-    if (typeof state !== 'undefined' && (state.riftRun || state._afkFinal || state.antharas || state.prideClimb)) return '請先離開目前副本，再進入冥王域。';
+    if (!p || p.dead || Number(p.rebirth) !== 1) return '\u9700\u8981\u5b58\u6d3b\u4e14\u5df2\u5b8c\u6210\u4e00\u6b21\u8f49\u751f\u7684\u89d2\u8272\u3002';
+    if (!breaker(p)) return '\u5fc5\u9808\u6253\u8d0f\u4e8c\u8f49\u6c7a\u6230\uff0c\u5931\u6557\u6216\u5c1a\u672a\u5b8c\u6210\u4e0d\u80fd\u7b2c\u4e8c\u6b21\u8f49\u751f\u3002';
+    if (!Number.isFinite(p.lv) || p.lv < 150) return '\u7b2c\u4e8c\u6b21\u8f49\u751f\u9700\u8981 Lv150\u3002';
+    if (typeof state !== 'undefined' && (state.riftRun || state._afkFinal || state.antharas || state.prideClimb)) return '\u8acb\u5148\u96e2\u958b\u76ee\u524d\u526f\u672c\uff0c\u518d\u9032\u5165\u51a5\u738b\u57df\u3002';
     var ids = DS.FATE_IDS;
     var MW = window.__afkMatWh, mw = MW && MW.on && MW.on() ? MW : null;   
     if (!Array.isArray(ids) || ids.length !== 8 || new Set(ids).size !== 8 || !Array.isArray(p.inv) || !ids.every(function (id) {
       return p.inv.some(function (x) { return hasFateCount(x, id); }) || (mw && mw.wh(id) > 0);
-    })) return '八職業的不屈的命運不齊（背包＋倉庫）。';
+    })) return '\u516b\u8077\u696d\u7684\u4e0d\u5c48\u7684\u547d\u904b\u4e0d\u9f4a\uff08\u80cc\u5305\uff0b\u5009\u5eab\uff09\u3002';
     return '';
   };
   var oHades = window.enterHades;
   window.enterHades = function () {
     var p = P(); if (!p || !(p.rebirth >= 1)) return oHades.apply(this, arguments);
-    if (p.rebirth >= 2) { sys('<span class="text-slate-300">你已經走過兩次輪迴，冥王域不再為你開門。</span>'); return; }
+    if (p.rebirth >= 2) { sys('<span class="text-slate-300">\u4f60\u5df2\u7d93\u8d70\u904e\u5169\u6b21\u8f2a\u8ff4\uff0c\u51a5\u738b\u57df\u4e0d\u518d\u70ba\u4f60\u958b\u9580\u3002</span>'); return; }
     var why = rebirthReason(p);
     if (why) { sys('<span class="text-red-400">' + why + '</span>'); return; }
     var slot = typeof currentSlot !== 'undefined' ? currentSlot : null;
@@ -2829,8 +2829,8 @@
       if (P() !== p || (typeof currentSlot !== 'undefined' && currentSlot !== slot)) return;
       doRebirth2();
     };
-    var msg = '⚰️ 第二次轉生\n\n消耗八顆不屈的命運。等級回到 1、經驗歸零（保留目前的等級 HP／MP，屬性、技能、裝備、背包都保留），傳送回說話之島。\n獲得：面板能力再 +50、等級上限 200。\n確定要進入嗎？';
-    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '⚰️ 第二次轉生', message: msg, okText: '進入冥王域', cancelText: '取消', danger: true, onOk: go });
+    var msg = '\u26b0\ufe0f \u7b2c\u4e8c\u6b21\u8f49\u751f\n\n\u6d88\u8017\u516b\u9846\u4e0d\u5c48\u7684\u547d\u904b\u3002\u7b49\u7d1a\u56de\u5230 1\u3001\u7d93\u9a57\u6b78\u96f6\uff08\u4fdd\u7559\u76ee\u524d\u7684\u7b49\u7d1a HP\uff0fMP\uff0c\u5c6c\u6027\u3001\u6280\u80fd\u3001\u88dd\u5099\u3001\u80cc\u5305\u90fd\u4fdd\u7559\uff09\uff0c\u50b3\u9001\u56de\u8aaa\u8a71\u4e4b\u5cf6\u3002\n\u7372\u5f97\uff1a\u9762\u677f\u80fd\u529b\u518d +50\u3001\u7b49\u7d1a\u4e0a\u9650 200\u3002\n\u78ba\u5b9a\u8981\u9032\u5165\u55ce\uff1f';
+    if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '\u26b0\ufe0f \u7b2c\u4e8c\u6b21\u8f49\u751f', message: msg, okText: '\u9032\u5165\u51a5\u738b\u57df', cancelText: '\u53d6\u6d88', danger: true, onOk: go });
     else if (confirm(msg)) go();
   };
   window.unlockHades = window.enterHades;
@@ -2871,7 +2871,7 @@
   }
   var doRebirth2 = function () {
     var p = P(), why = rebirthReason(p);
-    if (!why && !collectWarehouseFates(p)) why = '從倉庫取出不屈的命運失敗，請稍後再試。';
+    if (!why && !collectWarehouseFates(p)) why = '\u5f9e\u5009\u5eab\u53d6\u51fa\u4e0d\u5c48\u7684\u547d\u904b\u5931\u6557\uff0c\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002';
     if (why) { sys('<span class="text-red-400">' + why + '</span>'); return { ok: false, reason: why }; }
     var ids = DS.FATE_IDS;
     var consumed = new Set();
@@ -2884,7 +2884,7 @@
     p.rebirth = 2; p.lv = 1; p.exp = 0;
     try { calcStats(); } catch (e) {}
     p.hp = p.mhp; p.mp = p.mmp;
-    sys('<span class="c-sherine font-bold">第二次輪迴已畢。</span><span class="text-fuchsia-200">八顆不屈的命運化成光，嵌進你的靈魂——回到 Lv1（保留 Lv' + lvNow + ' 的等級 HP／MP），面板能力再 +50、等級上限 200。</span>');
+    sys('<span class="c-sherine font-bold">\u7b2c\u4e8c\u6b21\u8f2a\u8ff4\u5df2\u7562\u3002</span><span class="text-fuchsia-200">\u516b\u9846\u4e0d\u5c48\u7684\u547d\u904b\u5316\u6210\u5149\uff0c\u5d4c\u9032\u4f60\u7684\u9748\u9b42\u2014\u2014\u56de\u5230 Lv1\uff08\u4fdd\u7559 Lv' + lvNow + ' \u7684\u7b49\u7d1a HP\uff0fMP\uff09\uff0c\u9762\u677f\u80fd\u529b\u518d +50\u3001\u7b49\u7d1a\u4e0a\u9650 200\u3002</span>');
     try { setMapSelectors('town_talking'); changeMap(true); } catch (e) {}
     try { updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     return { ok: true };
@@ -2898,8 +2898,8 @@
         var b = container && container.querySelector('#afk-hades-btn'), p = P();
         if (b && p && p.rebirth >= 1) {
           var r2 = rec2(p);
-          b.textContent = p.rebirth >= 2 ? '⚰️ 時空裂痕-冥王域（已完成第二次轉生）'
-            : '⚰️ 時空裂痕-冥王域・第二次轉生（不屈的命運 ' + fates() + '／8、二轉決戰' + (breaker(p) ? '勝利' : sealedR(p) ? '失敗，無法二轉' : '未完成') + '、需 Lv150）';
+          b.textContent = p.rebirth >= 2 ? '\u26b0\ufe0f \u6642\u7a7a\u88c2\u75d5-\u51a5\u738b\u57df\uff08\u5df2\u5b8c\u6210\u7b2c\u4e8c\u6b21\u8f49\u751f\uff09'
+            : '\u26b0\ufe0f \u6642\u7a7a\u88c2\u75d5-\u51a5\u738b\u57df\u30fb\u7b2c\u4e8c\u6b21\u8f49\u751f\uff08\u4e0d\u5c48\u7684\u547d\u904b ' + fates() + '\uff0f8\u3001\u4e8c\u8f49\u6c7a\u6230' + (breaker(p) ? '\u52dd\u5229' : sealedR(p) ? '\u5931\u6557\uff0c\u7121\u6cd5\u4e8c\u8f49' : '\u672a\u5b8c\u6210') + '\u3001\u9700 Lv150\uff09';
         }
       } catch (e) {}
       return r;
@@ -2947,8 +2947,8 @@
       var p = P();
       var active = p && (p.allies || []).some(function (a) { return a && String(a._slot) === String(slotN); });
       if (p && !active) {
-        if (noHire(p)) { sys('<span class="text-red-400">次元突破者只能靠自己——單人試煉之前不能招募傭兵。</span>'); return; }
-        if (slotLocked(slotN)) { sys('<span class="text-red-400">存檔 ' + slotN + ' 的角色是次元突破者，不能當別人的傭兵（單人試煉打贏才行）。</span>'); return; }
+        if (noHire(p)) { sys('<span class="text-red-400">\u6b21\u5143\u7a81\u7834\u8005\u53ea\u80fd\u9760\u81ea\u5df1\u2014\u2014\u55ae\u4eba\u8a66\u7149\u4e4b\u524d\u4e0d\u80fd\u62db\u52df\u50ad\u5175\u3002</span>'); return; }
+        if (slotLocked(slotN)) { sys('<span class="text-red-400">\u5b58\u6a94 ' + slotN + ' \u7684\u89d2\u8272\u662f\u6b21\u5143\u7a81\u7834\u8005\uff0c\u4e0d\u80fd\u7576\u5225\u4eba\u7684\u50ad\u5175\uff08\u55ae\u4eba\u8a66\u7149\u6253\u8d0f\u624d\u884c\uff09\u3002</span>'); return; }
       }
       return oToggle.apply(this, arguments);
     };
@@ -2966,7 +2966,7 @@
     var oDream = window.toggleSherineDream;
     window.toggleSherineDream = function () {
       var p = P();
-      if (p && sealedR(p) && !p.sherineDream) { sys('<span class="text-slate-300">封印輪迴的光環鎖住了夢的入口——你再也進不了席琳夢域鏡。</span>'); return; }
+      if (p && sealedR(p) && !p.sherineDream) { sys('<span class="text-slate-300">\u5c01\u5370\u8f2a\u8ff4\u7684\u5149\u74b0\u9396\u4f4f\u4e86\u5922\u7684\u5165\u53e3\u2014\u2014\u4f60\u518d\u4e5f\u9032\u4e0d\u4e86\u5e2d\u7433\u5922\u57df\u93e1\u3002</span>'); return; }
       return oDream.apply(this, arguments);
     };
   }
@@ -2974,8 +2974,8 @@
     try {
       var p = P(); if (!p) return;
       if (sealedR(p) && p.sherineDream) { p.sherineDream = false; try { applySherineTheme(); } catch (e) {} }
-      if (noHire(p) && (p.allies || []).length) { p.allies = []; sys('<span class="text-fuchsia-200">次元突破者只能靠自己——傭兵已全部解散。</span>'); try { calcStats(); updateUI(); } catch (e) {} }
-      var r2 = rec2(p); if (r2 && r2.solo && r2.solo.pending && !(typeof state !== 'undefined' && state._afkFinal)) finish('solo', 'lose', '中途離開');
+      if (noHire(p) && (p.allies || []).length) { p.allies = []; sys('<span class="text-fuchsia-200">\u6b21\u5143\u7a81\u7834\u8005\u53ea\u80fd\u9760\u81ea\u5df1\u2014\u2014\u50ad\u5175\u5df2\u5168\u90e8\u89e3\u6563\u3002</span>'); try { calcStats(); updateUI(); } catch (e) {} }
+      var r2 = rec2(p); if (r2 && r2.solo && r2.solo.pending && !(typeof state !== 'undefined' && state._afkFinal)) finish('solo', 'lose', '\u4e2d\u9014\u96e2\u958b');
     } catch (e) {}
   }, 1000);
 
@@ -3003,7 +3003,7 @@
       var held = ['str', 'dex', 'con', 'int', 'wis', 'cha'].reduce(function (t, k) { return t + (Number(p.alloc && p.alloc[k]) || 0); }, 0) + Math.max(0, Math.floor(Number(p.bonus) || 0));
       if (held < want) {
         var add = want - held; p.bonus = Math.max(0, Math.floor(Number(p.bonus) || 0)) + add;
-        sys('<span class="text-amber-300 font-bold">點數校正：二轉角色用回憶蠟燭重新配點時，少算了第二輪 Lv50～150 的升級點數。已補回 ' + add + ' 點未分配點數，請到能力分頁分配。</span>');
+        sys('<span class="text-amber-300 font-bold">\u9ede\u6578\u6821\u6b63\uff1a\u4e8c\u8f49\u89d2\u8272\u7528\u56de\u61b6\u881f\u71ed\u91cd\u65b0\u914d\u9ede\u6642\uff0c\u5c11\u7b97\u4e86\u7b2c\u4e8c\u8f2a Lv50\uff5e150 \u7684\u5347\u7d1a\u9ede\u6578\u3002\u5df2\u88dc\u56de ' + add + ' \u9ede\u672a\u5206\u914d\u9ede\u6578\uff0c\u8acb\u5230\u80fd\u529b\u5206\u9801\u5206\u914d\u3002</span>');
         try { calcStats(); updateUI(); saveGame(); } catch (e) {}
       }
     } catch (e) {}
@@ -3017,7 +3017,7 @@
   try { if (typeof window.addEventListener === 'function') window.addEventListener('load', function () { setTimeout(fixPts, 5000); }); } catch (e) {}
 
   window.__afkRebirth2 = { soloDone: soloDone, noHire: noHire, finish: finish, card: card, rec2: rec2, breaker: breaker, locked: locked, sealed: sealedR, canSecond: canSecond, doRebirth2: doRebirth2 };
-  console.log('[AFK-rebirth2] 已啟用：二轉決戰、次元突破者／封印輪迴、第二次轉生');
+  console.log('[AFK-rebirth2] \u5df2\u555f\u7528\uff1a\u4e8c\u8f49\u6c7a\u6230\u3001\u6b21\u5143\u7a81\u7834\u8005\uff0f\u5c01\u5370\u8f2a\u8ff4\u3001\u7b2c\u4e8c\u6b21\u8f49\u751f');
 })();
 
 }catch(e){try{console.error("[pack] afk-rebirth2.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

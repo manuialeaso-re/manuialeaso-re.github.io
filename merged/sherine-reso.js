@@ -12,35 +12,35 @@
 
   
   var HALF = {
-    '紅獅': { t: '額外傷害 +25、額外魔法點數 +15、傷害減免 +25、最終傷害 +15%', s: { extraDmg: 25, extraMp: 15, dr: 25 }, out: { all: 1.15 } },
-    '白鳥': { t: '額外命中 +25、魅力 +15、造成的傷害 +9%', s: { extraHit: 25, cha: 15 }, out: { all: 1.09 } },
-    '鐵衛': { t: 'AC −15、傷害減免 +15、受到的傷害 −22%', s: { ac: -15, dr: 15 }, taken: 0.78 },
-    '麗人': { t: '近距離傷害 +15、近距離命中 +15、近距離爆擊率 +7%、近距離爆擊傷害 +15%、近距離傷害 ×1.125', s: { meleeDmg: 15, meleeHit: 15, meleeCrit: 7, meleeCritDmg: 15 }, out: { melee: 1.125 } },
-    '疾風': { t: '遠距離傷害 +15、遠距離命中 +15、遠距離爆擊率 +7%、遠距離爆擊傷害 +15%、遠距離傷害 ×1.15', s: { rangedDmg: 15, rangedHit: 15, rangedCrit: 7, rangedCritDmg: 15 }, out: { ranged: 1.15 } },
-    '月光': { t: '額外傷害 +10、額外命中 +15、迴避 +10、魔防 +50、造成的傷害 +7.5%', s: { extraDmg: 10, extraHit: 15, er: 10, mr: 50 }, out: { all: 1.075 } },
-    '學徒': { t: 'MP 自然恢復 +25、額外魔法點數 +30、魔法爆擊率 +7%、魔法傷害 ×1.1', s: { mpR: 25, extraMp: 30, magicCrit: 7 }, out: { magic: 1.1 } },
-    '魔女': { t: '魔法傷害 +15、四屬性抗性 +50、額外魔法點數 +25、魔法傷害 ×1.15', s: { magicDmg: 15, resFire: 50, resWater: 50, resWind: 50, resEarth: 50, extraMp: 25 }, out: { magic: 1.15 } },
-    '暗影': { t: '額外傷害 +35、近距離爆擊率 +5%、近距離傷害 ×1.15', s: { extraDmg: 35, meleeCrit: 5 }, out: { melee: 1.15 } },
-    '幻覺': { t: '魔法傷害 +10、額外魔法點數 +25、魔法傷害 ×1.15', s: { magicDmg: 10, extraMp: 25 }, out: { magic: 1.15 } },
-    '龍血': { t: '物理傷害的 2.5% 轉成 HP、受到的傷害 −10%、造成的傷害 +12.5%', leech: 0.025, taken: 0.9, out: { all: 1.125 } },
-    '狂怒': { t: '最大 HP +2500 再 +25%、造成的傷害 +7.5%、受到的傷害 −6%', hp: 2500, hpPct: 1.25, out: { all: 1.075 }, taken: 0.94 }
+    '\u7d05\u7345': { t: '\u984d\u5916\u50b7\u5bb3 +25\u3001\u984d\u5916\u9b54\u6cd5\u9ede\u6578 +15\u3001\u50b7\u5bb3\u6e1b\u514d +25\u3001\u6700\u7d42\u50b7\u5bb3 +15%', s: { extraDmg: 25, extraMp: 15, dr: 25 }, out: { all: 1.15 } },
+    '\u767d\u9ce5': { t: '\u984d\u5916\u547d\u4e2d +25\u3001\u9b45\u529b +15\u3001\u9020\u6210\u7684\u50b7\u5bb3 +9%', s: { extraHit: 25, cha: 15 }, out: { all: 1.09 } },
+    '\u9435\u885b': { t: 'AC \u221215\u3001\u50b7\u5bb3\u6e1b\u514d +15\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u221222%', s: { ac: -15, dr: 15 }, taken: 0.78 },
+    '\u9e97\u4eba': { t: '\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +15\u3001\u8fd1\u8ddd\u96e2\u547d\u4e2d +15\u3001\u8fd1\u8ddd\u96e2\u7206\u64ca\u7387 +7%\u3001\u8fd1\u8ddd\u96e2\u7206\u64ca\u50b7\u5bb3 +15%\u3001\u8fd1\u8ddd\u96e2\u50b7\u5bb3 ×1.125', s: { meleeDmg: 15, meleeHit: 15, meleeCrit: 7, meleeCritDmg: 15 }, out: { melee: 1.125 } },
+    '\u75be\u98a8': { t: '\u9060\u8ddd\u96e2\u50b7\u5bb3 +15\u3001\u9060\u8ddd\u96e2\u547d\u4e2d +15\u3001\u9060\u8ddd\u96e2\u7206\u64ca\u7387 +7%\u3001\u9060\u8ddd\u96e2\u7206\u64ca\u50b7\u5bb3 +15%\u3001\u9060\u8ddd\u96e2\u50b7\u5bb3 ×1.15', s: { rangedDmg: 15, rangedHit: 15, rangedCrit: 7, rangedCritDmg: 15 }, out: { ranged: 1.15 } },
+    '\u6708\u5149': { t: '\u984d\u5916\u50b7\u5bb3 +10\u3001\u984d\u5916\u547d\u4e2d +15\u3001\u8ff4\u907f +10\u3001\u9b54\u9632 +50\u3001\u9020\u6210\u7684\u50b7\u5bb3 +7.5%', s: { extraDmg: 10, extraHit: 15, er: 10, mr: 50 }, out: { all: 1.075 } },
+    '\u5b78\u5f92': { t: 'MP \u81ea\u7136\u6062\u5fa9 +25\u3001\u984d\u5916\u9b54\u6cd5\u9ede\u6578 +30\u3001\u9b54\u6cd5\u7206\u64ca\u7387 +7%\u3001\u9b54\u6cd5\u50b7\u5bb3 ×1.1', s: { mpR: 25, extraMp: 30, magicCrit: 7 }, out: { magic: 1.1 } },
+    '\u9b54\u5973': { t: '\u9b54\u6cd5\u50b7\u5bb3 +15\u3001\u56db\u5c6c\u6027\u6297\u6027 +50\u3001\u984d\u5916\u9b54\u6cd5\u9ede\u6578 +25\u3001\u9b54\u6cd5\u50b7\u5bb3 ×1.15', s: { magicDmg: 15, resFire: 50, resWater: 50, resWind: 50, resEarth: 50, extraMp: 25 }, out: { magic: 1.15 } },
+    '\u6697\u5f71': { t: '\u984d\u5916\u50b7\u5bb3 +35\u3001\u8fd1\u8ddd\u96e2\u7206\u64ca\u7387 +5%\u3001\u8fd1\u8ddd\u96e2\u50b7\u5bb3 ×1.15', s: { extraDmg: 35, meleeCrit: 5 }, out: { melee: 1.15 } },
+    '\u5e7b\u89ba': { t: '\u9b54\u6cd5\u50b7\u5bb3 +10\u3001\u984d\u5916\u9b54\u6cd5\u9ede\u6578 +25\u3001\u9b54\u6cd5\u50b7\u5bb3 ×1.15', s: { magicDmg: 10, extraMp: 25 }, out: { magic: 1.15 } },
+    '\u9f8d\u8840': { t: '\u7269\u7406\u50b7\u5bb3\u7684 2.5% \u8f49\u6210 HP\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u221210%\u3001\u9020\u6210\u7684\u50b7\u5bb3 +12.5%', leech: 0.025, taken: 0.9, out: { all: 1.125 } },
+    '\u72c2\u6012': { t: '\u6700\u5927 HP +2500 \u518d +25%\u3001\u9020\u6210\u7684\u50b7\u5bb3 +7.5%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u22126%', hp: 2500, hpPct: 1.25, out: { all: 1.075 }, taken: 0.94 }
   };
-  var fullText = function (g) { var D = SD.DREAM && SD.DREAM[g]; return D ? [2, 3, 5].map(function (n) { return n + ' 件：' + D[n].t; }).join('；') : ''; };
+  var fullText = function (g) { var D = SD.DREAM && SD.DREAM[g]; return D ? [2, 3, 5].map(function (n) { return n + ' \u4ef6\uff1a' + D[n].t; }).join('\uff1b') : ''; };
 
   
   var tree = function (p) { try { return W.LineageClassCore && W.LineageClassCore.tree(p); } catch (e) { return null; } };
   var isAw = function (p) { try { return !!(W.__afkAwaken && W.__afkAwaken.isAw(p)); } catch (e) { return false; } };
   var KIND = {
-    half: { n: '舊系半套', need: '所有角色' },
-    full: { n: '舊系全套', need: '所有角色' },
-    school: { n: '流派加強', need: '走「職業進化」的本職角色', fit: function (p) { var t = tree(p); return !isAw(p) && !!t && !t.requiresFusionTransfer; } },
-    transfer: { n: '轉職系加強', need: '走「職業轉職」（融合）的角色', fit: function (p) { var t = tree(p); return !isAw(p) && !!(t && t.requiresFusionTransfer); } },
-    awaken: { n: '覺醒職業加強', need: '覺醒職業', fit: function (p) { return isAw(p); } }
+    half: { n: '\u820a\u7cfb\u534a\u5957', need: '\u6240\u6709\u89d2\u8272' },
+    full: { n: '\u820a\u7cfb\u5168\u5957', need: '\u6240\u6709\u89d2\u8272' },
+    school: { n: '\u6d41\u6d3e\u52a0\u5f37', need: '\u8d70\u300c\u8077\u696d\u9032\u5316\u300d\u7684\u672c\u8077\u89d2\u8272', fit: function (p) { var t = tree(p); return !isAw(p) && !!t && !t.requiresFusionTransfer; } },
+    transfer: { n: '\u8f49\u8077\u7cfb\u52a0\u5f37', need: '\u8d70\u300c\u8077\u696d\u8f49\u8077\u300d\uff08\u878d\u5408\uff09\u7684\u89d2\u8272', fit: function (p) { var t = tree(p); return !isAw(p) && !!(t && t.requiresFusionTransfer); } },
+    awaken: { n: '\u89ba\u9192\u8077\u696d\u52a0\u5f37', need: '\u89ba\u9192\u8077\u696d', fit: function (p) { return isAw(p); } }
   };
   var EFFECT = {
-    school: '流派的兩個光環數字 ×1.25；大絕冷卻 −15%',
-    transfer: '職業底加強（騎士劍誓上限 4、誓約斬 +80%；王族王旗每 12 秒、持續 8 秒；妖精每 7 箭一發精靈箭；法師元素爆發 325%；黑暗妖精背刺 +55%、影步每 6 秒；戰士狂怒 10 秒、連打 40%；龍騎士收割 +80%；幻術士分身最多 3 個、各多擋 1 下）；借來的外職強項 ×1.2；雙核共振冷卻 −4 秒；龍魔法冷卻 −15%',
-    awaken: '覺醒進化、覺醒轉職的被動增傷 ×1.3；大絕冷卻 60 秒 → 45 秒；技藝倍率 +0.5'
+    school: '\u6d41\u6d3e\u7684\u5169\u500b\u5149\u74b0\u6578\u5b57 ×1.25\uff1b\u5927\u7d55\u51b7\u537b \u221215%',
+    transfer: '\u8077\u696d\u5e95\u52a0\u5f37\uff08\u9a0e\u58eb\u528d\u8a93\u4e0a\u9650 4\u3001\u8a93\u7d04\u65ac +80%\uff1b\u738b\u65cf\u738b\u65d7\u6bcf 12 \u79d2\u3001\u6301\u7e8c 8 \u79d2\uff1b\u5996\u7cbe\u6bcf 7 \u7bad\u4e00\u767c\u7cbe\u9748\u7bad\uff1b\u6cd5\u5e2b\u5143\u7d20\u7206\u767c 325%\uff1b\u9ed1\u6697\u5996\u7cbe\u80cc\u523a +55%\u3001\u5f71\u6b65\u6bcf 6 \u79d2\uff1b\u6230\u58eb\u72c2\u6012 10 \u79d2\u3001\u9023\u6253 40%\uff1b\u9f8d\u9a0e\u58eb\u6536\u5272 +80%\uff1b\u5e7b\u8853\u58eb\u5206\u8eab\u6700\u591a 3 \u500b\u3001\u5404\u591a\u64cb 1 \u4e0b\uff09\uff1b\u501f\u4f86\u7684\u5916\u8077\u5f37\u9805 ×1.2\uff1b\u96d9\u6838\u5171\u632f\u51b7\u537b \u22124 \u79d2\uff1b\u9f8d\u9b54\u6cd5\u51b7\u537b \u221215%',
+    awaken: '\u89ba\u9192\u9032\u5316\u3001\u89ba\u9192\u8f49\u8077\u7684\u88ab\u52d5\u589e\u50b7 ×1.3\uff1b\u5927\u7d55\u51b7\u537b 60 \u79d2 \u2192 45 \u79d2\uff1b\u6280\u85dd\u500d\u7387 +0.5'
   };
 
   var rng = function () { try { if (typeof lootRng === 'function') return lootRng('shrDraw'); } catch (e) {} return Math.random(); };
@@ -126,7 +126,7 @@
   
   var wrapCdr = function () {
     var cdr = W.__afkCdrMult; if (cdr && cdr.__shr) return;
-    var f = function (p, s) { var m = typeof cdr === 'function' ? cdr.apply(this, arguments) : 1; try { if (s && s.type === '龍魔法' && on('transfer', p)) m *= 0.85; } catch (e) {} return m; };
+    var f = function (p, s) { var m = typeof cdr === 'function' ? cdr.apply(this, arguments) : 1; try { if (s && s.type === '\u9f8d\u9b54\u6cd5' && on('transfer', p)) m *= 0.85; } catch (e) {} return m; };
     f.__shr = 1; W.__afkCdrMult = f;
   };
   var coreCls = function () { try { return W.LineageClassCombat.__cores.cls(); } catch (e) { return ''; } };
@@ -174,7 +174,7 @@
     var s = p.sherineMixed, n = s && s.unlocked ? Object.keys(s.unlocked).filter(function (k) { return s.unlocked[k] === true; }).length : 0;
     if (n > 0 && typeof gainItem === 'function') {
       gainItem(CRYSTAL, 200 * n, true);
-      try { if (typeof addLog === 'function') addLog('<span style="color:#f0abfc">新舊界約改成席琳共鳴，退還次元結晶 ' + (200 * n) + ' 個。</span>'); } catch (e) {}
+      try { if (typeof addLog === 'function') addLog('<span style="color:#f0abfc">\u65b0\u820a\u754c\u7d04\u6539\u6210\u5e2d\u7433\u5171\u9cf4\uff0c\u9000\u9084\u6b21\u5143\u7d50\u6676 ' + (200 * n) + ' \u500b\u3002</span>'); } catch (e) {}
     }
     p.sherineMixed = { schema: 1, unlocked: {}, active: '' };
     p.shrMixRefunded = n;
@@ -184,14 +184,14 @@
   var cnt = function (id) { var p = P(); return p ? (p.inv || []).filter(function (e) { return e.id === id && !e.lock; }).reduce(function (s, e) { return s + (e.cnt == null ? 1 : N(e.cnt)); }, 0) : 0; };
   var take = function (id, n) { var p = P(); for (var i = 0; i < p.inv.length && n > 0; i++) { var e = p.inv[i]; if (e.id !== id || e.lock) continue; var have = e.cnt == null ? 1 : N(e.cnt), x = Math.min(n, have); e.cnt = have - x; n -= x; } p.inv = p.inv.filter(function (e) { return e.id !== id || e.cnt !== 0; }); };
   function reroll() {
-    var p = P(); if (!p || p.dead || p.classicMode) throw Error('請在非經典模式操作');
-    if (!/^town_/.test(String(mapState.current))) throw Error('請在村莊操作');
+    var p = P(); if (!p || p.dead || p.classicMode) throw Error('\u8acb\u5728\u975e\u7d93\u5178\u6a21\u5f0f\u64cd\u4f5c');
+    if (!/^town_/.test(String(mapState.current))) throw Error('\u8acb\u5728\u6751\u838a\u64cd\u4f5c');
     if (W.__afkCraftLock && W.__afkCraftLock.on && W.__afkCraftLock.on()) throw Error(W.__afkCraftLock.MSG);
-    var r = p._shrReso; if (!r || !(r.kind === 'half' || r.kind === 'full') || !r.draw) throw Error('身上要先穿 2 套以上的舊系套裝（5 件效果）');
-    if (cnt(MIRROR) < 1) throw Error('倒影之鏡不夠');
+    var r = p._shrReso; if (!r || !(r.kind === 'half' || r.kind === 'full') || !r.draw) throw Error('\u8eab\u4e0a\u8981\u5148\u7a7f 2 \u5957\u4ee5\u4e0a\u7684\u820a\u7cfb\u5957\u88dd\uff085 \u4ef6\u6548\u679c\uff09');
+    if (cnt(MIRROR) < 1) throw Error('\u5012\u5f71\u4e4b\u93e1\u4e0d\u5920');
     var worn = Object.keys(p._sherineSetCnt || {}).filter(function (g) { return g !== r.draw; });
     var pool = OLD.filter(function (g) { return g !== r.draw && worn.indexOf(g) < 0; });
-    if (!pool.length) throw Error('沒有其他舊系套裝可以抽');
+    if (!pool.length) throw Error('\u6c92\u6709\u5176\u4ed6\u820a\u7cfb\u5957\u88dd\u53ef\u4ee5\u62bd');
     take(MIRROR, 1);
     var g = pool[Math.floor(rng() * pool.length) % pool.length];
     remainsOf(p, r.olds).forEach(function (e) { e.shrDraw = g; });
@@ -202,34 +202,34 @@
   W.__afkShrReso.reroll = reroll;
 
   function describe() {
-    return '<p>同時穿兩套以上席琳套裝（每一套都開到 5 件效果，件數減免算進去），會依新系、舊系的套數結成「席琳共鳴」：</p>' +
+    return '<p>\u540c\u6642\u7a7f\u5169\u5957\u4ee5\u4e0a\u5e2d\u7433\u5957\u88dd\uff08\u6bcf\u4e00\u5957\u90fd\u958b\u5230 5 \u4ef6\u6548\u679c\uff0c\u4ef6\u6578\u6e1b\u514d\u7b97\u9032\u53bb\uff09\uff0c\u6703\u4f9d\u65b0\u7cfb\u3001\u820a\u7cfb\u7684\u5957\u6578\u7d50\u6210\u300c\u5e2d\u7433\u5171\u9cf4\u300d\uff1a</p>' +
       '<ul style="margin:4px 0 4px 18px;padding:0">' +
-      '<li><b>2 套舊系</b>：從沒穿的舊系套裝裡隨機抽一套，得到它<b>一半</b>的能力。</li>' +
-      '<li><b>4 套舊系</b>：抽到的那套得到<b>完整</b>的能力（2、3、5 件效果全部，夢域版的數字）。</li>' +
-      '<li><b>2 套新系</b>：' + KIND.school.n + '（限' + KIND.school.need + '）——' + EFFECT.school + '。</li>' +
-      '<li><b>2 套新系＋2 套舊系</b>：' + KIND.transfer.n + '（限' + KIND.transfer.need + '）——' + EFFECT.transfer + '。這個組合不抽舊系套裝。</li>' +
-      '<li><b>4 套新系</b>：' + KIND.awaken.n + '（限' + KIND.awaken.need + '）——' + EFFECT.awaken + '。</li></ul>' +
-      '<p>3 套算 2 套。穿法跟角色對不上就沒有效果。抽到的套裝記在那幾件舊系遺骸上，穿上就鎖定；想換只能用倒影之鏡 1 個重抽（不會抽到原本那套和身上穿的），或把遺骸賣掉重新弄。</p>';
+      '<li><b>2 \u5957\u820a\u7cfb</b>\uff1a\u5f9e\u6c92\u7a7f\u7684\u820a\u7cfb\u5957\u88dd\u88e1\u96a8\u6a5f\u62bd\u4e00\u5957\uff0c\u5f97\u5230\u5b83<b>\u4e00\u534a</b>\u7684\u80fd\u529b\u3002</li>' +
+      '<li><b>4 \u5957\u820a\u7cfb</b>\uff1a\u62bd\u5230\u7684\u90a3\u5957\u5f97\u5230<b>\u5b8c\u6574</b>\u7684\u80fd\u529b\uff082\u30013\u30015 \u4ef6\u6548\u679c\u5168\u90e8\uff0c\u5922\u57df\u7248\u7684\u6578\u5b57\uff09\u3002</li>' +
+      '<li><b>2 \u5957\u65b0\u7cfb</b>\uff1a' + KIND.school.n + '\uff08\u9650' + KIND.school.need + '\uff09\u2014\u2014' + EFFECT.school + '\u3002</li>' +
+      '<li><b>2 \u5957\u65b0\u7cfb\uff0b2 \u5957\u820a\u7cfb</b>\uff1a' + KIND.transfer.n + '\uff08\u9650' + KIND.transfer.need + '\uff09\u2014\u2014' + EFFECT.transfer + '\u3002\u9019\u500b\u7d44\u5408\u4e0d\u62bd\u820a\u7cfb\u5957\u88dd\u3002</li>' +
+      '<li><b>4 \u5957\u65b0\u7cfb</b>\uff1a' + KIND.awaken.n + '\uff08\u9650' + KIND.awaken.need + '\uff09\u2014\u2014' + EFFECT.awaken + '\u3002</li></ul>' +
+      '<p>3 \u5957\u7b97 2 \u5957\u3002\u7a7f\u6cd5\u8ddf\u89d2\u8272\u5c0d\u4e0d\u4e0a\u5c31\u6c92\u6709\u6548\u679c\u3002\u62bd\u5230\u7684\u5957\u88dd\u8a18\u5728\u90a3\u5e7e\u4ef6\u820a\u7cfb\u907a\u9ab8\u4e0a\uff0c\u7a7f\u4e0a\u5c31\u9396\u5b9a\uff1b\u60f3\u63db\u53ea\u80fd\u7528\u5012\u5f71\u4e4b\u93e1 1 \u500b\u91cd\u62bd\uff08\u4e0d\u6703\u62bd\u5230\u539f\u672c\u90a3\u5957\u548c\u8eab\u4e0a\u7a7f\u7684\uff09\uff0c\u6216\u628a\u907a\u9ab8\u8ce3\u6389\u91cd\u65b0\u5f04\u3002</p>';
   }
   W.__afkShrReso.describe = describe;
   function halfRows() { return OLD.map(function (g) { return [esc(g), esc(HALF[g].t), esc(fullText(g))]; }); }
   W.__afkShrReso.halfRows = halfRows;
 
   function panel() {
-    var p = P(), r = p && p._shrReso, h = '<div class="ax-h" style="margin-top:0">席琳共鳴</div>';
-    if (!r) return h + '<div class="ax-note">穿上席琳套裝後這裡會顯示共鳴。</div>';
-    h += '<div class="ax-note">新系 5 件效果：' + (r.news.length ? r.news.map(esc).join('、') : '無') + '　舊系 5 件效果：' + (r.olds.length ? r.olds.map(esc).join('、') : '無') + '</div>';
-    if (!r.kind) h += '<div class="ax-note">目前沒有共鳴（要兩套以上都開到 5 件效果）。</div>';
+    var p = P(), r = p && p._shrReso, h = '<div class="ax-h" style="margin-top:0">\u5e2d\u7433\u5171\u9cf4</div>';
+    if (!r) return h + '<div class="ax-note">\u7a7f\u4e0a\u5e2d\u7433\u5957\u88dd\u5f8c\u9019\u88e1\u6703\u986f\u793a\u5171\u9cf4\u3002</div>';
+    h += '<div class="ax-note">\u65b0\u7cfb 5 \u4ef6\u6548\u679c\uff1a' + (r.news.length ? r.news.map(esc).join('\u3001') : '\u7121') + '\u3000\u820a\u7cfb 5 \u4ef6\u6548\u679c\uff1a' + (r.olds.length ? r.olds.map(esc).join('\u3001') : '\u7121') + '</div>';
+    if (!r.kind) h += '<div class="ax-note">\u76ee\u524d\u6c92\u6709\u5171\u9cf4\uff08\u8981\u5169\u5957\u4ee5\u4e0a\u90fd\u958b\u5230 5 \u4ef6\u6548\u679c\uff09\u3002</div>';
     else {
       var k = KIND[r.kind];
-      h += '<div class="ax-desc" style="margin:6px 0"><b style="color:#fde68a">' + esc(k.n) + '</b>' + (r.ok ? '　<span style="color:#86efac">生效中</span>' : '　<span style="color:#fca5a5">沒有效果（限' + esc(k.need) + '）</span>') + '</div>';
+      h += '<div class="ax-desc" style="margin:6px 0"><b style="color:#fde68a">' + esc(k.n) + '</b>' + (r.ok ? '\u3000<span style="color:#86efac">\u751f\u6548\u4e2d</span>' : '\u3000<span style="color:#fca5a5">\u6c92\u6709\u6548\u679c\uff08\u9650' + esc(k.need) + '\uff09</span>') + '</div>';
       if (EFFECT[r.kind]) h += '<div class="ax-note">' + esc(EFFECT[r.kind]) + '</div>';
       if (r.draw) {
-        h += '<div class="ax-note">抽到：<b style="color:#f0abfc">' + esc(r.draw) + '</b>（' + (r.kind === 'full' ? '完整' : '一半') + '）——' + esc(r.kind === 'full' ? fullText(r.draw) : HALF[r.draw].t) + '</div>';
-        h += '<div style="margin-top:6px"><button type="button" class="btn py-1 px-3" data-shr-reroll="1"' + (cnt(MIRROR) < 1 ? ' disabled' : '') + '>重抽（倒影之鏡 1，你有 ' + cnt(MIRROR) + '）</button></div>';
+        h += '<div class="ax-note">\u62bd\u5230\uff1a<b style="color:#f0abfc">' + esc(r.draw) + '</b>\uff08' + (r.kind === 'full' ? '\u5b8c\u6574' : '\u4e00\u534a') + '\uff09\u2014\u2014' + esc(r.kind === 'full' ? fullText(r.draw) : HALF[r.draw].t) + '</div>';
+        h += '<div style="margin-top:6px"><button type="button" class="btn py-1 px-3" data-shr-reroll="1"' + (cnt(MIRROR) < 1 ? ' disabled' : '') + '>\u91cd\u62bd\uff08\u5012\u5f71\u4e4b\u93e1 1\uff0c\u4f60\u6709 ' + cnt(MIRROR) + '\uff09</button></div>';
       }
     }
-    h += '<details class="sf-rule"><summary>共鳴規則</summary><div class="ax-note">' + describe() + '</div></details>';
+    h += '<details class="sf-rule"><summary>\u5171\u9cf4\u898f\u5247</summary><div class="ax-note">' + describe() + '</div></details>';
     return h;
   }
   W.__afkShrReso.panel = panel;
@@ -252,14 +252,14 @@
           }
           if (box.querySelector('#shr-reso')) return;
           var hs = box.querySelectorAll('.ax-h'), cut = null;
-          for (var i = 0; i < hs.length; i++) if (/遺骸淬鍊/.test(hs[i].textContent)) { cut = hs[i]; break; }
+          for (var i = 0; i < hs.length; i++) if (/\u907a\u9ab8\u6dec\u934a/.test(hs[i].textContent)) { cut = hs[i]; break; }
           var keepSel = box.querySelector('select[name="sherineNew"]');
-          if (cut) cut.textContent = cut.textContent.replace(/^③\s*/, '');
+          if (cut) cut.textContent = cut.textContent.replace(/^\u2462\s*/, '');
           var sec = document.createElement('div'); sec.id = 'shr-reso'; sec.innerHTML = panel();
           while (box.firstChild && box.firstChild !== cut) box.removeChild(box.firstChild);
           box.insertBefore(sec, cut);
           if (keepSel) keepSel.remove();   
-          if (false && keepSel && cut) { var lab = document.createElement('div'); lab.className = 'ax-note'; lab.style.margin = '4px 0'; lab.appendChild(document.createTextNode('淬鍊成新系：')); lab.appendChild(keepSel); box.insertBefore(lab, cut.nextSibling); }
+          if (false && keepSel && cut) { var lab = document.createElement('div'); lab.className = 'ax-note'; lab.style.margin = '4px 0'; lab.appendChild(document.createTextNode('\u6dec\u934a\u6210\u65b0\u7cfb\uff1a')); lab.appendChild(keepSel); box.insertBefore(lab, cut.nextSibling); }
         };
         fix();
         if (!box.__shrObs) { box.__shrObs = new MutationObserver(function () { fix(); }); box.__shrObs.observe(box, { childList: true }); }
@@ -268,7 +268,7 @@
           box.addEventListener('click', async function (e) {
             var b = e.target.closest('[data-shr-reroll]'); if (!b || b.disabled) return;
             b.disabled = true;
-            try { if (!await W.confirm('用倒影之鏡 1 個重抽舊系套裝？')) return; var g = reroll(); await W.alert('抽到：' + g); } catch (err) { await W.alert(err.message); }
+            try { if (!await W.confirm('\u7528\u5012\u5f71\u4e4b\u93e1 1 \u500b\u91cd\u62bd\u820a\u7cfb\u5957\u88dd\uff1f')) return; var g = reroll(); await W.alert('\u62bd\u5230\uff1a' + g); } catch (err) { await W.alert(err.message); }
             finally { var s = box.querySelector('#shr-reso'); if (s) s.innerHTML = panel(); }
           });
         }
@@ -282,8 +282,8 @@
   if (typeof oDesc === 'function') W.buildItemDescHTML = function (e) {
     var h = oDesc.apply(this, arguments);
     try {
-      if (typeof h === 'string') h = h.replace('已裂縫淬鍊，可計入新舊界約。', '已裂縫淬鍊。');
-      if (typeof h === 'string' && e && e.shrDraw && DB.items[e.id] && DB.items[e.id].remains) h += '<br><span style="color:#f0abfc">席琳共鳴抽到：' + esc(e.shrDraw) + '</span>';
+      if (typeof h === 'string') h = h.replace('\u5df2\u88c2\u7e2b\u6dec\u934a\uff0c\u53ef\u8a08\u5165\u65b0\u820a\u754c\u7d04\u3002', '\u5df2\u88c2\u7e2b\u6dec\u934a\u3002');
+      if (typeof h === 'string' && e && e.shrDraw && DB.items[e.id] && DB.items[e.id].remains) h += '<br><span style="color:#f0abfc">\u5e2d\u7433\u5171\u9cf4\u62bd\u5230\uff1a' + esc(e.shrDraw) + '</span>';
     } catch (x) {}
     return h;
   };

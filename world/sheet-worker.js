@@ -3,7 +3,7 @@
 
 async function split({url,group}){
   const response=await fetch(url);
-  if(!response.ok)throw Error('讀取圖集失敗');
+  if(!response.ok)throw Error('\u8b80\u53d6\u5716\u96c6\u5931\u6557');
   const image=await createImageBitmap(await response.blob());
   const [, ,frames,cols,width,height,cells,sizes]=group;
   const count=cells?.length?Math.max(...cells)+1:frames;

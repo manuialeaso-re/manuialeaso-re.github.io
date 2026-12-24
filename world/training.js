@@ -1,6 +1,6 @@
 'use strict';
 window.GiranTraining=(()=>{
- const stats={str:'力量',dex:'敏捷',con:'體質',int:'智力',wis:'精神',cha:'魅力'};
+ const stats={str:'\u529b\u91cf',dex:'\u654f\u6377',con:'\u9ad4\u8cea',int:'\u667a\u529b',wis:'\u7cbe\u795e',cha:'\u9b45\u529b'};
  const escape=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function books(source,inventory){
   const available=new Map();
@@ -17,20 +17,20 @@ window.GiranTraining=(()=>{
   if(window.GiranGuestSlot?.(ctx.slotN))return '';
   const p=ctx.source,choices=books(p,player.inv),bonus=Number(p.bonus)||0;
   if(!choices.length&&!bonus)return '';
-  let html='<details class="g-training"><summary>隊員研習與配點</summary>';
-  if(choices.length)html+='<div><select aria-label="要教給隊員的技能書" data-team-book>'+choices.map(v=>'<option value="'+escape(v.skill)+'">'+escape(v.name)+'</option>').join('')+(choices.length>1?'<option value="*">全部可學的技能書（'+choices.length+'）</option>':'')+'</select><button type="button" class="btn ag-btn" data-team-learn>使用隊長的技能書</button></div>';
-  if(bonus)html+='<div><select aria-label="隊員能力配點" data-team-stat>'+Object.entries(stats).map(([k,n])=>'<option value="'+k+'">'+n+' '+((p.base?.[k]||0)+(p.alloc?.[k]||0)+(p.panacea?.[k]||0))+'</option>').join('')+'</select><button type="button" class="btn ag-btn" data-team-spend>投入 1 點（剩 '+bonus+'）</button></div>';
+  let html='<details class="g-training"><summary>\u968a\u54e1\u7814\u7fd2\u8207\u914d\u9ede</summary>';
+  if(choices.length)html+='<div><select aria-label="\u8981\u6559\u7d66\u968a\u54e1\u7684\u6280\u80fd\u66f8" data-team-book>'+choices.map(v=>'<option value="'+escape(v.skill)+'">'+escape(v.name)+'</option>').join('')+(choices.length>1?'<option value="*">\u5168\u90e8\u53ef\u5b78\u7684\u6280\u80fd\u66f8\uff08'+choices.length+'\uff09</option>':'')+'</select><button type="button" class="btn ag-btn" data-team-learn>\u4f7f\u7528\u968a\u9577\u7684\u6280\u80fd\u66f8</button></div>';
+  if(bonus)html+='<div><select aria-label="\u968a\u54e1\u80fd\u529b\u914d\u9ede" data-team-stat>'+Object.entries(stats).map(([k,n])=>'<option value="'+k+'">'+n+' '+((p.base?.[k]||0)+(p.alloc?.[k]||0)+(p.panacea?.[k]||0))+'</option>').join('')+'</select><button type="button" class="btn ag-btn" data-team-spend>\u6295\u5165 1 \u9ede\uff08\u5269 '+bonus+'\uff09</button></div>';
   return html+'</details>';
  }
  function apply(slot,request){
-  if(window.GiranGuestSlot?.(slot))throw Error('連線隊員的養成由本人管理');
-  const leader=player,ctx=_allyManagerSource(slot,true);if(!ctx)throw Error('這位隊員目前無法在安全區管理');
+  if(window.GiranGuestSlot?.(slot))throw Error('\u9023\u7dda\u968a\u54e1\u7684\u990a\u6210\u7531\u672c\u4eba\u7ba1\u7406');
+  const leader=player,ctx=_allyManagerSource(slot,true);if(!ctx)throw Error('\u9019\u4f4d\u968a\u54e1\u76ee\u524d\u7121\u6cd5\u5728\u5b89\u5168\u5340\u7ba1\u7406');
   const source=ctx.source,learned=[],assigned={};
   const action=()=>{
    if(request.skill){
     for(const row of books(source,leader.inv)){
      if(row.skill!==request.skill&&request.skill!=='*')continue;
-     if(!_allyConsumeLeaderItem(leader,row.item,1))throw Error('技能書數量已變更');
+     if(!_allyConsumeLeaderItem(leader,row.item,1))throw Error('\u6280\u80fd\u66f8\u6578\u91cf\u5df2\u8b8a\u66f4');
      source.skills.push(row.skill);learned.push(row.skill);
     }
    }
@@ -43,12 +43,12 @@ window.GiranTraining=(()=>{
      }
     }
    });
-   if(!learned.length&&!Object.keys(assigned).length)throw Error('目前沒有可用的技能書或能力點數');
-   if(!_lzSet('lineage_idle_save_'+ctx.slotN,_saveWrap(JSON.stringify(ctx.doc))))throw Error('隊員存檔寫入失敗');
+   if(!learned.length&&!Object.keys(assigned).length)throw Error('\u76ee\u524d\u6c92\u6709\u53ef\u7528\u7684\u6280\u80fd\u66f8\u6216\u80fd\u529b\u9ede\u6578');
+   if(!_lzSet('lineage_idle_save_'+ctx.slotN,_saveWrap(JSON.stringify(ctx.doc))))throw Error('\u968a\u54e1\u5b58\u6a94\u5beb\u5165\u5931\u6557');
    const updated=refreshAllyOnce(ctx.slotN);
-   if(updated?.kind!=='refresh')throw Error('隊員資料未能刷新');
+   if(updated?.kind!=='refresh')throw Error('\u968a\u54e1\u8cc7\u6599\u672a\u80fd\u5237\u65b0');
   };
-  LineageGrowth.transaction('隊員研習與配點',action,disk=>{
+  LineageGrowth.transaction('\u968a\u54e1\u7814\u7fd2\u8207\u914d\u9ede',action,disk=>{
    const role=_readAllySource(slot,false),companion=disk.p.allies.find(a=>String(a?._slot)===String(slot));
    return !!role&&!!companion&&learned.every(id=>role.source.skills.includes(id)&&companion.skills.includes(id))&&
     Object.keys(assigned).every(k=>role.source.alloc[k]===source.alloc[k])&&JSON.stringify(disk.p.inv)===JSON.stringify(leader.inv);
@@ -60,7 +60,7 @@ window.GiranTraining=(()=>{
   if(!learn&&!spend)return false;
   try{
    const request=learn?{skill:div.querySelector('[data-team-book]').value}:{points:{[div.querySelector('[data-team-stat]').value]:1}};
-   const result=apply(slot,request);logSys(learn?'隊員學會了'+result.learned.map(k=>DB.skills[k].n).join('、')+'。':'隊員已投入 1 點能力。');
+   const result=apply(slot,request);logSys(learn?'\u968a\u54e1\u5b78\u6703\u4e86'+result.learned.map(k=>DB.skills[k].n).join('\u3001')+'\u3002':'\u968a\u54e1\u5df2\u6295\u5165 1 \u9ede\u80fd\u529b\u3002');
    openAllyEquipmentManager(slot);const detail=div.querySelector('.g-training');if(detail)detail.open=true;
   }catch(e){logSys(escape(e.message));}
   return true;

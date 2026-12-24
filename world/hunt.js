@@ -20,7 +20,7 @@ window.GiranHunt=(()=>{
   }
   const empty=()=>({radius:0,home:0,idle:0,rest:0,resume:60,escape:false,bossFirst:false,population:1,lists:{}});
   const number=(value,cap)=>Math.min(cap,Math.max(0,Math.floor(Number(value)||0)));
-  const names=value=>[...new Set(String(value||'').split(/[,，、\n]/).map(s=>s.trim().slice(0,70)).filter(Boolean))].slice(0,80);
+  const names=value=>[...new Set(String(value||'').split(/[,\uff0c\u3001\n]/).map(s=>s.trim().slice(0,70)).filter(Boolean))].slice(0,80);
   function importLegacy(raw,monsters){
     if(!raw||typeof raw!=='object')return null;
     const h=empty(),flags=Number(raw.flags)||0;
@@ -69,7 +69,7 @@ window.GiranHunt=(()=>{
     const h=player.giranHunt;
     if(!h||!m||!normal())return true;
     const f=context(),p=f?.point(m);
-    if(f&&p&&(mapState.current!=='training'||m.beh==='主動'||m.aggro)&&distance(p,f.leader)<=2)return true;   
+    if(f&&p&&(mapState.current!=='training'||m.beh==='\u4e3b\u52d5'||m.aggro)&&distance(p,f.leader)<=2)return true;   
     const l=h.lists?.[listKey()];
     return !resting&&!(l?.ignore?.includes(m.n)||l?.avoid?.includes(m.n))&&!(h.radius&&p&&center&&distance(p,center)>h.radius);
   }
@@ -85,7 +85,7 @@ window.GiranHunt=(()=>{
     returnToTown();
     if(!mapState.current.startsWith('town_'))return false;
     if(owned)consume(owned);else player.gold-=price;
-    logSys('隊長依狩獵設定帶全隊回村，'+(owned?'使用'+DB.items[owned.id].n:'購買回家卷軸花費 '+price+' 金幣')+'。');
+    logSys('\u968a\u9577\u4f9d\u72e9\u7375\u8a2d\u5b9a\u5e36\u5168\u968a\u56de\u6751\uff0c'+(owned?'\u4f7f\u7528'+DB.items[owned.id].n:'\u8cfc\u8cb7\u56de\u5bb6\u5377\u8ef8\u82b1\u8cbb '+price+' \u91d1\u5e63')+'\u3002');
     saveGame();return true;
   }
   function teleport(){
@@ -131,7 +131,7 @@ window.GiranHunt=(()=>{
   function exactSettlement(){const h=player.giranHunt;return !!(h&&(h.home||h.idle||h.rest||h.escape||Object.keys(h.lists||{}).length)&&normal());}
   const selector=document.querySelector('#giran-hunt-options [name="population"]');
   const panel=selector?.closest('details');
-  const options=['原版數量','原版 2 倍','原版 3 倍'].map((t,i)=>new Option('第'+'一二三'[i]+'檔 · '+t,String(i+1)));
+  const options=['\u539f\u7248\u6578\u91cf','\u539f\u7248 2 \u500d','\u539f\u7248 3 \u500d'].map((t,i)=>new Option('\u7b2c'+'\u4e00\u4e8c\u4e09'[i]+'\u6a94 · '+t,String(i+1)));
   function refreshPopulation(){
     if(!selector)return;
     if(selector.options.length!==options.length)selector.replaceChildren(...options);
@@ -142,16 +142,16 @@ window.GiranHunt=(()=>{
     if(!panel?.open||!panel.offsetWidth||typeof player==='undefined'||!player?.cls)return;
     const line=panel.querySelector('[data-population-count]'),roam=window.GiranRoam,f=window.GiranCombat?.field;
     const key=mapState.current;
-    let note='進入狩獵地圖後套用';
+    let note='\u9032\u5165\u72e9\u7375\u5730\u5716\u5f8c\u5957\u7528';
     if(f?.map===key&&f.ready()){
       const hunting=roam.owns();
-      if(hunting&&!GiranGates.huntingGround(f.terrain,f.leader))note='離開村莊安全區後開始出怪';
+      if(hunting&&!GiranGates.huntingGround(f.terrain,f.leader))note='\u96e2\u958b\u6751\u838a\u5b89\u5168\u5340\u5f8c\u958b\u59cb\u51fa\u602a';
       else if(hunting||roam.instanceSlots()||key==='afk_riftdg'||key==='afk_zodiac'){
         const count=mapState.mobs.filter(m=>m&&!m._dead&&m.curHp>0&&!m.boss&&(!hunting||m._giranSpawn?.kind==='ordinary')).length;
-        note='場上普通怪 '+count+' 隻';
-        if(hunting)note+=roam.fixedNote?.()||'／本區目標 '+roam.cap+' 隻';
-        else note+=' · 依關卡波次出場';
-      }else note='此戰場依關卡編制出場';
+        note='\u5834\u4e0a\u666e\u901a\u602a '+count+' \u96bb';
+        if(hunting)note+=roam.fixedNote?.()||'\uff0f\u672c\u5340\u76ee\u6a19 '+roam.cap+' \u96bb';
+        else note+=' · \u4f9d\u95dc\u5361\u6ce2\u6b21\u51fa\u5834';
+      }else note='\u6b64\u6230\u5834\u4f9d\u95dc\u5361\u7de8\u5236\u51fa\u5834';
     }
     if(line.textContent!==note)line.textContent=note;
   }
@@ -164,8 +164,8 @@ window.GiranHunt=(()=>{
       if(i.type==='checkbox')i.checked=h[k];else i.value=h[k];
     }
     const list=h.lists?.[listKey()]||{};
-    for(const k of ['ignore','avoid'])panel.querySelector('[name="'+k+'"]').value=(list[k]||[]).join('、');
-    panel.querySelector('output').textContent=window.GiranUI?.placeName(mapState.current)||'目前地圖';
+    for(const k of ['ignore','avoid'])panel.querySelector('[name="'+k+'"]').value=(list[k]||[]).join('\u3001');
+    panel.querySelector('output').textContent=window.GiranUI?.placeName(mapState.current)||'\u76ee\u524d\u5730\u5716';
   }
   if(panel){
     refreshPopulation();
@@ -184,7 +184,7 @@ window.GiranHunt=(()=>{
         refreshPopulation();
       }else if(k==='ignore'||k==='avoid'){
         const id=listKey(),l=(h.lists||={})[id]||={};
-        l[k]=names(input.value);input.value=l[k].join('、');
+        l[k]=names(input.value);input.value=l[k].join('\u3001');
         if(!l.ignore?.length&&!l.avoid?.length)delete h.lists[id];
       }else{
         h[k]=input.type==='checkbox'?input.checked:number(input.value,Number(input.max));

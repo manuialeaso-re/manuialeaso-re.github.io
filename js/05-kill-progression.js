@@ -5,13 +5,13 @@ const AUDIT_WATCH_KEY = 'lineage_idle_audit_watch';
 
 const AUDIT_HIST_KEY = 'lineage_idle_audit_hist';
 const AUDIT_MAX = 5, AUDIT_HIST_MAX = 10;
-const AUDIT_TIERS = { s: '銀卡', g: '金卡', w: '白金卡', d: '鑽石卡' };
+const AUDIT_TIERS = { s: '\u9280\u5361', g: '\u91d1\u5361', w: '\u767d\u91d1\u5361', d: '\u947d\u77f3\u5361' };
 let _auditHist = [];
 function auditKeyOf(x) { x = String(x || '').trim(); if (!x) return ''; return /^(tier|id|txt):/.test(x) ? x : 'txt:' + x; }
 function auditLabel(k) {
     if (k.startsWith('tier:')) return AUDIT_TIERS[k.slice(5)] || k;
     if (k.startsWith('id:')) { let id = k.slice(3); return (typeof DB !== 'undefined' && DB.items[id] && DB.items[id].n) || id; }
-    return '「' + k.slice(4) + '」';
+    return '\u300c' + k.slice(4) + '\u300d';
 }
 function auditMatch(k, id, nm) {
     if (k.startsWith('tier:')) return new RegExp('^b?card_' + k.slice(5) + '_').test(id);
@@ -29,57 +29,57 @@ function saveAuditWatch() { try { localStorage.setItem(AUDIT_WATCH_KEY, JSON.str
     _audit.watch.forEach(t => { _audit.watchCnt[t] = 0; });
 })();
 const TROLL_DEFEAT_ENDINGS = [
-    '對方悻悻然地下線了。',
-    '對方抱頭鼠竄地躲回村。',
-    '對方怒拔線，畫面直接斷線了。',
-    '對方開始對你客氣，連買藥水都先問好。',
-    '對方默默把剛剛的狠話全刪了。',
-    '對方裝作沒事，轉身就按了回卷。',
-    '對方在頻道打到一半突然安靜了。',
-    '對方說剛剛只是測試你的傷害。',
-    '對方改口說大家都是朋友。',
-    '對方的氣勢當場掉到負重超過 100%。',
-    '對方把 PK 宣言收回倉庫了。',
-    '對方嘴上說還好，腳步已經往村莊跑。',
-    '對方開始研究和平相處的可能性。',
-    '對方承認今天鍵盤比較滑。',
-    '對方一邊退後一邊說有話好說。',
-    '對方突然想起自己還有村莊任務要解。',
-    '對方把你加入了「先不要惹」名單。',
-    '對方的狠話被你的最後一擊打散了。',
-    '對方假裝剛剛不是本人操作。',
-    '對方說網路延遲，但大家都看見了。',
-    '對方立刻改名想重新做人。',
-    '對方開始檢討為什麼要嘴那麼快。',
-    '對方回村後默默補滿紅水。',
-    '對方從此學會先看裝備再說話。',
-    '對方輸到開始稱讚你的操作。',
-    '對方表示剛剛只是友情切磋。',
-    '對方嘴硬三秒後選擇沉默。',
-    '對方的戰意被打成未鑑定狀態。',
-    '對方把剛剛的挑釁當成誤會。',
-    '對方開始用敬語跟你講話。',
-    '對方說下次一定，但先回村整理背包。',
-    '對方的勇氣藥水效果像是提前結束了。',
-    '對方在地上留下了一句「我只是路過」。',
-    '對方很快學會什麼叫頻道禮貌。',
-    '對方的自信被你打到需要修理。',
-    '對方表示今天手感不好，明天再兇。',
-    '對方開始懷疑剛剛是不是不該那麼嗆。',
-    '對方回村後把廣播音量調小了。',
-    '對方說要叫人，結果先叫了傳送師。',
-    '對方的嘴砲冷卻時間被延長了。',
-    '對方把「來 PK」改成「先不要」。',
-    '對方裝忙，說剛好要下線吃飯。',
-    '對方從戰鬥頻道消失得非常自然。',
-    '對方的囂張被打成稀有掉落。',
-    '對方開始覺得安靜也是一種美德。',
-    '對方說剛剛那句不是對你講的。',
-    '對方回村後站在倉庫前思考人生。',
-    '對方把你尊稱為大哥，語氣非常真誠。',
-    '對方的下一句垃圾話卡在輸入框裡。',
-    '對方決定暫時當個有禮貌的玩家。',
-    '對方留下敗者的背影，消失在傳送光裡。'
+    '\u5c0d\u65b9\u60bb\u60bb\u7136\u5730\u4e0b\u7dda\u4e86\u3002',
+    '\u5c0d\u65b9\u62b1\u982d\u9f20\u7ac4\u5730\u8eb2\u56de\u6751\u3002',
+    '\u5c0d\u65b9\u6012\u62d4\u7dda\uff0c\u756b\u9762\u76f4\u63a5\u65b7\u7dda\u4e86\u3002',
+    '\u5c0d\u65b9\u958b\u59cb\u5c0d\u4f60\u5ba2\u6c23\uff0c\u9023\u8cb7\u85e5\u6c34\u90fd\u5148\u554f\u597d\u3002',
+    '\u5c0d\u65b9\u9ed8\u9ed8\u628a\u525b\u525b\u7684\u72e0\u8a71\u5168\u522a\u4e86\u3002',
+    '\u5c0d\u65b9\u88dd\u4f5c\u6c92\u4e8b\uff0c\u8f49\u8eab\u5c31\u6309\u4e86\u56de\u5377\u3002',
+    '\u5c0d\u65b9\u5728\u983b\u9053\u6253\u5230\u4e00\u534a\u7a81\u7136\u5b89\u975c\u4e86\u3002',
+    '\u5c0d\u65b9\u8aaa\u525b\u525b\u53ea\u662f\u6e2c\u8a66\u4f60\u7684\u50b7\u5bb3\u3002',
+    '\u5c0d\u65b9\u6539\u53e3\u8aaa\u5927\u5bb6\u90fd\u662f\u670b\u53cb\u3002',
+    '\u5c0d\u65b9\u7684\u6c23\u52e2\u7576\u5834\u6389\u5230\u8ca0\u91cd\u8d85\u904e 100%\u3002',
+    '\u5c0d\u65b9\u628a PK \u5ba3\u8a00\u6536\u56de\u5009\u5eab\u4e86\u3002',
+    '\u5c0d\u65b9\u5634\u4e0a\u8aaa\u9084\u597d\uff0c\u8173\u6b65\u5df2\u7d93\u5f80\u6751\u838a\u8dd1\u3002',
+    '\u5c0d\u65b9\u958b\u59cb\u7814\u7a76\u548c\u5e73\u76f8\u8655\u7684\u53ef\u80fd\u6027\u3002',
+    '\u5c0d\u65b9\u627f\u8a8d\u4eca\u5929\u9375\u76e4\u6bd4\u8f03\u6ed1\u3002',
+    '\u5c0d\u65b9\u4e00\u908a\u9000\u5f8c\u4e00\u908a\u8aaa\u6709\u8a71\u597d\u8aaa\u3002',
+    '\u5c0d\u65b9\u7a81\u7136\u60f3\u8d77\u81ea\u5df1\u9084\u6709\u6751\u838a\u4efb\u52d9\u8981\u89e3\u3002',
+    '\u5c0d\u65b9\u628a\u4f60\u52a0\u5165\u4e86\u300c\u5148\u4e0d\u8981\u60f9\u300d\u540d\u55ae\u3002',
+    '\u5c0d\u65b9\u7684\u72e0\u8a71\u88ab\u4f60\u7684\u6700\u5f8c\u4e00\u64ca\u6253\u6563\u4e86\u3002',
+    '\u5c0d\u65b9\u5047\u88dd\u525b\u525b\u4e0d\u662f\u672c\u4eba\u64cd\u4f5c\u3002',
+    '\u5c0d\u65b9\u8aaa\u7db2\u8def\u5ef6\u9072\uff0c\u4f46\u5927\u5bb6\u90fd\u770b\u898b\u4e86\u3002',
+    '\u5c0d\u65b9\u7acb\u523b\u6539\u540d\u60f3\u91cd\u65b0\u505a\u4eba\u3002',
+    '\u5c0d\u65b9\u958b\u59cb\u6aa2\u8a0e\u70ba\u4ec0\u9ebc\u8981\u5634\u90a3\u9ebc\u5feb\u3002',
+    '\u5c0d\u65b9\u56de\u6751\u5f8c\u9ed8\u9ed8\u88dc\u6eff\u7d05\u6c34\u3002',
+    '\u5c0d\u65b9\u5f9e\u6b64\u5b78\u6703\u5148\u770b\u88dd\u5099\u518d\u8aaa\u8a71\u3002',
+    '\u5c0d\u65b9\u8f38\u5230\u958b\u59cb\u7a31\u8b9a\u4f60\u7684\u64cd\u4f5c\u3002',
+    '\u5c0d\u65b9\u8868\u793a\u525b\u525b\u53ea\u662f\u53cb\u60c5\u5207\u78cb\u3002',
+    '\u5c0d\u65b9\u5634\u786c\u4e09\u79d2\u5f8c\u9078\u64c7\u6c89\u9ed8\u3002',
+    '\u5c0d\u65b9\u7684\u6230\u610f\u88ab\u6253\u6210\u672a\u9451\u5b9a\u72c0\u614b\u3002',
+    '\u5c0d\u65b9\u628a\u525b\u525b\u7684\u6311\u91c1\u7576\u6210\u8aa4\u6703\u3002',
+    '\u5c0d\u65b9\u958b\u59cb\u7528\u656c\u8a9e\u8ddf\u4f60\u8b1b\u8a71\u3002',
+    '\u5c0d\u65b9\u8aaa\u4e0b\u6b21\u4e00\u5b9a\uff0c\u4f46\u5148\u56de\u6751\u6574\u7406\u80cc\u5305\u3002',
+    '\u5c0d\u65b9\u7684\u52c7\u6c23\u85e5\u6c34\u6548\u679c\u50cf\u662f\u63d0\u524d\u7d50\u675f\u4e86\u3002',
+    '\u5c0d\u65b9\u5728\u5730\u4e0a\u7559\u4e0b\u4e86\u4e00\u53e5\u300c\u6211\u53ea\u662f\u8def\u904e\u300d\u3002',
+    '\u5c0d\u65b9\u5f88\u5feb\u5b78\u6703\u4ec0\u9ebc\u53eb\u983b\u9053\u79ae\u8c8c\u3002',
+    '\u5c0d\u65b9\u7684\u81ea\u4fe1\u88ab\u4f60\u6253\u5230\u9700\u8981\u4fee\u7406\u3002',
+    '\u5c0d\u65b9\u8868\u793a\u4eca\u5929\u624b\u611f\u4e0d\u597d\uff0c\u660e\u5929\u518d\u5147\u3002',
+    '\u5c0d\u65b9\u958b\u59cb\u61f7\u7591\u525b\u525b\u662f\u4e0d\u662f\u4e0d\u8a72\u90a3\u9ebc\u55c6\u3002',
+    '\u5c0d\u65b9\u56de\u6751\u5f8c\u628a\u5ee3\u64ad\u97f3\u91cf\u8abf\u5c0f\u4e86\u3002',
+    '\u5c0d\u65b9\u8aaa\u8981\u53eb\u4eba\uff0c\u7d50\u679c\u5148\u53eb\u4e86\u50b3\u9001\u5e2b\u3002',
+    '\u5c0d\u65b9\u7684\u5634\u7832\u51b7\u537b\u6642\u9593\u88ab\u5ef6\u9577\u4e86\u3002',
+    '\u5c0d\u65b9\u628a\u300c\u4f86 PK\u300d\u6539\u6210\u300c\u5148\u4e0d\u8981\u300d\u3002',
+    '\u5c0d\u65b9\u88dd\u5fd9\uff0c\u8aaa\u525b\u597d\u8981\u4e0b\u7dda\u5403\u98ef\u3002',
+    '\u5c0d\u65b9\u5f9e\u6230\u9b25\u983b\u9053\u6d88\u5931\u5f97\u975e\u5e38\u81ea\u7136\u3002',
+    '\u5c0d\u65b9\u7684\u56c2\u5f35\u88ab\u6253\u6210\u7a00\u6709\u6389\u843d\u3002',
+    '\u5c0d\u65b9\u958b\u59cb\u89ba\u5f97\u5b89\u975c\u4e5f\u662f\u4e00\u7a2e\u7f8e\u5fb7\u3002',
+    '\u5c0d\u65b9\u8aaa\u525b\u525b\u90a3\u53e5\u4e0d\u662f\u5c0d\u4f60\u8b1b\u7684\u3002',
+    '\u5c0d\u65b9\u56de\u6751\u5f8c\u7ad9\u5728\u5009\u5eab\u524d\u601d\u8003\u4eba\u751f\u3002',
+    '\u5c0d\u65b9\u628a\u4f60\u5c0a\u7a31\u70ba\u5927\u54e5\uff0c\u8a9e\u6c23\u975e\u5e38\u771f\u8aa0\u3002',
+    '\u5c0d\u65b9\u7684\u4e0b\u4e00\u53e5\u5783\u573e\u8a71\u5361\u5728\u8f38\u5165\u6846\u88e1\u3002',
+    '\u5c0d\u65b9\u6c7a\u5b9a\u66ab\u6642\u7576\u500b\u6709\u79ae\u8c8c\u7684\u73a9\u5bb6\u3002',
+    '\u5c0d\u65b9\u7559\u4e0b\u6557\u8005\u7684\u80cc\u5f71\uff0c\u6d88\u5931\u5728\u50b3\u9001\u5149\u88e1\u3002'
 ];
 function _killLogEsc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -89,7 +89,7 @@ function _trollDefeatNameHtml(mob) {
     return `<span class="font-bold">${_killLogEsc(mob && mob.n)}</span>`;
 }
 function _trollDefeatEnding() {
-    return TROLL_DEFEAT_ENDINGS[Math.floor(Math.random() * TROLL_DEFEAT_ENDINGS.length)] || '對方悻悻然地下線了。';
+    return TROLL_DEFEAT_ENDINGS[Math.floor(Math.random() * TROLL_DEFEAT_ENDINGS.length)] || '\u5c0d\u65b9\u60bb\u60bb\u7136\u5730\u4e0b\u7dda\u4e86\u3002';
 }
 function auditReset() {
     _audit.start = Date.now();
@@ -118,7 +118,7 @@ function auditTrackGain(res) {
 function auditAddTarget(name) {
     let k = auditKeyOf(name); if (!k) return;
     if (!_audit.watch.includes(k)) {
-        if (_audit.watch.length >= AUDIT_MAX) { try { logSys('<span class="text-amber-300">掉落追蹤最多 ' + AUDIT_MAX + ' 種，請先移除一個</span>'); } catch(e) {} renderAuditTab(); return; }
+        if (_audit.watch.length >= AUDIT_MAX) { try { logSys('<span class="text-amber-300">\u6389\u843d\u8ffd\u8e64\u6700\u591a ' + AUDIT_MAX + ' \u7a2e\uff0c\u8acb\u5148\u79fb\u9664\u4e00\u500b</span>'); } catch(e) {} renderAuditTab(); return; }
         _audit.watch.push(k); _audit.watchCnt[k] = 0;
     }
     _auditHist = [k].concat(_auditHist.filter(x => x !== k)).slice(0, AUDIT_HIST_MAX);
@@ -144,7 +144,7 @@ function auditPickOptions() {
     let key = typeof mapState !== 'undefined' ? mapState.current : '';
     if (_auditPickCache.map === key) return _auditPickCache.html;
     let esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    let html = '<optgroup label="卡片（不分怪物）">' + Object.keys(AUDIT_TIERS).map(t => `<option value="tier:${t}">${AUDIT_TIERS[t]}</option>`).join('') + '</optgroup>';
+    let html = '<optgroup label="\u5361\u7247\uff08\u4e0d\u5206\u602a\u7269\uff09">' + Object.keys(AUDIT_TIERS).map(t => `<option value="tier:${t}">${AUDIT_TIERS[t]}</option>`).join('') + '</optgroup>';
     let pool = (typeof DB !== 'undefined' && DB.maps && DB.maps[key]) || [];
     let items = [], cards = [];
     pool.forEach(mid => {
@@ -152,8 +152,8 @@ function auditPickOptions() {
         (typeof _auditMobDrops === 'function' ? _auditMobDrops(mob.n) : []).forEach(id => { if (items.indexOf(id) < 0) items.push(id); });
         ['s', 'g', 'w', 'd'].forEach(t => ['card_', 'bcard_'].forEach(pre => { let id = pre + t + '_' + mob.n; if (DB.items[id] && cards.indexOf(id) < 0) cards.push(id); }));
     });
-    if (items.length) html += '<optgroup label="本圖掉落">' + items.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
-    if (cards.length) html += '<optgroup label="本圖怪物卡片（單獨顯示）">' + cards.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
+    if (items.length) html += '<optgroup label="\u672c\u5716\u6389\u843d">' + items.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
+    if (cards.length) html += '<optgroup label="\u672c\u5716\u602a\u7269\u5361\u7247\uff08\u55ae\u7368\u986f\u793a\uff09">' + cards.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
     _auditPickCache = { map: key, html: html };
     return html;
 }
@@ -172,27 +172,27 @@ function renderAuditTab() {
     let exp10 = Math.floor(_audit.exp * sf), gold10 = Math.floor(gold * sf);
     
     const levelCap = typeof window.__afkLvCap === 'function' ? window.__afkLvCap(player) : 100;
-    let expNote = player && (player.lv || 1) >= levelCap ? '<span class="text-slate-500">（滿等·參考值）</span>' : '';
+    let expNote = player && (player.lv || 1) >= levelCap ? '<span class="text-slate-500">\uff08\u6eff\u7b49·\u53c3\u8003\u503c\uff09</span>' : '';
     let _esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     let watchHtml = _audit.watch.length ? _audit.watch.map((t, i) => {
         let c = _audit.watchCnt[t] || 0;
-        return `<div class="flex justify-between items-center bg-slate-900/60 rounded px-2 py-1"><span>🎯 ${_esc(auditLabel(t))}：<b class="${c>0?'text-green-400':'text-slate-300'}">${c.toLocaleString()}</b> 個</span><button onclick="auditRemoveIdx(${i})" class="btn px-2 py-0.5 text-xs bg-rose-900 border-rose-700 text-rose-200">移除</button></div>`;
-    }).join('') : '<div class="text-slate-500 text-xs">尚未追蹤任何掉落，從下方選單選擇或輸入名稱。</div>';
-    let histHtml = _auditHist.filter(k => !_audit.watch.includes(k)).length ? '<div class="flex flex-wrap items-center gap-1 text-xs"><span class="text-slate-500">最近追蹤：</span>' + _auditHist.map((k, i) => _audit.watch.includes(k) ? '' : `<button onclick="auditAddHist(${i})" class="btn px-2 py-0.5 text-xs bg-slate-700 border-slate-500 text-slate-200">${_esc(auditLabel(k))}</button>`).join('') + '</div>' : '';
+        return `<div class="flex justify-between items-center bg-slate-900/60 rounded px-2 py-1"><span>\ud83c\udfaf ${_esc(auditLabel(t))}\uff1a<b class="${c>0?'text-green-400':'text-slate-300'}">${c.toLocaleString()}</b> \u500b</span><button onclick="auditRemoveIdx(${i})" class="btn px-2 py-0.5 text-xs bg-rose-900 border-rose-700 text-rose-200">\u79fb\u9664</button></div>`;
+    }).join('') : '<div class="text-slate-500 text-xs">\u5c1a\u672a\u8ffd\u8e64\u4efb\u4f55\u6389\u843d\uff0c\u5f9e\u4e0b\u65b9\u9078\u55ae\u9078\u64c7\u6216\u8f38\u5165\u540d\u7a31\u3002</div>';
+    let histHtml = _auditHist.filter(k => !_audit.watch.includes(k)).length ? '<div class="flex flex-wrap items-center gap-1 text-xs"><span class="text-slate-500">\u6700\u8fd1\u8ffd\u8e64\uff1a</span>' + _auditHist.map((k, i) => _audit.watch.includes(k) ? '' : `<button onclick="auditAddHist(${i})" class="btn px-2 py-0.5 text-xs bg-slate-700 border-slate-500 text-slate-200">${_esc(auditLabel(k))}</button>`).join('') + '</div>' : '';
     
     let _dpsSecs = Math.max(0.001, (Date.now() - _audit.start) / 1000);
-    let _dpsRows = [{ name: '玩家', dps: (_dps.player || 0) / _dpsSecs, color: '#38bdf8' }];   
+    let _dpsRows = [{ name: '\u73a9\u5bb6', dps: (_dps.player || 0) / _dpsSecs, color: '#38bdf8' }];   
     if (typeof player !== 'undefined' && player && Array.isArray(player.allies)) {
         player.allies.forEach(a => {
             if (!a) return;
             let k = a._slot != null ? String(a._slot) : (a._allyName || '');
             let rec = _dps.allies[k];
-            let nm = a._allyName || (typeof allyName === 'function' ? allyName(a) : '傭兵');
-            _dpsRows.push({ name: '傭兵·' + nm, dps: (rec ? rec.dmg : 0) / _dpsSecs, color: '#fbbf24' });   
+            let nm = a._allyName || (typeof allyName === 'function' ? allyName(a) : '\u50ad\u5175');
+            _dpsRows.push({ name: '\u50ad\u5175·' + nm, dps: (rec ? rec.dmg : 0) / _dpsSecs, color: '#fbbf24' });   
         });
     }
-    if ((_dps.summon || 0) > 0) _dpsRows.push({ name: '召喚', dps: _dps.summon / _dpsSecs, color: '#c084fc' });   
-    if ((_dps.pet || 0) > 0) _dpsRows.push({ name: '夥伴', dps: _dps.pet / _dpsSecs, color: '#4ade80' });        
+    if ((_dps.summon || 0) > 0) _dpsRows.push({ name: '\u53ec\u559a', dps: _dps.summon / _dpsSecs, color: '#c084fc' });   
+    if ((_dps.pet || 0) > 0) _dpsRows.push({ name: '\u5925\u4f34', dps: _dps.pet / _dpsSecs, color: '#4ade80' });        
     let _dpsMax = Math.max(1, ..._dpsRows.map(r => r.dps));
     let _dpsHtml = _dpsRows.map(r => {
         let pct = Math.max(2, Math.round(r.dps / _dpsMax * 100));
@@ -205,34 +205,34 @@ function renderAuditTab() {
     el.innerHTML = `
     <div class="flex flex-col gap-3 text-sm">
         <div class="flex items-center justify-between">
-            <span class="text-purple-300 font-bold text-base">本圖效率統計</span>
+            <span class="text-purple-300 font-bold text-base">\u672c\u5716\u6548\u7387\u7d71\u8a08</span>
             <div class="flex items-center gap-2">
-                <button onclick="toggleAuditView()" class="btn px-3 py-1 text-xs bg-indigo-900 border-indigo-600 text-indigo-200 font-bold">掉落物</button>
-                <button onclick="auditReset()" class="btn px-3 py-1 text-xs bg-slate-700 border-slate-500 text-slate-200">重置</button>
+                <button onclick="toggleAuditView()" class="btn px-3 py-1 text-xs bg-indigo-900 border-indigo-600 text-indigo-200 font-bold">\u6389\u843d\u7269</button>
+                <button onclick="auditReset()" class="btn px-3 py-1 text-xs bg-slate-700 border-slate-500 text-slate-200">\u91cd\u7f6e</button>
             </div>
         </div>
-        <div class="text-slate-400 text-xs">已觀測 ${mins.toFixed(2)} 分鐘・擊殺 ${_audit.kills.toLocaleString()}（換地圖會自動重置）</div>
+        <div class="text-slate-400 text-xs">\u5df2\u89c0\u6e2c ${mins.toFixed(2)} \u5206\u9418\u30fb\u64ca\u6bba ${_audit.kills.toLocaleString()}\uff08\u63db\u5730\u5716\u6703\u81ea\u52d5\u91cd\u7f6e\uff09</div>
         <div class="bg-slate-800/60 rounded p-2 flex flex-col gap-1.5">
-            <div class="text-cyan-300 font-bold">掉落追蹤 <span class="text-slate-500 text-xs font-normal">（最多 ${AUDIT_MAX} 種）</span></div>
+            <div class="text-cyan-300 font-bold">\u6389\u843d\u8ffd\u8e64 <span class="text-slate-500 text-xs font-normal">\uff08\u6700\u591a ${AUDIT_MAX} \u7a2e\uff09</span></div>
             <div class="flex flex-col gap-1">${watchHtml}</div>
             ${histHtml}
             <div class="flex items-center gap-2">
-                <select id="audit-pick" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm"><option value="">選擇要追蹤的掉落…</option>${auditPickOptions()}</select>
-                <button onclick="auditAddPick()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">追蹤</button>
+                <select id="audit-pick" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm"><option value="">\u9078\u64c7\u8981\u8ffd\u8e64\u7684\u6389\u843d\u2026</option>${auditPickOptions()}</select>
+                <button onclick="auditAddPick()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">\u8ffd\u8e64</button>
             </div>
             <div class="flex items-center gap-2">
-                <input id="audit-add-input" type="text" placeholder="或輸入物品名稱（如：死亡騎士 的鑽石卡）" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm" value="${_val.replace(/"/g,'&quot;')}">
-                <button onclick="auditAddFromInput()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">新增</button>
+                <input id="audit-add-input" type="text" placeholder="\u6216\u8f38\u5165\u7269\u54c1\u540d\u7a31\uff08\u5982\uff1a\u6b7b\u4ea1\u9a0e\u58eb \u7684\u947d\u77f3\u5361\uff09" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm" value="${_val.replace(/"/g,'&quot;')}">
+                <button onclick="auditAddFromInput()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">\u65b0\u589e</button>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">累積經驗${expNote}</div><div class="text-yellow-300 font-bold text-base">${_audit.exp.toLocaleString()}</div></div>
-            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">純金幣淨增</div><div class="text-yellow-400 font-bold text-base">${gold.toLocaleString()}</div></div>
-            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">經驗 / 10分</div><div class="text-amber-300 font-bold text-base">${exp10.toLocaleString()}</div></div>
-            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">金幣 / 10分</div><div class="text-green-300 font-bold text-base">${gold10.toLocaleString()}</div></div>
+            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">\u7d2f\u7a4d\u7d93\u9a57${expNote}</div><div class="text-yellow-300 font-bold text-base">${_audit.exp.toLocaleString()}</div></div>
+            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">\u7d14\u91d1\u5e63\u6de8\u589e</div><div class="text-yellow-400 font-bold text-base">${gold.toLocaleString()}</div></div>
+            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">\u7d93\u9a57 / 10\u5206</div><div class="text-amber-300 font-bold text-base">${exp10.toLocaleString()}</div></div>
+            <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">\u91d1\u5e63 / 10\u5206</div><div class="text-green-300 font-bold text-base">${gold10.toLocaleString()}</div></div>
         </div>
         <div class="border-t border-slate-700 pt-2">
-            <div class="text-emerald-300 font-bold mb-2">DPS 統計 <span class="text-slate-500 text-xs font-normal">（本圖每秒輸出·各傭兵獨立）</span></div>
+            <div class="text-emerald-300 font-bold mb-2">DPS \u7d71\u8a08 <span class="text-slate-500 text-xs font-normal">\uff08\u672c\u5716\u6bcf\u79d2\u8f38\u51fa·\u5404\u50ad\u5175\u7368\u7acb\uff09</span></div>
             <div class="flex flex-col gap-1.5">${_dpsHtml}</div>
         </div>
     </div>`;
@@ -255,7 +255,7 @@ function renderAuditDrops(el) {
     let pool = (typeof DB !== 'undefined' && DB.maps && typeof mapState !== 'undefined') ? (DB.maps[mapState.current] || null) : null;
     let body;
     if (!pool || !pool.length) {
-        body = '<div class="text-slate-500 text-sm">目前地圖沒有怪物掉落資料。</div>';
+        body = '<div class="text-slate-500 text-sm">\u76ee\u524d\u5730\u5716\u6c92\u6709\u602a\u7269\u6389\u843d\u8cc7\u6599\u3002</div>';
     } else {
         
         let sorted = pool.slice().sort((a, b) => ((DB.mobs[a] && DB.mobs[a].lv) || 0) - ((DB.mobs[b] && DB.mobs[b].lv) || 0));
@@ -266,21 +266,21 @@ function renderAuditDrops(el) {
             let _seen = { [mid]: 1 }, _t = mob.transformTo;
             while (_t && DB.mobs[_t] && !_seen[_t]) { _seen[_t] = 1; _auditMobDrops(DB.mobs[_t].n).forEach(id => { if (drops.indexOf(id) === -1) drops.push(id); }); _t = DB.mobs[_t].transformTo; }
             let dropHtml = drops.length
-                ? drops.map(id => `<span class="${getItemColor({ id })}">${DB.items[id].n}</span>`).join('、')
-                : '<span class="text-slate-500">（無掉落物）</span>';
+                ? drops.map(id => `<span class="${getItemColor({ id })}">${DB.items[id].n}</span>`).join('\u3001')
+                : '<span class="text-slate-500">\uff08\u7121\u6389\u843d\u7269\uff09</span>';
             let _nameCls = mob.boss ? 'text-orange-400' : getMobColor(mob.lv);   
             return `<div class="bg-slate-800/60 rounded p-2">
-                <div class="font-bold ${_nameCls} mb-1">${mob.boss ? '👑 ' : ''}${mob.n} <span class="text-slate-500 text-xs">Lv.${mob.lv}</span></div>
+                <div class="font-bold ${_nameCls} mb-1">${mob.boss ? '\ud83d\udc51 ' : ''}${mob.n} <span class="text-slate-500 text-xs">Lv.${mob.lv}</span></div>
                 <div class="text-xs leading-relaxed">${dropHtml}</div>
             </div>`;
         }).join('');
     }
     el.innerHTML = `<div class="flex flex-col gap-3 text-sm">
         <div class="flex items-center justify-between">
-            <span class="text-purple-300 font-bold text-base">本圖掉落物品</span>
-            <button onclick="toggleAuditView()" class="btn px-3 py-1 text-xs bg-indigo-900 border-indigo-600 text-indigo-200 font-bold">統計表</button>
+            <span class="text-purple-300 font-bold text-base">\u672c\u5716\u6389\u843d\u7269\u54c1</span>
+            <button onclick="toggleAuditView()" class="btn px-3 py-1 text-xs bg-indigo-900 border-indigo-600 text-indigo-200 font-bold">\u7d71\u8a08\u8868</button>
         </div>
-        <div class="text-slate-400 text-xs">目前地圖出沒的怪物與其掉落物品（不含機率）。</div>
+        <div class="text-slate-400 text-xs">\u76ee\u524d\u5730\u5716\u51fa\u6c92\u7684\u602a\u7269\u8207\u5176\u6389\u843d\u7269\u54c1\uff08\u4e0d\u542b\u6a5f\u7387\uff09\u3002</div>
         ${body}
     </div>`;
 }
@@ -325,8 +325,8 @@ function grantPartyStageQuestDrop(itemId, mainActive, cnt) {
 }
 function partyQuestDropSubject(result) {
     let names = (result && result.allies) || [];
-    if (result && result.main) return names.length ? `你與隊員 ${names.join('、')}` : '你';
-    return names.length ? `隊長（隊員 ${names.join('、')}）` : '你';
+    if (result && result.main) return names.length ? `\u4f60\u8207\u968a\u54e1 ${names.join('\u3001')}` : '\u4f60';
+    return names.length ? `\u968a\u9577\uff08\u968a\u54e1 ${names.join('\u3001')}\uff09` : '\u4f60';
 }
 
 function partyExpBonusPct() {
@@ -351,9 +351,9 @@ function doMobTransform(idx) {
     if (typeof applySherineBuff === 'function') { try { applySherineBuff(idx); } catch (e) {} }   
     if (base.hard) initHardSkin(next);
     logCombat(mob.transformLogText
-        ? `<span class="${getMobColor(mob.lv)}">${mob.n}</span> ${mob.transformLogText}！`
-        : `<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的身軀迸發妖力——變身為 <span class="${getMobColor(next.lv)} font-bold">${next.n}</span>！`, 'enemy');   
-    if (typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(next, mob.transformFxText ? { sub: '◈　頭 目 變 身　◈', name: mob.transformFxText } : null); } catch (e) {} }   
+        ? `<span class="${getMobColor(mob.lv)}">${mob.n}</span> ${mob.transformLogText}\uff01`
+        : `<span class="${getMobColor(mob.lv)}">${mob.n}</span> \u7684\u8eab\u8ec0\u8ff8\u767c\u5996\u529b\u2014\u2014\u8b8a\u8eab\u70ba <span class="${getMobColor(next.lv)} font-bold">${next.n}</span>\uff01`, 'enemy');   
+    if (typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(next, mob.transformFxText ? { sub: '\u25c8\u3000\u982d \u76ee \u8b8a \u8eab\u3000\u25c8', name: mob.transformFxText } : null); } catch (e) {} }   
     renderMobs(); updateUI();
 }
 
@@ -382,20 +382,20 @@ function killMob(idx) {
     if (!mob || mob._dead) return;        
     if (mob._justTransformedTick != null && state.ticks - mob._justTransformedTick <= 5 && mob.curHp > 0) return;   
     if (mob.transformTo && DB.mobs[mob.transformTo]) { doMobTransform(idx); return; }   
-    if (state.antharas && mapState.current === 'antharas_lair' && mob.n === (window.__afkAntFinal || '被侵蝕的瘋狂安塔瑞斯') &&    
+    if (state.antharas && mapState.current === 'antharas_lair' && mob.n === (window.__afkAntFinal || '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af') &&    
        
         typeof antharasClaimDailyClear === 'function') {
         let _antClaim = antharasClaimDailyClear();
         if (!_antClaim.ok) {
             if (_antClaim.storageError) {
                 mob.curHp = 1;
-                logSys('<span class="text-red-400 font-bold">安塔瑞斯通關紀錄暫時無法寫入，頭目恢復 1 HP；請再次攻擊重試。</span>');
+                logSys('<span class="text-red-400 font-bold">\u5b89\u5854\u745e\u65af\u901a\u95dc\u7d00\u9304\u66ab\u6642\u7121\u6cd5\u5beb\u5165\uff0c\u982d\u76ee\u6062\u5fa9 1 HP\uff1b\u8acb\u518d\u6b21\u653b\u64ca\u91cd\u8a66\u3002</span>');
                 return;
             }
             mob._dead = true; mob.curHp = 0;
             state.antharas = 0; state._antAdvance = false;
-            let _usedNames = (_antClaim.names || []).join('、') || '隊伍中的角色';
-            logSys(`<span class="text-amber-300 font-bold">${_usedNames} 今日已完成過安塔瑞斯副本，本次不重複結算通關與掉落。</span>`);
+            let _usedNames = (_antClaim.names || []).join('\u3001') || '\u968a\u4f0d\u4e2d\u7684\u89d2\u8272';
+            logSys(`<span class="text-amber-300 font-bold">${_usedNames} \u4eca\u65e5\u5df2\u5b8c\u6210\u904e\u5b89\u5854\u745e\u65af\u526f\u672c\uff0c\u672c\u6b21\u4e0d\u91cd\u8907\u7d50\u7b97\u901a\u95dc\u8207\u6389\u843d\u3002</span>`);
             setMapSelectors('town_witon'); changeMap(true);
             try { saveGame(); } catch (e) {}
             return;
@@ -422,8 +422,8 @@ function killMob(idx) {
     if (typeof necroBookOnKill === 'function') necroBookOnKill(mob);   
     if(typeof auditTrackKill === 'function') auditTrackKill(mob);   
     
-    let _hideKillMsg = (mob.race === '建築' && mob.noAutoTeleport);
-    if(!_hideKillMsg) logCombat(`擊敗了 <span class="${getMobColor(mob.lv)}">${mob.n}</span>！`, 'player-heavy');  
+    let _hideKillMsg = (mob.race === '\u5efa\u7bc9' && mob.noAutoTeleport);
+    if(!_hideKillMsg) logCombat(`\u64ca\u6557\u4e86 <span class="${getMobColor(mob.lv)}">${mob.n}</span>\uff01`, 'player-heavy');  
     
     let _expEach = mob.exp * (1 + partyExpBonusPct() / 100);
     let _petExpGain = Math.floor(_expEach * (1 + dollFieldVal('expBonus') / 100));   
@@ -452,7 +452,7 @@ function killMob(idx) {
             let _up = 0;
             while ((a.lv || 1) < (typeof window.__afkLvCap === 'function' ? window.__afkLvCap(a) : 100) && a.exp >= getExpReq(a.lv)) {     a.exp -= getExpReq(a.lv); a.lv++; if (a.lv >= 50) a.bonus = (a.bonus || 0) + 1; _up++; }   
             if ((a.lv || 1) >= (typeof window.__afkLvCap === 'function' ? window.__afkLvCap(a) : 100)) a.exp = 0;    
-            if (_up > 0) { try { if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); } catch (e) {} logCombat(`<span class="text-yellow-300 font-bold">協力傭兵 ${a._allyName} 升級了！目前 Lv.${a.lv}</span>`, 'mercenary'); try { renderSquadPanel(); } catch (e) {} }
+            if (_up > 0) { try { if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); } catch (e) {} logCombat(`<span class="text-yellow-300 font-bold">\u5354\u529b\u50ad\u5175 ${a._allyName} \u5347\u7d1a\u4e86\uff01\u76ee\u524d Lv.${a.lv}</span>`, 'mercenary'); try { renderSquadPanel(); } catch (e) {} }
         });
     }
     let _goldDropRate = mob.boss ? 1 : ((typeof window.__afkGoldRate === 'function') ? window.__afkGoldRate(mob) : 0.7);       
@@ -486,41 +486,41 @@ function killMob(idx) {
 
     
     {
-    if (mob.n === '卡瑞') {
+    if (mob.n === '\u5361\u745e') {
         ['item_dragon_claw', 'item_lizard_horn', 'item_crystal_ball', 'item_orc_amulet'].forEach(q => {
             let st = player.inv.find(i => i.id === q && i.cnt > 0);
             if (st) st.cnt--;
         });
         player.inv = player.inv.filter(i => i.cnt == null || i.cnt > 0);   
-        logSys('<span class="text-amber-300 font-bold">封印之物失去了力量：</span><span class="text-amber-200">飛龍的爪子、蜥蜴的角、水晶球、妖魔戰士護身符 各消耗了 1 個。</span>');
+        logSys('<span class="text-amber-300 font-bold">\u5c01\u5370\u4e4b\u7269\u5931\u53bb\u4e86\u529b\u91cf\uff1a</span><span class="text-amber-200">\u98db\u9f8d\u7684\u722a\u5b50\u3001\u8725\u8734\u7684\u89d2\u3001\u6c34\u6676\u7403\u3001\u5996\u9b54\u6230\u58eb\u8b77\u8eab\u7b26 \u5404\u6d88\u8017\u4e86 1 \u500b\u3002</span>');
     }
 
     
     if (player.masteryQuest === 'active' && MASTERY_DATA[player.cls] && mob.n === MASTERY_DATA[player.cls].boss
         && !player.inv.some(i => i.id === 'item_mastery_proof')) {
         gainItem('item_mastery_proof', 1);
-        logSys('<span class="text-amber-300 font-bold">✦ 你從強敵的殘骸中拾起了「精通之證」——回威頓村找漢吧。</span>');
+        logSys('<span class="text-amber-300 font-bold">\u2726 \u4f60\u5f9e\u5f37\u6575\u7684\u6b98\u9ab8\u4e2d\u62fe\u8d77\u4e86\u300c\u7cbe\u901a\u4e4b\u8b49\u300d\u2014\u2014\u56de\u5a01\u9813\u6751\u627e\u6f22\u5427\u3002</span>');
     }
 
     
-    { let main = questCls(player) === 'knight' && player.trialStage === 1 && mob.n === '黑暗妖精將軍' && !player.inv.some(i => i.id === 'item_dantes_letter');
-      let ally = mob.n === '黑暗妖精將軍' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_dantes_letter');
-      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_dantes_letter', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}取得了 丹特斯的召書。</span>`); } }
-    { let main = questCls(player) === 'elf' && player.trialStage === 1 && mob.n === '巨大兵蟻' && !player.inv.some(i => i.id === 'item_ancient_book');
-      let ally = mob.n === '巨大兵蟻' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_ancient_book');
-      if ((main || ally) && Math.random() < partyDropRate(0.05))     { let got = grantPartyStageQuestDrop('item_ancient_book', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}取得了 古代黑妖之秘笈。</span>`); } }
-    { let main = questCls(player) === 'dark' && player.trialStage === 1 && mob.n === '黑暗棲林者' && !player.inv.some(i => i.id === 'item_chaos_key');
-      let ally = mob.n === '黑暗棲林者' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_chaos_key');
-      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_chaos_key', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}取得了 混沌鑰匙。</span>`); } }
-    { let main = questCls(player) === 'royal' && player.trialStage === 1 && mob.n === '小惡魔' && !player.inv.some(i => i.id === 'item_royal_order');
-      let ally = mob.n === '小惡魔' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_royal_order');
-      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_royal_order', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}取得了 調職命令書。</span>`); } }   
+    { let main = questCls(player) === 'knight' && player.trialStage === 1 && mob.n === '\u9ed1\u6697\u5996\u7cbe\u5c07\u8ecd' && !player.inv.some(i => i.id === 'item_dantes_letter');
+      let ally = mob.n === '\u9ed1\u6697\u5996\u7cbe\u5c07\u8ecd' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_dantes_letter');
+      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_dantes_letter', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u53d6\u5f97\u4e86 \u4e39\u7279\u65af\u7684\u53ec\u66f8\u3002</span>`); } }
+    { let main = questCls(player) === 'elf' && player.trialStage === 1 && mob.n === '\u5de8\u5927\u5175\u87fb' && !player.inv.some(i => i.id === 'item_ancient_book');
+      let ally = mob.n === '\u5de8\u5927\u5175\u87fb' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_ancient_book');
+      if ((main || ally) && Math.random() < partyDropRate(0.05))     { let got = grantPartyStageQuestDrop('item_ancient_book', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u53d6\u5f97\u4e86 \u53e4\u4ee3\u9ed1\u5996\u4e4b\u79d8\u7b08\u3002</span>`); } }
+    { let main = questCls(player) === 'dark' && player.trialStage === 1 && mob.n === '\u9ed1\u6697\u68f2\u6797\u8005' && !player.inv.some(i => i.id === 'item_chaos_key');
+      let ally = mob.n === '\u9ed1\u6697\u68f2\u6797\u8005' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_chaos_key');
+      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_chaos_key', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u53d6\u5f97\u4e86 \u6df7\u6c8c\u9470\u5319\u3002</span>`); } }
+    { let main = questCls(player) === 'royal' && player.trialStage === 1 && mob.n === '\u5c0f\u60e1\u9b54' && !player.inv.some(i => i.id === 'item_royal_order');
+      let ally = mob.n === '\u5c0f\u60e1\u9b54' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_royal_order');
+      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_royal_order', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u53d6\u5f97\u4e86 \u8abf\u8077\u547d\u4ee4\u66f8\u3002</span>`); } }   
     { let main = questCls(player) === 'knight' && player.trialStage === 2 && mapState.current === 'elf_grave' && (player.inv || []).reduce((s, i) => s + (i.id === 'item_elf_whisper' ? (i.cnt || 0) : 0), 0) < 10;
       let ally = mapState.current === 'elf_grave' && typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_elf_whisper');
-      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_elf_whisper', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}拾起了 精靈的私語。</span>`); } }   
-    if (mob.n === '魔族暗殺團') {
-        { let main = questCls(player) === 'elf' && player.trialStage === 2 && !player.inv.some(i => i.id === 'item_sealed_intel'); let ally = typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_sealed_intel'); if (main || ally) { let got = grantPartyStageQuestDrop('item_sealed_intel', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}從魔族暗殺團身上取得了 密封的情報書。</span>`); } }
-        { let main = questCls(player) === 'mage' && player.trialStage === 1 && !player.inv.some(i => i.id === 'item_spy_report'); let ally = typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_spy_report'); if (main || ally) { let got = grantPartyStageQuestDrop('item_spy_report', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">✦ ${partyQuestDropSubject(got)}從魔族暗殺團身上取得了 間諜報告書。</span>`); } }
+      if ((main || ally) && Math.random() < partyDropRate(0.01)) { let got = grantPartyStageQuestDrop('item_elf_whisper', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u62fe\u8d77\u4e86 \u7cbe\u9748\u7684\u79c1\u8a9e\u3002</span>`); } }   
+    if (mob.n === '\u9b54\u65cf\u6697\u6bba\u5718') {
+        { let main = questCls(player) === 'elf' && player.trialStage === 2 && !player.inv.some(i => i.id === 'item_sealed_intel'); let ally = typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_sealed_intel'); if (main || ally) { let got = grantPartyStageQuestDrop('item_sealed_intel', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u5f9e\u9b54\u65cf\u6697\u6bba\u5718\u8eab\u4e0a\u53d6\u5f97\u4e86 \u5bc6\u5c01\u7684\u60c5\u5831\u66f8\u3002</span>`); } }
+        { let main = questCls(player) === 'mage' && player.trialStage === 1 && !player.inv.some(i => i.id === 'item_spy_report'); let ally = typeof allyStageQuestItemActive === 'function' && allyStageQuestItemActive('item_spy_report'); if (main || ally) { let got = grantPartyStageQuestDrop('item_spy_report', main); if (got.main || got.allies.length) logSys(`<span class="text-amber-300 font-bold">\u2726 ${partyQuestDropSubject(got)}\u5f9e\u9b54\u65cf\u6697\u6bba\u5718\u8eab\u4e0a\u53d6\u5f97\u4e86 \u9593\u8adc\u5831\u544a\u66f8\u3002</span>`); } }
     }
 
     
@@ -531,21 +531,21 @@ function killMob(idx) {
     if (mob.trollPlayer) {   
         if (!mob._siegePlayer && player.trollPlayers) player.trollPlayers = player.trollPlayers.filter(t => t && t.n !== mob.n);
         if (!mob._siegePlayer && typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(mob.n);
-        logSys(`<span class="text-amber-300 font-bold">你擊敗了 ${_trollDefeatNameHtml(mob)}，${_trollDefeatEnding()}</span>`);
+        logSys(`<span class="text-amber-300 font-bold">\u4f60\u64ca\u6557\u4e86 ${_trollDefeatNameHtml(mob)}\uff0c${_trollDefeatEnding()}</span>`);
         pledgeBonusDrop(mob, (typeof playerNpcDropRate === 'function') ? playerNpcDropRate(mob) : 0.10);   
         if (typeof playerNpcRelicDrop === 'function') playerNpcRelicDrop(mob);   
     }
 
     
     const dedicatedDropName = mob._giranGeneralLoot ? null : mob.n;
-    if (['安塔瑞斯', '法利昂', '巴拉卡斯', '林德拜爾'].includes(dedicatedDropName)) {
+    if (['\u5b89\u5854\u745e\u65af', '\u6cd5\u5229\u6602', '\u5df4\u62c9\u5361\u65af', '\u6797\u5fb7\u62dc\u723e'].includes(dedicatedDropName)) {
         if (Math.random() < partyDropRate(0.10)) {
             gainItem('item_dragon_egg', 1);
-            logSys('<span class="text-amber-300 font-bold">✦ 你從巨龍的殘骸中拾起了一顆「頑皮幼龍蛋」——它似乎在呼喚著什麼……</span>');
+            logSys('<span class="text-amber-300 font-bold">\u2726 \u4f60\u5f9e\u5de8\u9f8d\u7684\u6b98\u9ab8\u4e2d\u62fe\u8d77\u4e86\u4e00\u9846\u300c\u9811\u76ae\u5e7c\u9f8d\u86cb\u300d\u2014\u2014\u5b83\u4f3c\u4e4e\u5728\u547c\u559a\u8457\u4ec0\u9ebc\u2026\u2026</span>');
         }
         if (Math.random() < partyDropRate(0.10)) {
             gainItem('item_dragon_egg2', 1);
-            logSys('<span class="text-sky-300 font-bold">✦ 你從巨龍的殘骸中拾起了一顆「淘氣幼龍蛋」——蛋殼裡傳來調皮的騷動……</span>');
+            logSys('<span class="text-sky-300 font-bold">\u2726 \u4f60\u5f9e\u5de8\u9f8d\u7684\u6b98\u9ab8\u4e2d\u62fe\u8d77\u4e86\u4e00\u9846\u300c\u6dd8\u6c23\u5e7c\u9f8d\u86cb\u300d\u2014\u2014\u86cb\u6bbc\u88e1\u50b3\u4f86\u8abf\u76ae\u7684\u9a37\u52d5\u2026\u2026</span>');
         }
     }
 
@@ -566,7 +566,7 @@ function killMob(idx) {
         if(!DB.items[itemId]) return;          
         if(trialDropBlocked(itemId)) return;   
         if (typeof trialForced100 === 'function' && trialForced100(itemId)) { grantPartyTrialQuestDrop(itemId, 1); return; }   
-        let _clMult = (mob.n === '卡瑞' && itemId === 'wpn_dragonslayer') ? 1 : trialItemDropMult(itemId);   
+        let _clMult = (mob.n === '\u5361\u745e' && itemId === 'wpn_dragonslayer') ? 1 : trialItemDropMult(itemId);   
         let _relicX2 = !DB.items[itemId].relic ? 1 : (typeof window.__afkRelicDropMult === 'function' ? window.__afkRelicDropMult() : ((typeof mainPlayerHasEquippedEffect === 'function' && mainPlayerHasEquippedEffect('relicDropX2')) ? 2 : 1));       
         { let _rr = (typeof window.__afkRiftDrop === 'function') ? window.__afkRiftDrop(itemId, ratePct, mob) : null; if (_rr != null) { if (_rr > 0 && typeof window.__afkDropOdds === 'function') window.__afkDropOdds(itemId, Math.min(1, _rr / 100), ratePct); if (_rr > 0 && Math.random() < _rr / 100) { if (_afkDropBag) _afkDropBag.push([itemId, _rr / 100, ratePct]); else gainItem(itemId, 1); } return; } }  
         { let _pp = partyDropRate((ratePct * _dropBase * _clMult * _relicX2) / 100); if (typeof window.__afkDropOdds === 'function') window.__afkDropOdds(itemId, _pp, ratePct);     if(Math.random() < _pp) { if (_afkDropBag) _afkDropBag.push([itemId, _pp, ratePct]); else gainItem(itemId, 1); } }
@@ -574,7 +574,7 @@ function killMob(idx) {
     if (_afkDropBag) { try { window.__afkDropCap(_afkDropBag, mob); } catch (e) { _afkDropBag.forEach(x => gainItem(x[0], 1)); } }
 
     
-    if (!_kbNoReward && !mob.siegeV2 && (mob.lv || 0) >= 40 && mob.race !== '血盟') {   
+    if (!_kbNoReward && !mob.siegeV2 && (mob.lv || 0) >= 40 && mob.race !== '\u8840\u76df') {   
         let _panRate = mob.boss ? (mapState.current === 'dream_island' ? 0 : 0.01) : 0.0001;   
         let _panP = _panRate > 0 ? partyDropRate(_panRate * classicDropMult()) : 0;
         if (_panP > 0 && typeof window.__afkDropOdds === 'function') window.__afkDropOdds('*pan', _panP, 100);    
@@ -582,7 +582,7 @@ function killMob(idx) {
             const _PANACEA = ['panacea_str', 'panacea_dex', 'panacea_con', 'panacea_int', 'panacea_wis', 'panacea_cha'];
             let _pid = _PANACEA[Math.floor(Math.random() * _PANACEA.length)];
             gainItem(_pid, 1);
-            logSys(`<span class="text-pink-300 font-bold">✦ 罕見掉落！</span>你獲得了 <span class="text-pink-300 font-bold">${DB.items[_pid].n}</span>。`);
+            logSys(`<span class="text-pink-300 font-bold">\u2726 \u7f55\u898b\u6389\u843d\uff01</span>\u4f60\u7372\u5f97\u4e86 <span class="text-pink-300 font-bold">${DB.items[_pid].n}</span>\u3002`);
         }
     }
 
@@ -604,7 +604,7 @@ function killMob(idx) {
     }
     
     {
-        let _oreRates = { '石頭高崙':100, '鋼鐵高崙':100, '侏儒':50, '侏儒戰士':50, '黑騎士':50, '哈柏哥布林':50, '蜥蜴人':50 };
+        let _oreRates = { '\u77f3\u982d\u9ad8\u5d19':100, '\u92fc\u9435\u9ad8\u5d19':100, '\u4f8f\u5112':50, '\u4f8f\u5112\u6230\u58eb':50, '\u9ed1\u9a0e\u58eb':50, '\u54c8\u67cf\u54e5\u5e03\u6797':50, '\u8725\u8734\u4eba':50 };
         let _or = _oreRates[dedicatedDropName];
         if (!_kbNoReward && _or && Math.random() < partyDropRate(_or / 100 * classicDropMult())) gainItem('mat_silverore', 1);   
     }
@@ -654,7 +654,7 @@ function killMob(idx) {
         if (typeof window.__afkCrystalRate === 'function') _cr = window.__afkCrystalRate(mob, _cr);    
         if (_cr > 0 && Math.random() < partyDropRate(_cr * classicDropMult())) {
             gainItem('sherine_crystal', 1);
-            logSys(`<span class="c-sherine font-bold">✦✦ 席琳結晶 從 ${mob.n} 的殘骸中浮現！✦✦</span>`);
+            logSys(`<span class="c-sherine font-bold">\u2726\u2726 \u5e2d\u7433\u7d50\u6676 \u5f9e ${mob.n} \u7684\u6b98\u9ab8\u4e2d\u6d6e\u73fe\uff01\u2726\u2726</span>`);
         }
     }
     
@@ -709,7 +709,7 @@ function settleDeadMobs() {
         state._kbVictory = false;
         let _krm = KING_ROOMS[mapState.current];
         let _keyId = (_krm && _krm.key) || 'item_king_key';
-        let _keyNm = DB.items[_keyId] ? DB.items[_keyId].n : '鑰匙';
+        let _keyNm = DB.items[_keyId] ? DB.items[_keyId].n : '\u9470\u5319';
         let _hasKey = _krm && player.inv.some(i => i.id === _keyId && (i.cnt || 1) >= 1);
         if (_hasKey) {
             mapState.mobs = [null, null, null, null, null];
@@ -717,7 +717,7 @@ function settleDeadMobs() {
             mapState.targetIdx = -1;
             state._kbRespawnAt = state.ticks + 50;   
             if (!state.ff) { renderMobs(); updateUI(); }   
-            logSys(`<span class="text-amber-300 font-bold">⚔ ${_krm.dual ? '兩位神祇' : '軍王'}已倒下！室內怪物盡數消散…</span> 5 秒後將消耗 <span class="text-amber-300">1 把${_keyNm}</span>，${_krm.dual ? '神祇' : '軍王'}再度甦醒。`);
+            logSys(`<span class="text-amber-300 font-bold">\u2694 ${_krm.dual ? '\u5169\u4f4d\u795e\u7947' : '\u8ecd\u738b'}\u5df2\u5012\u4e0b\uff01\u5ba4\u5167\u602a\u7269\u76e1\u6578\u6d88\u6563\u2026</span> 5 \u79d2\u5f8c\u5c07\u6d88\u8017 <span class="text-amber-300">1 \u628a${_keyNm}</span>\uff0c${_krm.dual ? '\u795e\u7947' : '\u8ecd\u738b'}\u518d\u5ea6\u7526\u9192\u3002`);
         } else {
             kbVictoryTeleport();
         }
@@ -740,7 +740,7 @@ function settleDeadMobs() {
 }
 
 function kbVictoryTeleport() {
-    logSys('<span class="text-amber-300 font-bold">⚔ 你擊敗了軍王！封印之力消散，將你送回了安全之地。</span>');
+    logSys('<span class="text-amber-300 font-bold">\u2694 \u4f60\u64ca\u6557\u4e86\u8ecd\u738b\uff01\u5c01\u5370\u4e4b\u529b\u6d88\u6563\uff0c\u5c07\u4f60\u9001\u56de\u4e86\u5b89\u5168\u4e4b\u5730\u3002</span>');
     let _kingRegion = (typeof mapRegionOf === 'function') ? mapRegionOf(mapState.current) : null;   
     setMapSelectors(siegeVictoryActive() ? victoryCityCfg().castle : getLastTown());   
     changeMap(true);   
@@ -755,7 +755,7 @@ function kbRoomRespawn() {
     let _kr = KING_ROOMS[mapState.current];
     if (!_kr) { state._kbRespawnAt = null; return; }
     let _keyId = _kr.key || 'item_king_key';
-    let _keyNm = DB.items[_keyId] ? DB.items[_keyId].n : '鑰匙';
+    let _keyNm = DB.items[_keyId] ? DB.items[_keyId].n : '\u9470\u5319';
     let _ki = player.inv.findIndex(i => i.id === _keyId && (i.cnt || 1) >= 1);
     if (_ki < 0) { kbVictoryTeleport(); return; }   
     let _kit = player.inv[_ki];
@@ -764,7 +764,7 @@ function kbRoomRespawn() {
     else { spawnMob(1); spawnMob(0); spawnMob(2); }                  
     mapState.spawnAt = [null, null, null, null, null];
     mapState.targetIdx = -1;
-    logSys(`<span class="text-amber-300 font-bold">你消耗了 1 把 ${_keyNm}，${_kr.dual ? '兩位神祇' : '軍王'}再度甦醒！</span>`);
+    logSys(`<span class="text-amber-300 font-bold">\u4f60\u6d88\u8017\u4e86 1 \u628a ${_keyNm}\uff0c${_kr.dual ? '\u5169\u4f4d\u795e\u7947' : '\u8ecd\u738b'}\u518d\u5ea6\u7526\u9192\uff01</span>`);
     if (!state.ff) { renderTabs(true); renderMobs(); updateUI(); saveGame(); }   
 }
 
@@ -804,7 +804,7 @@ function enterPrideFloor(n) {
         document.getElementById('town-view').classList.add('hidden');
         document.getElementById('town-view').classList.remove('flex');
         mapPanel.classList.remove('flex-1', 'overflow-hidden');
-        logSys(`<span class="text-rose-200 font-bold">--- 傲慢之塔 ${n}F ---</span>`);
+        logSys(`<span class="text-rose-200 font-bold">--- \u50b2\u6162\u4e4b\u5854 ${n}F ---</span>`);
         renderMobs();
         syncMapSelectors();
         updateUI();
@@ -814,15 +814,15 @@ function enterPrideFloor(n) {
 function startPrideClimb(ranked) {
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('pride_f2')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法進入傲慢之塔。'); return;
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u9032\u5165\u50b2\u6162\u4e4b\u5854\u3002'); return;
     }
     state.prideClimb = true;
     state.prideRanked = !!ranked;
     state.prideFloor = 2;
     state.prideStartMs = Date.now();
     logSys(ranked
-        ? '<span class="text-amber-300 font-bold">🏆 排名挑戰開始！</span><span class="text-amber-200"> 即使持有支配符也無法使用傳送術與瞬間移動卷軸；回村或擊敗 100 樓頭目時結算。</span>'
-        : '<span class="text-rose-300 font-bold">🗼 你踏入傲慢之塔，開始向上攀登……</span>');
+        ? '<span class="text-amber-300 font-bold">\ud83c\udfc6 \u6392\u540d\u6311\u6230\u958b\u59cb\uff01</span><span class="text-amber-200"> \u5373\u4f7f\u6301\u6709\u652f\u914d\u7b26\u4e5f\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u8207\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\uff1b\u56de\u6751\u6216\u64ca\u6557 100 \u6a13\u982d\u76ee\u6642\u7d50\u7b97\u3002</span>'
+        : '<span class="text-rose-300 font-bold">\ud83d\uddfc \u4f60\u8e0f\u5165\u50b2\u6162\u4e4b\u5854\uff0c\u958b\u59cb\u5411\u4e0a\u6500\u767b\u2026\u2026</span>');
     enterPrideFloor(2);
     saveGame();
 }
@@ -832,18 +832,18 @@ function prideOnBossKill() {
     let isBossFloor = (floor % 10 === 0);   
     if (isBossFloor) {
         if (floor === 10) player.prideBeatJenis = true;   
-        logSys(`<span class="text-amber-300 font-bold">⚔ 你擊敗了 傲慢之塔 ${floor} 樓的頭目！</span>` + (floor === 10 ? '<span class="text-amber-200"> 傲慢之塔 2~10 樓 已開放，可於入口直接挑戰。</span>' : ''));
+        logSys(`<span class="text-amber-300 font-bold">\u2694 \u4f60\u64ca\u6557\u4e86 \u50b2\u6162\u4e4b\u5854 ${floor} \u6a13\u7684\u982d\u76ee\uff01</span>` + (floor === 10 ? '<span class="text-amber-200"> \u50b2\u6162\u4e4b\u5854 2~10 \u6a13 \u5df2\u958b\u653e\uff0c\u53ef\u65bc\u5165\u53e3\u76f4\u63a5\u6311\u6230\u3002</span>' : ''));
     }
     let next = floor + 1;
     if (DB.maps['pride_f' + next]) {   
         logSys(isBossFloor
-            ? `<span class="text-rose-300 font-bold">封印解除，你前往 傲慢之塔 ${next}F！</span>`
-            : `<span class="text-rose-300 font-bold">你踏上往上層的樓梯，前往 傲慢之塔 ${next}F！</span>`);
+            ? `<span class="text-rose-300 font-bold">\u5c01\u5370\u89e3\u9664\uff0c\u4f60\u524d\u5f80 \u50b2\u6162\u4e4b\u5854 ${next}F\uff01</span>`
+            : `<span class="text-rose-300 font-bold">\u4f60\u8e0f\u4e0a\u5f80\u4e0a\u5c64\u7684\u6a13\u68af\uff0c\u524d\u5f80 \u50b2\u6162\u4e4b\u5854 ${next}F\uff01</span>`);
         enterPrideFloor(next);
         if (!state.ff) saveGame();
     } else {   
         prideRecord(floor);
-        prideEndClimb(`<span class="text-rose-200">你已抵達目前開放樓層的頂端（${floor}F），被送回了傲慢之塔入口。（更高樓層敬請期待後續更新）</span>`);
+        prideEndClimb(`<span class="text-rose-200">\u4f60\u5df2\u62b5\u9054\u76ee\u524d\u958b\u653e\u6a13\u5c64\u7684\u9802\u7aef\uff08${floor}F\uff09\uff0c\u88ab\u9001\u56de\u4e86\u50b2\u6162\u4e4b\u5854\u5165\u53e3\u3002\uff08\u66f4\u9ad8\u6a13\u5c64\u656c\u8acb\u671f\u5f85\u5f8c\u7e8c\u66f4\u65b0\uff09</span>`);
     }
 }
 
@@ -880,7 +880,7 @@ function enterOblivionMap(mapKey) {
         document.getElementById('town-view').classList.remove('flex');
         mapPanel.classList.remove('flex-1', 'overflow-hidden');
         const areaName=ANTHARAS_AREA_NAMES[mapKey] || mapDisplayName(mapKey) ||
-            (mapKey==='oblivion_island'?'遺忘之島':mapKey==='oblivion_travel'?'遺忘之島途中':mapKey);
+            (mapKey==='oblivion_island'?'\u907a\u5fd8\u4e4b\u5cf6':mapKey==='oblivion_travel'?'\u907a\u5fd8\u4e4b\u5cf6\u9014\u4e2d':mapKey);
         logSys(`<span class="text-cyan-200 font-bold">--- ${areaName} ---</span>`);
         renderMobs();
         syncMapSelectors();
@@ -892,13 +892,13 @@ function enterOblivionMap(mapKey) {
 function startOblivion() {
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('oblivion_travel')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法出發。'); return;
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u51fa\u767c\u3002'); return;
     }
-    if ((player.gold || 0) < 100000) { logSys('<span class="text-red-400">金幣不足（前往遺忘之島需 100,000 金幣）。</span>'); return; }
+    if ((player.gold || 0) < 100000) { logSys('<span class="text-red-400">\u91d1\u5e63\u4e0d\u8db3\uff08\u524d\u5f80\u907a\u5fd8\u4e4b\u5cf6\u9700 100,000 \u91d1\u5e63\uff09\u3002</span>'); return; }
     player.gold -= 100000;
     state.oblivion = 'travel';
     state._oblivionAdvance = false;
-    logSys('<span class="text-cyan-300 font-bold">⛵ 你搭上依斯巴的船，前往遺忘之島……</span><span class="text-cyan-200"> 旅途中無法選擇地圖，也無法使用傳送術與瞬間移動卷軸。</span>');
+    logSys('<span class="text-cyan-300 font-bold">\u26f5 \u4f60\u642d\u4e0a\u4f9d\u65af\u5df4\u7684\u8239\uff0c\u524d\u5f80\u907a\u5fd8\u4e4b\u5cf6\u2026\u2026</span><span class="text-cyan-200"> \u65c5\u9014\u4e2d\u7121\u6cd5\u9078\u64c7\u5730\u5716\uff0c\u4e5f\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u8207\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\u3002</span>');
     enterOblivionMap('oblivion_travel');
     updateUI();
     saveGame();
@@ -908,7 +908,7 @@ function startOblivion() {
 
 
 const ANTHARAS_AREAS = ['antharas_nest_1', 'antharas_nest_2', 'antharas_nest_3', 'antharas_lair'];
-const ANTHARAS_AREA_NAMES = { antharas_nest_1: '侵蝕的安塔瑞斯巢穴入口', antharas_nest_2: '侵蝕的安塔瑞斯巢穴通道', antharas_nest_3: '侵蝕的安塔瑞斯巢穴深處', antharas_lair: '侵蝕的安塔瑞斯棲息地' };
+const ANTHARAS_AREA_NAMES = { antharas_nest_1: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u5165\u53e3', antharas_nest_2: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u901a\u9053', antharas_nest_3: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u6df1\u8655', antharas_lair: '\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u68f2\u606f\u5730' };
 const ANTHARAS_AREA_BOSS = { antharas_nest_1: 'ant_kama_flame_king', antharas_nest_2: 'ant_kama_nan_king', antharas_nest_3: 'ant_kama_king', antharas_lair: 'ant_antharas_eroded' };
 const ANTHARAS_ROLE_DAY_KEY = 'fb5_antharas_role_clear_day_v2_';
 function antharasDayKey() { return Math.floor((Date.now() + 8 * 3600000) / 86400000); }   
@@ -922,7 +922,7 @@ function antharasRoleRef(role, slotN) {
     return {
         role: role,
         slot: slot,
-        name: role.name || role._allyName || ('存檔 ' + (slot || '?')),
+        name: role.name || role._allyName || ('\u5b58\u6a94 ' + (slot || '?')),
         identity: identity,
         classicMode: !!role.classicMode,
         savedDay: Math.max(0, Math.floor(Number(role.antharasClearDay) || 0))
@@ -988,27 +988,27 @@ function antharasClaimDailyClear() {
     return { ok: true, names: refs.map(ref => ref.name), storageError: false };
 }
 function antharasEnter() {   
-    if (state.antharas) { logSys('你已身在侵蝕的安塔瑞斯巢穴之中。'); return; }
+    if (state.antharas) { logSys('\u4f60\u5df2\u8eab\u5728\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u4e4b\u4e2d\u3002'); return; }
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('antharas_nest_1')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法進入。'); return;
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u9032\u5165\u3002'); return;
     }
     let used = antharasPartyUsedToday();
     if (used.length) {
-        logSys(`<span class="text-amber-300">隊伍中的 ${used.map(ref => ref.name).join('、')} 今日已通關；請更換或解散已使用次數的傭兵後再進入（UTC+8 凌晨 12 點重置）。</span>`);
+        logSys(`<span class="text-amber-300">\u968a\u4f0d\u4e2d\u7684 ${used.map(ref => ref.name).join('\u3001')} \u4eca\u65e5\u5df2\u901a\u95dc\uff1b\u8acb\u66f4\u63db\u6216\u89e3\u6563\u5df2\u4f7f\u7528\u6b21\u6578\u7684\u50ad\u5175\u5f8c\u518d\u9032\u5165\uff08UTC+8 \u51cc\u6668 12 \u9ede\u91cd\u7f6e\uff09\u3002</span>`);
         return;
     }
     state.antharas = 1; state._antAdvance = false;
-    logSys('<span class="text-amber-300 font-bold">🐉 你踏入了侵蝕的安塔瑞斯巢穴……</span><span class="text-amber-200"> 區內無法選擇地圖，也無法使用傳送術與瞬間移動卷軸；擊敗各區頭目將自動深入。</span>');
+    logSys('<span class="text-amber-300 font-bold">\ud83d\udc09 \u4f60\u8e0f\u5165\u4e86\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u2026\u2026</span><span class="text-amber-200"> \u5340\u5167\u7121\u6cd5\u9078\u64c7\u5730\u5716\uff0c\u4e5f\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u8207\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\uff1b\u64ca\u6557\u5404\u5340\u982d\u76ee\u5c07\u81ea\u52d5\u6df1\u5165\u3002</span>');
     enterOblivionMap('antharas_nest_1');
     try { if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal(); } catch (e) {}
     updateUI(); saveGame();
 }
 function antharasOnBossKill(bossName) {   
     if (!state.antharas) return;
-    if (bossName === (window.__afkAntFinal || '被侵蝕的瘋狂安塔瑞斯')) {    
+    if (bossName === (window.__afkAntFinal || '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af')) {    
         state.antharas = 0; state._antAdvance = false;
-        logSys('<span class="text-amber-300 font-bold">🏆 你擊敗了' + (window.__afkAntFinal || '被侵蝕的瘋狂安塔瑞斯') + '，淨化了巢穴！</span>主戰角色與本次出戰傭兵的今日通關次數均已消耗，自動返回威頓村。');
+        logSys('<span class="text-amber-300 font-bold">\ud83c\udfc6 \u4f60\u64ca\u6557\u4e86' + (window.__afkAntFinal || '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af') + '\uff0c\u6de8\u5316\u4e86\u5de2\u7a74\uff01</span>\u4e3b\u6230\u89d2\u8272\u8207\u672c\u6b21\u51fa\u6230\u50ad\u5175\u7684\u4eca\u65e5\u901a\u95dc\u6b21\u6578\u5747\u5df2\u6d88\u8017\uff0c\u81ea\u52d5\u8fd4\u56de\u5a01\u9813\u6751\u3002');
         setMapSelectors('town_witon'); changeMap(true);
         if (!state.ff) saveGame();
         return;
@@ -1016,17 +1016,17 @@ function antharasOnBossKill(bossName) {
     let next = Math.min(ANTHARAS_AREAS.length, (state.antharas || 1) + 1);
     state.antharas = next;
     let key = ANTHARAS_AREAS[next - 1];
-    logSys(`<span class="text-amber-300 font-bold">🐉 頭目倒下，你繼續深入——${ANTHARAS_AREA_NAMES[key]}。</span>`);
+    logSys(`<span class="text-amber-300 font-bold">\ud83d\udc09 \u982d\u76ee\u5012\u4e0b\uff0c\u4f60\u7e7c\u7e8c\u6df1\u5165\u2014\u2014${ANTHARAS_AREA_NAMES[key]}\u3002</span>`);
     enterOblivionMap(key);
     if (!state.ff) saveGame();
 }
 
-const ANT_HELPER_ROLES = { guard: '護衛', resist: '抵抗', precision: '精準', destroy: '破壞' };
+const ANT_HELPER_ROLES = { guard: '\u8b77\u885b', resist: '\u62b5\u6297', precision: '\u7cbe\u6e96', destroy: '\u7834\u58de' };
 const ANT_HELPER_DESC = {
-    guard: '主玩家額外獲得指定傭兵 10% MR 的傷害減免（最高 20%）',
-    resist: '主玩家額外獲得指定傭兵 100% 的地屬性抗性（最高 +30）',
-    precision: '主玩家額外獲得指定傭兵 5% 等級的額外命中（最高 +20）',
-    destroy: '主玩家額外獲得指定傭兵 5% 的近距離傷害、遠距離傷害、魔法傷害、額外魔法點數（每項最高 +20）'
+    guard: '\u4e3b\u73a9\u5bb6\u984d\u5916\u7372\u5f97\u6307\u5b9a\u50ad\u5175 10% MR \u7684\u50b7\u5bb3\u6e1b\u514d\uff08\u6700\u9ad8 20%\uff09',
+    resist: '\u4e3b\u73a9\u5bb6\u984d\u5916\u7372\u5f97\u6307\u5b9a\u50ad\u5175 100% \u7684\u5730\u5c6c\u6027\u6297\u6027\uff08\u6700\u9ad8 +30\uff09',
+    precision: '\u4e3b\u73a9\u5bb6\u984d\u5916\u7372\u5f97\u6307\u5b9a\u50ad\u5175 5% \u7b49\u7d1a\u7684\u984d\u5916\u547d\u4e2d\uff08\u6700\u9ad8 +20\uff09',
+    destroy: '\u4e3b\u73a9\u5bb6\u984d\u5916\u7372\u5f97\u6307\u5b9a\u50ad\u5175 5% \u7684\u8fd1\u8ddd\u96e2\u50b7\u5bb3\u3001\u9060\u8ddd\u96e2\u50b7\u5bb3\u3001\u9b54\u6cd5\u50b7\u5bb3\u3001\u984d\u5916\u9b54\u6cd5\u9ede\u6578\uff08\u6bcf\u9805\u6700\u9ad8 +20\uff09'
 };
 function antharasHelperSlots() { let h = player.antharasHelpers || {}; return Object.keys(h).map(k => h[k] && String(h[k].slot)).filter(Boolean); }
 function _antReadSlotStats(slotN) {   
@@ -1037,25 +1037,25 @@ function _antReadSlotStats(slotN) {
         if (!p || !p.cls) return null;
         if (!!p.classicMode !== !!player.classicMode) return null;
         let d = p.d || {};
-        return { slot: String(slotN), enSeed: p.enSeed || ('legacy|' + (p.name || '') + '|' + p.cls), name: p.name || ('存檔' + slotN), lv: p.lv || 1, mr: d.mr || 0, resEarth: d.resEarth || 0,
+        return { slot: String(slotN), enSeed: p.enSeed || ('legacy|' + (p.name || '') + '|' + p.cls), name: p.name || ('\u5b58\u6a94' + slotN), lv: p.lv || 1, mr: d.mr || 0, resEarth: d.resEarth || 0,
                  meleeDmg: d.meleeDmg || 0, rangedDmg: d.rangedDmg || 0, magicDmg: d.magicDmg || 0, sp: (d.intSp || 0) + (d.itemSp || 0) };
     } catch (e) { return null; }
 }
 function antharasHelperAssign(role, slotN) {
     if (!ANT_HELPER_ROLES[role]) return;
     player.antharasHelpers = player.antharasHelpers || {};
-    if (player.allies && player.allies.some(a => a && String(a._slot) === String(slotN))) { logSys('<span class="text-red-400">該角色已受僱為傭兵，請先解僱再指定為助戰者。</span>'); return; }
-    if (antharasHelperSlots().includes(String(slotN))) { logSys('<span class="text-red-400">該角色已擔任其他職務的助戰者。</span>'); return; }
+    if (player.allies && player.allies.some(a => a && String(a._slot) === String(slotN))) { logSys('<span class="text-red-400">\u8a72\u89d2\u8272\u5df2\u53d7\u50f1\u70ba\u50ad\u5175\uff0c\u8acb\u5148\u89e3\u50f1\u518d\u6307\u5b9a\u70ba\u52a9\u6230\u8005\u3002</span>'); return; }
+    if (antharasHelperSlots().includes(String(slotN))) { logSys('<span class="text-red-400">\u8a72\u89d2\u8272\u5df2\u64d4\u4efb\u5176\u4ed6\u8077\u52d9\u7684\u52a9\u6230\u8005\u3002</span>'); return; }
     let snap = _antReadSlotStats(slotN);
-    if (!snap) { logSys('<span class="text-red-400">該存檔位沒有可用的同模式角色。</span>'); return; }
+    if (!snap) { logSys('<span class="text-red-400">\u8a72\u5b58\u6a94\u4f4d\u6c92\u6709\u53ef\u7528\u7684\u540c\u6a21\u5f0f\u89d2\u8272\u3002</span>'); return; }
     player.antharasHelpers[role] = snap;
-    logSys(`<span class="text-emerald-300">已指定 ${snap.name}（Lv.${snap.lv}）擔任「${ANT_HELPER_ROLES[role]}」助戰者。</span>`);
+    logSys(`<span class="text-emerald-300">\u5df2\u6307\u5b9a ${snap.name}\uff08Lv.${snap.lv}\uff09\u64d4\u4efb\u300c${ANT_HELPER_ROLES[role]}\u300d\u52a9\u6230\u8005\u3002</span>`);
     calcStats(); saveGame(); updateUI();
     let _c = document.getElementById('interaction-content'); if (_c) renderDorugaBell(_c);
 }
 function antharasHelperRemove(role) {
     if (!player.antharasHelpers || !player.antharasHelpers[role]) return;
-    logSys(`已解除「${ANT_HELPER_ROLES[role]}」助戰者 ${player.antharasHelpers[role].name}。`);
+    logSys(`\u5df2\u89e3\u9664\u300c${ANT_HELPER_ROLES[role]}\u300d\u52a9\u6230\u8005 ${player.antharasHelpers[role].name}\u3002`);
     delete player.antharasHelpers[role];
     calcStats(); saveGame(); updateUI();
     let _c = document.getElementById('interaction-content'); if (_c) renderDorugaBell(_c);
@@ -1067,7 +1067,7 @@ function antharasRefreshHelpers() {
         let cur = h[role]; if (!cur) return;
         let fresh = _antReadSlotStats(cur.slot);
         if (!fresh || (cur.enSeed && fresh.enSeed && cur.enSeed !== fresh.enSeed)) {
-            removed.push(`${ANT_HELPER_ROLES[role]}：${cur.name || ('存檔' + cur.slot)}`);
+            removed.push(`${ANT_HELPER_ROLES[role]}\uff1a${cur.name || ('\u5b58\u6a94' + cur.slot)}`);
             delete h[role]; changed = true; return;
         }
         if (JSON.stringify(cur) !== JSON.stringify(fresh)) { h[role] = fresh; changed = true; }
@@ -1076,7 +1076,7 @@ function antharasRefreshHelpers() {
         player.antharasHelpers = h;
         calcStats(); saveGame(); updateUI();
     }
-    if (removed.length) logSys(`<span class="text-amber-300">助戰來源角色已刪除或重建，已自動解除：${removed.join('、')}。</span>`);
+    if (removed.length) logSys(`<span class="text-amber-300">\u52a9\u6230\u4f86\u6e90\u89d2\u8272\u5df2\u522a\u9664\u6216\u91cd\u5efa\uff0c\u5df2\u81ea\u52d5\u89e3\u9664\uff1a${removed.join('\u3001')}\u3002</span>`);
 }
 function renderDorugaBell(div) {   
     antharasRefreshHelpers();
@@ -1088,16 +1088,16 @@ function renderDorugaBell(div) {
     let h = player.antharasHelpers || {};
     let rows = Object.keys(ANT_HELPER_ROLES).map(role => {
         let cur = h[role];
-        let curTxt = cur ? `<span class="text-emerald-300 font-bold">${cur.name}</span><span class="text-slate-400">（Lv.${cur.lv}·存檔${cur.slot}）</span> <button onclick="antharasHelperRemove('${role}')" class="btn bg-rose-800 hover:bg-rose-700 border-rose-600 text-xs px-2 py-0.5 rounded">解除</button>`
-                         : (avail.length ? avail.map(s => { let st = _antReadSlotStats(s); return `<button onclick="antharasHelperAssign('${role}','${s}')" class="btn bg-slate-700 hover:bg-slate-600 border-slate-500 text-xs px-2 py-0.5 rounded">${st.name} Lv.${st.lv}</button>`; }).join(' ') : '<span class="text-slate-500">（沒有可指定的未雇傭角色）</span>');
+        let curTxt = cur ? `<span class="text-emerald-300 font-bold">${cur.name}</span><span class="text-slate-400">\uff08Lv.${cur.lv}·\u5b58\u6a94${cur.slot}\uff09</span> <button onclick="antharasHelperRemove('${role}')" class="btn bg-rose-800 hover:bg-rose-700 border-rose-600 text-xs px-2 py-0.5 rounded">\u89e3\u9664</button>`
+                         : (avail.length ? avail.map(s => { let st = _antReadSlotStats(s); return `<button onclick="antharasHelperAssign('${role}','${s}')" class="btn bg-slate-700 hover:bg-slate-600 border-slate-500 text-xs px-2 py-0.5 rounded">${st.name} Lv.${st.lv}</button>`; }).join(' ') : '<span class="text-slate-500">\uff08\u6c92\u6709\u53ef\u6307\u5b9a\u7684\u672a\u96c7\u50ad\u89d2\u8272\uff09</span>');
         return `<div class="mb-2"><div class="font-bold text-amber-200">${ANT_HELPER_ROLES[role]}</div><div class="text-xs text-slate-400 mb-1">${ANT_HELPER_DESC[role]}</div><div>${curTxt}</div></div>`;
     }).join('');
     div.innerHTML = `
       <div class="text-sm space-y-3">
-        <div class="text-slate-300">被侵蝕的龍之巢穴就在村外的地底深處。每個角色每天可擔任主戰或傭兵通關一次；成功時主戰與所有出戰傭兵都會消耗今日次數（UTC+8 凌晨 12 點重置），挑戰失敗不消耗。區內無法選擇地圖，也無法使用傳送術與瞬間移動卷軸。</div>
-        ${cleared ? `<div class="text-xs text-amber-300">今日已使用次數：${usedToday.map(ref => ref.name).join('、')}</div>` : ''}
-        <button onclick="antharasEnter()" ${cleared ? 'disabled' : ''} class="btn w-full font-bold py-2 rounded ${cleared ? 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed' : 'bg-amber-700 hover:bg-amber-600 border-amber-500'}">${cleared ? '隊伍有角色今日已通關' : '🐉 進入 侵蝕的安塔瑞斯巢穴'}</button>
-        <div class="border-t border-slate-700 pt-2"><div class="font-bold text-amber-300 mb-2">助戰者設定（最多 4 位·未雇傭角色）</div><div class="text-xs text-slate-400 mb-2">每次對話都會依來源角色的最新存檔刷新助戰能力；若角色遭刪除或在同一存檔位重建，將自動解除。助戰限制只套用目前角色的傭兵名單，不影響同模式其他角色。</div>${rows}</div>
+        <div class="text-slate-300">\u88ab\u4fb5\u8755\u7684\u9f8d\u4e4b\u5de2\u7a74\u5c31\u5728\u6751\u5916\u7684\u5730\u5e95\u6df1\u8655\u3002\u6bcf\u500b\u89d2\u8272\u6bcf\u5929\u53ef\u64d4\u4efb\u4e3b\u6230\u6216\u50ad\u5175\u901a\u95dc\u4e00\u6b21\uff1b\u6210\u529f\u6642\u4e3b\u6230\u8207\u6240\u6709\u51fa\u6230\u50ad\u5175\u90fd\u6703\u6d88\u8017\u4eca\u65e5\u6b21\u6578\uff08UTC+8 \u51cc\u6668 12 \u9ede\u91cd\u7f6e\uff09\uff0c\u6311\u6230\u5931\u6557\u4e0d\u6d88\u8017\u3002\u5340\u5167\u7121\u6cd5\u9078\u64c7\u5730\u5716\uff0c\u4e5f\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u8207\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\u3002</div>
+        ${cleared ? `<div class="text-xs text-amber-300">\u4eca\u65e5\u5df2\u4f7f\u7528\u6b21\u6578\uff1a${usedToday.map(ref => ref.name).join('\u3001')}</div>` : ''}
+        <button onclick="antharasEnter()" ${cleared ? 'disabled' : ''} class="btn w-full font-bold py-2 rounded ${cleared ? 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed' : 'bg-amber-700 hover:bg-amber-600 border-amber-500'}">${cleared ? '\u968a\u4f0d\u6709\u89d2\u8272\u4eca\u65e5\u5df2\u901a\u95dc' : '\ud83d\udc09 \u9032\u5165 \u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74'}</button>
+        <div class="border-t border-slate-700 pt-2"><div class="font-bold text-amber-300 mb-2">\u52a9\u6230\u8005\u8a2d\u5b9a\uff08\u6700\u591a 4 \u4f4d·\u672a\u96c7\u50ad\u89d2\u8272\uff09</div><div class="text-xs text-slate-400 mb-2">\u6bcf\u6b21\u5c0d\u8a71\u90fd\u6703\u4f9d\u4f86\u6e90\u89d2\u8272\u7684\u6700\u65b0\u5b58\u6a94\u5237\u65b0\u52a9\u6230\u80fd\u529b\uff1b\u82e5\u89d2\u8272\u906d\u522a\u9664\u6216\u5728\u540c\u4e00\u5b58\u6a94\u4f4d\u91cd\u5efa\uff0c\u5c07\u81ea\u52d5\u89e3\u9664\u3002\u52a9\u6230\u9650\u5236\u53ea\u5957\u7528\u76ee\u524d\u89d2\u8272\u7684\u50ad\u5175\u540d\u55ae\uff0c\u4e0d\u5f71\u97ff\u540c\u6a21\u5f0f\u5176\u4ed6\u89d2\u8272\u3002</div>${rows}</div>
       </div>`;
 }
 
@@ -1108,7 +1108,7 @@ function antEyeTryTrigger() {
     player.statuses.stone = 0;                       
     player._eyePetrifyUntil = state.ticks + 6000;    
     player._eyePetrifyCdUntil = state.ticks + 36000; 
-    logCombat('<span class="font-bold" style="color:#fcd34d;text-shadow:0 0 6px #b45309;">【地龍之魔眼】</span>魔眼睜開，石化瞬間崩解！10 分鐘內免疫石化，額外傷害／額外命中／ER +5。', 'player-special');
+    logCombat('<span class="font-bold" style="color:#fcd34d;text-shadow:0 0 6px #b45309;">\u3010\u5730\u9f8d\u4e4b\u9b54\u773c\u3011</span>\u9b54\u773c\u775c\u958b\uff0c\u77f3\u5316\u77ac\u9593\u5d29\u89e3\uff0110 \u5206\u9418\u5167\u514d\u75ab\u77f3\u5316\uff0c\u984d\u5916\u50b7\u5bb3\uff0f\u984d\u5916\u547d\u4e2d\uff0fER +5\u3002', 'player-special');
     calcStats();
     return true;
 }
@@ -1120,11 +1120,11 @@ function antPointsAdd(n) { let v = antPointsGet() + Math.floor(n); _lzSet(_antPo
 function antPointsExchange(itemId) {   
     let per = ANT_POINT_VALUES[itemId]; if (!per) return;
     let inst = player.inv.find(i => i.id === itemId && (i.cnt || 0) > 0);
-    if (!inst) { logSys('<span class="text-red-400">身上沒有這種材料。</span>'); return; }
+    if (!inst) { logSys('<span class="text-red-400">\u8eab\u4e0a\u6c92\u6709\u9019\u7a2e\u6750\u6599\u3002</span>'); return; }
     let cnt = inst.cnt || 1;
     player.inv = player.inv.filter(i => i.uid !== inst.uid);
     let total = antPointsAdd(per * cnt);
-    logSys(`<span class="text-emerald-300">兌換 ${DB.items[itemId].n} ×${cnt} → 積分 +${per * cnt}（目前 ${total} 分）。</span>`);
+    logSys(`<span class="text-emerald-300">\u514c\u63db ${DB.items[itemId].n} ×${cnt} \u2192 \u7a4d\u5206 +${per * cnt}\uff08\u76ee\u524d ${total} \u5206\uff09\u3002</span>`);
     saveGame(); updateUI(); renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderRileyAide(_c);
 }
@@ -1139,7 +1139,7 @@ const ANT_HEIRLOOM_POOL = [
     ['rng_sage', 0.5], ['acc_thebes_horus', 0.5], ['acc_thebes_anubis', 0.5], ['blt_thebes_osiris', 0.5]
 ];
 function antHeirloomOpen() {
-    if (antPointsGet() < 10) { logSys('<span class="text-red-400">積分不足（開啟一次需 10 積分）。</span>'); return; }
+    if (antPointsGet() < 10) { logSys('<span class="text-red-400">\u7a4d\u5206\u4e0d\u8db3\uff08\u958b\u555f\u4e00\u6b21\u9700 10 \u7a4d\u5206\uff09\u3002</span>'); return; }
     _lzSet(_antPointsKey(), String(antPointsGet() - 10));
     player.antHeirSeq = (player.antHeirSeq || 0) + 1;   
     let r = _seededFloat((player.seedOrigin || player.enSeed) + '|antheir|' + player.antHeirSeq) * 100, acc = 0, pick = null;
@@ -1147,15 +1147,15 @@ function antHeirloomOpen() {
     if (!pick) pick = 'gold_1m';
     if (pick === 'gold_1m') {
         player.gold += 1000000;
-        logSys('<span class="text-yellow-300 font-bold">📦 多魯嘉7世傳家之寶：1,000,000 金幣！</span>');
+        logSys('<span class="text-yellow-300 font-bold">\ud83d\udce6 \u591a\u9b6f\u56097\u4e16\u50b3\u5bb6\u4e4b\u5bf6\uff1a1,000,000 \u91d1\u5e63\uff01</span>');
     } else {
         gainItem(pick, 1);
         let dd = DB.items[pick];
         if (dd && (dd.type === 'wpn' || dd.type === 'arm' || dd.type === 'acc') && _seededFloat((player.seedOrigin || player.enSeed) + '|antheirb|' + player.antHeirSeq) < 0.10) {
             let inst = player.inv.slice().reverse().find(i => i.id === pick);
-            if (inst) { inst.bless = true; logSys('<span class="text-cyan-300 font-bold">✨ 寶物受到祝福！</span>'); }
+            if (inst) { inst.bless = true; logSys('<span class="text-cyan-300 font-bold">\u2728 \u5bf6\u7269\u53d7\u5230\u795d\u798f\uff01</span>'); }
         }
-        logSys(`<span class="text-yellow-300 font-bold">📦 多魯嘉7世傳家之寶：</span>獲得 <span class="text-amber-200">${dd ? dd.n : pick}</span>！`);
+        logSys(`<span class="text-yellow-300 font-bold">\ud83d\udce6 \u591a\u9b6f\u56097\u4e16\u50b3\u5bb6\u4e4b\u5bf6\uff1a</span>\u7372\u5f97 <span class="text-amber-200">${dd ? dd.n : pick}</span>\uff01`);
     }
     saveGame(); updateUI(); renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderRileyAide(_c);
@@ -1163,21 +1163,21 @@ function antHeirloomOpen() {
 function renderRileyAide(div) {
     let rows = Object.keys(ANT_POINT_VALUES).map(id => {
         let have = player.inv.filter(i => i.id === id).reduce((s, i) => s + (i.cnt || 0), 0);
-        return `<div class="flex items-center justify-between mb-1"><span>${DB.items[id].n} <span class="text-slate-400 text-xs">+${ANT_POINT_VALUES[id]}分/個·持有 ${have}</span></span><button onclick="antPointsExchange('${id}')" ${have ? '' : 'disabled'} class="btn text-xs px-2 py-0.5 rounded ${have ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-slate-800 border-slate-700 opacity-50 cursor-not-allowed'}">兌換全部</button></div>`;
+        return `<div class="flex items-center justify-between mb-1"><span>${DB.items[id].n} <span class="text-slate-400 text-xs">+${ANT_POINT_VALUES[id]}\u5206/\u500b·\u6301\u6709 ${have}</span></span><button onclick="antPointsExchange('${id}')" ${have ? '' : 'disabled'} class="btn text-xs px-2 py-0.5 rounded ${have ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-slate-800 border-slate-700 opacity-50 cursor-not-allowed'}">\u514c\u63db\u5168\u90e8</button></div>`;
     }).join('');
     let pts = antPointsGet();
     div.innerHTML = `
       <div class="text-sm space-y-3">
-        <div class="text-amber-300 font-bold">目前積分：${pts}（同一模式角色共通累積）</div>
+        <div class="text-amber-300 font-bold">\u76ee\u524d\u7a4d\u5206\uff1a${pts}\uff08\u540c\u4e00\u6a21\u5f0f\u89d2\u8272\u5171\u901a\u7d2f\u7a4d\uff09</div>
         <div class="border border-slate-700 rounded p-2">${rows}</div>
-        <button onclick="antHeirloomOpen()" ${pts >= 10 ? '' : 'disabled'} class="btn w-full font-bold py-2 rounded ${pts >= 10 ? 'bg-purple-700 hover:bg-purple-600 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'}">📦 開啟 多魯嘉7世傳家之寶（10 積分）</button>
-        <div class="text-xs text-slate-400">依機率獲得金幣、四靈戒指、各式名武具、古代龍鱗盔甲、古代臂甲，稀有時甚至有賢者之戒與底比斯遺產；若是裝備，有一成機率附加祝福。</div>
+        <button onclick="antHeirloomOpen()" ${pts >= 10 ? '' : 'disabled'} class="btn w-full font-bold py-2 rounded ${pts >= 10 ? 'bg-purple-700 hover:bg-purple-600 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'}">\ud83d\udce6 \u958b\u555f \u591a\u9b6f\u56097\u4e16\u50b3\u5bb6\u4e4b\u5bf6\uff0810 \u7a4d\u5206\uff09</button>
+        <div class="text-xs text-slate-400">\u4f9d\u6a5f\u7387\u7372\u5f97\u91d1\u5e63\u3001\u56db\u9748\u6212\u6307\u3001\u5404\u5f0f\u540d\u6b66\u5177\u3001\u53e4\u4ee3\u9f8d\u9c57\u76d4\u7532\u3001\u53e4\u4ee3\u81c2\u7532\uff0c\u7a00\u6709\u6642\u751a\u81f3\u6709\u8ce2\u8005\u4e4b\u6212\u8207\u5e95\u6bd4\u65af\u907a\u7522\uff1b\u82e5\u662f\u88dd\u5099\uff0c\u6709\u4e00\u6210\u6a5f\u7387\u9644\u52a0\u795d\u798f\u3002</div>
       </div>`;
 }
 
 function oblivionOnPortalKill() {
     state.oblivion = 'island';
-    logSys('<span class="text-cyan-300 font-bold">🏝️ 迷霧散去，你發現了遺忘之島！</span>');
+    logSys('<span class="text-cyan-300 font-bold">\ud83c\udfdd\ufe0f \u8ff7\u9727\u6563\u53bb\uff0c\u4f60\u767c\u73fe\u4e86\u907a\u5fd8\u4e4b\u5cf6\uff01</span>');
     enterOblivionMap('oblivion_island');
     if (!state.ff) saveGame();
 }
@@ -1185,10 +1185,10 @@ function oblivionOnPortalKill() {
 function renderIsbaTravel(el) {
     el.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">依斯巴：要搭船前往遺忘之島嗎？那是一座被迷霧籠罩的孤島……航程中無法選擇地圖，也無法使用傳送。</div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u4f9d\u65af\u5df4\uff1a\u8981\u642d\u8239\u524d\u5f80\u907a\u5fd8\u4e4b\u5cf6\u55ce\uff1f\u90a3\u662f\u4e00\u5ea7\u88ab\u8ff7\u9727\u7c60\u7f69\u7684\u5b64\u5cf6\u2026\u2026\u822a\u7a0b\u4e2d\u7121\u6cd5\u9078\u64c7\u5730\u5716\uff0c\u4e5f\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u3002</div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">前往 <span class="text-cyan-300 font-bold">遺忘之島</span><br><span class="text-xs text-slate-400">費用：100,000 金幣（目前持有：${(player.gold||0).toLocaleString()}）</span></div>
-                <button class="btn bg-cyan-700 hover:bg-cyan-600 border-cyan-500 py-2 px-4 font-bold shrink-0" onclick="startOblivion()">⛵ 前往遺忘之島</button>
+                <div class="text-sm text-slate-200 leading-relaxed">\u524d\u5f80 <span class="text-cyan-300 font-bold">\u907a\u5fd8\u4e4b\u5cf6</span><br><span class="text-xs text-slate-400">\u8cbb\u7528\uff1a100,000 \u91d1\u5e63\uff08\u76ee\u524d\u6301\u6709\uff1a${(player.gold||0).toLocaleString()}\uff09</span></div>
+                <button class="btn bg-cyan-700 hover:bg-cyan-600 border-cyan-500 py-2 px-4 font-bold shrink-0" onclick="startOblivion()">\u26f5 \u524d\u5f80\u907a\u5fd8\u4e4b\u5cf6</button>
             </div>
         </div>`;
 }
@@ -1213,16 +1213,16 @@ function prideRecord(floor) {
 
 
 const RIFT_DRAGONS = ['antaras', 'fafurion', 'valakas', 'lindvior'];           
-const RIFT_DRAGON_NAMES = ['安塔瑞斯', '法利昂', '巴拉卡斯', '林德拜爾'];
+const RIFT_DRAGON_NAMES = ['\u5b89\u5854\u745e\u65af', '\u6cd5\u5229\u6602', '\u5df4\u62c9\u5361\u65af', '\u6797\u5fb7\u62dc\u723e'];
 function riftCoreCount() { return player.inv.reduce((s, i) => s + (i.id === 'mat_crack_core' ? (i.cnt || 1) : 0), 0); }
 function enterRift() {
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('rift_battle')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法進入時空裂痕。'); return;
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u9032\u5165\u6642\u7a7a\u88c2\u75d5\u3002'); return;
     }
-    if (player.riftRewardMs != null) { logSys('<span class="text-amber-300">請先在時空裂痕入口「領取獎勵」，才能再次進入。</span>'); return; }
+    if (player.riftRewardMs != null) { logSys('<span class="text-amber-300">\u8acb\u5148\u5728\u6642\u7a7a\u88c2\u75d5\u5165\u53e3\u300c\u9818\u53d6\u734e\u52f5\u300d\uff0c\u624d\u80fd\u518d\u6b21\u9032\u5165\u3002</span>'); return; }
     let _ci = player.inv.findIndex(i => i.id === 'mat_crack_core' && (i.cnt || 1) >= 1);
-    if (_ci < 0) { logSys('<span class="text-red-400">需要 1 顆 龜裂之核 才能進入時空裂痕（希培利亞村莊・巴特爾，以時空裂痕碎片×100 製作）。</span>'); return; }
+    if (_ci < 0) { logSys('<span class="text-red-400">\u9700\u8981 1 \u9846 \u9f9c\u88c2\u4e4b\u6838 \u624d\u80fd\u9032\u5165\u6642\u7a7a\u88c2\u75d5\uff08\u5e0c\u57f9\u5229\u4e9e\u6751\u838a\u30fb\u5df4\u7279\u723e\uff0c\u4ee5\u6642\u7a7a\u88c2\u75d5\u788e\u7247×100 \u88fd\u4f5c\uff09\u3002</span>'); return; }
     let _c = player.inv[_ci]; if ((_c.cnt || 1) > 1) _c.cnt -= 1; else player.inv.splice(_ci, 1);
     renderTabs(true);
     state.riftRun = true;
@@ -1253,7 +1253,7 @@ function enterRiftMap() {
         document.getElementById('town-view').classList.remove('flex');
         mapPanel.classList.remove('flex-1', 'overflow-hidden');
         try { applyAreaBackground(); } catch (e) {}
-        logSys('<span class="font-bold" style="color:#c4b5fd;">--- 🌀 你撕開時空，踏入了裂痕…… ---</span>');
+        logSys('<span class="font-bold" style="color:#c4b5fd;">--- \ud83c\udf00 \u4f60\u6495\u958b\u6642\u7a7a\uff0c\u8e0f\u5165\u4e86\u88c2\u75d5\u2026\u2026 ---</span>');
         renderMobs();
         syncMapSelectors();
         updateUI();
@@ -1265,12 +1265,12 @@ function riftEndRun() {
     riftRecord(stayMs);
     player.riftRewardMs = stayMs;
     state.riftRun = false; state.riftStartMs = 0; state.riftBossDue = 0;
-    logSys(`<span class="font-bold" style="color:#c4b5fd;">🌀 你離開了時空裂痕，本次停留 ${fmtPrideTime(stayMs)}。請至時空裂痕入口「領取獎勵」。</span>`);
+    logSys(`<span class="font-bold" style="color:#c4b5fd;">\ud83c\udf00 \u4f60\u96e2\u958b\u4e86\u6642\u7a7a\u88c2\u75d5\uff0c\u672c\u6b21\u505c\u7559 ${fmtPrideTime(stayMs)}\u3002\u8acb\u81f3\u6642\u7a7a\u88c2\u75d5\u5165\u53e3\u300c\u9818\u53d6\u734e\u52f5\u300d\u3002</span>`);
 }
 function riftEvacuate() {   
     if (!state.riftRun) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法撤離。'); return;
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u64a4\u96e2\u3002'); return;
     }
     riftEndRun();            
     setMapSelectors('town_rift');
@@ -1285,15 +1285,15 @@ function riftRecord(ms) {
     if (!r.best || ms > r.best.ms) { r.best = { ms: ms }; r.isNew = true; } else { r.isNew = false; }
 }
 function claimRiftReward() {
-    if (player.riftRewardMs == null) { logSys('<span class="text-slate-400">目前沒有可領取的時空裂痕獎勵。</span>'); return; }
+    if (player.riftRewardMs == null) { logSys('<span class="text-slate-400">\u76ee\u524d\u6c92\u6709\u53ef\u9818\u53d6\u7684\u6642\u7a7a\u88c2\u75d5\u734e\u52f5\u3002</span>'); return; }
     let stayMin = Math.floor(player.riftRewardMs / 60000);
     let itemId = drawRiftReward(stayMin);
     player.riftRewardMs = null;
     if (itemId && DB.items[itemId]) {
         gainItem(itemId, 1);
-        logSys(`<span class="text-amber-300 font-bold">🎁 時空裂痕獎勵（停留 ${stayMin} 分）：</span>你獲得了 <span class="${DB.items[itemId].c || 'text-white'} font-bold">${DB.items[itemId].n}</span>！`);
+        logSys(`<span class="text-amber-300 font-bold">\ud83c\udf81 \u6642\u7a7a\u88c2\u75d5\u734e\u52f5\uff08\u505c\u7559 ${stayMin} \u5206\uff09\uff1a</span>\u4f60\u7372\u5f97\u4e86 <span class="${DB.items[itemId].c || 'text-white'} font-bold">${DB.items[itemId].n}</span>\uff01`);
     } else {
-        logSys('<span class="text-slate-400">這次的時空裂痕未凝聚出任何獎勵。</span>');
+        logSys('<span class="text-slate-400">\u9019\u6b21\u7684\u6642\u7a7a\u88c2\u75d5\u672a\u51dd\u805a\u51fa\u4efb\u4f55\u734e\u52f5\u3002</span>');
     }
     saveGame();
     
@@ -1333,7 +1333,7 @@ function applySherineBuff(idx) {
     let _m = mapState.mobs[idx];
     if (!_m) return;
     
-    if (sherineWorldActive() && !isSiegeArea(mapState.current) && _m.race !== '血盟') {
+    if (sherineWorldActive() && !isSiegeArea(mapState.current) && _m.race !== '\u8840\u76df') {
         let _mad = sherineMadActive();   
         _m.hp = Math.floor(_m.hp * (_mad ? 5 : 3)); _m.curHp = _m.hp;   
         _m.ac = (_m.ac || 0) - (_m.boss ? 20 : 10);                    
@@ -1355,11 +1355,11 @@ function applySherineBuff(idx) {
 function applySherineGrace(idx) {
     let _mad = sherineMadActive();   
     if (sherineWorldActive() && !isSiegeArea(mapState.current)
-        && mapState.mobs[idx] && mapState.mobs[idx].race !== '血盟'
+        && mapState.mobs[idx] && mapState.mobs[idx].race !== '\u8840\u76df'
         && (_mad || state.ticks >= (mapState.graceCdAt || 0))
         && (_mad || !mapState.mobs.some(m => m && m._grace))
         && Math.random() < 0.01) {
-        let _gc = mapState.mobs.filter(m => m && !m._dead && m.curHp > 0 && m.race !== '血盟' && !m._grace && (_mad || !m.boss));   
+        let _gc = mapState.mobs.filter(m => m && !m._dead && m.curHp > 0 && m.race !== '\u8840\u76df' && !m._grace && (_mad || !m.boss));   
         if (_gc.length) {
             let g = _gc[Math.floor(Math.random() * _gc.length)];
             g._grace = true;
@@ -1368,7 +1368,7 @@ function applySherineGrace(idx) {
             g.goldMin = Math.floor((g.goldMin || 0) * 10);
             g.goldMax = Math.floor((g.goldMax || 0) * 10);
             if (!_mad) mapState.graceCdAt = state.ticks + 1800;  
-            logSys(`<span class="grace-badge font-bold">✦ 席琳的恩賜降臨！</span><span class="c-sherine font-bold">${g.n}</span><span class="text-red-300"> 獲得了席琳的力量……擊敗它以奪取豐厚的報酬！</span>`);
+            logSys(`<span class="grace-badge font-bold">\u2726 \u5e2d\u7433\u7684\u6069\u8cdc\u964d\u81e8\uff01</span><span class="c-sherine font-bold">${g.n}</span><span class="text-red-300"> \u7372\u5f97\u4e86\u5e2d\u7433\u7684\u529b\u91cf\u2026\u2026\u64ca\u6557\u5b83\u4ee5\u596a\u53d6\u8c50\u539a\u7684\u5831\u916c\uff01</span>`);
         }
     }
 }
@@ -1406,7 +1406,7 @@ function pickRiftMob(boss, minLv, maxLv, elapsedSec) {
         if (!m || typeof m.lv !== 'number') continue;
         if (!!m.boss !== !!boss) continue;
         if (m.lv < minLv || m.lv > maxLv) continue;
-        if (m.siegeEnemy || m.pledgeEnemy || m.race === '建築' || id === 'kari') continue;   
+        if (m.siegeEnemy || m.pledgeEnemy || m.race === '\u5efa\u7bc9' || id === 'kari') continue;   
         if (_TRANSFORM_STAGE_IDS.has(id)) continue;   
         if (RIFT_DRAGONS.includes(id)) {
             if (elapsedSec < 1800) continue;     
@@ -1420,16 +1420,16 @@ function pickRiftMob(boss, minLv, maxLv, elapsedSec) {
 function renderRiftEntrance(container) {
     let rankBlock = (r, sherine) => {
         r = r || { best: null, last: null, isNew: false };
-        let lastTxt = r.last ? `停留時間 ${fmtPrideTime(r.last.ms)}` : '尚無紀錄';
-        let bestTxt = r.best ? `停留時間 ${fmtPrideTime(r.best.ms)}` : '尚無紀錄';
+        let lastTxt = r.last ? `\u505c\u7559\u6642\u9593 ${fmtPrideTime(r.last.ms)}` : '\u5c1a\u7121\u7d00\u9304';
+        let bestTxt = r.best ? `\u505c\u7559\u6642\u9593 ${fmtPrideTime(r.best.ms)}` : '\u5c1a\u7121\u7d00\u9304';
         let newBadge = (r.isNew && r.best) ? ' <span class="text-yellow-300 font-bold animate-pulse">new</span>' : '';
         let titleCls = sherine ? 'c-sherine' : 'text-amber-300';
         let bodyCls = sherine ? 'text-green-300' : 'text-slate-200';
-        let title = sherine ? '排名紀錄（席琳的世界）' : '排名紀錄（一般）';
+        let title = sherine ? '\u6392\u540d\u7d00\u9304\uff08\u5e2d\u7433\u7684\u4e16\u754c\uff09' : '\u6392\u540d\u7d00\u9304\uff08\u4e00\u822c\uff09';
         return `<div class="bg-slate-900/70 border ${sherine ? 'border-green-700/60' : 'border-slate-700'} rounded-lg p-3 text-sm leading-relaxed">
             <div class="${titleCls} font-bold mb-1">${title}</div>
-            <div class="${bodyCls}">本次紀錄　${lastTxt}</div>
-            <div class="${bodyCls}">最高紀錄　${bestTxt}${newBadge}</div>
+            <div class="${bodyCls}">\u672c\u6b21\u7d00\u9304\u3000${lastTxt}</div>
+            <div class="${bodyCls}">\u6700\u9ad8\u7d00\u9304\u3000${bestTxt}${newBadge}</div>
         </div>`;
     };
     let cores = riftCoreCount();
@@ -1437,11 +1437,11 @@ function renderRiftEntrance(container) {
     let box = document.createElement('div');
     box.className = 'w-full mt-2 flex flex-col gap-3';
     box.innerHTML = `
-        <button onclick="enterRift()" class="btn w-full py-4 text-xl font-bold bg-violet-800 hover:bg-violet-700 border border-violet-400 text-white shadow-lg">🌀 進入時空裂痕</button>
-        <button onclick="claimRiftReward()" class="btn w-full py-4 text-xl font-bold ${pending ? 'bg-amber-700 hover:bg-amber-600 border-amber-400' : 'bg-slate-700 border-slate-500'} text-white shadow-lg">🎁 領取獎勵${pending ? '（可領取）' : '（無）'}</button>
+        <button onclick="enterRift()" class="btn w-full py-4 text-xl font-bold bg-violet-800 hover:bg-violet-700 border border-violet-400 text-white shadow-lg">\ud83c\udf00 \u9032\u5165\u6642\u7a7a\u88c2\u75d5</button>
+        <button onclick="claimRiftReward()" class="btn w-full py-4 text-xl font-bold ${pending ? 'bg-amber-700 hover:bg-amber-600 border-amber-400' : 'bg-slate-700 border-slate-500'} text-white shadow-lg">\ud83c\udf81 \u9818\u53d6\u734e\u52f5${pending ? '\uff08\u53ef\u9818\u53d6\uff09' : '\uff08\u7121\uff09'}</button>
         ${rankBlock(player.riftRank, false)}
         ${player.classicMode ? '' : rankBlock(player.riftRankSherine, true)}
-        <div class="text-slate-500 text-xs">進入需消耗 <span class="text-amber-300">1 顆 龜裂之核</span>（目前持有 ${cores}）。停留越久排名越前、獎勵越好；裂痕內無法傳送，離開後須先領取上次獎勵才能再次進入。${player.classicMode ? '' : '一般與席琳的世界排名各自獨立。'}</div>`;
+        <div class="text-slate-500 text-xs">\u9032\u5165\u9700\u6d88\u8017 <span class="text-amber-300">1 \u9846 \u9f9c\u88c2\u4e4b\u6838</span>\uff08\u76ee\u524d\u6301\u6709 ${cores}\uff09\u3002\u505c\u7559\u8d8a\u4e45\u6392\u540d\u8d8a\u524d\u3001\u734e\u52f5\u8d8a\u597d\uff1b\u88c2\u75d5\u5167\u7121\u6cd5\u50b3\u9001\uff0c\u96e2\u958b\u5f8c\u9808\u5148\u9818\u53d6\u4e0a\u6b21\u734e\u52f5\u624d\u80fd\u518d\u6b21\u9032\u5165\u3002${player.classicMode ? '' : '\u4e00\u822c\u8207\u5e2d\u7433\u7684\u4e16\u754c\u6392\u540d\u5404\u81ea\u7368\u7acb\u3002'}</div>`;
     container.appendChild(box);
 }
 
@@ -1454,7 +1454,7 @@ function checkLvUp() {
         up = true;
     }
     if (up) {
-        logSys(`<span class="text-yellow-400 font-bold text-lg">★★★ 升級了！目前等級 ${player.lv} ★★★</span>`);
+        logSys(`<span class="text-yellow-400 font-bold text-lg">\u2605\u2605\u2605 \u5347\u7d1a\u4e86\uff01\u76ee\u524d\u7b49\u7d1a ${player.lv} \u2605\u2605\u2605</span>`);
         calcStats();
         player.hp = player.mhp; player.mp = player.mmp;
         try { vfxLevelUp(); } catch(e){}   
@@ -1468,13 +1468,13 @@ function checkLvUp() {
 
 function giltasKeepOnLeave() {
     if (!mapState || mapState.current !== 'cursed_dark_elf_sanctuary') return;
-    let _gb = mapState.mobs && mapState.mobs.find(m => m && m.n === '吉爾塔斯' && m.curHp > 0);
+    let _gb = mapState.mobs && mapState.mobs.find(m => m && m.n === '\u5409\u723e\u5854\u65af' && m.curHp > 0);
     let _oi = player.inv.findIndex(i => i.id === 'item_summonorb_full' && (i.cnt || 1) >= 1);
     if (_gb && _gb.curHp < _gb.hp && _oi >= 0) {
         let _ob = player.inv[_oi];
         if ((_ob.cnt || 1) > 1) _ob.cnt -= 1; else player.inv.splice(_oi, 1);
         player.giltasKeep = { hp: Math.max(1, Math.floor(_gb.curHp)) };
-        logSys(`<span class="text-cyan-300">完整的召喚球碎裂，將吉爾塔斯的傷勢（剩餘 HP ${player.giltasKeep.hp.toLocaleString()}）封印在原地——直到你再次進入前，牠不會恢復。</span>`);
+        logSys(`<span class="text-cyan-300">\u5b8c\u6574\u7684\u53ec\u559a\u7403\u788e\u88c2\uff0c\u5c07\u5409\u723e\u5854\u65af\u7684\u50b7\u52e2\uff08\u5269\u9918 HP ${player.giltasKeep.hp.toLocaleString()}\uff09\u5c01\u5370\u5728\u539f\u5730\u2014\u2014\u76f4\u5230\u4f60\u518d\u6b21\u9032\u5165\u524d\uff0c\u7260\u4e0d\u6703\u6062\u5fa9\u3002</span>`);
         try { renderTabs(true); } catch (e) {}
     } else if (player.giltasKeep) {
         player.giltasKeep = null;   
@@ -1492,7 +1492,7 @@ function revive() {
     delete player.giranDeath;
     player.statuses = { stun: 0, freeze: 0, stone: 0, poison: 0, poisonDmg: 0, poisonTick: 0, burn: 0, burnDmg: 0, burnTick: 0, scald: 0, scaldDmg: 0, scaldTick: 0, bleed: 0, bleedDmg: 0, bleedTick: 0, sleep: 0, silence: 0, paralyze: 0, magicseal: 0 };  
     player.summon = null; player.charmed = null; player.manualCd = {}; player.hots = {}; player.buffs.sk_charm = 0;   
-    if (player.allies && player.allies.length) logSys('<span class="text-emerald-300">回城復活，協力傭兵仍在你身邊。</span>');   
+    if (player.allies && player.allies.length) logSys('<span class="text-emerald-300">\u56de\u57ce\u5fa9\u6d3b\uff0c\u5354\u529b\u50ad\u5175\u4ecd\u5728\u4f60\u8eab\u908a\u3002</span>');   
     player.skills.forEach(s => { if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; });   
     document.getElementById('btn-revive').classList.add('hidden');
     { let ip = document.getElementById('btn-revive-inplace'); if(ip) ip.classList.add('hidden'); }
@@ -1504,14 +1504,14 @@ function revive() {
     }
     if (state.riftRun) riftEndRun();   
     if (state.oblivion) { state.oblivion = null; state._oblivionAdvance = false; }   
-    if (state.antharas) { state.antharas = 0; state._antAdvance = false; logSys('<span class="text-amber-300">🐉 你在侵蝕的安塔瑞斯巢穴倒下了……挑戰失敗不消耗每日次數，隨時可再次挑戰。</span>'); }   
+    if (state.antharas) { state.antharas = 0; state._antAdvance = false; logSys('<span class="text-amber-300">\ud83d\udc09 \u4f60\u5728\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\u5012\u4e0b\u4e86\u2026\u2026\u6311\u6230\u5931\u6557\u4e0d\u6d88\u8017\u6bcf\u65e5\u6b21\u6578\uff0c\u96a8\u6642\u53ef\u518d\u6b21\u6311\u6230\u3002</span>'); }   
     
     setMapSelectors(target);
 
     calcStats();
     changeMap(true);
     
-    logSys(`<span class="text-green-300">一股神聖的力量將你的靈魂自虛空中召回，你在村莊甦醒了...</span>`);
+    logSys(`<span class="text-green-300">\u4e00\u80a1\u795e\u8056\u7684\u529b\u91cf\u5c07\u4f60\u7684\u9748\u9b42\u81ea\u865b\u7a7a\u4e2d\u53ec\u56de\uff0c\u4f60\u5728\u6751\u838a\u7526\u9192\u4e86...</span>`);
     saveGame();   
 }
 
@@ -1525,12 +1525,12 @@ function reviveInPlace() {
     let scroll = player.inv.find(i => i.id === 'scroll_revive' && (i.cnt==null||i.cnt>0));
     if(hasRez) {
         player.mp -= cost;   
-        logCombat('<span class="text-yellow-300 font-bold">返生術 發動！你從死亡邊緣原地復活了。</span>', 'heal');
+        logCombat('<span class="text-yellow-300 font-bold">\u8fd4\u751f\u8853 \u767c\u52d5\uff01\u4f60\u5f9e\u6b7b\u4ea1\u908a\u7de3\u539f\u5730\u5fa9\u6d3b\u4e86\u3002</span>', 'heal');
     } else if(scroll) {
         scroll.cnt=(scroll.cnt??1)-1;
         if(!scroll.cnt)player.inv.splice(player.inv.indexOf(scroll),1);
         player.reviveScrollCd = 15;   
-        logCombat('<span class="text-yellow-300 font-bold">復活卷軸 發動！你從死亡邊緣原地復活了。</span>', 'heal');
+        logCombat('<span class="text-yellow-300 font-bold">\u5fa9\u6d3b\u5377\u8ef8 \u767c\u52d5\uff01\u4f60\u5f9e\u6b7b\u4ea1\u908a\u7de3\u539f\u5730\u5fa9\u6d3b\u4e86\u3002</span>', 'heal');
     } else {
         return;
     }
@@ -1543,8 +1543,8 @@ function reviveInPlace() {
     document.getElementById('btn-revive').classList.add('hidden');
     { let ip = document.getElementById('btn-revive-inplace'); if(ip) ip.classList.add('hidden'); }
     calcStats(); updateUI();
-    if (typeof playSelfFx === 'function') { try { playSelfFx('返生術', (typeof _partyMemberRect === 'function') ? _partyMemberRect(player) : null); } catch (e) {} }   
-    if (player.allies && player.allies.length) logSys('<span class="text-emerald-300">原地復活，協力傭兵仍在你身邊。</span>');
+    if (typeof playSelfFx === 'function') { try { playSelfFx('\u8fd4\u751f\u8853', (typeof _partyMemberRect === 'function') ? _partyMemberRect(player) : null); } catch (e) {} }   
+    if (player.allies && player.allies.length) logSys('<span class="text-emerald-300">\u539f\u5730\u5fa9\u6d3b\uff0c\u5354\u529b\u50ad\u5175\u4ecd\u5728\u4f60\u8eab\u908a\u3002</span>');
     const revived=player;
     
     queueMicrotask(()=>{if(player===revived)saveGame();});

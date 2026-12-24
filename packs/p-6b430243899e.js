@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'bossrelic', name: '王者遺物', group: '遊戲內容', desc: '79 隻地圖王、副本王各掉一件專屬遺物' });
+  if (T && T.register) T.register({ id: 'bossrelic', name: '\u738b\u8005\u907a\u7269', group: '\u904a\u6232\u5167\u5bb9', desc: '79 \u96bb\u5730\u5716\u738b\u3001\u526f\u672c\u738b\u5404\u6389\u4e00\u4ef6\u5c08\u5c6c\u907a\u7269' });
   if (T && !T.enabled('bossrelic')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
@@ -17,270 +17,270 @@
 
   
   var BASE = {
-    sword1: { type: 'wpn', tags: ['單手劍'], req: 'royal,knight,elf,mage,dark,dragon', s: { dmgS: 7, dmgL: 8, hit: 11, dmgBonus: 11 }, img: 'relic_goblin_blade', cat: '單手劍' },
-    dagger: { type: 'wpn', tags: ['匕首'], req: 'royal,knight,elf,mage,dark', s: { dmgS: 6, dmgL: 6, hit: 11, dmgBonus: 9 }, img: 'relic_doberman_fang', cat: '匕首' },
-    wand: { type: 'wpn', isWand: true, ignHardSkin: true, req: 'royal,knight,elf,mage,illusion', s: { dmgS: 6, dmgL: 6, hit: 11, dmgBonus: 11, extraMp: 3 }, img: 'relic_zombie_shin', cat: '魔杖' },
-    blunt2: { type: 'wpn', w2h: true, eff: 'crush', ignHardSkin: true, tags: ['雙手鈍器'], req: 'royal,knight,elf,illusion,dragon,warrior', s: { dmgS: 21, dmgL: 23, hit: 11, dmgBonus: 12 }, img: 'relic_golem_fist', cat: '雙手鈍器' },
-    chainsword: { type: 'wpn', w2h: true, chainsword: true, eff: 'combo', ignHardSkin: true, weakExpose: true, req: 'dragon', s: { dmgS: 23, dmgL: 21, hit: 15, dmgBonus: 15, comboRate: 20 }, img: 'relic_starfish_arm', cat: '鎖鏈劍' },
-    spear: { type: 'wpn', w2h: true, eff: 'pierce', pierceChance: 100, ignHardSkin: true, tags: ['矛'], req: 'royal,knight,warrior', s: { dmgS: 13, dmgL: 14, hit: 13, dmgBonus: 12, mhp: 9 }, img: 'relic_executor_skewer', cat: '矛' },
-    bow: { type: 'wpn', w2h: true, isBow: true, ranged: true, ignHardSkin: true, req: 'royal,knight,elf,mage,illusion', s: { dmgS: 3, dmgL: 3, hit: 13, dmgBonus: 12, rapidfire: 70 }, img: 'relic_orcarcher_bow', cat: '弓' },
-    claw: { type: 'wpn', w2h: true, eff: 'combo', ignHardSkin: true, tags: ['鋼爪'], req: 'dark', s: { dmgS: 17, dmgL: 15, hit: 11, dmgBonus: 12, comboRate: 40 }, img: 'relic_spider_claw', cat: '鋼爪' },
-    dual: { type: 'wpn', w2h: true, eff: 'combo', ignHardSkin: true, tags: ['雙刀'], req: 'dark', s: { dmgS: 15, dmgL: 11, hit: 14, dmgBonus: 14, comboRate: 30 }, img: 'relic_elastic_rib', cat: '雙刀' },
-    katana: { type: 'wpn', tags: ['單手劍', '武士刀'], req: 'royal,knight,elf,dark,dragon', s: { dmgS: 15, dmgL: 13, hit: 16, dmgBonus: 15 }, img: 'relic_darkelf_grindblade', cat: '武士刀' },
-    sword2: { type: 'wpn', w2h: true, eff: 'cleave', tags: ['雙手劍'], req: 'royal,knight,dragon', s: { dmgS: 22, dmgL: 24, hit: 13, dmgBonus: 16 }, img: 'relic_venom_fang', cat: '雙手劍' },
-    shield: { type: 'arm', slot: 'shield', req: 'royal,knight,elf,mage,dark,dragon,illusion', s: { ac: 5, mr: 4, dr: 3, mhp: 7, block: 12 }, img: 'relic_orc_lid', cat: '盾牌' },
-    armor: { type: 'arm', slot: 'armor', req: 'all', s: { ac: 10, mr: 4, dr: 2 }, img: 'relic_wolf_shawl', cat: '盔甲' },
-    cloak: { type: 'arm', slot: 'cloak', req: 'all', s: { ac: 6, mr: 5, er: 2, dr: 1 }, img: 'relic_dwarf_sheet', cat: '斗篷' },
-    helm: { type: 'arm', slot: 'helm', req: 'all', s: { ac: 5, mr: 5 }, img: 'relic_mushroom_cap', cat: '頭盔' },
-    gloves: { type: 'arm', slot: 'gloves', req: 'all', s: { ac: 5 }, img: 'relic_monsterhand_skin', cat: '手套' },
-    boots: { type: 'arm', slot: 'boots', req: 'all', s: { ac: 7, er: 2, mmp: 8, mpR: 1 }, img: 'relic_shepherd_boots', cat: '長靴' },
-    shin: { type: 'arm', slot: 'shin', req: 'all', s: { ac: 3, mr: 1 }, img: 'relic_orc_loincloth', cat: '脛甲' },
-    amulet: { type: 'acc', slot: 'amulet', req: 'all', s: { mr: 1, er: 1, mmp: 4 }, img: 'relic_ghoul_bracelet', cat: '項鍊' },
-    ear: { type: 'acc', slot: 'ear', req: 'all', s: { ac: 1, hpR: 4 }, img: 'relic_bear_fishbone', cat: '耳環' },
-    ring: { type: 'acc', slot: 'ring', req: 'all', s: { mr: 1, mhp: 8, hpR: 2, mpR: 2 }, img: 'relic_mermaid_tear', cat: '戒指' },
-    belt: { type: 'acc', slot: 'belt', req: 'all', s: { ac: 1, hpR: 2 }, img: 'relic_ohm_shackle', cat: '腰帶' }
+    sword1: { type: 'wpn', tags: ['\u55ae\u624b\u528d'], req: 'royal,knight,elf,mage,dark,dragon', s: { dmgS: 7, dmgL: 8, hit: 11, dmgBonus: 11 }, img: 'relic_goblin_blade', cat: '\u55ae\u624b\u528d' },
+    dagger: { type: 'wpn', tags: ['\u5315\u9996'], req: 'royal,knight,elf,mage,dark', s: { dmgS: 6, dmgL: 6, hit: 11, dmgBonus: 9 }, img: 'relic_doberman_fang', cat: '\u5315\u9996' },
+    wand: { type: 'wpn', isWand: true, ignHardSkin: true, req: 'royal,knight,elf,mage,illusion', s: { dmgS: 6, dmgL: 6, hit: 11, dmgBonus: 11, extraMp: 3 }, img: 'relic_zombie_shin', cat: '\u9b54\u6756' },
+    blunt2: { type: 'wpn', w2h: true, eff: 'crush', ignHardSkin: true, tags: ['\u96d9\u624b\u920d\u5668'], req: 'royal,knight,elf,illusion,dragon,warrior', s: { dmgS: 21, dmgL: 23, hit: 11, dmgBonus: 12 }, img: 'relic_golem_fist', cat: '\u96d9\u624b\u920d\u5668' },
+    chainsword: { type: 'wpn', w2h: true, chainsword: true, eff: 'combo', ignHardSkin: true, weakExpose: true, req: 'dragon', s: { dmgS: 23, dmgL: 21, hit: 15, dmgBonus: 15, comboRate: 20 }, img: 'relic_starfish_arm', cat: '\u9396\u93c8\u528d' },
+    spear: { type: 'wpn', w2h: true, eff: 'pierce', pierceChance: 100, ignHardSkin: true, tags: ['\u77db'], req: 'royal,knight,warrior', s: { dmgS: 13, dmgL: 14, hit: 13, dmgBonus: 12, mhp: 9 }, img: 'relic_executor_skewer', cat: '\u77db' },
+    bow: { type: 'wpn', w2h: true, isBow: true, ranged: true, ignHardSkin: true, req: 'royal,knight,elf,mage,illusion', s: { dmgS: 3, dmgL: 3, hit: 13, dmgBonus: 12, rapidfire: 70 }, img: 'relic_orcarcher_bow', cat: '\u5f13' },
+    claw: { type: 'wpn', w2h: true, eff: 'combo', ignHardSkin: true, tags: ['\u92fc\u722a'], req: 'dark', s: { dmgS: 17, dmgL: 15, hit: 11, dmgBonus: 12, comboRate: 40 }, img: 'relic_spider_claw', cat: '\u92fc\u722a' },
+    dual: { type: 'wpn', w2h: true, eff: 'combo', ignHardSkin: true, tags: ['\u96d9\u5200'], req: 'dark', s: { dmgS: 15, dmgL: 11, hit: 14, dmgBonus: 14, comboRate: 30 }, img: 'relic_elastic_rib', cat: '\u96d9\u5200' },
+    katana: { type: 'wpn', tags: ['\u55ae\u624b\u528d', '\u6b66\u58eb\u5200'], req: 'royal,knight,elf,dark,dragon', s: { dmgS: 15, dmgL: 13, hit: 16, dmgBonus: 15 }, img: 'relic_darkelf_grindblade', cat: '\u6b66\u58eb\u5200' },
+    sword2: { type: 'wpn', w2h: true, eff: 'cleave', tags: ['\u96d9\u624b\u528d'], req: 'royal,knight,dragon', s: { dmgS: 22, dmgL: 24, hit: 13, dmgBonus: 16 }, img: 'relic_venom_fang', cat: '\u96d9\u624b\u528d' },
+    shield: { type: 'arm', slot: 'shield', req: 'royal,knight,elf,mage,dark,dragon,illusion', s: { ac: 5, mr: 4, dr: 3, mhp: 7, block: 12 }, img: 'relic_orc_lid', cat: '\u76fe\u724c' },
+    armor: { type: 'arm', slot: 'armor', req: 'all', s: { ac: 10, mr: 4, dr: 2 }, img: 'relic_wolf_shawl', cat: '\u76d4\u7532' },
+    cloak: { type: 'arm', slot: 'cloak', req: 'all', s: { ac: 6, mr: 5, er: 2, dr: 1 }, img: 'relic_dwarf_sheet', cat: '\u6597\u7bf7' },
+    helm: { type: 'arm', slot: 'helm', req: 'all', s: { ac: 5, mr: 5 }, img: 'relic_mushroom_cap', cat: '\u982d\u76d4' },
+    gloves: { type: 'arm', slot: 'gloves', req: 'all', s: { ac: 5 }, img: 'relic_monsterhand_skin', cat: '\u624b\u5957' },
+    boots: { type: 'arm', slot: 'boots', req: 'all', s: { ac: 7, er: 2, mmp: 8, mpR: 1 }, img: 'relic_shepherd_boots', cat: '\u9577\u9774' },
+    shin: { type: 'arm', slot: 'shin', req: 'all', s: { ac: 3, mr: 1 }, img: 'relic_orc_loincloth', cat: '\u811b\u7532' },
+    amulet: { type: 'acc', slot: 'amulet', req: 'all', s: { mr: 1, er: 1, mmp: 4 }, img: 'relic_ghoul_bracelet', cat: '\u9805\u934a' },
+    ear: { type: 'acc', slot: 'ear', req: 'all', s: { ac: 1, hpR: 4 }, img: 'relic_bear_fishbone', cat: '\u8033\u74b0' },
+    ring: { type: 'acc', slot: 'ring', req: 'all', s: { mr: 1, mhp: 8, hpR: 2, mpR: 2 }, img: 'relic_mermaid_tear', cat: '\u6212\u6307' },
+    belt: { type: 'acc', slot: 'belt', req: 'all', s: { ac: 1, hpR: 2 }, img: 'relic_ohm_shackle', cat: '\u8170\u5e36' }
   };
 
   
   var LIST = [
-    ['gorun', 'shield', '老樹精的年輪盾', '老樹精哥倫掉下的一圈年輪，年年長出新的嫩芽。', ['regen', { p: 1 }], ['summon', { name: '小樹精', p: 30 }], ['share', { p: 4 }]],
-    ['dela', 'chainsword', '黛菈的蔓刺鞭', '墮落樹妖的藤蔓編成的鞭子，倒刺會緊緊纏住獵物。', ['entangle', { c: 10, p: 15 }], ['vsMarked', { p: 15 }]],
-    ['sarna', 'armor', '巨蟒的蛻皮甲', '巨蟒薩爾納蛻下的皮，鱗片之間還滲著毒液。', ['magicCut', { p: 5 }], ['thorn', { c: 20, p: 5 }]],
-    ['odi', 'sword1', '叛騎士的斷誓劍', '歐迪背棄誓言那天折斷的劍，斷口反而更鋒利。', ['block', { c: 6 }], ['blockNext', { p: 50 }]],
-    ['kajie', 'dagger', '盜賊王的沙暗匕首', '卡傑藏在沙塵裡出手的匕首，見光之前一切就結束了。', ['stealth', { t: 15, p: 150 }], ['gold', { p: 10 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['kentgen', 'amulet', '斷劍將軍的軍令章', '肯特將軍至死別在胸前的軍令章，部下見到它便不會退。', ['allyDmg', { p: 10 }], ['lowHpTeam', { p: 3 }]],
-    ['scar', 'dual', '刀疤的雙刃', '盜賊團長刀疤的一對短刃，一刀見血、一刀奪財。', ['mpSteal', { c: 15, n: 5 }], ['double', { c: 10 }]],
-    ['melo', 'wand', '潮汐女巫的珠杖', '梅洛以海潮淬鍊的珠杖，咒文一出便捲起水柱。', ['splash', { c: 15, p: 40 }], ['magicCut', { p: 5 }], ['weak', { e: 'water', c: 20, p: 20 }]],
-    ['polly', 'gloves', '巨人王的投石臂甲', '獨眼巨人之王投擲巨石時穿的臂甲，越遠越有勁。', ['ranged', { p: 8 }], ['berserk', { p: 15 }]],
-    ['fenris', 'cloak', '冰狼王的毛皮斗篷', '芬里斯的毛皮，披上的人身邊總跟著一頭冰狼。', ['summon', { name: '冰狼', p: 30 }], ['res', { k: 'resWater', n: 20 }], ['weak', { e: 'water', c: 20, p: 20 }]],
-    ['saka', 'spear', '蠍王的尾鉤', '蠍王薩卡的尾鉤，毒液一層疊過一層。', ['poison', { c: 15, p: 2, k: 3 }], ['invuln', { th: 30, d: 2, cd: 120 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['karan', 'ring', '戰魂的不滅戒', '不散的戰魂卡蘭留下的戒指，倒下的人還會再握緊武器。', ['lastStand', { cd: 180, p: 20 }]],
-    ['wag', 'claw', '銀狼人的利爪', '銀色狼人瓦格的爪子，專挑虛弱的獵物下手。', ['hunt', { p: 12 }], ['lifesteal', { p: 2 }]],
-    ['red', 'bow', '黑鬍子的燧發短銃', '海賊船長雷德的短銃，必要時整艘船的砲口都會跟著開火。', ['pulse', { name: '砲擊', t: 8, p: 60 }], ['gold', { p: 10 }], ['weak', { e: 'water', c: 20, p: 20 }]],
-    ['isfi', 'armor', '深海守護者的鱗甲', '伊斯菲在深海守了千年的鱗甲，潮水會替穿的人療傷。', ['physCut', { p: 5 }], ['regen', { p: 1 }], ['absorb', { e: 'water', p: 20 }]],
-    ['sphinx', 'ear', '獅身人面的謎之耳環', '答不出謎題的人，攻擊都會原封不動地回到自己身上。', ['guard', { p: 3 }], ['reflect', { c: 15, p: 30 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['kuku', 'helm', '羽蛇祭司的羽冠', '庫庫祭祀羽蛇時戴的羽冠，羽毛裡藏著神的庇護。', ['magicDmg', { p: 8 }], ['invuln', { th: 30, d: 2, cd: 120 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
-    ['ronin', 'katana', '落武者的居合刀', '無名落武者的佩刀，收刀的那一瞬間才看得見刀光。', ['iai', { t: 6, p: 250 }], ['block', { c: 6 }]],
-    ['drake', 'amulet', '黑鱗幼龍的逆鱗', '黑鱗幼龍喉下唯一倒長的鱗片，碰到便噴出龍息。', ['pulse', { name: '龍息', t: 8, p: 60 }], ['res', { k: 'resFire', n: 20 }], ['weak', { e: 'fire', c: 20, p: 20 }]],
-    ['recruit', 'amulet', '教官人偶的訓練徽章', '修練場教官人偶胸口的徽章，戴著它練功事半功倍。', ['exp', { p: 5 }], ['regen', { p: 1 }]],
-    ['spartoi', 'shield', '骨兵長的骨盾', '沉默的骨兵長用同袍骸骨拼成的盾，敲一下骷髏兵就會站起來。', ['summon', { name: '骷髏兵', p: 30 }], ['block', { c: 6 }]],
-    ['hermit', 'amulet', '隱遁王的地獄犬項圈', '薩爾瓦養的地獄犬戴的項圈，聞到血味的那一刻最兇。', ['petDmg', { p: 10 }], ['ambush', { p: 100 }]],
-    ['gate', 'shield', '鐵壁將軍的塔盾', '正門的鐵壁將軍扛了一輩子的塔盾，再大的王也撞不開。', ['block', { c: 6 }], ['bossCut', { p: 5 }]],
-    ['tamer', 'chainsword', '馴獸王的皮鞭', '受詛咒的馴獸王的皮鞭，鞭聲一響百獸發狂。', ['allyDmg', { p: 10 }], ['berserk', { p: 15 }]],
-    ['sadtio', 'dagger', '血祭司的獻祭短刃', '神廟深處的血祭司用來獻祭的短刃，刺下去的血都歸持有者。', ['lifesteal', { p: 2 }], ['magicCut', { p: 5 }]],
-    ['bandit', 'boots', '游擊頭子的輕靴', '巴洛打了就跑的輕靴，總能搶在對手前面出手。', ['ambush', { p: 100 }], ['atk', { p: 6 }]],
-    ['tiger', 'ear', '白虎王的牙飾', '森林白虎王塔加的獠牙，受傷越重越兇猛。', ['melee', { p: 8 }], ['berserk', { p: 15 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
-    ['scarbeast', 'ring', '異界獸的變異核', '闇龍傷痕裡長出的異界獸核心，還在一下一下地跳動。', ['poison', { c: 15, p: 2, k: 3 }], ['regen', { p: 1 }], ['vsWeak', { p: 15 }]],
-    ['lizardk', 'shin', '蜥蜴王的鱗片護腿', '密林蜥蜴王戈札的鱗片，刀槍法術都難以穿透。', ['guard', { p: 3 }], ['magicCut', { p: 3 }]],
-    ['handy', 'gloves', '怪手的吸盤手套', '海底隧道怪手的吸盤，抓住就不放，還會招來觸手。', ['entangle', { c: 10, p: 15 }], ['summon', { name: '觸手', p: 30 }]],
-    ['dwarfgen', 'blunt2', '侏儒大將軍的戰旗', '侏儒大將軍插在陣前的戰旗，人越多旗越重。', ['perAlly', { p: 2 }], ['teamDmg', { p: 4 }]],
-    ['lykan2', 'helm', '狼群首領的頭骨盔', '北島狼群首領的頭骨，戴上它狼群便認你為王。', ['summon', { name: '狼群', p: 30 }], ['berserk', { p: 15 }], ['weak', { e: 'water', c: 20, p: 20 }]],
-    ['orcelder', 'wand', '大長者的骨杖', '妖魔部落大長者的骨杖，敲地一下詛咒與戰士一起現身。', ['curse', { c: 10, p: 10 }], ['summon', { name: '妖魔戰士', p: 30 }]],
-    ['griffin', 'bow', '格利芬王的翼羽弓', '荒地格利芬王的翼羽製成的弓，第一箭總是最狠。', ['ambush', { p: 100 }], ['pulse', { name: '俯衝', t: 8, p: 60 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
-    ['kraken', 'belt', '大王烏賊的墨囊', '大王烏賊的墨囊，被打中時一團墨就噴了出去。', ['ink', { c: 15, p: 25 }], ['summon', { name: '觸手', p: 30 }], ['weak', { e: 'water', c: 20, p: 20 }]],
-    ['spiderq', 'cloak', '蜘蛛女王的絲網斗篷', '地底蜘蛛女王的絲網，碰到的人手腳都慢了下來。', ['web', { c: 15, p: 15 }], ['summon', { name: '小蜘蛛', p: 30 }], ['vsWeak', { p: 15 }]],
-    ['keeper', 'amulet', '守墓人的提燈', '被遺忘的守墓人提著的燈，燈火不滅，守墓人也不會倒下。', ['summon', { name: '骷髏', p: 30 }], ['lastStand', { cd: 180, p: 20 }]],
-    ['one', 'ear', '夢魘幼龍的眠鱗', '歐涅身上的鱗片，看久了就會沉沉睡去。', ['control', { c: 5, d: 3, name: '睡眠' }], ['berserk', { p: 15 }], ['vsWeak', { p: 15 }]],
-    ['warden', 'chainsword', '監獄長的鎖鍊', '奇岩監獄長的鎖鍊，鎖上的囚犯再也逃不掉。', ['curse', { c: 10, p: 10 }], ['block', { c: 6 }]],
-    ['pharaoh', 'helm', '法老的黃金面具', '法老的影子留下的面具，面具下的眼睛仍在詛咒盜墓者。', ['curse', { c: 10, p: 10 }], ['summon', { name: '木乃伊', p: 30 }], ['weak', { e: 'fire', c: 20, p: 20 }]],
-    ['bone', 'armor', '龍骨守衛的骨甲', '龍骨守衛的肋骨鎧甲，受擊時會震起一陣地鳴。', ['shield', { t: 15, p: 5 }], ['reflect', { c: 15, p: 30 }]],
-    ['antguard', 'gloves', '近衛長的甲殼護手', '巨蟻近衛長的甲殼，兵蟻聽到它的聲音就會趕來。', ['summon', { name: '兵蟻', p: 30 }], ['physCut', { p: 5 }]],
-    ['rat', 'dagger', '毒鼠王的鼠牙', '下水道毒鼠王的門牙，咬過的傷口永遠不會乾淨。', ['poison', { c: 15, p: 2, k: 5 }], ['hunt', { p: 12 }]],
-    ['golem', 'ring', '魔導人偶的核心', '失控魔導人偶的動力核心，同時擋得住劍與魔法。', ['guard', { p: 3 }], ['magicDmg', { p: 8 }], ['vsWeak', { p: 15 }]],
-    ['watcher', 'cloak', '監視者的暗影披風', '暗影監視者的披風，藏身其中，出手前沒人看得見。', ['ambush', { p: 100 }], ['blind', { c: 10, p: 20 }]],
-    ['giantking', 'shield', '守陵王的墓碑盾', '巨人墓守陵王以墓碑改成的盾，亡魂還在碑後守著。', ['shield', { t: 15, p: 5 }], ['summon', { name: '巨人亡魂', p: 30 }]],
-    ['crystal', 'amulet', '鋼心巨像的水晶心', '水晶洞鋼心巨像胸中的水晶，溫潤的光會慢慢治好傷口。', ['block', { c: 6 }], ['regen', { p: 1 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['ghoulking', 'claw', '食屍鬼王的腐爪', '格魯腐爛的爪子，撕開的傷口會爛下去，吃掉的生命會回來。', ['poison', { c: 15, p: 2, k: 3 }], ['killHp', { p: 2 }]],
-    ['elder13', 'ear', '老長老的智慧耳環', '地監老長老歐巴的耳環，聽得見咒文，也擋得住咒文。', ['shield', { t: 15, p: 5 }], ['curse', { c: 10, p: 10 }]],
-    ['pan', 'wand', '潘恩的污染笛', '污染的森林之主潘恩的笛子，笛聲讓藤蔓纏上敵人。', ['entangle', { c: 10, p: 15 }], ['regen', { p: 1 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['dudama', 'blunt2', '大族長的戰斧', '都達瑪拉大族長的戰斧，舉起來全族都會跟著衝。', ['summon', { name: '妖魔戰士', p: 30 }], ['perAlly', { p: 2 }]],
-    ['crypt18', 'sword1', '屍骨將的骨刃', '奇岩墓穴屍骨將的骨刃，握著它的人倒下後還能再站起來。', ['block', { c: 6 }], ['revive', { cd: 240, h: 20 }]],
-    ['lykan', 'amulet', '萊卡的月牙項鍊', '狼人頭目萊卡的項鍊，月牙形的獠牙專咬殘血的獵物。', ['hunt', { p: 12 }], ['ambush', { p: 100 }]],
-    ['kastel', 'belt', '掘地將軍的礦工腰帶', '卡司特掘地將軍的腰帶，一拍地面就震得到處都是土石。', ['pulse', { name: '地震', t: 8, p: 60 }], ['summon', { name: '卡司特', p: 30 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['shelob', 'ring', '毒蛛的毒腺', '沙下毒蛛夏洛的毒腺，毒液一沾上就動彈不得。', ['poison', { c: 15, p: 2, k: 3 }], ['entangle', { c: 10, p: 15 }]],
-    ['ogre23', 'ring', '食人妖精隊長的鐵指環', '食人妖精隊長的鐵指環，打得越凶搶得越多。', ['berserk', { p: 15 }], ['gold', { p: 10 }]],
-    ['ogre24', 'belt', '食人妖精祭司的骨鈴', '食人妖精祭司的骨鈴，鈴聲是詛咒也是祝福。', ['curse', { c: 10, p: 10 }], ['regen', { p: 1 }]],
-    ['skelwar', 'sword2', '骷髏劍聖的古劍', '龍谷骷髏劍聖的古劍，擋下一劍就還一劍，倒下了也會再站起來。', ['block', { c: 6 }], ['blockNext', { p: 50 }], ['revive', { cd: 240, h: 20 }]],
-    ['monia', 'gloves', '莫妮亞的毒絲手套', '織網的莫妮亞女王用毒絲織的手套。', ['entangle', { c: 10, p: 15 }], ['poison', { c: 15, p: 2, k: 3 }]],
-    ['aruba', 'blunt2', '巨人首領的戰錘', '阿魯巴巨人首領的戰錘，砸下去整片地都在搖。', ['pulse', { name: '地震', t: 8, p: 60 }], ['berserk', { p: 15 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['scuba', 'cloak', '戰爭母后的翅膜', '思克巴戰爭母后的翅膜，振翅一次全軍都跟著衝。', ['summon', { name: '思克巴', p: 30 }], ['teamDmg', { p: 4 }]],
-    ['scubaq', 'helm', '思克巴女帝的冠冕', '龍谷深處思克巴女帝的冠冕，護著女帝，也護著她的僕從。', ['shield', { t: 15, p: 5 }], ['allyDmg', { p: 10 }]],
-    ['whiteant', 'belt', '工兵長的蟻酸瓶', '白蟻巢工兵長的蟻酸瓶，潑上去的盔甲會慢慢溶掉。', ['curse', { c: 10, p: 10, name: '酸蝕' }], ['summon', { name: '工兵蟻', p: 30 }]],
-    ['naga', 'wand', '蛇女祭司的蛇杖', '地下水道蛇女祭司的蛇杖，咒文繞著杖身盤成一道盾。', ['curse', { c: 10, p: 10 }], ['shield', { t: 15, p: 5 }], ['weak', { e: 'water', c: 20, p: 20 }]],
-    ['eyes', 'ear', '千眼的凝視之眼', '歐庫千隻眼睛裡的一隻，被它盯上的會變成石頭。', ['control', { c: 5, d: 3, name: '石化' }], ['invuln', { th: 30, d: 2, cd: 120 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
-    ['armor37', 'shield', '守門巨像的石盾', '象牙塔守門巨像的石臂化成的巨盾，什麼都擋得下來。', ['shield', { t: 15, p: 5 }], ['block', { c: 6 }]],
-    ['armor38', 'armor', '空殼騎士的鎧甲', '象牙塔空殼騎士的鎧甲，裡面空無一人，卻永遠不會倒。', ['block', { c: 6 }], ['revive', { cd: 240, h: 20 }]],
-    ['reaper', 'spear', '收魂者的鐮刀', '象牙塔收魂者的鐮刀，每收走一個魂就多一分力。', ['killMp', { p: 3 }], ['ambush', { p: 100 }]],
-    ['wraith', 'amulet', '哀泣亡靈的淚滴', '象牙塔哀泣亡靈的眼淚，冰冷得連死亡都碰不到。', ['invuln', { th: 30, d: 2, cd: 120 }], ['poison', { c: 15, p: 2, k: 3 }]],
-    ['ohm1', 'gloves', '歐姆統領的狂戰護腕', '狂暴的歐姆統領的護腕，越痛打得越狠。', ['berserk', { p: 15 }], ['shield', { t: 15, p: 5 }]],
-    ['remnant', 'amulet', '薩恩的指揮官徽章', '殘兵指揮官薩恩的徽章，殘兵們還在等它的號令。', ['allyDmg', { p: 10 }], ['summon', { name: '殘兵', p: 30 }]],
-    ['bast', 'wand', '守墓神官的權杖', '金字塔守墓神官的權杖，詛咒入侵者，也喚醒倒下的守墓人。', ['curse', { c: 10, p: 10 }], ['revive', { cd: 240, h: 20 }], ['weak', { e: 'fire', c: 20, p: 20 }]],
-    ['elemlab', 'ring', '四元素核心碎片', '失控的四元素核心崩下的碎片，四種力量互相抵消。', ['res4', { n: 10 }], ['shield', { t: 15, p: 5 }], ['weakAura', { e: 'rand', t: 12, p: 20 }]],
-    ['necro', 'spear', '教頭的雙刃戟', '冥法軍教頭的雙刃戟，攻守一體。', ['berserk', { p: 15 }], ['block', { c: 6 }]],
-    ['jelly', 'belt', '果凍王的黏液', '火焰之影果凍王的黏液，傷口沾上就慢慢合起來。', ['regen', { p: 1 }], ['invuln', { th: 30, d: 2, cd: 120 }], ['absorb', { e: 'fire', p: 20 }]],
-    ['wingdemon', 'boots', '翼魔教官的蝠翼靴', '修練地監翼魔教官的靴子，從高處撲下的第一擊最致命。', ['ambush', { p: 100 }], ['shield', { t: 15, p: 5 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
-    ['ogrechief', 'ear', '大首領的獸牙耳環', '邪惡的食人妖精大首領的耳環，戴上它小弟們都會來幫忙。', ['berserk', { p: 15 }], ['summon', { name: '食人妖精', p: 30 }]],
-    ['desire', 'wand', '四元之主的元素球', '慾望洞穴四元之主的元素球，四種元素輪流守護持有者。', ['magicDmg', { p: 8 }], ['shield', { t: 15, p: 5 }], ['regen', { p: 1 }], ['weakAura', { e: 'rand', t: 12, p: 20 }], ['vsWeak', { p: 15 }]],
-    ['lab', 'gloves', '試作兵器的機械臂', '魔族實驗室試作兵器的機械臂，壞了也會自己重新啟動。', ['block', { c: 6 }], ['revive', { cd: 240, h: 20 }], ['vsWeak', { p: 15 }]]
+    ['gorun', 'shield', '\u8001\u6a39\u7cbe\u7684\u5e74\u8f2a\u76fe', '\u8001\u6a39\u7cbe\u54e5\u502b\u6389\u4e0b\u7684\u4e00\u5708\u5e74\u8f2a\uff0c\u5e74\u5e74\u9577\u51fa\u65b0\u7684\u5ae9\u82bd\u3002', ['regen', { p: 1 }], ['summon', { name: '\u5c0f\u6a39\u7cbe', p: 30 }], ['share', { p: 4 }]],
+    ['dela', 'chainsword', '\u9edb\u83c8\u7684\u8513\u523a\u97ad', '\u58ae\u843d\u6a39\u5996\u7684\u85e4\u8513\u7de8\u6210\u7684\u97ad\u5b50\uff0c\u5012\u523a\u6703\u7dca\u7dca\u7e8f\u4f4f\u7375\u7269\u3002', ['entangle', { c: 10, p: 15 }], ['vsMarked', { p: 15 }]],
+    ['sarna', 'armor', '\u5de8\u87d2\u7684\u86fb\u76ae\u7532', '\u5de8\u87d2\u85a9\u723e\u7d0d\u86fb\u4e0b\u7684\u76ae\uff0c\u9c57\u7247\u4e4b\u9593\u9084\u6ef2\u8457\u6bd2\u6db2\u3002', ['magicCut', { p: 5 }], ['thorn', { c: 20, p: 5 }]],
+    ['odi', 'sword1', '\u53db\u9a0e\u58eb\u7684\u65b7\u8a93\u528d', '\u6b50\u8fea\u80cc\u68c4\u8a93\u8a00\u90a3\u5929\u6298\u65b7\u7684\u528d\uff0c\u65b7\u53e3\u53cd\u800c\u66f4\u92d2\u5229\u3002', ['block', { c: 6 }], ['blockNext', { p: 50 }]],
+    ['kajie', 'dagger', '\u76dc\u8cca\u738b\u7684\u6c99\u6697\u5315\u9996', '\u5361\u5091\u85cf\u5728\u6c99\u5875\u88e1\u51fa\u624b\u7684\u5315\u9996\uff0c\u898b\u5149\u4e4b\u524d\u4e00\u5207\u5c31\u7d50\u675f\u4e86\u3002', ['stealth', { t: 15, p: 150 }], ['gold', { p: 10 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['kentgen', 'amulet', '\u65b7\u528d\u5c07\u8ecd\u7684\u8ecd\u4ee4\u7ae0', '\u80af\u7279\u5c07\u8ecd\u81f3\u6b7b\u5225\u5728\u80f8\u524d\u7684\u8ecd\u4ee4\u7ae0\uff0c\u90e8\u4e0b\u898b\u5230\u5b83\u4fbf\u4e0d\u6703\u9000\u3002', ['allyDmg', { p: 10 }], ['lowHpTeam', { p: 3 }]],
+    ['scar', 'dual', '\u5200\u75a4\u7684\u96d9\u5203', '\u76dc\u8cca\u5718\u9577\u5200\u75a4\u7684\u4e00\u5c0d\u77ed\u5203\uff0c\u4e00\u5200\u898b\u8840\u3001\u4e00\u5200\u596a\u8ca1\u3002', ['mpSteal', { c: 15, n: 5 }], ['double', { c: 10 }]],
+    ['melo', 'wand', '\u6f6e\u6c50\u5973\u5deb\u7684\u73e0\u6756', '\u6885\u6d1b\u4ee5\u6d77\u6f6e\u6dec\u934a\u7684\u73e0\u6756\uff0c\u5492\u6587\u4e00\u51fa\u4fbf\u6372\u8d77\u6c34\u67f1\u3002', ['splash', { c: 15, p: 40 }], ['magicCut', { p: 5 }], ['weak', { e: 'water', c: 20, p: 20 }]],
+    ['polly', 'gloves', '\u5de8\u4eba\u738b\u7684\u6295\u77f3\u81c2\u7532', '\u7368\u773c\u5de8\u4eba\u4e4b\u738b\u6295\u64f2\u5de8\u77f3\u6642\u7a7f\u7684\u81c2\u7532\uff0c\u8d8a\u9060\u8d8a\u6709\u52c1\u3002', ['ranged', { p: 8 }], ['berserk', { p: 15 }]],
+    ['fenris', 'cloak', '\u51b0\u72fc\u738b\u7684\u6bdb\u76ae\u6597\u7bf7', '\u82ac\u91cc\u65af\u7684\u6bdb\u76ae\uff0c\u62ab\u4e0a\u7684\u4eba\u8eab\u908a\u7e3d\u8ddf\u8457\u4e00\u982d\u51b0\u72fc\u3002', ['summon', { name: '\u51b0\u72fc', p: 30 }], ['res', { k: 'resWater', n: 20 }], ['weak', { e: 'water', c: 20, p: 20 }]],
+    ['saka', 'spear', '\u880d\u738b\u7684\u5c3e\u9264', '\u880d\u738b\u85a9\u5361\u7684\u5c3e\u9264\uff0c\u6bd2\u6db2\u4e00\u5c64\u758a\u904e\u4e00\u5c64\u3002', ['poison', { c: 15, p: 2, k: 3 }], ['invuln', { th: 30, d: 2, cd: 120 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['karan', 'ring', '\u6230\u9b42\u7684\u4e0d\u6ec5\u6212', '\u4e0d\u6563\u7684\u6230\u9b42\u5361\u862d\u7559\u4e0b\u7684\u6212\u6307\uff0c\u5012\u4e0b\u7684\u4eba\u9084\u6703\u518d\u63e1\u7dca\u6b66\u5668\u3002', ['lastStand', { cd: 180, p: 20 }]],
+    ['wag', 'claw', '\u9280\u72fc\u4eba\u7684\u5229\u722a', '\u9280\u8272\u72fc\u4eba\u74e6\u683c\u7684\u722a\u5b50\uff0c\u5c08\u6311\u865b\u5f31\u7684\u7375\u7269\u4e0b\u624b\u3002', ['hunt', { p: 12 }], ['lifesteal', { p: 2 }]],
+    ['red', 'bow', '\u9ed1\u9b0d\u5b50\u7684\u71e7\u767c\u77ed\u9283', '\u6d77\u8cca\u8239\u9577\u96f7\u5fb7\u7684\u77ed\u9283\uff0c\u5fc5\u8981\u6642\u6574\u8258\u8239\u7684\u7832\u53e3\u90fd\u6703\u8ddf\u8457\u958b\u706b\u3002', ['pulse', { name: '\u7832\u64ca', t: 8, p: 60 }], ['gold', { p: 10 }], ['weak', { e: 'water', c: 20, p: 20 }]],
+    ['isfi', 'armor', '\u6df1\u6d77\u5b88\u8b77\u8005\u7684\u9c57\u7532', '\u4f0a\u65af\u83f2\u5728\u6df1\u6d77\u5b88\u4e86\u5343\u5e74\u7684\u9c57\u7532\uff0c\u6f6e\u6c34\u6703\u66ff\u7a7f\u7684\u4eba\u7642\u50b7\u3002', ['physCut', { p: 5 }], ['regen', { p: 1 }], ['absorb', { e: 'water', p: 20 }]],
+    ['sphinx', 'ear', '\u7345\u8eab\u4eba\u9762\u7684\u8b0e\u4e4b\u8033\u74b0', '\u7b54\u4e0d\u51fa\u8b0e\u984c\u7684\u4eba\uff0c\u653b\u64ca\u90fd\u6703\u539f\u5c01\u4e0d\u52d5\u5730\u56de\u5230\u81ea\u5df1\u8eab\u4e0a\u3002', ['guard', { p: 3 }], ['reflect', { c: 15, p: 30 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['kuku', 'helm', '\u7fbd\u86c7\u796d\u53f8\u7684\u7fbd\u51a0', '\u5eab\u5eab\u796d\u7940\u7fbd\u86c7\u6642\u6234\u7684\u7fbd\u51a0\uff0c\u7fbd\u6bdb\u88e1\u85cf\u8457\u795e\u7684\u5e87\u8b77\u3002', ['magicDmg', { p: 8 }], ['invuln', { th: 30, d: 2, cd: 120 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
+    ['ronin', 'katana', '\u843d\u6b66\u8005\u7684\u5c45\u5408\u5200', '\u7121\u540d\u843d\u6b66\u8005\u7684\u4f69\u5200\uff0c\u6536\u5200\u7684\u90a3\u4e00\u77ac\u9593\u624d\u770b\u5f97\u898b\u5200\u5149\u3002', ['iai', { t: 6, p: 250 }], ['block', { c: 6 }]],
+    ['drake', 'amulet', '\u9ed1\u9c57\u5e7c\u9f8d\u7684\u9006\u9c57', '\u9ed1\u9c57\u5e7c\u9f8d\u5589\u4e0b\u552f\u4e00\u5012\u9577\u7684\u9c57\u7247\uff0c\u78b0\u5230\u4fbf\u5674\u51fa\u9f8d\u606f\u3002', ['pulse', { name: '\u9f8d\u606f', t: 8, p: 60 }], ['res', { k: 'resFire', n: 20 }], ['weak', { e: 'fire', c: 20, p: 20 }]],
+    ['recruit', 'amulet', '\u6559\u5b98\u4eba\u5076\u7684\u8a13\u7df4\u5fbd\u7ae0', '\u4fee\u7df4\u5834\u6559\u5b98\u4eba\u5076\u80f8\u53e3\u7684\u5fbd\u7ae0\uff0c\u6234\u8457\u5b83\u7df4\u529f\u4e8b\u534a\u529f\u500d\u3002', ['exp', { p: 5 }], ['regen', { p: 1 }]],
+    ['spartoi', 'shield', '\u9aa8\u5175\u9577\u7684\u9aa8\u76fe', '\u6c89\u9ed8\u7684\u9aa8\u5175\u9577\u7528\u540c\u888d\u9ab8\u9aa8\u62fc\u6210\u7684\u76fe\uff0c\u6572\u4e00\u4e0b\u9ab7\u9acf\u5175\u5c31\u6703\u7ad9\u8d77\u4f86\u3002', ['summon', { name: '\u9ab7\u9acf\u5175', p: 30 }], ['block', { c: 6 }]],
+    ['hermit', 'amulet', '\u96b1\u9041\u738b\u7684\u5730\u7344\u72ac\u9805\u5708', '\u85a9\u723e\u74e6\u990a\u7684\u5730\u7344\u72ac\u6234\u7684\u9805\u5708\uff0c\u805e\u5230\u8840\u5473\u7684\u90a3\u4e00\u523b\u6700\u5147\u3002', ['petDmg', { p: 10 }], ['ambush', { p: 100 }]],
+    ['gate', 'shield', '\u9435\u58c1\u5c07\u8ecd\u7684\u5854\u76fe', '\u6b63\u9580\u7684\u9435\u58c1\u5c07\u8ecd\u625b\u4e86\u4e00\u8f29\u5b50\u7684\u5854\u76fe\uff0c\u518d\u5927\u7684\u738b\u4e5f\u649e\u4e0d\u958b\u3002', ['block', { c: 6 }], ['bossCut', { p: 5 }]],
+    ['tamer', 'chainsword', '\u99b4\u7378\u738b\u7684\u76ae\u97ad', '\u53d7\u8a5b\u5492\u7684\u99b4\u7378\u738b\u7684\u76ae\u97ad\uff0c\u97ad\u8072\u4e00\u97ff\u767e\u7378\u767c\u72c2\u3002', ['allyDmg', { p: 10 }], ['berserk', { p: 15 }]],
+    ['sadtio', 'dagger', '\u8840\u796d\u53f8\u7684\u737b\u796d\u77ed\u5203', '\u795e\u5edf\u6df1\u8655\u7684\u8840\u796d\u53f8\u7528\u4f86\u737b\u796d\u7684\u77ed\u5203\uff0c\u523a\u4e0b\u53bb\u7684\u8840\u90fd\u6b78\u6301\u6709\u8005\u3002', ['lifesteal', { p: 2 }], ['magicCut', { p: 5 }]],
+    ['bandit', 'boots', '\u6e38\u64ca\u982d\u5b50\u7684\u8f15\u9774', '\u5df4\u6d1b\u6253\u4e86\u5c31\u8dd1\u7684\u8f15\u9774\uff0c\u7e3d\u80fd\u6436\u5728\u5c0d\u624b\u524d\u9762\u51fa\u624b\u3002', ['ambush', { p: 100 }], ['atk', { p: 6 }]],
+    ['tiger', 'ear', '\u767d\u864e\u738b\u7684\u7259\u98fe', '\u68ee\u6797\u767d\u864e\u738b\u5854\u52a0\u7684\u7360\u7259\uff0c\u53d7\u50b7\u8d8a\u91cd\u8d8a\u5147\u731b\u3002', ['melee', { p: 8 }], ['berserk', { p: 15 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
+    ['scarbeast', 'ring', '\u7570\u754c\u7378\u7684\u8b8a\u7570\u6838', '\u95c7\u9f8d\u50b7\u75d5\u88e1\u9577\u51fa\u7684\u7570\u754c\u7378\u6838\u5fc3\uff0c\u9084\u5728\u4e00\u4e0b\u4e00\u4e0b\u5730\u8df3\u52d5\u3002', ['poison', { c: 15, p: 2, k: 3 }], ['regen', { p: 1 }], ['vsWeak', { p: 15 }]],
+    ['lizardk', 'shin', '\u8725\u8734\u738b\u7684\u9c57\u7247\u8b77\u817f', '\u5bc6\u6797\u8725\u8734\u738b\u6208\u672d\u7684\u9c57\u7247\uff0c\u5200\u69cd\u6cd5\u8853\u90fd\u96e3\u4ee5\u7a7f\u900f\u3002', ['guard', { p: 3 }], ['magicCut', { p: 3 }]],
+    ['handy', 'gloves', '\u602a\u624b\u7684\u5438\u76e4\u624b\u5957', '\u6d77\u5e95\u96a7\u9053\u602a\u624b\u7684\u5438\u76e4\uff0c\u6293\u4f4f\u5c31\u4e0d\u653e\uff0c\u9084\u6703\u62db\u4f86\u89f8\u624b\u3002', ['entangle', { c: 10, p: 15 }], ['summon', { name: '\u89f8\u624b', p: 30 }]],
+    ['dwarfgen', 'blunt2', '\u4f8f\u5112\u5927\u5c07\u8ecd\u7684\u6230\u65d7', '\u4f8f\u5112\u5927\u5c07\u8ecd\u63d2\u5728\u9663\u524d\u7684\u6230\u65d7\uff0c\u4eba\u8d8a\u591a\u65d7\u8d8a\u91cd\u3002', ['perAlly', { p: 2 }], ['teamDmg', { p: 4 }]],
+    ['lykan2', 'helm', '\u72fc\u7fa4\u9996\u9818\u7684\u982d\u9aa8\u76d4', '\u5317\u5cf6\u72fc\u7fa4\u9996\u9818\u7684\u982d\u9aa8\uff0c\u6234\u4e0a\u5b83\u72fc\u7fa4\u4fbf\u8a8d\u4f60\u70ba\u738b\u3002', ['summon', { name: '\u72fc\u7fa4', p: 30 }], ['berserk', { p: 15 }], ['weak', { e: 'water', c: 20, p: 20 }]],
+    ['orcelder', 'wand', '\u5927\u9577\u8005\u7684\u9aa8\u6756', '\u5996\u9b54\u90e8\u843d\u5927\u9577\u8005\u7684\u9aa8\u6756\uff0c\u6572\u5730\u4e00\u4e0b\u8a5b\u5492\u8207\u6230\u58eb\u4e00\u8d77\u73fe\u8eab\u3002', ['curse', { c: 10, p: 10 }], ['summon', { name: '\u5996\u9b54\u6230\u58eb', p: 30 }]],
+    ['griffin', 'bow', '\u683c\u5229\u82ac\u738b\u7684\u7ffc\u7fbd\u5f13', '\u8352\u5730\u683c\u5229\u82ac\u738b\u7684\u7ffc\u7fbd\u88fd\u6210\u7684\u5f13\uff0c\u7b2c\u4e00\u7bad\u7e3d\u662f\u6700\u72e0\u3002', ['ambush', { p: 100 }], ['pulse', { name: '\u4fef\u885d', t: 8, p: 60 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
+    ['kraken', 'belt', '\u5927\u738b\u70cf\u8cca\u7684\u58a8\u56ca', '\u5927\u738b\u70cf\u8cca\u7684\u58a8\u56ca\uff0c\u88ab\u6253\u4e2d\u6642\u4e00\u5718\u58a8\u5c31\u5674\u4e86\u51fa\u53bb\u3002', ['ink', { c: 15, p: 25 }], ['summon', { name: '\u89f8\u624b', p: 30 }], ['weak', { e: 'water', c: 20, p: 20 }]],
+    ['spiderq', 'cloak', '\u8718\u86db\u5973\u738b\u7684\u7d72\u7db2\u6597\u7bf7', '\u5730\u5e95\u8718\u86db\u5973\u738b\u7684\u7d72\u7db2\uff0c\u78b0\u5230\u7684\u4eba\u624b\u8173\u90fd\u6162\u4e86\u4e0b\u4f86\u3002', ['web', { c: 15, p: 15 }], ['summon', { name: '\u5c0f\u8718\u86db', p: 30 }], ['vsWeak', { p: 15 }]],
+    ['keeper', 'amulet', '\u5b88\u5893\u4eba\u7684\u63d0\u71c8', '\u88ab\u907a\u5fd8\u7684\u5b88\u5893\u4eba\u63d0\u8457\u7684\u71c8\uff0c\u71c8\u706b\u4e0d\u6ec5\uff0c\u5b88\u5893\u4eba\u4e5f\u4e0d\u6703\u5012\u4e0b\u3002', ['summon', { name: '\u9ab7\u9acf', p: 30 }], ['lastStand', { cd: 180, p: 20 }]],
+    ['one', 'ear', '\u5922\u9b58\u5e7c\u9f8d\u7684\u7720\u9c57', '\u6b50\u6d85\u8eab\u4e0a\u7684\u9c57\u7247\uff0c\u770b\u4e45\u4e86\u5c31\u6703\u6c89\u6c89\u7761\u53bb\u3002', ['control', { c: 5, d: 3, name: '\u7761\u7720' }], ['berserk', { p: 15 }], ['vsWeak', { p: 15 }]],
+    ['warden', 'chainsword', '\u76e3\u7344\u9577\u7684\u9396\u934a', '\u5947\u5ca9\u76e3\u7344\u9577\u7684\u9396\u934a\uff0c\u9396\u4e0a\u7684\u56da\u72af\u518d\u4e5f\u9003\u4e0d\u6389\u3002', ['curse', { c: 10, p: 10 }], ['block', { c: 6 }]],
+    ['pharaoh', 'helm', '\u6cd5\u8001\u7684\u9ec3\u91d1\u9762\u5177', '\u6cd5\u8001\u7684\u5f71\u5b50\u7559\u4e0b\u7684\u9762\u5177\uff0c\u9762\u5177\u4e0b\u7684\u773c\u775b\u4ecd\u5728\u8a5b\u5492\u76dc\u5893\u8005\u3002', ['curse', { c: 10, p: 10 }], ['summon', { name: '\u6728\u4e43\u4f0a', p: 30 }], ['weak', { e: 'fire', c: 20, p: 20 }]],
+    ['bone', 'armor', '\u9f8d\u9aa8\u5b88\u885b\u7684\u9aa8\u7532', '\u9f8d\u9aa8\u5b88\u885b\u7684\u808b\u9aa8\u93a7\u7532\uff0c\u53d7\u64ca\u6642\u6703\u9707\u8d77\u4e00\u9663\u5730\u9cf4\u3002', ['shield', { t: 15, p: 5 }], ['reflect', { c: 15, p: 30 }]],
+    ['antguard', 'gloves', '\u8fd1\u885b\u9577\u7684\u7532\u6bbc\u8b77\u624b', '\u5de8\u87fb\u8fd1\u885b\u9577\u7684\u7532\u6bbc\uff0c\u5175\u87fb\u807d\u5230\u5b83\u7684\u8072\u97f3\u5c31\u6703\u8d95\u4f86\u3002', ['summon', { name: '\u5175\u87fb', p: 30 }], ['physCut', { p: 5 }]],
+    ['rat', 'dagger', '\u6bd2\u9f20\u738b\u7684\u9f20\u7259', '\u4e0b\u6c34\u9053\u6bd2\u9f20\u738b\u7684\u9580\u7259\uff0c\u54ac\u904e\u7684\u50b7\u53e3\u6c38\u9060\u4e0d\u6703\u4e7e\u6de8\u3002', ['poison', { c: 15, p: 2, k: 5 }], ['hunt', { p: 12 }]],
+    ['golem', 'ring', '\u9b54\u5c0e\u4eba\u5076\u7684\u6838\u5fc3', '\u5931\u63a7\u9b54\u5c0e\u4eba\u5076\u7684\u52d5\u529b\u6838\u5fc3\uff0c\u540c\u6642\u64cb\u5f97\u4f4f\u528d\u8207\u9b54\u6cd5\u3002', ['guard', { p: 3 }], ['magicDmg', { p: 8 }], ['vsWeak', { p: 15 }]],
+    ['watcher', 'cloak', '\u76e3\u8996\u8005\u7684\u6697\u5f71\u62ab\u98a8', '\u6697\u5f71\u76e3\u8996\u8005\u7684\u62ab\u98a8\uff0c\u85cf\u8eab\u5176\u4e2d\uff0c\u51fa\u624b\u524d\u6c92\u4eba\u770b\u5f97\u898b\u3002', ['ambush', { p: 100 }], ['blind', { c: 10, p: 20 }]],
+    ['giantking', 'shield', '\u5b88\u9675\u738b\u7684\u5893\u7891\u76fe', '\u5de8\u4eba\u5893\u5b88\u9675\u738b\u4ee5\u5893\u7891\u6539\u6210\u7684\u76fe\uff0c\u4ea1\u9b42\u9084\u5728\u7891\u5f8c\u5b88\u8457\u3002', ['shield', { t: 15, p: 5 }], ['summon', { name: '\u5de8\u4eba\u4ea1\u9b42', p: 30 }]],
+    ['crystal', 'amulet', '\u92fc\u5fc3\u5de8\u50cf\u7684\u6c34\u6676\u5fc3', '\u6c34\u6676\u6d1e\u92fc\u5fc3\u5de8\u50cf\u80f8\u4e2d\u7684\u6c34\u6676\uff0c\u6eab\u6f64\u7684\u5149\u6703\u6162\u6162\u6cbb\u597d\u50b7\u53e3\u3002', ['block', { c: 6 }], ['regen', { p: 1 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['ghoulking', 'claw', '\u98df\u5c4d\u9b3c\u738b\u7684\u8150\u722a', '\u683c\u9b6f\u8150\u721b\u7684\u722a\u5b50\uff0c\u6495\u958b\u7684\u50b7\u53e3\u6703\u721b\u4e0b\u53bb\uff0c\u5403\u6389\u7684\u751f\u547d\u6703\u56de\u4f86\u3002', ['poison', { c: 15, p: 2, k: 3 }], ['killHp', { p: 2 }]],
+    ['elder13', 'ear', '\u8001\u9577\u8001\u7684\u667a\u6167\u8033\u74b0', '\u5730\u76e3\u8001\u9577\u8001\u6b50\u5df4\u7684\u8033\u74b0\uff0c\u807d\u5f97\u898b\u5492\u6587\uff0c\u4e5f\u64cb\u5f97\u4f4f\u5492\u6587\u3002', ['shield', { t: 15, p: 5 }], ['curse', { c: 10, p: 10 }]],
+    ['pan', 'wand', '\u6f58\u6069\u7684\u6c61\u67d3\u7b1b', '\u6c61\u67d3\u7684\u68ee\u6797\u4e4b\u4e3b\u6f58\u6069\u7684\u7b1b\u5b50\uff0c\u7b1b\u8072\u8b93\u85e4\u8513\u7e8f\u4e0a\u6575\u4eba\u3002', ['entangle', { c: 10, p: 15 }], ['regen', { p: 1 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['dudama', 'blunt2', '\u5927\u65cf\u9577\u7684\u6230\u65a7', '\u90fd\u9054\u746a\u62c9\u5927\u65cf\u9577\u7684\u6230\u65a7\uff0c\u8209\u8d77\u4f86\u5168\u65cf\u90fd\u6703\u8ddf\u8457\u885d\u3002', ['summon', { name: '\u5996\u9b54\u6230\u58eb', p: 30 }], ['perAlly', { p: 2 }]],
+    ['crypt18', 'sword1', '\u5c4d\u9aa8\u5c07\u7684\u9aa8\u5203', '\u5947\u5ca9\u5893\u7a74\u5c4d\u9aa8\u5c07\u7684\u9aa8\u5203\uff0c\u63e1\u8457\u5b83\u7684\u4eba\u5012\u4e0b\u5f8c\u9084\u80fd\u518d\u7ad9\u8d77\u4f86\u3002', ['block', { c: 6 }], ['revive', { cd: 240, h: 20 }]],
+    ['lykan', 'amulet', '\u840a\u5361\u7684\u6708\u7259\u9805\u934a', '\u72fc\u4eba\u982d\u76ee\u840a\u5361\u7684\u9805\u934a\uff0c\u6708\u7259\u5f62\u7684\u7360\u7259\u5c08\u54ac\u6b98\u8840\u7684\u7375\u7269\u3002', ['hunt', { p: 12 }], ['ambush', { p: 100 }]],
+    ['kastel', 'belt', '\u6398\u5730\u5c07\u8ecd\u7684\u7926\u5de5\u8170\u5e36', '\u5361\u53f8\u7279\u6398\u5730\u5c07\u8ecd\u7684\u8170\u5e36\uff0c\u4e00\u62cd\u5730\u9762\u5c31\u9707\u5f97\u5230\u8655\u90fd\u662f\u571f\u77f3\u3002', ['pulse', { name: '\u5730\u9707', t: 8, p: 60 }], ['summon', { name: '\u5361\u53f8\u7279', p: 30 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['shelob', 'ring', '\u6bd2\u86db\u7684\u6bd2\u817a', '\u6c99\u4e0b\u6bd2\u86db\u590f\u6d1b\u7684\u6bd2\u817a\uff0c\u6bd2\u6db2\u4e00\u6cbe\u4e0a\u5c31\u52d5\u5f48\u4e0d\u5f97\u3002', ['poison', { c: 15, p: 2, k: 3 }], ['entangle', { c: 10, p: 15 }]],
+    ['ogre23', 'ring', '\u98df\u4eba\u5996\u7cbe\u968a\u9577\u7684\u9435\u6307\u74b0', '\u98df\u4eba\u5996\u7cbe\u968a\u9577\u7684\u9435\u6307\u74b0\uff0c\u6253\u5f97\u8d8a\u51f6\u6436\u5f97\u8d8a\u591a\u3002', ['berserk', { p: 15 }], ['gold', { p: 10 }]],
+    ['ogre24', 'belt', '\u98df\u4eba\u5996\u7cbe\u796d\u53f8\u7684\u9aa8\u9234', '\u98df\u4eba\u5996\u7cbe\u796d\u53f8\u7684\u9aa8\u9234\uff0c\u9234\u8072\u662f\u8a5b\u5492\u4e5f\u662f\u795d\u798f\u3002', ['curse', { c: 10, p: 10 }], ['regen', { p: 1 }]],
+    ['skelwar', 'sword2', '\u9ab7\u9acf\u528d\u8056\u7684\u53e4\u528d', '\u9f8d\u8c37\u9ab7\u9acf\u528d\u8056\u7684\u53e4\u528d\uff0c\u64cb\u4e0b\u4e00\u528d\u5c31\u9084\u4e00\u528d\uff0c\u5012\u4e0b\u4e86\u4e5f\u6703\u518d\u7ad9\u8d77\u4f86\u3002', ['block', { c: 6 }], ['blockNext', { p: 50 }], ['revive', { cd: 240, h: 20 }]],
+    ['monia', 'gloves', '\u83ab\u59ae\u4e9e\u7684\u6bd2\u7d72\u624b\u5957', '\u7e54\u7db2\u7684\u83ab\u59ae\u4e9e\u5973\u738b\u7528\u6bd2\u7d72\u7e54\u7684\u624b\u5957\u3002', ['entangle', { c: 10, p: 15 }], ['poison', { c: 15, p: 2, k: 3 }]],
+    ['aruba', 'blunt2', '\u5de8\u4eba\u9996\u9818\u7684\u6230\u9318', '\u963f\u9b6f\u5df4\u5de8\u4eba\u9996\u9818\u7684\u6230\u9318\uff0c\u7838\u4e0b\u53bb\u6574\u7247\u5730\u90fd\u5728\u6416\u3002', ['pulse', { name: '\u5730\u9707', t: 8, p: 60 }], ['berserk', { p: 15 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['scuba', 'cloak', '\u6230\u722d\u6bcd\u540e\u7684\u7fc5\u819c', '\u601d\u514b\u5df4\u6230\u722d\u6bcd\u540e\u7684\u7fc5\u819c\uff0c\u632f\u7fc5\u4e00\u6b21\u5168\u8ecd\u90fd\u8ddf\u8457\u885d\u3002', ['summon', { name: '\u601d\u514b\u5df4', p: 30 }], ['teamDmg', { p: 4 }]],
+    ['scubaq', 'helm', '\u601d\u514b\u5df4\u5973\u5e1d\u7684\u51a0\u5195', '\u9f8d\u8c37\u6df1\u8655\u601d\u514b\u5df4\u5973\u5e1d\u7684\u51a0\u5195\uff0c\u8b77\u8457\u5973\u5e1d\uff0c\u4e5f\u8b77\u8457\u5979\u7684\u50d5\u5f9e\u3002', ['shield', { t: 15, p: 5 }], ['allyDmg', { p: 10 }]],
+    ['whiteant', 'belt', '\u5de5\u5175\u9577\u7684\u87fb\u9178\u74f6', '\u767d\u87fb\u5de2\u5de5\u5175\u9577\u7684\u87fb\u9178\u74f6\uff0c\u6f51\u4e0a\u53bb\u7684\u76d4\u7532\u6703\u6162\u6162\u6eb6\u6389\u3002', ['curse', { c: 10, p: 10, name: '\u9178\u8755' }], ['summon', { name: '\u5de5\u5175\u87fb', p: 30 }]],
+    ['naga', 'wand', '\u86c7\u5973\u796d\u53f8\u7684\u86c7\u6756', '\u5730\u4e0b\u6c34\u9053\u86c7\u5973\u796d\u53f8\u7684\u86c7\u6756\uff0c\u5492\u6587\u7e5e\u8457\u6756\u8eab\u76e4\u6210\u4e00\u9053\u76fe\u3002', ['curse', { c: 10, p: 10 }], ['shield', { t: 15, p: 5 }], ['weak', { e: 'water', c: 20, p: 20 }]],
+    ['eyes', 'ear', '\u5343\u773c\u7684\u51dd\u8996\u4e4b\u773c', '\u6b50\u5eab\u5343\u96bb\u773c\u775b\u88e1\u7684\u4e00\u96bb\uff0c\u88ab\u5b83\u76ef\u4e0a\u7684\u6703\u8b8a\u6210\u77f3\u982d\u3002', ['control', { c: 5, d: 3, name: '\u77f3\u5316' }], ['invuln', { th: 30, d: 2, cd: 120 }], ['weak', { e: 'earth', c: 20, p: 20 }]],
+    ['armor37', 'shield', '\u5b88\u9580\u5de8\u50cf\u7684\u77f3\u76fe', '\u8c61\u7259\u5854\u5b88\u9580\u5de8\u50cf\u7684\u77f3\u81c2\u5316\u6210\u7684\u5de8\u76fe\uff0c\u4ec0\u9ebc\u90fd\u64cb\u5f97\u4e0b\u4f86\u3002', ['shield', { t: 15, p: 5 }], ['block', { c: 6 }]],
+    ['armor38', 'armor', '\u7a7a\u6bbc\u9a0e\u58eb\u7684\u93a7\u7532', '\u8c61\u7259\u5854\u7a7a\u6bbc\u9a0e\u58eb\u7684\u93a7\u7532\uff0c\u88e1\u9762\u7a7a\u7121\u4e00\u4eba\uff0c\u537b\u6c38\u9060\u4e0d\u6703\u5012\u3002', ['block', { c: 6 }], ['revive', { cd: 240, h: 20 }]],
+    ['reaper', 'spear', '\u6536\u9b42\u8005\u7684\u942e\u5200', '\u8c61\u7259\u5854\u6536\u9b42\u8005\u7684\u942e\u5200\uff0c\u6bcf\u6536\u8d70\u4e00\u500b\u9b42\u5c31\u591a\u4e00\u5206\u529b\u3002', ['killMp', { p: 3 }], ['ambush', { p: 100 }]],
+    ['wraith', 'amulet', '\u54c0\u6ce3\u4ea1\u9748\u7684\u6dda\u6ef4', '\u8c61\u7259\u5854\u54c0\u6ce3\u4ea1\u9748\u7684\u773c\u6dda\uff0c\u51b0\u51b7\u5f97\u9023\u6b7b\u4ea1\u90fd\u78b0\u4e0d\u5230\u3002', ['invuln', { th: 30, d: 2, cd: 120 }], ['poison', { c: 15, p: 2, k: 3 }]],
+    ['ohm1', 'gloves', '\u6b50\u59c6\u7d71\u9818\u7684\u72c2\u6230\u8b77\u8155', '\u72c2\u66b4\u7684\u6b50\u59c6\u7d71\u9818\u7684\u8b77\u8155\uff0c\u8d8a\u75db\u6253\u5f97\u8d8a\u72e0\u3002', ['berserk', { p: 15 }], ['shield', { t: 15, p: 5 }]],
+    ['remnant', 'amulet', '\u85a9\u6069\u7684\u6307\u63ee\u5b98\u5fbd\u7ae0', '\u6b98\u5175\u6307\u63ee\u5b98\u85a9\u6069\u7684\u5fbd\u7ae0\uff0c\u6b98\u5175\u5011\u9084\u5728\u7b49\u5b83\u7684\u865f\u4ee4\u3002', ['allyDmg', { p: 10 }], ['summon', { name: '\u6b98\u5175', p: 30 }]],
+    ['bast', 'wand', '\u5b88\u5893\u795e\u5b98\u7684\u6b0a\u6756', '\u91d1\u5b57\u5854\u5b88\u5893\u795e\u5b98\u7684\u6b0a\u6756\uff0c\u8a5b\u5492\u5165\u4fb5\u8005\uff0c\u4e5f\u559a\u9192\u5012\u4e0b\u7684\u5b88\u5893\u4eba\u3002', ['curse', { c: 10, p: 10 }], ['revive', { cd: 240, h: 20 }], ['weak', { e: 'fire', c: 20, p: 20 }]],
+    ['elemlab', 'ring', '\u56db\u5143\u7d20\u6838\u5fc3\u788e\u7247', '\u5931\u63a7\u7684\u56db\u5143\u7d20\u6838\u5fc3\u5d29\u4e0b\u7684\u788e\u7247\uff0c\u56db\u7a2e\u529b\u91cf\u4e92\u76f8\u62b5\u6d88\u3002', ['res4', { n: 10 }], ['shield', { t: 15, p: 5 }], ['weakAura', { e: 'rand', t: 12, p: 20 }]],
+    ['necro', 'spear', '\u6559\u982d\u7684\u96d9\u5203\u621f', '\u51a5\u6cd5\u8ecd\u6559\u982d\u7684\u96d9\u5203\u621f\uff0c\u653b\u5b88\u4e00\u9ad4\u3002', ['berserk', { p: 15 }], ['block', { c: 6 }]],
+    ['jelly', 'belt', '\u679c\u51cd\u738b\u7684\u9ecf\u6db2', '\u706b\u7130\u4e4b\u5f71\u679c\u51cd\u738b\u7684\u9ecf\u6db2\uff0c\u50b7\u53e3\u6cbe\u4e0a\u5c31\u6162\u6162\u5408\u8d77\u4f86\u3002', ['regen', { p: 1 }], ['invuln', { th: 30, d: 2, cd: 120 }], ['absorb', { e: 'fire', p: 20 }]],
+    ['wingdemon', 'boots', '\u7ffc\u9b54\u6559\u5b98\u7684\u8760\u7ffc\u9774', '\u4fee\u7df4\u5730\u76e3\u7ffc\u9b54\u6559\u5b98\u7684\u9774\u5b50\uff0c\u5f9e\u9ad8\u8655\u64b2\u4e0b\u7684\u7b2c\u4e00\u64ca\u6700\u81f4\u547d\u3002', ['ambush', { p: 100 }], ['shield', { t: 15, p: 5 }], ['weak', { e: 'wind', c: 20, p: 20 }]],
+    ['ogrechief', 'ear', '\u5927\u9996\u9818\u7684\u7378\u7259\u8033\u74b0', '\u90aa\u60e1\u7684\u98df\u4eba\u5996\u7cbe\u5927\u9996\u9818\u7684\u8033\u74b0\uff0c\u6234\u4e0a\u5b83\u5c0f\u5f1f\u5011\u90fd\u6703\u4f86\u5e6b\u5fd9\u3002', ['berserk', { p: 15 }], ['summon', { name: '\u98df\u4eba\u5996\u7cbe', p: 30 }]],
+    ['desire', 'wand', '\u56db\u5143\u4e4b\u4e3b\u7684\u5143\u7d20\u7403', '\u617e\u671b\u6d1e\u7a74\u56db\u5143\u4e4b\u4e3b\u7684\u5143\u7d20\u7403\uff0c\u56db\u7a2e\u5143\u7d20\u8f2a\u6d41\u5b88\u8b77\u6301\u6709\u8005\u3002', ['magicDmg', { p: 8 }], ['shield', { t: 15, p: 5 }], ['regen', { p: 1 }], ['weakAura', { e: 'rand', t: 12, p: 20 }], ['vsWeak', { p: 15 }]],
+    ['lab', 'gloves', '\u8a66\u4f5c\u5175\u5668\u7684\u6a5f\u68b0\u81c2', '\u9b54\u65cf\u5be6\u9a57\u5ba4\u8a66\u4f5c\u5175\u5668\u7684\u6a5f\u68b0\u81c2\uff0c\u58de\u4e86\u4e5f\u6703\u81ea\u5df1\u91cd\u65b0\u555f\u52d5\u3002', ['block', { c: 6 }], ['revive', { cd: 240, h: 20 }], ['vsWeak', { p: 15 }]]
   ];
 
   
   var LIST2 = [
-    ["fill_m01", "ear", "仙人掌狗的尖刺耳飾", "仙人掌狗耳邊的一撮硬刺，碰到的人都會挨上一下。", "仙人掌狗", ["thorn", {"c": 20, "p": 5}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_m02", "gloves", "瘋狂仙人掌的刺手套", "瘋狂仙人掌的刺皮縫成的手套，越被打越想還手。", "瘋狂仙人掌", ["reflect", {"c": 15, "p": 30}], ["revenge", {"p": 50}]],
-    ["fill_m03", "helm", "孢子人的菌帽", "孢子人頭上的菌傘，裡面塞滿了隨時會爆開的孢子。", "孢子人", ["poison", {"c": 15, "p": 2, "k": 3}], ["bomb", {"name": "孢子", "c": 10, "p": 40}]],
-    ["fill_m04", "spear", "骷髏槍兵的骨矛", "骷髏槍兵一輩子只會往同一個地方刺，刺到穿為止。", "骷髏槍兵", ["focus", {"p": 3, "k": 5}]],
-    ["fill_m05", "armor", "犰狳的捲殼甲", "犰狳捲起來的硬殼，重擊打上去只會滑開。", "犰狳", ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_m06", "belt", "白蟻的酸囊", "白蟻腹中的酸囊，潑上去連石頭都會鬆動。", "巨大白螞蟻", ["curse", {"c": 10, "p": 10, "name": "酸蝕"}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_m07", "shield", "甲蟲的硬殼盾", "甲蟲的背殼，擋得住劍，更擋得住重錘。", "甲蟲", ["block", {"c": 6}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_m08", "boots", "鷹獅的翼爪靴", "鷹獅俯衝時的爪子，第一擊總是從風裡來。", "鷹獅", ["ambush", {"p": 100}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_m09", "ring", "毒蟲的毒囊", "毒蟲的毒囊，越虛弱的獵物越經不起。", "毒蟲", ["poison", {"c": 15, "p": 2, "k": 3}], ["vsMarked", {"p": 15}]],
-    ["fill_m10", "cloak", "翼蜘蛛的絲翼", "翼蜘蛛振翅時灑下的絲，一閃身就不見了。", "翼蜘蛛", ["web", {"c": 15, "p": 15}], ["phase", {"c": 5}]],
-    ["fill_m11", "shin", "沙漠蜥蜴的鱗片護腿", "沙漠蜥蜴的鱗片，被沙暴打過反而更結實。", "沙漠蜥蜴", ["absorb", {"e": "earth", "p": 20}], ["guard", {"p": 3}]],
-    ["fill_m12", "sword1", "盜賊團的彎刀", "盜賊團戰士的彎刀，砍倒一個就想再搶下一個。", "盜賊團戰士", ["gold", {"p": 10}], ["killRush", {"p": 5, "k": 3}]],
-    ["fill_m13", "bow", "盜賊團的短弓", "盜賊團弓手的短弓，連射到第五箭時手最穩。", "盜賊團弓手", ["ranged", {"p": 8}], ["echo", {"p": 100}]],
-    ["fill_m14", "wand", "盜賊團的咒杖", "盜賊團魔法師的咒杖，咒文裡帶著燒灼的味道。", "盜賊團魔法師", ["mpSteal", {"c": 15, "n": 5}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m15", "amulet", "惡靈的冥火", "船舶之墓的冥火，飄忽得連刀都砍不中。", "惡靈", ["killMp", {"p": 3}], ["phase", {"c": 5}]],
-    ["fill_m16", "claw", "實驗體的腐爪", "實驗體吞下的獵物，連最後一口力氣都不浪費。", "惡魔實驗體(食腐獸)", ["killHp", {"p": 2}], ["overkill", {"p": 50}]],
-    ["fill_m17", "ear", "實驗體的火核耳環", "實驗體體內的火核，靠著火焰活下去。", "惡魔實驗體(深淵火靈)", ["absorb", {"e": "fire", "p": 20}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m18", "dagger", "藍舌的舌刺", "藍舌的舌刺，舔一次就停不下來。", "藍舌", ["lifesteal", {"p": 2}], ["focus", {"p": 3, "k": 5}]],
-    ["fill_m19", "dual", "沙鰭的雙鰭刃", "沙鰭在沙中游動的兩片鰭，一來一回都是刀。", "沙鰭", ["double", {"c": 10}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_m20", "katana", "劍齒虎的劍齒刀", "劍齒虎的長牙磨成的刀，等最好的那一刻才出手。", "劍齒虎", ["iai", {"t": 6, "p": 250}], ["execute", {"c": 5, "p": 10}]],
-    ["fill_m21", "belt", "食腐獸的胃袋", "食腐獸的胃袋，越吃越有力氣。", "食腐獸", ["killHp", {"p": 2}], ["killRush", {"p": 5, "k": 3}]],
-    ["fill_m22", "ring", "特提斯的觸鬚環", "特提斯的觸鬚，纏住的獵物會被拖進深水。", "特提斯", ["entangle", {"c": 10, "p": 15}], ["weak", {"e": "water", "c": 20, "p": 20}]],
-    ["fill_m23", "amulet", "閃電球的雷核", "閃電球的雷核，電光會從一個人跳到另一個人身上。", "閃電球", ["chain", {"c": 15, "p": 50}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_m24", "spear", "混沌司祭的長戟", "混沌司祭的長戟，詛咒一層一層刻進同一道傷口。", "混沌的司祭(槍兵)", ["curse", {"c": 10, "p": 10}], ["focus", {"p": 3, "k": 5}]],
-    ["fill_m25", "sword2", "混沌騎兵的大劍", "混沌騎兵的大劍，砍穿一個還不夠。", "混沌的司祭(騎兵)", ["melee", {"p": 8}], ["overkill", {"p": 50}]],
-    ["fill_m26", "gloves", "混沌野獸的爪套", "混沌野獸的爪套，挨的每一下都會記住。", "混沌的司祭(野獸)", ["berserk", {"p": 15}], ["revenge", {"p": 50}]],
-    ["fill_m27", "cloak", "翼魔的蝠翼", "翼魔的蝠翼，收起來就沒人看得見。", "翼魔", ["stealth", {"t": 15, "p": 150}], ["phase", {"c": 5}]],
-    ["fill_m28", "helm", "阿努斯的胡狼頭盔", "胡狼神阿努斯的頭盔，看得見每個獵物剩下的壽命。", "底比斯 阿努斯", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}]],
-    ["fill_m29", "dagger", "黑阿努斯的冥刃", "黑阿努斯的冥刃，留下的印記五秒後才會發作。", "底比斯 阿努斯(黑)", ["vsMarked", {"p": 15}], ["bomb", {"name": "冥印", "c": 10, "p": 40}]],
-    ["fill_m30", "ear", "巴斯的貓眼耳環", "巴斯的貓眼，盯住的獵物看不清方向。", "底比斯 巴斯", ["blind", {"c": 10, "p": 20}], ["phase", {"c": 5}]],
-    ["fill_m31", "wand", "紅巴斯的日輪杖", "紅巴斯的日輪杖，日光底下萬物都怕火。", "底比斯 巴斯(紅)", ["magicDmg", {"p": 8}], ["weakAura", {"e": "fire", "t": 12, "p": 20}]],
-    ["fill_m32", "shield", "近衛隊長的紋章盾", "近衛隊長的紋章盾，扛住了，全隊就能往前衝。", "拉斯塔巴德近衛隊隊長", ["blockNext", {"p": 50}], ["bigHitCut", {"th": 20, "p": 25}], ["teamDmg", {"p": 4}]],
-    ["fill_m33", "boots", "翼龍的皮靴", "翼龍的皮靴，踩過的風都變得鋒利。", "翼龍", ["atk", {"p": 6}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_m34", "ring", "小眼魔的眼珠", "小眼魔的眼珠，被看上一眼腳就動不了。", "小幻象眼魔", ["control", {"c": 5, "d": 3, "name": "石化"}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_m35", "armor", "殭屍王的腐甲", "殭屍王的腐甲，被打得越慘，還手越狠。", "恐怖的殭屍王", ["regen", {"p": 1}], ["revenge", {"p": 50}]],
-    ["fill_m36", "belt", "艾莉絲的蛇鱗腰帶", "艾莉絲的蛇鱗，毒與石化從來不分家。", "艾莉絲", ["poison", {"c": 15, "p": 2, "k": 3}], ["control", {"c": 5, "d": 3, "name": "石化"}]],
-    ["fill_m37", "amulet", "木乃伊王的聖甲蟲", "木乃伊王陪葬的聖甲蟲，詛咒入侵者燒成灰。", "木乃伊王", ["curse", {"c": 10, "p": 10}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m38", "cloak", "吸血鬼的血色斗篷", "吸血鬼的斗篷，吸來的血會在身上凝成一層殼。", "馬昆斯吸血鬼", ["lifesteal", {"p": 2}], ["dmgShield", {"p": 3}]],
-    ["fill_m39", "shin", "土精靈王的岩護腿", "土精靈王的岩護腿，大地的力量傷不了它的主人。", "土精靈王", ["absorb", {"e": "earth", "p": 20}], ["weakAura", {"e": "earth", "t": 12, "p": 20}]],
-    ["fill_m40", "ring", "水精靈王的水滴戒", "水精靈王的水滴，潮水會替它的主人療傷。", "水精靈王", ["absorb", {"e": "water", "p": 20}], ["weakAura", {"e": "water", "t": 12, "p": 20}]],
-    ["fill_m41", "boots", "風精靈王的疾風靴", "風精靈王的疾風靴，穿著它就站在風的這一邊。", "風精靈王", ["absorb", {"e": "wind", "p": 20}], ["weakAura", {"e": "wind", "t": 12, "p": 20}]],
-    ["fill_m42", "wand", "火精靈王的焰杖", "火精靈王的焰杖，火焰只會燒向敵人。", "火精靈王", ["absorb", {"e": "fire", "p": 20}], ["weakAura", {"e": "fire", "t": 12, "p": 20}]],
-    ["fill_m43", "sword2", "范德的騎士劍", "騎士范德的騎士劍，盯上的對手絕不放過。", "騎士范德", ["block", {"c": 6}], ["focus", {"p": 3, "k": 5}]],
-    ["fill_m44", "amulet", "深淵水靈的潮珠", "深淵水靈凝成的潮珠，冰冷得能凍穿任何防禦。", "深淵水靈", ["res", {"k": "resWater", "n": 20}], ["weak", {"e": "water", "c": 20, "p": 20}], ["vsWeak", {"p": 15}]],
-    ["fill_m45", "ear", "深淵風靈的風環", "深淵風靈纏成的風環，風聲裡藏著弱點的位置。", "深淵風靈", ["res", {"k": "resWind", "n": 20}], ["weak", {"e": "wind", "c": 20, "p": 20}], ["vsWeak", {"p": 15}]],
-    ["fill_m46", "belt", "深淵火靈的焰環", "深淵火靈燒成的焰環，被它照到的都會怕火。", "深淵火靈", ["res", {"k": "resFire", "n": 20}], ["weak", {"e": "fire", "c": 20, "p": 20}], ["vsWeak", {"p": 15}]],
-    ["fill_m47", "wand", "巴風特司祭的骨杖", "巴風特司祭的骨杖，詛咒會順著屍體一路傳下去。", "死亡的司祭(巴風特)", ["curse", {"c": 10, "p": 10}], ["chain", {"c": 15, "p": 50}]],
-    ["fill_m48", "blunt2", "巴列斯司祭的戰鎚", "巴列斯司祭的戰鎚，砸碎一個，餘勁還能再砸一個。", "死亡的司祭(巴列斯)", ["berserk", {"p": 15}], ["overkill", {"p": 50}]],
-    ["fill_m49", "helm", "惡魔司祭的角冠", "惡魔司祭的角冠，戴上它，咒文都帶著硫磺味。", "死亡的司祭(惡魔)", ["magicDmg", {"p": 8}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m50", "ear", "小惡魔的火叉耳環", "小惡魔的火叉，第一下總是從背後來。", "火焰之影親衛兵(小惡魔)", ["ambush", {"p": 100}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m51", "gloves", "巴列斯親衛的鐵拳套", "巴列斯親衛的鐵拳，挨了打就要加倍打回去。", "火焰之影親衛兵(巴列斯)", ["melee", {"p": 8}], ["revenge", {"p": 50}]],
-    ["fill_m52", "shield", "巴風特親衛的山羊盾", "巴風特親衛的山羊盾，撞上來的都會被彈回去。", "火焰之影親衛兵(巴風特)", ["block", {"c": 6}], ["reflect", {"c": 15, "p": 30}]],
-    ["fill_m53", "cloak", "思克巴親衛的翅膜", "思克巴親衛的翅膜，輕輕一閃就讓開了攻擊。", "火焰之影親衛兵(思克巴)", ["allyDmg", {"p": 10}], ["phase", {"c": 5}]],
-    ["fill_m54", "armor", "惡魔親衛的焦甲", "惡魔親衛的焦甲，在火裡泡過，再大的火也只是溫暖。", "火焰之影親衛兵(惡魔)", ["absorb", {"e": "fire", "p": 20}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_m55", "spear", "親衛槍兵的焰矛", "親衛槍兵的焰矛，刺進去的地方會一直燒。", "火焰之影親衛兵(槍兵)", ["hunt", {"p": 12}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m56", "boots", "親衛騎兵的馬靴", "親衛騎兵的馬靴，一路踏過去，越踏越快。", "火焰之影親衛兵(騎兵)", ["atk", {"p": 6}], ["killRush", {"p": 5, "k": 3}]],
-    ["fill_m57", "helm", "親衛隊長的山羊盔", "親衛隊長的山羊盔，隊長不倒，隊伍就不散。", "火焰之影親衛隊(巴風特)", ["teamDmg", {"p": 4}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_m58", "ring", "炎魔分身的火影戒", "炎魔分身的火影，你的每五次攻擊裡，總有一次是它替你出手。", "炎魔的分身", ["echo", {"p": 100}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m59", "claw", "炎魔惡魔的焦爪", "炎魔惡魔的焦爪，爪子劃過的地方會冒出火焰。", "炎魔的惡魔", ["pulse", {"name": "火焰", "t": 8, "p": 60}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_m60", "ear", "咆哮翼魔的聲囊", "咆哮翼魔的聲囊，吼聲會震得一整排敵人發暈。", "實驗變異怪(咆哮翼魔)", ["control", {"c": 5, "d": 3, "name": "暈眩"}], ["chain", {"c": 15, "p": 50}]],
-    ["fill_m61", "shield", "水晶惡魔的晶盾", "水晶惡魔的晶盾，連魔法都會被它照回去。", "實驗變異怪(水晶惡魔)", ["reflect", {"c": 15, "p": 30}], ["mirror", {"c": 10, "p": 50}]],
-    ["fill_m62", "ring", "潔尼斯的女王戒", "潔尼斯女王的戒指，咒文到了它面前會原路折返。", "潔尼斯女王", ["magicDmg", {"p": 8}], ["mirror", {"c": 10, "p": 50}]],
-    ["fill_m63", "amulet", "幻象眼魔的幻眼", "幻象眼魔的幻眼，看見的永遠不是真的。", "幻象眼魔", ["blind", {"c": 10, "p": 20}], ["phase", {"c": 5}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_m64", "dagger", "吸血鬼的獠牙", "吸血鬼的獠牙，吸來的血一半留著當鎧甲。", "吸血鬼", ["lifesteal", {"p": 2}], ["dmgShield", {"p": 3}]],
-    ["fill_m65", "gloves", "殭屍王的腐手", "殭屍王的腐手，每一下痛楚都化成力氣。", "殭屍王", ["killHp", {"p": 2}], ["revenge", {"p": 50}]],
-    ["fill_m66", "boots", "黑豹的軟墊靴", "黑豹的軟墊靴，悄無聲息地咬住就不鬆口。", "黑豹", ["ambush", {"p": 100}], ["focus", {"p": 3, "k": 5}]],
-    ["fill_m67", "belt", "支配木乃伊王的裹屍布", "支配者木乃伊王的裹屍布，詛咒會在獵物身上慢慢發酵。", "木乃伊王(支配)", ["curse", {"c": 10, "p": 10}], ["bomb", {"name": "詛咒", "c": 10, "p": 40}]],
-    ["fill_m68", "ear", "支配艾莉絲的蛇眼", "支配者艾莉絲的蛇眼，被看住的獵物連逃都忘了。", "艾莉絲(支配)", ["control", {"c": 5, "d": 3, "name": "石化"}], ["vsMarked", {"p": 15}]],
-    ["fill_m69", "sword1", "支配范德的斷罪劍", "支配者范德的斷罪劍，殘存的敵人一劍了斷。", "騎士范德(支配)", ["block", {"c": 6}], ["execute", {"c": 5, "p": 10}]],
-    ["fill_m70", "wand", "巫妖的冥杖", "巫妖的冥杖，冥火會從天上找到每一個敵人。", "巫妖", ["killMp", {"p": 3}], ["starfall", {"name": "冥火", "t": 10, "p": 80}]],
-    ["fill_m71", "blunt2", "烏格奴斯的巨鎚", "烏格奴斯的巨鎚，砸下去連大地都裂出弱點。", "烏格奴斯", ["pulse", {"name": "地震", "t": 8, "p": 60}], ["weakAura", {"e": "earth", "t": 12, "p": 20}]],
-    ["fill_b01", "sword1", "哈蒙將軍的怨劍", "哈蒙將軍不肯安息的怨念，倒下了也要站起來報仇。", "哈蒙將軍的怨靈", ["revive", {"cd": 240, "h": 20}], ["block", {"c": 6}], ["revenge", {"p": 50}]],
-    ["fill_b02", "gloves", "沙人的砂礫拳套", "沙人的砂礫拳套，揮出去就是一陣沙暴。", "沙人", ["blind", {"c": 10, "p": 20}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_b03", "shield", "岩石野獸的岩盾", "岩石野獸的岩盾，越重的攻擊越打不穿。", "岩石野獸", ["block", {"c": 6}], ["reflect", {"c": 15, "p": 30}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_b04", "blunt2", "岩石戰士的石鎚", "岩石戰士的石鎚，每一下都讓大地鬆動。", "岩石戰士", ["pulse", {"name": "地震", "t": 8, "p": 60}], ["weakAura", {"e": "earth", "t": 12, "p": 20}]],
-    ["fill_b05", "armor", "墳墓守護者的石棺甲", "墳墓守護者的石棺，裡面的人怎樣都不會死去。", "墳墓守護者", ["physCut", {"p": 5}], ["lastStand", {"cd": 180, "p": 20}]],
-    ["fill_b06", "shield", "巨大守護者的墓門盾", "巨大守護者的墓門，擋下的攻擊都會記在帳上。", "巨大墳墓守護者", ["block", {"c": 6}], ["shield", {"t": 15, "p": 5}], ["revenge", {"p": 50}]],
-    ["fill_b07", "spear", "巴列斯的獄炎戟", "巴列斯的獄炎戟，燒穿一個還會燒向下一個。", "炎魔的巴列斯", ["berserk", {"p": 15}], ["weak", {"e": "fire", "c": 20, "p": 20}], ["overkill", {"p": 50}]],
-    ["fill_b08", "cloak", "墮落的黑翼", "墮落天使的黑翼，詛咒與鮮血是它的供品。", "墮落", ["curse", {"c": 10, "p": 10}], ["lifesteal", {"p": 2}], ["phase", {"c": 5}]],
-    ["fill_b09", "wand", "扭曲女王的權杖", "扭曲女王的權杖，所有咒文都會繞回施法的人身上。", "扭曲的潔尼斯女王", ["magicDmg", {"p": 8}], ["curse", {"c": 10, "p": 10}], ["mirror", {"c": 10, "p": 50}]],
-    ["fill_b10", "ear", "不幸眼魔的邪眼", "不幸眼魔的邪眼，被看上的人只剩石頭與黑暗。", "不幸的幻象眼魔", ["control", {"c": 5, "d": 3, "name": "石化"}], ["blind", {"c": 10, "p": 20}]],
-    ["fill_b11", "cloak", "恐怖吸血鬼的夜之斗篷", "恐怖吸血鬼的夜之斗篷，夜裡出手，血化成盾。", "恐怖的吸血鬼", ["lifesteal", {"p": 2}], ["stealth", {"t": 15, "p": 150}], ["dmgShield", {"p": 3}]],
-    ["fill_b12", "ring", "狄高的水之心", "水之領域狄高的心臟，潮水在它四周永不止息。", "狄高", ["absorb", {"e": "water", "p": 20}], ["weakAura", {"e": "water", "t": 12, "p": 20}], ["vsWeak", {"p": 15}]],
-    ["fill_b13", "amulet", "安加斯的火之心", "火之領域安加斯的心臟，靠近的一切都會燒起來。", "安加斯", ["absorb", {"e": "fire", "p": 20}], ["weakAura", {"e": "fire", "t": 12, "p": 20}], ["pulse", {"name": "火焰", "t": 8, "p": 60}]],
-    ["fill_b14", "boots", "巴薩斯的風之心", "風之領域巴薩斯的心臟，風會替它的主人多揮一刀。", "巴薩斯", ["absorb", {"e": "wind", "p": 20}], ["weakAura", {"e": "wind", "t": 12, "p": 20}], ["double", {"c": 10}]],
-    ["fill_b15", "dual", "史雷佛的暗殺雙刃", "暗殺軍王的雙刃，隱身、出手、了結，一氣呵成。", "暗殺軍王史雷佛", ["stealth", {"t": 15, "p": 150}], ["execute", {"c": 5, "p": 10}], ["hunt", {"p": 12}]],
-    ["fill_b16", "gloves", "死亡殭屍王的屍爪", "死亡殭屍王的屍爪，死過一次的人不怕再死。", "死亡的殭屍王", ["killHp", {"p": 2}], ["revive", {"cd": 240, "h": 20}]],
-    ["fill_b17", "sword2", "火焰之影的魔劍", "火焰之影的魔劍，劍上的暗焰會在敵陣裡爆開。", "火焰之影", ["pulse", {"name": "暗焰", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_b18", "claw", "巴蘭卡的獸王爪", "巴蘭卡的獸王爪，魔獸聞到血腥就會趕來。", "魔獸軍王巴蘭卡", ["summon", {"name": "魔獸", "p": 30}], ["focus", {"p": 3, "k": 5}], ["killRush", {"p": 5, "k": 3}]],
-    ["fill_b19", "wand", "蕾雅的法令權杖", "蕾雅的法令權杖，違抗法令的咒文會被原封退回。", "法令軍王蕾雅", ["curse", {"c": 10, "p": 10}], ["shield", {"t": 15, "p": 5}], ["mirror", {"c": 10, "p": 50}]],
-    ["fill_b20", "boots", "地獄黑豹的影步靴", "地獄黑豹的影步靴，影子總比本體快一步出手。", "地獄的黑豹", ["ambush", {"p": 100}], ["echo", {"p": 100}]],
-    ["fill_b21", "ring", "賽尼斯的魔女戒", "魔女賽尼斯的戒指，咒文會在敵人之間跳來跳去。", "賽尼斯(首領)", ["magicDmg", {"p": 8}], ["mpSteal", {"c": 15, "n": 5}], ["chain", {"c": 15, "p": 50}]],
-    ["fill_b22", "sword2", "肯恩的反逆大劍", "反王肯恩的大劍，越是被逼到絕境越是兇狠。", "反王肯恩", ["melee", {"p": 8}], ["lastStand", {"cd": 180, "p": 20}], ["revenge", {"p": 50}]],
-    ["fill_b23", "belt", "不死木乃伊王的黃金腰帶", "不死木乃伊王的黃金腰帶，詛咒永遠不會消失。", "不死的木乃伊王", ["curse", {"c": 10, "p": 10}], ["revive", {"cd": 240, "h": 20}], ["bomb", {"name": "詛咒", "c": 10, "p": 40}]],
-    ["fill_b24", "ear", "冷酷艾莉絲的蛇髮", "冷酷艾莉絲的蛇髮，毒牙與石化之眼一起發作。", "冷酷的艾莉絲", ["poison", {"c": 15, "p": 2, "k": 3}], ["control", {"c": 5, "d": 3, "name": "石化"}], ["vsMarked", {"p": 15}]],
-    ["fill_b25", "amulet", "深淵之主的元素珠", "深淵之主的元素珠，四種元素輪流撕開敵人的防禦。", "深淵之主", ["res4", {"n": 10}], ["weakAura", {"e": "rand", "t": 12, "p": 20}], ["vsWeak", {"p": 15}]],
-    ["fill_b26", "armor", "大地魔像的岩甲", "大地魔像的岩甲，大地的攻擊只會讓它更硬。", "佩特拉大地魔像", ["physCut", {"p": 5}], ["thorn", {"c": 20, "p": 5}], ["absorb", {"e": "earth", "p": 20}]],
-    ["fill_b27", "gloves", "佩特拉魔像的岩拳", "佩特拉魔像的岩拳，攻守都硬得像石頭。", "佩特拉魔像", ["melee", {"p": 8}], ["block", {"c": 6}]],
-    ["fill_b28", "shield", "佩特拉守護者的古盾", "佩特拉守護者的古盾，守了廢墟千年從未被打穿。", "佩特拉守護者", ["block", {"c": 6}], ["guard", {"p": 3}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_b29", "cloak", "不死鳥的羽衣", "不死鳥的羽衣，燃盡之後還會從灰裡飛起來。", "不死鳥", ["revive", {"cd": 240, "h": 20}], ["absorb", {"e": "fire", "p": 20}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_b30", "blunt2", "古代巨人的巨木棒", "古代巨人的巨木棒，砸倒一個，地震還會傳到下一個。", "古代巨人", ["pulse", {"name": "地震", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["overkill", {"p": 50}]],
-    ["fill_b31", "ring", "冰魔的冰核", "冰魔的冰核，寒氣會鑽進敵人的骨頭裡。", "冰魔", ["absorb", {"e": "water", "p": 20}], ["control", {"c": 5, "d": 3, "name": "冰凍"}], ["weak", {"e": "water", "c": 20, "p": 20}]],
-    ["fill_b32", "helm", "阿努比斯的胡狼冠", "阿努比斯的胡狼冠，秤過靈魂的重量，再取走它。", "底比斯 阿努比斯", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}], ["killMp", {"p": 3}]],
-    ["fill_b33", "bow", "賀洛斯的鷹眼弓", "賀洛斯的鷹眼，從高空就看得見獵物的破綻。", "底比斯 賀洛斯", ["ranged", {"p": 8}], ["ambush", {"p": 100}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_b34", "wand", "海露拜的冥法杖", "冥法軍王的權杖，冥火從天而降，骷髏從地而起。", "冥法軍王海露拜", ["curse", {"c": 10, "p": 10}], ["summon", {"name": "骷髏", "p": 30}], ["starfall", {"name": "冥火", "t": 10, "p": 80}]],
-    ["fill_b35", "helm", "混沌的面甲", "混沌的面甲，戴上它的人周圍什麼都會亂掉。", "混沌", ["curse", {"c": 10, "p": 10}], ["guard", {"p": 3}], ["weakAura", {"e": "rand", "t": 12, "p": 20}]],
-    ["fill_b36", "spear", "死亡的鐮槍", "死亡的鐮槍，揮過的地方不會留下活口。", "死亡", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}], ["killHp", {"p": 2}]],
-    ["fill_b37", "dagger", "史勒夫的毒針", "史勒夫的毒針，刺下去的毒五秒後才真正發作。", "可疑的魔族史勒夫", ["poison", {"c": 15, "p": 2, "k": 3}], ["stealth", {"t": 15, "p": 150}], ["bomb", {"name": "毒", "c": 10, "p": 40}]],
-    ["fill_b38", "armor", "變異實驗體的再生肉甲", "變異實驗體的再生肉甲，傷口長回來時會帶著怒氣。", "變異實驗體", ["regen", {"p": 1}], ["shield", {"t": 15, "p": 5}], ["revenge", {"p": 50}]],
-    ["fill_b39", "belt", "須曼的湖底鱗帶", "地底湖須曼的鱗帶，湖水會纏住每一個敵人。", "須曼", ["absorb", {"e": "water", "p": 20}], ["entangle", {"c": 10, "p": 15}], ["weak", {"e": "water", "c": 20, "p": 20}]],
-    ["fill_b40", "wand", "冰之女王的冰晶杖", "冰之女王的冰晶杖，整片戰場都會被冰封。", "冰之女王", ["control", {"c": 5, "d": 3, "name": "冰凍"}], ["magicDmg", {"p": 8}], ["weakAura", {"e": "water", "t": 12, "p": 20}], ["shield", {"t": 15, "p": 5}]],
-    ["fill_b41", "ear", "玉藻的九尾耳飾", "玉藻九條尾巴上的狐火，真身從來不在你看見的地方。", "白面金毛九尾狐・玉藻", ["summon", {"name": "狐火", "p": 30}], ["blind", {"c": 10, "p": 20}], ["starfall", {"name": "狐火", "t": 10, "p": 80}], ["phase", {"c": 5}]],
-    ["fill_b42", "sword2", "闇黑范德的黑騎士劍", "闇黑范德的黑騎士劍，擋下一劍就還一劍，一劍比一劍重。", "闇黑的騎士范德", ["block", {"c": 6}], ["blockNext", {"p": 50}], ["focus", {"p": 3, "k": 5}]],
-    ["fill_b43", "ring", "史塔伯洛的厄運戒", "史塔伯洛的厄運戒，把霉運種在敵人身上。", "不幸的史塔伯洛", ["curse", {"c": 10, "p": 10}], ["gold", {"p": 10}], ["bomb", {"name": "厄運", "c": 10, "p": 40}]],
-    ["fill_b44", "amulet", "歪曲女王的項鍊", "歪曲女王的項鍊，魔法在它面前會扭曲回去。", "歪曲的潔尼斯女王", ["magicDmg", {"p": 8}], ["shield", {"t": 15, "p": 5}], ["mirror", {"c": 10, "p": 50}]],
-    ["fill_b45", "helm", "支配眼魔的眼冠", "支配者眼魔的眼冠，能看穿大地的弱點。", "不幸的幻象眼魔(支配)", ["control", {"c": 5, "d": 3, "name": "石化"}], ["guard", {"p": 3}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_b46", "ring", "支配吸血鬼的血戒", "支配者吸血鬼的血戒，血喝得越多，盾就越厚。", "恐怖的吸血鬼(支配)", ["lifesteal", {"p": 2}], ["berserk", {"p": 15}], ["dmgShield", {"p": 3}]],
-    ["fill_b47", "amulet", "琪娜的長老聖印", "長老琪娜的聖印，護著持有者，也點燃敵人。", "長老．琪娜", ["regen", {"p": 1}], ["shield", {"t": 15, "p": 5}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
-    ["fill_b48", "wand", "艾迪爾的長老杖", "長老艾迪爾的法杖，偷來的魔力化成寒流。", "長老．艾迪爾", ["magicDmg", {"p": 8}], ["mpSteal", {"c": 15, "n": 5}], ["weak", {"e": "water", "c": 20, "p": 20}]],
-    ["fill_b49", "ear", "巴塔斯的長老耳環", "長老巴塔斯的耳環，聽得見咒文，也聽得見風。", "長老．巴塔斯", ["guard", {"p": 3}], ["magicCut", {"p": 5}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_b50", "ring", "巴洛斯的長老戒", "長老巴洛斯的戒指，詛咒會從腳下的土裡長出來。", "長老．巴洛斯", ["curse", {"c": 10, "p": 10}], ["killMp", {"p": 3}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_b51", "belt", "泰瑪斯的長老腰帶", "長老泰瑪斯的腰帶，危急時會張開一道光。", "長老．泰瑪斯", ["regen", {"p": 1}], ["invuln", {"th": 30, "d": 2, "cd": 120}]],
-    ["fill_b52", "boots", "安迪斯的長老靴", "長老安迪斯的靴子，快得讓人以為有兩個他。", "長老．安迪斯", ["double", {"c": 10}], ["ambush", {"p": 100}], ["echo", {"p": 100}]],
-    ["fill_b53", "cloak", "拉曼斯的長老斗篷", "長老拉曼斯的斗篷，咒文打上去只會被彈開。", "長老．拉曼斯", ["magicCut", {"p": 5}], ["mirror", {"c": 10, "p": 50}]],
-    ["fill_b54", "helm", "巴陸德的長老冠", "長老巴陸德的冠冕，讓整支隊伍看得見敵人的弱點。", "長老．巴陸德", ["teamDmg", {"p": 4}], ["lowHpTeam", {"p": 3}], ["vsWeak", {"p": 15}]],
-    ["fill_b55", "amulet", "不滅巫妖的命匣", "不滅巫妖的命匣，只要命匣還在，巫妖就不會真的死去。", "不滅的巫妖", ["revive", {"cd": 240, "h": 20}], ["killMp", {"p": 3}], ["starfall", {"name": "冥火", "t": 10, "p": 80}]],
-    ["fill_b56", "spear", "鐮刀死神的大鐮", "鐮刀死神的大鐮，一揮就收走殘存的生命。", "邪惡的鐮刀死神", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}], ["overkill", {"p": 50}]],
-    ["fill_b57", "chainsword", "炎魔的獄火鞭", "炎魔的獄火鞭，抽到哪裡，哪裡就是地獄。", "炎魔", ["pulse", {"name": "獄火", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["absorb", {"e": "fire", "p": 20}], ["weakAura", {"e": "fire", "t": 12, "p": 20}]],
-    ["fill_b58", "armor", "支配殭屍王的屍甲", "支配者殭屍王的屍甲，死不了，也忘不了痛。", "死亡的殭屍王(支配)", ["physCut", {"p": 5}], ["revive", {"cd": 240, "h": 20}], ["revenge", {"p": 50}]],
-    ["fill_b59", "claw", "支配黑豹的影爪", "支配者黑豹的影爪，影子會在第五下替你補上一擊。", "地獄的黑豹(支配)", ["ambush", {"p": 100}], ["hunt", {"p": 12}], ["echo", {"p": 100}]],
-    ["fill_b60", "helm", "支配木乃伊王的黃金面具", "支配者木乃伊王的黃金面具，詛咒比主人活得更久。", "不死的木乃伊王(支配)", ["curse", {"c": 10, "p": 10}], ["lastStand", {"cd": 180, "p": 20}], ["bomb", {"name": "詛咒", "c": 10, "p": 40}]],
-    ["fill_b61", "dagger", "殘忍艾莉絲的蛇牙", "殘忍艾莉絲的蛇牙，咬住就不會鬆口。", "殘忍的艾莉絲", ["poison", {"c": 15, "p": 2, "k": 3}], ["vsMarked", {"p": 15}], ["focus", {"p": 3, "k": 5}]],
-    ["fill_b62", "shield", "黑暗范德的黑騎士盾", "黑暗范德的黑騎士盾，重擊打上去就被原樣送回去。", "黑暗的騎士范德", ["block", {"c": 6}], ["reflect", {"c": 15, "p": 30}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_b63", "boots", "風龍守護者的風靴", "風龍守護者的風靴，乘風而行，風就不會傷它。", "風龍的守護者", ["absorb", {"e": "wind", "p": 20}], ["atk", {"p": 6}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_b64", "ear", "支配巫妖的魂火", "支配者巫妖的魂火，連鎖的冥火會燒遍敵陣。", "不滅的巫妖(支配)", ["magicDmg", {"p": 8}], ["invuln", {"th": 30, "d": 2, "cd": 120}], ["chain", {"c": 15, "p": 50}]],
-    ["fill_b65", "gloves", "奧馬爾的傲慢之拳", "奧馬爾的傲慢之拳，挨的每一拳都會連本帶利還回去。", "傲慢的奧馬爾", ["melee", {"p": 8}], ["berserk", {"p": 15}], ["block", {"c": 6}], ["revenge", {"p": 50}]],
-    ["fill_b66", "sword2", "烏格奴斯的傲慢大劍", "烏格奴斯的傲慢大劍，倒下一個，力道就壓向下一個。", "傲慢的烏格奴斯", ["pulse", {"name": "重擊", "t": 8, "p": 60}], ["lastStand", {"cd": 180, "p": 20}], ["guard", {"p": 3}], ["overkill", {"p": 50}]],
-    ["fill_b67", "shin", "風泥龍的鱗脛甲", "風泥龍的鱗片，在風裡反而更堅韌。", "泥龍(風)", ["absorb", {"e": "wind", "p": 20}], ["physCut", {"p": 5}]],
-    ["fill_b68", "belt", "地泥龍的泥鱗帶", "地泥龍的泥鱗，大地會慢慢把它的傷口填平。", "泥龍(地)", ["absorb", {"e": "earth", "p": 20}], ["regen", {"p": 1}]],
-    ["fill_b69", "bow", "風荒龍的翼骨弓", "風荒龍的翼骨弓，射出去的箭帶著龍息。", "荒龍(風)", ["ranged", {"p": 8}], ["pulse", {"name": "龍息", "t": 8, "p": 60}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
-    ["fill_b70", "shield", "地荒龍的鱗盾", "地荒龍的鱗盾，連大地本身都撞不開。", "荒龍(地)", ["block", {"c": 6}], ["absorb", {"e": "earth", "p": 20}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
-    ["fill_b71", "dual", "支配死神的雙鐮", "支配者死神的雙鐮，一左一右，收割得更快。", "邪惡的鐮刀死神(支配)", ["hunt", {"p": 12}], ["double", {"c": 10}], ["execute", {"c": 5, "p": 10}]],
-    ["fill_b72", "armor", "恐怖安塔瑞斯的龍鱗甲", "恐怖安塔瑞斯的龍鱗，被它擋下的攻擊都會付出代價。", "恐怖的安塔瑞斯", ["physCut", {"p": 5}], ["absorb", {"e": "earth", "p": 20}], ["thorn", {"c": 20, "p": 5}], ["bigHitCut", {"th": 20, "p": 25}]],
-    ["fill_b73", "blunt2", "安塔瑞斯的地龍牙鎚", "地龍安塔瑞斯的獠牙，每一次落地都讓大地崩裂。", "安塔瑞斯", ["pulse", {"name": "地震", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["weakAura", {"e": "earth", "t": 12, "p": 20}], ["overkill", {"p": 50}]],
-    ["fill_b74", "wand", "法利昂的水龍珠杖", "水龍法利昂的龍珠，潮水會淹沒整片戰場。", "法利昂", ["splash", {"c": 15, "p": 40}], ["magicDmg", {"p": 8}], ["weakAura", {"e": "water", "t": 12, "p": 20}], ["vsWeak", {"p": 15}]],
-    ["fill_b75", "sword2", "巴拉卡斯的火龍牙劍", "火龍巴拉卡斯的獠牙，龍息一次比一次猛烈。", "巴拉卡斯", ["pulse", {"name": "龍息", "t": 8, "p": 60}], ["melee", {"p": 8}], ["weakAura", {"e": "fire", "t": 12, "p": 20}], ["killRush", {"p": 5, "k": 3}]],
-    ["fill_b76", "bow", "林德拜爾的風龍弓", "風龍林德拜爾的翼骨，箭會隨著風在敵陣裡跳躍。", "恐怖的林德拜爾", ["ranged", {"p": 8}], ["double", {"c": 10}], ["weakAura", {"e": "wind", "t": 12, "p": 20}], ["chain", {"c": 15, "p": 50}]],
-    ["fill_b77", "katana", "丹特斯的冥皇刀", "冥皇丹特斯的佩刀，一刀斬斷生死的界線。", "冥皇丹特斯", ["iai", {"t": 6, "p": 250}], ["revive", {"cd": 240, "h": 20}], ["teamDmg", {"p": 4}], ["execute", {"c": 5, "p": 10}]],
-    ["fill_b78", "spear", "謀叛肯恩的叛旗槍", "謀叛者肯恩的叛旗，旗下的人越多，叛亂就越兇。", "反王肯恩(謀叛)", ["perAlly", {"p": 2}], ["allyDmg", {"p": 10}], ["killRush", {"p": 5, "k": 3}]],
-    ["fill_b79", "amulet", "謀叛賽尼斯的魔女心", "謀叛魔女賽尼斯的心臟，還在跳著詛咒的節拍。", "魔女賽尼斯(謀叛)", ["curse", {"c": 10, "p": 10}], ["magicDmg", {"p": 8}], ["mpSteal", {"c": 15, "n": 5}], ["mirror", {"c": 10, "p": 50}]]
+    ["fill_m01", "ear", "\u4ed9\u4eba\u638c\u72d7\u7684\u5c16\u523a\u8033\u98fe", "\u4ed9\u4eba\u638c\u72d7\u8033\u908a\u7684\u4e00\u64ae\u786c\u523a\uff0c\u78b0\u5230\u7684\u4eba\u90fd\u6703\u6328\u4e0a\u4e00\u4e0b\u3002", "\u4ed9\u4eba\u638c\u72d7", ["thorn", {"c": 20, "p": 5}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_m02", "gloves", "\u760b\u72c2\u4ed9\u4eba\u638c\u7684\u523a\u624b\u5957", "\u760b\u72c2\u4ed9\u4eba\u638c\u7684\u523a\u76ae\u7e2b\u6210\u7684\u624b\u5957\uff0c\u8d8a\u88ab\u6253\u8d8a\u60f3\u9084\u624b\u3002", "\u760b\u72c2\u4ed9\u4eba\u638c", ["reflect", {"c": 15, "p": 30}], ["revenge", {"p": 50}]],
+    ["fill_m03", "helm", "\u5b62\u5b50\u4eba\u7684\u83cc\u5e3d", "\u5b62\u5b50\u4eba\u982d\u4e0a\u7684\u83cc\u5098\uff0c\u88e1\u9762\u585e\u6eff\u4e86\u96a8\u6642\u6703\u7206\u958b\u7684\u5b62\u5b50\u3002", "\u5b62\u5b50\u4eba", ["poison", {"c": 15, "p": 2, "k": 3}], ["bomb", {"name": "\u5b62\u5b50", "c": 10, "p": 40}]],
+    ["fill_m04", "spear", "\u9ab7\u9acf\u69cd\u5175\u7684\u9aa8\u77db", "\u9ab7\u9acf\u69cd\u5175\u4e00\u8f29\u5b50\u53ea\u6703\u5f80\u540c\u4e00\u500b\u5730\u65b9\u523a\uff0c\u523a\u5230\u7a7f\u70ba\u6b62\u3002", "\u9ab7\u9acf\u69cd\u5175", ["focus", {"p": 3, "k": 5}]],
+    ["fill_m05", "armor", "\u72b0\u72f3\u7684\u6372\u6bbc\u7532", "\u72b0\u72f3\u6372\u8d77\u4f86\u7684\u786c\u6bbc\uff0c\u91cd\u64ca\u6253\u4e0a\u53bb\u53ea\u6703\u6ed1\u958b\u3002", "\u72b0\u72f3", ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_m06", "belt", "\u767d\u87fb\u7684\u9178\u56ca", "\u767d\u87fb\u8179\u4e2d\u7684\u9178\u56ca\uff0c\u6f51\u4e0a\u53bb\u9023\u77f3\u982d\u90fd\u6703\u9b06\u52d5\u3002", "\u5de8\u5927\u767d\u879e\u87fb", ["curse", {"c": 10, "p": 10, "name": "\u9178\u8755"}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_m07", "shield", "\u7532\u87f2\u7684\u786c\u6bbc\u76fe", "\u7532\u87f2\u7684\u80cc\u6bbc\uff0c\u64cb\u5f97\u4f4f\u528d\uff0c\u66f4\u64cb\u5f97\u4f4f\u91cd\u9318\u3002", "\u7532\u87f2", ["block", {"c": 6}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_m08", "boots", "\u9df9\u7345\u7684\u7ffc\u722a\u9774", "\u9df9\u7345\u4fef\u885d\u6642\u7684\u722a\u5b50\uff0c\u7b2c\u4e00\u64ca\u7e3d\u662f\u5f9e\u98a8\u88e1\u4f86\u3002", "\u9df9\u7345", ["ambush", {"p": 100}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_m09", "ring", "\u6bd2\u87f2\u7684\u6bd2\u56ca", "\u6bd2\u87f2\u7684\u6bd2\u56ca\uff0c\u8d8a\u865b\u5f31\u7684\u7375\u7269\u8d8a\u7d93\u4e0d\u8d77\u3002", "\u6bd2\u87f2", ["poison", {"c": 15, "p": 2, "k": 3}], ["vsMarked", {"p": 15}]],
+    ["fill_m10", "cloak", "\u7ffc\u8718\u86db\u7684\u7d72\u7ffc", "\u7ffc\u8718\u86db\u632f\u7fc5\u6642\u7051\u4e0b\u7684\u7d72\uff0c\u4e00\u9583\u8eab\u5c31\u4e0d\u898b\u4e86\u3002", "\u7ffc\u8718\u86db", ["web", {"c": 15, "p": 15}], ["phase", {"c": 5}]],
+    ["fill_m11", "shin", "\u6c99\u6f20\u8725\u8734\u7684\u9c57\u7247\u8b77\u817f", "\u6c99\u6f20\u8725\u8734\u7684\u9c57\u7247\uff0c\u88ab\u6c99\u66b4\u6253\u904e\u53cd\u800c\u66f4\u7d50\u5be6\u3002", "\u6c99\u6f20\u8725\u8734", ["absorb", {"e": "earth", "p": 20}], ["guard", {"p": 3}]],
+    ["fill_m12", "sword1", "\u76dc\u8cca\u5718\u7684\u5f4e\u5200", "\u76dc\u8cca\u5718\u6230\u58eb\u7684\u5f4e\u5200\uff0c\u780d\u5012\u4e00\u500b\u5c31\u60f3\u518d\u6436\u4e0b\u4e00\u500b\u3002", "\u76dc\u8cca\u5718\u6230\u58eb", ["gold", {"p": 10}], ["killRush", {"p": 5, "k": 3}]],
+    ["fill_m13", "bow", "\u76dc\u8cca\u5718\u7684\u77ed\u5f13", "\u76dc\u8cca\u5718\u5f13\u624b\u7684\u77ed\u5f13\uff0c\u9023\u5c04\u5230\u7b2c\u4e94\u7bad\u6642\u624b\u6700\u7a69\u3002", "\u76dc\u8cca\u5718\u5f13\u624b", ["ranged", {"p": 8}], ["echo", {"p": 100}]],
+    ["fill_m14", "wand", "\u76dc\u8cca\u5718\u7684\u5492\u6756", "\u76dc\u8cca\u5718\u9b54\u6cd5\u5e2b\u7684\u5492\u6756\uff0c\u5492\u6587\u88e1\u5e36\u8457\u71d2\u707c\u7684\u5473\u9053\u3002", "\u76dc\u8cca\u5718\u9b54\u6cd5\u5e2b", ["mpSteal", {"c": 15, "n": 5}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m15", "amulet", "\u60e1\u9748\u7684\u51a5\u706b", "\u8239\u8236\u4e4b\u5893\u7684\u51a5\u706b\uff0c\u98c4\u5ffd\u5f97\u9023\u5200\u90fd\u780d\u4e0d\u4e2d\u3002", "\u60e1\u9748", ["killMp", {"p": 3}], ["phase", {"c": 5}]],
+    ["fill_m16", "claw", "\u5be6\u9a57\u9ad4\u7684\u8150\u722a", "\u5be6\u9a57\u9ad4\u541e\u4e0b\u7684\u7375\u7269\uff0c\u9023\u6700\u5f8c\u4e00\u53e3\u529b\u6c23\u90fd\u4e0d\u6d6a\u8cbb\u3002", "\u60e1\u9b54\u5be6\u9a57\u9ad4(\u98df\u8150\u7378)", ["killHp", {"p": 2}], ["overkill", {"p": 50}]],
+    ["fill_m17", "ear", "\u5be6\u9a57\u9ad4\u7684\u706b\u6838\u8033\u74b0", "\u5be6\u9a57\u9ad4\u9ad4\u5167\u7684\u706b\u6838\uff0c\u9760\u8457\u706b\u7130\u6d3b\u4e0b\u53bb\u3002", "\u60e1\u9b54\u5be6\u9a57\u9ad4(\u6df1\u6df5\u706b\u9748)", ["absorb", {"e": "fire", "p": 20}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m18", "dagger", "\u85cd\u820c\u7684\u820c\u523a", "\u85cd\u820c\u7684\u820c\u523a\uff0c\u8214\u4e00\u6b21\u5c31\u505c\u4e0d\u4e0b\u4f86\u3002", "\u85cd\u820c", ["lifesteal", {"p": 2}], ["focus", {"p": 3, "k": 5}]],
+    ["fill_m19", "dual", "\u6c99\u9c2d\u7684\u96d9\u9c2d\u5203", "\u6c99\u9c2d\u5728\u6c99\u4e2d\u6e38\u52d5\u7684\u5169\u7247\u9c2d\uff0c\u4e00\u4f86\u4e00\u56de\u90fd\u662f\u5200\u3002", "\u6c99\u9c2d", ["double", {"c": 10}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_m20", "katana", "\u528d\u9f52\u864e\u7684\u528d\u9f52\u5200", "\u528d\u9f52\u864e\u7684\u9577\u7259\u78e8\u6210\u7684\u5200\uff0c\u7b49\u6700\u597d\u7684\u90a3\u4e00\u523b\u624d\u51fa\u624b\u3002", "\u528d\u9f52\u864e", ["iai", {"t": 6, "p": 250}], ["execute", {"c": 5, "p": 10}]],
+    ["fill_m21", "belt", "\u98df\u8150\u7378\u7684\u80c3\u888b", "\u98df\u8150\u7378\u7684\u80c3\u888b\uff0c\u8d8a\u5403\u8d8a\u6709\u529b\u6c23\u3002", "\u98df\u8150\u7378", ["killHp", {"p": 2}], ["killRush", {"p": 5, "k": 3}]],
+    ["fill_m22", "ring", "\u7279\u63d0\u65af\u7684\u89f8\u9b1a\u74b0", "\u7279\u63d0\u65af\u7684\u89f8\u9b1a\uff0c\u7e8f\u4f4f\u7684\u7375\u7269\u6703\u88ab\u62d6\u9032\u6df1\u6c34\u3002", "\u7279\u63d0\u65af", ["entangle", {"c": 10, "p": 15}], ["weak", {"e": "water", "c": 20, "p": 20}]],
+    ["fill_m23", "amulet", "\u9583\u96fb\u7403\u7684\u96f7\u6838", "\u9583\u96fb\u7403\u7684\u96f7\u6838\uff0c\u96fb\u5149\u6703\u5f9e\u4e00\u500b\u4eba\u8df3\u5230\u53e6\u4e00\u500b\u4eba\u8eab\u4e0a\u3002", "\u9583\u96fb\u7403", ["chain", {"c": 15, "p": 50}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_m24", "spear", "\u6df7\u6c8c\u53f8\u796d\u7684\u9577\u621f", "\u6df7\u6c8c\u53f8\u796d\u7684\u9577\u621f\uff0c\u8a5b\u5492\u4e00\u5c64\u4e00\u5c64\u523b\u9032\u540c\u4e00\u9053\u50b7\u53e3\u3002", "\u6df7\u6c8c\u7684\u53f8\u796d(\u69cd\u5175)", ["curse", {"c": 10, "p": 10}], ["focus", {"p": 3, "k": 5}]],
+    ["fill_m25", "sword2", "\u6df7\u6c8c\u9a0e\u5175\u7684\u5927\u528d", "\u6df7\u6c8c\u9a0e\u5175\u7684\u5927\u528d\uff0c\u780d\u7a7f\u4e00\u500b\u9084\u4e0d\u5920\u3002", "\u6df7\u6c8c\u7684\u53f8\u796d(\u9a0e\u5175)", ["melee", {"p": 8}], ["overkill", {"p": 50}]],
+    ["fill_m26", "gloves", "\u6df7\u6c8c\u91ce\u7378\u7684\u722a\u5957", "\u6df7\u6c8c\u91ce\u7378\u7684\u722a\u5957\uff0c\u6328\u7684\u6bcf\u4e00\u4e0b\u90fd\u6703\u8a18\u4f4f\u3002", "\u6df7\u6c8c\u7684\u53f8\u796d(\u91ce\u7378)", ["berserk", {"p": 15}], ["revenge", {"p": 50}]],
+    ["fill_m27", "cloak", "\u7ffc\u9b54\u7684\u8760\u7ffc", "\u7ffc\u9b54\u7684\u8760\u7ffc\uff0c\u6536\u8d77\u4f86\u5c31\u6c92\u4eba\u770b\u5f97\u898b\u3002", "\u7ffc\u9b54", ["stealth", {"t": 15, "p": 150}], ["phase", {"c": 5}]],
+    ["fill_m28", "helm", "\u963f\u52aa\u65af\u7684\u80e1\u72fc\u982d\u76d4", "\u80e1\u72fc\u795e\u963f\u52aa\u65af\u7684\u982d\u76d4\uff0c\u770b\u5f97\u898b\u6bcf\u500b\u7375\u7269\u5269\u4e0b\u7684\u58fd\u547d\u3002", "\u5e95\u6bd4\u65af \u963f\u52aa\u65af", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}]],
+    ["fill_m29", "dagger", "\u9ed1\u963f\u52aa\u65af\u7684\u51a5\u5203", "\u9ed1\u963f\u52aa\u65af\u7684\u51a5\u5203\uff0c\u7559\u4e0b\u7684\u5370\u8a18\u4e94\u79d2\u5f8c\u624d\u6703\u767c\u4f5c\u3002", "\u5e95\u6bd4\u65af \u963f\u52aa\u65af(\u9ed1)", ["vsMarked", {"p": 15}], ["bomb", {"name": "\u51a5\u5370", "c": 10, "p": 40}]],
+    ["fill_m30", "ear", "\u5df4\u65af\u7684\u8c93\u773c\u8033\u74b0", "\u5df4\u65af\u7684\u8c93\u773c\uff0c\u76ef\u4f4f\u7684\u7375\u7269\u770b\u4e0d\u6e05\u65b9\u5411\u3002", "\u5e95\u6bd4\u65af \u5df4\u65af", ["blind", {"c": 10, "p": 20}], ["phase", {"c": 5}]],
+    ["fill_m31", "wand", "\u7d05\u5df4\u65af\u7684\u65e5\u8f2a\u6756", "\u7d05\u5df4\u65af\u7684\u65e5\u8f2a\u6756\uff0c\u65e5\u5149\u5e95\u4e0b\u842c\u7269\u90fd\u6015\u706b\u3002", "\u5e95\u6bd4\u65af \u5df4\u65af(\u7d05)", ["magicDmg", {"p": 8}], ["weakAura", {"e": "fire", "t": 12, "p": 20}]],
+    ["fill_m32", "shield", "\u8fd1\u885b\u968a\u9577\u7684\u7d0b\u7ae0\u76fe", "\u8fd1\u885b\u968a\u9577\u7684\u7d0b\u7ae0\u76fe\uff0c\u625b\u4f4f\u4e86\uff0c\u5168\u968a\u5c31\u80fd\u5f80\u524d\u885d\u3002", "\u62c9\u65af\u5854\u5df4\u5fb7\u8fd1\u885b\u968a\u968a\u9577", ["blockNext", {"p": 50}], ["bigHitCut", {"th": 20, "p": 25}], ["teamDmg", {"p": 4}]],
+    ["fill_m33", "boots", "\u7ffc\u9f8d\u7684\u76ae\u9774", "\u7ffc\u9f8d\u7684\u76ae\u9774\uff0c\u8e29\u904e\u7684\u98a8\u90fd\u8b8a\u5f97\u92d2\u5229\u3002", "\u7ffc\u9f8d", ["atk", {"p": 6}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_m34", "ring", "\u5c0f\u773c\u9b54\u7684\u773c\u73e0", "\u5c0f\u773c\u9b54\u7684\u773c\u73e0\uff0c\u88ab\u770b\u4e0a\u4e00\u773c\u8173\u5c31\u52d5\u4e0d\u4e86\u3002", "\u5c0f\u5e7b\u8c61\u773c\u9b54", ["control", {"c": 5, "d": 3, "name": "\u77f3\u5316"}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_m35", "armor", "\u6bad\u5c4d\u738b\u7684\u8150\u7532", "\u6bad\u5c4d\u738b\u7684\u8150\u7532\uff0c\u88ab\u6253\u5f97\u8d8a\u6158\uff0c\u9084\u624b\u8d8a\u72e0\u3002", "\u6050\u6016\u7684\u6bad\u5c4d\u738b", ["regen", {"p": 1}], ["revenge", {"p": 50}]],
+    ["fill_m36", "belt", "\u827e\u8389\u7d72\u7684\u86c7\u9c57\u8170\u5e36", "\u827e\u8389\u7d72\u7684\u86c7\u9c57\uff0c\u6bd2\u8207\u77f3\u5316\u5f9e\u4f86\u4e0d\u5206\u5bb6\u3002", "\u827e\u8389\u7d72", ["poison", {"c": 15, "p": 2, "k": 3}], ["control", {"c": 5, "d": 3, "name": "\u77f3\u5316"}]],
+    ["fill_m37", "amulet", "\u6728\u4e43\u4f0a\u738b\u7684\u8056\u7532\u87f2", "\u6728\u4e43\u4f0a\u738b\u966a\u846c\u7684\u8056\u7532\u87f2\uff0c\u8a5b\u5492\u5165\u4fb5\u8005\u71d2\u6210\u7070\u3002", "\u6728\u4e43\u4f0a\u738b", ["curse", {"c": 10, "p": 10}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m38", "cloak", "\u5438\u8840\u9b3c\u7684\u8840\u8272\u6597\u7bf7", "\u5438\u8840\u9b3c\u7684\u6597\u7bf7\uff0c\u5438\u4f86\u7684\u8840\u6703\u5728\u8eab\u4e0a\u51dd\u6210\u4e00\u5c64\u6bbc\u3002", "\u99ac\u6606\u65af\u5438\u8840\u9b3c", ["lifesteal", {"p": 2}], ["dmgShield", {"p": 3}]],
+    ["fill_m39", "shin", "\u571f\u7cbe\u9748\u738b\u7684\u5ca9\u8b77\u817f", "\u571f\u7cbe\u9748\u738b\u7684\u5ca9\u8b77\u817f\uff0c\u5927\u5730\u7684\u529b\u91cf\u50b7\u4e0d\u4e86\u5b83\u7684\u4e3b\u4eba\u3002", "\u571f\u7cbe\u9748\u738b", ["absorb", {"e": "earth", "p": 20}], ["weakAura", {"e": "earth", "t": 12, "p": 20}]],
+    ["fill_m40", "ring", "\u6c34\u7cbe\u9748\u738b\u7684\u6c34\u6ef4\u6212", "\u6c34\u7cbe\u9748\u738b\u7684\u6c34\u6ef4\uff0c\u6f6e\u6c34\u6703\u66ff\u5b83\u7684\u4e3b\u4eba\u7642\u50b7\u3002", "\u6c34\u7cbe\u9748\u738b", ["absorb", {"e": "water", "p": 20}], ["weakAura", {"e": "water", "t": 12, "p": 20}]],
+    ["fill_m41", "boots", "\u98a8\u7cbe\u9748\u738b\u7684\u75be\u98a8\u9774", "\u98a8\u7cbe\u9748\u738b\u7684\u75be\u98a8\u9774\uff0c\u7a7f\u8457\u5b83\u5c31\u7ad9\u5728\u98a8\u7684\u9019\u4e00\u908a\u3002", "\u98a8\u7cbe\u9748\u738b", ["absorb", {"e": "wind", "p": 20}], ["weakAura", {"e": "wind", "t": 12, "p": 20}]],
+    ["fill_m42", "wand", "\u706b\u7cbe\u9748\u738b\u7684\u7130\u6756", "\u706b\u7cbe\u9748\u738b\u7684\u7130\u6756\uff0c\u706b\u7130\u53ea\u6703\u71d2\u5411\u6575\u4eba\u3002", "\u706b\u7cbe\u9748\u738b", ["absorb", {"e": "fire", "p": 20}], ["weakAura", {"e": "fire", "t": 12, "p": 20}]],
+    ["fill_m43", "sword2", "\u8303\u5fb7\u7684\u9a0e\u58eb\u528d", "\u9a0e\u58eb\u8303\u5fb7\u7684\u9a0e\u58eb\u528d\uff0c\u76ef\u4e0a\u7684\u5c0d\u624b\u7d55\u4e0d\u653e\u904e\u3002", "\u9a0e\u58eb\u8303\u5fb7", ["block", {"c": 6}], ["focus", {"p": 3, "k": 5}]],
+    ["fill_m44", "amulet", "\u6df1\u6df5\u6c34\u9748\u7684\u6f6e\u73e0", "\u6df1\u6df5\u6c34\u9748\u51dd\u6210\u7684\u6f6e\u73e0\uff0c\u51b0\u51b7\u5f97\u80fd\u51cd\u7a7f\u4efb\u4f55\u9632\u79a6\u3002", "\u6df1\u6df5\u6c34\u9748", ["res", {"k": "resWater", "n": 20}], ["weak", {"e": "water", "c": 20, "p": 20}], ["vsWeak", {"p": 15}]],
+    ["fill_m45", "ear", "\u6df1\u6df5\u98a8\u9748\u7684\u98a8\u74b0", "\u6df1\u6df5\u98a8\u9748\u7e8f\u6210\u7684\u98a8\u74b0\uff0c\u98a8\u8072\u88e1\u85cf\u8457\u5f31\u9ede\u7684\u4f4d\u7f6e\u3002", "\u6df1\u6df5\u98a8\u9748", ["res", {"k": "resWind", "n": 20}], ["weak", {"e": "wind", "c": 20, "p": 20}], ["vsWeak", {"p": 15}]],
+    ["fill_m46", "belt", "\u6df1\u6df5\u706b\u9748\u7684\u7130\u74b0", "\u6df1\u6df5\u706b\u9748\u71d2\u6210\u7684\u7130\u74b0\uff0c\u88ab\u5b83\u7167\u5230\u7684\u90fd\u6703\u6015\u706b\u3002", "\u6df1\u6df5\u706b\u9748", ["res", {"k": "resFire", "n": 20}], ["weak", {"e": "fire", "c": 20, "p": 20}], ["vsWeak", {"p": 15}]],
+    ["fill_m47", "wand", "\u5df4\u98a8\u7279\u53f8\u796d\u7684\u9aa8\u6756", "\u5df4\u98a8\u7279\u53f8\u796d\u7684\u9aa8\u6756\uff0c\u8a5b\u5492\u6703\u9806\u8457\u5c4d\u9ad4\u4e00\u8def\u50b3\u4e0b\u53bb\u3002", "\u6b7b\u4ea1\u7684\u53f8\u796d(\u5df4\u98a8\u7279)", ["curse", {"c": 10, "p": 10}], ["chain", {"c": 15, "p": 50}]],
+    ["fill_m48", "blunt2", "\u5df4\u5217\u65af\u53f8\u796d\u7684\u6230\u939a", "\u5df4\u5217\u65af\u53f8\u796d\u7684\u6230\u939a\uff0c\u7838\u788e\u4e00\u500b\uff0c\u9918\u52c1\u9084\u80fd\u518d\u7838\u4e00\u500b\u3002", "\u6b7b\u4ea1\u7684\u53f8\u796d(\u5df4\u5217\u65af)", ["berserk", {"p": 15}], ["overkill", {"p": 50}]],
+    ["fill_m49", "helm", "\u60e1\u9b54\u53f8\u796d\u7684\u89d2\u51a0", "\u60e1\u9b54\u53f8\u796d\u7684\u89d2\u51a0\uff0c\u6234\u4e0a\u5b83\uff0c\u5492\u6587\u90fd\u5e36\u8457\u786b\u78fa\u5473\u3002", "\u6b7b\u4ea1\u7684\u53f8\u796d(\u60e1\u9b54)", ["magicDmg", {"p": 8}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m50", "ear", "\u5c0f\u60e1\u9b54\u7684\u706b\u53c9\u8033\u74b0", "\u5c0f\u60e1\u9b54\u7684\u706b\u53c9\uff0c\u7b2c\u4e00\u4e0b\u7e3d\u662f\u5f9e\u80cc\u5f8c\u4f86\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u5c0f\u60e1\u9b54)", ["ambush", {"p": 100}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m51", "gloves", "\u5df4\u5217\u65af\u89aa\u885b\u7684\u9435\u62f3\u5957", "\u5df4\u5217\u65af\u89aa\u885b\u7684\u9435\u62f3\uff0c\u6328\u4e86\u6253\u5c31\u8981\u52a0\u500d\u6253\u56de\u53bb\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u5df4\u5217\u65af)", ["melee", {"p": 8}], ["revenge", {"p": 50}]],
+    ["fill_m52", "shield", "\u5df4\u98a8\u7279\u89aa\u885b\u7684\u5c71\u7f8a\u76fe", "\u5df4\u98a8\u7279\u89aa\u885b\u7684\u5c71\u7f8a\u76fe\uff0c\u649e\u4e0a\u4f86\u7684\u90fd\u6703\u88ab\u5f48\u56de\u53bb\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u5df4\u98a8\u7279)", ["block", {"c": 6}], ["reflect", {"c": 15, "p": 30}]],
+    ["fill_m53", "cloak", "\u601d\u514b\u5df4\u89aa\u885b\u7684\u7fc5\u819c", "\u601d\u514b\u5df4\u89aa\u885b\u7684\u7fc5\u819c\uff0c\u8f15\u8f15\u4e00\u9583\u5c31\u8b93\u958b\u4e86\u653b\u64ca\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u601d\u514b\u5df4)", ["allyDmg", {"p": 10}], ["phase", {"c": 5}]],
+    ["fill_m54", "armor", "\u60e1\u9b54\u89aa\u885b\u7684\u7126\u7532", "\u60e1\u9b54\u89aa\u885b\u7684\u7126\u7532\uff0c\u5728\u706b\u88e1\u6ce1\u904e\uff0c\u518d\u5927\u7684\u706b\u4e5f\u53ea\u662f\u6eab\u6696\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u60e1\u9b54)", ["absorb", {"e": "fire", "p": 20}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_m55", "spear", "\u89aa\u885b\u69cd\u5175\u7684\u7130\u77db", "\u89aa\u885b\u69cd\u5175\u7684\u7130\u77db\uff0c\u523a\u9032\u53bb\u7684\u5730\u65b9\u6703\u4e00\u76f4\u71d2\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u69cd\u5175)", ["hunt", {"p": 12}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m56", "boots", "\u89aa\u885b\u9a0e\u5175\u7684\u99ac\u9774", "\u89aa\u885b\u9a0e\u5175\u7684\u99ac\u9774\uff0c\u4e00\u8def\u8e0f\u904e\u53bb\uff0c\u8d8a\u8e0f\u8d8a\u5feb\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u5175(\u9a0e\u5175)", ["atk", {"p": 6}], ["killRush", {"p": 5, "k": 3}]],
+    ["fill_m57", "helm", "\u89aa\u885b\u968a\u9577\u7684\u5c71\u7f8a\u76d4", "\u89aa\u885b\u968a\u9577\u7684\u5c71\u7f8a\u76d4\uff0c\u968a\u9577\u4e0d\u5012\uff0c\u968a\u4f0d\u5c31\u4e0d\u6563\u3002", "\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u968a(\u5df4\u98a8\u7279)", ["teamDmg", {"p": 4}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_m58", "ring", "\u708e\u9b54\u5206\u8eab\u7684\u706b\u5f71\u6212", "\u708e\u9b54\u5206\u8eab\u7684\u706b\u5f71\uff0c\u4f60\u7684\u6bcf\u4e94\u6b21\u653b\u64ca\u88e1\uff0c\u7e3d\u6709\u4e00\u6b21\u662f\u5b83\u66ff\u4f60\u51fa\u624b\u3002", "\u708e\u9b54\u7684\u5206\u8eab", ["echo", {"p": 100}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m59", "claw", "\u708e\u9b54\u60e1\u9b54\u7684\u7126\u722a", "\u708e\u9b54\u60e1\u9b54\u7684\u7126\u722a\uff0c\u722a\u5b50\u5283\u904e\u7684\u5730\u65b9\u6703\u5192\u51fa\u706b\u7130\u3002", "\u708e\u9b54\u7684\u60e1\u9b54", ["pulse", {"name": "\u706b\u7130", "t": 8, "p": 60}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_m60", "ear", "\u5486\u54ee\u7ffc\u9b54\u7684\u8072\u56ca", "\u5486\u54ee\u7ffc\u9b54\u7684\u8072\u56ca\uff0c\u543c\u8072\u6703\u9707\u5f97\u4e00\u6574\u6392\u6575\u4eba\u767c\u6688\u3002", "\u5be6\u9a57\u8b8a\u7570\u602a(\u5486\u54ee\u7ffc\u9b54)", ["control", {"c": 5, "d": 3, "name": "\u6688\u7729"}], ["chain", {"c": 15, "p": 50}]],
+    ["fill_m61", "shield", "\u6c34\u6676\u60e1\u9b54\u7684\u6676\u76fe", "\u6c34\u6676\u60e1\u9b54\u7684\u6676\u76fe\uff0c\u9023\u9b54\u6cd5\u90fd\u6703\u88ab\u5b83\u7167\u56de\u53bb\u3002", "\u5be6\u9a57\u8b8a\u7570\u602a(\u6c34\u6676\u60e1\u9b54)", ["reflect", {"c": 15, "p": 30}], ["mirror", {"c": 10, "p": 50}]],
+    ["fill_m62", "ring", "\u6f54\u5c3c\u65af\u7684\u5973\u738b\u6212", "\u6f54\u5c3c\u65af\u5973\u738b\u7684\u6212\u6307\uff0c\u5492\u6587\u5230\u4e86\u5b83\u9762\u524d\u6703\u539f\u8def\u6298\u8fd4\u3002", "\u6f54\u5c3c\u65af\u5973\u738b", ["magicDmg", {"p": 8}], ["mirror", {"c": 10, "p": 50}]],
+    ["fill_m63", "amulet", "\u5e7b\u8c61\u773c\u9b54\u7684\u5e7b\u773c", "\u5e7b\u8c61\u773c\u9b54\u7684\u5e7b\u773c\uff0c\u770b\u898b\u7684\u6c38\u9060\u4e0d\u662f\u771f\u7684\u3002", "\u5e7b\u8c61\u773c\u9b54", ["blind", {"c": 10, "p": 20}], ["phase", {"c": 5}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_m64", "dagger", "\u5438\u8840\u9b3c\u7684\u7360\u7259", "\u5438\u8840\u9b3c\u7684\u7360\u7259\uff0c\u5438\u4f86\u7684\u8840\u4e00\u534a\u7559\u8457\u7576\u93a7\u7532\u3002", "\u5438\u8840\u9b3c", ["lifesteal", {"p": 2}], ["dmgShield", {"p": 3}]],
+    ["fill_m65", "gloves", "\u6bad\u5c4d\u738b\u7684\u8150\u624b", "\u6bad\u5c4d\u738b\u7684\u8150\u624b\uff0c\u6bcf\u4e00\u4e0b\u75db\u695a\u90fd\u5316\u6210\u529b\u6c23\u3002", "\u6bad\u5c4d\u738b", ["killHp", {"p": 2}], ["revenge", {"p": 50}]],
+    ["fill_m66", "boots", "\u9ed1\u8c79\u7684\u8edf\u588a\u9774", "\u9ed1\u8c79\u7684\u8edf\u588a\u9774\uff0c\u6084\u7121\u8072\u606f\u5730\u54ac\u4f4f\u5c31\u4e0d\u9b06\u53e3\u3002", "\u9ed1\u8c79", ["ambush", {"p": 100}], ["focus", {"p": 3, "k": 5}]],
+    ["fill_m67", "belt", "\u652f\u914d\u6728\u4e43\u4f0a\u738b\u7684\u88f9\u5c4d\u5e03", "\u652f\u914d\u8005\u6728\u4e43\u4f0a\u738b\u7684\u88f9\u5c4d\u5e03\uff0c\u8a5b\u5492\u6703\u5728\u7375\u7269\u8eab\u4e0a\u6162\u6162\u767c\u9175\u3002", "\u6728\u4e43\u4f0a\u738b(\u652f\u914d)", ["curse", {"c": 10, "p": 10}], ["bomb", {"name": "\u8a5b\u5492", "c": 10, "p": 40}]],
+    ["fill_m68", "ear", "\u652f\u914d\u827e\u8389\u7d72\u7684\u86c7\u773c", "\u652f\u914d\u8005\u827e\u8389\u7d72\u7684\u86c7\u773c\uff0c\u88ab\u770b\u4f4f\u7684\u7375\u7269\u9023\u9003\u90fd\u5fd8\u4e86\u3002", "\u827e\u8389\u7d72(\u652f\u914d)", ["control", {"c": 5, "d": 3, "name": "\u77f3\u5316"}], ["vsMarked", {"p": 15}]],
+    ["fill_m69", "sword1", "\u652f\u914d\u8303\u5fb7\u7684\u65b7\u7f6a\u528d", "\u652f\u914d\u8005\u8303\u5fb7\u7684\u65b7\u7f6a\u528d\uff0c\u6b98\u5b58\u7684\u6575\u4eba\u4e00\u528d\u4e86\u65b7\u3002", "\u9a0e\u58eb\u8303\u5fb7(\u652f\u914d)", ["block", {"c": 6}], ["execute", {"c": 5, "p": 10}]],
+    ["fill_m70", "wand", "\u5deb\u5996\u7684\u51a5\u6756", "\u5deb\u5996\u7684\u51a5\u6756\uff0c\u51a5\u706b\u6703\u5f9e\u5929\u4e0a\u627e\u5230\u6bcf\u4e00\u500b\u6575\u4eba\u3002", "\u5deb\u5996", ["killMp", {"p": 3}], ["starfall", {"name": "\u51a5\u706b", "t": 10, "p": 80}]],
+    ["fill_m71", "blunt2", "\u70cf\u683c\u5974\u65af\u7684\u5de8\u939a", "\u70cf\u683c\u5974\u65af\u7684\u5de8\u939a\uff0c\u7838\u4e0b\u53bb\u9023\u5927\u5730\u90fd\u88c2\u51fa\u5f31\u9ede\u3002", "\u70cf\u683c\u5974\u65af", ["pulse", {"name": "\u5730\u9707", "t": 8, "p": 60}], ["weakAura", {"e": "earth", "t": 12, "p": 20}]],
+    ["fill_b01", "sword1", "\u54c8\u8499\u5c07\u8ecd\u7684\u6028\u528d", "\u54c8\u8499\u5c07\u8ecd\u4e0d\u80af\u5b89\u606f\u7684\u6028\u5ff5\uff0c\u5012\u4e0b\u4e86\u4e5f\u8981\u7ad9\u8d77\u4f86\u5831\u4ec7\u3002", "\u54c8\u8499\u5c07\u8ecd\u7684\u6028\u9748", ["revive", {"cd": 240, "h": 20}], ["block", {"c": 6}], ["revenge", {"p": 50}]],
+    ["fill_b02", "gloves", "\u6c99\u4eba\u7684\u7802\u792b\u62f3\u5957", "\u6c99\u4eba\u7684\u7802\u792b\u62f3\u5957\uff0c\u63ee\u51fa\u53bb\u5c31\u662f\u4e00\u9663\u6c99\u66b4\u3002", "\u6c99\u4eba", ["blind", {"c": 10, "p": 20}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_b03", "shield", "\u5ca9\u77f3\u91ce\u7378\u7684\u5ca9\u76fe", "\u5ca9\u77f3\u91ce\u7378\u7684\u5ca9\u76fe\uff0c\u8d8a\u91cd\u7684\u653b\u64ca\u8d8a\u6253\u4e0d\u7a7f\u3002", "\u5ca9\u77f3\u91ce\u7378", ["block", {"c": 6}], ["reflect", {"c": 15, "p": 30}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_b04", "blunt2", "\u5ca9\u77f3\u6230\u58eb\u7684\u77f3\u939a", "\u5ca9\u77f3\u6230\u58eb\u7684\u77f3\u939a\uff0c\u6bcf\u4e00\u4e0b\u90fd\u8b93\u5927\u5730\u9b06\u52d5\u3002", "\u5ca9\u77f3\u6230\u58eb", ["pulse", {"name": "\u5730\u9707", "t": 8, "p": 60}], ["weakAura", {"e": "earth", "t": 12, "p": 20}]],
+    ["fill_b05", "armor", "\u58b3\u5893\u5b88\u8b77\u8005\u7684\u77f3\u68fa\u7532", "\u58b3\u5893\u5b88\u8b77\u8005\u7684\u77f3\u68fa\uff0c\u88e1\u9762\u7684\u4eba\u600e\u6a23\u90fd\u4e0d\u6703\u6b7b\u53bb\u3002", "\u58b3\u5893\u5b88\u8b77\u8005", ["physCut", {"p": 5}], ["lastStand", {"cd": 180, "p": 20}]],
+    ["fill_b06", "shield", "\u5de8\u5927\u5b88\u8b77\u8005\u7684\u5893\u9580\u76fe", "\u5de8\u5927\u5b88\u8b77\u8005\u7684\u5893\u9580\uff0c\u64cb\u4e0b\u7684\u653b\u64ca\u90fd\u6703\u8a18\u5728\u5e33\u4e0a\u3002", "\u5de8\u5927\u58b3\u5893\u5b88\u8b77\u8005", ["block", {"c": 6}], ["shield", {"t": 15, "p": 5}], ["revenge", {"p": 50}]],
+    ["fill_b07", "spear", "\u5df4\u5217\u65af\u7684\u7344\u708e\u621f", "\u5df4\u5217\u65af\u7684\u7344\u708e\u621f\uff0c\u71d2\u7a7f\u4e00\u500b\u9084\u6703\u71d2\u5411\u4e0b\u4e00\u500b\u3002", "\u708e\u9b54\u7684\u5df4\u5217\u65af", ["berserk", {"p": 15}], ["weak", {"e": "fire", "c": 20, "p": 20}], ["overkill", {"p": 50}]],
+    ["fill_b08", "cloak", "\u58ae\u843d\u7684\u9ed1\u7ffc", "\u58ae\u843d\u5929\u4f7f\u7684\u9ed1\u7ffc\uff0c\u8a5b\u5492\u8207\u9bae\u8840\u662f\u5b83\u7684\u4f9b\u54c1\u3002", "\u58ae\u843d", ["curse", {"c": 10, "p": 10}], ["lifesteal", {"p": 2}], ["phase", {"c": 5}]],
+    ["fill_b09", "wand", "\u626d\u66f2\u5973\u738b\u7684\u6b0a\u6756", "\u626d\u66f2\u5973\u738b\u7684\u6b0a\u6756\uff0c\u6240\u6709\u5492\u6587\u90fd\u6703\u7e5e\u56de\u65bd\u6cd5\u7684\u4eba\u8eab\u4e0a\u3002", "\u626d\u66f2\u7684\u6f54\u5c3c\u65af\u5973\u738b", ["magicDmg", {"p": 8}], ["curse", {"c": 10, "p": 10}], ["mirror", {"c": 10, "p": 50}]],
+    ["fill_b10", "ear", "\u4e0d\u5e78\u773c\u9b54\u7684\u90aa\u773c", "\u4e0d\u5e78\u773c\u9b54\u7684\u90aa\u773c\uff0c\u88ab\u770b\u4e0a\u7684\u4eba\u53ea\u5269\u77f3\u982d\u8207\u9ed1\u6697\u3002", "\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54", ["control", {"c": 5, "d": 3, "name": "\u77f3\u5316"}], ["blind", {"c": 10, "p": 20}]],
+    ["fill_b11", "cloak", "\u6050\u6016\u5438\u8840\u9b3c\u7684\u591c\u4e4b\u6597\u7bf7", "\u6050\u6016\u5438\u8840\u9b3c\u7684\u591c\u4e4b\u6597\u7bf7\uff0c\u591c\u88e1\u51fa\u624b\uff0c\u8840\u5316\u6210\u76fe\u3002", "\u6050\u6016\u7684\u5438\u8840\u9b3c", ["lifesteal", {"p": 2}], ["stealth", {"t": 15, "p": 150}], ["dmgShield", {"p": 3}]],
+    ["fill_b12", "ring", "\u72c4\u9ad8\u7684\u6c34\u4e4b\u5fc3", "\u6c34\u4e4b\u9818\u57df\u72c4\u9ad8\u7684\u5fc3\u81df\uff0c\u6f6e\u6c34\u5728\u5b83\u56db\u5468\u6c38\u4e0d\u6b62\u606f\u3002", "\u72c4\u9ad8", ["absorb", {"e": "water", "p": 20}], ["weakAura", {"e": "water", "t": 12, "p": 20}], ["vsWeak", {"p": 15}]],
+    ["fill_b13", "amulet", "\u5b89\u52a0\u65af\u7684\u706b\u4e4b\u5fc3", "\u706b\u4e4b\u9818\u57df\u5b89\u52a0\u65af\u7684\u5fc3\u81df\uff0c\u9760\u8fd1\u7684\u4e00\u5207\u90fd\u6703\u71d2\u8d77\u4f86\u3002", "\u5b89\u52a0\u65af", ["absorb", {"e": "fire", "p": 20}], ["weakAura", {"e": "fire", "t": 12, "p": 20}], ["pulse", {"name": "\u706b\u7130", "t": 8, "p": 60}]],
+    ["fill_b14", "boots", "\u5df4\u85a9\u65af\u7684\u98a8\u4e4b\u5fc3", "\u98a8\u4e4b\u9818\u57df\u5df4\u85a9\u65af\u7684\u5fc3\u81df\uff0c\u98a8\u6703\u66ff\u5b83\u7684\u4e3b\u4eba\u591a\u63ee\u4e00\u5200\u3002", "\u5df4\u85a9\u65af", ["absorb", {"e": "wind", "p": 20}], ["weakAura", {"e": "wind", "t": 12, "p": 20}], ["double", {"c": 10}]],
+    ["fill_b15", "dual", "\u53f2\u96f7\u4f5b\u7684\u6697\u6bba\u96d9\u5203", "\u6697\u6bba\u8ecd\u738b\u7684\u96d9\u5203\uff0c\u96b1\u8eab\u3001\u51fa\u624b\u3001\u4e86\u7d50\uff0c\u4e00\u6c23\u5475\u6210\u3002", "\u6697\u6bba\u8ecd\u738b\u53f2\u96f7\u4f5b", ["stealth", {"t": 15, "p": 150}], ["execute", {"c": 5, "p": 10}], ["hunt", {"p": 12}]],
+    ["fill_b16", "gloves", "\u6b7b\u4ea1\u6bad\u5c4d\u738b\u7684\u5c4d\u722a", "\u6b7b\u4ea1\u6bad\u5c4d\u738b\u7684\u5c4d\u722a\uff0c\u6b7b\u904e\u4e00\u6b21\u7684\u4eba\u4e0d\u6015\u518d\u6b7b\u3002", "\u6b7b\u4ea1\u7684\u6bad\u5c4d\u738b", ["killHp", {"p": 2}], ["revive", {"cd": 240, "h": 20}]],
+    ["fill_b17", "sword2", "\u706b\u7130\u4e4b\u5f71\u7684\u9b54\u528d", "\u706b\u7130\u4e4b\u5f71\u7684\u9b54\u528d\uff0c\u528d\u4e0a\u7684\u6697\u7130\u6703\u5728\u6575\u9663\u88e1\u7206\u958b\u3002", "\u706b\u7130\u4e4b\u5f71", ["pulse", {"name": "\u6697\u7130", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_b18", "claw", "\u5df4\u862d\u5361\u7684\u7378\u738b\u722a", "\u5df4\u862d\u5361\u7684\u7378\u738b\u722a\uff0c\u9b54\u7378\u805e\u5230\u8840\u8165\u5c31\u6703\u8d95\u4f86\u3002", "\u9b54\u7378\u8ecd\u738b\u5df4\u862d\u5361", ["summon", {"name": "\u9b54\u7378", "p": 30}], ["focus", {"p": 3, "k": 5}], ["killRush", {"p": 5, "k": 3}]],
+    ["fill_b19", "wand", "\u857e\u96c5\u7684\u6cd5\u4ee4\u6b0a\u6756", "\u857e\u96c5\u7684\u6cd5\u4ee4\u6b0a\u6756\uff0c\u9055\u6297\u6cd5\u4ee4\u7684\u5492\u6587\u6703\u88ab\u539f\u5c01\u9000\u56de\u3002", "\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5", ["curse", {"c": 10, "p": 10}], ["shield", {"t": 15, "p": 5}], ["mirror", {"c": 10, "p": 50}]],
+    ["fill_b20", "boots", "\u5730\u7344\u9ed1\u8c79\u7684\u5f71\u6b65\u9774", "\u5730\u7344\u9ed1\u8c79\u7684\u5f71\u6b65\u9774\uff0c\u5f71\u5b50\u7e3d\u6bd4\u672c\u9ad4\u5feb\u4e00\u6b65\u51fa\u624b\u3002", "\u5730\u7344\u7684\u9ed1\u8c79", ["ambush", {"p": 100}], ["echo", {"p": 100}]],
+    ["fill_b21", "ring", "\u8cfd\u5c3c\u65af\u7684\u9b54\u5973\u6212", "\u9b54\u5973\u8cfd\u5c3c\u65af\u7684\u6212\u6307\uff0c\u5492\u6587\u6703\u5728\u6575\u4eba\u4e4b\u9593\u8df3\u4f86\u8df3\u53bb\u3002", "\u8cfd\u5c3c\u65af(\u9996\u9818)", ["magicDmg", {"p": 8}], ["mpSteal", {"c": 15, "n": 5}], ["chain", {"c": 15, "p": 50}]],
+    ["fill_b22", "sword2", "\u80af\u6069\u7684\u53cd\u9006\u5927\u528d", "\u53cd\u738b\u80af\u6069\u7684\u5927\u528d\uff0c\u8d8a\u662f\u88ab\u903c\u5230\u7d55\u5883\u8d8a\u662f\u5147\u72e0\u3002", "\u53cd\u738b\u80af\u6069", ["melee", {"p": 8}], ["lastStand", {"cd": 180, "p": 20}], ["revenge", {"p": 50}]],
+    ["fill_b23", "belt", "\u4e0d\u6b7b\u6728\u4e43\u4f0a\u738b\u7684\u9ec3\u91d1\u8170\u5e36", "\u4e0d\u6b7b\u6728\u4e43\u4f0a\u738b\u7684\u9ec3\u91d1\u8170\u5e36\uff0c\u8a5b\u5492\u6c38\u9060\u4e0d\u6703\u6d88\u5931\u3002", "\u4e0d\u6b7b\u7684\u6728\u4e43\u4f0a\u738b", ["curse", {"c": 10, "p": 10}], ["revive", {"cd": 240, "h": 20}], ["bomb", {"name": "\u8a5b\u5492", "c": 10, "p": 40}]],
+    ["fill_b24", "ear", "\u51b7\u9177\u827e\u8389\u7d72\u7684\u86c7\u9aee", "\u51b7\u9177\u827e\u8389\u7d72\u7684\u86c7\u9aee\uff0c\u6bd2\u7259\u8207\u77f3\u5316\u4e4b\u773c\u4e00\u8d77\u767c\u4f5c\u3002", "\u51b7\u9177\u7684\u827e\u8389\u7d72", ["poison", {"c": 15, "p": 2, "k": 3}], ["control", {"c": 5, "d": 3, "name": "\u77f3\u5316"}], ["vsMarked", {"p": 15}]],
+    ["fill_b25", "amulet", "\u6df1\u6df5\u4e4b\u4e3b\u7684\u5143\u7d20\u73e0", "\u6df1\u6df5\u4e4b\u4e3b\u7684\u5143\u7d20\u73e0\uff0c\u56db\u7a2e\u5143\u7d20\u8f2a\u6d41\u6495\u958b\u6575\u4eba\u7684\u9632\u79a6\u3002", "\u6df1\u6df5\u4e4b\u4e3b", ["res4", {"n": 10}], ["weakAura", {"e": "rand", "t": 12, "p": 20}], ["vsWeak", {"p": 15}]],
+    ["fill_b26", "armor", "\u5927\u5730\u9b54\u50cf\u7684\u5ca9\u7532", "\u5927\u5730\u9b54\u50cf\u7684\u5ca9\u7532\uff0c\u5927\u5730\u7684\u653b\u64ca\u53ea\u6703\u8b93\u5b83\u66f4\u786c\u3002", "\u4f69\u7279\u62c9\u5927\u5730\u9b54\u50cf", ["physCut", {"p": 5}], ["thorn", {"c": 20, "p": 5}], ["absorb", {"e": "earth", "p": 20}]],
+    ["fill_b27", "gloves", "\u4f69\u7279\u62c9\u9b54\u50cf\u7684\u5ca9\u62f3", "\u4f69\u7279\u62c9\u9b54\u50cf\u7684\u5ca9\u62f3\uff0c\u653b\u5b88\u90fd\u786c\u5f97\u50cf\u77f3\u982d\u3002", "\u4f69\u7279\u62c9\u9b54\u50cf", ["melee", {"p": 8}], ["block", {"c": 6}]],
+    ["fill_b28", "shield", "\u4f69\u7279\u62c9\u5b88\u8b77\u8005\u7684\u53e4\u76fe", "\u4f69\u7279\u62c9\u5b88\u8b77\u8005\u7684\u53e4\u76fe\uff0c\u5b88\u4e86\u5ee2\u589f\u5343\u5e74\u5f9e\u672a\u88ab\u6253\u7a7f\u3002", "\u4f69\u7279\u62c9\u5b88\u8b77\u8005", ["block", {"c": 6}], ["guard", {"p": 3}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_b29", "cloak", "\u4e0d\u6b7b\u9ce5\u7684\u7fbd\u8863", "\u4e0d\u6b7b\u9ce5\u7684\u7fbd\u8863\uff0c\u71c3\u76e1\u4e4b\u5f8c\u9084\u6703\u5f9e\u7070\u88e1\u98db\u8d77\u4f86\u3002", "\u4e0d\u6b7b\u9ce5", ["revive", {"cd": 240, "h": 20}], ["absorb", {"e": "fire", "p": 20}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_b30", "blunt2", "\u53e4\u4ee3\u5de8\u4eba\u7684\u5de8\u6728\u68d2", "\u53e4\u4ee3\u5de8\u4eba\u7684\u5de8\u6728\u68d2\uff0c\u7838\u5012\u4e00\u500b\uff0c\u5730\u9707\u9084\u6703\u50b3\u5230\u4e0b\u4e00\u500b\u3002", "\u53e4\u4ee3\u5de8\u4eba", ["pulse", {"name": "\u5730\u9707", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["overkill", {"p": 50}]],
+    ["fill_b31", "ring", "\u51b0\u9b54\u7684\u51b0\u6838", "\u51b0\u9b54\u7684\u51b0\u6838\uff0c\u5bd2\u6c23\u6703\u947d\u9032\u6575\u4eba\u7684\u9aa8\u982d\u88e1\u3002", "\u51b0\u9b54", ["absorb", {"e": "water", "p": 20}], ["control", {"c": 5, "d": 3, "name": "\u51b0\u51cd"}], ["weak", {"e": "water", "c": 20, "p": 20}]],
+    ["fill_b32", "helm", "\u963f\u52aa\u6bd4\u65af\u7684\u80e1\u72fc\u51a0", "\u963f\u52aa\u6bd4\u65af\u7684\u80e1\u72fc\u51a0\uff0c\u79e4\u904e\u9748\u9b42\u7684\u91cd\u91cf\uff0c\u518d\u53d6\u8d70\u5b83\u3002", "\u5e95\u6bd4\u65af \u963f\u52aa\u6bd4\u65af", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}], ["killMp", {"p": 3}]],
+    ["fill_b33", "bow", "\u8cc0\u6d1b\u65af\u7684\u9df9\u773c\u5f13", "\u8cc0\u6d1b\u65af\u7684\u9df9\u773c\uff0c\u5f9e\u9ad8\u7a7a\u5c31\u770b\u5f97\u898b\u7375\u7269\u7684\u7834\u7dbb\u3002", "\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af", ["ranged", {"p": 8}], ["ambush", {"p": 100}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_b34", "wand", "\u6d77\u9732\u62dc\u7684\u51a5\u6cd5\u6756", "\u51a5\u6cd5\u8ecd\u738b\u7684\u6b0a\u6756\uff0c\u51a5\u706b\u5f9e\u5929\u800c\u964d\uff0c\u9ab7\u9acf\u5f9e\u5730\u800c\u8d77\u3002", "\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc", ["curse", {"c": 10, "p": 10}], ["summon", {"name": "\u9ab7\u9acf", "p": 30}], ["starfall", {"name": "\u51a5\u706b", "t": 10, "p": 80}]],
+    ["fill_b35", "helm", "\u6df7\u6c8c\u7684\u9762\u7532", "\u6df7\u6c8c\u7684\u9762\u7532\uff0c\u6234\u4e0a\u5b83\u7684\u4eba\u5468\u570d\u4ec0\u9ebc\u90fd\u6703\u4e82\u6389\u3002", "\u6df7\u6c8c", ["curse", {"c": 10, "p": 10}], ["guard", {"p": 3}], ["weakAura", {"e": "rand", "t": 12, "p": 20}]],
+    ["fill_b36", "spear", "\u6b7b\u4ea1\u7684\u942e\u69cd", "\u6b7b\u4ea1\u7684\u942e\u69cd\uff0c\u63ee\u904e\u7684\u5730\u65b9\u4e0d\u6703\u7559\u4e0b\u6d3b\u53e3\u3002", "\u6b7b\u4ea1", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}], ["killHp", {"p": 2}]],
+    ["fill_b37", "dagger", "\u53f2\u52d2\u592b\u7684\u6bd2\u91dd", "\u53f2\u52d2\u592b\u7684\u6bd2\u91dd\uff0c\u523a\u4e0b\u53bb\u7684\u6bd2\u4e94\u79d2\u5f8c\u624d\u771f\u6b63\u767c\u4f5c\u3002", "\u53ef\u7591\u7684\u9b54\u65cf\u53f2\u52d2\u592b", ["poison", {"c": 15, "p": 2, "k": 3}], ["stealth", {"t": 15, "p": 150}], ["bomb", {"name": "\u6bd2", "c": 10, "p": 40}]],
+    ["fill_b38", "armor", "\u8b8a\u7570\u5be6\u9a57\u9ad4\u7684\u518d\u751f\u8089\u7532", "\u8b8a\u7570\u5be6\u9a57\u9ad4\u7684\u518d\u751f\u8089\u7532\uff0c\u50b7\u53e3\u9577\u56de\u4f86\u6642\u6703\u5e36\u8457\u6012\u6c23\u3002", "\u8b8a\u7570\u5be6\u9a57\u9ad4", ["regen", {"p": 1}], ["shield", {"t": 15, "p": 5}], ["revenge", {"p": 50}]],
+    ["fill_b39", "belt", "\u9808\u66fc\u7684\u6e56\u5e95\u9c57\u5e36", "\u5730\u5e95\u6e56\u9808\u66fc\u7684\u9c57\u5e36\uff0c\u6e56\u6c34\u6703\u7e8f\u4f4f\u6bcf\u4e00\u500b\u6575\u4eba\u3002", "\u9808\u66fc", ["absorb", {"e": "water", "p": 20}], ["entangle", {"c": 10, "p": 15}], ["weak", {"e": "water", "c": 20, "p": 20}]],
+    ["fill_b40", "wand", "\u51b0\u4e4b\u5973\u738b\u7684\u51b0\u6676\u6756", "\u51b0\u4e4b\u5973\u738b\u7684\u51b0\u6676\u6756\uff0c\u6574\u7247\u6230\u5834\u90fd\u6703\u88ab\u51b0\u5c01\u3002", "\u51b0\u4e4b\u5973\u738b", ["control", {"c": 5, "d": 3, "name": "\u51b0\u51cd"}], ["magicDmg", {"p": 8}], ["weakAura", {"e": "water", "t": 12, "p": 20}], ["shield", {"t": 15, "p": 5}]],
+    ["fill_b41", "ear", "\u7389\u85fb\u7684\u4e5d\u5c3e\u8033\u98fe", "\u7389\u85fb\u4e5d\u689d\u5c3e\u5df4\u4e0a\u7684\u72d0\u706b\uff0c\u771f\u8eab\u5f9e\u4f86\u4e0d\u5728\u4f60\u770b\u898b\u7684\u5730\u65b9\u3002", "\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u7389\u85fb", ["summon", {"name": "\u72d0\u706b", "p": 30}], ["blind", {"c": 10, "p": 20}], ["starfall", {"name": "\u72d0\u706b", "t": 10, "p": 80}], ["phase", {"c": 5}]],
+    ["fill_b42", "sword2", "\u95c7\u9ed1\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u528d", "\u95c7\u9ed1\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u528d\uff0c\u64cb\u4e0b\u4e00\u528d\u5c31\u9084\u4e00\u528d\uff0c\u4e00\u528d\u6bd4\u4e00\u528d\u91cd\u3002", "\u95c7\u9ed1\u7684\u9a0e\u58eb\u8303\u5fb7", ["block", {"c": 6}], ["blockNext", {"p": 50}], ["focus", {"p": 3, "k": 5}]],
+    ["fill_b43", "ring", "\u53f2\u5854\u4f2f\u6d1b\u7684\u5384\u904b\u6212", "\u53f2\u5854\u4f2f\u6d1b\u7684\u5384\u904b\u6212\uff0c\u628a\u9709\u904b\u7a2e\u5728\u6575\u4eba\u8eab\u4e0a\u3002", "\u4e0d\u5e78\u7684\u53f2\u5854\u4f2f\u6d1b", ["curse", {"c": 10, "p": 10}], ["gold", {"p": 10}], ["bomb", {"name": "\u5384\u904b", "c": 10, "p": 40}]],
+    ["fill_b44", "amulet", "\u6b6a\u66f2\u5973\u738b\u7684\u9805\u934a", "\u6b6a\u66f2\u5973\u738b\u7684\u9805\u934a\uff0c\u9b54\u6cd5\u5728\u5b83\u9762\u524d\u6703\u626d\u66f2\u56de\u53bb\u3002", "\u6b6a\u66f2\u7684\u6f54\u5c3c\u65af\u5973\u738b", ["magicDmg", {"p": 8}], ["shield", {"t": 15, "p": 5}], ["mirror", {"c": 10, "p": 50}]],
+    ["fill_b45", "helm", "\u652f\u914d\u773c\u9b54\u7684\u773c\u51a0", "\u652f\u914d\u8005\u773c\u9b54\u7684\u773c\u51a0\uff0c\u80fd\u770b\u7a7f\u5927\u5730\u7684\u5f31\u9ede\u3002", "\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54(\u652f\u914d)", ["control", {"c": 5, "d": 3, "name": "\u77f3\u5316"}], ["guard", {"p": 3}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_b46", "ring", "\u652f\u914d\u5438\u8840\u9b3c\u7684\u8840\u6212", "\u652f\u914d\u8005\u5438\u8840\u9b3c\u7684\u8840\u6212\uff0c\u8840\u559d\u5f97\u8d8a\u591a\uff0c\u76fe\u5c31\u8d8a\u539a\u3002", "\u6050\u6016\u7684\u5438\u8840\u9b3c(\u652f\u914d)", ["lifesteal", {"p": 2}], ["berserk", {"p": 15}], ["dmgShield", {"p": 3}]],
+    ["fill_b47", "amulet", "\u742a\u5a1c\u7684\u9577\u8001\u8056\u5370", "\u9577\u8001\u742a\u5a1c\u7684\u8056\u5370\uff0c\u8b77\u8457\u6301\u6709\u8005\uff0c\u4e5f\u9ede\u71c3\u6575\u4eba\u3002", "\u9577\u8001\uff0e\u742a\u5a1c", ["regen", {"p": 1}], ["shield", {"t": 15, "p": 5}], ["weak", {"e": "fire", "c": 20, "p": 20}]],
+    ["fill_b48", "wand", "\u827e\u8fea\u723e\u7684\u9577\u8001\u6756", "\u9577\u8001\u827e\u8fea\u723e\u7684\u6cd5\u6756\uff0c\u5077\u4f86\u7684\u9b54\u529b\u5316\u6210\u5bd2\u6d41\u3002", "\u9577\u8001\uff0e\u827e\u8fea\u723e", ["magicDmg", {"p": 8}], ["mpSteal", {"c": 15, "n": 5}], ["weak", {"e": "water", "c": 20, "p": 20}]],
+    ["fill_b49", "ear", "\u5df4\u5854\u65af\u7684\u9577\u8001\u8033\u74b0", "\u9577\u8001\u5df4\u5854\u65af\u7684\u8033\u74b0\uff0c\u807d\u5f97\u898b\u5492\u6587\uff0c\u4e5f\u807d\u5f97\u898b\u98a8\u3002", "\u9577\u8001\uff0e\u5df4\u5854\u65af", ["guard", {"p": 3}], ["magicCut", {"p": 5}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_b50", "ring", "\u5df4\u6d1b\u65af\u7684\u9577\u8001\u6212", "\u9577\u8001\u5df4\u6d1b\u65af\u7684\u6212\u6307\uff0c\u8a5b\u5492\u6703\u5f9e\u8173\u4e0b\u7684\u571f\u88e1\u9577\u51fa\u4f86\u3002", "\u9577\u8001\uff0e\u5df4\u6d1b\u65af", ["curse", {"c": 10, "p": 10}], ["killMp", {"p": 3}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_b51", "belt", "\u6cf0\u746a\u65af\u7684\u9577\u8001\u8170\u5e36", "\u9577\u8001\u6cf0\u746a\u65af\u7684\u8170\u5e36\uff0c\u5371\u6025\u6642\u6703\u5f35\u958b\u4e00\u9053\u5149\u3002", "\u9577\u8001\uff0e\u6cf0\u746a\u65af", ["regen", {"p": 1}], ["invuln", {"th": 30, "d": 2, "cd": 120}]],
+    ["fill_b52", "boots", "\u5b89\u8fea\u65af\u7684\u9577\u8001\u9774", "\u9577\u8001\u5b89\u8fea\u65af\u7684\u9774\u5b50\uff0c\u5feb\u5f97\u8b93\u4eba\u4ee5\u70ba\u6709\u5169\u500b\u4ed6\u3002", "\u9577\u8001\uff0e\u5b89\u8fea\u65af", ["double", {"c": 10}], ["ambush", {"p": 100}], ["echo", {"p": 100}]],
+    ["fill_b53", "cloak", "\u62c9\u66fc\u65af\u7684\u9577\u8001\u6597\u7bf7", "\u9577\u8001\u62c9\u66fc\u65af\u7684\u6597\u7bf7\uff0c\u5492\u6587\u6253\u4e0a\u53bb\u53ea\u6703\u88ab\u5f48\u958b\u3002", "\u9577\u8001\uff0e\u62c9\u66fc\u65af", ["magicCut", {"p": 5}], ["mirror", {"c": 10, "p": 50}]],
+    ["fill_b54", "helm", "\u5df4\u9678\u5fb7\u7684\u9577\u8001\u51a0", "\u9577\u8001\u5df4\u9678\u5fb7\u7684\u51a0\u5195\uff0c\u8b93\u6574\u652f\u968a\u4f0d\u770b\u5f97\u898b\u6575\u4eba\u7684\u5f31\u9ede\u3002", "\u9577\u8001\uff0e\u5df4\u9678\u5fb7", ["teamDmg", {"p": 4}], ["lowHpTeam", {"p": 3}], ["vsWeak", {"p": 15}]],
+    ["fill_b55", "amulet", "\u4e0d\u6ec5\u5deb\u5996\u7684\u547d\u5323", "\u4e0d\u6ec5\u5deb\u5996\u7684\u547d\u5323\uff0c\u53ea\u8981\u547d\u5323\u9084\u5728\uff0c\u5deb\u5996\u5c31\u4e0d\u6703\u771f\u7684\u6b7b\u53bb\u3002", "\u4e0d\u6ec5\u7684\u5deb\u5996", ["revive", {"cd": 240, "h": 20}], ["killMp", {"p": 3}], ["starfall", {"name": "\u51a5\u706b", "t": 10, "p": 80}]],
+    ["fill_b56", "spear", "\u942e\u5200\u6b7b\u795e\u7684\u5927\u942e", "\u942e\u5200\u6b7b\u795e\u7684\u5927\u942e\uff0c\u4e00\u63ee\u5c31\u6536\u8d70\u6b98\u5b58\u7684\u751f\u547d\u3002", "\u90aa\u60e1\u7684\u942e\u5200\u6b7b\u795e", ["hunt", {"p": 12}], ["execute", {"c": 5, "p": 10}], ["overkill", {"p": 50}]],
+    ["fill_b57", "chainsword", "\u708e\u9b54\u7684\u7344\u706b\u97ad", "\u708e\u9b54\u7684\u7344\u706b\u97ad\uff0c\u62bd\u5230\u54ea\u88e1\uff0c\u54ea\u88e1\u5c31\u662f\u5730\u7344\u3002", "\u708e\u9b54", ["pulse", {"name": "\u7344\u706b", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["absorb", {"e": "fire", "p": 20}], ["weakAura", {"e": "fire", "t": 12, "p": 20}]],
+    ["fill_b58", "armor", "\u652f\u914d\u6bad\u5c4d\u738b\u7684\u5c4d\u7532", "\u652f\u914d\u8005\u6bad\u5c4d\u738b\u7684\u5c4d\u7532\uff0c\u6b7b\u4e0d\u4e86\uff0c\u4e5f\u5fd8\u4e0d\u4e86\u75db\u3002", "\u6b7b\u4ea1\u7684\u6bad\u5c4d\u738b(\u652f\u914d)", ["physCut", {"p": 5}], ["revive", {"cd": 240, "h": 20}], ["revenge", {"p": 50}]],
+    ["fill_b59", "claw", "\u652f\u914d\u9ed1\u8c79\u7684\u5f71\u722a", "\u652f\u914d\u8005\u9ed1\u8c79\u7684\u5f71\u722a\uff0c\u5f71\u5b50\u6703\u5728\u7b2c\u4e94\u4e0b\u66ff\u4f60\u88dc\u4e0a\u4e00\u64ca\u3002", "\u5730\u7344\u7684\u9ed1\u8c79(\u652f\u914d)", ["ambush", {"p": 100}], ["hunt", {"p": 12}], ["echo", {"p": 100}]],
+    ["fill_b60", "helm", "\u652f\u914d\u6728\u4e43\u4f0a\u738b\u7684\u9ec3\u91d1\u9762\u5177", "\u652f\u914d\u8005\u6728\u4e43\u4f0a\u738b\u7684\u9ec3\u91d1\u9762\u5177\uff0c\u8a5b\u5492\u6bd4\u4e3b\u4eba\u6d3b\u5f97\u66f4\u4e45\u3002", "\u4e0d\u6b7b\u7684\u6728\u4e43\u4f0a\u738b(\u652f\u914d)", ["curse", {"c": 10, "p": 10}], ["lastStand", {"cd": 180, "p": 20}], ["bomb", {"name": "\u8a5b\u5492", "c": 10, "p": 40}]],
+    ["fill_b61", "dagger", "\u6b98\u5fcd\u827e\u8389\u7d72\u7684\u86c7\u7259", "\u6b98\u5fcd\u827e\u8389\u7d72\u7684\u86c7\u7259\uff0c\u54ac\u4f4f\u5c31\u4e0d\u6703\u9b06\u53e3\u3002", "\u6b98\u5fcd\u7684\u827e\u8389\u7d72", ["poison", {"c": 15, "p": 2, "k": 3}], ["vsMarked", {"p": 15}], ["focus", {"p": 3, "k": 5}]],
+    ["fill_b62", "shield", "\u9ed1\u6697\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u76fe", "\u9ed1\u6697\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u76fe\uff0c\u91cd\u64ca\u6253\u4e0a\u53bb\u5c31\u88ab\u539f\u6a23\u9001\u56de\u53bb\u3002", "\u9ed1\u6697\u7684\u9a0e\u58eb\u8303\u5fb7", ["block", {"c": 6}], ["reflect", {"c": 15, "p": 30}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_b63", "boots", "\u98a8\u9f8d\u5b88\u8b77\u8005\u7684\u98a8\u9774", "\u98a8\u9f8d\u5b88\u8b77\u8005\u7684\u98a8\u9774\uff0c\u4e58\u98a8\u800c\u884c\uff0c\u98a8\u5c31\u4e0d\u6703\u50b7\u5b83\u3002", "\u98a8\u9f8d\u7684\u5b88\u8b77\u8005", ["absorb", {"e": "wind", "p": 20}], ["atk", {"p": 6}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_b64", "ear", "\u652f\u914d\u5deb\u5996\u7684\u9b42\u706b", "\u652f\u914d\u8005\u5deb\u5996\u7684\u9b42\u706b\uff0c\u9023\u9396\u7684\u51a5\u706b\u6703\u71d2\u904d\u6575\u9663\u3002", "\u4e0d\u6ec5\u7684\u5deb\u5996(\u652f\u914d)", ["magicDmg", {"p": 8}], ["invuln", {"th": 30, "d": 2, "cd": 120}], ["chain", {"c": 15, "p": 50}]],
+    ["fill_b65", "gloves", "\u5967\u99ac\u723e\u7684\u50b2\u6162\u4e4b\u62f3", "\u5967\u99ac\u723e\u7684\u50b2\u6162\u4e4b\u62f3\uff0c\u6328\u7684\u6bcf\u4e00\u62f3\u90fd\u6703\u9023\u672c\u5e36\u5229\u9084\u56de\u53bb\u3002", "\u50b2\u6162\u7684\u5967\u99ac\u723e", ["melee", {"p": 8}], ["berserk", {"p": 15}], ["block", {"c": 6}], ["revenge", {"p": 50}]],
+    ["fill_b66", "sword2", "\u70cf\u683c\u5974\u65af\u7684\u50b2\u6162\u5927\u528d", "\u70cf\u683c\u5974\u65af\u7684\u50b2\u6162\u5927\u528d\uff0c\u5012\u4e0b\u4e00\u500b\uff0c\u529b\u9053\u5c31\u58d3\u5411\u4e0b\u4e00\u500b\u3002", "\u50b2\u6162\u7684\u70cf\u683c\u5974\u65af", ["pulse", {"name": "\u91cd\u64ca", "t": 8, "p": 60}], ["lastStand", {"cd": 180, "p": 20}], ["guard", {"p": 3}], ["overkill", {"p": 50}]],
+    ["fill_b67", "shin", "\u98a8\u6ce5\u9f8d\u7684\u9c57\u811b\u7532", "\u98a8\u6ce5\u9f8d\u7684\u9c57\u7247\uff0c\u5728\u98a8\u88e1\u53cd\u800c\u66f4\u5805\u97cc\u3002", "\u6ce5\u9f8d(\u98a8)", ["absorb", {"e": "wind", "p": 20}], ["physCut", {"p": 5}]],
+    ["fill_b68", "belt", "\u5730\u6ce5\u9f8d\u7684\u6ce5\u9c57\u5e36", "\u5730\u6ce5\u9f8d\u7684\u6ce5\u9c57\uff0c\u5927\u5730\u6703\u6162\u6162\u628a\u5b83\u7684\u50b7\u53e3\u586b\u5e73\u3002", "\u6ce5\u9f8d(\u5730)", ["absorb", {"e": "earth", "p": 20}], ["regen", {"p": 1}]],
+    ["fill_b69", "bow", "\u98a8\u8352\u9f8d\u7684\u7ffc\u9aa8\u5f13", "\u98a8\u8352\u9f8d\u7684\u7ffc\u9aa8\u5f13\uff0c\u5c04\u51fa\u53bb\u7684\u7bad\u5e36\u8457\u9f8d\u606f\u3002", "\u8352\u9f8d(\u98a8)", ["ranged", {"p": 8}], ["pulse", {"name": "\u9f8d\u606f", "t": 8, "p": 60}], ["weak", {"e": "wind", "c": 20, "p": 20}]],
+    ["fill_b70", "shield", "\u5730\u8352\u9f8d\u7684\u9c57\u76fe", "\u5730\u8352\u9f8d\u7684\u9c57\u76fe\uff0c\u9023\u5927\u5730\u672c\u8eab\u90fd\u649e\u4e0d\u958b\u3002", "\u8352\u9f8d(\u5730)", ["block", {"c": 6}], ["absorb", {"e": "earth", "p": 20}], ["weak", {"e": "earth", "c": 20, "p": 20}]],
+    ["fill_b71", "dual", "\u652f\u914d\u6b7b\u795e\u7684\u96d9\u942e", "\u652f\u914d\u8005\u6b7b\u795e\u7684\u96d9\u942e\uff0c\u4e00\u5de6\u4e00\u53f3\uff0c\u6536\u5272\u5f97\u66f4\u5feb\u3002", "\u90aa\u60e1\u7684\u942e\u5200\u6b7b\u795e(\u652f\u914d)", ["hunt", {"p": 12}], ["double", {"c": 10}], ["execute", {"c": 5, "p": 10}]],
+    ["fill_b72", "armor", "\u6050\u6016\u5b89\u5854\u745e\u65af\u7684\u9f8d\u9c57\u7532", "\u6050\u6016\u5b89\u5854\u745e\u65af\u7684\u9f8d\u9c57\uff0c\u88ab\u5b83\u64cb\u4e0b\u7684\u653b\u64ca\u90fd\u6703\u4ed8\u51fa\u4ee3\u50f9\u3002", "\u6050\u6016\u7684\u5b89\u5854\u745e\u65af", ["physCut", {"p": 5}], ["absorb", {"e": "earth", "p": 20}], ["thorn", {"c": 20, "p": 5}], ["bigHitCut", {"th": 20, "p": 25}]],
+    ["fill_b73", "blunt2", "\u5b89\u5854\u745e\u65af\u7684\u5730\u9f8d\u7259\u939a", "\u5730\u9f8d\u5b89\u5854\u745e\u65af\u7684\u7360\u7259\uff0c\u6bcf\u4e00\u6b21\u843d\u5730\u90fd\u8b93\u5927\u5730\u5d29\u88c2\u3002", "\u5b89\u5854\u745e\u65af", ["pulse", {"name": "\u5730\u9707", "t": 8, "p": 60}], ["berserk", {"p": 15}], ["weakAura", {"e": "earth", "t": 12, "p": 20}], ["overkill", {"p": 50}]],
+    ["fill_b74", "wand", "\u6cd5\u5229\u6602\u7684\u6c34\u9f8d\u73e0\u6756", "\u6c34\u9f8d\u6cd5\u5229\u6602\u7684\u9f8d\u73e0\uff0c\u6f6e\u6c34\u6703\u6df9\u6c92\u6574\u7247\u6230\u5834\u3002", "\u6cd5\u5229\u6602", ["splash", {"c": 15, "p": 40}], ["magicDmg", {"p": 8}], ["weakAura", {"e": "water", "t": 12, "p": 20}], ["vsWeak", {"p": 15}]],
+    ["fill_b75", "sword2", "\u5df4\u62c9\u5361\u65af\u7684\u706b\u9f8d\u7259\u528d", "\u706b\u9f8d\u5df4\u62c9\u5361\u65af\u7684\u7360\u7259\uff0c\u9f8d\u606f\u4e00\u6b21\u6bd4\u4e00\u6b21\u731b\u70c8\u3002", "\u5df4\u62c9\u5361\u65af", ["pulse", {"name": "\u9f8d\u606f", "t": 8, "p": 60}], ["melee", {"p": 8}], ["weakAura", {"e": "fire", "t": 12, "p": 20}], ["killRush", {"p": 5, "k": 3}]],
+    ["fill_b76", "bow", "\u6797\u5fb7\u62dc\u723e\u7684\u98a8\u9f8d\u5f13", "\u98a8\u9f8d\u6797\u5fb7\u62dc\u723e\u7684\u7ffc\u9aa8\uff0c\u7bad\u6703\u96a8\u8457\u98a8\u5728\u6575\u9663\u88e1\u8df3\u8e8d\u3002", "\u6050\u6016\u7684\u6797\u5fb7\u62dc\u723e", ["ranged", {"p": 8}], ["double", {"c": 10}], ["weakAura", {"e": "wind", "t": 12, "p": 20}], ["chain", {"c": 15, "p": 50}]],
+    ["fill_b77", "katana", "\u4e39\u7279\u65af\u7684\u51a5\u7687\u5200", "\u51a5\u7687\u4e39\u7279\u65af\u7684\u4f69\u5200\uff0c\u4e00\u5200\u65ac\u65b7\u751f\u6b7b\u7684\u754c\u7dda\u3002", "\u51a5\u7687\u4e39\u7279\u65af", ["iai", {"t": 6, "p": 250}], ["revive", {"cd": 240, "h": 20}], ["teamDmg", {"p": 4}], ["execute", {"c": 5, "p": 10}]],
+    ["fill_b78", "spear", "\u8b00\u53db\u80af\u6069\u7684\u53db\u65d7\u69cd", "\u8b00\u53db\u8005\u80af\u6069\u7684\u53db\u65d7\uff0c\u65d7\u4e0b\u7684\u4eba\u8d8a\u591a\uff0c\u53db\u4e82\u5c31\u8d8a\u5147\u3002", "\u53cd\u738b\u80af\u6069(\u8b00\u53db)", ["perAlly", {"p": 2}], ["allyDmg", {"p": 10}], ["killRush", {"p": 5, "k": 3}]],
+    ["fill_b79", "amulet", "\u8b00\u53db\u8cfd\u5c3c\u65af\u7684\u9b54\u5973\u5fc3", "\u8b00\u53db\u9b54\u5973\u8cfd\u5c3c\u65af\u7684\u5fc3\u81df\uff0c\u9084\u5728\u8df3\u8457\u8a5b\u5492\u7684\u7bc0\u62cd\u3002", "\u9b54\u5973\u8cfd\u5c3c\u65af(\u8b00\u53db)", ["curse", {"c": 10, "p": 10}], ["magicDmg", {"p": 8}], ["mpSteal", {"c": 15, "n": 5}], ["mirror", {"c": 10, "p": 50}]]
   ];
 
   
   var tier = function (n, a) { return a != null ? (a >= 5 ? 4 : 3) : n >= 10 ? 2 : n >= 5 ? 1 : 0; };
-  var STAGE_N = ['本體', '+5', '+10', '昇華支配', '昇華支配 +5'];
+  var STAGE_N = ['\u672c\u9ad4', '+5', '+10', '\u6607\u83ef\u652f\u914d', '\u6607\u83ef\u652f\u914d +5'];
   var MP = [1, 1.25, 1.5, 2.4, 3.5], MC = [1, 1.2, 1.4, 1.8, 2.2], MT = [1, 1.1, 1.2, 1.4, 1.6], MK = [0, 0, 1, 2, 3], MD = [1, 1.15, 1.3, 1.6, 2];
   var r1 = function (x) { return Math.round(x * 10) / 10; };
   var val = function (o, s) {
@@ -300,115 +300,115 @@
   };
   var SAVES = { invuln: 1, lastStand: 1, revive: 1, husk: 1 };
   var TXT = {
-    acid: function (v) { return '攻擊命中時讓目標 AC +' + v.p + '（最多 ' + v.k + ' 層）'; },
-    husk: function (v) { return '倒下時留下空殼：保住 1 HP 並 ' + v.d + ' 秒不受傷害（冷卻 ' + v.cd + ' 秒）'; },
-    shadow: function (v) { return '影分身斬：每 ' + v.t + ' 秒影子追加一次攻擊（你近 5 秒每秒傷害 ' + v.p + '%）'; },
-    scarab: function (v) { return '聖甲蟲群：每 ' + v.t + ' 秒咬全體敵人（你近 5 秒每秒傷害 ' + v.p + '%）並上一層弱點'; },
-    forkRush: function (v) { return '火叉連刺：對新目標的前 3 下傷害 +' + v.p + '%'; },
-    thirst: function (v) { return '血之渴望：HP 低於 30% 時吸血 +' + v.p + '%'; },
-    teamRegen: function (v) { return '清流：全隊每 ' + v.t + ' 秒恢復最大 HP ' + v.p + '%'; },
-    windBlade: function (v) { return '攻擊命中時 ' + v.c + '% 追加風刃（' + v.p + '% 傷害）'; },
-    burnHit: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標燃燒 5 秒，每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    vow: function (v) { return '黑騎士之誓：隊友 HP 低於 30% 時你替他吃下一擊（冷卻 ' + v.cd + ' 秒）'; },
-    regen: function (v) { return '每 10 秒恢復最大 HP ' + v.p + '%'; },
-    summon: function (v) { return '召喚「' + v.name + '」協戰：戰鬥中每 3 秒攻擊目標一次，造成你近 5 秒每秒傷害 ' + v.p + '%（算召喚物：寵物・召喚物・守衛的傷害加成都有效）'; },
-    share: function (v) { return '受到的傷害 −' + v.p + '%（召喚物分擔）'; },
-    entangle: function (v) { return '攻擊命中時 ' + v.c + '% 纏繞目標 5 秒：目標造成的傷害 −' + v.p + '%'; },
-    web: function (v) { return '受到攻擊時 ' + v.c + '% 用絲網纏住攻擊者 5 秒：它造成的傷害 −' + v.p + '%'; },
-    vsMarked: function (v) { return '對被纏繞、詛咒、中毒的目標傷害 +' + v.p + '%'; },
-    curse: function (v) { return '攻擊命中時 ' + v.c + '% ' + (v.name || '詛咒') + '目標 8 秒：目標受到的傷害 +' + v.p + '%'; },
-    thorn: function (v) { return '受到近距離攻擊時 ' + v.c + '% 讓攻擊者中毒 5 秒，每秒受到你近 5 秒每秒傷害 ' + v.p + '%'; },
-    poison: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標中毒一層（最多 ' + v.k + ' 層，8 秒），每層每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    block: function (v) { return '受到物理攻擊時 ' + v.c + '% 格擋（這一下不受傷害）'; },
-    blockNext: function (v) { return '格擋之後，下一次攻擊傷害 +' + v.p + '%'; },
-    stealth: function (v) { return '每 ' + v.t + ' 秒隱身一次，下一次攻擊傷害 +' + v.p + '%'; },
-    gold: function (v) { return '打倒怪物得到的金幣 +' + v.p + '%'; },
-    exp: function (v) { return '得到的經驗值 +' + v.p + '%'; },
-    allyDmg: function (v) { return '傭兵、寵物、召喚物造成的傷害 +' + v.p + '%'; },
-    petDmg: function (v) { return '寵物、召喚物造成的傷害 +' + v.p + '%'; },
-    lowHpTeam: function (v) { return '你的 HP 每少 25%，全隊受到的傷害 −' + v.p + '%（最多 3 段）'; },
-    mpSteal: function (v) { return '攻擊命中時 ' + v.c + '% 吸取 ' + Math.round(v.n) + ' 點 MP'; },
-    double: function (v) { return '近距離、遠距離攻擊命中時 ' + v.c + '% 再追加一次同樣的傷害'; },
-    splash: function (v) { return '魔法命中時 ' + v.c + '% 捲起水柱，其他敵人各受到這次傷害 ' + v.p + '%'; },
-    magicCut: function (v) { return '受到的魔法傷害 −' + v.p + '%'; },
-    physCut: function (v) { return '受到的物理傷害 −' + v.p + '%'; },
-    guard: function (v) { return '受到的物理、魔法傷害各 −' + v.p + '%'; },
-    ranged: function (v) { return '遠距離攻擊傷害 +' + v.p + '%'; },
-    melee: function (v) { return '近距離攻擊傷害 +' + v.p + '%'; },
-    atk: function (v) { return '近距離、遠距離攻擊傷害 +' + v.p + '%'; },
-    magicDmg: function (v) { return '魔法傷害 +' + v.p + '%'; },
-    berserk: function (v) { return '狂暴：HP 低於 50% 時造成的傷害 +' + v.p + '%'; },
-    hunt: function (v) { return '對 HP 低於 50% 的目標傷害 +' + v.p + '%'; },
-    lifesteal: function (v) { return '造成傷害的 ' + v.p + '% 轉為自己的 HP'; },
-    pulse: function (v) { return '戰鬥中每 ' + v.t + ' 秒' + v.name + '一次，對全部敵人造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    reflect: function (v) { return '受到攻擊時 ' + v.c + '% 把這次傷害的 ' + v.p + '% 反彈給攻擊者'; },
-    iai: function (v) { return '居合：每 ' + v.t + ' 秒，下一次近距離攻擊傷害 +' + v.p + '%'; },
-    control: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標' + v.name + ' ' + v.d + ' 秒（期間它造成的傷害歸零；頭目無效）'; },
-    blind: function (v) { return '攻擊命中時 ' + v.c + '% 致盲目標 5 秒：它的攻擊 ' + v.p + '% 落空'; },
-    ink: function (v) { return '受到攻擊時 ' + v.c + '% 噴墨，攻擊者 5 秒內的攻擊 ' + v.p + '% 落空'; },
-    shield: function (v) { return '戰鬥中每 ' + v.t + ' 秒得到最大 HP ' + v.p + '% 的護盾（不疊加；只有你自己）'; },
-    killHp: function (v) { return '打倒怪物時恢復最大 HP ' + v.p + '%'; },
-    killMp: function (v) { return '打倒怪物時恢復最大 MP ' + v.p + '%'; },
-    teamDmg: function (v) { return '全隊造成的傷害 +' + v.p + '%'; },
-    ambush: function (v) { return '伏擊：對每個目標的第一次攻擊傷害 +' + v.p + '%'; },
-    perAlly: function (v) { return '隊伍裡每有一名傭兵，造成的傷害 +' + v.p + '%'; },
-    bossCut: function (v) { return '受到頭目的傷害 −' + v.p + '%'; },
-    res: function (v) { return ({ resWater: '水', resFire: '火', resWind: '風', resEarth: '地' })[v.k] + '屬性抗性 +' + Math.round(v.n); },
-    res4: function (v) { return '火、水、風、地屬性抗性各 +' + Math.round(v.n); },
-    invuln: function (v) { return '保命：HP 低於 ' + v.th + '% 時無敵 ' + v.d + ' 秒（冷卻 ' + Math.round(v.cd) + ' 秒）'; },
-    lastStand: function (v) { return '保命：受到致命傷害時保住 1 HP（冷卻 ' + Math.round(v.cd) + ' 秒），之後 10 秒造成的傷害 +' + v.p + '%（傭兵穿戴時沒有效果）'; },
-    revive: function (v) { return '保命：倒下時以最大 HP ' + v.h + '% 站起來（冷卻 ' + Math.round(v.cd) + ' 秒；傭兵穿戴時沒有效果）'; },
+    acid: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642\u8b93\u76ee\u6a19 AC +' + v.p + '\uff08\u6700\u591a ' + v.k + ' \u5c64\uff09'; },
+    husk: function (v) { return '\u5012\u4e0b\u6642\u7559\u4e0b\u7a7a\u6bbc\uff1a\u4fdd\u4f4f 1 HP \u4e26 ' + v.d + ' \u79d2\u4e0d\u53d7\u50b7\u5bb3\uff08\u51b7\u537b ' + v.cd + ' \u79d2\uff09'; },
+    shadow: function (v) { return '\u5f71\u5206\u8eab\u65ac\uff1a\u6bcf ' + v.t + ' \u79d2\u5f71\u5b50\u8ffd\u52a0\u4e00\u6b21\u653b\u64ca\uff08\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%\uff09'; },
+    scarab: function (v) { return '\u8056\u7532\u87f2\u7fa4\uff1a\u6bcf ' + v.t + ' \u79d2\u54ac\u5168\u9ad4\u6575\u4eba\uff08\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%\uff09\u4e26\u4e0a\u4e00\u5c64\u5f31\u9ede'; },
+    forkRush: function (v) { return '\u706b\u53c9\u9023\u523a\uff1a\u5c0d\u65b0\u76ee\u6a19\u7684\u524d 3 \u4e0b\u50b7\u5bb3 +' + v.p + '%'; },
+    thirst: function (v) { return '\u8840\u4e4b\u6e34\u671b\uff1aHP \u4f4e\u65bc 30% \u6642\u5438\u8840 +' + v.p + '%'; },
+    teamRegen: function (v) { return '\u6e05\u6d41\uff1a\u5168\u968a\u6bcf ' + v.t + ' \u79d2\u6062\u5fa9\u6700\u5927 HP ' + v.p + '%'; },
+    windBlade: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u8ffd\u52a0\u98a8\u5203\uff08' + v.p + '% \u50b7\u5bb3\uff09'; },
+    burnHit: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u8b93\u76ee\u6a19\u71c3\u71d2 5 \u79d2\uff0c\u6bcf\u79d2\u9020\u6210\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; },
+    vow: function (v) { return '\u9ed1\u9a0e\u58eb\u4e4b\u8a93\uff1a\u968a\u53cb HP \u4f4e\u65bc 30% \u6642\u4f60\u66ff\u4ed6\u5403\u4e0b\u4e00\u64ca\uff08\u51b7\u537b ' + v.cd + ' \u79d2\uff09'; },
+    regen: function (v) { return '\u6bcf 10 \u79d2\u6062\u5fa9\u6700\u5927 HP ' + v.p + '%'; },
+    summon: function (v) { return '\u53ec\u559a\u300c' + v.name + '\u300d\u5354\u6230\uff1a\u6230\u9b25\u4e2d\u6bcf 3 \u79d2\u653b\u64ca\u76ee\u6a19\u4e00\u6b21\uff0c\u9020\u6210\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%\uff08\u7b97\u53ec\u559a\u7269\uff1a\u5bf5\u7269\u30fb\u53ec\u559a\u7269\u30fb\u5b88\u885b\u7684\u50b7\u5bb3\u52a0\u6210\u90fd\u6709\u6548\uff09'; },
+    share: function (v) { return '\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + v.p + '%\uff08\u53ec\u559a\u7269\u5206\u64d4\uff09'; },
+    entangle: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u7e8f\u7e5e\u76ee\u6a19 5 \u79d2\uff1a\u76ee\u6a19\u9020\u6210\u7684\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    web: function (v) { return '\u53d7\u5230\u653b\u64ca\u6642 ' + v.c + '% \u7528\u7d72\u7db2\u7e8f\u4f4f\u653b\u64ca\u8005 5 \u79d2\uff1a\u5b83\u9020\u6210\u7684\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    vsMarked: function (v) { return '\u5c0d\u88ab\u7e8f\u7e5e\u3001\u8a5b\u5492\u3001\u4e2d\u6bd2\u7684\u76ee\u6a19\u50b7\u5bb3 +' + v.p + '%'; },
+    curse: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% ' + (v.name || '\u8a5b\u5492') + '\u76ee\u6a19 8 \u79d2\uff1a\u76ee\u6a19\u53d7\u5230\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    thorn: function (v) { return '\u53d7\u5230\u8fd1\u8ddd\u96e2\u653b\u64ca\u6642 ' + v.c + '% \u8b93\u653b\u64ca\u8005\u4e2d\u6bd2 5 \u79d2\uff0c\u6bcf\u79d2\u53d7\u5230\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; },
+    poison: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u8b93\u76ee\u6a19\u4e2d\u6bd2\u4e00\u5c64\uff08\u6700\u591a ' + v.k + ' \u5c64\uff0c8 \u79d2\uff09\uff0c\u6bcf\u5c64\u6bcf\u79d2\u9020\u6210\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; },
+    block: function (v) { return '\u53d7\u5230\u7269\u7406\u653b\u64ca\u6642 ' + v.c + '% \u683c\u64cb\uff08\u9019\u4e00\u4e0b\u4e0d\u53d7\u50b7\u5bb3\uff09'; },
+    blockNext: function (v) { return '\u683c\u64cb\u4e4b\u5f8c\uff0c\u4e0b\u4e00\u6b21\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    stealth: function (v) { return '\u6bcf ' + v.t + ' \u79d2\u96b1\u8eab\u4e00\u6b21\uff0c\u4e0b\u4e00\u6b21\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    gold: function (v) { return '\u6253\u5012\u602a\u7269\u5f97\u5230\u7684\u91d1\u5e63 +' + v.p + '%'; },
+    exp: function (v) { return '\u5f97\u5230\u7684\u7d93\u9a57\u503c +' + v.p + '%'; },
+    allyDmg: function (v) { return '\u50ad\u5175\u3001\u5bf5\u7269\u3001\u53ec\u559a\u7269\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    petDmg: function (v) { return '\u5bf5\u7269\u3001\u53ec\u559a\u7269\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    lowHpTeam: function (v) { return '\u4f60\u7684 HP \u6bcf\u5c11 25%\uff0c\u5168\u968a\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + v.p + '%\uff08\u6700\u591a 3 \u6bb5\uff09'; },
+    mpSteal: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u5438\u53d6 ' + Math.round(v.n) + ' \u9ede MP'; },
+    double: function (v) { return '\u8fd1\u8ddd\u96e2\u3001\u9060\u8ddd\u96e2\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u518d\u8ffd\u52a0\u4e00\u6b21\u540c\u6a23\u7684\u50b7\u5bb3'; },
+    splash: function (v) { return '\u9b54\u6cd5\u547d\u4e2d\u6642 ' + v.c + '% \u6372\u8d77\u6c34\u67f1\uff0c\u5176\u4ed6\u6575\u4eba\u5404\u53d7\u5230\u9019\u6b21\u50b7\u5bb3 ' + v.p + '%'; },
+    magicCut: function (v) { return '\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    physCut: function (v) { return '\u53d7\u5230\u7684\u7269\u7406\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    guard: function (v) { return '\u53d7\u5230\u7684\u7269\u7406\u3001\u9b54\u6cd5\u50b7\u5bb3\u5404 \u2212' + v.p + '%'; },
+    ranged: function (v) { return '\u9060\u8ddd\u96e2\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    melee: function (v) { return '\u8fd1\u8ddd\u96e2\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    atk: function (v) { return '\u8fd1\u8ddd\u96e2\u3001\u9060\u8ddd\u96e2\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    magicDmg: function (v) { return '\u9b54\u6cd5\u50b7\u5bb3 +' + v.p + '%'; },
+    berserk: function (v) { return '\u72c2\u66b4\uff1aHP \u4f4e\u65bc 50% \u6642\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    hunt: function (v) { return '\u5c0d HP \u4f4e\u65bc 50% \u7684\u76ee\u6a19\u50b7\u5bb3 +' + v.p + '%'; },
+    lifesteal: function (v) { return '\u9020\u6210\u50b7\u5bb3\u7684 ' + v.p + '% \u8f49\u70ba\u81ea\u5df1\u7684 HP'; },
+    pulse: function (v) { return '\u6230\u9b25\u4e2d\u6bcf ' + v.t + ' \u79d2' + v.name + '\u4e00\u6b21\uff0c\u5c0d\u5168\u90e8\u6575\u4eba\u9020\u6210\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; },
+    reflect: function (v) { return '\u53d7\u5230\u653b\u64ca\u6642 ' + v.c + '% \u628a\u9019\u6b21\u50b7\u5bb3\u7684 ' + v.p + '% \u53cd\u5f48\u7d66\u653b\u64ca\u8005'; },
+    iai: function (v) { return '\u5c45\u5408\uff1a\u6bcf ' + v.t + ' \u79d2\uff0c\u4e0b\u4e00\u6b21\u8fd1\u8ddd\u96e2\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    control: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u8b93\u76ee\u6a19' + v.name + ' ' + v.d + ' \u79d2\uff08\u671f\u9593\u5b83\u9020\u6210\u7684\u50b7\u5bb3\u6b78\u96f6\uff1b\u982d\u76ee\u7121\u6548\uff09'; },
+    blind: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u81f4\u76f2\u76ee\u6a19 5 \u79d2\uff1a\u5b83\u7684\u653b\u64ca ' + v.p + '% \u843d\u7a7a'; },
+    ink: function (v) { return '\u53d7\u5230\u653b\u64ca\u6642 ' + v.c + '% \u5674\u58a8\uff0c\u653b\u64ca\u8005 5 \u79d2\u5167\u7684\u653b\u64ca ' + v.p + '% \u843d\u7a7a'; },
+    shield: function (v) { return '\u6230\u9b25\u4e2d\u6bcf ' + v.t + ' \u79d2\u5f97\u5230\u6700\u5927 HP ' + v.p + '% \u7684\u8b77\u76fe\uff08\u4e0d\u758a\u52a0\uff1b\u53ea\u6709\u4f60\u81ea\u5df1\uff09'; },
+    killHp: function (v) { return '\u6253\u5012\u602a\u7269\u6642\u6062\u5fa9\u6700\u5927 HP ' + v.p + '%'; },
+    killMp: function (v) { return '\u6253\u5012\u602a\u7269\u6642\u6062\u5fa9\u6700\u5927 MP ' + v.p + '%'; },
+    teamDmg: function (v) { return '\u5168\u968a\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    ambush: function (v) { return '\u4f0f\u64ca\uff1a\u5c0d\u6bcf\u500b\u76ee\u6a19\u7684\u7b2c\u4e00\u6b21\u653b\u64ca\u50b7\u5bb3 +' + v.p + '%'; },
+    perAlly: function (v) { return '\u968a\u4f0d\u88e1\u6bcf\u6709\u4e00\u540d\u50ad\u5175\uff0c\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    bossCut: function (v) { return '\u53d7\u5230\u982d\u76ee\u7684\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    res: function (v) { return ({ resWater: '\u6c34', resFire: '\u706b', resWind: '\u98a8', resEarth: '\u5730' })[v.k] + '\u5c6c\u6027\u6297\u6027 +' + Math.round(v.n); },
+    res4: function (v) { return '\u706b\u3001\u6c34\u3001\u98a8\u3001\u5730\u5c6c\u6027\u6297\u6027\u5404 +' + Math.round(v.n); },
+    invuln: function (v) { return '\u4fdd\u547d\uff1aHP \u4f4e\u65bc ' + v.th + '% \u6642\u7121\u6575 ' + v.d + ' \u79d2\uff08\u51b7\u537b ' + Math.round(v.cd) + ' \u79d2\uff09'; },
+    lastStand: function (v) { return '\u4fdd\u547d\uff1a\u53d7\u5230\u81f4\u547d\u50b7\u5bb3\u6642\u4fdd\u4f4f 1 HP\uff08\u51b7\u537b ' + Math.round(v.cd) + ' \u79d2\uff09\uff0c\u4e4b\u5f8c 10 \u79d2\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%\uff08\u50ad\u5175\u7a7f\u6234\u6642\u6c92\u6709\u6548\u679c\uff09'; },
+    revive: function (v) { return '\u4fdd\u547d\uff1a\u5012\u4e0b\u6642\u4ee5\u6700\u5927 HP ' + v.h + '% \u7ad9\u8d77\u4f86\uff08\u51b7\u537b ' + Math.round(v.cd) + ' \u79d2\uff1b\u50ad\u5175\u7a7f\u6234\u6642\u6c92\u6709\u6548\u679c\uff09'; },
     
-    petOnly: function (v) { return '寵物造成的傷害 +' + v.p + '%'; },
-    summonDmg: function (v) { return '召喚物造成的傷害 +' + v.p + '%'; },
-    petPanel: function (v) { return '寵物吃你的面板：寵物每次攻擊追加你近距離、遠距離、魔法傷害裡最高那一項的 ' + v.p + '%'; },
-    petTaken: function (v) { return '寵物受到的傷害 −' + v.p + '%'; },
-    petHp: function (v) { return '寵物最大 HP +' + v.p + '%'; },
-    petHeal: function (v) { return '寵物幫忙回血：寵物在場時，每 ' + v.t + ' 秒全隊恢復最大 HP ' + v.p + '%'; },
-    petBreak: function (v) { return '寵物攻擊命中時 ' + v.c + '% 破甲破魔：目標受到的傷害 +' + v.p + '%（8 秒）'; },
-    petPoison: function (v) { return '寵物攻擊命中時 ' + v.c + '% 讓目標中毒 8 秒，每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    petCast: function (v) { return '寵物額外施法：每 ' + v.t + ' 秒對目標施放一次，造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    petAura: function (v) { return '寵物在場時，全隊造成的傷害 +' + v.p + '%'; },
-    petRevive: function (v) { return '寵物倒下 ' + v.t + ' 秒後自動站起來（每隻冷卻 ' + Math.round(v.cd) + ' 秒）'; },
-    healRecv: function (v) { return '受到的治療 +' + v.p + '%'; },
-    regenLow: function () { return 'HP 低於 50% 時，每 10 秒恢復的量 ×2'; },
-    overShield: function (v) { return '每 10 秒恢復超過最大 HP 的部分轉成護盾（最多最大 HP ' + v.p + '%；只有你自己）'; },
-    mpRegen: function (v) { return '每 10 秒恢復最大 MP ' + v.p + '%'; },
-    mpRescue: function (v) { return 'MP 低於 ' + v.th + '% 時立刻恢復最大 MP ' + v.p + '%（冷卻 ' + Math.round(v.cd) + ' 秒）'; },
-    bigHitCut: function (v) { return '單次受到超過最大 HP ' + v.th + '% 的傷害時，那一下 −' + v.p + '%'; },
-    lowHpCut: function (v) { return 'HP 低於 ' + v.th + '% 時，受到的傷害再 −' + v.p + '%'; },
-    eleCut: function (v) { return '受到' + v.en + '屬性怪物的傷害 −' + v.p + '%'; },
-    eleAbsorb: function (v) { return '受到' + v.en + '屬性怪物攻擊時 ' + v.c + '% 把那一下傷害的 ' + v.p + '% 轉成 HP'; },
+    petOnly: function (v) { return '\u5bf5\u7269\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    summonDmg: function (v) { return '\u53ec\u559a\u7269\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    petPanel: function (v) { return '\u5bf5\u7269\u5403\u4f60\u7684\u9762\u677f\uff1a\u5bf5\u7269\u6bcf\u6b21\u653b\u64ca\u8ffd\u52a0\u4f60\u8fd1\u8ddd\u96e2\u3001\u9060\u8ddd\u96e2\u3001\u9b54\u6cd5\u50b7\u5bb3\u88e1\u6700\u9ad8\u90a3\u4e00\u9805\u7684 ' + v.p + '%'; },
+    petTaken: function (v) { return '\u5bf5\u7269\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    petHp: function (v) { return '\u5bf5\u7269\u6700\u5927 HP +' + v.p + '%'; },
+    petHeal: function (v) { return '\u5bf5\u7269\u5e6b\u5fd9\u56de\u8840\uff1a\u5bf5\u7269\u5728\u5834\u6642\uff0c\u6bcf ' + v.t + ' \u79d2\u5168\u968a\u6062\u5fa9\u6700\u5927 HP ' + v.p + '%'; },
+    petBreak: function (v) { return '\u5bf5\u7269\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u7834\u7532\u7834\u9b54\uff1a\u76ee\u6a19\u53d7\u5230\u7684\u50b7\u5bb3 +' + v.p + '%\uff088 \u79d2\uff09'; },
+    petPoison: function (v) { return '\u5bf5\u7269\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u8b93\u76ee\u6a19\u4e2d\u6bd2 8 \u79d2\uff0c\u6bcf\u79d2\u9020\u6210\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; },
+    petCast: function (v) { return '\u5bf5\u7269\u984d\u5916\u65bd\u6cd5\uff1a\u6bcf ' + v.t + ' \u79d2\u5c0d\u76ee\u6a19\u65bd\u653e\u4e00\u6b21\uff0c\u9020\u6210\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; },
+    petAura: function (v) { return '\u5bf5\u7269\u5728\u5834\u6642\uff0c\u5168\u968a\u9020\u6210\u7684\u50b7\u5bb3 +' + v.p + '%'; },
+    petRevive: function (v) { return '\u5bf5\u7269\u5012\u4e0b ' + v.t + ' \u79d2\u5f8c\u81ea\u52d5\u7ad9\u8d77\u4f86\uff08\u6bcf\u96bb\u51b7\u537b ' + Math.round(v.cd) + ' \u79d2\uff09'; },
+    healRecv: function (v) { return '\u53d7\u5230\u7684\u6cbb\u7642 +' + v.p + '%'; },
+    regenLow: function () { return 'HP \u4f4e\u65bc 50% \u6642\uff0c\u6bcf 10 \u79d2\u6062\u5fa9\u7684\u91cf ×2'; },
+    overShield: function (v) { return '\u6bcf 10 \u79d2\u6062\u5fa9\u8d85\u904e\u6700\u5927 HP \u7684\u90e8\u5206\u8f49\u6210\u8b77\u76fe\uff08\u6700\u591a\u6700\u5927 HP ' + v.p + '%\uff1b\u53ea\u6709\u4f60\u81ea\u5df1\uff09'; },
+    mpRegen: function (v) { return '\u6bcf 10 \u79d2\u6062\u5fa9\u6700\u5927 MP ' + v.p + '%'; },
+    mpRescue: function (v) { return 'MP \u4f4e\u65bc ' + v.th + '% \u6642\u7acb\u523b\u6062\u5fa9\u6700\u5927 MP ' + v.p + '%\uff08\u51b7\u537b ' + Math.round(v.cd) + ' \u79d2\uff09'; },
+    bigHitCut: function (v) { return '\u55ae\u6b21\u53d7\u5230\u8d85\u904e\u6700\u5927 HP ' + v.th + '% \u7684\u50b7\u5bb3\u6642\uff0c\u90a3\u4e00\u4e0b \u2212' + v.p + '%'; },
+    lowHpCut: function (v) { return 'HP \u4f4e\u65bc ' + v.th + '% \u6642\uff0c\u53d7\u5230\u7684\u50b7\u5bb3\u518d \u2212' + v.p + '%'; },
+    eleCut: function (v) { return '\u53d7\u5230' + v.en + '\u5c6c\u6027\u602a\u7269\u7684\u50b7\u5bb3 \u2212' + v.p + '%'; },
+    eleAbsorb: function (v) { return '\u53d7\u5230' + v.en + '\u5c6c\u6027\u602a\u7269\u653b\u64ca\u6642 ' + v.c + '% \u628a\u90a3\u4e00\u4e0b\u50b7\u5bb3\u7684 ' + v.p + '% \u8f49\u6210 HP'; },
     stat: function (v) { return v.label + ' +' + v.n; },
     
-    weak: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標陷入' + EN[v.e] + '屬性弱點 5 秒（受到' + EN[v.e] + '屬性傷害 +' + v.p + '%）'; },
-    weakAura: function (v) { return '戰鬥中每 ' + v.t + ' 秒讓全部敵人陷入' + (v.e === 'rand' ? '隨機一種' : EN[v.e]) + '屬性弱點 5 秒（受到該屬性傷害 +' + v.p + '%）'; },
-    vsWeak: function (v) { return '對屬性弱點中的目標傷害 +' + v.p + '%'; },
-    absorb: function (v) { return '受到' + EN[v.e] + '屬性傷害時，把那一下傷害的 ' + v.p + '% 轉成 HP'; },
-    chain: function (v) { return '攻擊命中時 ' + v.c + '% 連鎖：再跳到 2 個敵人，各受到這次傷害 ' + v.p + '%'; },
-    execute: function (v) { return '攻擊命中時 ' + v.c + '% 斬首：直接打倒 HP 低於 ' + v.p + '% 的目標（頭目無效）'; },
-    bomb: function (v) { return '攻擊命中時 ' + v.c + '% 埋下' + (v.name || '印記') + '，5 秒後引爆，造成這 5 秒內你對它傷害的 ' + v.p + '%'; },
-    focus: function (v) { return '專注：連續攻擊同一個目標，每下傷害 +' + v.p + '%（最多 ' + v.k + ' 層，換目標歸零）'; },
-    killRush: function (v) { return '殺意：打倒怪物後 8 秒內傷害 +' + v.p + '%（最多疊 ' + v.k + ' 層）'; },
-    revenge: function (v) { return '復仇：受到的傷害會存起來（最多最大 HP 50%），下一次攻擊追加存量的 ' + v.p + '%'; },
-    echo: function (v) { return '迴響：每第 5 次攻擊，再追加一次這下傷害的 ' + v.p + '%'; },
-    dmgShield: function (v) { return '血盾：造成傷害的 ' + v.p + '% 轉成護盾（最多最大 HP 10%；只有你自己）'; },
-    mirror: function (v) { return '魔鏡：受到魔法時 ' + v.c + '% 把那一下傷害的 ' + v.p + '% 反彈給施法者'; },
-    phase: function (v) { return '相位：受到攻擊時 ' + v.c + '% 完全閃開（魔法也算）'; },
-    overkill: function (v) { return '溢殺：打倒怪物時多出來的傷害，' + v.p + '% 轉給下一個敵人'; },
-    starfall: function (v) { return '戰鬥中每 ' + v.t + ' 秒' + v.name + '落下，打隨機 3 個敵人，各受到你近 5 秒每秒傷害 ' + v.p + '%'; }
+    weak: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u8b93\u76ee\u6a19\u9677\u5165' + EN[v.e] + '\u5c6c\u6027\u5f31\u9ede 5 \u79d2\uff08\u53d7\u5230' + EN[v.e] + '\u5c6c\u6027\u50b7\u5bb3 +' + v.p + '%\uff09'; },
+    weakAura: function (v) { return '\u6230\u9b25\u4e2d\u6bcf ' + v.t + ' \u79d2\u8b93\u5168\u90e8\u6575\u4eba\u9677\u5165' + (v.e === 'rand' ? '\u96a8\u6a5f\u4e00\u7a2e' : EN[v.e]) + '\u5c6c\u6027\u5f31\u9ede 5 \u79d2\uff08\u53d7\u5230\u8a72\u5c6c\u6027\u50b7\u5bb3 +' + v.p + '%\uff09'; },
+    vsWeak: function (v) { return '\u5c0d\u5c6c\u6027\u5f31\u9ede\u4e2d\u7684\u76ee\u6a19\u50b7\u5bb3 +' + v.p + '%'; },
+    absorb: function (v) { return '\u53d7\u5230' + EN[v.e] + '\u5c6c\u6027\u50b7\u5bb3\u6642\uff0c\u628a\u90a3\u4e00\u4e0b\u50b7\u5bb3\u7684 ' + v.p + '% \u8f49\u6210 HP'; },
+    chain: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u9023\u9396\uff1a\u518d\u8df3\u5230 2 \u500b\u6575\u4eba\uff0c\u5404\u53d7\u5230\u9019\u6b21\u50b7\u5bb3 ' + v.p + '%'; },
+    execute: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u65ac\u9996\uff1a\u76f4\u63a5\u6253\u5012 HP \u4f4e\u65bc ' + v.p + '% \u7684\u76ee\u6a19\uff08\u982d\u76ee\u7121\u6548\uff09'; },
+    bomb: function (v) { return '\u653b\u64ca\u547d\u4e2d\u6642 ' + v.c + '% \u57cb\u4e0b' + (v.name || '\u5370\u8a18') + '\uff0c5 \u79d2\u5f8c\u5f15\u7206\uff0c\u9020\u6210\u9019 5 \u79d2\u5167\u4f60\u5c0d\u5b83\u50b7\u5bb3\u7684 ' + v.p + '%'; },
+    focus: function (v) { return '\u5c08\u6ce8\uff1a\u9023\u7e8c\u653b\u64ca\u540c\u4e00\u500b\u76ee\u6a19\uff0c\u6bcf\u4e0b\u50b7\u5bb3 +' + v.p + '%\uff08\u6700\u591a ' + v.k + ' \u5c64\uff0c\u63db\u76ee\u6a19\u6b78\u96f6\uff09'; },
+    killRush: function (v) { return '\u6bba\u610f\uff1a\u6253\u5012\u602a\u7269\u5f8c 8 \u79d2\u5167\u50b7\u5bb3 +' + v.p + '%\uff08\u6700\u591a\u758a ' + v.k + ' \u5c64\uff09'; },
+    revenge: function (v) { return '\u5fa9\u4ec7\uff1a\u53d7\u5230\u7684\u50b7\u5bb3\u6703\u5b58\u8d77\u4f86\uff08\u6700\u591a\u6700\u5927 HP 50%\uff09\uff0c\u4e0b\u4e00\u6b21\u653b\u64ca\u8ffd\u52a0\u5b58\u91cf\u7684 ' + v.p + '%'; },
+    echo: function (v) { return '\u8ff4\u97ff\uff1a\u6bcf\u7b2c 5 \u6b21\u653b\u64ca\uff0c\u518d\u8ffd\u52a0\u4e00\u6b21\u9019\u4e0b\u50b7\u5bb3\u7684 ' + v.p + '%'; },
+    dmgShield: function (v) { return '\u8840\u76fe\uff1a\u9020\u6210\u50b7\u5bb3\u7684 ' + v.p + '% \u8f49\u6210\u8b77\u76fe\uff08\u6700\u591a\u6700\u5927 HP 10%\uff1b\u53ea\u6709\u4f60\u81ea\u5df1\uff09'; },
+    mirror: function (v) { return '\u9b54\u93e1\uff1a\u53d7\u5230\u9b54\u6cd5\u6642 ' + v.c + '% \u628a\u90a3\u4e00\u4e0b\u50b7\u5bb3\u7684 ' + v.p + '% \u53cd\u5f48\u7d66\u65bd\u6cd5\u8005'; },
+    phase: function (v) { return '\u76f8\u4f4d\uff1a\u53d7\u5230\u653b\u64ca\u6642 ' + v.c + '% \u5b8c\u5168\u9583\u958b\uff08\u9b54\u6cd5\u4e5f\u7b97\uff09'; },
+    overkill: function (v) { return '\u6ea2\u6bba\uff1a\u6253\u5012\u602a\u7269\u6642\u591a\u51fa\u4f86\u7684\u50b7\u5bb3\uff0c' + v.p + '% \u8f49\u7d66\u4e0b\u4e00\u500b\u6575\u4eba'; },
+    starfall: function (v) { return '\u6230\u9b25\u4e2d\u6bcf ' + v.t + ' \u79d2' + v.name + '\u843d\u4e0b\uff0c\u6253\u96a8\u6a5f 3 \u500b\u6575\u4eba\uff0c\u5404\u53d7\u5230\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 ' + v.p + '%'; }
   };
-  var EN = { fire: '火', water: '水', wind: '風', earth: '地', rand: '隨機' };
+  var EN = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', rand: '\u96a8\u6a5f' };
   
   var MIGHT_BASE = { sword1: 0, dagger: 0, katana: 12, sword2: 12, spear: 10, blunt2: 30, bow: 15, wand: 15, claw: 15, dual: 15, chainsword: 15 };
   var MIGHT_K = [1, 1.1, 1.2, 1.4, 1.6];
   var might = function (row, s) { var b = MIGHT_BASE[row[1]]; return b ? Math.round(b * MIGHT_K[s]) : 0; };
   var isWpnRow = function (row) { return BASE[row[1]].type === 'wpn'; };
   var FILL = {}, MOBN = {};
-  var tag = function (key) { return FILL[key] ? '' : '王者遺物・'; };
+  var tag = function (key) { return FILL[key] ? '' : '\u738b\u8005\u907a\u7269\u30fb'; };
   var VSF = [1, 1.2, 1.4, 1.8, 2.2];
-  var varLines = function (row, s) { var vn = VARN[row[2]], l = []; if (!vn) return l; row.slice(4).forEach(function (e) { var f = e[0] === 'weakAura' || e[0] === 'vsWeak' ? 'weak' : e[0]; if (VFAM[f] && vn[f] && l.indexOf(VTXT[f][vn[f]]) < 0) l.push(VTXT[f][vn[f]] + (s > 0 ? '（強度 ×' + VSF[s] + '）' : '')); }); return l; };
-  var fxText = function (row, s) { return (might(row, s) ? (FILL['relic_boss_' + row[0]] || FILL['relic_' + row[0]] ? '遺物之威' : '王者之威') + '：造成的傷害 +' + might(row, s) + '%；' : '') + row.slice(4).map(function (e) { return TXT[e[0]](val(e[1], s)); }).concat(varLines(row, s)).join('；'); };
+  var varLines = function (row, s) { var vn = VARN[row[2]], l = []; if (!vn) return l; row.slice(4).forEach(function (e) { var f = e[0] === 'weakAura' || e[0] === 'vsWeak' ? 'weak' : e[0]; if (VFAM[f] && vn[f] && l.indexOf(VTXT[f][vn[f]]) < 0) l.push(VTXT[f][vn[f]] + (s > 0 ? '\uff08\u5f37\u5ea6 ×' + VSF[s] + '\uff09' : '')); }); return l; };
+  var fxText = function (row, s) { return (might(row, s) ? (FILL['relic_boss_' + row[0]] || FILL['relic_' + row[0]] ? '\u907a\u7269\u4e4b\u5a01' : '\u738b\u8005\u4e4b\u5a01') + '\uff1a\u9020\u6210\u7684\u50b7\u5bb3 +' + might(row, s) + '%\uff1b' : '') + row.slice(4).map(function (e) { return TXT[e[0]](val(e[1], s)); }).concat(varLines(row, s)).join('\uff1b'); };
 
   
   var BY = {}, KEYS = [];
@@ -417,39 +417,39 @@
   LIST2.forEach(function (row) { var key = 'relic_' + row[0]; FILL[key] = 1; MOBN[key] = row[4]; row.splice(4, 1); });
   
   var REPL = {
-    '工兵長的蟻酸瓶': ['summon', ['acid', { k: 5, p: 2 }]], '空殼騎士的鎧甲': ['revive', ['husk', { cd: 240, d: 3 }]], '火焰之影的魔劍': ['pulse', ['shadow', { t: 10, p: 100 }]],
-    '木乃伊王的聖甲蟲': ['curse', ['scarab', { t: 15, p: 50 }]], '小惡魔的火叉耳環': ['ambush', ['forkRush', { p: 30 }]], '吸血鬼的獠牙': ['dmgShield', ['thirst', { p: 100 }]],
-    '水精靈王的水滴戒': ['weakAura', ['teamRegen', { t: 5, p: 1 }]], '風精靈王的疾風靴': ['weakAura', ['teamDmg', { p: 3 }]], '火精靈王的焰杖': ['weakAura', ['teamDmg', { p: 3 }]],
-    '深淵風靈的風環': ['vsWeak', ['windBlade', { c: 8, p: 40 }]], '深淵火靈的焰環': ['vsWeak', ['burnHit', { c: 8, p: 10 }]], '岩石戰士的石鎚': ['weakAura', ['acid', { k: 10, p: 1 }]],
-    '黑暗范德的黑騎士盾': ['reflect', ['vow', { cd: 20 }]]
+    '\u5de5\u5175\u9577\u7684\u87fb\u9178\u74f6': ['summon', ['acid', { k: 5, p: 2 }]], '\u7a7a\u6bbc\u9a0e\u58eb\u7684\u93a7\u7532': ['revive', ['husk', { cd: 240, d: 3 }]], '\u706b\u7130\u4e4b\u5f71\u7684\u9b54\u528d': ['pulse', ['shadow', { t: 10, p: 100 }]],
+    '\u6728\u4e43\u4f0a\u738b\u7684\u8056\u7532\u87f2': ['curse', ['scarab', { t: 15, p: 50 }]], '\u5c0f\u60e1\u9b54\u7684\u706b\u53c9\u8033\u74b0': ['ambush', ['forkRush', { p: 30 }]], '\u5438\u8840\u9b3c\u7684\u7360\u7259': ['dmgShield', ['thirst', { p: 100 }]],
+    '\u6c34\u7cbe\u9748\u738b\u7684\u6c34\u6ef4\u6212': ['weakAura', ['teamRegen', { t: 5, p: 1 }]], '\u98a8\u7cbe\u9748\u738b\u7684\u75be\u98a8\u9774': ['weakAura', ['teamDmg', { p: 3 }]], '\u706b\u7cbe\u9748\u738b\u7684\u7130\u6756': ['weakAura', ['teamDmg', { p: 3 }]],
+    '\u6df1\u6df5\u98a8\u9748\u7684\u98a8\u74b0': ['vsWeak', ['windBlade', { c: 8, p: 40 }]], '\u6df1\u6df5\u706b\u9748\u7684\u7130\u74b0': ['vsWeak', ['burnHit', { c: 8, p: 10 }]], '\u5ca9\u77f3\u6230\u58eb\u7684\u77f3\u939a': ['weakAura', ['acid', { k: 10, p: 1 }]],
+    '\u9ed1\u6697\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u76fe': ['reflect', ['vow', { cd: 20 }]]
   };
   LIST.concat(LIST2).forEach(function (row) { var r = REPL[row[2]]; if (!r) return; for (var i = 4; i < row.length; i++) if (Array.isArray(row[i]) && row[i][0] === r[0]) { row[i] = r[1]; break; } });
   var VARL = {
-    weak: { spread: '盜賊王的沙暗匕首、羽蛇祭司的羽冠、格利芬王的翼羽弓、潘恩的污染笛、千眼的凝視之眼、鷹獅的翼爪靴、特提斯的觸鬚環、深淵水靈的潮珠、炎魔分身的火影戒、巴列斯的獄炎戟、須曼的湖底鱗帶、巴洛斯的長老戒',
-      boom: '潮汐女巫的珠杖、黑鱗幼龍的逆鱗、大王烏賊的墨囊、掘地將軍的礦工腰帶、守墓神官的權杖、盜賊團的咒杖、翼龍的皮靴、深淵風靈的風環、炎魔惡魔的焦爪、火焰之影的魔劍、支配眼魔的眼冠、風龍守護者的風靴',
-      focus: '冰狼王的毛皮斗篷、白虎王的牙飾、法老的黃金面具、巨人首領的戰錘、翼魔教官的蝠翼靴、實驗體的火核耳環、小眼魔的眼珠、深淵火靈的焰環、幻象眼魔的幻眼、不死鳥的羽衣、琪娜的長老聖印、風荒龍的翼骨弓',
-      drain: '蠍王的尾鉤、狼群首領的頭骨盔、鋼心巨像的水晶心、蛇女祭司的蛇杖、仙人掌狗的尖刺耳飾、沙鰭的雙鰭刃、木乃伊王的聖甲蟲、惡魔司祭的角冠、沙人的砂礫拳套、冰魔的冰核、艾迪爾的長老杖、地荒龍的鱗盾',
-      brk: '黑鬍子的燧發短銃、獅身人面的謎之耳環、白蟻的酸囊、閃電球的雷核、小惡魔的火叉耳環、親衛槍兵的焰矛、賀洛斯的鷹眼弓、巴塔斯的長老耳環' },
-    block: { thorn: '叛騎士的斷誓劍、監獄長的鎖鍊、守門巨像的石盾、甲蟲的硬殼盾、哈蒙將軍的怨劍、佩特拉魔像的岩拳、奧馬爾的傲慢之拳',
-      charge: '落武者的居合刀、鋼心巨像的水晶心、空殼騎士的鎧甲、范德的騎士劍、岩石野獸的岩盾、佩特拉守護者的古盾、地荒龍的鱗盾',
-      guard: '骨兵長的骨盾、屍骨將的骨刃、教頭的雙刃戟、巴風特親衛的山羊盾、巨大守護者的墓門盾、闇黑范德的黑騎士劍',
-      heal: '鐵壁將軍的塔盾、骷髏劍聖的古劍、試作兵器的機械臂、支配范德的斷罪劍、黑暗范德的黑騎士盾' },
-    curse: { spread: '大長者的骨杖、食人妖精祭司的骨鈴、白蟻的酸囊、巴風特司祭的骨杖、蕾雅的法令權杖、史塔伯洛的厄運戒',
-      deep: '監獄長的鎖鍊、工兵長的蟻酸瓶、混沌司祭的長戟、支配木乃伊王的裹屍布、不死木乃伊王的黃金腰帶、巴洛斯的長老戒',
-      back: '法老的黃金面具、蛇女祭司的蛇杖、木乃伊王的聖甲蟲、墮落的黑翼、海露拜的冥法杖、支配木乃伊王的黃金面具',
-      drain: '老長老的智慧耳環、守墓神官的權杖、扭曲女王的權杖、混沌的面甲、謀叛賽尼斯的魔女心' },
-    absorb: { shield: '深海守護者的鱗甲、土精靈王的岩護腿、惡魔親衛的焦甲、大地魔像的岩甲、須曼的湖底鱗帶、地泥龍的泥鱗帶',
-      mp: '果凍王的黏液、水精靈王的水滴戒、狄高的水之心、不死鳥的羽衣、炎魔的獄火鞭、地荒龍的鱗盾',
-      charge: '沙漠蜥蜴的鱗片護腿、風精靈王的疾風靴、安加斯的火之心、冰魔的冰核、風龍守護者的風靴',
-      share: '實驗體的火核耳環、火精靈王的焰杖、巴薩斯的風之心、風泥龍的鱗脛甲、恐怖安塔瑞斯的龍鱗甲' }
+    weak: { spread: '\u76dc\u8cca\u738b\u7684\u6c99\u6697\u5315\u9996\u3001\u7fbd\u86c7\u796d\u53f8\u7684\u7fbd\u51a0\u3001\u683c\u5229\u82ac\u738b\u7684\u7ffc\u7fbd\u5f13\u3001\u6f58\u6069\u7684\u6c61\u67d3\u7b1b\u3001\u5343\u773c\u7684\u51dd\u8996\u4e4b\u773c\u3001\u9df9\u7345\u7684\u7ffc\u722a\u9774\u3001\u7279\u63d0\u65af\u7684\u89f8\u9b1a\u74b0\u3001\u6df1\u6df5\u6c34\u9748\u7684\u6f6e\u73e0\u3001\u708e\u9b54\u5206\u8eab\u7684\u706b\u5f71\u6212\u3001\u5df4\u5217\u65af\u7684\u7344\u708e\u621f\u3001\u9808\u66fc\u7684\u6e56\u5e95\u9c57\u5e36\u3001\u5df4\u6d1b\u65af\u7684\u9577\u8001\u6212',
+      boom: '\u6f6e\u6c50\u5973\u5deb\u7684\u73e0\u6756\u3001\u9ed1\u9c57\u5e7c\u9f8d\u7684\u9006\u9c57\u3001\u5927\u738b\u70cf\u8cca\u7684\u58a8\u56ca\u3001\u6398\u5730\u5c07\u8ecd\u7684\u7926\u5de5\u8170\u5e36\u3001\u5b88\u5893\u795e\u5b98\u7684\u6b0a\u6756\u3001\u76dc\u8cca\u5718\u7684\u5492\u6756\u3001\u7ffc\u9f8d\u7684\u76ae\u9774\u3001\u6df1\u6df5\u98a8\u9748\u7684\u98a8\u74b0\u3001\u708e\u9b54\u60e1\u9b54\u7684\u7126\u722a\u3001\u706b\u7130\u4e4b\u5f71\u7684\u9b54\u528d\u3001\u652f\u914d\u773c\u9b54\u7684\u773c\u51a0\u3001\u98a8\u9f8d\u5b88\u8b77\u8005\u7684\u98a8\u9774',
+      focus: '\u51b0\u72fc\u738b\u7684\u6bdb\u76ae\u6597\u7bf7\u3001\u767d\u864e\u738b\u7684\u7259\u98fe\u3001\u6cd5\u8001\u7684\u9ec3\u91d1\u9762\u5177\u3001\u5de8\u4eba\u9996\u9818\u7684\u6230\u9318\u3001\u7ffc\u9b54\u6559\u5b98\u7684\u8760\u7ffc\u9774\u3001\u5be6\u9a57\u9ad4\u7684\u706b\u6838\u8033\u74b0\u3001\u5c0f\u773c\u9b54\u7684\u773c\u73e0\u3001\u6df1\u6df5\u706b\u9748\u7684\u7130\u74b0\u3001\u5e7b\u8c61\u773c\u9b54\u7684\u5e7b\u773c\u3001\u4e0d\u6b7b\u9ce5\u7684\u7fbd\u8863\u3001\u742a\u5a1c\u7684\u9577\u8001\u8056\u5370\u3001\u98a8\u8352\u9f8d\u7684\u7ffc\u9aa8\u5f13',
+      drain: '\u880d\u738b\u7684\u5c3e\u9264\u3001\u72fc\u7fa4\u9996\u9818\u7684\u982d\u9aa8\u76d4\u3001\u92fc\u5fc3\u5de8\u50cf\u7684\u6c34\u6676\u5fc3\u3001\u86c7\u5973\u796d\u53f8\u7684\u86c7\u6756\u3001\u4ed9\u4eba\u638c\u72d7\u7684\u5c16\u523a\u8033\u98fe\u3001\u6c99\u9c2d\u7684\u96d9\u9c2d\u5203\u3001\u6728\u4e43\u4f0a\u738b\u7684\u8056\u7532\u87f2\u3001\u60e1\u9b54\u53f8\u796d\u7684\u89d2\u51a0\u3001\u6c99\u4eba\u7684\u7802\u792b\u62f3\u5957\u3001\u51b0\u9b54\u7684\u51b0\u6838\u3001\u827e\u8fea\u723e\u7684\u9577\u8001\u6756\u3001\u5730\u8352\u9f8d\u7684\u9c57\u76fe',
+      brk: '\u9ed1\u9b0d\u5b50\u7684\u71e7\u767c\u77ed\u9283\u3001\u7345\u8eab\u4eba\u9762\u7684\u8b0e\u4e4b\u8033\u74b0\u3001\u767d\u87fb\u7684\u9178\u56ca\u3001\u9583\u96fb\u7403\u7684\u96f7\u6838\u3001\u5c0f\u60e1\u9b54\u7684\u706b\u53c9\u8033\u74b0\u3001\u89aa\u885b\u69cd\u5175\u7684\u7130\u77db\u3001\u8cc0\u6d1b\u65af\u7684\u9df9\u773c\u5f13\u3001\u5df4\u5854\u65af\u7684\u9577\u8001\u8033\u74b0' },
+    block: { thorn: '\u53db\u9a0e\u58eb\u7684\u65b7\u8a93\u528d\u3001\u76e3\u7344\u9577\u7684\u9396\u934a\u3001\u5b88\u9580\u5de8\u50cf\u7684\u77f3\u76fe\u3001\u7532\u87f2\u7684\u786c\u6bbc\u76fe\u3001\u54c8\u8499\u5c07\u8ecd\u7684\u6028\u528d\u3001\u4f69\u7279\u62c9\u9b54\u50cf\u7684\u5ca9\u62f3\u3001\u5967\u99ac\u723e\u7684\u50b2\u6162\u4e4b\u62f3',
+      charge: '\u843d\u6b66\u8005\u7684\u5c45\u5408\u5200\u3001\u92fc\u5fc3\u5de8\u50cf\u7684\u6c34\u6676\u5fc3\u3001\u7a7a\u6bbc\u9a0e\u58eb\u7684\u93a7\u7532\u3001\u8303\u5fb7\u7684\u9a0e\u58eb\u528d\u3001\u5ca9\u77f3\u91ce\u7378\u7684\u5ca9\u76fe\u3001\u4f69\u7279\u62c9\u5b88\u8b77\u8005\u7684\u53e4\u76fe\u3001\u5730\u8352\u9f8d\u7684\u9c57\u76fe',
+      guard: '\u9aa8\u5175\u9577\u7684\u9aa8\u76fe\u3001\u5c4d\u9aa8\u5c07\u7684\u9aa8\u5203\u3001\u6559\u982d\u7684\u96d9\u5203\u621f\u3001\u5df4\u98a8\u7279\u89aa\u885b\u7684\u5c71\u7f8a\u76fe\u3001\u5de8\u5927\u5b88\u8b77\u8005\u7684\u5893\u9580\u76fe\u3001\u95c7\u9ed1\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u528d',
+      heal: '\u9435\u58c1\u5c07\u8ecd\u7684\u5854\u76fe\u3001\u9ab7\u9acf\u528d\u8056\u7684\u53e4\u528d\u3001\u8a66\u4f5c\u5175\u5668\u7684\u6a5f\u68b0\u81c2\u3001\u652f\u914d\u8303\u5fb7\u7684\u65b7\u7f6a\u528d\u3001\u9ed1\u6697\u8303\u5fb7\u7684\u9ed1\u9a0e\u58eb\u76fe' },
+    curse: { spread: '\u5927\u9577\u8005\u7684\u9aa8\u6756\u3001\u98df\u4eba\u5996\u7cbe\u796d\u53f8\u7684\u9aa8\u9234\u3001\u767d\u87fb\u7684\u9178\u56ca\u3001\u5df4\u98a8\u7279\u53f8\u796d\u7684\u9aa8\u6756\u3001\u857e\u96c5\u7684\u6cd5\u4ee4\u6b0a\u6756\u3001\u53f2\u5854\u4f2f\u6d1b\u7684\u5384\u904b\u6212',
+      deep: '\u76e3\u7344\u9577\u7684\u9396\u934a\u3001\u5de5\u5175\u9577\u7684\u87fb\u9178\u74f6\u3001\u6df7\u6c8c\u53f8\u796d\u7684\u9577\u621f\u3001\u652f\u914d\u6728\u4e43\u4f0a\u738b\u7684\u88f9\u5c4d\u5e03\u3001\u4e0d\u6b7b\u6728\u4e43\u4f0a\u738b\u7684\u9ec3\u91d1\u8170\u5e36\u3001\u5df4\u6d1b\u65af\u7684\u9577\u8001\u6212',
+      back: '\u6cd5\u8001\u7684\u9ec3\u91d1\u9762\u5177\u3001\u86c7\u5973\u796d\u53f8\u7684\u86c7\u6756\u3001\u6728\u4e43\u4f0a\u738b\u7684\u8056\u7532\u87f2\u3001\u58ae\u843d\u7684\u9ed1\u7ffc\u3001\u6d77\u9732\u62dc\u7684\u51a5\u6cd5\u6756\u3001\u652f\u914d\u6728\u4e43\u4f0a\u738b\u7684\u9ec3\u91d1\u9762\u5177',
+      drain: '\u8001\u9577\u8001\u7684\u667a\u6167\u8033\u74b0\u3001\u5b88\u5893\u795e\u5b98\u7684\u6b0a\u6756\u3001\u626d\u66f2\u5973\u738b\u7684\u6b0a\u6756\u3001\u6df7\u6c8c\u7684\u9762\u7532\u3001\u8b00\u53db\u8cfd\u5c3c\u65af\u7684\u9b54\u5973\u5fc3' },
+    absorb: { shield: '\u6df1\u6d77\u5b88\u8b77\u8005\u7684\u9c57\u7532\u3001\u571f\u7cbe\u9748\u738b\u7684\u5ca9\u8b77\u817f\u3001\u60e1\u9b54\u89aa\u885b\u7684\u7126\u7532\u3001\u5927\u5730\u9b54\u50cf\u7684\u5ca9\u7532\u3001\u9808\u66fc\u7684\u6e56\u5e95\u9c57\u5e36\u3001\u5730\u6ce5\u9f8d\u7684\u6ce5\u9c57\u5e36',
+      mp: '\u679c\u51cd\u738b\u7684\u9ecf\u6db2\u3001\u6c34\u7cbe\u9748\u738b\u7684\u6c34\u6ef4\u6212\u3001\u72c4\u9ad8\u7684\u6c34\u4e4b\u5fc3\u3001\u4e0d\u6b7b\u9ce5\u7684\u7fbd\u8863\u3001\u708e\u9b54\u7684\u7344\u706b\u97ad\u3001\u5730\u8352\u9f8d\u7684\u9c57\u76fe',
+      charge: '\u6c99\u6f20\u8725\u8734\u7684\u9c57\u7247\u8b77\u817f\u3001\u98a8\u7cbe\u9748\u738b\u7684\u75be\u98a8\u9774\u3001\u5b89\u52a0\u65af\u7684\u706b\u4e4b\u5fc3\u3001\u51b0\u9b54\u7684\u51b0\u6838\u3001\u98a8\u9f8d\u5b88\u8b77\u8005\u7684\u98a8\u9774',
+      share: '\u5be6\u9a57\u9ad4\u7684\u706b\u6838\u8033\u74b0\u3001\u706b\u7cbe\u9748\u738b\u7684\u7130\u6756\u3001\u5df4\u85a9\u65af\u7684\u98a8\u4e4b\u5fc3\u3001\u98a8\u6ce5\u9f8d\u7684\u9c57\u811b\u7532\u3001\u6050\u6016\u5b89\u5854\u745e\u65af\u7684\u9f8d\u9c57\u7532' }
   };
   var VARN = {};   
-  Object.keys(VARL).forEach(function (fam) { Object.keys(VARL[fam]).forEach(function (vn) { VARL[fam][vn].split('、').forEach(function (n) { (VARN[n] = VARN[n] || {})[fam] = vn; }); }); });
+  Object.keys(VARL).forEach(function (fam) { Object.keys(VARL[fam]).forEach(function (vn) { VARL[fam][vn].split('\u3001').forEach(function (n) { (VARN[n] = VARN[n] || {})[fam] = vn; }); }); });
   var VTXT = {
-    weak: { spread: '弱點傳染：目標倒下時，弱點傳給最近一隻怪', boom: '弱點引爆：同一目標被你上弱點 5 次時引爆（你近 5 秒每秒傷害 100%）', focus: '弱點集火：全隊打有弱點的目標傷害 +3%', drain: '弱點汲取：打有弱點的目標回 MP 0.3%（每秒一次）', brk: '弱點破甲：每次上弱點讓目標 AC +2（最多 10）' },
-    block: { thorn: '格擋反刺：格擋時反擊一次（你近 5 秒每秒傷害 60%）', charge: '格擋蓄力：每次格擋 +1 層，滿 5 層下一擊傷害 +50%', guard: '格擋護衛：隊友被物理攻擊時 5% 由你擋下', heal: '格擋回復：格擋時回 HP 0.5%' },
-    curse: { spread: '詛咒擴散：被詛咒的怪倒下時，詛咒跳到一隻怪', deep: '詛咒加深：詛咒每 3 秒效果 +5%（最多 +25%）', back: '詛咒反噬：被詛咒的怪攻擊時 5% 打到自己', drain: '詛咒汲取：詛咒中的怪受到你的傷害 1% 回你 HP' },
-    absorb: { shield: '吸收護盾：吸收量 30% 變成護盾', mp: '吸收回魔：吸收量 20% 變成 MP', charge: '吸收蓄能：吸收量累積到最大 HP 30% 時放一次元素爆發（全體、累積量 100%）', share: '吸收分享：吸收量一半分給 HP 最低的隊友' }
+    weak: { spread: '\u5f31\u9ede\u50b3\u67d3\uff1a\u76ee\u6a19\u5012\u4e0b\u6642\uff0c\u5f31\u9ede\u50b3\u7d66\u6700\u8fd1\u4e00\u96bb\u602a', boom: '\u5f31\u9ede\u5f15\u7206\uff1a\u540c\u4e00\u76ee\u6a19\u88ab\u4f60\u4e0a\u5f31\u9ede 5 \u6b21\u6642\u5f15\u7206\uff08\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 100%\uff09', focus: '\u5f31\u9ede\u96c6\u706b\uff1a\u5168\u968a\u6253\u6709\u5f31\u9ede\u7684\u76ee\u6a19\u50b7\u5bb3 +3%', drain: '\u5f31\u9ede\u6c72\u53d6\uff1a\u6253\u6709\u5f31\u9ede\u7684\u76ee\u6a19\u56de MP 0.3%\uff08\u6bcf\u79d2\u4e00\u6b21\uff09', brk: '\u5f31\u9ede\u7834\u7532\uff1a\u6bcf\u6b21\u4e0a\u5f31\u9ede\u8b93\u76ee\u6a19 AC +2\uff08\u6700\u591a 10\uff09' },
+    block: { thorn: '\u683c\u64cb\u53cd\u523a\uff1a\u683c\u64cb\u6642\u53cd\u64ca\u4e00\u6b21\uff08\u4f60\u8fd1 5 \u79d2\u6bcf\u79d2\u50b7\u5bb3 60%\uff09', charge: '\u683c\u64cb\u84c4\u529b\uff1a\u6bcf\u6b21\u683c\u64cb +1 \u5c64\uff0c\u6eff 5 \u5c64\u4e0b\u4e00\u64ca\u50b7\u5bb3 +50%', guard: '\u683c\u64cb\u8b77\u885b\uff1a\u968a\u53cb\u88ab\u7269\u7406\u653b\u64ca\u6642 5% \u7531\u4f60\u64cb\u4e0b', heal: '\u683c\u64cb\u56de\u5fa9\uff1a\u683c\u64cb\u6642\u56de HP 0.5%' },
+    curse: { spread: '\u8a5b\u5492\u64f4\u6563\uff1a\u88ab\u8a5b\u5492\u7684\u602a\u5012\u4e0b\u6642\uff0c\u8a5b\u5492\u8df3\u5230\u4e00\u96bb\u602a', deep: '\u8a5b\u5492\u52a0\u6df1\uff1a\u8a5b\u5492\u6bcf 3 \u79d2\u6548\u679c +5%\uff08\u6700\u591a +25%\uff09', back: '\u8a5b\u5492\u53cd\u566c\uff1a\u88ab\u8a5b\u5492\u7684\u602a\u653b\u64ca\u6642 5% \u6253\u5230\u81ea\u5df1', drain: '\u8a5b\u5492\u6c72\u53d6\uff1a\u8a5b\u5492\u4e2d\u7684\u602a\u53d7\u5230\u4f60\u7684\u50b7\u5bb3 1% \u56de\u4f60 HP' },
+    absorb: { shield: '\u5438\u6536\u8b77\u76fe\uff1a\u5438\u6536\u91cf 30% \u8b8a\u6210\u8b77\u76fe', mp: '\u5438\u6536\u56de\u9b54\uff1a\u5438\u6536\u91cf 20% \u8b8a\u6210 MP', charge: '\u5438\u6536\u84c4\u80fd\uff1a\u5438\u6536\u91cf\u7d2f\u7a4d\u5230\u6700\u5927 HP 30% \u6642\u653e\u4e00\u6b21\u5143\u7d20\u7206\u767c\uff08\u5168\u9ad4\u3001\u7d2f\u7a4d\u91cf 100%\uff09', share: '\u5438\u6536\u5206\u4eab\uff1a\u5438\u6536\u91cf\u4e00\u534a\u5206\u7d66 HP \u6700\u4f4e\u7684\u968a\u53cb' }
   };
   var VFAM = { weak: 1, block: 1, curse: 1, absorb: 1 };
   var ALL = LIST.map(function (r) { return ['relic_boss_' + r[0], r]; }).concat(LIST2.map(function (r) { return ['relic_' + r[0], r]; }));
@@ -461,7 +461,7 @@
     ['isBow', 'ranged', 'w2h', 'chainsword', 'isWand', 'eff', 'ignHardSkin', 'weakExpose', 'pierceChance'].forEach(function (f) { if (B[f]) d[f] = B[f]; });
     Object.keys(B.s).forEach(function (f) { d[f] = B.s[f]; });
     row.slice(4).forEach(function (e) { if (e[0] === 'res') d[e[1].k] = (d[e[1].k] || 0) + e[1].n; if (e[0] === 'res4') ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (f) { d[f] = (d[f] || 0) + e[1].n; }); });
-    d.d = '【遺物】' + row[3] + ' 〔' + tag(key) + STAGE_N[0] + '〕' + fxText(row, 0) + '。';
+    d.d = '\u3010\u907a\u7269\u3011' + row[3] + ' \u3014' + tag(key) + STAGE_N[0] + '\u3015' + fxText(row, 0) + '\u3002';
     d.img = FILL[key] ? 'assets/icons/relic-fill/' + key + '.webp' : 'assets/icons/relic-boss/' + key + '.webp';   
     if (!DB.items[key]) DB.items[key] = d;
     try { if (B.tags && typeof WEAPON_TAGS !== 'undefined' && !WEAPON_TAGS[key]) WEAPON_TAGS[key] = B.tags.slice(); } catch (e) {}
@@ -496,30 +496,30 @@
 
   
   var fxLines = function (key, row, s) {
-    var l = []; if (might(row, s)) l.push((FILL[key] ? '遺物之威' : '王者之威') + '：造成的傷害 +' + might(row, s) + '%');
+    var l = []; if (might(row, s)) l.push((FILL[key] ? '\u907a\u7269\u4e4b\u5a01' : '\u738b\u8005\u4e4b\u5a01') + '\uff1a\u9020\u6210\u7684\u50b7\u5bb3 +' + might(row, s) + '%');
     row.slice(4).forEach(function (e) { if (e[0] === 'res' || e[0] === 'res4') return; l.push(TXT[e[0]](val(e[1], s))); });
     return l.concat(varLines(row, s));
   };
   var tipHtml = function (d) {
     var key = d.bossRelicKey, row = BY[key], s = Math.max(0, Math.min(4, N(d.bossRelic)));
-    var head = '【遺物】' + row[3] + ' 〔' + tag(key) + STAGE_N[s] + '〕' + fxText(row, s) + '。', raw = String(d.d || ''), tail = raw.indexOf(head) === 0 ? raw.slice(head.length).trim() : '';
-    var h = '<span class="text-slate-300">' + esc(row[3]) + '</span><br><span class="text-amber-300 font-bold">' + (FILL[key] ? '遺物特效' : '王者遺物特效') + '・' + STAGE_N[s] + '</span><br>'
-      + fxLines(key, row, s).map(function (x) { return '<span class="text-amber-200">・' + esc(x) + '</span>'; }).join('<br>');
-    if (s < 4) h += '<br><span class="text-slate-400" style="font-size:11px">下一階（' + STAGE_N[s + 1] + '）：' + esc(fxLines(key, row, s + 1).join('；')) + '</span>';
+    var head = '\u3010\u907a\u7269\u3011' + row[3] + ' \u3014' + tag(key) + STAGE_N[s] + '\u3015' + fxText(row, s) + '\u3002', raw = String(d.d || ''), tail = raw.indexOf(head) === 0 ? raw.slice(head.length).trim() : '';
+    var h = '<span class="text-slate-300">' + esc(row[3]) + '</span><br><span class="text-amber-300 font-bold">' + (FILL[key] ? '\u907a\u7269\u7279\u6548' : '\u738b\u8005\u907a\u7269\u7279\u6548') + '\u30fb' + STAGE_N[s] + '</span><br>'
+      + fxLines(key, row, s).map(function (x) { return '<span class="text-amber-200">\u30fb' + esc(x) + '</span>'; }).join('<br>');
+    if (s < 4) h += '<br><span class="text-slate-400" style="font-size:11px">\u4e0b\u4e00\u968e\uff08' + STAGE_N[s + 1] + '\uff09\uff1a' + esc(fxLines(key, row, s + 1).join('\uff1b')) + '</span>';
     if (tail) h += '<br><span class="text-slate-400">' + esc(tail) + '</span>';
     return h;
   };
   
   var plainRelicTip = function (r) {
-    var body = r.slice(4), tail = '', m = body.match(/(\s*〔[^〕]*〕)+\s*$/); if (m) { tail = m[0].trim(); body = body.slice(0, m.index); }
-    var cut = body.indexOf('。'); if (cut < 0 || cut > 80) return r;
-    var lore = body.slice(0, cut + 1).trim(), fx = body.slice(cut + 1).trim().replace(/。$/, '');
+    var body = r.slice(4), tail = '', m = body.match(/(\s*\u3014[^\u3015]*\u3015)+\s*$/); if (m) { tail = m[0].trim(); body = body.slice(0, m.index); }
+    var cut = body.indexOf('\u3002'); if (cut < 0 || cut > 80) return r;
+    var lore = body.slice(0, cut + 1).trim(), fx = body.slice(cut + 1).trim().replace(/\u3002$/, '');
     if (!fx) return r;
     var parts = []; var depth = 0, cur = '';
-    for (var i = 0; i < fx.length; i++) { var c = fx[i]; if (c === '（') depth++; else if (c === '）') depth = Math.max(0, depth - 1); if ((c === '；' || c === '／' && fx[i - 1] === ' ') && !depth) { if (cur.trim()) parts.push(cur.trim().replace(/\s*\/$/, '')); cur = ''; continue; } cur += c; }
+    for (var i = 0; i < fx.length; i++) { var c = fx[i]; if (c === '\uff08') depth++; else if (c === '\uff09') depth = Math.max(0, depth - 1); if ((c === '\uff1b' || c === '\uff0f' && fx[i - 1] === ' ') && !depth) { if (cur.trim()) parts.push(cur.trim().replace(/\s*\/$/, '')); cur = ''; continue; } cur += c; }
     if (cur.trim()) parts.push(cur.trim().replace(/^\/\s*/, ''));
     parts = parts.map(function (x) { return x.replace(/^\/\s*/, '').replace(/\s*\/$/, ''); }).filter(Boolean);
-    return '<span class="text-slate-300">' + esc(lore) + '</span><br>' + parts.map(function (x) { return '<span class="text-amber-200">・' + esc(x) + '</span>'; }).join('<br>') + (tail ? '<br><span class="text-slate-400">' + esc(tail) + '</span>' : '');
+    return '<span class="text-slate-300">' + esc(lore) + '</span><br>' + parts.map(function (x) { return '<span class="text-amber-200">\u30fb' + esc(x) + '</span>'; }).join('<br>') + (tail ? '<br><span class="text-slate-400">' + esc(tail) + '</span>' : '');
   };
   var hookTip = function () {
     var o = W.tooltipItemDescription; if (typeof o !== 'function' || o.__afkBR) return;
@@ -529,19 +529,19 @@
       
       try {
         if (d && d.bossRelicKey && BY[d.bossRelicKey] && d.relicBase && d.relicBase !== d.bossRelicKey) {
-          if (typeof r === 'string' && r.indexOf('【遺物】') === 0 && r.indexOf('<') < 0) r = plainRelicTip(r);
+          if (typeof r === 'string' && r.indexOf('\u3010\u907a\u7269\u3011') === 0 && r.indexOf('<') < 0) r = plainRelicTip(r);
           var dk = d.bossRelicKey;
-          r += '<br><span class="text-amber-300 font-bold">詞綴特效・' + esc(BY[dk][2]) + '</span><br>' + fxLines(dk, BY[dk], 0).map(function (x) { return '<span class="text-amber-200">・' + esc(x) + '</span>'; }).join('<br>');
+          r += '<br><span class="text-amber-300 font-bold">\u8a5e\u7db4\u7279\u6548\u30fb' + esc(BY[dk][2]) + '</span><br>' + fxLines(dk, BY[dk], 0).map(function (x) { return '<span class="text-amber-200">\u30fb' + esc(x) + '</span>'; }).join('<br>');
           return r;
         }
       } catch (e) {}
-      try { if (d && d.relic && typeof r === 'string' && r.indexOf('【遺物】') === 0 && r.indexOf('<') < 0) r = plainRelicTip(r); } catch (e) {}
+      try { if (d && d.relic && typeof r === 'string' && r.indexOf('\u3010\u907a\u7269\u3011') === 0 && r.indexOf('<') < 0) r = plainRelicTip(r); } catch (e) {}
       
       try {
         var NM = W.__afkNemesis, hb = d && d.relicBase && DB.items[d.relicBase];
         if (NM && d && d.nemesisSword && hb && !hb.nemesisSword && typeof r === 'string') {
           var ns = tier(N(d.relicPlus), d.relicAsc != null ? N(d.relicAsc) : null);
-          r += '<br><span class="text-amber-300 font-bold">詞綴特效・' + esc((DB.items[NM.KEY] || {}).n || '涅默西斯的符石劍') + '（' + STAGE_N[ns] + '）</span><br><span class="text-amber-200">' + esc(NM.fxText(ns)) + '</span>';
+          r += '<br><span class="text-amber-300 font-bold">\u8a5e\u7db4\u7279\u6548\u30fb' + esc((DB.items[NM.KEY] || {}).n || '\u6d85\u9ed8\u897f\u65af\u7684\u7b26\u77f3\u528d') + '\uff08' + STAGE_N[ns] + '\uff09</span><br><span class="text-amber-200">' + esc(NM.fxText(ns)) + '</span>';
         }
       } catch (e) {}
       return r;
@@ -563,12 +563,12 @@
             if (e[0] === 'res') d[e[1].k] = N(d[e[1].k]) - e[1].n + Math.round(val(e[1], s).n);
             if (e[0] === 'res4') ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { d[k] = N(d[k]) - e[1].n + Math.round(val(e[1], s).n); });
           });
-          d.d = '【遺物】' + row[3] + ' 〔' + tag(b.bossRelicKey) + STAGE_N[s] + '〕' + fxText(row, s) + '。';
+          d.d = '\u3010\u907a\u7269\u3011' + row[3] + ' \u3014' + tag(b.bossRelicKey) + STAGE_N[s] + '\u3015' + fxText(row, s) + '\u3002';
         } else if (d && d.relicBase && EVO[d.relicBase]) {
           var s2 = tier(n, asc); d.relicEvoKey = d.relicBase; d.relicEvoStage = s2;
           if (s2 > 0) {
             EVO[d.relicBase].fx.forEach(function (e) { if (e[0] !== 'stat') return; var o = val(e[1], s2); if (N(o.n)) (o.k === 'res4' ? ['resFire', 'resWater', 'resWind', 'resEarth'] : [o.k]).forEach(function (k) { d[k] = N(d[k]) + N(o.n); }); });
-            d.d = (d.d || '') + '〔進階特效・' + STAGE_N[s2] + '〕' + evoText(d.relicBase, s2) + '。';
+            d.d = (d.d || '') + '\u3014\u9032\u968e\u7279\u6548\u30fb' + STAGE_N[s2] + '\u3015' + evoText(d.relicBase, s2) + '\u3002';
           }
         }
       } catch (e) {}
@@ -649,7 +649,7 @@
     });
   };
   var evoText = function (key, s) {
-    return EVO[key].fx.map(function (e) { var o = val(e[1], s); if (!Object.keys(o).some(function (k2) { return k2 !== 'th' && typeof o[k2] === 'number' && o[k2] > 0; })) return ''; return TXT[e[0]] ? TXT[e[0]](o) : ''; }).filter(Boolean).join('；');
+    return EVO[key].fx.map(function (e) { var o = val(e[1], s); if (!Object.keys(o).some(function (k2) { return k2 !== 'th' && typeof o[k2] === 'number' && o[k2] > 0; })) return ''; return TXT[e[0]] ? TXT[e[0]](o) : ''; }).filter(Boolean).join('\uff1b');
   };
   
   var rebuildEvo = function () {
@@ -781,12 +781,12 @@
     if (f.killRush && s.krUntil > t) add += f.killRush.p * N(s.krN);
     if (f.focus && main) { if (s.fT === tgt) s.fN = Math.min(f.focus.k, N(s.fN) + 1); else { s.fT = tgt; s.fN = 0; } add += f.focus.p * N(s.fN); }
     if (main) {
-      if (f.stealth && t - s.stealthAt >= f.stealth.t * 10) { add += f.stealth.p; s.stealthAt = t; popFx('st', '隱身'); }
-      if (f.iai && kind === 'melee' && t - s.iaiAt >= f.iai.t * 10) { add += f.iai.p; s.iaiAt = t; popFx('iai', '居合'); }
+      if (f.stealth && t - s.stealthAt >= f.stealth.t * 10) { add += f.stealth.p; s.stealthAt = t; popFx('st', '\u96b1\u8eab'); }
+      if (f.iai && kind === 'melee' && t - s.iaiAt >= f.iai.t * 10) { add += f.iai.p; s.iaiAt = t; popFx('iai', '\u5c45\u5408'); }
       if (f.blockNext && s.blockReady) { add += f.blockNext.p; s.blockReady = false; }
       if (f.ambush) { var o = mk(tgt); o.amb = o.amb || []; if (o.amb.indexOf(actor) < 0) { o.amb.push(actor); add += f.ambush.p; } }
       if (f.forkRush) { var ofr = mk(tgt); ofr.fr = ofr.fr || new Map(); var nfr = ofr.fr.get(actor) || 0; if (nfr < 3) { ofr.fr.set(actor, nfr + 1); add += f.forkRush.p; } }
-      if (f.vr_block_charge && N(s.bc) >= 5) { s.bc = 0; add += 50 * f.vr_block_charge; popFx('bc', '蓄力一擊'); }
+      if (f.vr_block_charge && N(s.bc) >= 5) { s.bc = 0; add += 50 * f.vr_block_charge; popFx('bc', '\u84c4\u529b\u4e00\u64ca'); }
       if (f.thirst && hpOf(actor) < mhpOf(actor) * 0.3) s.thirstOn = true; else s.thirstOn = false;
     }
     mult += add / 100; v = v * mult;
@@ -812,11 +812,11 @@
     if (f.double && (kind === 'melee' || kind === 'ranged') && proc(actor, 'dbl', f.double.c)) { var dv = Math.floor(v); setTimeout(function () { hit(tgt, dv); }, 0); }
     if (f.splash && kind === 'magic' && proc(actor, 'spl', f.splash.c)) { var sv = v * f.splash.p / 100; setTimeout(function () { mobs().forEach(function (m) { if (m !== tgt) hit(m, sv); }); }, 0); }
     
-    if (f.revenge && s.rev > 0) { v += s.rev * f.revenge.p / 100; s.rev = 0; popFx('rev', '復仇'); }
+    if (f.revenge && s.rev > 0) { v += s.rev * f.revenge.p / 100; s.rev = 0; popFx('rev', '\u5fa9\u4ec7'); }
     if (f.weak) f.weak.forEach(function (o) { if (proc(actor, 'wk' + o.e, o.c)) { setWeak(tgt, o.e, o.p);
-      if (f.vr_weak_boom) { o2.wkN = N(o2.wkN) + 1; if (o2.wkN >= 5) { o2.wkN = 0; var bv = panel(actor) * f.vr_weak_boom; setTimeout(function () { hit(tgt, bv); }, 0); popFx('wkb', '弱點引爆'); } }
+      if (f.vr_weak_boom) { o2.wkN = N(o2.wkN) + 1; if (o2.wkN >= 5) { o2.wkN = 0; var bv = panel(actor) * f.vr_weak_boom; setTimeout(function () { hit(tgt, bv); }, 0); popFx('wkb', '\u5f31\u9ede\u5f15\u7206'); } }
       if (f.vr_weak_brk) { var cap = Math.round(10 * f.vr_weak_brk), cur = N(o2.wkAc); if (cur < cap) { var addAc = Math.min(cap - cur, Math.round(2 * f.vr_weak_brk)); o2.wkAc = cur + addAc; tgt.ac = N(tgt.ac) + addAc; } } } });
-    if (f.execute && !tgt.boss && N(tgt.curHp) - v <= N(tgt.hp) * f.execute.p / 100 && N(tgt.curHp) > v && proc(actor, 'exe', f.execute.c)) { v = N(tgt.curHp); popFx('exe', '斬首'); }
+    if (f.execute && !tgt.boss && N(tgt.curHp) - v <= N(tgt.hp) * f.execute.p / 100 && N(tgt.curHp) > v && proc(actor, 'exe', f.execute.c)) { v = N(tgt.curHp); popFx('exe', '\u65ac\u9996'); }
     var bl = o2.bomb; if (bl) for (var bi = 0; bi < bl.length; bi++) if (bl[bi].src === actor) bl[bi].acc += v;
     if (f.bomb && proc(actor, 'bmb', f.bomb.c) && !(bl && bl.some(function (b) { return b.src === actor; }))) { (o2.bomb = o2.bomb || []).push({ src: actor, until: t + 50, acc: 0, p: f.bomb.p, name: f.bomb.name }); BOMB_MOBS.add(tgt); }
     if (f.chain && proc(actor, 'chn', f.chain.c)) { var cv = v * f.chain.p / 100; setTimeout(function () { others(tgt, 2).forEach(function (m) { hit(m, cv); }); }, 0); }
@@ -845,17 +845,17 @@
     }
     var pf = fx(p);
     if (isAlly(ent) && pf) {
-      if (pf.vr_block_guard && kind === 'phys' && Math.random() * 100 < 5 * pf.vr_block_guard) { popFx('bgd', '護衛格擋'); return 0; }
-      if (pf.vow && hpOf(ent) < mhpOf(ent) * 0.3 && t - N(st(p).vowAt) >= pf.vow.cd * 10) { st(p).vowAt = t; p.hp = Math.max(1, N(p.hp) - dmg); popFx('vow', '黑騎士之誓'); return 0; }
+      if (pf.vr_block_guard && kind === 'phys' && Math.random() * 100 < 5 * pf.vr_block_guard) { popFx('bgd', '\u8b77\u885b\u683c\u64cb'); return 0; }
+      if (pf.vow && hpOf(ent) < mhpOf(ent) * 0.3 && t - N(st(p).vowAt) >= pf.vow.cd * 10) { st(p).vowAt = t; p.hp = Math.max(1, N(p.hp) - dmg); popFx('vow', '\u9ed1\u9a0e\u58eb\u4e4b\u8a93'); return 0; }
     }
-    if (mob) { var omc = MK_.get(mob), cbf = teamVar('vr_curse_back'); if (cbf && omc && (omc.curse || 0) > t && Math.random() * 100 < 5 * cbf) { var cbv = dmg; setTimeout(function () { hit(mob, cbv); }, 0); popFx('cbk', '詛咒反噬'); return 0; } }
+    if (mob) { var omc = MK_.get(mob), cbf = teamVar('vr_curse_back'); if (cbf && omc && (omc.curse || 0) > t && Math.random() * 100 < 5 * cbf) { var cbv = dmg; setTimeout(function () { hit(mob, cbv); }, 0); popFx('cbk', '\u8a5b\u5492\u53cd\u566c'); return 0; } }
     
     if (pf && pf.lowHpTeam) { var steps = Math.min(3, Math.floor((1 - hpOf(p) / mhpOf(p)) * 4 + 1e-9)); if (steps > 0) dmg *= 1 - pf.lowHpTeam.p * steps / 100; }
     var f = fx(ent);
     if (!f) return dmg;
-    if (f.phase && proc(ent, 'pha', f.phase.c)) { popFx('pha', '相位'); return 0; }
+    if (f.phase && proc(ent, 'pha', f.phase.c)) { popFx('pha', '\u76f8\u4f4d'); return 0; }
     if (f.block && kind === 'phys' && proc(ent, 'blk', f.block.c)) {
-      s.blockReady = true; popFx('blk', '格擋');
+      s.blockReady = true; popFx('blk', '\u683c\u64cb');
       if (f.vr_block_thorn && mob && alive(mob)) { var btv = panel(ent) * 0.6 * f.vr_block_thorn; setTimeout(function () { hit(mob, btv); }, 0); }
       if (f.vr_block_charge) s.bc = Math.min(5, N(s.bc) + 1);
       if (f.vr_block_heal) heal(ent, mhpOf(ent) * 0.005 * f.vr_block_heal);
@@ -876,12 +876,12 @@
     if (f.absorb) { var ae = kind === 'magic' ? (W.__afkTakenEle && W.__afkTakenEle !== 'none' ? W.__afkTakenEle : me) : me; if (ae) f.absorb.forEach(function (o) { if (o.e === ae) { var av = dmg * o.p / 100; setTimeout(function () { heal(ent, av); }, 0);
       if (f.vr_absorb_shield && isPlayer(ent)) { try { X().shield.add(av * 0.3 * f.vr_absorb_shield, Math.floor(mhpOf(ent) * 0.2)); } catch (e) {} }
       if (f.vr_absorb_mp && isPlayer(ent)) ent.mp = Math.min(N(ent.mmp), N(ent.mp) + Math.floor(av * 0.2 * f.vr_absorb_mp));
-      if (f.vr_absorb_charge) { s.absAcc = N(s.absAcc) + av * f.vr_absorb_charge; if (s.absAcc >= mhpOf(ent) * 0.3) { var aav = s.absAcc; s.absAcc = 0; setTimeout(function () { mobs().forEach(function (m) { hit(m, aav); }); }, 0); popFx('abc', '元素爆發'); } }
+      if (f.vr_absorb_charge) { s.absAcc = N(s.absAcc) + av * f.vr_absorb_charge; if (s.absAcc >= mhpOf(ent) * 0.3) { var aav = s.absAcc; s.absAcc = 0; setTimeout(function () { mobs().forEach(function (m) { hit(m, aav); }); }, 0); popFx('abc', '\u5143\u7d20\u7206\u767c'); } }
       if (f.vr_absorb_share) { var lw = party().filter(function (x) { return x !== ent; }).sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (lw) { var shv = av * 0.5 * f.vr_absorb_share; setTimeout(function () { heal(lw, shv); }, 0); } } } }); }
     if (f.revenge) s.rev = Math.min(mhpOf(ent) * 0.5, N(s.rev) + dmg);
     if (mob && alive(mob)) {
       var om = mk(mob);
-      if (f.mirror && kind === 'magic' && proc(ent, 'mir', f.mirror.c)) { var mv = raw * f.mirror.p / 100; setTimeout(function () { hit(mob, mv); }, 0); popFx('mir', '魔鏡'); }
+      if (f.mirror && kind === 'magic' && proc(ent, 'mir', f.mirror.c)) { var mv = raw * f.mirror.p / 100; setTimeout(function () { hit(mob, mv); }, 0); popFx('mir', '\u9b54\u93e1'); }
       if (f.thorn && kind === 'phys' && proc(ent, 'thn', f.thorn.c)) om.dots.push({ src: ent, k: 'thn', until: t + 50, per: panel(ent) * f.thorn.p / 100 });
       if (f.reflect && proc(ent, 'ref', f.reflect.c)) { var rv = raw * f.reflect.p / 100; setTimeout(function () { hit(mob, rv); }, 0); }
       if (f.ink && proc(ent, 'ink', f.ink.c)) { om.ink = t + 50; om.inkP = Math.max(N(om.inkP), f.ink.p); }
@@ -906,10 +906,10 @@
         }
         if (f.mpRegen && isPlayer(a) && N(a.mmp) > 0) a.mp = Math.min(N(a.mmp), N(a.mp) + Math.floor(N(a.mmp) * f.mpRegen.p / 100));
       }
-      if (f.mpRescue && isPlayer(a) && N(a.mmp) > 0 && N(a.mp) < N(a.mmp) * f.mpRescue.th / 100 && t - (s.mpResAt || -1e9) >= f.mpRescue.cd * 10) { s.mpResAt = t; a.mp = Math.min(N(a.mmp), N(a.mp) + Math.floor(N(a.mmp) * f.mpRescue.p / 100)); popFx('mpr', '魔力湧泉'); }
+      if (f.mpRescue && isPlayer(a) && N(a.mmp) > 0 && N(a.mp) < N(a.mmp) * f.mpRescue.th / 100 && t - (s.mpResAt || -1e9) >= f.mpRescue.cd * 10) { s.mpResAt = t; a.mp = Math.min(N(a.mmp), N(a.mp) + Math.floor(N(a.mmp) * f.mpRescue.p / 100)); popFx('mpr', '\u9b54\u529b\u6e67\u6cc9'); }
       if (f.save && f.save.k === 'invuln' && hpOf(a) > 0 && hpOf(a) < mhpOf(a) * f.save.o.th / 100 && t - s.saveCd >= f.save.o.cd * 10) {
-        s.saveCd = t; s.invUntil = t + Math.round(f.save.o.d * 10); popFx('inv' + (isPlayer(a) ? 'p' : 'a'), '無敵');
-        note('inv', '<span class="text-amber-300 font-bold">【王者遺物】' + esc(isPlayer(a) ? '你' : (a._allyName || '隊友')) + '短暫無敵 ' + f.save.o.d + ' 秒。</span>');
+        s.saveCd = t; s.invUntil = t + Math.round(f.save.o.d * 10); popFx('inv' + (isPlayer(a) ? 'p' : 'a'), '\u7121\u6575');
+        note('inv', '<span class="text-amber-300 font-bold">\u3010\u738b\u8005\u907a\u7269\u3011' + esc(isPlayer(a) ? '\u4f60' : (a._allyName || '\u968a\u53cb')) + '\u77ed\u66ab\u7121\u6575 ' + f.save.o.d + ' \u79d2\u3002</span>');
       }
       if (!fight) return;
       if (f.summon && t - s.sumAt >= 30) {
@@ -922,14 +922,14 @@
       });
       if (f.weakAura) f.weakAura.forEach(function (o, i) {
         s.waAt = s.waAt || {}; if (t - (s.waAt[i] || 0) < o.t * 10) return; s.waAt[i] = t;
-        mobs().forEach(function (m) { setWeak(m, o.e, o.p); }); popFx('wa' + i, '弱點領域');
+        mobs().forEach(function (m) { setWeak(m, o.e, o.p); }); popFx('wa' + i, '\u5f31\u9ede\u9818\u57df');
       });
       if (f.starfall) f.starfall.forEach(function (o, i) {
         s.sfAt = s.sfAt || {}; if (t - (s.sfAt[i] || 0) < o.t * 10) return; s.sfAt[i] = t;
         var pv = panel(a); if (pv > 0) { var l = mobs(); for (var j = l.length - 1; j > 0; j--) { var q = Math.floor(Math.random() * (j + 1)), w = l[j]; l[j] = l[q]; l[q] = w; } l.slice(0, 3).forEach(function (m) { hit(m, pv * o.p / 100); }); popFx('sf' + i, o.name); }
       });
-      if (f.shadow && t - N(s.shdAt) >= f.shadow.t * 10) { s.shdAt = t; var tgS = target(), pvS = panel(a); if (tgS && pvS > 0) { hit(tgS, pvS * f.shadow.p / 100); popFx('shd', '影分身斬'); } }
-      if (f.scarab && t - N(s.scrAt) >= f.scarab.t * 10) { s.scrAt = t; var pvC = panel(a); if (pvC > 0) { mobs().forEach(function (m) { hit(m, pvC * f.scarab.p / 100); setWeak(m, 'rand', 10); }); popFx('scr', '聖甲蟲群'); } }
+      if (f.shadow && t - N(s.shdAt) >= f.shadow.t * 10) { s.shdAt = t; var tgS = target(), pvS = panel(a); if (tgS && pvS > 0) { hit(tgS, pvS * f.shadow.p / 100); popFx('shd', '\u5f71\u5206\u8eab\u65ac'); } }
+      if (f.scarab && t - N(s.scrAt) >= f.scarab.t * 10) { s.scrAt = t; var pvC = panel(a); if (pvC > 0) { mobs().forEach(function (m) { hit(m, pvC * f.scarab.p / 100); setWeak(m, 'rand', 10); }); popFx('scr', '\u8056\u7532\u87f2\u7fa4'); } }
       if (f.shield && isPlayer(a) && t - s.shieldAt >= f.shield.t * 10) {
         s.shieldAt = t; try { var cap = Math.floor(mhpOf(a) * f.shield.p / 100); X().shield.add(cap, cap); } catch (e) {}
       }
@@ -941,18 +941,18 @@
       var pets = []; try { pets = typeof petsOutList === 'function' ? petsOutList() : []; } catch (e) {}
       var up = pets.filter(function (pt) { return pt && !pt._downed && N(pt.hp) > 0; }), sP = st(P());
       if (pf2.petHeal && up.length && t - (sP.petHealAt || 0) >= pf2.petHeal.t * 10) { sP.petHealAt = t; party().forEach(function (a) { heal(a, mhpOf(a) * pf2.petHeal.p / 100); }); }
-      if (pf2.petCast && up.length && fight && t - (sP.petCastAt || 0) >= pf2.petCast.t * 10) { sP.petCastAt = t; var tg2 = target(), pv2 = panel(P()); if (tg2 && pv2 > 0) { hit(tg2, pv2 * pf2.petCast.p / 100); popFx('pcast', '寵物施法'); } }
+      if (pf2.petCast && up.length && fight && t - (sP.petCastAt || 0) >= pf2.petCast.t * 10) { sP.petCastAt = t; var tg2 = target(), pv2 = panel(P()); if (tg2 && pv2 > 0) { hit(tg2, pv2 * pf2.petCast.p / 100); popFx('pcast', '\u5bf5\u7269\u65bd\u6cd5'); } }
       if (pf2.petRevive) pets.forEach(function (pt) {
         if (!pt || !pt._downed) return; var ps = st(pt);
         if (!ps.downAt) ps.downAt = t;
-        if (t - ps.downAt >= pf2.petRevive.t * 10 && t - (ps.revAt || -1e9) >= pf2.petRevive.cd * 10) { ps.revAt = t; ps.downAt = 0; try { _petReviveDone(pt, '遺物的力量'); } catch (e) {} }
+        if (t - ps.downAt >= pf2.petRevive.t * 10 && t - (ps.revAt || -1e9) >= pf2.petRevive.cd * 10) { ps.revAt = t; ps.downAt = 0; try { _petReviveDone(pt, '\u907a\u7269\u7684\u529b\u91cf'); } catch (e) {} }
       });
       pets.forEach(function (pt) { if (pt && !pt._downed) { var ps2 = ST.get(pt); if (ps2) ps2.downAt = 0; } });
     }
     
     if (BOMB_MOBS.size && t % 2 === 0) BOMB_MOBS.forEach(function (m) {
       var o = MK_.get(m); if (!o || !o.bomb || !o.bomb.length || !alive(m)) { BOMB_MOBS.delete(m); return; }
-      o.bomb = o.bomb.filter(function (b) { if (b.until > t) return true; if (b.acc > 0) { hit(m, b.acc * b.p / 100); popFx('bomb', (b.name || '印記') + '引爆'); } return false; });
+      o.bomb = o.bomb.filter(function (b) { if (b.until > t) return true; if (b.acc > 0) { hit(m, b.acc * b.p / 100); popFx('bomb', (b.name || '\u5370\u8a18') + '\u5f15\u7206'); } return false; });
       if (!o.bomb.length) BOMB_MOBS.delete(m);
     });
     
@@ -978,9 +978,9 @@
     var s = st(p), t = tk(), sv = f.save;
     if (sv.k === 'invuln' || t - s.saveCd < sv.o.cd * 10) return false;
     s.saveCd = t;
-    if (sv.k === 'lastStand') { p.hp = 1; s.lsUntil = t + 100; s.lsP = sv.o.p; s.invUntil = t + 5; popFx('ls', '不滅'); note('ls', '<span class="text-amber-300 font-bold">【王者遺物】你撐住了最後一口氣！</span>'); return true; }
-    if (sv.k === 'husk') { p.hp = 1; s.invUntil = t + Math.round(N(sv.o.d) * 10); popFx('hk', '空殼替身'); note('hk', '<span class="text-amber-300 font-bold">【王者遺物】空殼替你擋住了這一下！</span>'); return true; }
-    if (sv.k === 'revive') { p.hp = Math.max(1, Math.floor(mhpOf(p) * sv.o.h / 100)); s.invUntil = t + 5; popFx('rv', '再起'); note('rv', '<span class="text-amber-300 font-bold">【王者遺物】你重新站了起來！</span>'); return true; }
+    if (sv.k === 'lastStand') { p.hp = 1; s.lsUntil = t + 100; s.lsP = sv.o.p; s.invUntil = t + 5; popFx('ls', '\u4e0d\u6ec5'); note('ls', '<span class="text-amber-300 font-bold">\u3010\u738b\u8005\u907a\u7269\u3011\u4f60\u6490\u4f4f\u4e86\u6700\u5f8c\u4e00\u53e3\u6c23\uff01</span>'); return true; }
+    if (sv.k === 'husk') { p.hp = 1; s.invUntil = t + Math.round(N(sv.o.d) * 10); popFx('hk', '\u7a7a\u6bbc\u66ff\u8eab'); note('hk', '<span class="text-amber-300 font-bold">\u3010\u738b\u8005\u907a\u7269\u3011\u7a7a\u6bbc\u66ff\u4f60\u64cb\u4f4f\u4e86\u9019\u4e00\u4e0b\uff01</span>'); return true; }
+    if (sv.k === 'revive') { p.hp = Math.max(1, Math.floor(mhpOf(p) * sv.o.h / 100)); s.invUntil = t + 5; popFx('rv', '\u518d\u8d77'); note('rv', '<span class="text-amber-300 font-bold">\u3010\u738b\u8005\u907a\u7269\u3011\u4f60\u91cd\u65b0\u7ad9\u4e86\u8d77\u4f86\uff01</span>'); return true; }
     return false;
   };
   var bind = function () {
@@ -1180,17 +1180,17 @@
       if (DB.items[id]) { KEYS.push(id); return; }
       var power = powerOf(mob), item = JSON.parse(JSON.stringify(base));
       Object.assign(item, {
-        n: mob.n + '的' + base.n, img: getIconUrl(base),
+        n: mob.n + '\u7684' + base.n, img: getIconUrl(base),
         relic: true, noEnhance: true, gachaWeight: 0, p: 10000, noRiftRelic: true,
         relicBaseId: baseId, relicSourceId: mobId, relicPower: power, relicEffectKey: effectKey, relicEcho: 1,
-        d: '【遺物】' + mob.n + '遺留的' + base.n + '，在戰鬥中凝聚了超越原型的力量。'
+        d: '\u3010\u907a\u7269\u3011' + mob.n + '\u907a\u7559\u7684' + base.n + '\uff0c\u5728\u6230\u9b25\u4e2d\u51dd\u805a\u4e86\u8d85\u8d8a\u539f\u578b\u7684\u529b\u91cf\u3002'
       });
       delete item._spdFam;
       var add = function (key, amount) { var v = Number(item[key]) || 0; if (amount > 0 && v >= 0) item[key] = v + amount; };
       if (base.type === 'wpn') {
         add('dmgS', Math.ceil(power / 20)); add('dmgL', Math.ceil(power / 20));
         add('hit', Math.ceil(power / 12)); add('dmgBonus', Math.ceil(power / 8));
-        if (base.qigu || base.isWand || base.extraMp || /杖|水晶球/.test(base.n)) { add('extraMp', Math.ceil(power / 20)); add('mdmg', Math.floor(power / 40)); }
+        if (base.qigu || base.isWand || base.extraMp || /\u6756|\u6c34\u6676\u7403/.test(base.n)) { add('extraMp', Math.ceil(power / 20)); add('mdmg', Math.floor(power / 40)); }
       } else if (base.type === 'arm') {
         add('ac', Math.ceil(power / 15)); add('dr', Math.floor(power / 35));
         add('mr', Math.ceil(power / 10)); add('mhp', 5 * Math.ceil(power / 10));
@@ -1253,11 +1253,11 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'relicevo', name: '遺物進階特效（補齊）', group: '遊戲內容', desc: '原本沒有進階特效的遺物，+5／+10／昇華支配／昇華支配 +5 各加一層效果' });
+  if (T && T.register) T.register({ id: 'relicevo', name: '\u907a\u7269\u9032\u968e\u7279\u6548\uff08\u88dc\u9f4a\uff09', group: '\u904a\u6232\u5167\u5bb9', desc: '\u539f\u672c\u6c92\u6709\u9032\u968e\u7279\u6548\u7684\u907a\u7269\uff0c+5\uff0f+10\uff0f\u6607\u83ef\u652f\u914d\uff0f\u6607\u83ef\u652f\u914d +5 \u5404\u52a0\u4e00\u5c64\u6548\u679c' });
   if (T && !T.enabled('relicevo')) return;
   var B = W.__afkBossRelic; if (!B || !B.addEvo || typeof DB === 'undefined') return;
   var K = {"pet":["relic_tamer_petarm","relic_imp_fang","relic_hellhound_chain","relic_shepherd_boots","relic_collie_fur","relic_doberman_fang","relic_cat_paw","relic_fox_scarf"],"sum":["relic_croc_soul","relic_dream_mushroom_soul","relic_dream_flamesoul","relic_mini_darkelf","relic_zombie_shin","relic_beholder_gaze","relic_giantant_antenna"],"heal":["relic_doro_vitality","relic_troll_regen_ring","relic_crescent_earring","relic_kasta_hump","relic_black_gale","relic_bear_vitality","relic_bandit_token","relic_mermaid_tear","relic_mana_spring_boots","relic_evilchest_relic","relic_paper_cloak","relic_wither_amulet","relic_dark_manaball","relic_orin_ring","relic_lizard_scale","relic_cyclops_dollsuit"],"dr":["relic_troll_belly","relic_slave_shirt","relic_arrowfur_cloak","relic_ohm_heavyarmor","relic_dragonturtle_shell","relic_giant_clubfrag","relic_ogre_mawashi","relic_panda_eyes","relic_dullahan_ember","relic_yeti_foot","relic_bear_fur","relic_darkspirit_shroud","relic_red_wraith","relic_bat_wing","relic_bara_wing","relic_frost_stone_shield","relic_dwarf_chainmail","relic_metalshell_shin","relic_gatekeeper_boots","relic_soldierant_carapace","relic_heavy_belt","relic_ska_armguard","relic_teo_footprint","relic_remnant_barrier","relic_wisp_thought","relic_ohm_hidepants","relic_sr_aooni_shirt","relic_blackmane_coat"],"ele":["relic_earth_barrier","relic_water_barrier","relic_fire_barrier","relic_wind_barrier","relic_azt_prism","relic_soldier_medal","relic_sr_kappa_plate","relic_sr_kettle_lid","relic_sr_old_umbrella","relic_maid_gift","relic_fireegg_orb","relic_burning_love","relic_deepfish_skin","relic_caveman_webbing","relic_thunder_crown","relic_scarab_shin","relic_seawater_shirt","relic_pirate_bandana"],"wpn":["relic_goblin_blade","relic_gladiator_scimitar","relic_orc_nail","relic_orc_cleaver","relic_hobgoblin_grinder","relic_orc_butcher","relic_venom_fang","relic_parrot_beak","relic_pirate_scimitar","relic_whirlwind_xbow","relic_modded_crossbow","relic_handy_quiver","relic_yuka_quiver","relic_bk_lance","relic_powder_arrow","relic_elmore_greatsword"],"arm":["relic_mushroom_cap","relic_gnomeearth_tshirt","relic_wolf_shawl","relic_dwarf_sheet","relic_bear_fishbone","relic_eye_crystal","relic_monsterhand_skin","relic_croc_tshirt","relic_orcmage_cloth","relic_roach_shell","relic_ungoliant_plate","relic_darkremnant_boots","relic_wornout_underwear","relic_blackmage_pants","relic_shapeshifter_underwear","relic_charm_heart","relic_lycan_swiftlegs","relic_redscorpion_ring","relic_griffin_feather","relic_rabbit_foot","relic_drake_pawprint","relic_sr_neck_scarf","relic_sr_akaoni_pants"],"info":{"relic_doro_vitality":"hp","relic_troll_regen_ring":"hp","relic_crescent_earring":"hp","relic_kasta_hump":"hp","relic_black_gale":"hp","relic_bear_vitality":"hp","relic_bandit_token":"hp","relic_mermaid_tear":"mp","relic_mana_spring_boots":"mp","relic_evilchest_relic":"mp","relic_paper_cloak":"mp","relic_wither_amulet":"mp","relic_dark_manaball":"mp","relic_orin_ring":"mp","relic_lizard_scale":"mp","relic_cyclops_dollsuit":"mp","relic_troll_belly":"phys","relic_slave_shirt":"phys","relic_arrowfur_cloak":"phys","relic_ohm_heavyarmor":"phys","relic_dragonturtle_shell":"phys","relic_giant_clubfrag":"phys","relic_ogre_mawashi":"phys","relic_panda_eyes":"phys","relic_dullahan_ember":"magic","relic_yeti_foot":"phys","relic_bear_fur":"magic","relic_darkspirit_shroud":"magic","relic_red_wraith":"magic","relic_bat_wing":"magic","relic_bara_wing":"magic","relic_frost_stone_shield":"magic","relic_dwarf_chainmail":"phys","relic_metalshell_shin":"phys","relic_gatekeeper_boots":"phys","relic_soldierant_carapace":"phys","relic_heavy_belt":"phys","relic_ska_armguard":"phys","relic_teo_footprint":"phys","relic_remnant_barrier":"magic","relic_wisp_thought":"magic","relic_ohm_hidepants":"magic","relic_sr_aooni_shirt":"phys","relic_blackmane_coat":"phys","relic_earth_barrier":"earth","relic_water_barrier":"water","relic_fire_barrier":"fire","relic_wind_barrier":"wind","relic_azt_prism":"all","relic_soldier_medal":"all","relic_sr_kappa_plate":"all","relic_sr_kettle_lid":"fire,water","relic_sr_old_umbrella":"water","relic_maid_gift":"water","relic_fireegg_orb":"fire","relic_burning_love":"fire","relic_deepfish_skin":"water,wind","relic_caveman_webbing":"water","relic_thunder_crown":"wind","relic_scarab_shin":"earth","relic_seawater_shirt":"fire","relic_pirate_bandana":"water","relic_goblin_blade":"atk","relic_gladiator_scimitar":"atk","relic_orc_nail":"atk","relic_orc_cleaver":"atk","relic_hobgoblin_grinder":"atk","relic_orc_butcher":"atk","relic_venom_fang":"atk","relic_parrot_beak":"atk","relic_pirate_scimitar":"atk","relic_whirlwind_xbow":"atk","relic_modded_crossbow":"atk","relic_handy_quiver":"atk","relic_yuka_quiver":"atk","relic_bk_lance":"atk","relic_powder_arrow":"atk","relic_elmore_greatsword":"atk"}};
-  var EN = { fire: '火', water: '水', wind: '風', earth: '地', all: '四種' };
+  var EN = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', all: '\u56db\u7a2e' };
   var RESK = { fire: 'resFire', water: 'resWater', wind: 'resWind', earth: 'resEarth' };
   var MAP = {};
   var put = function (k, fx) { MAP[k] = { fx: fx }; };
@@ -1284,18 +1284,18 @@
   K.pet.forEach(function (k) { put(k, PET(PETX[k])); });
 
   
-  var SNAME = { relic_croc_soul: '鱷魚之影', relic_dream_mushroom_soul: '蘑菇之影', relic_dream_flamesoul: '火炎之影', relic_mini_darkelf: '闇精靈之影', relic_zombie_shin: '殭屍', relic_beholder_gaze: '眼魔之影', relic_giantant_antenna: '兵蟻' };
+  var SNAME = { relic_croc_soul: '\u9c77\u9b5a\u4e4b\u5f71', relic_dream_mushroom_soul: '\u8611\u83c7\u4e4b\u5f71', relic_dream_flamesoul: '\u706b\u708e\u4e4b\u5f71', relic_mini_darkelf: '\u95c7\u7cbe\u9748\u4e4b\u5f71', relic_zombie_shin: '\u6bad\u5c4d', relic_beholder_gaze: '\u773c\u9b54\u4e4b\u5f71', relic_giantant_antenna: '\u5175\u87fb' };
   var SUMX = {
     relic_croc_soul: [['splash', { c: [0, 0, 10, 12, 15], p: [0, 0, 30, 40, 50] }]],
     relic_dream_mushroom_soul: [['poison', { c: [0, 0, 10, 10, 10], p: [0, 0, 3, 3, 3], k: [0, 0, 3, 3, 5] }]],
-    relic_dream_flamesoul: [['pulse', { name: '火炎爆發', t: [0, 0, 8, 8, 6], p: [0, 0, 40, 60, 80] }]],
+    relic_dream_flamesoul: [['pulse', { name: '\u706b\u708e\u7206\u767c', t: [0, 0, 8, 8, 6], p: [0, 0, 40, 60, 80] }]],
     relic_mini_darkelf: [['blind', { c: [0, 0, 10, 12, 15], p: [0, 0, 20, 25, 30] }]],
-    relic_zombie_shin: [['summon', { name: '殭屍', p: [0, 0, 20, 30, 40] }]],
-    relic_beholder_gaze: [['pulse', { name: '凝視', t: [0, 0, 6, 6, 5], p: [0, 0, 30, 40, 60] }]],
+    relic_zombie_shin: [['summon', { name: '\u6bad\u5c4d', p: [0, 0, 20, 30, 40] }]],
+    relic_beholder_gaze: [['pulse', { name: '\u51dd\u8996', t: [0, 0, 6, 6, 5], p: [0, 0, 30, 40, 60] }]],
     relic_giantant_antenna: [['double', { c: [0, 0, 6, 8, 10] }]]
   };
   K.sum.forEach(function (k) {
-    put(k, [['summonDmg', { p: [0, 15, 20, 30, 40] }], ['summon', { name: SNAME[k] || '影子', p: [0, 0, 30, 50, 80] }],
+    put(k, [['summonDmg', { p: [0, 15, 20, 30, 40] }], ['summon', { name: SNAME[k] || '\u5f71\u5b50', p: [0, 0, 30, 50, 80] }],
       ['poison', { c: [0, 0, 0, 15, 25], p: [0, 0, 0, 3, 4], k: [0, 0, 0, 3, 5] }], ['teamDmg', { p: [0, 0, 0, 0, 5] }]].concat(SUMX[k] || []));
   });
 
@@ -1307,15 +1307,15 @@
 
   
   K.dr.forEach(function (k) {
-    put(k, [['stat', { k: 'dr', label: '傷害減免', n: [0, 3, 5, 6, 8] }], [K.info[k] === 'magic' ? 'magicCut' : 'physCut', { p: [0, 0, 6, 8, 10] }],
+    put(k, [['stat', { k: 'dr', label: '\u50b7\u5bb3\u6e1b\u514d', n: [0, 3, 5, 6, 8] }], [K.info[k] === 'magic' ? 'magicCut' : 'physCut', { p: [0, 0, 6, 8, 10] }],
       ['bigHitCut', { th: 20, p: [0, 0, 0, 35, 40] }], ['lowHpCut', { th: 30, p: [0, 0, 0, 0, 15] }]]);
   });
 
   
   K.ele.forEach(function (k) {
     var els = String(K.info[k]).split(','), fx = [];
-    if (els[0] === 'all') fx.push(['stat', { k: 'res4', label: '火、水、風、地屬性抗性各', n: [0, 6, 12, 20, 35] }]);
-    else els.forEach(function (e) { fx.push(['stat', { k: RESK[e], label: EN[e] + '屬性抗性', n: [0, 12, 25, 40, 70] }]); });
+    if (els[0] === 'all') fx.push(['stat', { k: 'res4', label: '\u706b\u3001\u6c34\u3001\u98a8\u3001\u5730\u5c6c\u6027\u6297\u6027\u5404', n: [0, 6, 12, 20, 35] }]);
+    else els.forEach(function (e) { fx.push(['stat', { k: RESK[e], label: EN[e] + '\u5c6c\u6027\u6297\u6027', n: [0, 12, 25, 40, 70] }]); });
     els.forEach(function (e) {
       fx.push(['eleCut', { e: e, en: EN[e], p: [0, 0, 10, 15, 20] }]);
       fx.push(['eleAbsorb', { e: e, en: EN[e], c: [0, 0, 0, 15, 25], p: [0, 0, 0, 50, 60] }]);
@@ -1342,7 +1342,7 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'relicmech', name: '遺物新機制', group: '遊戲內容', desc: '遺物強化、昇華後的新機制（回響遺物、種族獵手、屬性機制）' });
+  if (T && T.register) T.register({ id: 'relicmech', name: '\u907a\u7269\u65b0\u6a5f\u5236', group: '\u904a\u6232\u5167\u5bb9', desc: '\u907a\u7269\u5f37\u5316\u3001\u6607\u83ef\u5f8c\u7684\u65b0\u6a5f\u5236\uff08\u56de\u97ff\u907a\u7269\u3001\u7a2e\u65cf\u7375\u624b\u3001\u5c6c\u6027\u6a5f\u5236\uff09' });
   if (T && !T.enabled('relicmech')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
@@ -1353,7 +1353,7 @@
   var on = function () { var p = P(); return !!(p && !p.classicMode); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var r1 = function (x) { return Math.round(x * 10) / 10; };
-  var STAGE_N = ['本體', '+5', '+10', '昇華支配', '昇華支配 +5'];
+  var STAGE_N = ['\u672c\u9ad4', '+5', '+10', '\u6607\u83ef\u652f\u914d', '\u6607\u83ef\u652f\u914d +5'];
   var tier = function (n, a) { return a != null ? (a >= 5 ? 4 : 3) : n >= 10 ? 2 : n >= 5 ? 1 : 0; };
 
   
@@ -1420,7 +1420,7 @@
   var cd = function (o, k, sec) { if (inDeath) sec *= 1 - PGX('save', 0); var t = tk(); if ((o[k] || -1e9) > t - sec * 10) return false; o[k] = t; return true; };
 
   
-  var RACEF = { '人形': ['人形', '亞人', '強盜', '黑暗妖精', '拉斯塔巴德', '黑騎士', '侏儒', '歐姆', '長老', '長者', '法師', '黑暗精靈'], '不死': ['不死', '殭屍', '巫妖', '死神', '吸血鬼'], '惡魔': ['惡魔', '思克巴'], '元素': ['元素', '不死鳥'], '野獸': ['動物', '野獸', '狼人', '蜥蜴人', '奇美拉', '邪惡蜥蜴'], '龍': ['龍', '飛龍'], '蟲蛛': ['昆蟲', '蜘蛛', '毒蠍', '螞蟻'], '魔造': ['魔法生物', '高崙', '變形怪', '眼魔', '墳墓守護者'], '巨人': ['巨人', '食人妖精', '牛人', '歐吉'], '妖怪': ['妖怪'], '異域': ['底比斯', '提卡爾', '喀瑪', '異界生物', '蛇女'], '妖魔': ['妖魔', '哥布林', '卡司特'] };
+  var RACEF = { '\u4eba\u5f62': ['\u4eba\u5f62', '\u4e9e\u4eba', '\u5f37\u76dc', '\u9ed1\u6697\u5996\u7cbe', '\u62c9\u65af\u5854\u5df4\u5fb7', '\u9ed1\u9a0e\u58eb', '\u4f8f\u5112', '\u6b50\u59c6', '\u9577\u8001', '\u9577\u8005', '\u6cd5\u5e2b', '\u9ed1\u6697\u7cbe\u9748'], '\u4e0d\u6b7b': ['\u4e0d\u6b7b', '\u6bad\u5c4d', '\u5deb\u5996', '\u6b7b\u795e', '\u5438\u8840\u9b3c'], '\u60e1\u9b54': ['\u60e1\u9b54', '\u601d\u514b\u5df4'], '\u5143\u7d20': ['\u5143\u7d20', '\u4e0d\u6b7b\u9ce5'], '\u91ce\u7378': ['\u52d5\u7269', '\u91ce\u7378', '\u72fc\u4eba', '\u8725\u8734\u4eba', '\u5947\u7f8e\u62c9', '\u90aa\u60e1\u8725\u8734'], '\u9f8d': ['\u9f8d', '\u98db\u9f8d'], '\u87f2\u86db': ['\u6606\u87f2', '\u8718\u86db', '\u6bd2\u880d', '\u879e\u87fb'], '\u9b54\u9020': ['\u9b54\u6cd5\u751f\u7269', '\u9ad8\u5d19', '\u8b8a\u5f62\u602a', '\u773c\u9b54', '\u58b3\u5893\u5b88\u8b77\u8005'], '\u5de8\u4eba': ['\u5de8\u4eba', '\u98df\u4eba\u5996\u7cbe', '\u725b\u4eba', '\u6b50\u5409'], '\u5996\u602a': ['\u5996\u602a'], '\u7570\u57df': ['\u5e95\u6bd4\u65af', '\u63d0\u5361\u723e', '\u5580\u746a', '\u7570\u754c\u751f\u7269', '\u86c7\u5973'], '\u5996\u9b54': ['\u5996\u9b54', '\u54e5\u5e03\u6797', '\u5361\u53f8\u7279'] };
   var FAMS = Object.keys(RACEF), R2F = {}; FAMS.forEach(function (f) { RACEF[f].forEach(function (r) { R2F[r] = f; }); });
   var famOf = function (m) { return m ? (R2F[m.race] || null) : null; };
   var TMUL = {}, SRCF = {}, SRCMOB = {};
@@ -1454,291 +1454,291 @@
   var petsUp = function () { try { return (typeof petsOutList === 'function' ? petsOutList() : []).filter(function (pt) { return pt && !pt._downed && N(pt.hp) > 0; }); } catch (e) { return []; } };
   var sums = function () { try { return (typeof summonV2List === 'function' ? summonV2List() : []).filter(function (s) { return s && !s._dead && N(s.hp != null ? s.hp : 1) > 0; }); } catch (e) { return []; } };
   def('relic_tamer_petarm', [{ p: 15 }, { p: 20, tn: 2 }, { p: 25, tn: 3, cut: 20 }, { p: 30, tn: 3, cut: 20, last: 50 }], {
-    t: function (o) { return '寵物替隊友擋下的傷害 ' + o.p + '%' + (o.tn ? '；寵物每 20 秒嘲諷身邊 ' + o.tn + ' 隻怪' : '') + (o.cut ? '；寵物受到的傷害 −' + o.cut + '%' : '') + (o.last ? '；寵物倒下前把剩下 HP 的 ' + o.last + '% 變成全隊護盾' : ''); },
+    t: function (o) { return '\u5bf5\u7269\u66ff\u968a\u53cb\u64cb\u4e0b\u7684\u50b7\u5bb3 ' + o.p + '%' + (o.tn ? '\uff1b\u5bf5\u7269\u6bcf 20 \u79d2\u5632\u8af7\u8eab\u908a ' + o.tn + ' \u96bb\u602a' : '') + (o.cut ? '\uff1b\u5bf5\u7269\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.cut + '%' : '') + (o.last ? '\uff1b\u5bf5\u7269\u5012\u4e0b\u524d\u628a\u5269\u4e0b HP \u7684 ' + o.last + '% \u8b8a\u6210\u5168\u968a\u8b77\u76fe' : ''); },
     taken: function (a, o, c) { if (!isPlayer(a) && !isAlly(a)) return c.dmg; var pt = petsUp()[0]; if (!pt) return c.dmg; var mv = c.dmg * (o.p - 10) / 100; if (mv <= 0) return c.dmg; pt.hp = Math.max(1, N(pt.hp) - mv * (1 - N(o.cut) / 100)); return c.dmg - mv; },
-    tick: function (a, o, c) { if (!o.tn || !c.fight || !isPlayer(a)) return; var s = S(a, 'tamer'); if (!cd(s, 'tn', 20)) return; var pt = petsUp()[0]; if (!pt) return; mobs().slice(0, o.tn).forEach(function (m) { try { if (typeof ironGuardTaunt === 'function') ironGuardTaunt(m, pt); } catch (e) {} }); pop('tamer', '寵物嘲諷'); }
+    tick: function (a, o, c) { if (!o.tn || !c.fight || !isPlayer(a)) return; var s = S(a, 'tamer'); if (!cd(s, 'tn', 20)) return; var pt = petsUp()[0]; if (!pt) return; mobs().slice(0, o.tn).forEach(function (m) { try { if (typeof ironGuardTaunt === 'function') ironGuardTaunt(m, pt); } catch (e) {} }); pop('tamer', '\u5bf5\u7269\u5632\u8af7'); }
   });
   def('relic_imp_fang', [{ p: 5 }, { p: 8 }, { p: 12, mp: 1 }, { p: 15, mp: 1, ks: 1 }], {
-    t: function (o) { return '寵物造成傷害的 ' + o.p + '% 回到你身上' + (o.mp ? '（HP 滿時改回 MP）' : '') + (o.ks ? '；寵物打倒怪物後 5 秒吸血 ×2' : ''); },
+    t: function (o) { return '\u5bf5\u7269\u9020\u6210\u50b7\u5bb3\u7684 ' + o.p + '% \u56de\u5230\u4f60\u8eab\u4e0a' + (o.mp ? '\uff08HP \u6eff\u6642\u6539\u56de MP\uff09' : '') + (o.ks ? '\uff1b\u5bf5\u7269\u6253\u5012\u602a\u7269\u5f8c 5 \u79d2\u5438\u8840 ×2' : ''); },
     comp: function (a, o, c) { if (c.src !== 'pet') return 0; var s = S(a, 'imp'), m = (s.ksUntil || 0) > tk() ? 2 : 1, v = c.v * o.p / 100 * m; if (o.mp && hpOf(a) >= mhpOf(a)) setMp(a, mpOf(a) + v * 0.2); else heal(a, v); return 0; },
     kill: function (a, o, c) { if (o.ks && c.bySrc === 'pet') S(a, 'imp').ksUntil = tk() + 50; }
   });
   def('relic_hellhound_chain', [{ c: 10, d: 0.5 }, { c: 15, d: 1 }, { c: 20, d: 1, p: 10 }, { c: 25, d: 1.5, p: 20 }], {
-    t: function (o) { return '寵物命中時 ' + o.c + '% 鎖住目標 ' + o.d + ' 秒' + (o.p ? '；被鎖住的怪受到全隊傷害 +' + o.p + '%' : ''); },
+    t: function (o) { return '\u5bf5\u7269\u547d\u4e2d\u6642 ' + o.c + '% \u9396\u4f4f\u76ee\u6a19 ' + o.d + ' \u79d2' + (o.p ? '\uff1b\u88ab\u9396\u4f4f\u7684\u602a\u53d7\u5230\u5168\u968a\u50b7\u5bb3 +' + o.p + '%' : ''); },
     compHit: function (a, o, c) { if (c.src !== 'pet' || !roll(o.c)) return; if (stat(c.tgt, 'stun', o.d) && o.p) vuln(c.tgt, 'chain', o.p, o.d + 2); }
   });
   def('relic_shepherd_boots', [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 3, rush: 200 }], {
-    t: function (o) { return '場上每多一隻寵物或召喚物，全隊造成的傷害 +' + o.p + '%（最多 5 層）' + (o.rush ? '；滿 5 層時每 30 秒寵物、召喚物一起衝鋒，打全體一次' : ''); },
+    t: function (o) { return '\u5834\u4e0a\u6bcf\u591a\u4e00\u96bb\u5bf5\u7269\u6216\u53ec\u559a\u7269\uff0c\u5168\u968a\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%\uff08\u6700\u591a 5 \u5c64\uff09' + (o.rush ? '\uff1b\u6eff 5 \u5c64\u6642\u6bcf 30 \u79d2\u5bf5\u7269\u3001\u53ec\u559a\u7269\u4e00\u8d77\u885d\u92d2\uff0c\u6253\u5168\u9ad4\u4e00\u6b21' : ''); },
     team: function (a, o) { return o.p * Math.min(5, petsUp().length + sums().length); },
-    tick: function (a, o, c) { if (!o.rush || !c.fight || !isPlayer(a) || petsUp().length + sums().length < 5) return; var s = S(a, 'shep'); if (!cd(s, 'r', 30)) return; var v = panel(a) * o.rush / 100; mobs().forEach(function (m) { hit(m, v); }); pop('shep', '牧群衝鋒'); }
+    tick: function (a, o, c) { if (!o.rush || !c.fight || !isPlayer(a) || petsUp().length + sums().length < 5) return; var s = S(a, 'shep'); if (!cd(s, 'r', 30)) return; var v = panel(a) * o.rush / 100; mobs().forEach(function (m) { hit(m, v); }); pop('shep', '\u7267\u7fa4\u885d\u92d2'); }
   });
   def('relic_collie_fur', [{ c: 10, h: 50 }, { c: 15, h: 70 }, { c: 20, h: 100 }, { c: 25, h: 100, rez: 1 }], {
-    t: function (o) { return '寵物攻擊時 ' + o.c + '% 治療 HP 最低的隊友（' + o.h + '% 寵物攻擊）' + (o.rez ? '；有人倒下時寵物 3 秒後把他拉起來（HP 20%，冷卻 90 秒）' : ''); },
+    t: function (o) { return '\u5bf5\u7269\u653b\u64ca\u6642 ' + o.c + '% \u6cbb\u7642 HP \u6700\u4f4e\u7684\u968a\u53cb\uff08' + o.h + '% \u5bf5\u7269\u653b\u64ca\uff09' + (o.rez ? '\uff1b\u6709\u4eba\u5012\u4e0b\u6642\u5bf5\u7269 3 \u79d2\u5f8c\u628a\u4ed6\u62c9\u8d77\u4f86\uff08HP 20%\uff0c\u51b7\u537b 90 \u79d2\uff09' : ''); },
     compHit: function (a, o, c) { if (c.src !== 'pet' || !roll(o.c)) return; var low = party().sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (low) heal(low, c.v * o.h / 100); },
-    tick: function (a, o, c) { if (!o.rez || !isPlayer(a) || !petsUp().length) return; var s = S(a, 'collie'); var dn = GiranPartyView.combatAllies(a).find(function (x) { return x && x._downed; }); if (!dn) { s.downAt = 0; return; } if (!s.downAt) s.downAt = tk(); if (tk() - s.downAt >= 30 && cd(s, 'rz', 90)) { try { dn._downed = false; dn.curHp = Math.floor(mhpOf(dn) * 0.2); } catch (e) {} s.downAt = 0; pop('collie', '寵物救援'); } }
+    tick: function (a, o, c) { if (!o.rez || !isPlayer(a) || !petsUp().length) return; var s = S(a, 'collie'); var dn = GiranPartyView.combatAllies(a).find(function (x) { return x && x._downed; }); if (!dn) { s.downAt = 0; return; } if (!s.downAt) s.downAt = tk(); if (tk() - s.downAt >= 30 && cd(s, 'rz', 90)) { try { dn._downed = false; dn.curHp = Math.floor(mhpOf(dn) * 0.2); } catch (e) {} s.downAt = 0; pop('collie', '\u5bf5\u7269\u6551\u63f4'); } }
   });
   def('relic_doberman_fang', [{ p: 15 }, { p: 20 }, { p: 30 }, { p: 30, crit: 1 }], {
-    t: function (o) { return '你和寵物打同一個目標時，寵物傷害 +' + o.p + '%' + (o.crit ? '；你爆擊後寵物下一擊傷害 ×1.5' : ''); },
+    t: function (o) { return '\u4f60\u548c\u5bf5\u7269\u6253\u540c\u4e00\u500b\u76ee\u6a19\u6642\uff0c\u5bf5\u7269\u50b7\u5bb3 +' + o.p + '%' + (o.crit ? '\uff1b\u4f60\u7206\u64ca\u5f8c\u5bf5\u7269\u4e0b\u4e00\u64ca\u50b7\u5bb3 ×1.5' : ''); },
     comp: function (a, o, c) { if (c.src !== 'pet') return 0; var s = S(a, 'dob'), add = 0; if (c.tgt === target()) add += o.p; if (s.crit) { s.crit = 0; add += 50; } return add; },
     hit: function (a, o, c) { if (o.crit && c.crit) S(a, 'dob').crit = 1; }
   });
   def('relic_cat_paw', [{ p: 20 }, { p: 30 }, { p: 40 }, { p: 50, inv: 1 }], {
-    t: function (o) { return '寵物倒下時你得到護盾（寵物最大 HP ' + o.p + '%）' + (o.inv ? '；寵物站起來時 5 秒內不會倒下' : ''); },
-    tick: function (a, o) { if (!isPlayer(a)) return; var s = S(a, 'paw'); s.seen = s.seen || new WeakSet(); (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) { if (!pt) return; if (pt._downed && !s.seen.has(pt)) { s.seen.add(pt); shield(a, mhpOf(pt) * o.p / 100, 30); pop('paw', '肉球護符'); } if (!pt._downed && s.seen.has(pt)) { s.seen.delete(pt); if (o.inv) pt._rmInv = tk() + 50; } }); }
+    t: function (o) { return '\u5bf5\u7269\u5012\u4e0b\u6642\u4f60\u5f97\u5230\u8b77\u76fe\uff08\u5bf5\u7269\u6700\u5927 HP ' + o.p + '%\uff09' + (o.inv ? '\uff1b\u5bf5\u7269\u7ad9\u8d77\u4f86\u6642 5 \u79d2\u5167\u4e0d\u6703\u5012\u4e0b' : ''); },
+    tick: function (a, o) { if (!isPlayer(a)) return; var s = S(a, 'paw'); s.seen = s.seen || new WeakSet(); (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) { if (!pt) return; if (pt._downed && !s.seen.has(pt)) { s.seen.add(pt); shield(a, mhpOf(pt) * o.p / 100, 30); pop('paw', '\u8089\u7403\u8b77\u7b26'); } if (!pt._downed && s.seen.has(pt)) { s.seen.delete(pt); if (o.inv) pt._rmInv = tk() + 50; } }); }
   });
   def('relic_fox_scarf', [{ p: 10 }, { p: 15 }, { p: 20 }, { p: 25, mat: 1 }], {
-    t: function (o) { return '寵物在場時，打倒怪物的金幣 +' + o.p + '%' + (o.mat ? '；打倒怪物 1% 多拿一個那張地圖的素材' : ''); },
+    t: function (o) { return '\u5bf5\u7269\u5728\u5834\u6642\uff0c\u6253\u5012\u602a\u7269\u7684\u91d1\u5e63 +' + o.p + '%' + (o.mat ? '\uff1b\u6253\u5012\u602a\u7269 1% \u591a\u62ff\u4e00\u500b\u90a3\u5f35\u5730\u5716\u7684\u7d20\u6750' : ''); },
     gold: function (a, o) { return petsUp().length ? o.p : 0; },
     kill: function (a, o, c) { if (!o.mat || !petsUp().length || !roll(1)) return; try { var l = (MOB_DROPS[c.m.n] || []).filter(function (e) { var d = DB.items[e[0]]; return d && (d.type === 'material' || d.type === 'etc') && !d.relic; }); var e = l[Math.floor(Math.random() * l.length)]; if (e) gainItem(e[0], 1, true, true); } catch (e2) {} }
   });
   
   var tempHit = function (a, m, n) { if (!(n > 0)) return; hit(m, n); };
   def('relic_croc_soul', [{ p: 30 }, { p: 40 }, { p: 50, wet: 1 }, { p: 70, wet: 1, x: 2 }], {
-    t: function (o) { return '召喚物消失時化成水柱，周圍敵人受到它最大 HP ' + o.p + '% 的傷害' + (o.wet ? '並濕身 5 秒' : '') + (o.x ? '；每 30 秒第一次水柱 ×2' : ''); },
-    tick: function (a, o) { if (!isPlayer(a)) return; var s = S(a, 'croc'); var now = sums(); s.prev = s.prev || []; s.prev.forEach(function (sm) { if (now.indexOf(sm) < 0) { var mul = o.x && cd(s, 'x', 30) ? 2 : 1, v = N(sm.mhp || sm.hp || 500) * o.p / 100 * mul; mobs().forEach(function (m) { hit(m, v); if (o.wet) wet(m, 5); }); pop('croc', '水柱'); } }); s.prev = now.slice(); }
+    t: function (o) { return '\u53ec\u559a\u7269\u6d88\u5931\u6642\u5316\u6210\u6c34\u67f1\uff0c\u5468\u570d\u6575\u4eba\u53d7\u5230\u5b83\u6700\u5927 HP ' + o.p + '% \u7684\u50b7\u5bb3' + (o.wet ? '\u4e26\u6fd5\u8eab 5 \u79d2' : '') + (o.x ? '\uff1b\u6bcf 30 \u79d2\u7b2c\u4e00\u6b21\u6c34\u67f1 ×2' : ''); },
+    tick: function (a, o) { if (!isPlayer(a)) return; var s = S(a, 'croc'); var now = sums(); s.prev = s.prev || []; s.prev.forEach(function (sm) { if (now.indexOf(sm) < 0) { var mul = o.x && cd(s, 'x', 30) ? 2 : 1, v = N(sm.mhp || sm.hp || 500) * o.p / 100 * mul; mobs().forEach(function (m) { hit(m, v); if (o.wet) wet(m, 5); }); pop('croc', '\u6c34\u67f1'); } }); s.prev = now.slice(); }
   });
   def('relic_dream_mushroom_soul', [{ c: 10, p: 1 }, { c: 15, p: 1, jump: 1 }, { c: 20, p: 1.5, jump: 2 }, { c: 25, p: 2, jump: 2, sprout: 3 }], {
-    t: function (o) { return '召喚物命中時 ' + o.c + '% 讓目標中孢子毒（每秒你傷害的 ' + o.p + '%，8 秒）' + (o.jump ? '，毒會跳到旁邊 ' + o.jump + ' 隻' : '') + (o.sprout ? '；中毒的怪倒下時長出蘑菇，20 秒內幫你打（最多 3 隻）' : ''); },
+    t: function (o) { return '\u53ec\u559a\u7269\u547d\u4e2d\u6642 ' + o.c + '% \u8b93\u76ee\u6a19\u4e2d\u5b62\u5b50\u6bd2\uff08\u6bcf\u79d2\u4f60\u50b7\u5bb3\u7684 ' + o.p + '%\uff0c8 \u79d2\uff09' + (o.jump ? '\uff0c\u6bd2\u6703\u8df3\u5230\u65c1\u908a ' + o.jump + ' \u96bb' : '') + (o.sprout ? '\uff1b\u4e2d\u6bd2\u7684\u602a\u5012\u4e0b\u6642\u9577\u51fa\u8611\u83c7\uff0c20 \u79d2\u5167\u5e6b\u4f60\u6253\uff08\u6700\u591a 3 \u96bb\uff09' : ''); },
     compHit: function (a, o, c) { if (c.src !== 'summon' || !roll(o.c)) return; var per = panel(a) * o.p / 100; dot(c.tgt, a, 'spore', per, 8, 1); if (o.jump) others(c.tgt, o.jump).forEach(function (m) { dot(m, a, 'spore', per, 8, 1); }); },
-    kill: function (a, o, c) { if (!o.sprout || !dotLayers(c.m, 'spore', a)) return; var s = S(a, 'mush'); s.l = (s.l || []).filter(function (x) { return x > tk(); }); if (s.l.length < o.sprout) { s.l.push(tk() + 200); pop('mush', '蘑菇長出來了'); } },
+    kill: function (a, o, c) { if (!o.sprout || !dotLayers(c.m, 'spore', a)) return; var s = S(a, 'mush'); s.l = (s.l || []).filter(function (x) { return x > tk(); }); if (s.l.length < o.sprout) { s.l.push(tk() + 200); pop('mush', '\u8611\u83c7\u9577\u51fa\u4f86\u4e86'); } },
     tick: function (a, o, c) { if (!o.sprout || !c.fight) return; var s = S(a, 'mush'); var n = (s.l || []).filter(function (x) { return x > tk(); }).length; if (n && tk() % 20 === 0) { var tg = target(); if (tg) tempHit(a, tg, panel(a) * 0.2 * n); } }
   });
   def('relic_dream_flamesoul', [{ p: 2 }, { p: 3 }, { p: 4 }, { p: 5, giant: 1 }], {
-    t: function (o) { return '場上每隻召喚物讓你的魔法傷害 +' + o.p + '%（最多 5 隻）' + (o.giant ? '；滿 5 隻時每 60 秒合體成火炎巨靈 10 秒（每 3 秒火風暴）' : ''); },
+    t: function (o) { return '\u5834\u4e0a\u6bcf\u96bb\u53ec\u559a\u7269\u8b93\u4f60\u7684\u9b54\u6cd5\u50b7\u5bb3 +' + o.p + '%\uff08\u6700\u591a 5 \u96bb\uff09' + (o.giant ? '\uff1b\u6eff 5 \u96bb\u6642\u6bcf 60 \u79d2\u5408\u9ad4\u6210\u706b\u708e\u5de8\u9748 10 \u79d2\uff08\u6bcf 3 \u79d2\u706b\u98a8\u66b4\uff09' : ''); },
     dmg: function (a, o, c) { return c.kind === 'magic' ? o.p * Math.min(5, sums().length) : 0; },
-    tick: function (a, o, c) { if (!o.giant || !c.fight || !isPlayer(a)) return; var s = S(a, 'flame'); if (sums().length >= 5 && cd(s, 'g', 60)) { s.until = tk() + 100; pop('flame', '火炎巨靈'); } if ((s.until || 0) > tk() && tk() % 30 === 0) mobs().forEach(function (m) { hit(m, panel(a) * 1.5); }); }
+    tick: function (a, o, c) { if (!o.giant || !c.fight || !isPlayer(a)) return; var s = S(a, 'flame'); if (sums().length >= 5 && cd(s, 'g', 60)) { s.until = tk() + 100; pop('flame', '\u706b\u708e\u5de8\u9748'); } if ((s.until || 0) > tk() && tk() % 30 === 0) mobs().forEach(function (m) { hit(m, panel(a) * 1.5); }); }
   });
   def('relic_mini_darkelf', [{ x: 1 }, { x: 1, bl: 2 }, { x: 1, bl: 3 }, { x: 1, bl: 3, hide: 1 }], {
-    t: function (o) { return '召喚物對每個目標的第一擊傷害 ×2' + (o.bl ? '並致盲 ' + o.bl + ' 秒（攻擊 30% 落空）' : '') + (o.hide ? '；召喚物每 20 秒隱身 3 秒，期間傷害 ×2' : ''); },
+    t: function (o) { return '\u53ec\u559a\u7269\u5c0d\u6bcf\u500b\u76ee\u6a19\u7684\u7b2c\u4e00\u64ca\u50b7\u5bb3 ×2' + (o.bl ? '\u4e26\u81f4\u76f2 ' + o.bl + ' \u79d2\uff08\u653b\u64ca 30% \u843d\u7a7a\uff09' : '') + (o.hide ? '\uff1b\u53ec\u559a\u7269\u6bcf 20 \u79d2\u96b1\u8eab 3 \u79d2\uff0c\u671f\u9593\u50b7\u5bb3 ×2' : ''); },
     comp: function (a, o, c) { if (c.src !== 'summon') return 0; var m = mk(c.tgt), add = 0; if (!m.de) { m.de = 1; add += 100; if (o.bl) m.blind = tk() + o.bl * 10; } if (o.hide) { var s = S(a, 'de'); if (cd(s, 'h', 20)) s.until = tk() + 30; if ((s.until || 0) > tk()) add += 100; } return add; }
   });
   def('relic_zombie_shin', [{ c: 5, n: 2, d: 20 }, { c: 8, n: 3, d: 20 }, { c: 10, n: 4, d: 30 }, { c: 12, n: 5, d: 30, bite: 200 }], {
-    t: function (o) { return '打倒的一般怪 ' + o.c + '% 復活成殭屍跟著打 ' + o.d + ' 秒（最多 ' + o.n + ' 隻）' + (o.bite ? '；殭屍倒下時咬周圍的怪' : ''); },
-    kill: function (a, o, c) { if (c.m.boss || !roll(o.c)) return; var s = S(a, 'zom'); s.l = (s.l || []).filter(function (x) { return x > tk(); }); if (s.l.length < o.n) { s.l.push(tk() + o.d * 10); pop('zom', '殭屍爬起來了'); } },
+    t: function (o) { return '\u6253\u5012\u7684\u4e00\u822c\u602a ' + o.c + '% \u5fa9\u6d3b\u6210\u6bad\u5c4d\u8ddf\u8457\u6253 ' + o.d + ' \u79d2\uff08\u6700\u591a ' + o.n + ' \u96bb\uff09' + (o.bite ? '\uff1b\u6bad\u5c4d\u5012\u4e0b\u6642\u54ac\u5468\u570d\u7684\u602a' : ''); },
+    kill: function (a, o, c) { if (c.m.boss || !roll(o.c)) return; var s = S(a, 'zom'); s.l = (s.l || []).filter(function (x) { return x > tk(); }); if (s.l.length < o.n) { s.l.push(tk() + o.d * 10); pop('zom', '\u6bad\u5c4d\u722c\u8d77\u4f86\u4e86'); } },
     tick: function (a, o, c) { var s = S(a, 'zom'); if (!s.l || !s.l.length) return; var t = tk(), live = s.l.filter(function (x) { return x > t; }); if (o.bite && live.length < s.l.length) mobs().forEach(function (m) { hit(m, panel(a) * 0.4 * (s.l.length - live.length)); }); s.l = live; if (c.fight && live.length && t % 20 === 0) { var tg = target(); if (tg) tempHit(a, tg, panel(a) * 0.15 * live.length); } }
   });
   def('relic_beholder_gaze', [{ c: 20 }, { c: 30 }, { c: 40 }, { c: 50, gaze: 1 }], {
-    t: function (o) { return '你的控制打中時，召喚物 ' + o.c + '% 在同一目標再補一次（時間延長 1 秒）' + (o.gaze ? '；每 15 秒凝視全體 1 秒石化（頭目改成短暫硬直）' : ''); },
+    t: function (o) { return '\u4f60\u7684\u63a7\u5236\u6253\u4e2d\u6642\uff0c\u53ec\u559a\u7269 ' + o.c + '% \u5728\u540c\u4e00\u76ee\u6a19\u518d\u88dc\u4e00\u6b21\uff08\u6642\u9593\u5ef6\u9577 1 \u79d2\uff09' + (o.gaze ? '\uff1b\u6bcf 15 \u79d2\u51dd\u8996\u5168\u9ad4 1 \u79d2\u77f3\u5316\uff08\u982d\u76ee\u6539\u6210\u77ed\u66ab\u786c\u76f4\uff09' : ''); },
     hit: function (a, o, c) { if (!sums().length || !hasHard(c.tgt) || !roll(o.c)) return; var s = c.tgt.st; ['stun', 'freeze', 'stone', 'paralyze'].forEach(function (k) { if (s[k] > 0) s[k] += 10; }); },
-    tick: function (a, o, c) { if (!o.gaze || !c.fight || !sums().length) return; if (cd(S(a, 'gaze'), 'g', 15)) { mobs().forEach(function (m) { stat(m, 'stone', 1); }); pop('gaze', '凝視'); } }
+    tick: function (a, o, c) { if (!o.gaze || !c.fight || !sums().length) return; if (cd(S(a, 'gaze'), 'g', 15)) { mobs().forEach(function (m) { stat(m, 'stone', 1); }); pop('gaze', '\u51dd\u8996'); } }
   });
   def('relic_giantant_antenna', [{ n: 1, egg: 0 }, { n: 1, egg: 20 }, { n: 2, egg: 30 }, { n: 2, egg: 100, two: 1 }], {
-    t: function (o) { return '小兵蟻：召喚物在場時每 3 秒對目標攻擊 ' + o.n + ' 次（你傷害的 15%）' + (o.egg ? '；召喚物消失時 ' + o.egg + '% 再生出 ' + (o.two ? 2 : 1) + ' 隻小兵蟻（10 秒）' : ''); },
+    t: function (o) { return '\u5c0f\u5175\u87fb\uff1a\u53ec\u559a\u7269\u5728\u5834\u6642\u6bcf 3 \u79d2\u5c0d\u76ee\u6a19\u653b\u64ca ' + o.n + ' \u6b21\uff08\u4f60\u50b7\u5bb3\u7684 15%\uff09' + (o.egg ? '\uff1b\u53ec\u559a\u7269\u6d88\u5931\u6642 ' + o.egg + '% \u518d\u751f\u51fa ' + (o.two ? 2 : 1) + ' \u96bb\u5c0f\u5175\u87fb\uff0810 \u79d2\uff09' : ''); },
     tick: function (a, o, c) { if (!isPlayer(a)) return; var s = S(a, 'ant'), now = sums(); s.prev = s.prev || []; if (o.egg) s.prev.forEach(function (sm) { if (now.indexOf(sm) < 0 && roll(o.egg)) { s.l = (s.l || []); s.l.push(tk() + 100); if (o.two) s.l.push(tk() + 100); } }); s.prev = now.slice(); if (!c.fight || tk() % 30) return; var tg = target(); if (!tg) return; var k = (now.length ? o.n : 0) + (s.l || []).filter(function (x) { return x > tk(); }).length; if (k) tempHit(a, tg, panel(a) * 0.15 * k); }
   });
   
   var lowest = function () { return party().sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; };
   def('relic_doro_vitality', [{ p: 20 }, { p: 30 }, { p: 40, cap: 15 }, { p: 50, cap: 20, burst: 1 }], {
-    t: function (o) { return '你的治療超過的部分 ' + o.p + '% 變成護盾' + (o.burst ? '；護盾被打破時對周圍敵人造成護盾量的傷害' : ''); },
+    t: function (o) { return '\u4f60\u7684\u6cbb\u7642\u8d85\u904e\u7684\u90e8\u5206 ' + o.p + '% \u8b8a\u6210\u8b77\u76fe' + (o.burst ? '\uff1b\u8b77\u76fe\u88ab\u6253\u7834\u6642\u5c0d\u5468\u570d\u6575\u4eba\u9020\u6210\u8b77\u76fe\u91cf\u7684\u50b7\u5bb3' : ''); },
     healOut: function (a, o, c) { if (c.over > 0) { shield(c.to, c.over * o.p / 100, o.cap || 10); if (o.burst) S(a, 'doro').sh = c.over * o.p / 100; } }
   });
   def('relic_troll_regen_ring', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 20, big: 1 }], {
-    t: function (o) { return 'HP 每少 10%，每 5 秒回復最大 HP 的 ' + r1(o.p / 10) + '%' + (o.big ? '；HP 低於 20% 時 3 秒內回最大 HP 50%（冷卻 120 秒）' : ''); },
-    tick: function (a, o) { var s = S(a, 'troll'), t = tk(); if (t % 50 === 0) { var miss = Math.floor((1 - hpOf(a) / mhpOf(a)) * 10); if (miss > 0) heal(a, mhpOf(a) * o.p / 1000 * miss); } if (o.big && hpOf(a) > 0 && hpOf(a) < mhpOf(a) * 0.2 && cd(s, 'b', 120)) { s.bu = t + 30; pop('troll', '再生'); } if ((s.bu || 0) > t) heal(a, mhpOf(a) * 0.5 / 30); }
+    t: function (o) { return 'HP \u6bcf\u5c11 10%\uff0c\u6bcf 5 \u79d2\u56de\u5fa9\u6700\u5927 HP \u7684 ' + r1(o.p / 10) + '%' + (o.big ? '\uff1bHP \u4f4e\u65bc 20% \u6642 3 \u79d2\u5167\u56de\u6700\u5927 HP 50%\uff08\u51b7\u537b 120 \u79d2\uff09' : ''); },
+    tick: function (a, o) { var s = S(a, 'troll'), t = tk(); if (t % 50 === 0) { var miss = Math.floor((1 - hpOf(a) / mhpOf(a)) * 10); if (miss > 0) heal(a, mhpOf(a) * o.p / 1000 * miss); } if (o.big && hpOf(a) > 0 && hpOf(a) < mhpOf(a) * 0.2 && cd(s, 'b', 120)) { s.bu = t + 30; pop('troll', '\u518d\u751f'); } if ((s.bu || 0) > t) heal(a, mhpOf(a) * 0.5 / 30); }
   });
   def('relic_crescent_earring', [{ p: 10 }, { p: 15 }, { p: 20 }, { p: 30, cave: 30 }], {
-    t: function (o) { return '你治療別人時，自己回那個量的 ' + o.p + '%' + (o.cave ? '；洞窟、地下城裡你的治療量 +30%' : ''); },
+    t: function (o) { return '\u4f60\u6cbb\u7642\u5225\u4eba\u6642\uff0c\u81ea\u5df1\u56de\u90a3\u500b\u91cf\u7684 ' + o.p + '%' + (o.cave ? '\uff1b\u6d1e\u7a9f\u3001\u5730\u4e0b\u57ce\u88e1\u4f60\u7684\u6cbb\u7642\u91cf +30%' : ''); },
     healOut: function (a, o, c) { if (c.to !== a && c.amt > 0) heal(a, c.amt * o.p / 100); },
-    healMul: function (a, o) { if (!o.cave) return 0; var k = String((typeof mapState !== 'undefined' && mapState.current) || ''); return /cave|dungeon|tower|tomb|lair|hell|abyss|洞|塔/.test(k) ? o.cave : 0; }
+    healMul: function (a, o) { if (!o.cave) return 0; var k = String((typeof mapState !== 'undefined' && mapState.current) || ''); return /cave|dungeon|tower|tomb|lair|hell|abyss|\u6d1e|\u5854/.test(k) ? o.cave : 0; }
   });
   def('relic_kasta_hump', [{ p: 10 }, { p: 15 }, { p: 20, x: 1.2 }, { p: 20, x: 1.2, steal: 1 }], {
-    t: function (o) { return '你受到的治療 ' + o.p + '% 分給 HP 最低的隊友' + (o.x ? '（分出去的量 ×' + o.x + '）' : '') + (o.steal ? '；隊友倒下時把他的增益吸到你身上' : ''); },
+    t: function (o) { return '\u4f60\u53d7\u5230\u7684\u6cbb\u7642 ' + o.p + '% \u5206\u7d66 HP \u6700\u4f4e\u7684\u968a\u53cb' + (o.x ? '\uff08\u5206\u51fa\u53bb\u7684\u91cf ×' + o.x + '\uff09' : '') + (o.steal ? '\uff1b\u968a\u53cb\u5012\u4e0b\u6642\u628a\u4ed6\u7684\u589e\u76ca\u5438\u5230\u4f60\u8eab\u4e0a' : ''); },
     healIn: function (a, o, c) { var l = party().filter(function (x) { return x !== a; }).sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (l && c.amt > 0) heal(l, c.amt * o.p / 100 * (o.x || 1)); }
   });
   def('relic_black_gale', [{ c: 10, p: 5 }, { c: 15, p: 8 }, { c: 20, p: 10 }, { c: 25, p: 10, all: 15 }], {
-    t: function (o) { return '一般攻擊命中時 ' + o.c + '% 治療 HP 最低的隊友（你傷害的 ' + o.p + '%）' + (o.all ? '；每打 15 下全體治療（你傷害的 30%）' : ''); },
-    hit: function (a, o, c) { if (c.kind === 'magic') return; if (roll(o.c)) { var l = lowest(); if (l) heal(l, c.v * o.p / 100); } if (o.all) { var s = S(a, 'gale'); s.n = N(s.n) + 1; if (s.n >= o.all) { s.n = 0; party().forEach(function (x) { heal(x, c.v * 0.3); }); pop('gale', '疾風治療'); } } }
+    t: function (o) { return '\u4e00\u822c\u653b\u64ca\u547d\u4e2d\u6642 ' + o.c + '% \u6cbb\u7642 HP \u6700\u4f4e\u7684\u968a\u53cb\uff08\u4f60\u50b7\u5bb3\u7684 ' + o.p + '%\uff09' + (o.all ? '\uff1b\u6bcf\u6253 15 \u4e0b\u5168\u9ad4\u6cbb\u7642\uff08\u4f60\u50b7\u5bb3\u7684 30%\uff09' : ''); },
+    hit: function (a, o, c) { if (c.kind === 'magic') return; if (roll(o.c)) { var l = lowest(); if (l) heal(l, c.v * o.p / 100); } if (o.all) { var s = S(a, 'gale'); s.n = N(s.n) + 1; if (s.n >= o.all) { s.n = 0; party().forEach(function (x) { heal(x, c.v * 0.3); }); pop('gale', '\u75be\u98a8\u6cbb\u7642'); } } }
   });
   def('relic_bear_vitality', [{ p: 1 }, { p: 1.5 }, { p: 2 }, { p: 3, full: 10 }], {
-    t: function (o) { return '全隊每 10 秒回復你最大 HP 的 ' + o.p + '%' + (o.full ? '；你 HP 全滿時全隊受到的傷害 −10%' : ''); },
+    t: function (o) { return '\u5168\u968a\u6bcf 10 \u79d2\u56de\u5fa9\u4f60\u6700\u5927 HP \u7684 ' + o.p + '%' + (o.full ? '\uff1b\u4f60 HP \u5168\u6eff\u6642\u5168\u968a\u53d7\u5230\u7684\u50b7\u5bb3 \u221210%' : ''); },
     tick: function (a, o) { if (tk() % 100 === 0) party().forEach(function (x) { heal(x, mhpOf(a) * o.p / 100); }); },
     teamCut: function (a, o) { return o.full && hpOf(a) >= mhpOf(a) ? o.full : 0; }
   });
   def('relic_bandit_token', [{ p: 1 }, { p: 1.5, c: 10 }, { p: 2, c: 15 }, { p: 2, c: 20, team: 1 }], {
-    t: function (o) { return '打倒怪物回 HP ' + o.p + '%' + (o.c ? '；' + o.c + '% 搶到戰利品：' + (o.team ? '全隊' : '你') + ' 10 秒傷害 +10%' : ''); },
-    kill: function (a, o) { heal(a, mhpOf(a) * o.p / 100); if (o.c && roll(o.c)) { var s = S(a, 'band'); s.until = tk() + 100; s.team = !!o.team; pop('band', '搶到了'); } },
+    t: function (o) { return '\u6253\u5012\u602a\u7269\u56de HP ' + o.p + '%' + (o.c ? '\uff1b' + o.c + '% \u6436\u5230\u6230\u5229\u54c1\uff1a' + (o.team ? '\u5168\u968a' : '\u4f60') + ' 10 \u79d2\u50b7\u5bb3 +10%' : ''); },
+    kill: function (a, o) { heal(a, mhpOf(a) * o.p / 100); if (o.c && roll(o.c)) { var s = S(a, 'band'); s.until = tk() + 100; s.team = !!o.team; pop('band', '\u6436\u5230\u4e86'); } },
     dmg: function (a, o) { var s = S(a, 'band'); return (s.until || 0) > tk() ? 10 : 0; },
     team: function (a, o) { var s = S(a, 'band'); return s.team && (s.until || 0) > tk() ? 10 : 0; }
   });
   def('relic_mermaid_tear', [{ p: 5 }, { p: 8 }, { p: 10 }, { p: 10, song: 15 }], {
-    t: function (o) { return '你的治療也幫目標回 MP（治療量的 ' + o.p + '%）' + (o.song ? '；每 30 秒全隊回 MP 15%' : ''); },
+    t: function (o) { return '\u4f60\u7684\u6cbb\u7642\u4e5f\u5e6b\u76ee\u6a19\u56de MP\uff08\u6cbb\u7642\u91cf\u7684 ' + o.p + '%\uff09' + (o.song ? '\uff1b\u6bcf 30 \u79d2\u5168\u968a\u56de MP 15%' : ''); },
     healOut: function (a, o, c) { if (c.amt > 0) setMp(c.to, mpOf(c.to) + c.amt * o.p / 100); },
     tick: function (a, o) { if (o.song && cd(S(a, 'mer'), 's', 30)) party().forEach(function (x) { setMp(x, mpOf(x) + N(x.mmp) * 0.15); }); }
   });
   def('relic_mana_spring_boots', [{ p: 5 }, { p: 8 }, { p: 10 }, { p: 12, free: 1 }], {
-    t: function (o) { return 'MP 滿的時候每 5 秒得到護盾（最大 MP ' + o.p + '%）' + (o.free ? '；護盾被打破時回 MP 15%' : ''); },
+    t: function (o) { return 'MP \u6eff\u7684\u6642\u5019\u6bcf 5 \u79d2\u5f97\u5230\u8b77\u76fe\uff08\u6700\u5927 MP ' + o.p + '%\uff09' + (o.free ? '\uff1b\u8b77\u76fe\u88ab\u6253\u7834\u6642\u56de MP 15%' : ''); },
     tick: function (a, o) { if (!isPlayer(a) || N(a.mmp) <= 0) return; if (mpOf(a) >= N(a.mmp) && tk() % 50 === 0) shield(a, N(a.mmp) * o.p / 100, 25); }
   });
   def('relic_evilchest_relic', [{ t: 30 }, { t: 20 }, { t: 15 }, { t: 15, jack: 10 }], {
-    t: function (o) { return '每 ' + o.t + ' 秒開寶箱：隨機一個增益 10 秒（傷害 +10%、減傷 +10%、回 HP 5%、回 MP 5%）' + (o.jack ? '；10% 開出大獎，四種同時生效' : ''); },
-    tick: function (a, o, c) { var s = S(a, 'chest'); if (!c.fight || !cd(s, 'o', o.t)) return; var all = o.jack && roll(o.jack), r = Math.floor(Math.random() * 4); s.until = tk() + 100; s.dmg = all || r === 0; s.cut = all || r === 1; if (all || r === 2) heal(a, mhpOf(a) * 0.05); if (all || r === 3) setMp(a, mpOf(a) + N(a.mmp) * 0.05); pop('chest', all ? '大獎！' : '開寶箱'); },
+    t: function (o) { return '\u6bcf ' + o.t + ' \u79d2\u958b\u5bf6\u7bb1\uff1a\u96a8\u6a5f\u4e00\u500b\u589e\u76ca 10 \u79d2\uff08\u50b7\u5bb3 +10%\u3001\u6e1b\u50b7 +10%\u3001\u56de HP 5%\u3001\u56de MP 5%\uff09' + (o.jack ? '\uff1b10% \u958b\u51fa\u5927\u734e\uff0c\u56db\u7a2e\u540c\u6642\u751f\u6548' : ''); },
+    tick: function (a, o, c) { var s = S(a, 'chest'); if (!c.fight || !cd(s, 'o', o.t)) return; var all = o.jack && roll(o.jack), r = Math.floor(Math.random() * 4); s.until = tk() + 100; s.dmg = all || r === 0; s.cut = all || r === 1; if (all || r === 2) heal(a, mhpOf(a) * 0.05); if (all || r === 3) setMp(a, mpOf(a) + N(a.mmp) * 0.05); pop('chest', all ? '\u5927\u734e\uff01' : '\u958b\u5bf6\u7bb1'); },
     dmg: function (a) { var s = S(a, 'chest'); return s.dmg && (s.until || 0) > tk() ? 10 : 0; },
     cut: function (a) { var s = S(a, 'chest'); return s.cut && (s.until || 0) > tk() ? 10 : 0; }
   });
   def('relic_paper_cloak', [{ x: 1, cd: 120 }, { x: 1.5, cd: 90 }, { x: 2, cd: 60 }, { x: 2, cd: 60, decoy: 1 }], {
-    t: function (o) { return '受到致命傷時改扣 MP（每 1 MP 擋 ' + o.x + ' HP，冷卻 ' + o.cd + ' 秒）' + (o.decoy ? '；擋下後 3 秒紙人幫你吸引攻擊（受到的傷害 −50%）' : ''); },
-    taken: function (a, o, c) { if (!isPlayer(a) || c.dmg < hpOf(a)) return c.dmg; var s = S(a, 'paper'); if (!cd(s, 'u', o.cd)) return c.dmg; var need = (c.dmg - hpOf(a) + 1) / o.x, mp = mpOf(a); if (mp <= 0) return c.dmg; var use = Math.min(mp, need); setMp(a, mp - use); if (o.decoy) s.decoy = tk() + 30; pop('paper', '紙替身'); return Math.max(0, c.dmg - use * o.x); },
+    t: function (o) { return '\u53d7\u5230\u81f4\u547d\u50b7\u6642\u6539\u6263 MP\uff08\u6bcf 1 MP \u64cb ' + o.x + ' HP\uff0c\u51b7\u537b ' + o.cd + ' \u79d2\uff09' + (o.decoy ? '\uff1b\u64cb\u4e0b\u5f8c 3 \u79d2\u7d19\u4eba\u5e6b\u4f60\u5438\u5f15\u653b\u64ca\uff08\u53d7\u5230\u7684\u50b7\u5bb3 \u221250%\uff09' : ''); },
+    taken: function (a, o, c) { if (!isPlayer(a) || c.dmg < hpOf(a)) return c.dmg; var s = S(a, 'paper'); if (!cd(s, 'u', o.cd)) return c.dmg; var need = (c.dmg - hpOf(a) + 1) / o.x, mp = mpOf(a); if (mp <= 0) return c.dmg; var use = Math.min(mp, need); setMp(a, mp - use); if (o.decoy) s.decoy = tk() + 30; pop('paper', '\u7d19\u66ff\u8eab'); return Math.max(0, c.dmg - use * o.x); },
     cut: function (a, o) { return o.decoy && (S(a, 'paper').decoy || 0) > tk() ? 50 : 0; }
   });
   def('relic_wither_amulet', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 15, low: 50 }], {
-    t: function (o) { return 'MP 低於 20% 時，每 3 秒用 HP 2% 換 MP 4%；這時魔法傷害 +' + o.p + '%' + (o.low ? '；HP 低於 30% 時魔法傷害再 +50%' : ''); },
+    t: function (o) { return 'MP \u4f4e\u65bc 20% \u6642\uff0c\u6bcf 3 \u79d2\u7528 HP 2% \u63db MP 4%\uff1b\u9019\u6642\u9b54\u6cd5\u50b7\u5bb3 +' + o.p + '%' + (o.low ? '\uff1bHP \u4f4e\u65bc 30% \u6642\u9b54\u6cd5\u50b7\u5bb3\u518d +50%' : ''); },
     tick: function (a, o) { if (!isPlayer(a) || N(a.mmp) <= 0 || tk() % 30) return; if (mpOf(a) < N(a.mmp) * 0.2 && hpOf(a) > mhpOf(a) * 0.1) { a.hp -= Math.floor(mhpOf(a) * 0.02); setMp(a, mpOf(a) + N(a.mmp) * 0.04); } },
     dmg: function (a, o, c) { if (c.kind !== 'magic') return 0; var add = mpOf(a) < N(a.mmp) * 0.2 ? o.p : 0; if (o.low && hpOf(a) < mhpOf(a) * 0.3) add += o.low; return add; }
   });
   def('relic_dark_manaball', [{ p: 10 }, { p: 15 }, { p: 20 }, { p: 30, blast: 1 }], {
-    t: function (o) { return '被魔法打中時，那一下的 ' + o.p + '% 變成 MP' + (o.blast ? '；MP 滿時把吸收量轟回全體敵人（冷卻 20 秒）' : ''); },
-    taken: function (a, o, c) { if (c.kind !== 'magic') return c.dmg; var v = c.dmg * o.p / 100, s = S(a, 'mball'); setMp(a, mpOf(a) + v); s.acc = N(s.acc) + v; if (o.blast && mpOf(a) >= N(a.mmp) && cd(s, 'b', 20)) { var bv = s.acc; s.acc = 0; mobs().forEach(function (m) { hit(m, bv); }); pop('mball', '魔力反轟'); } return c.dmg; }
+    t: function (o) { return '\u88ab\u9b54\u6cd5\u6253\u4e2d\u6642\uff0c\u90a3\u4e00\u4e0b\u7684 ' + o.p + '% \u8b8a\u6210 MP' + (o.blast ? '\uff1bMP \u6eff\u6642\u628a\u5438\u6536\u91cf\u8f5f\u56de\u5168\u9ad4\u6575\u4eba\uff08\u51b7\u537b 20 \u79d2\uff09' : ''); },
+    taken: function (a, o, c) { if (c.kind !== 'magic') return c.dmg; var v = c.dmg * o.p / 100, s = S(a, 'mball'); setMp(a, mpOf(a) + v); s.acc = N(s.acc) + v; if (o.blast && mpOf(a) >= N(a.mmp) && cd(s, 'b', 20)) { var bv = s.acc; s.acc = 0; mobs().forEach(function (m) { hit(m, bv); }); pop('mball', '\u9b54\u529b\u53cd\u8f5f'); } return c.dmg; }
   });
   def('relic_orin_ring', [{ p: 10 }, { p: 15 }, { p: 20 }, { p: 20, oath: 1 }], {
-    t: function (o) { return '和第一位傭兵互相分享 ' + o.p + '% 的治療' + (o.oath ? '；其中一人倒下時另一人 10 秒傷害 ×2，並把他拉起來（HP 30%，每張地圖一次）' : ''); },
+    t: function (o) { return '\u548c\u7b2c\u4e00\u4f4d\u50ad\u5175\u4e92\u76f8\u5206\u4eab ' + o.p + '% \u7684\u6cbb\u7642' + (o.oath ? '\uff1b\u5176\u4e2d\u4e00\u4eba\u5012\u4e0b\u6642\u53e6\u4e00\u4eba 10 \u79d2\u50b7\u5bb3 ×2\uff0c\u4e26\u628a\u4ed6\u62c9\u8d77\u4f86\uff08HP 30%\uff0c\u6bcf\u5f35\u5730\u5716\u4e00\u6b21\uff09' : ''); },
     healIn: function (a, o, c) { var p = P(), mate = isPlayer(a) ? (p.allies || [])[0] : p; if (mate && mate !== a && c.amt > 0) heal(mate, c.amt * o.p / 100); },
-    tick: function (a, o) { if (!o.oath || !isPlayer(a)) return; var s = S(a, 'orin'), mate = (a.allies || [])[0], mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; s.used = 0; } if (mate && mate._downed && !s.used) { s.used = 1; s.until = tk() + 100; try { mate._downed = false; mate.curHp = Math.floor(mhpOf(mate) * 0.3); } catch (e) {} pop('orin', '誓約'); } },
+    tick: function (a, o) { if (!o.oath || !isPlayer(a)) return; var s = S(a, 'orin'), mate = (a.allies || [])[0], mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; s.used = 0; } if (mate && mate._downed && !s.used) { s.used = 1; s.until = tk() + 100; try { mate._downed = false; mate.curHp = Math.floor(mhpOf(mate) * 0.3); } catch (e) {} pop('orin', '\u8a93\u7d04'); } },
     dmg: function (a) { return (S(a, 'orin').until || 0) > tk() ? 100 : 0; }
   });
   def('relic_lizard_scale', [{ t: 60, p: 5 }, { t: 45, p: 8 }, { t: 30, p: 10 }, { t: 30, p: 10, husk: 1 }], {
-    t: function (o) { return '每 ' + o.t + ' 秒蛻皮：解除異常狀態、回 MP ' + o.p + '%' + (o.husk ? '；蛻皮後 2 秒受到的傷害 −50%' : ''); },
-    tick: function (a, o, c) { var s = S(a, 'liz'); if (!c.fight || !cd(s, 'm', o.t)) return; cleanse(a, 9); setMp(a, mpOf(a) + N(a.mmp) * o.p / 100); if (o.husk) s.husk = tk() + 20; pop('liz', '蛻皮'); },
+    t: function (o) { return '\u6bcf ' + o.t + ' \u79d2\u86fb\u76ae\uff1a\u89e3\u9664\u7570\u5e38\u72c0\u614b\u3001\u56de MP ' + o.p + '%' + (o.husk ? '\uff1b\u86fb\u76ae\u5f8c 2 \u79d2\u53d7\u5230\u7684\u50b7\u5bb3 \u221250%' : ''); },
+    tick: function (a, o, c) { var s = S(a, 'liz'); if (!c.fight || !cd(s, 'm', o.t)) return; cleanse(a, 9); setMp(a, mpOf(a) + N(a.mmp) * o.p / 100); if (o.husk) s.husk = tk() + 20; pop('liz', '\u86fb\u76ae'); },
     cut: function (a, o) { return o.husk && (S(a, 'liz').husk || 0) > tk() ? 50 : 0; }
   });
   def('relic_cyclops_dollsuit', [{ p: 20 }, { p: 30 }, { p: 40 }, { p: 50, skill: 1 }], {
-    t: function (o) { return '魔法娃娃在身上時，你造成的傷害 +' + r1(o.p / 10) + '%、受到的傷害 −' + r1(o.p / 10) + '%' + (o.skill ? '；娃娃每 20 秒出手一次（攻擊型追擊、輔助型全隊回 HP 3%）' : ''); },
+    t: function (o) { return '\u9b54\u6cd5\u5a03\u5a03\u5728\u8eab\u4e0a\u6642\uff0c\u4f60\u9020\u6210\u7684\u50b7\u5bb3 +' + r1(o.p / 10) + '%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + r1(o.p / 10) + '%' + (o.skill ? '\uff1b\u5a03\u5a03\u6bcf 20 \u79d2\u51fa\u624b\u4e00\u6b21\uff08\u653b\u64ca\u578b\u8ffd\u64ca\u3001\u8f14\u52a9\u578b\u5168\u968a\u56de HP 3%\uff09' : ''); },
     dmg: function (a, o) { return dollOn(a) ? o.p / 10 : 0; }, cut: function (a, o) { return dollOn(a) ? o.p / 10 : 0; },
-    tick: function (a, o, c) { if (!o.skill || !c.fight || !dollOn(a) || !cd(S(a, 'doll'), 's', 20)) return; var tg = target(); if (tg && roll(50)) hit(tg, panel(a) * 1.5); else party().forEach(function (x) { heal(x, mhpOf(x) * 0.03); }); pop('doll', '娃娃出手'); }
+    tick: function (a, o, c) { if (!o.skill || !c.fight || !dollOn(a) || !cd(S(a, 'doll'), 's', 20)) return; var tg = target(); if (tg && roll(50)) hit(tg, panel(a) * 1.5); else party().forEach(function (x) { heal(x, mhpOf(x) * 0.03); }); pop('doll', '\u5a03\u5a03\u51fa\u624b'); }
   });
   var dollOn = function (a) { try { return !!(a && a.eq && Object.keys(a.eq).some(function (k) { return /^doll/.test(k) && a.eq[k]; })); } catch (e) { return false; } };
   var cleanse = function (a, n) { var s = isPlayer(a) ? a.statuses : (a.st || a.statuses); if (!s) return 0; var k = 0; ['stun', 'freeze', 'stone', 'paralyze', 'sleep', 'slow', 'silence', 'magicseal', 'poison', 'blind', 'confuse', 'panic', 'curse'].forEach(function (x) { if (k < n && s[x] > 0) { s[x] = 0; k++; } }); return k; };
 
   
   def('relic_troll_belly', [{ th: 15, d: 2 }, { th: 15, d: 3 }, { th: 15, d: 3, hx: 1.5 }, { th: 15, d: 4, hx: 2 }], {
-    t: function (o) { return '單次超過最大 HP ' + o.th + '% 的傷害，改成 ' + o.d + ' 秒內分次扣' + (o.hx ? '；分次扣的期間受到的治療 ×' + o.hx : ''); },
+    t: function (o) { return '\u55ae\u6b21\u8d85\u904e\u6700\u5927 HP ' + o.th + '% \u7684\u50b7\u5bb3\uff0c\u6539\u6210 ' + o.d + ' \u79d2\u5167\u5206\u6b21\u6263' + (o.hx ? '\uff1b\u5206\u6b21\u6263\u7684\u671f\u9593\u53d7\u5230\u7684\u6cbb\u7642 ×' + o.hx : ''); },
     taken: function (a, o, c) { if (c.dmg <= mhpOf(a) * o.th / 100) return c.dmg; var s = S(a, 'belly'); s.q = (s.q || []); s.q.push({ per: c.dmg / (o.d * 10), until: tk() + o.d * 10 }); return 0; },
     tick: function (a, o) { var s = S(a, 'belly'); if (!s.q || !s.q.length) return; var t = tk(), sum = 0; s.q = s.q.filter(function (x) { if (x.until <= t) return false; sum += x.per; return true; }); if (sum > 0) { if (isPlayer(a)) { a.hp -= Math.floor(sum); if (a.hp <= 0) { a.hp = 0; try { killPlayer(); } catch (e) {} } } else { a.curHp -= Math.floor(sum); } } },
     healMulIn: function (a, o) { var s = S(a, 'belly'); return o.hx && s.q && s.q.length ? (o.hx - 1) * 100 : 0; }
   });
   def('relic_slave_shirt', [{ k: 10, p: 20 }, { k: 10, p: 30 }, { k: 20, p: 40 }, { k: 20, p: 50, team: 15 }], {
-    t: function (o) { return '每受到一次傷害 +1 層忍耐（最多 ' + o.k + ' 層），滿層下一擊追加累積受傷量的 ' + o.p + '%' + (o.team ? '；滿層時全隊 5 秒傷害 +15%' : ''); },
+    t: function (o) { return '\u6bcf\u53d7\u5230\u4e00\u6b21\u50b7\u5bb3 +1 \u5c64\u5fcd\u8010\uff08\u6700\u591a ' + o.k + ' \u5c64\uff09\uff0c\u6eff\u5c64\u4e0b\u4e00\u64ca\u8ffd\u52a0\u7d2f\u7a4d\u53d7\u50b7\u91cf\u7684 ' + o.p + '%' + (o.team ? '\uff1b\u6eff\u5c64\u6642\u5168\u968a 5 \u79d2\u50b7\u5bb3 +15%' : ''); },
     taken: function (a, o, c) { var s = S(a, 'slave'); s.n = Math.min(o.k, N(s.n) + 1); s.acc = N(s.acc) + c.dmg; if (s.n >= o.k && o.team && !s.tm) { s.tm = 1; s.tu = tk() + 50; } return c.dmg; },
-    hit: function (a, o, c) { var s = S(a, 'slave'); if (N(s.n) >= o.k) { var v = s.acc * o.p / 100; s.n = 0; s.acc = 0; s.tm = 0; later(function () { hit(c.tgt, v); }); pop('slave', '忍耐爆發'); } },
+    hit: function (a, o, c) { var s = S(a, 'slave'); if (N(s.n) >= o.k) { var v = s.acc * o.p / 100; s.n = 0; s.acc = 0; s.tm = 0; later(function () { hit(c.tgt, v); }); pop('slave', '\u5fcd\u8010\u7206\u767c'); } },
     team: function (a, o) { return (S(a, 'slave').tu || 0) > tk() ? N(o.team) : 0; }
   });
   def('relic_arrowfur_cloak', [{ c: 30, p: 10 }, { c: 50, p: 15 }, { c: 70, p: 20 }, { c: 100, p: 30, volley: 10 }], {
-    t: function (o) { return '遠距離的怪 ' + o.c + '% 改打你；受到的遠距離傷害 −' + o.p + '%' + (o.volley ? '；每擋 10 支箭回射一輪（全體、你傷害的 100%）' : ''); },
-    taken: function (a, o, c) { if (!c.mob || !c.mob.ranged) return c.dmg; var s = S(a, 'arrow'); if (o.volley) { s.n = N(s.n) + 1; if (s.n >= 10) { s.n = 0; var v = panel(a); mobs().forEach(function (m) { hit(m, v); }); pop('arrow', '回射'); } } return c.dmg * (1 - o.p / 100); },
+    t: function (o) { return '\u9060\u8ddd\u96e2\u7684\u602a ' + o.c + '% \u6539\u6253\u4f60\uff1b\u53d7\u5230\u7684\u9060\u8ddd\u96e2\u50b7\u5bb3 \u2212' + o.p + '%' + (o.volley ? '\uff1b\u6bcf\u64cb 10 \u652f\u7bad\u56de\u5c04\u4e00\u8f2a\uff08\u5168\u9ad4\u3001\u4f60\u50b7\u5bb3\u7684 100%\uff09' : ''); },
+    taken: function (a, o, c) { if (!c.mob || !c.mob.ranged) return c.dmg; var s = S(a, 'arrow'); if (o.volley) { s.n = N(s.n) + 1; if (s.n >= 10) { s.n = 0; var v = panel(a); mobs().forEach(function (m) { hit(m, v); }); pop('arrow', '\u56de\u5c04'); } } return c.dmg * (1 - o.p / 100); },
     tick: function (a, o, c) { if (!c.fight || tk() % 20) return; mobs().forEach(function (m) { if (m.ranged && roll(o.c)) { try { ironGuardTaunt(m, a); } catch (e) {} } }); }
   });
   def('relic_ohm_heavyarmor', [{ p: 5 }, { p: 8, stun: 1 }, { p: 12, stun: 1 }, { p: 15, stun: 1, still: 20 }], {
-    t: function (o) { return '受到的傷害 −' + o.p + '%' + (o.stun ? '；不會被暈眩' : '') + (o.still ? '；持續被打 5 秒以上進入不動：受到的傷害再 −20%' : ''); },
+    t: function (o) { return '\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.p + '%' + (o.stun ? '\uff1b\u4e0d\u6703\u88ab\u6688\u7729' : '') + (o.still ? '\uff1b\u6301\u7e8c\u88ab\u6253 5 \u79d2\u4ee5\u4e0a\u9032\u5165\u4e0d\u52d5\uff1a\u53d7\u5230\u7684\u50b7\u5bb3\u518d \u221220%' : ''); },
     cut: function (a, o) { var s = S(a, 'ohm'), add = o.p; if (o.still && s.since && tk() - s.since >= 50 && tk() - N(s.last) < 20) add += o.still; return add; },
     taken: function (a, o, c) { var s = S(a, 'ohm'), t = tk(); if (!s.last || t - s.last > 20) s.since = t; s.last = t; return c.dmg; },
     resist: function (a, o, k) { return !!(o.stun && k === 'stun'); }
   });
   def('relic_dragonturtle_shell', [{ d: 1, cd: 90 }, { d: 2, cd: 75 }, { d: 3, cd: 60 }, { d: 3, cd: 60, ram: 50 }], {
-    t: function (o) { return 'HP 低於 30% 時縮殼：' + o.d + ' 秒不受傷害（冷卻 ' + o.cd + ' 秒）' + (o.ram ? '；縮殼結束把擋下的傷害 50% 撞回去' : ''); },
-    taken: function (a, o, c) { var s = S(a, 'turtle'), t = tk(); if ((s.until || 0) > t) { s.acc = N(s.acc) + c.dmg; return 0; } if (hpOf(a) - c.dmg < mhpOf(a) * 0.3 && cd(s, 'u', o.cd)) { s.until = t + o.d * 10; s.acc = c.dmg; s.mob = c.mob; pop('turtle', '縮殼'); return 0; } return c.dmg; },
+    t: function (o) { return 'HP \u4f4e\u65bc 30% \u6642\u7e2e\u6bbc\uff1a' + o.d + ' \u79d2\u4e0d\u53d7\u50b7\u5bb3\uff08\u51b7\u537b ' + o.cd + ' \u79d2\uff09' + (o.ram ? '\uff1b\u7e2e\u6bbc\u7d50\u675f\u628a\u64cb\u4e0b\u7684\u50b7\u5bb3 50% \u649e\u56de\u53bb' : ''); },
+    taken: function (a, o, c) { var s = S(a, 'turtle'), t = tk(); if ((s.until || 0) > t) { s.acc = N(s.acc) + c.dmg; return 0; } if (hpOf(a) - c.dmg < mhpOf(a) * 0.3 && cd(s, 'u', o.cd)) { s.until = t + o.d * 10; s.acc = c.dmg; s.mob = c.mob; pop('turtle', '\u7e2e\u6bbc'); return 0; } return c.dmg; },
     tick: function (a, o) { var s = S(a, 'turtle'); if (o.ram && s.acc && (s.until || 0) <= tk()) { var v = s.acc * o.ram / 100; s.acc = 0; var m = alive(s.mob) ? s.mob : target(); if (m) hit(m, v); } }
   });
   def('relic_giant_clubfrag', [{ c: 10, d: 0.5 }, { c: 15, d: 1 }, { c: 20, d: 1 }, { c: 25, d: 1, wave: 10 }], {
-    t: function (o) { return '格擋成功時 ' + o.c + '% 讓攻擊者暈 ' + o.d + ' 秒' + (o.wave ? '；每格擋 10 次，下一次盾擊打全體' : ''); },
+    t: function (o) { return '\u683c\u64cb\u6210\u529f\u6642 ' + o.c + '% \u8b93\u653b\u64ca\u8005\u6688 ' + o.d + ' \u79d2' + (o.wave ? '\uff1b\u6bcf\u683c\u64cb 10 \u6b21\uff0c\u4e0b\u4e00\u6b21\u76fe\u64ca\u6253\u5168\u9ad4' : ''); },
     block: function (a, o, c) { var s = S(a, 'club'); s.n = N(s.n) + 1; var all = o.wave && s.n >= o.wave; if (all) s.n = 0; if (all) mobs().forEach(function (m) { stat(m, 'stun', o.d); }); else if (roll(o.c)) stat(c.mob, 'stun', o.d); }
   });
   def('relic_ogre_mawashi', [{ c: 5 }, { c: 8 }, { c: 10 }, { c: 12, p: 20 }], {
-    t: function (o) { return '被近戰攻擊時 ' + o.c + '% 打斷那隻怪的下一招（延後 1.5 秒）' + (o.p ? '；被打斷的怪 3 秒受到傷害 +20%' : ''); },
+    t: function (o) { return '\u88ab\u8fd1\u6230\u653b\u64ca\u6642 ' + o.c + '% \u6253\u65b7\u90a3\u96bb\u602a\u7684\u4e0b\u4e00\u62db\uff08\u5ef6\u5f8c 1.5 \u79d2\uff09' + (o.p ? '\uff1b\u88ab\u6253\u65b7\u7684\u602a 3 \u79d2\u53d7\u5230\u50b7\u5bb3 +20%' : ''); },
     taken: function (a, o, c) { if (c.kind !== 'phys' || !c.mob || c.mob.ranged || !roll(o.c)) return c.dmg; c.mob._atkCd = N(c.mob._atkCd) + 15; if (o.p) vuln(c.mob, 'mawashi', o.p, 3); return c.dmg; }
   });
   def('relic_panda_eyes', [{ s: 5, p: 30 }, { s: 4, p: 40 }, { s: 3, p: 50 }, { s: 3, p: 50, nap: 2 }], {
-    t: function (o) { return o.s + ' 秒沒被打，下一次受到的傷害 −' + o.p + '%' + (o.nap ? '；打瞌睡時每秒回 HP 2%' : ''); },
+    t: function (o) { return o.s + ' \u79d2\u6c92\u88ab\u6253\uff0c\u4e0b\u4e00\u6b21\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.p + '%' + (o.nap ? '\uff1b\u6253\u778c\u7761\u6642\u6bcf\u79d2\u56de HP 2%' : ''); },
     taken: function (a, o, c) { var s = S(a, 'panda'), t = tk(), ready = t - N(s.last) >= o.s * 10; s.last = t; return ready ? c.dmg * (1 - o.p / 100) : c.dmg; },
     tick: function (a, o) { if (!o.nap || tk() % 10) return; var s = S(a, 'panda'); if (tk() - N(s.last) >= o.s * 10) heal(a, mhpOf(a) * o.nap / 100); }
   });
   def('relic_dullahan_ember', [{ s: 2 }, { s: 3 }, { s: 4 }, { s: 5, rise: 20 }], {
-    t: function (o) { return '倒下後 ' + o.s + ' 秒內還能戰鬥（每張地圖一次）' + (o.rise ? '；這段時間打倒怪物就站起來（HP 20%）' : ''); },
-    death: function (a, o) { var s = S(a, 'dull'), mp = String(mapState.current || ''); if (s.map === mp) return false; s.map = mp; s.until = tk() + o.s * 10; a.hp = 1; pop('dull', '餘火'); return true; },
+    t: function (o) { return '\u5012\u4e0b\u5f8c ' + o.s + ' \u79d2\u5167\u9084\u80fd\u6230\u9b25\uff08\u6bcf\u5f35\u5730\u5716\u4e00\u6b21\uff09' + (o.rise ? '\uff1b\u9019\u6bb5\u6642\u9593\u6253\u5012\u602a\u7269\u5c31\u7ad9\u8d77\u4f86\uff08HP 20%\uff09' : ''); },
+    death: function (a, o) { var s = S(a, 'dull'), mp = String(mapState.current || ''); if (s.map === mp) return false; s.map = mp; s.until = tk() + o.s * 10; a.hp = 1; pop('dull', '\u9918\u706b'); return true; },
     taken: function (a, o, c) { var s = S(a, 'dull'); if ((s.until || 0) > tk()) return 0; return c.dmg; },
     tick: function (a, o) { var s = S(a, 'dull'); if (s.until && s.until <= tk()) { s.until = 0; if (isPlayer(a) && !s.rose) { a.hp = 0; try { killPlayer(); } catch (e) {} } s.rose = 0; } },
-    kill: function (a, o) { var s = S(a, 'dull'); if (o.rise && (s.until || 0) > tk()) { s.until = 0; s.rose = 1; a.hp = Math.floor(mhpOf(a) * 0.2); pop('dull', '重新站起'); } }
+    kill: function (a, o) { var s = S(a, 'dull'); if (o.rise && (s.until || 0) > tk()) { s.until = 0; s.rose = 1; a.hp = Math.floor(mhpOf(a) * 0.2); pop('dull', '\u91cd\u65b0\u7ad9\u8d77'); } }
   });
   def('relic_yeti_foot', [{ k: 20, d: 0.5 }, { k: 15, d: 1 }, { k: 10, d: 1 }, { k: 10, d: 1.5, p: 25 }], {
-    t: function (o) { return '被打一下累積 1 層寒氣，' + o.k + ' 層時凍住周圍敵人 ' + o.d + ' 秒' + (o.p ? '；凍住的怪受到傷害 +25%' : ''); },
-    taken: function (a, o, c) { var s = S(a, 'yeti'); s.n = N(s.n) + 1; if (s.n >= o.k) { s.n = 0; mobs().forEach(function (m) { if (stat(m, 'freeze', o.d) && o.p) vuln(m, 'yeti', o.p, o.d + 1); }); pop('yeti', '寒氣爆發'); } return c.dmg; }
+    t: function (o) { return '\u88ab\u6253\u4e00\u4e0b\u7d2f\u7a4d 1 \u5c64\u5bd2\u6c23\uff0c' + o.k + ' \u5c64\u6642\u51cd\u4f4f\u5468\u570d\u6575\u4eba ' + o.d + ' \u79d2' + (o.p ? '\uff1b\u51cd\u4f4f\u7684\u602a\u53d7\u5230\u50b7\u5bb3 +25%' : ''); },
+    taken: function (a, o, c) { var s = S(a, 'yeti'); s.n = N(s.n) + 1; if (s.n >= o.k) { s.n = 0; mobs().forEach(function (m) { if (stat(m, 'freeze', o.d) && o.p) vuln(m, 'yeti', o.p, o.d + 1); }); pop('yeti', '\u5bd2\u6c23\u7206\u767c'); } return c.dmg; }
   });
   def('relic_bear_fur', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 20, share: 1 }], {
-    t: function (o) { return '受到的魔法傷害 ' + o.p + '% 變成護盾' + (o.share ? '；同時給 HP 最低的隊友回復同樣的量' : ''); },
+    t: function (o) { return '\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3 ' + o.p + '% \u8b8a\u6210\u8b77\u76fe' + (o.share ? '\uff1b\u540c\u6642\u7d66 HP \u6700\u4f4e\u7684\u968a\u53cb\u56de\u5fa9\u540c\u6a23\u7684\u91cf' : ''); },
     taken: function (a, o, c) { if (c.kind !== 'magic') return c.dmg; var v = c.dmg * o.p / 100; shield(a, v, 10); if (o.share) { var l = lowest(); if (l && l !== a) heal(l, v); } return c.dmg; }
   });
   def('relic_darkspirit_shroud', [{ p: 30 }, { p: 100 }, { p: 100, er: 15 }, { p: 100, er: 30, d: 1.5 }], {
-    t: function (o) { return '迴避成功後下一擊' + (o.p >= 100 ? '必定爆擊' : '爆擊率 +' + o.p + '%') + (o.er ? '；迴避後 ' + (o.d || 1) + ' 秒內受到的傷害 −' + o.er + '%' : ''); },
+    t: function (o) { return '\u8ff4\u907f\u6210\u529f\u5f8c\u4e0b\u4e00\u64ca' + (o.p >= 100 ? '\u5fc5\u5b9a\u7206\u64ca' : '\u7206\u64ca\u7387 +' + o.p + '%') + (o.er ? '\uff1b\u8ff4\u907f\u5f8c ' + (o.d || 1) + ' \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.er + '%' : ''); },
     evade: function (a, o) { var s = S(a, 'shroud'); s.ready = 1; s.until = tk() + (o.d || 1) * 10; },
     dmg: function (a, o, c) { var s = S(a, 'shroud'); if (s.ready && c.kind !== 'magic') { s.ready = 0; return o.p >= 100 ? 50 : o.p / 2; } return 0; },
     cut: function (a, o) { return o.er && (S(a, 'shroud').until || 0) > tk() ? o.er : 0; }
   });
   def('relic_red_wraith', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 15, back: 1 }], {
-    t: function (o) { return '受到的傷害 ' + o.p + '% 由背後靈吃下，5 秒後在攻擊者身上爆開' + (o.back ? '，並回你同樣的 HP' : ''); },
+    t: function (o) { return '\u53d7\u5230\u7684\u50b7\u5bb3 ' + o.p + '% \u7531\u80cc\u5f8c\u9748\u5403\u4e0b\uff0c5 \u79d2\u5f8c\u5728\u653b\u64ca\u8005\u8eab\u4e0a\u7206\u958b' + (o.back ? '\uff0c\u4e26\u56de\u4f60\u540c\u6a23\u7684 HP' : ''); },
     taken: function (a, o, c) { var v = c.dmg * o.p / 100, m = c.mob; if (v > 0) later(function () { if (alive(m)) hit(m, v); if (o.back) heal(a, v); }, 5000); return c.dmg - v; }
   });
   def('relic_bat_wing', [{ c: 5, p: 30 }, { c: 8, p: 40 }, { c: 10, p: 50 }, { c: 15, p: 60, team: 1 }], {
-    t: function (o) { return '受擊時 ' + o.c + '% 放出蝙蝠吸攻擊者的血（你傷害的 ' + o.p + '%）' + (o.team ? '，吸的血分給全隊' : '') ; },
+    t: function (o) { return '\u53d7\u64ca\u6642 ' + o.c + '% \u653e\u51fa\u8759\u8760\u5438\u653b\u64ca\u8005\u7684\u8840\uff08\u4f60\u50b7\u5bb3\u7684 ' + o.p + '%\uff09' + (o.team ? '\uff0c\u5438\u7684\u8840\u5206\u7d66\u5168\u968a' : '') ; },
     taken: function (a, o, c) { if (!c.mob || !roll(o.c)) return c.dmg; var v = panel(a) * o.p / 100; hit(c.mob, v); if (o.team) party().forEach(function (x) { heal(x, v / party().length); }); else heal(a, v); return c.dmg; }
   });
   def('relic_bara_wing', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 15, ff: 10 }], {
-    t: function (o) { return '攻擊你的怪 5 秒內攻擊有 ' + o.p + '% 落空' + (o.ff ? '；中鱗粉的怪 10% 打到自己人' : ''); },
+    t: function (o) { return '\u653b\u64ca\u4f60\u7684\u602a 5 \u79d2\u5167\u653b\u64ca\u6709 ' + o.p + '% \u843d\u7a7a' + (o.ff ? '\uff1b\u4e2d\u9c57\u7c89\u7684\u602a 10% \u6253\u5230\u81ea\u5df1\u4eba' : ''); },
     taken: function (a, o, c) { if (!c.mob) return c.dmg; var m = mk(c.mob), t = tk(); var had = (m.dust || 0) > t; m.dust = t + 50; m.dustP = o.p; if (had && o.ff && roll(o.ff)) { var nx = nearest(c.mob); if (nx) hit(nx, c.dmg); return 0; } return c.dmg; }
   });
   def('relic_frost_stone_shield', [{ p: 10 }, { p: 20 }, { p: 30 }, { p: 30, shatter: 10 }], {
-    t: function (o) { return '格擋時凍住攻擊者的武器：攻擊速度 −' + o.p + '%（3 秒）' + (o.shatter ? '；被凍住的怪倒下時碎裂，周圍受到它最大 HP 10%' : ''); },
+    t: function (o) { return '\u683c\u64cb\u6642\u51cd\u4f4f\u653b\u64ca\u8005\u7684\u6b66\u5668\uff1a\u653b\u64ca\u901f\u5ea6 \u2212' + o.p + '%\uff083 \u79d2\uff09' + (o.shatter ? '\uff1b\u88ab\u51cd\u4f4f\u7684\u602a\u5012\u4e0b\u6642\u788e\u88c2\uff0c\u5468\u570d\u53d7\u5230\u5b83\u6700\u5927 HP 10%' : ''); },
     block: function (a, o, c) { try { var r = RA(); if (r) r.status(c.mob, 'attackSlow', 3, o.p / 100); } catch (e) {} mk(c.mob).frost = tk() + 30; },
     kill: function (a, o, c) { if (!o.shatter || (mk(c.m).frost || 0) <= tk()) return; var v = N(c.m.hp) * o.shatter / 100; mobs().forEach(function (m) { hit(m, v); }); }
   });
   def('relic_dwarf_chainmail', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 20, all: 1 }], {
-    t: function (o) { return '替 HP 最低的隊友承受 ' + o.p + '% 傷害' + (o.all ? '；他 HP 低於 20% 時你替他吃 100%（3 秒，冷卻 60 秒）' : ''); },
+    t: function (o) { return '\u66ff HP \u6700\u4f4e\u7684\u968a\u53cb\u627f\u53d7 ' + o.p + '% \u50b7\u5bb3' + (o.all ? '\uff1b\u4ed6 HP \u4f4e\u65bc 20% \u6642\u4f60\u66ff\u4ed6\u5403 100%\uff083 \u79d2\uff0c\u51b7\u537b 60 \u79d2\uff09' : ''); },
     guard: function (a, o, who, c) { if (who === a) return c.dmg; var l = lowest(); if (l !== who) return c.dmg; var s = S(a, 'dwarf'), p = o.p; if (o.all && hpOf(who) < mhpOf(who) * 0.2) { if ((s.until || 0) > tk() || cd(s, 'u', 60)) { if (!s.until || s.until < tk()) s.until = tk() + 30; p = 100; } } var mv = c.dmg * p / 100; if (isPlayer(a)) a.hp = Math.max(1, a.hp - mv); else a.curHp = Math.max(1, N(a.curHp) - mv); return c.dmg - mv; }
   });
   def('relic_metalshell_shin', [{ p: 5, k: 2 }, { p: 8, k: 3 }, { p: 10, k: 4 }, { p: 12, k: 5, x: 20 }], {
-    t: function (o) { return '反彈物理傷害 ' + o.p + '%，攻擊者 AC +' + o.k + '（最多 5 層）' + (o.x ? '；疊滿的怪受到全隊物理傷害 +20%' : ''); },
+    t: function (o) { return '\u53cd\u5f48\u7269\u7406\u50b7\u5bb3 ' + o.p + '%\uff0c\u653b\u64ca\u8005 AC +' + o.k + '\uff08\u6700\u591a 5 \u5c64\uff09' + (o.x ? '\uff1b\u758a\u6eff\u7684\u602a\u53d7\u5230\u5168\u968a\u7269\u7406\u50b7\u5bb3 +20%' : ''); },
     taken: function (a, o, c) { if (c.kind !== 'phys' || !c.mob) return c.dmg; hit(c.mob, c.dmg * o.p / 100); var n = acShred(c.mob, o.k, o.k * 5); if (o.x && n >= o.k * 5) vuln(c.mob, 'metal', o.x, 5); return c.dmg; }
   });
   def('relic_gatekeeper_boots', [{ s: 2, p: 10 }, { s: 3, p: 15 }, { s: 4, p: 20 }, { s: 5, p: 30, h: 0.5 }], {
-    t: function (o) { return '每場戰鬥開始嘲諷全部敵人，' + o.s + ' 秒內受到的傷害 −' + o.p + '%' + (o.h ? '；這段時間每擋一下全隊回 HP 0.5%' : ''); },
-    tick: function (a, o, c) { var s = S(a, 'gate'); if (!c.fight) { s.started = 0; return; } if (!s.started) { s.started = 1; s.until = tk() + o.s * 10; mobs().forEach(function (m) { try { ironGuardTaunt(m, a); } catch (e) {} }); pop('gate', '守門'); } },
+    t: function (o) { return '\u6bcf\u5834\u6230\u9b25\u958b\u59cb\u5632\u8af7\u5168\u90e8\u6575\u4eba\uff0c' + o.s + ' \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.p + '%' + (o.h ? '\uff1b\u9019\u6bb5\u6642\u9593\u6bcf\u64cb\u4e00\u4e0b\u5168\u968a\u56de HP 0.5%' : ''); },
+    tick: function (a, o, c) { var s = S(a, 'gate'); if (!c.fight) { s.started = 0; return; } if (!s.started) { s.started = 1; s.until = tk() + o.s * 10; mobs().forEach(function (m) { try { ironGuardTaunt(m, a); } catch (e) {} }); pop('gate', '\u5b88\u9580'); } },
     taken: function (a, o, c) { var s = S(a, 'gate'); if ((s.until || 0) > tk()) { if (o.h) party().forEach(function (x) { heal(x, mhpOf(x) * o.h / 100); }); return c.dmg * (1 - o.p / 100); } return c.dmg; }
   });
   def('relic_soldierant_carapace', [{ p: 0.5 }, { p: 1 }, { p: 1.5 }, { p: 2, half: 1 }], {
-    t: function (o) { return '隊伍每多一人，你受到的傷害 −' + o.p + '%' + (o.half ? '；這部分減傷的一半分給全隊' : ''); },
+    t: function (o) { return '\u968a\u4f0d\u6bcf\u591a\u4e00\u4eba\uff0c\u4f60\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.p + '%' + (o.half ? '\uff1b\u9019\u90e8\u5206\u6e1b\u50b7\u7684\u4e00\u534a\u5206\u7d66\u5168\u968a' : ''); },
     cut: function (a, o) { return o.p * Math.max(0, party().length - 1); },
     teamCut: function (a, o) { return o.half ? o.p * Math.max(0, party().length - 1) / 2 : 0; }
   });
   def('relic_heavy_belt', [{ s: 2 }, { s: 3 }, { s: 4 }, { s: 5, p: 15 }], {
-    t: function (o) { return '攻擊你的頭目被鎖住，' + o.s + ' 秒內只能打你（冷卻 30 秒）' + (o.p ? '；鎖鏈期間頭目受到傷害 +15%' : ''); },
-    taken: function (a, o, c) { if (!c.mob || !c.mob.boss) return c.dmg; var s = S(a, 'belt'); if (cd(s, 'l', 30)) { try { ironGuardTaunt(c.mob, a); } catch (e) {} if (o.p) vuln(c.mob, 'belt', o.p, o.s); pop('belt', '鎖鏈'); } return c.dmg; }
+    t: function (o) { return '\u653b\u64ca\u4f60\u7684\u982d\u76ee\u88ab\u9396\u4f4f\uff0c' + o.s + ' \u79d2\u5167\u53ea\u80fd\u6253\u4f60\uff08\u51b7\u537b 30 \u79d2\uff09' + (o.p ? '\uff1b\u9396\u93c8\u671f\u9593\u982d\u76ee\u53d7\u5230\u50b7\u5bb3 +15%' : ''); },
+    taken: function (a, o, c) { if (!c.mob || !c.mob.boss) return c.dmg; var s = S(a, 'belt'); if (cd(s, 'l', 30)) { try { ironGuardTaunt(c.mob, a); } catch (e) {} if (o.p) vuln(c.mob, 'belt', o.p, o.s); pop('belt', '\u9396\u93c8'); } return c.dmg; }
   });
   def('relic_ska_armguard', [{ t: 40, k: 1 }, { t: 30, k: 2 }, { t: 25, k: 3 }, { t: 20, k: 3, rock: 5 }], {
-    t: function (o) { return '每 ' + o.t + ' 秒長出一層石膚，擋下一次攻擊（最多 ' + o.k + ' 層）' + (o.rock ? '；石膚破掉時碎石打全體（你最大 HP 5%）' : ''); },
+    t: function (o) { return '\u6bcf ' + o.t + ' \u79d2\u9577\u51fa\u4e00\u5c64\u77f3\u819a\uff0c\u64cb\u4e0b\u4e00\u6b21\u653b\u64ca\uff08\u6700\u591a ' + o.k + ' \u5c64\uff09' + (o.rock ? '\uff1b\u77f3\u819a\u7834\u6389\u6642\u788e\u77f3\u6253\u5168\u9ad4\uff08\u4f60\u6700\u5927 HP 5%\uff09' : ''); },
     tick: function (a, o) { var s = S(a, 'ska'); if (cd(s, 'g', o.t)) s.n = Math.min(o.k, N(s.n) + 1); },
-    taken: function (a, o, c) { var s = S(a, 'ska'); if (N(s.n) > 0) { s.n--; if (o.rock) mobs().forEach(function (m) { hit(m, mhpOf(a) * o.rock / 100); }); pop('ska', '石膚'); return 0; } return c.dmg; }
+    taken: function (a, o, c) { var s = S(a, 'ska'); if (N(s.n) > 0) { s.n--; if (o.rock) mobs().forEach(function (m) { hit(m, mhpOf(a) * o.rock / 100); }); pop('ska', '\u77f3\u819a'); return 0; } return c.dmg; }
   });
   def('relic_teo_footprint', [{ k: 20, p: 5 }, { k: 15, p: 5 }, { k: 10, p: 8 }, { k: 10, p: 10, stun: 1 }], {
-    t: function (o) { return '每被打 ' + o.k + ' 下踏地一次：全體敵人受到你最大 HP ' + o.p + '% 的傷害' + (o.stun ? '並暈 0.5 秒' : ''); },
-    taken: function (a, o, c) { var s = S(a, 'teo'); s.n = N(s.n) + 1; if (s.n >= o.k) { s.n = 0; var v = mhpOf(a) * o.p / 100; mobs().forEach(function (m) { hit(m, v); if (o.stun) stat(m, 'stun', 0.5); }); pop('teo', '震地'); } return c.dmg; }
+    t: function (o) { return '\u6bcf\u88ab\u6253 ' + o.k + ' \u4e0b\u8e0f\u5730\u4e00\u6b21\uff1a\u5168\u9ad4\u6575\u4eba\u53d7\u5230\u4f60\u6700\u5927 HP ' + o.p + '% \u7684\u50b7\u5bb3' + (o.stun ? '\u4e26\u6688 0.5 \u79d2' : ''); },
+    taken: function (a, o, c) { var s = S(a, 'teo'); s.n = N(s.n) + 1; if (s.n >= o.k) { s.n = 0; var v = mhpOf(a) * o.p / 100; mobs().forEach(function (m) { hit(m, v); if (o.stun) stat(m, 'stun', 0.5); }); pop('teo', '\u9707\u5730'); } return c.dmg; }
   });
   def('relic_remnant_barrier', [{ p: 10 }, { p: 20 }, { p: 30 }, { p: 40, refill: 1 }], {
-    t: function (o) { return '受到傷害的 ' + o.p + '% 改扣 MP（1 MP 擋 1 HP）' + (o.refill ? '；MP 低於 20% 時回 30%（冷卻 60 秒）' : ''); },
+    t: function (o) { return '\u53d7\u5230\u50b7\u5bb3\u7684 ' + o.p + '% \u6539\u6263 MP\uff081 MP \u64cb 1 HP\uff09' + (o.refill ? '\uff1bMP \u4f4e\u65bc 20% \u6642\u56de 30%\uff08\u51b7\u537b 60 \u79d2\uff09' : ''); },
     taken: function (a, o, c) { var mv = Math.min(mpOf(a), c.dmg * o.p / 100); if (mv > 0) setMp(a, mpOf(a) - mv); if (o.refill && N(a.mmp) > 0 && mpOf(a) < N(a.mmp) * 0.2 && cd(S(a, 'rem'), 'r', 60)) setMp(a, mpOf(a) + N(a.mmp) * 0.3); return c.dmg - mv; }
   });
   def('relic_wisp_thought', [{ p: 10 }, { p: 15 }, { p: 20 }, { p: 30, swap: 1 }], {
-    t: function (o) { return '隊友倒下時，你 30 秒內造成的傷害 +' + o.p + '%' + (o.swap ? '；這段時間你倒下時改由那名隊友站起來（HP 30%）' : ''); },
+    t: function (o) { return '\u968a\u53cb\u5012\u4e0b\u6642\uff0c\u4f60 30 \u79d2\u5167\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%' + (o.swap ? '\uff1b\u9019\u6bb5\u6642\u9593\u4f60\u5012\u4e0b\u6642\u6539\u7531\u90a3\u540d\u968a\u53cb\u7ad9\u8d77\u4f86\uff08HP 30%\uff09' : ''); },
     tick: function (a, o) { var s = S(a, 'wisp'), p = P(), dn = GiranPartyView.combatAllies(p).filter(function (x) { return x && x._downed; }).length; if (dn > N(s.dn)) { s.until = tk() + 300; s.who = GiranPartyView.combatAllies(p).find(function (x) { return x && x._downed; }); } s.dn = dn; },
     dmg: function (a, o) { return (S(a, 'wisp').until || 0) > tk() ? o.p : 0; },
     death: function (a, o) { var s = S(a, 'wisp'); if (!o.swap || (s.until || 0) <= tk() || !s.who || !s.who._downed) return false; s.who._downed = false; s.who.curHp = Math.floor(mhpOf(s.who) * 0.3); s.until = 0; return false; }
   });
   def('relic_ohm_hidepants', [{ p: 20 }, { p: 30 }, { p: 40 }, { p: 50, x: 2 }], {
-    t: function (o) { return '中毒、流血、燃燒對你的傷害 −' + o.p + '%，減掉的量回流給來源' + (o.x ? '（×2）' : ''); },
+    t: function (o) { return '\u4e2d\u6bd2\u3001\u6d41\u8840\u3001\u71c3\u71d2\u5c0d\u4f60\u7684\u50b7\u5bb3 \u2212' + o.p + '%\uff0c\u6e1b\u6389\u7684\u91cf\u56de\u6d41\u7d66\u4f86\u6e90' + (o.x ? '\uff08×2\uff09' : ''); },
     dotIn: function (a, o, c) { var cut = c.dmg * o.p / 100; var m = target(); if (m) hit(m, cut * (o.x || 1)); return c.dmg - cut; }
   });
   def('relic_sr_aooni_shirt', [{ p: 1 }, { p: 2 }, { p: 3 }, { p: 4, crit: 1 }], {
-    t: function (o) { return 'HP 每少 10%，造成的傷害 +' + o.p + '%' + (o.crit ? '；HP 低於 20% 時傷害再 +50%' : ''); },
+    t: function (o) { return 'HP \u6bcf\u5c11 10%\uff0c\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%' + (o.crit ? '\uff1bHP \u4f4e\u65bc 20% \u6642\u50b7\u5bb3\u518d +50%' : ''); },
     dmg: function (a, o) { var miss = Math.floor((1 - hpOf(a) / mhpOf(a)) * 10), add = o.p * miss; if (o.crit && hpOf(a) < mhpOf(a) * 0.2) add += 50; return add; }
   });
   def('relic_blackmane_coat', [{ c: 5 }, { c: 8 }, { c: 12 }, { c: 15, sure: 1 }], {
-    t: function (o) { return '攻擊你的怪 ' + o.c + '% 下一招落空' + (o.sure ? '；威嚇成功時全隊下一擊傷害 +30%' : ''); },
+    t: function (o) { return '\u653b\u64ca\u4f60\u7684\u602a ' + o.c + '% \u4e0b\u4e00\u62db\u843d\u7a7a' + (o.sure ? '\uff1b\u5a01\u5687\u6210\u529f\u6642\u5168\u968a\u4e0b\u4e00\u64ca\u50b7\u5bb3 +30%' : ''); },
     taken: function (a, o, c) { if (!c.mob || !roll(o.c)) return c.dmg; mk(c.mob).miss = 1; if (o.sure) party().forEach(function (x) { S(x, 'mane').next = 1; }); return 0; },
     dmg: function (a, o) { var s = S(a, 'mane'); if (s.next) { s.next = 0; return 30; } return 0; }
   });
@@ -1747,284 +1747,284 @@
   var wet = function (m, sec) { if (alive(m)) mk(m).wet = tk() + sec * 10; };
   var isWet = function (m) { return (mk(m).wet || 0) > tk(); };
   def('relic_earth_barrier', [{ c: 10 }, { c: 15 }, { c: 20 }, { c: 25, slow: 1 }], {
-    t: function (o) { return '受到地屬性怪物攻擊時 ' + o.c + '% 生成石牆，擋下那一次' + (o.slow ? '；石牆碎掉時周圍敵人攻速變慢 3 秒' : ''); },
-    taken: function (a, o, c) { if (eleOfMob(c.mob) !== 'earth' || !roll(o.c)) return c.dmg; if (o.slow) mobs().forEach(function (m) { try { RA().status(m, 'attackSlow', 3, 0.3); } catch (e) {} }); pop('eb', '石牆'); return 0; }
+    t: function (o) { return '\u53d7\u5230\u5730\u5c6c\u6027\u602a\u7269\u653b\u64ca\u6642 ' + o.c + '% \u751f\u6210\u77f3\u7246\uff0c\u64cb\u4e0b\u90a3\u4e00\u6b21' + (o.slow ? '\uff1b\u77f3\u7246\u788e\u6389\u6642\u5468\u570d\u6575\u4eba\u653b\u901f\u8b8a\u6162 3 \u79d2' : ''); },
+    taken: function (a, o, c) { if (eleOfMob(c.mob) !== 'earth' || !roll(o.c)) return c.dmg; if (o.slow) mobs().forEach(function (m) { try { RA().status(m, 'attackSlow', 3, 0.3); } catch (e) {} }); pop('eb', '\u77f3\u7246'); return 0; }
   });
   def('relic_water_barrier', [{ c: 10 }, { c: 20 }, { c: 30 }, { c: 30, team: 1 }], {
-    t: function (o) { return '受到水屬性怪物攻擊時，那一下 ' + o.c + '% 轉成治療' + (o.team ? '；全隊受到的水屬性傷害一起轉' : ''); },
+    t: function (o) { return '\u53d7\u5230\u6c34\u5c6c\u6027\u602a\u7269\u653b\u64ca\u6642\uff0c\u90a3\u4e00\u4e0b ' + o.c + '% \u8f49\u6210\u6cbb\u7642' + (o.team ? '\uff1b\u5168\u968a\u53d7\u5230\u7684\u6c34\u5c6c\u6027\u50b7\u5bb3\u4e00\u8d77\u8f49' : ''); },
     taken: function (a, o, c) { if (eleOfMob(c.mob) !== 'water') return c.dmg; var v = c.dmg * o.c / 100; later(function () { heal(a, v); }); return c.dmg - v; },
     teamTaken: function (a, o, who, c) { if (!o.team || who === a || eleOfMob(c.mob) !== 'water') return c.dmg; var v = c.dmg * o.c / 100; later(function () { heal(who, v); }); return c.dmg - v; }
   });
   def('relic_fire_barrier', [{ c: 10 }, { c: 15 }, { c: 20 }, { c: 25, cut: 30 }], {
-    t: function (o) { return '被火屬性怪物打到時 ' + o.c + '% 讓攻擊者燃燒 5 秒' + (o.cut ? '；燃燒中的怪對你的傷害 −30%' : ''); },
+    t: function (o) { return '\u88ab\u706b\u5c6c\u6027\u602a\u7269\u6253\u5230\u6642 ' + o.c + '% \u8b93\u653b\u64ca\u8005\u71c3\u71d2 5 \u79d2' + (o.cut ? '\uff1b\u71c3\u71d2\u4e2d\u7684\u602a\u5c0d\u4f60\u7684\u50b7\u5bb3 \u221230%' : ''); },
     taken: function (a, o, c) { if (!c.mob) return c.dmg; var m = mk(c.mob); if (o.cut && (m.burnA || 0) > tk()) c.dmg *= 0.7; if (eleOfMob(c.mob) === 'fire' && roll(o.c)) { dot(c.mob, a, 'burn', panel(a) * 0.1, 5, 1); m.burnA = tk() + 50; } return c.dmg; }
   });
   def('relic_wind_barrier', [{ c: 10 }, { c: 15 }, { c: 20 }, { c: 25, spd: 20 }], {
-    t: function (o) { return '風屬性怪物的攻擊 ' + o.c + '% 被吹散（不受傷）' + (o.spd ? '；吹散時 5 秒傷害 +20%' : ''); },
-    taken: function (a, o, c) { if (eleOfMob(c.mob) !== 'wind' || !roll(o.c)) return c.dmg; if (o.spd) S(a, 'wb').until = tk() + 50; pop('wb', '吹散'); return 0; },
+    t: function (o) { return '\u98a8\u5c6c\u6027\u602a\u7269\u7684\u653b\u64ca ' + o.c + '% \u88ab\u5439\u6563\uff08\u4e0d\u53d7\u50b7\uff09' + (o.spd ? '\uff1b\u5439\u6563\u6642 5 \u79d2\u50b7\u5bb3 +20%' : ''); },
+    taken: function (a, o, c) { if (eleOfMob(c.mob) !== 'wind' || !roll(o.c)) return c.dmg; if (o.spd) S(a, 'wb').until = tk() + 50; pop('wb', '\u5439\u6563'); return 0; },
     dmg: function (a, o) { return o.spd && (S(a, 'wb').until || 0) > tk() ? o.spd : 0; }
   });
   def('relic_azt_prism', [{ s: 4 }, { s: 6 }, { s: 8, p: 15 }, { s: 8, p: 30 }], {
-    t: function (o) { return '受到某屬性怪物攻擊後 ' + o.s + ' 秒內，你對剋制那個屬性的怪傷害 +' + (o.p || 10) + '%'; },
+    t: function (o) { return '\u53d7\u5230\u67d0\u5c6c\u6027\u602a\u7269\u653b\u64ca\u5f8c ' + o.s + ' \u79d2\u5167\uff0c\u4f60\u5c0d\u524b\u5236\u90a3\u500b\u5c6c\u6027\u7684\u602a\u50b7\u5bb3 +' + (o.p || 10) + '%'; },
     taken: function (a, o, c) { var e = eleOfMob(c.mob); if (e !== 'none') { var s = S(a, 'prism'); s.e = e; s.until = tk() + o.s * 10; } return c.dmg; },
     dmg: function (a, o, c) { var s = S(a, 'prism'); if ((s.until || 0) <= tk()) return 0; return eleOfMob(c.tgt) === s.e ? (o.p || 10) : 0; }
   });
   def('relic_soldier_medal', [{ p: 3 }, { p: 5 }, { p: 8 }, { p: 10, hard: 1 }], {
-    t: function (o) { return '對無屬性怪造成的傷害 +' + o.p + '%、受到的傷害 −' + o.p + '%' + (o.hard ? '；打無屬性怪時無視硬皮' : ''); },
+    t: function (o) { return '\u5c0d\u7121\u5c6c\u6027\u602a\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.p + '%' + (o.hard ? '\uff1b\u6253\u7121\u5c6c\u6027\u602a\u6642\u7121\u8996\u786c\u76ae' : ''); },
     dmg: function (a, o, c) { var add = eleOfMob(c.tgt) === 'none' ? o.p : 0; if (o.hard && add && N(c.tgt.hardSkin) > 0) add += 15; return add; },
     taken: function (a, o, c) { return eleOfMob(c.mob) === 'none' ? c.dmg * (1 - o.p / 100) : c.dmg; }
   });
   def('relic_sr_kappa_plate', [{ c: 10, p: 10 }, { c: 15, p: 15 }, { c: 20, p: 20 }, { c: 25, p: 20, arc: 1 }], {
-    t: function (o) { return '命中時 ' + o.c + '% 讓目標濕身 5 秒：受到的魔法傷害 +' + o.p + '%' + (o.arc ? '；濕身的怪被魔法打中時導電給旁邊 1 隻（30%）' : ''); },
+    t: function (o) { return '\u547d\u4e2d\u6642 ' + o.c + '% \u8b93\u76ee\u6a19\u6fd5\u8eab 5 \u79d2\uff1a\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3 +' + o.p + '%' + (o.arc ? '\uff1b\u6fd5\u8eab\u7684\u602a\u88ab\u9b54\u6cd5\u6253\u4e2d\u6642\u5c0e\u96fb\u7d66\u65c1\u908a 1 \u96bb\uff0830%\uff09' : ''); },
     hit: function (a, o, c) { if (roll(o.c)) wet(c.tgt, 5); if (o.arc && c.kind === 'magic' && isWet(c.tgt)) { var nx = nearest(c.tgt); if (nx) hit(nx, c.v * 0.3); } },
     dmg: function (a, o, c) { return c.kind === 'magic' && isWet(c.tgt) ? o.p : 0; }
   });
   def('relic_sr_kettle_lid', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 20, burn: 10 }], {
-    t: function (o) { return '擋下火或水屬性攻擊時噴蒸氣：周圍敵人 5 秒攻擊 ' + o.p + '% 落空' + (o.burn ? '；蒸氣裡的怪每秒受到你傷害的 10%' : ''); },
+    t: function (o) { return '\u64cb\u4e0b\u706b\u6216\u6c34\u5c6c\u6027\u653b\u64ca\u6642\u5674\u84b8\u6c23\uff1a\u5468\u570d\u6575\u4eba 5 \u79d2\u653b\u64ca ' + o.p + '% \u843d\u7a7a' + (o.burn ? '\uff1b\u84b8\u6c23\u88e1\u7684\u602a\u6bcf\u79d2\u53d7\u5230\u4f60\u50b7\u5bb3\u7684 10%' : ''); },
     taken: function (a, o, c) { var e = eleOfMob(c.mob); if (e !== 'fire' && e !== 'water') return c.dmg; var s = S(a, 'kettle'); if (cd(s, 'st', 3)) mobs().forEach(function (m) { var k = mk(m); k.dust = tk() + 50; k.dustP = o.p; if (o.burn) dot(m, a, 'steam', panel(a) * o.burn / 100, 5, 1); }); return c.dmg; }
   });
   def('relic_sr_old_umbrella', [{ p: 5, m: 5 }, { p: 10, m: 8 }, { p: 15, m: 12 }, { p: 20, m: 15, arc: 1 }], {
-    t: function (o) { return '全隊受到的火屬性傷害 −' + o.p + '%；你的魔法傷害 +' + o.m + '%' + (o.arc ? '；你的魔法打中濕身的怪會導電給旁邊 1 隻' : ''); },
+    t: function (o) { return '\u5168\u968a\u53d7\u5230\u7684\u706b\u5c6c\u6027\u50b7\u5bb3 \u2212' + o.p + '%\uff1b\u4f60\u7684\u9b54\u6cd5\u50b7\u5bb3 +' + o.m + '%' + (o.arc ? '\uff1b\u4f60\u7684\u9b54\u6cd5\u6253\u4e2d\u6fd5\u8eab\u7684\u602a\u6703\u5c0e\u96fb\u7d66\u65c1\u908a 1 \u96bb' : ''); },
     teamTaken: function (a, o, who, c) { return eleOfMob(c.mob) === 'fire' ? c.dmg * (1 - o.p / 100) : c.dmg; },
     dmg: function (a, o, c) { return c.kind === 'magic' ? o.m : 0; },
     hit: function (a, o, c) { if (o.arc && c.kind === 'magic' && isWet(c.tgt)) { var nx = nearest(c.tgt); if (nx) hit(nx, c.v * 0.3); } }
   });
   def('relic_maid_gift', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 20, shatter: 3 }], {
-    t: function (o) { return '對冰凍中的怪傷害 +' + o.p + '%' + (o.shatter ? '；冰凍結束時碎裂（它最大 HP 3%，頭目 0.3%）' : ''); },
+    t: function (o) { return '\u5c0d\u51b0\u51cd\u4e2d\u7684\u602a\u50b7\u5bb3 +' + o.p + '%' + (o.shatter ? '\uff1b\u51b0\u51cd\u7d50\u675f\u6642\u788e\u88c2\uff08\u5b83\u6700\u5927 HP 3%\uff0c\u982d\u76ee 0.3%\uff09' : ''); },
     dmg: function (a, o, c) { var f = c.tgt.st && c.tgt.st.freeze > 0; if (f && o.shatter) mk(c.tgt).iced = a; return f ? o.p : 0; },
     tick: function (a, o) { if (!o.shatter || tk() % 5) return; mobs().forEach(function (m) { var k = mk(m); if (k.iced === a && !(m.st && m.st.freeze > 0)) { k.iced = null; hit(m, N(m.hp) * (m.boss ? 0.003 : 0.03)); } }); }
   });
   def('relic_fireegg_orb', [{ t: 6, n: 1 }, { t: 4, n: 1 }, { t: 3, n: 1 }, { t: 3, n: 3 }], {
-    t: function (o) { return '炎球環繞：每 ' + o.t + ' 秒燒附近 ' + o.n + ' 隻怪（你傷害的 50%）'; },
+    t: function (o) { return '\u708e\u7403\u74b0\u7e5e\uff1a\u6bcf ' + o.t + ' \u79d2\u71d2\u9644\u8fd1 ' + o.n + ' \u96bb\u602a\uff08\u4f60\u50b7\u5bb3\u7684 50%\uff09'; },
     tick: function (a, o, c) { if (!c.fight || !cd(S(a, 'orb'), 'o', o.t)) return; var tg = target(), l = [tg].concat(others(tg, o.n - 1)).filter(alive); l.forEach(function (m) { hit(m, panel(a) * 0.5); }); }
   });
   def('relic_burning_love', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 15, m: 30 }], {
-    t: function (o) { return '被火屬性怪物打到時回 MP（那一下的 ' + o.p + '%）' + (o.m ? '；你的魔法傷害 +30%' : ''); },
+    t: function (o) { return '\u88ab\u706b\u5c6c\u6027\u602a\u7269\u6253\u5230\u6642\u56de MP\uff08\u90a3\u4e00\u4e0b\u7684 ' + o.p + '%\uff09' + (o.m ? '\uff1b\u4f60\u7684\u9b54\u6cd5\u50b7\u5bb3 +30%' : ''); },
     taken: function (a, o, c) { if (eleOfMob(c.mob) === 'fire') setMp(a, mpOf(a) + c.dmg * o.p / 100); return c.dmg; },
     dmg: function (a, o, c) { return o.m && c.kind === 'magic' ? o.m : 0; }
   });
   def('relic_deepfish_skin', [{ c: 5, d: 0.5 }, { c: 8, d: 1 }, { c: 12, d: 1 }, { c: 15, d: 1, arc: 1 }], {
-    t: function (o) { return '被近戰攻擊時 ' + o.c + '% 麻痺攻擊者 ' + o.d + ' 秒' + (o.arc ? '，並導電給旁邊 1 隻' : ''); },
+    t: function (o) { return '\u88ab\u8fd1\u6230\u653b\u64ca\u6642 ' + o.c + '% \u9ebb\u75fa\u653b\u64ca\u8005 ' + o.d + ' \u79d2' + (o.arc ? '\uff0c\u4e26\u5c0e\u96fb\u7d66\u65c1\u908a 1 \u96bb' : ''); },
     taken: function (a, o, c) { if (c.kind !== 'phys' || !c.mob || c.mob.ranged || !roll(o.c)) return c.dmg; stat(c.mob, 'paralyze', o.d); if (o.arc) { var nx = nearest(c.mob); if (nx) stat(nx, 'paralyze', o.d); } return c.dmg; }
   });
   def('relic_caveman_webbing', [{ p: 5 }, { p: 8 }, { p: 12 }, { p: 15, ev: 20 }], {
-    t: function (o) { return '水屬性怪多的地圖，你造成的傷害 +' + o.p + '%' + (o.ev ? '，受到的傷害 −20%' : ''); },
+    t: function (o) { return '\u6c34\u5c6c\u6027\u602a\u591a\u7684\u5730\u5716\uff0c\u4f60\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%' + (o.ev ? '\uff0c\u53d7\u5230\u7684\u50b7\u5bb3 \u221220%' : ''); },
     waterMap: function () { var l = mobs(); return l.length && l.filter(function (m) { return eleOfMob(m) === 'water'; }).length * 2 >= l.length; },
     dmg: function (a, o) { return M.relic_caveman_webbing.waterMap() ? o.p : 0; },
     cut: function (a, o) { return o.ev && M.relic_caveman_webbing.waterMap() ? o.ev : 0; }
   });
   def('relic_thunder_crown', [{ t: 20 }, { t: 15 }, { t: 10 }, { t: 10, wet: 2 }], {
-    t: function (o) { return '每 ' + o.t + ' 秒對 HP 最高的怪落雷（你傷害的 200%）' + (o.wet ? '；打到濕身的怪 ×2' : ''); },
-    tick: function (a, o, c) { if (!c.fight || !cd(S(a, 'crown'), 'l', o.t)) return; var m = mobs().sort(function (x, y) { return N(y.curHp) - N(x.curHp); })[0]; if (m) { hit(m, panel(a) * 2 * (o.wet && isWet(m) ? 2 : 1)); pop('crown', '落雷'); } }
+    t: function (o) { return '\u6bcf ' + o.t + ' \u79d2\u5c0d HP \u6700\u9ad8\u7684\u602a\u843d\u96f7\uff08\u4f60\u50b7\u5bb3\u7684 200%\uff09' + (o.wet ? '\uff1b\u6253\u5230\u6fd5\u8eab\u7684\u602a ×2' : ''); },
+    tick: function (a, o, c) { if (!c.fight || !cd(S(a, 'crown'), 'l', o.t)) return; var m = mobs().sort(function (x, y) { return N(y.curHp) - N(x.curHp); })[0]; if (m) { hit(m, panel(a) * 2 * (o.wet && isWet(m) ? 2 : 1)); pop('crown', '\u843d\u96f7'); } }
   });
   def('relic_scarab_shin', [{ s: 5, h: 10 }, { s: 4, h: 20 }, { s: 3, h: 30 }, { s: 3, h: 30, blind: 1 }], {
-    t: function (o) { return '倒下時化為聖甲蟲，' + o.s + ' 秒後站起來（HP ' + o.h + '%，每張地圖一次）' + (o.blind ? '；站起來時周圍敵人 3 秒攻擊 50% 落空' : ''); },
-    death: function (a, o) { var s = S(a, 'scarab'), mp = String(mapState.current || ''); if (s.map === mp) return false; s.map = mp; a.hp = 1; s.until = tk() + o.s * 10; pop('scarab', '聖甲蟲'); return true; },
+    t: function (o) { return '\u5012\u4e0b\u6642\u5316\u70ba\u8056\u7532\u87f2\uff0c' + o.s + ' \u79d2\u5f8c\u7ad9\u8d77\u4f86\uff08HP ' + o.h + '%\uff0c\u6bcf\u5f35\u5730\u5716\u4e00\u6b21\uff09' + (o.blind ? '\uff1b\u7ad9\u8d77\u4f86\u6642\u5468\u570d\u6575\u4eba 3 \u79d2\u653b\u64ca 50% \u843d\u7a7a' : ''); },
+    death: function (a, o) { var s = S(a, 'scarab'), mp = String(mapState.current || ''); if (s.map === mp) return false; s.map = mp; a.hp = 1; s.until = tk() + o.s * 10; pop('scarab', '\u8056\u7532\u87f2'); return true; },
     taken: function (a, o, c) { var s = S(a, 'scarab'); return (s.until || 0) > tk() ? 0 : c.dmg; },
     tick: function (a, o) { var s = S(a, 'scarab'); if (s.until && s.until <= tk()) { s.until = 0; a.hp = Math.max(1, Math.floor(mhpOf(a) * o.h / 100)); if (o.blind) mobs().forEach(function (m) { var k = mk(m); k.dust = tk() + 30; k.dustP = 50; }); } }
   });
   def('relic_seawater_shirt', [{ t: 30 }, { t: 20 }, { t: 15 }, { t: 15, sh: 1 }], {
-    t: function (o) { return '每 ' + o.t + ' 秒擋下一次火屬性傷害' + (o.sh ? '，擋下的量變成護盾' : ''); },
+    t: function (o) { return '\u6bcf ' + o.t + ' \u79d2\u64cb\u4e0b\u4e00\u6b21\u706b\u5c6c\u6027\u50b7\u5bb3' + (o.sh ? '\uff0c\u64cb\u4e0b\u7684\u91cf\u8b8a\u6210\u8b77\u76fe' : ''); },
     taken: function (a, o, c) { if (eleOfMob(c.mob) !== 'fire' || !cd(S(a, 'sea'), 'f', o.t)) return c.dmg; if (o.sh) shield(a, c.dmg, 20); return 0; }
   });
   def('relic_pirate_bandana', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 20, chest: 3 }], {
-    t: function (o) { return '打倒水屬性怪的金幣 +' + o.p + '%' + (o.chest ? '；3% 撿到海賊錢袋（那隻怪金幣 ×5）' : ''); },
+    t: function (o) { return '\u6253\u5012\u6c34\u5c6c\u6027\u602a\u7684\u91d1\u5e63 +' + o.p + '%' + (o.chest ? '\uff1b3% \u64bf\u5230\u6d77\u8cca\u9322\u888b\uff08\u90a3\u96bb\u602a\u91d1\u5e63 ×5\uff09' : ''); },
     kill: function (a, o, c) { if (eleOfMob(c.m) !== 'water' || !isPlayer(a)) return; var g = Math.floor((N(c.m.goldMin) + N(c.m.goldMax)) / 2 * o.p / 100); if (o.chest && roll(o.chest)) g += Math.floor((N(c.m.goldMin) + N(c.m.goldMax)) / 2 * 5); if (g > 0) a.gold = N(a.gold) + g; }
   });
   
   def('relic_goblin_blade', [{ k: 20, p: 100 }, { k: 15, p: 100 }, { k: 10, p: 150 }, { k: 10, p: 200, ac: 10 }], {
-    t: function (o) { return '打倒怪物撿 1 片石片，' + o.k + ' 片時投出打全體（你傷害的 ' + o.p + '%）' + (o.ac ? '；打中的怪 AC +10' : ''); },
-    kill: function (a, o) { var s = S(a, 'gob'); s.n = N(s.n) + 1; if (s.n >= o.k) { s.n = 0; var v = panel(a) * o.p / 100; mobs().forEach(function (m) { hit(m, v); if (o.ac) acShred(m, 10, 10); }); pop('gob', '投石'); } }
+    t: function (o) { return '\u6253\u5012\u602a\u7269\u64bf 1 \u7247\u77f3\u7247\uff0c' + o.k + ' \u7247\u6642\u6295\u51fa\u6253\u5168\u9ad4\uff08\u4f60\u50b7\u5bb3\u7684 ' + o.p + '%\uff09' + (o.ac ? '\uff1b\u6253\u4e2d\u7684\u602a AC +10' : ''); },
+    kill: function (a, o) { var s = S(a, 'gob'); s.n = N(s.n) + 1; if (s.n >= o.k) { s.n = 0; var v = panel(a) * o.p / 100; mobs().forEach(function (m) { hit(m, v); if (o.ac) acShred(m, 10, 10); }); pop('gob', '\u6295\u77f3'); } }
   });
   def('relic_gladiator_scimitar', [{ p: 1, k: 10 }, { p: 1, k: 20 }, { p: 2, k: 30 }, { p: 2, k: 30, crit: 5 }], {
-    t: function (o) { return '只有一隻敵人時，連打同一目標每下 +' + o.p + '%（最多 ' + o.k + '%）' + (o.crit ? '；疊滿後每 5 下傷害 ×1.5' : ''); },
+    t: function (o) { return '\u53ea\u6709\u4e00\u96bb\u6575\u4eba\u6642\uff0c\u9023\u6253\u540c\u4e00\u76ee\u6a19\u6bcf\u4e0b +' + o.p + '%\uff08\u6700\u591a ' + o.k + '%\uff09' + (o.crit ? '\uff1b\u758a\u6eff\u5f8c\u6bcf 5 \u4e0b\u50b7\u5bb3 ×1.5' : ''); },
     dmg: function (a, o, c) { var s = S(a, 'glad'); if (mobs().length > 1) { s.n = 0; return 0; } if (s.t === c.tgt) s.n = Math.min(o.k / o.p, N(s.n) + 1); else { s.t = c.tgt; s.n = 0; } var add = s.n * o.p; if (o.crit && add >= o.k) { s.c = N(s.c) + 1; if (s.c >= o.crit) { s.c = 0; add += 50; } } return add; }
   });
   def('relic_orc_nail', [{ c: 3, d: 1 }, { c: 5, d: 2 }, { c: 8, d: 2 }, { c: 10, d: 2, gas: 1 }], {
-    t: function (o) { return '命中時 ' + o.c + '% 讓目標發臭 ' + o.d + ' 秒：旁邊的怪去打它（頭目無效）' + (o.gas ? '；臭到倒下的怪爆出毒霧' : ''); },
+    t: function (o) { return '\u547d\u4e2d\u6642 ' + o.c + '% \u8b93\u76ee\u6a19\u767c\u81ed ' + o.d + ' \u79d2\uff1a\u65c1\u908a\u7684\u602a\u53bb\u6253\u5b83\uff08\u982d\u76ee\u7121\u6548\uff09' + (o.gas ? '\uff1b\u81ed\u5230\u5012\u4e0b\u7684\u602a\u7206\u51fa\u6bd2\u9727' : ''); },
     hit: function (a, o, c) { if (c.tgt.boss || !roll(o.c)) return; var m = mk(c.tgt); m.stink = tk() + o.d * 10; m.stinkA = a; stat(c.tgt, 'confuse', o.d); },
     tick: function (a, o) { if (tk() % 10) return; mobs().forEach(function (m) { var k = MK_.get(m); if (k && k.stinkA === a && (k.stink || 0) > tk()) others(m, 1).forEach(function (x) { hit(m, N(x.lv) * 3); }); }); },
     kill: function (a, o, c) { var k = MK_.get(c.m); if (o.gas && k && k.stinkA === a && (k.stink || 0) > tk()) mobs().forEach(function (m) { dot(m, a, 'gas', panel(a) * 0.1, 5, 1); }); }
   });
   def('relic_orc_cleaver', [{ c: 1 }, { c: 2 }, { c: 3 }, { c: 3, team: 1 }], {
-    t: function (o) { return '打倒怪物 ' + o.c + '% 做出一道料理：' + (o.team ? '全隊' : '你') + ' 30 秒隨機一項 +10%（傷害、減傷、回 HP）'; },
-    kill: function (a, o) { if (!roll(o.c)) return; var s = S(a, 'cook'); s.until = tk() + 300; s.k = Math.floor(Math.random() * 3); s.team = !!o.team; pop('cook', '料理完成'); },
+    t: function (o) { return '\u6253\u5012\u602a\u7269 ' + o.c + '% \u505a\u51fa\u4e00\u9053\u6599\u7406\uff1a' + (o.team ? '\u5168\u968a' : '\u4f60') + ' 30 \u79d2\u96a8\u6a5f\u4e00\u9805 +10%\uff08\u50b7\u5bb3\u3001\u6e1b\u50b7\u3001\u56de HP\uff09'; },
+    kill: function (a, o) { if (!roll(o.c)) return; var s = S(a, 'cook'); s.until = tk() + 300; s.k = Math.floor(Math.random() * 3); s.team = !!o.team; pop('cook', '\u6599\u7406\u5b8c\u6210'); },
     dmg: function (a) { var s = S(a, 'cook'); return (s.until || 0) > tk() && s.k === 0 ? 10 : 0; },
     cut: function (a) { var s = S(a, 'cook'); return (s.until || 0) > tk() && s.k === 1 ? 10 : 0; },
     team: function (a) { var s = S(a, 'cook'); return s.team && (s.until || 0) > tk() && s.k === 0 ? 10 : 0; },
     tick: function (a) { var s = S(a, 'cook'); if ((s.until || 0) > tk() && s.k === 2 && tk() % 50 === 0) (s.team ? party() : [a]).forEach(function (x) { heal(x, mhpOf(x) * 0.02); }); }
   });
   def('relic_hobgoblin_grinder', [{ k: 10 }, { k: 15 }, { k: 20 }, { k: 20, ign: 1 }], {
-    t: function (o) { return '每下讓目標 AC +1（最多 ' + o.k + ' 層）' + (o.ign ? '；疊滿時 5 秒內你的物理傷害 +25%' : ''); },
+    t: function (o) { return '\u6bcf\u4e0b\u8b93\u76ee\u6a19 AC +1\uff08\u6700\u591a ' + o.k + ' \u5c64\uff09' + (o.ign ? '\uff1b\u758a\u6eff\u6642 5 \u79d2\u5167\u4f60\u7684\u7269\u7406\u50b7\u5bb3 +25%' : ''); },
     hit: function (a, o, c) { if (c.kind === 'magic') return; var n = acShred(c.tgt, 1, o.k); if (o.ign && n >= o.k) { var m = mk(c.tgt); if (!m.ground || m.ground < tk()) m.ground = tk() + 50; } },
     dmg: function (a, o, c) { var m = MK_.get(c.tgt); return o.ign && m && (m.ground || 0) > tk() && c.kind !== 'magic' ? 25 : 0; }
   });
   def('relic_orc_butcher', [{ th: 5 }, { th: 8 }, { th: 12 }, { th: 15, rush: 1 }], {
-    t: function (o) { return '一般怪 HP 低於 ' + o.th + '% 時直接斬殺' + (o.rush ? '；斬殺時回 HP 5%' : ''); },
+    t: function (o) { return '\u4e00\u822c\u602a HP \u4f4e\u65bc ' + o.th + '% \u6642\u76f4\u63a5\u65ac\u6bba' + (o.rush ? '\uff1b\u65ac\u6bba\u6642\u56de HP 5%' : ''); },
     hit: function (a, o, c) { var m = c.tgt; if (m.boss || !alive(m) || N(m.curHp) > N(m.hp) * o.th / 100) return; later(function () { if (alive(m)) { hit(m, N(m.curHp)); if (o.rush) heal(a, mhpOf(a) * 0.05); } }); }
   });
   def('relic_venom_fang', [{ k: 2 }, { k: 3 }, { k: 4 }, { k: 5, boom: 1.5 }], {
-    t: function (o) { return '命中時 15% 讓目標中毒（每層每秒你傷害的 5%，8 秒，最多 ' + o.k + ' 層）' + (o.boom ? '；疊滿時引爆剩下的毒傷 ×1.5' : ''); },
-    hit: function (a, o, c) { if (!roll(15 * (M.relic_venom_fang._mul || 1))) return; var n = dot(c.tgt, a, 'venom', panel(a) * 0.05, 8, o.k); if (o.boom && n >= o.k) { var left = dotLeft(c.tgt, 'venom', a); clearDots(c.tgt, 'venom', a); hit(c.tgt, left * o.boom); pop('venom', '毒爆'); } }
+    t: function (o) { return '\u547d\u4e2d\u6642 15% \u8b93\u76ee\u6a19\u4e2d\u6bd2\uff08\u6bcf\u5c64\u6bcf\u79d2\u4f60\u50b7\u5bb3\u7684 5%\uff0c8 \u79d2\uff0c\u6700\u591a ' + o.k + ' \u5c64\uff09' + (o.boom ? '\uff1b\u758a\u6eff\u6642\u5f15\u7206\u5269\u4e0b\u7684\u6bd2\u50b7 ×1.5' : ''); },
+    hit: function (a, o, c) { if (!roll(15 * (M.relic_venom_fang._mul || 1))) return; var n = dot(c.tgt, a, 'venom', panel(a) * 0.05, 8, o.k); if (o.boom && n >= o.k) { var left = dotLeft(c.tgt, 'venom', a); clearDots(c.tgt, 'venom', a); hit(c.tgt, left * o.boom); pop('venom', '\u6bd2\u7206'); } }
   });
   def('relic_parrot_beak', [{ c: 5 }, { c: 8 }, { c: 12 }, { c: 15, all: 1 }], {
-    t: function (o) { return '被魔法打中時 ' + o.c + '% 用同樣的力量回敬' + (o.all ? '（打全體）' : ''); },
-    taken: function (a, o, c) { if (c.kind !== 'magic' || !c.mob || !roll(o.c)) return c.dmg; var v = c.dmg; (o.all ? mobs() : [c.mob]).forEach(function (m) { later(function () { hit(m, v); }); }); pop('parrot', '模仿'); return c.dmg; }
+    t: function (o) { return '\u88ab\u9b54\u6cd5\u6253\u4e2d\u6642 ' + o.c + '% \u7528\u540c\u6a23\u7684\u529b\u91cf\u56de\u656c' + (o.all ? '\uff08\u6253\u5168\u9ad4\uff09' : ''); },
+    taken: function (a, o, c) { if (c.kind !== 'magic' || !c.mob || !roll(o.c)) return c.dmg; var v = c.dmg; (o.all ? mobs() : [c.mob]).forEach(function (m) { later(function () { hit(m, v); }); }); pop('parrot', '\u6a21\u4eff'); return c.dmg; }
   });
   def('relic_pirate_scimitar', [{ c: 2 }, { c: 3, buff: 1 }, { c: 4, buff: 1 }, { c: 5, buff: 1, team: 1 }], {
-    t: function (o) { return '命中時 ' + o.c + '% 搶金幣（那隻怪金幣的 10%）' + (o.buff ? '，並讓' + (o.team ? '全隊' : '你') + ' 5 秒傷害 +10%' : ''); },
+    t: function (o) { return '\u547d\u4e2d\u6642 ' + o.c + '% \u6436\u91d1\u5e63\uff08\u90a3\u96bb\u602a\u91d1\u5e63\u7684 10%\uff09' + (o.buff ? '\uff0c\u4e26\u8b93' + (o.team ? '\u5168\u968a' : '\u4f60') + ' 5 \u79d2\u50b7\u5bb3 +10%' : ''); },
     hit: function (a, o, c) { if (!roll(o.c)) return; if (isPlayer(a)) a.gold = N(a.gold) + Math.floor((N(c.tgt.goldMin) + N(c.tgt.goldMax)) / 20); if (o.buff) { var s = S(a, 'pir'); s.until = tk() + 50; s.team = !!o.team; } },
     dmg: function (a) { return (S(a, 'pir').until || 0) > tk() ? 10 : 0; },
     team: function (a) { var s = S(a, 'pir'); return s.team && (s.until || 0) > tk() ? 10 : 0; }
   });
   def('relic_whirlwind_xbow', [{ c: 30, n: 1 }, { c: 40, n: 1 }, { c: 50, n: 2 }, { c: 100, n: 9, inc: 10 }], {
-    t: function (o) { return o.n >= 9 ? '遠距離攻擊穿透所有怪，每穿過一隻 +10%' : '遠距離攻擊 ' + o.c + '% 穿過去打後面 ' + o.n + ' 隻（50% 傷害）'; },
+    t: function (o) { return o.n >= 9 ? '\u9060\u8ddd\u96e2\u653b\u64ca\u7a7f\u900f\u6240\u6709\u602a\uff0c\u6bcf\u7a7f\u904e\u4e00\u96bb +10%' : '\u9060\u8ddd\u96e2\u653b\u64ca ' + o.c + '% \u7a7f\u904e\u53bb\u6253\u5f8c\u9762 ' + o.n + ' \u96bb\uff0850% \u50b7\u5bb3\uff09'; },
     hit: function (a, o, c) { if (c.kind !== 'ranged' || !roll(o.c)) return; var l = others(c.tgt, o.n), v = c.v * 0.5; l.forEach(function (m, i) { later(function () { hit(m, v * (1 + (o.inc ? o.inc * (i + 1) / 100 : 0))); }); }); }
   });
   def('relic_modded_crossbow', [{ k: 10 }, { k: 8 }, { k: 5 }, { k: 5, all: 1 }], {
-    t: function (o) { return '每 ' + o.k + ' 下換一種彈：火（燃燒）、冰（攻速變慢）、毒、爆（範圍 30%）' + (o.all ? '；每 60 秒四種同時裝填 10 秒' : ''); },
+    t: function (o) { return '\u6bcf ' + o.k + ' \u4e0b\u63db\u4e00\u7a2e\u5f48\uff1a\u706b\uff08\u71c3\u71d2\uff09\u3001\u51b0\uff08\u653b\u901f\u8b8a\u6162\uff09\u3001\u6bd2\u3001\u7206\uff08\u7bc4\u570d 30%\uff09' + (o.all ? '\uff1b\u6bcf 60 \u79d2\u56db\u7a2e\u540c\u6642\u88dd\u586b 10 \u79d2' : ''); },
     hit: function (a, o, c) { if (c.kind === 'magic') return; var s = S(a, 'mod'); s.n = N(s.n) + 1; if (s.n % o.k === 0) s.b = (N(s.b) + 1) % 4; var all = o.all && ((s.allU || 0) > tk() || cd(s, 'all', 60) && (s.allU = tk() + 100)); var ks = all ? [0, 1, 2, 3] : [N(s.b)], m = c.tgt, v = c.v; ks.forEach(function (k) { if (k === 0) dot(m, a, 'mburn', v * 0.1, 3, 1); else if (k === 1) { try { RA().status(m, 'attackSlow', 3, 0.2); } catch (e) {} } else if (k === 2) dot(m, a, 'mpoi', v * 0.08, 5, 1); else others(m, 3).forEach(function (x) { later(function () { hit(x, v * 0.3); }); }); }); }
   });
   def('relic_handy_quiver', [{ k: 10 }, { k: 8 }, { k: 5 }, { k: 5, jump: 1 }], {
-    t: function (o) { return '每 ' + o.k + ' 箭一發追蹤箭（再打一次 100%）' + (o.jump ? '，追蹤箭會再跳到第二隻' : ''); },
+    t: function (o) { return '\u6bcf ' + o.k + ' \u7bad\u4e00\u767c\u8ffd\u8e64\u7bad\uff08\u518d\u6253\u4e00\u6b21 100%\uff09' + (o.jump ? '\uff0c\u8ffd\u8e64\u7bad\u6703\u518d\u8df3\u5230\u7b2c\u4e8c\u96bb' : ''); },
     hit: function (a, o, c) { if (c.kind !== 'ranged') return; var s = S(a, 'quiv'); s.n = N(s.n) + 1; if (s.n < o.k) return; s.n = 0; var v = c.v, m = c.tgt; later(function () { hit(m, v); if (o.jump) { var nx = nearest(m); if (nx) hit(nx, v); } }); }
   });
   def('relic_yuka_quiver', [{ p: 0.5, k: 10 }, { p: 1, k: 20 }, { p: 1, k: 30 }, { p: 1, k: 30, keep: 1 }], {
-    t: function (o) { return '連續打同一目標，每下傷害 +' + o.p + '%（最多 ' + o.k + '%）' + (o.keep ? '；換目標時保留一半' : ''); },
+    t: function (o) { return '\u9023\u7e8c\u6253\u540c\u4e00\u76ee\u6a19\uff0c\u6bcf\u4e0b\u50b7\u5bb3 +' + o.p + '%\uff08\u6700\u591a ' + o.k + '%\uff09' + (o.keep ? '\uff1b\u63db\u76ee\u6a19\u6642\u4fdd\u7559\u4e00\u534a' : ''); },
     dmg: function (a, o, c) { var s = S(a, 'yuka'); if (s.t === c.tgt) s.v = Math.min(o.k, N(s.v) + o.p); else { s.t = c.tgt; s.v = o.keep ? N(s.v) / 2 : 0; } return s.v; }
   });
   def('relic_bk_lance', [{ x: 50, d: 0.5 }, { x: 100, d: 0.5 }, { x: 150, d: 1 }, { x: 200, d: 1, chain: 1 }], {
-    t: function (o) { return '每場第一擊必定暈眩 ' + o.d + ' 秒，傷害 +' + o.x + '%' + (o.chain ? '；打倒目標後對下一隻再衝鋒（冷卻 5 秒）' : ''); },
-    dmg: function (a, o, c) { var s = S(a, 'lance'); if (c.kind === 'magic') return 0; if (!s.used) { s.used = 1; stat(c.tgt, 'stun', o.d); pop('lance', '衝鋒'); return o.x; } return 0; },
+    t: function (o) { return '\u6bcf\u5834\u7b2c\u4e00\u64ca\u5fc5\u5b9a\u6688\u7729 ' + o.d + ' \u79d2\uff0c\u50b7\u5bb3 +' + o.x + '%' + (o.chain ? '\uff1b\u6253\u5012\u76ee\u6a19\u5f8c\u5c0d\u4e0b\u4e00\u96bb\u518d\u885d\u92d2\uff08\u51b7\u537b 5 \u79d2\uff09' : ''); },
+    dmg: function (a, o, c) { var s = S(a, 'lance'); if (c.kind === 'magic') return 0; if (!s.used) { s.used = 1; stat(c.tgt, 'stun', o.d); pop('lance', '\u885d\u92d2'); return o.x; } return 0; },
     tick: function (a, o, c) { if (!c.fight) S(a, 'lance').used = 0; },
     kill: function (a, o) { if (o.chain && cd(S(a, 'lance'), 'c', 5)) S(a, 'lance').used = 0; }
   });
   def('relic_powder_arrow', [{ c: 5, p: 30 }, { c: 8, p: 40 }, { c: 12, p: 50 }, { c: 15, p: 50, fire: 10 }], {
-    t: function (o) { return '命中時 ' + o.c + '% 爆炸，周圍受到 ' + o.p + '% 傷害' + (o.fire ? '，並燒 3 秒（每秒 10%）' : ''); },
+    t: function (o) { return '\u547d\u4e2d\u6642 ' + o.c + '% \u7206\u70b8\uff0c\u5468\u570d\u53d7\u5230 ' + o.p + '% \u50b7\u5bb3' + (o.fire ? '\uff0c\u4e26\u71d2 3 \u79d2\uff08\u6bcf\u79d2 10%\uff09' : ''); },
     hit: function (a, o, c) { if (c.kind === 'magic' || !roll(o.c)) return; var v = c.v * o.p / 100, m = c.tgt; mobs().forEach(function (x) { if (x !== m) later(function () { hit(x, v); }); if (o.fire) dot(x, a, 'powder', c.v * 0.1, 3, 1); }); }
   });
   def('relic_elmore_greatsword', [{ p: 1, k: 10 }, { p: 1, k: 20 }, { p: 2, k: 30 }, { p: 2, k: 30, fall: 1 }], {
-    t: function (o) { return '戰鬥每 10 秒 +' + o.p + '% 傷害（最多 ' + o.k + '%，換地圖歸零）' + (o.fall ? '；隊友倒下時直接疊滿' : ''); },
+    t: function (o) { return '\u6230\u9b25\u6bcf 10 \u79d2 +' + o.p + '% \u50b7\u5bb3\uff08\u6700\u591a ' + o.k + '%\uff0c\u63db\u5730\u5716\u6b78\u96f6\uff09' + (o.fall ? '\uff1b\u968a\u53cb\u5012\u4e0b\u6642\u76f4\u63a5\u758a\u6eff' : ''); },
     tick: function (a, o, c) { var s = S(a, 'elm'), mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; s.v = 0; } if (c.fight && tk() % 100 === 0) s.v = Math.min(o.k, N(s.v) + o.p); if (o.fall && GiranPartyView.combatAllies(P()).some(function (x) { return x && x._downed; })) s.v = o.k; },
     dmg: function (a) { return N(S(a, 'elm').v); }
   });
   
   def('relic_mushroom_cap', [{ c: 3, d: 1 }, { c: 5, d: 2 }, { c: 8, d: 2 }, { c: 10, d: 2, wake: 1 }], {
-    t: function (o) { return '被打時 ' + o.c + '% 讓攻擊者睡 ' + o.d + ' 秒（頭目無效）' + (o.wake ? '；叫醒那一下傷害 ×2' : ''); },
+    t: function (o) { return '\u88ab\u6253\u6642 ' + o.c + '% \u8b93\u653b\u64ca\u8005\u7761 ' + o.d + ' \u79d2\uff08\u982d\u76ee\u7121\u6548\uff09' + (o.wake ? '\uff1b\u53eb\u9192\u90a3\u4e00\u4e0b\u50b7\u5bb3 ×2' : ''); },
     taken: function (a, o, c) { if (!c.mob || !roll(o.c)) return c.dmg; if (stat(c.mob, 'sleep', o.d) && o.wake) mk(c.mob).wake = 1; return c.dmg; },
     dmg: function (a, o, c) { var m = MK_.get(c.tgt); if (m && m.wake && c.tgt.st && c.tgt.st.sleep > 0) { m.wake = 0; return 100; } return 0; }
   });
   def('relic_gnomeearth_tshirt', [{ p: 5 }, { p: 10 }, { p: 15 }, { p: 15, root: 1 }], {
-    t: function (o) { return '攻擊你的怪攻速 −' + o.p + '%（3 秒）' + (o.root ? '；疊 3 次定身 2 秒（頭目無效）' : ''); },
+    t: function (o) { return '\u653b\u64ca\u4f60\u7684\u602a\u653b\u901f \u2212' + o.p + '%\uff083 \u79d2\uff09' + (o.root ? '\uff1b\u758a 3 \u6b21\u5b9a\u8eab 2 \u79d2\uff08\u982d\u76ee\u7121\u6548\uff09' : ''); },
     taken: function (a, o, c) { if (!c.mob) return c.dmg; try { RA().status(c.mob, 'attackSlow', 3, o.p / 100); } catch (e) {} if (o.root) { var m = mk(c.mob); m.mud = N(m.mud) + 1; if (m.mud >= 3) { m.mud = 0; stat(c.mob, 'stun', 2); } } return c.dmg; }
   });
   def('relic_wolf_shawl', [{ p: 0.5 }, { p: 1 }, { p: 1.5 }, { p: 1.5, full: 5 }], {
-    t: function (o) { return '隊伍每多一人，全隊傷害 +' + o.p + '%' + (o.full ? '；滿 8 人再 +5%' : ''); },
+    t: function (o) { return '\u968a\u4f0d\u6bcf\u591a\u4e00\u4eba\uff0c\u5168\u968a\u50b7\u5bb3 +' + o.p + '%' + (o.full ? '\uff1b\u6eff 8 \u4eba\u518d +5%' : ''); },
     team: function (a, o) { var n = party().length; return o.p * Math.max(0, n - 1) + (o.full && n >= 8 ? 5 : 0); }
   });
   def('relic_dwarf_sheet', [{ sh: 0 }, { sh: 10 }, { sh: 20 }, { sh: 20, exp: 3 }], {
-    t: function (o) { return '換地圖後第一場戰鬥 HP、MP 全滿' + (o.sh ? '並有護盾（最大 HP ' + o.sh + '%）' : '') + (o.exp ? '；連續掛網 1 小時後全隊經驗 +3%' : ''); },
+    t: function (o) { return '\u63db\u5730\u5716\u5f8c\u7b2c\u4e00\u5834\u6230\u9b25 HP\u3001MP \u5168\u6eff' + (o.sh ? '\u4e26\u6709\u8b77\u76fe\uff08\u6700\u5927 HP ' + o.sh + '%\uff09' : '') + (o.exp ? '\uff1b\u9023\u7e8c\u639b\u7db2 1 \u5c0f\u6642\u5f8c\u5168\u968a\u7d93\u9a57 +3%' : ''); },
     tick: function (a, o, c) { var s = S(a, 'sheet'), mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; s.done = 0; } if (c.fight && !s.done) { s.done = 1; if (isPlayer(a)) { a.hp = a.mhp; a.mp = a.mmp; } else { a.curHp = a.mhp; } if (o.sh) shield(a, mhpOf(a) * o.sh / 100, o.sh); } }
   });
   def('relic_bear_fishbone', [{ x: 1.2 }, { x: 1.3 }, { x: 1.5 }, { x: 1.5, cut: 20 }], {
-    t: function (o) { return '喝治癒藥水回復 ×' + o.x + (o.cut ? '；喝藥水後 3 秒受到的傷害 −20%' : ''); },
+    t: function (o) { return '\u559d\u6cbb\u7652\u85e5\u6c34\u56de\u5fa9 ×' + o.x + (o.cut ? '\uff1b\u559d\u85e5\u6c34\u5f8c 3 \u79d2\u53d7\u5230\u7684\u50b7\u5bb3 \u221220%' : ''); },
     potion: function (a, o, c) { heal(a, c.est * (o.x - 1)); if (o.cut) S(a, 'fish').until = tk() + 30; },
     cut: function (a, o) { return o.cut && (S(a, 'fish').until || 0) > tk() ? o.cut : 0; }
   });
   def('relic_eye_crystal', [{ p: 5 }, { p: 8 }, { p: 12 }, { p: 15, team: 1 }], {
-    t: function (o) { return '打剋制屬性（你的攻擊屬性剋制對方）時傷害 +' + o.p + '%' + (o.team ? '；全隊同享' : ''); },
+    t: function (o) { return '\u6253\u524b\u5236\u5c6c\u6027\uff08\u4f60\u7684\u653b\u64ca\u5c6c\u6027\u524b\u5236\u5c0d\u65b9\uff09\u6642\u50b7\u5bb3 +' + o.p + '%' + (o.team ? '\uff1b\u5168\u968a\u540c\u4eab' : ''); },
     weak: function (a, m) { try { var r = W.AFK_RELIC_RUNTIME; var w = a && a.eq && a.eq.wpn, e = (w && typeof getWpnEle === 'function' ? getWpnEle(w, DB.items[w.id], a) : null) || 'none';     return r && r.api && e !== 'none' && r.api.weakTo(m, e); } catch (e2) { return false; } },
     dmg: function (a, o, c) { return M.relic_eye_crystal.weak(a, c.tgt) ? o.p : 0; },
     team: function (a, o, c) { return o.team && c && c.tgt && M.relic_eye_crystal.weak(a, c.tgt) ? o.p : 0; }
   });
   def('relic_monsterhand_skin', [{ c: 2 }, { c: 3 }, { c: 4 }, { c: 5, x: 2 }], {
-    t: function (o) { return '命中時 ' + o.c + '% 偷走力量：' + (o.x ? 10 : 5) + ' 秒傷害 +10%、目標傷害 −10%'; },
+    t: function (o) { return '\u547d\u4e2d\u6642 ' + o.c + '% \u5077\u8d70\u529b\u91cf\uff1a' + (o.x ? 10 : 5) + ' \u79d2\u50b7\u5bb3 +10%\u3001\u76ee\u6a19\u50b7\u5bb3 \u221210%'; },
     hit: function (a, o, c) { if (!roll(o.c)) return; S(a, 'hand').until = tk() + (o.x ? 100 : 50); try { RA().status(c.tgt, 'directDamageDown', o.x ? 10 : 5, 0.1); } catch (e) {} },
     dmg: function (a) { return (S(a, 'hand').until || 0) > tk() ? 10 : 0; }
   });
   def('relic_croc_tshirt', [{ c: 10 }, { c: 15 }, { c: 20, ct: 100 }, { c: 30, ct: 100, team: 1 }], {
-    t: function (o) { return '被控制時 ' + o.c + '% 立刻掙脫' + (o.ct ? '並反擊（你傷害的 100%）' : '') + (o.team ? '；掙脫時全隊 3 秒不受控制' : ''); },
-    tick: function (a, o) { var s = a.statuses || a.st; if (!s || tk() % 3) return; if ((s.stun > 0 || s.freeze > 0 || s.stone > 0 || s.paralyze > 0 || s.sleep > 0) && roll(o.c)) { cleanse(a, 5); if (o.ct) { var tg = target(); if (tg) hit(tg, panel(a)); } if (o.team) party().forEach(function (x) { S(x, 'croc').imm = tk() + 30; }); pop('croct', '掙脫'); } },
+    t: function (o) { return '\u88ab\u63a7\u5236\u6642 ' + o.c + '% \u7acb\u523b\u6399\u812b' + (o.ct ? '\u4e26\u53cd\u64ca\uff08\u4f60\u50b7\u5bb3\u7684 100%\uff09' : '') + (o.team ? '\uff1b\u6399\u812b\u6642\u5168\u968a 3 \u79d2\u4e0d\u53d7\u63a7\u5236' : ''); },
+    tick: function (a, o) { var s = a.statuses || a.st; if (!s || tk() % 3) return; if ((s.stun > 0 || s.freeze > 0 || s.stone > 0 || s.paralyze > 0 || s.sleep > 0) && roll(o.c)) { cleanse(a, 5); if (o.ct) { var tg = target(); if (tg) hit(tg, panel(a)); } if (o.team) party().forEach(function (x) { S(x, 'croc').imm = tk() + 30; }); pop('croct', '\u6399\u812b'); } },
     resist: function (a, o, k) { return HARD[k] && (S(a, 'croc').imm || 0) > tk(); }
   });
   def('relic_orcmage_cloth', [{ p: 2 }, { p: 3 }, { p: 5 }, { p: 5, x: 3 }], {
-    t: function (o) { return '宴會：全隊傷害 +' + o.p + '%' + (o.x ? '；身上有增益藥水時再 +3%' : ''); },
+    t: function (o) { return '\u5bb4\u6703\uff1a\u5168\u968a\u50b7\u5bb3 +' + o.p + '%' + (o.x ? '\uff1b\u8eab\u4e0a\u6709\u589e\u76ca\u85e5\u6c34\u6642\u518d +3%' : ''); },
     team: function (a, o) { var add = o.p; if (o.x) { try { var b = P().buffs || {}; if (Object.keys(b).some(function (k) { return /haste|brave|elf|wis|potion|sk_haste/.test(k) && b[k] > 0; })) add += o.x; } catch (e) {} } return add; }
   });
   def('relic_roach_shell', [{ cd: 300 }, { cd: 240 }, { cd: 180 }, { cd: 120, h: 50 }], {
-    t: function (o) { return '受到致命傷時保住 1 HP（冷卻 ' + o.cd + ' 秒）' + (o.h ? '；之後 3 秒回 HP 50%' : ''); },
-    death: function (a, o) { var s = S(a, 'roach'); if (!cd(s, 'u', o.cd)) return false; a.hp = 1; if (o.h) s.hu = tk() + 30; pop('roach', '打不死'); return true; },
+    t: function (o) { return '\u53d7\u5230\u81f4\u547d\u50b7\u6642\u4fdd\u4f4f 1 HP\uff08\u51b7\u537b ' + o.cd + ' \u79d2\uff09' + (o.h ? '\uff1b\u4e4b\u5f8c 3 \u79d2\u56de HP 50%' : ''); },
+    death: function (a, o) { var s = S(a, 'roach'); if (!cd(s, 'u', o.cd)) return false; a.hp = 1; if (o.h) s.hu = tk() + 30; pop('roach', '\u6253\u4e0d\u6b7b'); return true; },
     tick: function (a, o) { var s = S(a, 'roach'); if ((s.hu || 0) > tk()) heal(a, mhpOf(a) * 0.5 / 30); }
   });
   def('relic_ungoliant_plate', [{ c: 3 }, { c: 5 }, { c: 8 }, { c: 10, p: 15 }], {
-    t: function (o) { return '攻擊你的怪 ' + o.c + '% 被黏住（攻速變慢 3 秒）' + (o.p ? '；被黏住的怪受到傷害 +15%' : ''); },
+    t: function (o) { return '\u653b\u64ca\u4f60\u7684\u602a ' + o.c + '% \u88ab\u9ecf\u4f4f\uff08\u653b\u901f\u8b8a\u6162 3 \u79d2\uff09' + (o.p ? '\uff1b\u88ab\u9ecf\u4f4f\u7684\u602a\u53d7\u5230\u50b7\u5bb3 +15%' : ''); },
     taken: function (a, o, c) { if (!c.mob || !roll(o.c)) return c.dmg; try { RA().status(c.mob, 'attackSlow', 3, 0.3); } catch (e) {} if (o.p) vuln(c.mob, 'web', o.p, 3); return c.dmg; }
   });
   def('relic_darkremnant_boots', [{ p: 3 }, { p: 5 }, { p: 8 }, { p: 10, ult: 1 }], {
-    t: function (o) { return '傭兵造成的傷害 +' + o.p + '%' + (o.ult ? '；傭兵受到的傷害 −10%' : ''); },
+    t: function (o) { return '\u50ad\u5175\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%' + (o.ult ? '\uff1b\u50ad\u5175\u53d7\u5230\u7684\u50b7\u5bb3 \u221210%' : ''); },
     allyDmg: function (a, o) { return o.p; }, allyCut: function (a, o) { return o.ult ? 10 : 0; }
   });
   def('relic_wornout_underwear', [{ k: 200, m: 5 }, { k: 150, m: 10 }, { k: 100, m: 15 }, { k: 100, m: 20, team: 1 }], {
-    t: function (o) { return '這張地圖每打倒 ' + o.k + ' 隻怪 +1% 傷害（最多 ' + o.m + '%）' + (o.team ? '；疊滿時全隊同享' : ''); },
+    t: function (o) { return '\u9019\u5f35\u5730\u5716\u6bcf\u6253\u5012 ' + o.k + ' \u96bb\u602a +1% \u50b7\u5bb3\uff08\u6700\u591a ' + o.m + '%\uff09' + (o.team ? '\uff1b\u758a\u6eff\u6642\u5168\u968a\u540c\u4eab' : ''); },
     kill: function (a, o) { var s = S(a, 'vet'), mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; s.n = 0; } s.n = N(s.n) + 1; },
     dmg: function (a, o) { var s = S(a, 'vet'); return Math.min(o.m, Math.floor(N(s.n) / o.k)); },
     team: function (a, o) { var s = S(a, 'vet'); return o.team && Math.floor(N(s.n) / o.k) >= o.m ? o.m : 0; }
   });
   def('relic_blackmage_pants', [{ p: 3 }, { p: 5 }, { p: 8 }, { p: 10, free: 5 }], {
-    t: function (o) { return '施放的魔法 MP 消耗 −' + o.p + '%' + (o.free ? '；每 5 個魔法有 1 個不耗 MP' : ''); },
+    t: function (o) { return '\u65bd\u653e\u7684\u9b54\u6cd5 MP \u6d88\u8017 \u2212' + o.p + '%' + (o.free ? '\uff1b\u6bcf 5 \u500b\u9b54\u6cd5\u6709 1 \u500b\u4e0d\u8017 MP' : ''); },
     mpCost: function (a, o) { var s = S(a, 'bmp'); s.n = N(s.n) + 1; if (o.free && s.n % o.free === 0) return 100; return o.p; }
   });
   def('relic_shapeshifter_underwear', [{ p: 5 }, { p: 8 }, { p: 12 }, { p: 15, swap: 1 }], {
-    t: function (o) { return '變身中造成的傷害 +' + o.p + '%、受到的傷害 −' + o.p + '%' + (o.swap ? '；變身中每 30 秒回 HP 10%' : ''); },
+    t: function (o) { return '\u8b8a\u8eab\u4e2d\u9020\u6210\u7684\u50b7\u5bb3 +' + o.p + '%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + o.p + '%' + (o.swap ? '\uff1b\u8b8a\u8eab\u4e2d\u6bcf 30 \u79d2\u56de HP 10%' : ''); },
     poly: function (a) { return !!(a && (a.poly || a.morph || a.polyId || (a.buffs && Object.keys(a.buffs).some(function (k) { return /^poly|morph/.test(k) && a.buffs[k] > 0; })))); },
     dmg: function (a, o) { return M.relic_shapeshifter_underwear.poly(a) ? o.p : 0; }, cut: function (a, o) { return M.relic_shapeshifter_underwear.poly(a) ? o.p : 0; },
     tick: function (a, o) { if (o.swap && M.relic_shapeshifter_underwear.poly(a) && cd(S(a, 'shape'), 'h', 30)) heal(a, mhpOf(a) * 0.1); }
   });
   def('relic_charm_heart', [{ c: 1, d: 3 }, { c: 2, d: 3 }, { c: 3, d: 5 }, { c: 3, d: 5, h: 3 }], {
-    t: function (o) { return '命中時 ' + o.c + '% 讓一般怪幫你打 ' + o.d + ' 秒' + (o.h ? '；被魅惑的怪倒下時全隊回 HP 3%' : ''); },
+    t: function (o) { return '\u547d\u4e2d\u6642 ' + o.c + '% \u8b93\u4e00\u822c\u602a\u5e6b\u4f60\u6253 ' + o.d + ' \u79d2' + (o.h ? '\uff1b\u88ab\u9b45\u60d1\u7684\u602a\u5012\u4e0b\u6642\u5168\u968a\u56de HP 3%' : ''); },
     hit: function (a, o, c) { if (c.tgt.boss || !roll(o.c)) return; var m = mk(c.tgt); m.charm = tk() + o.d * 10; m.charmA = a; stat(c.tgt, 'confuse', o.d); },
     tick: function (a, o) { if (tk() % 10) return; mobs().forEach(function (m) { var k = MK_.get(m); if (k && k.charmA === a && (k.charm || 0) > tk()) { var nx = nearest(m); if (nx) hit(nx, N(m.lv) * 5); } }); },
     kill: function (a, o, c) { var k = MK_.get(c.m); if (o.h && k && k.charmA === a && (k.charm || 0) > tk()) party().forEach(function (x) { heal(x, mhpOf(x) * 0.03); }); }
   });
   def('relic_lycan_swiftlegs', [{ p: 10 }, { p: 20 }, { p: 30 }, { p: 30, exp: 1 }], {
-    t: function (o) { return '換地圖後第一場戰鬥 5 秒內傷害 +' + o.p + '%' + (o.exp ? '，這段時間打倒的怪多給一次經驗' : ''); },
+    t: function (o) { return '\u63db\u5730\u5716\u5f8c\u7b2c\u4e00\u5834\u6230\u9b25 5 \u79d2\u5167\u50b7\u5bb3 +' + o.p + '%' + (o.exp ? '\uff0c\u9019\u6bb5\u6642\u9593\u6253\u5012\u7684\u602a\u591a\u7d66\u4e00\u6b21\u7d93\u9a57' : ''); },
     tick: function (a, o, c) { var s = S(a, 'lyc'), mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; s.done = 0; } if (c.fight && !s.done) { s.done = 1; s.until = tk() + 50; } },
     dmg: function (a, o) { return (S(a, 'lyc').until || 0) > tk() ? o.p : 0; },
     kill: function (a, o, c) { if (o.exp && isPlayer(a) && (S(a, 'lyc').until || 0) > tk()) { try { gainExp(N(c.m.exp)); } catch (e) {} } }
   });
   def('relic_redscorpion_ring', [{ c: 5, p: 10 }, { c: 8, p: 10 }, { c: 12, p: 10 }, { c: 15, p: 10, back: 10 }], {
-    t: function (o) { return '被近戰攻擊時 ' + o.c + '% 讓攻擊者中毒（每秒你傷害的 10%，5 秒）' + (o.back ? '；中毒的怪打你時回你那一下 10% HP' : ''); },
+    t: function (o) { return '\u88ab\u8fd1\u6230\u653b\u64ca\u6642 ' + o.c + '% \u8b93\u653b\u64ca\u8005\u4e2d\u6bd2\uff08\u6bcf\u79d2\u4f60\u50b7\u5bb3\u7684 10%\uff0c5 \u79d2\uff09' + (o.back ? '\uff1b\u4e2d\u6bd2\u7684\u602a\u6253\u4f60\u6642\u56de\u4f60\u90a3\u4e00\u4e0b 10% HP' : ''); },
     taken: function (a, o, c) { if (!c.mob) return c.dmg; if (o.back && dotLayers(c.mob, 'scorp', a)) heal(a, c.dmg * 0.1); if (c.kind === 'phys' && !c.mob.ranged && roll(o.c)) dot(c.mob, a, 'scorp', panel(a) * o.p / 100, 5, 1); return c.dmg; }
   });
   def('relic_griffin_feather', [{ c: 20, p: 60 }, { c: 30, p: 60 }, { c: 40, p: 80 }, { c: 50, p: 100, crit: 1 }], {
-    t: function (o) { return '迴避後 ' + o.c + '% 反擊（你傷害的 ' + o.p + '%）' + (o.crit ? '，反擊傷害 ×1.5' : ''); },
+    t: function (o) { return '\u8ff4\u907f\u5f8c ' + o.c + '% \u53cd\u64ca\uff08\u4f60\u50b7\u5bb3\u7684 ' + o.p + '%\uff09' + (o.crit ? '\uff0c\u53cd\u64ca\u50b7\u5bb3 ×1.5' : ''); },
     evade: function (a, o, c) { if (!c.mob || !roll(o.c)) return; hit(c.mob, panel(a) * o.p / 100 * (o.crit ? 1.5 : 1)); }
   });
   def('relic_rabbit_foot', [{ c: 5 }, { c: 10 }, { c: 15 }, { c: 25, drop: 1 }], {
-    t: function (o) { return '受到致命傷時 ' + o.c + '% 免死（冷卻 60 秒）' + (o.drop ? '；免死後 5 秒內打倒的怪多判定一次掉寶' : ''); },
-    death: function (a, o) { var s = S(a, 'rab'); if (!roll(o.c) || !cd(s, 'u', 60)) return false; a.hp = 1; if (o.drop) s.until = tk() + 50; pop('rab', '幸運！'); return true; }
+    t: function (o) { return '\u53d7\u5230\u81f4\u547d\u50b7\u6642 ' + o.c + '% \u514d\u6b7b\uff08\u51b7\u537b 60 \u79d2\uff09' + (o.drop ? '\uff1b\u514d\u6b7b\u5f8c 5 \u79d2\u5167\u6253\u5012\u7684\u602a\u591a\u5224\u5b9a\u4e00\u6b21\u6389\u5bf6' : ''); },
+    death: function (a, o) { var s = S(a, 'rab'); if (!roll(o.c) || !cd(s, 'u', 60)) return false; a.hp = 1; if (o.drop) s.until = tk() + 50; pop('rab', '\u5e78\u904b\uff01'); return true; }
   });
   def('relic_sr_akaoni_pants', [{ t: 40, p: 5 }, { t: 30, p: 8 }, { t: 20, p: 10 }, { t: 20, p: 10, ls: 5 }], {
-    t: function (o) { return '每 ' + o.t + ' 秒號令：全隊 5 秒傷害 +' + o.p + '%' + (o.ls ? '，期間打中回 HP（傷害的 5%）' : ''); },
-    tick: function (a, o, c) { if (c.fight && cd(S(a, 'aka'), 'c', o.t)) { S(a, 'aka').until = tk() + 50; pop('aka', '鬼神號令'); } },
+    t: function (o) { return '\u6bcf ' + o.t + ' \u79d2\u865f\u4ee4\uff1a\u5168\u968a 5 \u79d2\u50b7\u5bb3 +' + o.p + '%' + (o.ls ? '\uff0c\u671f\u9593\u6253\u4e2d\u56de HP\uff08\u50b7\u5bb3\u7684 5%\uff09' : ''); },
+    tick: function (a, o, c) { if (c.fight && cd(S(a, 'aka'), 'c', o.t)) { S(a, 'aka').until = tk() + 50; pop('aka', '\u9b3c\u795e\u865f\u4ee4'); } },
     team: function (a, o) { return (S(a, 'aka').until || 0) > tk() ? o.p : 0; },
     teamHit: function (a, o, who, c) { if (o.ls && (S(a, 'aka').until || 0) > tk()) heal(who, c.v * o.ls / 100); }
   });
   
-  var HUNTER_ITEM = { relic_drake_pawprint: '龍', relic_sr_neck_scarf: '妖怪' };
+  var HUNTER_ITEM = { relic_drake_pawprint: '\u9f8d', relic_sr_neck_scarf: '\u5996\u602a' };
   
   def('relic_boss_recruit', [{ p: 1, k: 5 }, { p: 1, k: 10 }, { p: 1, k: 15 }, { p: 1, k: 20, keep: 1 }], {
-    t: function (o) { return '隊伍打倒的怪都算進你的連殺；每 50 連殺全隊傷害 +1%（最多 ' + o.k + '%）' + (o.keep ? '；換地圖不歸零（倒下才歸零）' : ''); },
+    t: function (o) { return '\u968a\u4f0d\u6253\u5012\u7684\u602a\u90fd\u7b97\u9032\u4f60\u7684\u9023\u6bba\uff1b\u6bcf 50 \u9023\u6bba\u5168\u968a\u50b7\u5bb3 +1%\uff08\u6700\u591a ' + o.k + '%\uff09' + (o.keep ? '\uff1b\u63db\u5730\u5716\u4e0d\u6b78\u96f6\uff08\u5012\u4e0b\u624d\u6b78\u96f6\uff09' : ''); },
     kill: function (a, o) { var s = S(a, 'rec'); s.n = N(s.n) + 1; },
     tick: function (a, o) { var s = S(a, 'rec'), mp = String(mapState.current || ''); if (isPlayer(a) && a.dead) s.n = 0; if (s.map !== mp) { s.map = mp; if (!o.keep) s.n = 0; } },
     team: function (a, o) { return Math.min(o.k, Math.floor(N(S(a, 'rec').n) / 50)); }
   });
   def('relic_boss_gate', [{ p: 25 }, { p: 25 }, { p: 35 }, { p: 40, x: 15 }], {
-    t: function (o) { return '頭目施放魔法時自動舉盾，全隊受到那一下 −' + o.p + '%（冷卻 30 秒）' + (o.x ? '；舉盾成功時頭目 3 秒受到傷害 +15%' : ''); },
-    teamTaken: function (a, o, who, c) { if (!c.mob || !c.mob.boss || c.kind !== 'magic') return c.dmg; var s = S(a, 'gate2'); if ((s.until || 0) <= tk()) { if (!cd(s, 'u', 30)) return c.dmg; s.until = tk() + 5; if (o.x) vuln(c.mob, 'gate2', o.x, 3); pop('gate2', '舉盾'); } return c.dmg * (1 - o.p / 100); }
+    t: function (o) { return '\u982d\u76ee\u65bd\u653e\u9b54\u6cd5\u6642\u81ea\u52d5\u8209\u76fe\uff0c\u5168\u968a\u53d7\u5230\u90a3\u4e00\u4e0b \u2212' + o.p + '%\uff08\u51b7\u537b 30 \u79d2\uff09' + (o.x ? '\uff1b\u8209\u76fe\u6210\u529f\u6642\u982d\u76ee 3 \u79d2\u53d7\u5230\u50b7\u5bb3 +15%' : ''); },
+    teamTaken: function (a, o, who, c) { if (!c.mob || !c.mob.boss || c.kind !== 'magic') return c.dmg; var s = S(a, 'gate2'); if ((s.until || 0) <= tk()) { if (!cd(s, 'u', 30)) return c.dmg; s.until = tk() + 5; if (o.x) vuln(c.mob, 'gate2', o.x, 3); pop('gate2', '\u8209\u76fe'); } return c.dmg * (1 - o.p / 100); }
   });
   def('relic_fill_b27', [{ p: 50 }, { p: 50 }, { p: 70 }, { p: 100, boss: 1 }], {
-    t: function (o) { return '格擋後下一拳把目標打飛（延後 2 秒），撞到旁邊的怪造成 ' + o.p + '%' + (o.boss ? '；頭目也會被打斷（冷卻 20 秒）' : ''); },
+    t: function (o) { return '\u683c\u64cb\u5f8c\u4e0b\u4e00\u62f3\u628a\u76ee\u6a19\u6253\u98db\uff08\u5ef6\u5f8c 2 \u79d2\uff09\uff0c\u649e\u5230\u65c1\u908a\u7684\u602a\u9020\u6210 ' + o.p + '%' + (o.boss ? '\uff1b\u982d\u76ee\u4e5f\u6703\u88ab\u6253\u65b7\uff08\u51b7\u537b 20 \u79d2\uff09' : ''); },
     block: function (a, o) { S(a, 'fist').ready = 1; },
     hit: function (a, o, c) { var s = S(a, 'fist'); if (!s.ready || c.kind === 'magic') return; s.ready = 0; var m = c.tgt; if (!m.boss || (o.boss && cd(s, 'b', 20))) m._atkCd = N(m._atkCd) + 20; var nx = nearest(m); if (nx) hit(nx, c.v * o.p / 100); }
   });
@@ -2035,58 +2035,58 @@
   var ST_OF = { stun: 'stun', freeze: 'freeze', slow: 'slow', silence: 'silence', stone: 'stone', broken: 'attackSlow', disease: 'healReduction' };
   var ECHO = {
     spell: { v: [{ e: 30 }, { e: 40, trace: 1 }, { e: 40, trace: 1, up: 6 }, { e: 40, trace: 1, up: 6, lord: 60 }],
-      t: function (o, d) { return '原本的攻擊施法觸發後 1 秒再響一次（' + o.e + '% 傷害）' + (o.trace ? '；留下 3 秒屬性痕跡（灼燒／感電／裂地／血霧）' : '') + (o.up ? '；每觸發 ' + o.up + ' 次改放一次強力版（打全體）' : '') + (o.lord ? '；每 ' + o.lord + ' 秒原主的幻影現身，對全體施放一次（你傷害的 300%）' : ''); },
-      hit: function (a, o, c, d) { var rate = (d.procSkill2 && d.procSkill2.rate) || 5; if (!roll(rate)) return; var m = c.tgt, v = c.v, s = S(a, 'ec_' + d._b); later(function () { hit(m, v * o.e / 100); }, 1000); if (o.trace) { var k = d.relicEffectKey; if (/fire|flame|firestorm/.test(k)) dot(m, a, 'trace', v * 0.2, 3, 1); else if (k === 'thunder') vuln(m, 'tr_' + d._b, 20, 3); else if (/earth|collapse/.test(k)) { try { RA().status(m, 'attackSlow', 3, 0.2); } catch (e) {} } else heal(a, v * 0.1); } if (o.up) { s.n = N(s.n) + 1; if (s.n >= o.up) { s.n = 0; mobs().forEach(function (x) { later(function () { hit(x, v); }); }); pop('ecup', '強力施法'); } } if (o.lord && cd(s, 'lord', o.lord)) { var pv = panel(a) * 3; mobs().forEach(function (x) { hit(x, pv); }); pop('eclord', (DB.mobs[d.relicSourceId] || {}).n || '原主'); } } },
+      t: function (o, d) { return '\u539f\u672c\u7684\u653b\u64ca\u65bd\u6cd5\u89f8\u767c\u5f8c 1 \u79d2\u518d\u97ff\u4e00\u6b21\uff08' + o.e + '% \u50b7\u5bb3\uff09' + (o.trace ? '\uff1b\u7559\u4e0b 3 \u79d2\u5c6c\u6027\u75d5\u8de1\uff08\u707c\u71d2\uff0f\u611f\u96fb\uff0f\u88c2\u5730\uff0f\u8840\u9727\uff09' : '') + (o.up ? '\uff1b\u6bcf\u89f8\u767c ' + o.up + ' \u6b21\u6539\u653e\u4e00\u6b21\u5f37\u529b\u7248\uff08\u6253\u5168\u9ad4\uff09' : '') + (o.lord ? '\uff1b\u6bcf ' + o.lord + ' \u79d2\u539f\u4e3b\u7684\u5e7b\u5f71\u73fe\u8eab\uff0c\u5c0d\u5168\u9ad4\u65bd\u653e\u4e00\u6b21\uff08\u4f60\u50b7\u5bb3\u7684 300%\uff09' : ''); },
+      hit: function (a, o, c, d) { var rate = (d.procSkill2 && d.procSkill2.rate) || 5; if (!roll(rate)) return; var m = c.tgt, v = c.v, s = S(a, 'ec_' + d._b); later(function () { hit(m, v * o.e / 100); }, 1000); if (o.trace) { var k = d.relicEffectKey; if (/fire|flame|firestorm/.test(k)) dot(m, a, 'trace', v * 0.2, 3, 1); else if (k === 'thunder') vuln(m, 'tr_' + d._b, 20, 3); else if (/earth|collapse/.test(k)) { try { RA().status(m, 'attackSlow', 3, 0.2); } catch (e) {} } else heal(a, v * 0.1); } if (o.up) { s.n = N(s.n) + 1; if (s.n >= o.up) { s.n = 0; mobs().forEach(function (x) { later(function () { hit(x, v); }); }); pop('ecup', '\u5f37\u529b\u65bd\u6cd5'); } } if (o.lord && cd(s, 'lord', o.lord)) { var pv = panel(a) * 3; mobs().forEach(function (x) { hit(x, pv); }); pop('eclord', (DB.mobs[d.relicSourceId] || {}).n || '\u539f\u4e3b'); } } },
     status: { v: [{ p: 8 }, { p: 12, sp: 25 }, { p: 12, sp: 35, ex: 3 }, { p: 12, sp: 35, ex: 4, boss: 1 }],
-      t: function (o) { return '原本的異常觸發時，目標 6 秒受到你的傷害 +' + o.p + '%' + (o.sp ? '；' + o.sp + '% 同時傳給旁邊 1 隻' : '') + (o.ex ? '；打中這個目標時 10% 追加它最大 HP ' + o.ex + '%（頭目 0.3%）' : '') + (o.boss ? '；頭目也會被短暫打斷（同一頭目 10 秒一次）' : ''); },
+      t: function (o) { return '\u539f\u672c\u7684\u7570\u5e38\u89f8\u767c\u6642\uff0c\u76ee\u6a19 6 \u79d2\u53d7\u5230\u4f60\u7684\u50b7\u5bb3 +' + o.p + '%' + (o.sp ? '\uff1b' + o.sp + '% \u540c\u6642\u50b3\u7d66\u65c1\u908a 1 \u96bb' : '') + (o.ex ? '\uff1b\u6253\u4e2d\u9019\u500b\u76ee\u6a19\u6642 10% \u8ffd\u52a0\u5b83\u6700\u5927 HP ' + o.ex + '%\uff08\u982d\u76ee 0.3%\uff09' : '') + (o.boss ? '\uff1b\u982d\u76ee\u4e5f\u6703\u88ab\u77ed\u66ab\u6253\u65b7\uff08\u540c\u4e00\u982d\u76ee 10 \u79d2\u4e00\u6b21\uff09' : ''); },
       hit: function (a, o, c, d) { var rate = (d.procStatusSkill && d.procStatusSkill.rate) || 3, m = c.tgt, k = ST_OF[d.relicEffectKey] || 'slow', mm = mk(m); if (roll(rate)) { vuln(m, 'es_' + d._b, o.p, 6); mm.esA = a; mm.esU = tk() + 60; if (o.sp && roll(o.sp)) { var nx = nearest(m); if (nx) stat(nx, k, 2); } if (o.boss && m.boss) bossDelay(m); } if (o.ex && mm.esA === a && (mm.esU || 0) > tk() && roll(10)) { var v = N(m.hp) * (m.boss ? 0.003 : o.ex / 100); later(function () { hit(m, v); }); } } },
     poison: { v: [{ k: 2 }, { k: 3, fog: 1 }, { k: 3, fog: 1, cor: 50 }, { k: 3, fog: 1, cor: 50, boom: 1.5 }],
-      t: function (o) { return '中毒可疊 ' + o.k + ' 層（每層每秒你傷害的 4%）' + (o.fog ? '；中毒的怪倒下時炸出毒霧' : '') + (o.cor ? '；中毒的怪受到的治療 −50%、AC +10' : '') + (o.boom ? '；疊滿時引爆剩下的毒傷 ×1.5' : ''); },
+      t: function (o) { return '\u4e2d\u6bd2\u53ef\u758a ' + o.k + ' \u5c64\uff08\u6bcf\u5c64\u6bcf\u79d2\u4f60\u50b7\u5bb3\u7684 4%\uff09' + (o.fog ? '\uff1b\u4e2d\u6bd2\u7684\u602a\u5012\u4e0b\u6642\u70b8\u51fa\u6bd2\u9727' : '') + (o.cor ? '\uff1b\u4e2d\u6bd2\u7684\u602a\u53d7\u5230\u7684\u6cbb\u7642 \u221250%\u3001AC +10' : '') + (o.boom ? '\uff1b\u758a\u6eff\u6642\u5f15\u7206\u5269\u4e0b\u7684\u6bd2\u50b7 ×1.5' : ''); },
       hit: function (a, o, c, d) { var rate = (d.procPoison && d.procPoison.rate) || 10; if (!roll(rate)) return; var m = c.tgt, n = dot(m, a, 'ep_' + d._b, panel(a) * 0.04, 8, o.k); if (o.cor) { try { RA().status(m, 'healReduction', 8, 0.5); } catch (e) {} acShred(m, 10, 10); } if (o.boom && n >= o.k) { var left = dotLeft(m, 'ep_' + d._b, a); clearDots(m, 'ep_' + d._b, a); hit(m, left * o.boom); } },
       kill: function (a, o, c, d) { if (o.fog && dotLayers(c.m, 'ep_' + d._b, a)) mobs().forEach(function (m) { dot(m, a, 'ep_' + d._b, panel(a) * 0.04, 8, o.k); }); } },
     mend: { v: [{ sh: 10 }, { sh: 10, cl: 1 }, { sh: 10, cl: 1, sh2: 1 }, { sh: 15, cl: 1, sh2: 1, last: 1 }],
-      t: function (o) { return '原本的受傷回血觸發時，多一層護盾（最大 HP ' + o.sh + '%）' + (o.cl ? '並解除一個異常' : '') + (o.sh2 ? '；HP 最低的隊友回最大 HP 5%' : '') + (o.last ? '；HP 低於 20% 時必定觸發並 2 秒不受傷害（冷卻 90 秒）' : ''); },
-      taken: function (a, o, c, d) { var s = S(a, 'em_' + d._b), cdS = N(d.onDmgHealCd) || 5, low = o.last && hpOf(a) - c.dmg < mhpOf(a) * 0.2; if (low && cd(s, 'last', 90)) { s.inv = tk() + 20; pop('emlast', '最後一口氣'); } if ((s.inv || 0) > tk()) return 0; if (!cd(s, 'u', cdS)) return c.dmg; shield(a, mhpOf(a) * o.sh / 100, o.sh); if (o.cl) cleanse(a, 1); if (o.sh2) { var l = lowest(); if (l) heal(l, mhpOf(l) * 0.05); } return c.dmg; } },
+      t: function (o) { return '\u539f\u672c\u7684\u53d7\u50b7\u56de\u8840\u89f8\u767c\u6642\uff0c\u591a\u4e00\u5c64\u8b77\u76fe\uff08\u6700\u5927 HP ' + o.sh + '%\uff09' + (o.cl ? '\u4e26\u89e3\u9664\u4e00\u500b\u7570\u5e38' : '') + (o.sh2 ? '\uff1bHP \u6700\u4f4e\u7684\u968a\u53cb\u56de\u6700\u5927 HP 5%' : '') + (o.last ? '\uff1bHP \u4f4e\u65bc 20% \u6642\u5fc5\u5b9a\u89f8\u767c\u4e26 2 \u79d2\u4e0d\u53d7\u50b7\u5bb3\uff08\u51b7\u537b 90 \u79d2\uff09' : ''); },
+      taken: function (a, o, c, d) { var s = S(a, 'em_' + d._b), cdS = N(d.onDmgHealCd) || 5, low = o.last && hpOf(a) - c.dmg < mhpOf(a) * 0.2; if (low && cd(s, 'last', 90)) { s.inv = tk() + 20; pop('emlast', '\u6700\u5f8c\u4e00\u53e3\u6c23'); } if ((s.inv || 0) > tk()) return 0; if (!cd(s, 'u', cdS)) return c.dmg; shield(a, mhpOf(a) * o.sh / 100, o.sh); if (o.cl) cleanse(a, 1); if (o.sh2) { var l = lowest(); if (l) heal(l, mhpOf(l) * 0.05); } return c.dmg; } },
     spines: { v: [{ k: 10, p: 50 }, { k: 10, p: 50, back: 2 }, { k: 10, p: 50, back: 2, net: 1 }, { k: 10, p: 50, back: 2, net: 1, wall: 1 }],
-      t: function (o) { return '被打一下累積 1 層怒刺（最多 ' + o.k + '），滿層下一擊追加累積受傷量的 ' + o.p + '%' + (o.back ? '；同時被 3 隻以上的怪圍住時受到的傷害 −15%' : '') + (o.net ? '；反傷打所有攻擊你的怪' : '') + (o.wall ? '；受到致命傷時保住 1 HP 並把那一下全部反彈（每張地圖一次）' : ''); },
+      t: function (o) { return '\u88ab\u6253\u4e00\u4e0b\u7d2f\u7a4d 1 \u5c64\u6012\u523a\uff08\u6700\u591a ' + o.k + '\uff09\uff0c\u6eff\u5c64\u4e0b\u4e00\u64ca\u8ffd\u52a0\u7d2f\u7a4d\u53d7\u50b7\u91cf\u7684 ' + o.p + '%' + (o.back ? '\uff1b\u540c\u6642\u88ab 3 \u96bb\u4ee5\u4e0a\u7684\u602a\u570d\u4f4f\u6642\u53d7\u5230\u7684\u50b7\u5bb3 \u221215%' : '') + (o.net ? '\uff1b\u53cd\u50b7\u6253\u6240\u6709\u653b\u64ca\u4f60\u7684\u602a' : '') + (o.wall ? '\uff1b\u53d7\u5230\u81f4\u547d\u50b7\u6642\u4fdd\u4f4f 1 HP \u4e26\u628a\u90a3\u4e00\u4e0b\u5168\u90e8\u53cd\u5f48\uff08\u6bcf\u5f35\u5730\u5716\u4e00\u6b21\uff09' : ''); },
       taken: function (a, o, c, d) { var s = S(a, 'esp_' + d._b); s.n = Math.min(o.k, N(s.n) + 1); s.acc = N(s.acc) + c.dmg; var dmg = c.dmg; if (o.back && mobs().length >= 3) dmg *= 0.85; if (o.net && c.mob && d.thorns) mobs().forEach(function (m) { if (m !== c.mob) hit(m, c.dmg * N(d.thorns) / 100); }); if (o.wall && dmg >= hpOf(a)) { var mp = String(mapState.current || ''); if (s.map !== mp) { s.map = mp; if (c.mob) hit(c.mob, c.dmg); return Math.max(0, hpOf(a) - 1); } } return dmg; },
       hit: function (a, o, c, d) { var s = S(a, 'esp_' + d._b); if (N(s.n) >= o.k) { var v = N(s.acc) * o.p / 100; s.n = 0; s.acc = 0; later(function () { hit(c.tgt, v); }); } } },
     mirror: { v: [{ mg: 1 }, { mg: 1, half: 1 }, { mg: 1, half: 1, clone: 8 }, { mg: 1, half: 1, clone: 8, perf: 30 }],
-      t: function (o) { return '魔法傷害也能反彈' + (o.half ? '；反彈的傷害再分一半打另一隻' : '') + (o.clone ? '；反彈時 8% 召喚鏡中分身 6 秒（每秒打你傷害的 40%）' : '') + (o.perf ? '；每 30 秒第一次受到的魔法傷害完全反彈、自己不受傷' : ''); },
+      t: function (o) { return '\u9b54\u6cd5\u50b7\u5bb3\u4e5f\u80fd\u53cd\u5f48' + (o.half ? '\uff1b\u53cd\u5f48\u7684\u50b7\u5bb3\u518d\u5206\u4e00\u534a\u6253\u53e6\u4e00\u96bb' : '') + (o.clone ? '\uff1b\u53cd\u5f48\u6642 8% \u53ec\u559a\u93e1\u4e2d\u5206\u8eab 6 \u79d2\uff08\u6bcf\u79d2\u6253\u4f60\u50b7\u5bb3\u7684 40%\uff09' : '') + (o.perf ? '\uff1b\u6bcf 30 \u79d2\u7b2c\u4e00\u6b21\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3\u5b8c\u5168\u53cd\u5f48\u3001\u81ea\u5df1\u4e0d\u53d7\u50b7' : ''); },
       taken: function (a, o, c, d) { if (c.kind !== 'magic' || !c.mob) return c.dmg; var s = S(a, 'emi_' + d._b), rv = c.dmg * N(d.dmgReflect) / 100, perf = o.perf && cd(s, 'pf', o.perf); if (perf) rv = c.dmg; hit(c.mob, rv); if (o.half) { var nx = nearest(c.mob); if (nx) hit(nx, rv / 2); } if (o.clone && roll(o.clone)) s.clone = tk() + 60; return perf ? 0 : c.dmg; },
       tick: function (a, o, c, d) { var s = S(a, 'emi_' + d._b); if ((s.clone || 0) > tk() && tk() % 10 === 0) { var tg = target(); if (tg) hit(tg, panel(a) * 0.4); } } },
     purify: { v: [{ im: 3 }, { im: 3, tr: 30 }, { im: 3, tr: 30, ally: 1 }, { im: 3, tr: 30, ally: 1, cap: 1 }],
-      t: function (o, d) { var k = d.relicEffectKey; return '原本的異常回血觸發時，3 秒內不再中同一種異常' + (o.tr ? '；' + o.tr + '% 把異常轉給攻擊你的怪' : '') + (o.ally ? '；同時解除一名隊友的異常' : '') + (o.cap ? (k === 'rebirth' ? '；倒下時 5 秒後站起來（HP 30%，每張地圖一次）' : k === 'coldguard' ? '；解除時凍住目標 1 秒' : '；每解除一次全隊 10 秒傷害 +5%（最多 5 層）') : ''); },
+      t: function (o, d) { var k = d.relicEffectKey; return '\u539f\u672c\u7684\u7570\u5e38\u56de\u8840\u89f8\u767c\u6642\uff0c3 \u79d2\u5167\u4e0d\u518d\u4e2d\u540c\u4e00\u7a2e\u7570\u5e38' + (o.tr ? '\uff1b' + o.tr + '% \u628a\u7570\u5e38\u8f49\u7d66\u653b\u64ca\u4f60\u7684\u602a' : '') + (o.ally ? '\uff1b\u540c\u6642\u89e3\u9664\u4e00\u540d\u968a\u53cb\u7684\u7570\u5e38' : '') + (o.cap ? (k === 'rebirth' ? '\uff1b\u5012\u4e0b\u6642 5 \u79d2\u5f8c\u7ad9\u8d77\u4f86\uff08HP 30%\uff0c\u6bcf\u5f35\u5730\u5716\u4e00\u6b21\uff09' : k === 'coldguard' ? '\uff1b\u89e3\u9664\u6642\u51cd\u4f4f\u76ee\u6a19 1 \u79d2' : '\uff1b\u6bcf\u89e3\u9664\u4e00\u6b21\u5168\u968a 10 \u79d2\u50b7\u5bb3 +5%\uff08\u6700\u591a 5 \u5c64\uff09') : ''); },
       tick: function (a, o, c, d) { if (tk() % 3) return; var st0 = a.statuses || a.st; if (!st0) return; var got = ['stun', 'freeze', 'stone', 'paralyze', 'sleep', 'poison', 'slow', 'silence', 'magicseal'].filter(function (k) { return st0[k] > 0; }); if (!got.length) return; var s = S(a, 'epu_' + d._b); if (!cd(s, 'u', 3)) return; got.forEach(function (k) { st0[k] = 0; s['im_' + k] = tk() + o.im * 10; }); var tg = target(); if (o.tr && tg && roll(o.tr)) stat(tg, got[0] === 'magicseal' ? 'silence' : got[0], 2); if (o.ally) { var al = GiranPartyView.combatAllies(P()).find(function (x) { return x && !x._downed && x.st && ['stun', 'freeze', 'stone', 'paralyze'].some(function (k) { return x.st[k] > 0; }); }); if (al) cleanse(al, 3); } if (o.cap) { var key = d.relicEffectKey; if (key === 'coldguard' && tg) stat(tg, 'freeze', 1); if (key === 'purify') { s.pn = Math.min(5, ((s.pu || 0) > tk() ? N(s.pn) : 0) + 1); s.pu = tk() + 100; } } },
       resist: function (a, o, k, d) { var s = S(a, 'epu_' + d._b); return (s['im_' + k] || 0) > tk(); },
       team: function (a, o, c, d) { var s = S(a, 'epu_' + d._b); return o.cap && d.relicEffectKey === 'purify' && (s.pu || 0) > tk() ? 5 * N(s.pn) : 0; },
-      death: function (a, o, d) { if (!o.cap || d.relicEffectKey !== 'rebirth') return false; var s = S(a, 'epu_' + d._b), mp = String(mapState.current || ''); if (s.map === mp) return false; s.map = mp; a.hp = 1; s.rise = tk() + 50; pop('reb', '重生之息'); return true; },
+      death: function (a, o, d) { if (!o.cap || d.relicEffectKey !== 'rebirth') return false; var s = S(a, 'epu_' + d._b), mp = String(mapState.current || ''); if (s.map === mp) return false; s.map = mp; a.hp = 1; s.rise = tk() + 50; pop('reb', '\u91cd\u751f\u4e4b\u606f'); return true; },
       taken2: function (a, o, c, d) { var s = S(a, 'epu_' + d._b); if ((s.rise || 0) > tk()) return 0; if (s.rise && s.rise <= tk()) { s.rise = 0; a.hp = Math.floor(mhpOf(a) * 0.3); } return c.dmg; } },
     spirit: { v: [{ ov: 3 }, { ov: 3, gale: 1 }, { ov: 3, gale: 1, share: 1 }, { ov: 3, gale: 1, share: 1, tide: 20 }],
-      t: function (o, d) { return 'MP 滿的時候每秒累積下一次魔法傷害 +' + o.ov + '%（最多 30%）' + (o.gale ? (d.relicEffectKey === 'stormguard' ? '；被打時 10% 得到風之疾走（5 秒傷害 +15%）' : '；你的持續傷害每跳 5% 延長 1 秒') : '') + (o.share ? '；每 10 秒分給 MP 最低的隊友 5% MP' : '') + (o.tide ? '；每 20 秒回 MP 15%' : ''); },
+      t: function (o, d) { return 'MP \u6eff\u7684\u6642\u5019\u6bcf\u79d2\u7d2f\u7a4d\u4e0b\u4e00\u6b21\u9b54\u6cd5\u50b7\u5bb3 +' + o.ov + '%\uff08\u6700\u591a 30%\uff09' + (o.gale ? (d.relicEffectKey === 'stormguard' ? '\uff1b\u88ab\u6253\u6642 10% \u5f97\u5230\u98a8\u4e4b\u75be\u8d70\uff085 \u79d2\u50b7\u5bb3 +15%\uff09' : '\uff1b\u4f60\u7684\u6301\u7e8c\u50b7\u5bb3\u6bcf\u8df3 5% \u5ef6\u9577 1 \u79d2') : '') + (o.share ? '\uff1b\u6bcf 10 \u79d2\u5206\u7d66 MP \u6700\u4f4e\u7684\u968a\u53cb 5% MP' : '') + (o.tide ? '\uff1b\u6bcf 20 \u79d2\u56de MP 15%' : ''); },
       tick: function (a, o, c, d) { var s = S(a, 'esi_' + d._b), t = tk(); if (t % 10 === 0 && N(a.mmp) > 0 && mpOf(a) >= N(a.mmp)) s.ov = Math.min(30, N(s.ov) + o.ov); if (o.share && t % 100 === 0) { var l = party().filter(function (x) { return x !== a && N(x.mmp) > 0; }).sort(function (x, y) { return mpOf(x) / N(x.mmp) - mpOf(y) / N(y.mmp); })[0]; if (l) setMp(l, mpOf(l) + N(l.mmp) * 0.05); } if (o.tide && cd(s, 'tide', o.tide)) setMp(a, mpOf(a) + N(a.mmp) * 0.15); },
       dmg: function (a, o, c, d) { var s = S(a, 'esi_' + d._b), add = 0; if (c.kind === 'magic' && N(s.ov) > 0) { add += s.ov; s.ov = 0; } if ((s.gu || 0) > tk()) add += 15; return add; },
       taken: function (a, o, c, d) { if (o.gale && d.relicEffectKey === 'stormguard' && roll(10)) S(a, 'esi_' + d._b).gu = tk() + 50; return c.dmg; } },
     guard: { v: [{ eat: 15 }, { eat: 20, back: 15 }, { eat: 25, back: 20, fuel: 1 }, { eat: 30, back: 25, fuel: 1, avatar: 1 }],
-      t: function (o, d) { var e = d._ge || 'fire', w = { fire: '火', water: '水', wind: '風', earth: '地', none: '無' }[e]; return '受到' + w + '屬性攻擊時，那一下 ' + o.eat + '% 轉成 HP' + (o.back ? '；' + o.back + '% 回敬攻擊者（燃燒／濕身／吹開／緩速／沉默）' : '') + (o.fuel ? '；每擋一次你的攻擊 +3%（最多 10 層，15 秒）' : '') + (o.avatar ? '；全隊受到的' + w + '屬性傷害 −30%' : ''); },
+      t: function (o, d) { var e = d._ge || 'fire', w = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', none: '\u7121' }[e]; return '\u53d7\u5230' + w + '\u5c6c\u6027\u653b\u64ca\u6642\uff0c\u90a3\u4e00\u4e0b ' + o.eat + '% \u8f49\u6210 HP' + (o.back ? '\uff1b' + o.back + '% \u56de\u656c\u653b\u64ca\u8005\uff08\u71c3\u71d2\uff0f\u6fd5\u8eab\uff0f\u5439\u958b\uff0f\u7de9\u901f\uff0f\u6c89\u9ed8\uff09' : '') + (o.fuel ? '\uff1b\u6bcf\u64cb\u4e00\u6b21\u4f60\u7684\u653b\u64ca +3%\uff08\u6700\u591a 10 \u5c64\uff0c15 \u79d2\uff09' : '') + (o.avatar ? '\uff1b\u5168\u968a\u53d7\u5230\u7684' + w + '\u5c6c\u6027\u50b7\u5bb3 \u221230%' : ''); },
       taken: function (a, o, c, d) { var e = d._ge || 'fire'; if (eleOfMob(c.mob) !== e && !(c.kind === 'magic' && W.__afkTakenEle === e)) return c.dmg; var s = S(a, 'eg_' + d._b); heal(a, c.dmg * o.eat / 100); if (o.back && c.mob && roll(o.back)) { if (e === 'fire') dot(c.mob, a, 'egb', panel(a) * 0.1, 5, 1); else if (e === 'water') wet(c.mob, 5); else if (e === 'wind') c.mob._atkCd = N(c.mob._atkCd) + 10; else if (e === 'earth') { try { RA().status(c.mob, 'attackSlow', 3, 0.3); } catch (x) {} } else stat(c.mob, 'silence', 1); } if (o.fuel) { s.n = Math.min(10, ((s.u || 0) > tk() ? N(s.n) : 0) + 1); s.u = tk() + 150; } return c.dmg * (1 - o.eat / 100); },
       dmg: function (a, o, c, d) { var s = S(a, 'eg_' + d._b); return o.fuel && (s.u || 0) > tk() ? 3 * N(s.n) : 0; },
       teamTaken: function (a, o, who, c, d) { var e = d._ge || 'fire'; return o.avatar && eleOfMob(c.mob) === e ? c.dmg * 0.7 : c.dmg; } }
   };
   
   var HUNT = {
-    '人形': { t: function (s) { return '繳械：命中 ' + [2, 3, 5, 8, 10][s] + '% 讓牠 5 秒傷害 −30%'; }, hit: function (a, s, m) { if (roll([2, 3, 5, 8, 10][s])) { try { RA().status(m, 'directDamageDown', 5, 0.3); } catch (e) {} } } },
-    '不死': { t: function (s) { return '淨化：被你打中後 ' + [2, 3, 5, 8, 10][s] + ' 秒受到的治療 −100%'; }, hit: function (a, s, m) { try { RA().status(m, 'healReduction', [2, 3, 5, 8, 10][s], 1); } catch (e) {} } },
-    '惡魔': { t: function (s) { return '封印：命中 ' + [2, 3, 5, 8, 10][s] + '% 打斷牠的魔法'; }, hit: function (a, s, m) { if (roll([2, 3, 5, 8, 10][s])) stat(m, 'silence', 2); } },
-    '元素': { t: function (s) { return '瓦解：命中 ' + [3, 5, 8, 12, 15][s] + '% 讓牠 5 秒受到的傷害 +20%'; }, hit: function (a, s, m) { if (roll([3, 5, 8, 12, 15][s])) vuln(m, 'hunt_ele', 20, 5); } },
-    '野獸': { t: function (s) { return '馴服：一般怪 HP 低於 20% 時 ' + [1, 1, 2, 3, 5][s] + '% 被你馴服（直接倒下）'; }, hit: function (a, s, m) { if (!m.boss && N(m.curHp) < N(m.hp) * 0.2 && roll([1, 1, 2, 3, 5][s])) later(function () { if (alive(m)) hit(m, N(m.curHp)); }); } },
-    '龍': { t: function (s) { return '屠龍：對龍系頭目傷害再 +' + [2, 3, 5, 8, 10][s] + '%'; }, dmg: function (a, s, m) { return m.boss ? [2, 3, 5, 8, 10][s] : 0; } },
-    '蟲蛛': { t: function (s) { return '殺蟲：你對牠的持續傷害 ×' + [1.1, 1.2, 1.4, 1.6, 2][s]; }, dotX: function (a, s) { return [1.1, 1.2, 1.4, 1.6, 2][s]; } },
-    '魔造': { t: function (s) { return '拆解：打牠時傷害再 +' + [3, 5, 8, 12, 15][s] + '%（無視硬皮）'; }, dmg: function (a, s, m) { return [3, 5, 8, 12, 15][s]; } },
-    '巨人': { t: function (s) { return '撼動：依牠的體型傷害最多 +' + [5, 5, 10, 15, 20][s] + '%'; }, dmg: function (a, s, m) { return Math.min([5, 5, 10, 15, 20][s], N(m.hp) / 2000); } },
-    '妖怪': { t: function (s) { return '除妖：不會被牠混亂、魅惑；對牠傷害再 +' + [2, 3, 5, 8, 10][s] + '%'; }, dmg: function (a, s) { return [2, 3, 5, 8, 10][s]; } },
-    '異域': { t: function (s) { return '解咒：牠造成的傷害 −' + [5, 10, 15, 20, 25][s] + '%'; }, cut: function (a, s) { return [5, 10, 15, 20, 25][s]; } },
-    '妖魔': { t: function (s) { return '威壓：一般怪 HP 低於 25% 時 ' + [3, 5, 10, 20, 30][s] + '% 嚇跑（直接倒下）'; }, hit: function (a, s, m) { if (!m.boss && N(m.curHp) < N(m.hp) * 0.25 && roll([3, 5, 10, 20, 30][s])) later(function () { if (alive(m)) hit(m, N(m.curHp)); }); } }
+    '\u4eba\u5f62': { t: function (s) { return '\u7e73\u68b0\uff1a\u547d\u4e2d ' + [2, 3, 5, 8, 10][s] + '% \u8b93\u7260 5 \u79d2\u50b7\u5bb3 \u221230%'; }, hit: function (a, s, m) { if (roll([2, 3, 5, 8, 10][s])) { try { RA().status(m, 'directDamageDown', 5, 0.3); } catch (e) {} } } },
+    '\u4e0d\u6b7b': { t: function (s) { return '\u6de8\u5316\uff1a\u88ab\u4f60\u6253\u4e2d\u5f8c ' + [2, 3, 5, 8, 10][s] + ' \u79d2\u53d7\u5230\u7684\u6cbb\u7642 \u2212100%'; }, hit: function (a, s, m) { try { RA().status(m, 'healReduction', [2, 3, 5, 8, 10][s], 1); } catch (e) {} } },
+    '\u60e1\u9b54': { t: function (s) { return '\u5c01\u5370\uff1a\u547d\u4e2d ' + [2, 3, 5, 8, 10][s] + '% \u6253\u65b7\u7260\u7684\u9b54\u6cd5'; }, hit: function (a, s, m) { if (roll([2, 3, 5, 8, 10][s])) stat(m, 'silence', 2); } },
+    '\u5143\u7d20': { t: function (s) { return '\u74e6\u89e3\uff1a\u547d\u4e2d ' + [3, 5, 8, 12, 15][s] + '% \u8b93\u7260 5 \u79d2\u53d7\u5230\u7684\u50b7\u5bb3 +20%'; }, hit: function (a, s, m) { if (roll([3, 5, 8, 12, 15][s])) vuln(m, 'hunt_ele', 20, 5); } },
+    '\u91ce\u7378': { t: function (s) { return '\u99b4\u670d\uff1a\u4e00\u822c\u602a HP \u4f4e\u65bc 20% \u6642 ' + [1, 1, 2, 3, 5][s] + '% \u88ab\u4f60\u99b4\u670d\uff08\u76f4\u63a5\u5012\u4e0b\uff09'; }, hit: function (a, s, m) { if (!m.boss && N(m.curHp) < N(m.hp) * 0.2 && roll([1, 1, 2, 3, 5][s])) later(function () { if (alive(m)) hit(m, N(m.curHp)); }); } },
+    '\u9f8d': { t: function (s) { return '\u5c60\u9f8d\uff1a\u5c0d\u9f8d\u7cfb\u982d\u76ee\u50b7\u5bb3\u518d +' + [2, 3, 5, 8, 10][s] + '%'; }, dmg: function (a, s, m) { return m.boss ? [2, 3, 5, 8, 10][s] : 0; } },
+    '\u87f2\u86db': { t: function (s) { return '\u6bba\u87f2\uff1a\u4f60\u5c0d\u7260\u7684\u6301\u7e8c\u50b7\u5bb3 ×' + [1.1, 1.2, 1.4, 1.6, 2][s]; }, dotX: function (a, s) { return [1.1, 1.2, 1.4, 1.6, 2][s]; } },
+    '\u9b54\u9020': { t: function (s) { return '\u62c6\u89e3\uff1a\u6253\u7260\u6642\u50b7\u5bb3\u518d +' + [3, 5, 8, 12, 15][s] + '%\uff08\u7121\u8996\u786c\u76ae\uff09'; }, dmg: function (a, s, m) { return [3, 5, 8, 12, 15][s]; } },
+    '\u5de8\u4eba': { t: function (s) { return '\u64bc\u52d5\uff1a\u4f9d\u7260\u7684\u9ad4\u578b\u50b7\u5bb3\u6700\u591a +' + [5, 5, 10, 15, 20][s] + '%'; }, dmg: function (a, s, m) { return Math.min([5, 5, 10, 15, 20][s], N(m.hp) / 2000); } },
+    '\u5996\u602a': { t: function (s) { return '\u9664\u5996\uff1a\u4e0d\u6703\u88ab\u7260\u6df7\u4e82\u3001\u9b45\u60d1\uff1b\u5c0d\u7260\u50b7\u5bb3\u518d +' + [2, 3, 5, 8, 10][s] + '%'; }, dmg: function (a, s) { return [2, 3, 5, 8, 10][s]; } },
+    '\u7570\u57df': { t: function (s) { return '\u89e3\u5492\uff1a\u7260\u9020\u6210\u7684\u50b7\u5bb3 \u2212' + [5, 10, 15, 20, 25][s] + '%'; }, cut: function (a, s) { return [5, 10, 15, 20, 25][s]; } },
+    '\u5996\u9b54': { t: function (s) { return '\u5a01\u58d3\uff1a\u4e00\u822c\u602a HP \u4f4e\u65bc 25% \u6642 ' + [3, 5, 10, 20, 30][s] + '% \u5687\u8dd1\uff08\u76f4\u63a5\u5012\u4e0b\uff09'; }, hit: function (a, s, m) { if (!m.boss && N(m.curHp) < N(m.hp) * 0.25 && roll([3, 5, 10, 20, 30][s])) later(function () { if (alive(m)) hit(m, N(m.curHp)); }); } }
   };
   
   var ELEX = {
@@ -2098,15 +2098,15 @@
     sumV: { fire: [30, 60], water: [1, 2], wind: [30, 30], earth: [20, 40], none: [10, 20] },
     healV: { fire: [10, 20], water: [5, 10], wind: [10, 20], earth: [5, 10], none: [10, 20] }
   };
-  var EW = { fire: '火', water: '水', wind: '風', earth: '地', none: '無' };
+  var EW = { fire: '\u706b', water: '\u6c34', wind: '\u98a8', earth: '\u5730', none: '\u7121' };
   var eleText = function (role, e, i) {
     var v;
-    if (role === 'atk') { v = ELEX.atkV[e][i]; return { fire: '命中 ' + v[0] + '% 燃燒 5 秒（每秒 ' + v[1] + '%）', water: '命中 ' + v[0] + '% 濕身 5 秒', wind: '命中 ' + v[0] + '% 追加風刃（' + v[1] + '%）', earth: '命中 ' + v[0] + '% 讓目標 AC +' + v[1], none: '命中 ' + v[0] + '% 追加虛擊（' + v[1] + '%）' }[e]; }
-    if (role === 'grd') { v = ELEX.grdV[e][i]; return { fire: '被近戰打到 ' + v[0] + '% 讓攻擊者燃燒', water: '受到傷害的 ' + v[0] + '% 轉成治療', wind: v[0] + '% 完全閃開一下', earth: '每 ' + v[0] + ' 秒得到最大 HP ' + v[1] + '% 的護盾', none: '受到的屬性傷害 −' + v[0] + '%' }[e]; }
-    if (role === 'aura') { v = ELEX.auraV[e][i]; return { fire: '全隊傷害 +' + v + '%', water: '全隊每 5 秒回 HP ' + v + '%', wind: '全隊傷害 +' + v + '%（順風）', earth: '全隊受到的傷害 −' + v + '%', none: '全體敵人魔法傷害 −' + v + '%' }[e]; }
-    if (role === 'pet') { v = ELEX.petV[e][i]; return { fire: '寵物傷害 +' + v + '%（附加火焰）', water: '寵物造成傷害的 ' + (v / 2) + '% 回你 MP', wind: '寵物傷害 +' + v + '%（風狼）', earth: '寵物替你擋下 ' + (v / 3) + '% 傷害', none: '寵物傷害 +' + v + '%（影獸）' }[e]; }
-    if (role === 'sum') { v = ELEX.sumV[e][i]; return { fire: '召喚物消失時爆炸（它最大 HP ' + v + '%）', water: '召喚物在場時每 5 秒回 MP ' + v + '%', wind: '召喚物傷害 +' + v + '%（旋風）', earth: '召喚物在場時你受到的傷害 −' + (v / 4) + '%', none: '召喚物傷害 +' + v + '%（虛影）' }[e]; }
-    v = ELEX.healV[e][i]; return { fire: '你治療時 ' + v + '% 同時燒周圍敵人', water: '你的治療量 +' + v + '%', wind: '你的治療 ' + v + '% 跳到第二個隊友', earth: '被你治療的人 5 秒受到的傷害 −' + v + '%', none: '你的治療 ' + v + '% 同時給 3 秒不中異常' }[e];
+    if (role === 'atk') { v = ELEX.atkV[e][i]; return { fire: '\u547d\u4e2d ' + v[0] + '% \u71c3\u71d2 5 \u79d2\uff08\u6bcf\u79d2 ' + v[1] + '%\uff09', water: '\u547d\u4e2d ' + v[0] + '% \u6fd5\u8eab 5 \u79d2', wind: '\u547d\u4e2d ' + v[0] + '% \u8ffd\u52a0\u98a8\u5203\uff08' + v[1] + '%\uff09', earth: '\u547d\u4e2d ' + v[0] + '% \u8b93\u76ee\u6a19 AC +' + v[1], none: '\u547d\u4e2d ' + v[0] + '% \u8ffd\u52a0\u865b\u64ca\uff08' + v[1] + '%\uff09' }[e]; }
+    if (role === 'grd') { v = ELEX.grdV[e][i]; return { fire: '\u88ab\u8fd1\u6230\u6253\u5230 ' + v[0] + '% \u8b93\u653b\u64ca\u8005\u71c3\u71d2', water: '\u53d7\u5230\u50b7\u5bb3\u7684 ' + v[0] + '% \u8f49\u6210\u6cbb\u7642', wind: v[0] + '% \u5b8c\u5168\u9583\u958b\u4e00\u4e0b', earth: '\u6bcf ' + v[0] + ' \u79d2\u5f97\u5230\u6700\u5927 HP ' + v[1] + '% \u7684\u8b77\u76fe', none: '\u53d7\u5230\u7684\u5c6c\u6027\u50b7\u5bb3 \u2212' + v[0] + '%' }[e]; }
+    if (role === 'aura') { v = ELEX.auraV[e][i]; return { fire: '\u5168\u968a\u50b7\u5bb3 +' + v + '%', water: '\u5168\u968a\u6bcf 5 \u79d2\u56de HP ' + v + '%', wind: '\u5168\u968a\u50b7\u5bb3 +' + v + '%\uff08\u9806\u98a8\uff09', earth: '\u5168\u968a\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + v + '%', none: '\u5168\u9ad4\u6575\u4eba\u9b54\u6cd5\u50b7\u5bb3 \u2212' + v + '%' }[e]; }
+    if (role === 'pet') { v = ELEX.petV[e][i]; return { fire: '\u5bf5\u7269\u50b7\u5bb3 +' + v + '%\uff08\u9644\u52a0\u706b\u7130\uff09', water: '\u5bf5\u7269\u9020\u6210\u50b7\u5bb3\u7684 ' + (v / 2) + '% \u56de\u4f60 MP', wind: '\u5bf5\u7269\u50b7\u5bb3 +' + v + '%\uff08\u98a8\u72fc\uff09', earth: '\u5bf5\u7269\u66ff\u4f60\u64cb\u4e0b ' + (v / 3) + '% \u50b7\u5bb3', none: '\u5bf5\u7269\u50b7\u5bb3 +' + v + '%\uff08\u5f71\u7378\uff09' }[e]; }
+    if (role === 'sum') { v = ELEX.sumV[e][i]; return { fire: '\u53ec\u559a\u7269\u6d88\u5931\u6642\u7206\u70b8\uff08\u5b83\u6700\u5927 HP ' + v + '%\uff09', water: '\u53ec\u559a\u7269\u5728\u5834\u6642\u6bcf 5 \u79d2\u56de MP ' + v + '%', wind: '\u53ec\u559a\u7269\u50b7\u5bb3 +' + v + '%\uff08\u65cb\u98a8\uff09', earth: '\u53ec\u559a\u7269\u5728\u5834\u6642\u4f60\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + (v / 4) + '%', none: '\u53ec\u559a\u7269\u50b7\u5bb3 +' + v + '%\uff08\u865b\u5f71\uff09' }[e]; }
+    v = ELEX.healV[e][i]; return { fire: '\u4f60\u6cbb\u7642\u6642 ' + v + '% \u540c\u6642\u71d2\u5468\u570d\u6575\u4eba', water: '\u4f60\u7684\u6cbb\u7642\u91cf +' + v + '%', wind: '\u4f60\u7684\u6cbb\u7642 ' + v + '% \u8df3\u5230\u7b2c\u4e8c\u500b\u968a\u53cb', earth: '\u88ab\u4f60\u6cbb\u7642\u7684\u4eba 5 \u79d2\u53d7\u5230\u7684\u50b7\u5bb3 \u2212' + v + '%', none: '\u4f60\u7684\u6cbb\u7642 ' + v + '% \u540c\u6642\u7d66 3 \u79d2\u4e0d\u4e2d\u7570\u5e38' }[e];
   };
   var ACCI = null;
   var accIdx = function (b) { if (!ACCI) { ACCI = {}; try { (W.__afkEchoRelic.KEYS || []).filter(function (k) { return DB.items[k] && DB.items[k].type === 'acc'; }).forEach(function (k, i) { ACCI[k] = i; }); } catch (e) {} } return N(ACCI[b]); };
@@ -2119,32 +2119,32 @@
   
   var CAT = {};
   var cat = function (name, h) { CAT[name] = h; };
-  cat('來自陰影的刺劍', { t: '打倒帶流血的怪時，牠身上你造成的流血轉到另一隻怪', kill: function (a, c) { try { var r = RA(); var nx = nearest(c.m); if (r && nx && r.dotLayers(c.m, 'bleed') > 0) r.transferDots(c.m, nx, { owner: a, kinds: ['bleed'] }); } catch (e) {} } });
-  cat('刺針', { t: '蛛絲：同一目標每次命中 +1 層（最多 10），每層受到你的傷害 +4%', dmg: function (a, c) { var s = S(a, 'cat_sp'); if (s.t === c.tgt) s.n = Math.min(10, N(s.n) + 1); else { s.t = c.tgt; s.n = 0; } return 4 * s.n; } });
-  cat('殺人蜂的尾刺', { t: '近戰命中時 30% 立刻再次加速', hit: function (a, c) { if (c.kind === 'melee' && roll(30)) { try { if (a.buffs) a.buffs.sk_haste = Math.max(N(a.buffs.sk_haste), 30); } catch (e) {} } } });
-  cat('艾庫卡伊拉的毒牙', { asc: 1, t: '又中毒又出血的目標，你對牠傷害 +30%；中毒的怪倒下時毒傳給周圍 2 隻', dmg: function (a, c) { try { var r = RA(); return r && r.hasStatus(c.tgt, 'poison') && r.hasStatus(c.tgt, 'bleed') ? 30 : 0; } catch (e) { return 0; } }, kill: function (a, c, s) { if (s < 4) return; try { var r = RA(); if (r && r.hasStatus(c.m, 'poison')) others(c.m, 2).forEach(function (m) { r.status(m, 'poison', 8, 1); }); } catch (e) {} } });
-  cat('變種蛇女的詭異鱗片', { t: '麻痺中的怪受到全隊傷害 +15%', hit: function (a, c) { if (c.tgt.st && c.tgt.st.paralyze > 0) vuln(c.tgt, 'cat_snake', 15, 2); } });
-  cat('鯊魚的千刃牙', { t: '水屬性攻擊讓目標濕身（受到的魔法傷害 +25%），對濕身的目標傷害 +30%', hit: function (a, c) { wet(c.tgt, 5); }, dmg: function (a, c) { return isWet(c.tgt) ? (c.kind === 'magic' ? 25 : 0) + 30 : 0; } });
-  cat('兇殘惡鬼的毒牙', { t: '受到近戰攻擊時反擊全體敵人（每隻你傷害的 50%，冷卻 3 秒）', taken: function (a, c) { if (c.kind === 'phys' && cd(S(a, 'cat_gh'), 'c', 3)) { var v = panel(a) * 0.5; mobs().forEach(function (m) { hit(m, v); }); } return c.dmg; } });
-  cat('大地碎裂劍', { t: '命中時 15% 讓目標石化 1 秒（頭目改成短暫硬直）', hit: function (a, c) { if (roll(15)) stat(c.tgt, 'stone', 1); } });
-  cat('灰燼戰士的火焰長劍', { t: '每 10 次命中，下一擊追加一次烈炎（你傷害的 200%）', hit: function (a, c) { var s = S(a, 'cat_ash'); s.n = N(s.n) + 1; if (s.n >= 10) { s.n = 0; var v = c.v * 2; later(function () { hit(c.tgt, v); }); } } });
-  cat('復仇者的十字弩弓', { t: '身上有出血也有中毒的目標，你對牠傷害 +25%', dmg: function (a, c) { try { var r = RA(); return r && r.hasStatus(c.tgt, 'poison') && r.hasStatus(c.tgt, 'bleed') ? 25 : 0; } catch (e) { return 0; } } });
-  cat('冰原十字鎬', { t: '打中冰凍中的怪會碎裂：牠最大 HP 3%（頭目 0.3%）', hit: function (a, c) { if (c.tgt.st && c.tgt.st.freeze > 0 && cd(S(a, 'cat_ice'), 'c', 1)) { var v = N(c.tgt.hp) * (c.tgt.boss ? 0.003 : 0.03); later(function () { hit(c.tgt, v); }); } } });
-  cat('強韌的大腿骨', { t: '擋下致死攻擊後 5 秒，對不死系傷害 ×2', death: function (a) { S(a, 'cat_bone').until = tk() + 50; return false; }, dmg: function (a, c) { return (S(a, 'cat_bone').until || 0) > tk() && famOf(c.tgt) === '不死' ? 100 : 0; } });
-  cat('業火鍛造鎚', { t: '把硬皮打到 0 的怪熔甲 10 秒：全隊對牠的傷害 +20%', hit: function (a, c) { if (N(c.tgt.hardSkin) <= 0 && c.tgt._hardSkinMax > 0) vuln(c.tgt, 'cat_melt', 20, 10); } });
-  cat('牛頭人的流星鎚', { t: '同一隻怪被打 10 次後暈 3 秒（頭目改成短暫硬直）', hit: function (a, c) { var m = mk(c.tgt); m.minot = N(m.minot) + 1; if (m.minot >= 10) { m.minot = 0; stat(c.tgt, 'stun', 3); } } });
-  cat('阿茲特獻祭亡靈', { t: '打倒的一般怪化為亡靈替你打 10 秒（最多 3 隻，你傷害的 30%）', kill: function (a, c) { if (c.m.boss) return; var s = S(a, 'cat_azt'); s.l = (s.l || []).filter(function (x) { return x > tk(); }); if (s.l.length < 3) s.l.push(tk() + 100); }, tick: function (a, c) { var s = S(a, 'cat_azt'); var n = (s.l || []).filter(function (x) { return x > tk(); }).length; if (n && c.fight && tk() % 10 === 0) { var tg = target(); if (tg) hit(tg, panel(a) * 0.3 * n); } } });
-  cat('傑克的彈弓', { t: '對巨人系與 HP 很高的怪，遠距離傷害 +30%', dmg: function (a, c) { return c.kind === 'ranged' && (famOf(c.tgt) === '巨人' || N(c.tgt.hp) > 50000) ? 30 : 0; } });
-  cat('地精靈王的抗拒', { t: '受到攻擊時 10% 讓攻擊者石化 0.5 秒；地精靈王在場時受到的傷害 −15%', taken: function (a, c) { if (c.mob && roll(10)) stat(c.mob, 'stone', 0.5); return c.dmg * (sums().length ? 0.85 : 1); } });
-  cat('屍毒之針', { t: '麻痺中的怪，你對牠的遠距離傷害 +40%', dmg: function (a, c) { return c.kind === 'ranged' && c.tgt.st && c.tgt.st.paralyze > 0 ? 40 : 0; } });
-  cat('水靈的琴弦', { t: '命中時 20% 讓目標濕身 5 秒；對濕身的目標傷害 +25%', hit: function (a, c) { if (roll(20)) wet(c.tgt, 5); }, dmg: function (a, c) { return isWet(c.tgt) ? 25 : 0; } });
-  cat('灼熱蜥蜴長舌', { t: '命中時 10% 把灼燒傳給周圍 2 隻', hit: function (a, c) { if (!roll(10)) return; others(c.tgt, 2).forEach(function (m) { dot(m, a, 'cat_tongue', c.v * 0.2, 5, 1); }); } });
-  cat('嗜血騎士的雙刀', { t: '打倒怪物時 10 秒傷害 +10%（可疊 3 層）', kill: function (a) { var s = S(a, 'cat_bk'); s.n = Math.min(3, ((s.u || 0) > tk() ? N(s.n) : 0) + 1); s.u = tk() + 100; }, dmg: function (a) { var s = S(a, 'cat_bk'); return (s.u || 0) > tk() ? 10 * N(s.n) : 0; } });
-  cat('長老的雷電能量', { t: '同一目標連續被你的魔法打中 3 次時麻痺 1 秒（頭目改成短暫硬直）', hit: function (a, c) { if (c.kind !== 'magic') return; var s = S(a, 'cat_eld'); if (s.t === c.tgt) s.n = N(s.n) + 1; else { s.t = c.tgt; s.n = 1; } if (s.n >= 3) { s.n = 0; stat(c.tgt, 'paralyze', 1); } } });
-  cat('風精靈王的狂嘯', { t: '魔法打中時 10% 讓目標浮空 1 秒（不能攻擊，頭目無效）；對浮空的怪傷害 +50%', hit: function (a, c) { if (c.kind === 'magic' && !c.tgt.boss && roll(10)) { stat(c.tgt, 'stun', 1); mk(c.tgt).air = tk() + 10; } }, dmg: function (a, c) { return (mk(c.tgt).air || 0) > tk() ? 50 : 0; } });
-  cat('火之牙的餘燼', { t: '命中時 15% 點燃地面 3 秒（每秒那一下的 30%）', hit: function (a, c) { if (roll(15)) dot(c.tgt, a, 'cat_ember', c.v * 0.3, 3, 1); } });
-  cat('風之牙的微風', { t: '打倒怪物時再分裂 2 道風刃（你傷害的 50%）', kill: function (a, c) { var v = panel(a) * 0.5; others(c.m, 2).forEach(function (m) { hit(m, v); }); } });
-  cat('蜥蜴領主的王冠', { t: '打倒怪物時全隊寵物 10 秒傷害 +30%', kill: function (a) { S(a, 'cat_liz').u = tk() + 100; }, comp: function (a, c) { return c.src === 'pet' && (S(a, 'cat_liz').u || 0) > tk() ? 30 : 0; } });
+  cat('\u4f86\u81ea\u9670\u5f71\u7684\u523a\u528d', { t: '\u6253\u5012\u5e36\u6d41\u8840\u7684\u602a\u6642\uff0c\u7260\u8eab\u4e0a\u4f60\u9020\u6210\u7684\u6d41\u8840\u8f49\u5230\u53e6\u4e00\u96bb\u602a', kill: function (a, c) { try { var r = RA(); var nx = nearest(c.m); if (r && nx && r.dotLayers(c.m, 'bleed') > 0) r.transferDots(c.m, nx, { owner: a, kinds: ['bleed'] }); } catch (e) {} } });
+  cat('\u523a\u91dd', { t: '\u86db\u7d72\uff1a\u540c\u4e00\u76ee\u6a19\u6bcf\u6b21\u547d\u4e2d +1 \u5c64\uff08\u6700\u591a 10\uff09\uff0c\u6bcf\u5c64\u53d7\u5230\u4f60\u7684\u50b7\u5bb3 +4%', dmg: function (a, c) { var s = S(a, 'cat_sp'); if (s.t === c.tgt) s.n = Math.min(10, N(s.n) + 1); else { s.t = c.tgt; s.n = 0; } return 4 * s.n; } });
+  cat('\u6bba\u4eba\u8702\u7684\u5c3e\u523a', { t: '\u8fd1\u6230\u547d\u4e2d\u6642 30% \u7acb\u523b\u518d\u6b21\u52a0\u901f', hit: function (a, c) { if (c.kind === 'melee' && roll(30)) { try { if (a.buffs) a.buffs.sk_haste = Math.max(N(a.buffs.sk_haste), 30); } catch (e) {} } } });
+  cat('\u827e\u5eab\u5361\u4f0a\u62c9\u7684\u6bd2\u7259', { asc: 1, t: '\u53c8\u4e2d\u6bd2\u53c8\u51fa\u8840\u7684\u76ee\u6a19\uff0c\u4f60\u5c0d\u7260\u50b7\u5bb3 +30%\uff1b\u4e2d\u6bd2\u7684\u602a\u5012\u4e0b\u6642\u6bd2\u50b3\u7d66\u5468\u570d 2 \u96bb', dmg: function (a, c) { try { var r = RA(); return r && r.hasStatus(c.tgt, 'poison') && r.hasStatus(c.tgt, 'bleed') ? 30 : 0; } catch (e) { return 0; } }, kill: function (a, c, s) { if (s < 4) return; try { var r = RA(); if (r && r.hasStatus(c.m, 'poison')) others(c.m, 2).forEach(function (m) { r.status(m, 'poison', 8, 1); }); } catch (e) {} } });
+  cat('\u8b8a\u7a2e\u86c7\u5973\u7684\u8a6d\u7570\u9c57\u7247', { t: '\u9ebb\u75fa\u4e2d\u7684\u602a\u53d7\u5230\u5168\u968a\u50b7\u5bb3 +15%', hit: function (a, c) { if (c.tgt.st && c.tgt.st.paralyze > 0) vuln(c.tgt, 'cat_snake', 15, 2); } });
+  cat('\u9bca\u9b5a\u7684\u5343\u5203\u7259', { t: '\u6c34\u5c6c\u6027\u653b\u64ca\u8b93\u76ee\u6a19\u6fd5\u8eab\uff08\u53d7\u5230\u7684\u9b54\u6cd5\u50b7\u5bb3 +25%\uff09\uff0c\u5c0d\u6fd5\u8eab\u7684\u76ee\u6a19\u50b7\u5bb3 +30%', hit: function (a, c) { wet(c.tgt, 5); }, dmg: function (a, c) { return isWet(c.tgt) ? (c.kind === 'magic' ? 25 : 0) + 30 : 0; } });
+  cat('\u5147\u6b98\u60e1\u9b3c\u7684\u6bd2\u7259', { t: '\u53d7\u5230\u8fd1\u6230\u653b\u64ca\u6642\u53cd\u64ca\u5168\u9ad4\u6575\u4eba\uff08\u6bcf\u96bb\u4f60\u50b7\u5bb3\u7684 50%\uff0c\u51b7\u537b 3 \u79d2\uff09', taken: function (a, c) { if (c.kind === 'phys' && cd(S(a, 'cat_gh'), 'c', 3)) { var v = panel(a) * 0.5; mobs().forEach(function (m) { hit(m, v); }); } return c.dmg; } });
+  cat('\u5927\u5730\u788e\u88c2\u528d', { t: '\u547d\u4e2d\u6642 15% \u8b93\u76ee\u6a19\u77f3\u5316 1 \u79d2\uff08\u982d\u76ee\u6539\u6210\u77ed\u66ab\u786c\u76f4\uff09', hit: function (a, c) { if (roll(15)) stat(c.tgt, 'stone', 1); } });
+  cat('\u7070\u71fc\u6230\u58eb\u7684\u706b\u7130\u9577\u528d', { t: '\u6bcf 10 \u6b21\u547d\u4e2d\uff0c\u4e0b\u4e00\u64ca\u8ffd\u52a0\u4e00\u6b21\u70c8\u708e\uff08\u4f60\u50b7\u5bb3\u7684 200%\uff09', hit: function (a, c) { var s = S(a, 'cat_ash'); s.n = N(s.n) + 1; if (s.n >= 10) { s.n = 0; var v = c.v * 2; later(function () { hit(c.tgt, v); }); } } });
+  cat('\u5fa9\u4ec7\u8005\u7684\u5341\u5b57\u5f29\u5f13', { t: '\u8eab\u4e0a\u6709\u51fa\u8840\u4e5f\u6709\u4e2d\u6bd2\u7684\u76ee\u6a19\uff0c\u4f60\u5c0d\u7260\u50b7\u5bb3 +25%', dmg: function (a, c) { try { var r = RA(); return r && r.hasStatus(c.tgt, 'poison') && r.hasStatus(c.tgt, 'bleed') ? 25 : 0; } catch (e) { return 0; } } });
+  cat('\u51b0\u539f\u5341\u5b57\u93ac', { t: '\u6253\u4e2d\u51b0\u51cd\u4e2d\u7684\u602a\u6703\u788e\u88c2\uff1a\u7260\u6700\u5927 HP 3%\uff08\u982d\u76ee 0.3%\uff09', hit: function (a, c) { if (c.tgt.st && c.tgt.st.freeze > 0 && cd(S(a, 'cat_ice'), 'c', 1)) { var v = N(c.tgt.hp) * (c.tgt.boss ? 0.003 : 0.03); later(function () { hit(c.tgt, v); }); } } });
+  cat('\u5f37\u97cc\u7684\u5927\u817f\u9aa8', { t: '\u64cb\u4e0b\u81f4\u6b7b\u653b\u64ca\u5f8c 5 \u79d2\uff0c\u5c0d\u4e0d\u6b7b\u7cfb\u50b7\u5bb3 ×2', death: function (a) { S(a, 'cat_bone').until = tk() + 50; return false; }, dmg: function (a, c) { return (S(a, 'cat_bone').until || 0) > tk() && famOf(c.tgt) === '\u4e0d\u6b7b' ? 100 : 0; } });
+  cat('\u696d\u706b\u935b\u9020\u939a', { t: '\u628a\u786c\u76ae\u6253\u5230 0 \u7684\u602a\u7194\u7532 10 \u79d2\uff1a\u5168\u968a\u5c0d\u7260\u7684\u50b7\u5bb3 +20%', hit: function (a, c) { if (N(c.tgt.hardSkin) <= 0 && c.tgt._hardSkinMax > 0) vuln(c.tgt, 'cat_melt', 20, 10); } });
+  cat('\u725b\u982d\u4eba\u7684\u6d41\u661f\u939a', { t: '\u540c\u4e00\u96bb\u602a\u88ab\u6253 10 \u6b21\u5f8c\u6688 3 \u79d2\uff08\u982d\u76ee\u6539\u6210\u77ed\u66ab\u786c\u76f4\uff09', hit: function (a, c) { var m = mk(c.tgt); m.minot = N(m.minot) + 1; if (m.minot >= 10) { m.minot = 0; stat(c.tgt, 'stun', 3); } } });
+  cat('\u963f\u8332\u7279\u737b\u796d\u4ea1\u9748', { t: '\u6253\u5012\u7684\u4e00\u822c\u602a\u5316\u70ba\u4ea1\u9748\u66ff\u4f60\u6253 10 \u79d2\uff08\u6700\u591a 3 \u96bb\uff0c\u4f60\u50b7\u5bb3\u7684 30%\uff09', kill: function (a, c) { if (c.m.boss) return; var s = S(a, 'cat_azt'); s.l = (s.l || []).filter(function (x) { return x > tk(); }); if (s.l.length < 3) s.l.push(tk() + 100); }, tick: function (a, c) { var s = S(a, 'cat_azt'); var n = (s.l || []).filter(function (x) { return x > tk(); }).length; if (n && c.fight && tk() % 10 === 0) { var tg = target(); if (tg) hit(tg, panel(a) * 0.3 * n); } } });
+  cat('\u5091\u514b\u7684\u5f48\u5f13', { t: '\u5c0d\u5de8\u4eba\u7cfb\u8207 HP \u5f88\u9ad8\u7684\u602a\uff0c\u9060\u8ddd\u96e2\u50b7\u5bb3 +30%', dmg: function (a, c) { return c.kind === 'ranged' && (famOf(c.tgt) === '\u5de8\u4eba' || N(c.tgt.hp) > 50000) ? 30 : 0; } });
+  cat('\u5730\u7cbe\u9748\u738b\u7684\u6297\u62d2', { t: '\u53d7\u5230\u653b\u64ca\u6642 10% \u8b93\u653b\u64ca\u8005\u77f3\u5316 0.5 \u79d2\uff1b\u5730\u7cbe\u9748\u738b\u5728\u5834\u6642\u53d7\u5230\u7684\u50b7\u5bb3 \u221215%', taken: function (a, c) { if (c.mob && roll(10)) stat(c.mob, 'stone', 0.5); return c.dmg * (sums().length ? 0.85 : 1); } });
+  cat('\u5c4d\u6bd2\u4e4b\u91dd', { t: '\u9ebb\u75fa\u4e2d\u7684\u602a\uff0c\u4f60\u5c0d\u7260\u7684\u9060\u8ddd\u96e2\u50b7\u5bb3 +40%', dmg: function (a, c) { return c.kind === 'ranged' && c.tgt.st && c.tgt.st.paralyze > 0 ? 40 : 0; } });
+  cat('\u6c34\u9748\u7684\u7434\u5f26', { t: '\u547d\u4e2d\u6642 20% \u8b93\u76ee\u6a19\u6fd5\u8eab 5 \u79d2\uff1b\u5c0d\u6fd5\u8eab\u7684\u76ee\u6a19\u50b7\u5bb3 +25%', hit: function (a, c) { if (roll(20)) wet(c.tgt, 5); }, dmg: function (a, c) { return isWet(c.tgt) ? 25 : 0; } });
+  cat('\u707c\u71b1\u8725\u8734\u9577\u820c', { t: '\u547d\u4e2d\u6642 10% \u628a\u707c\u71d2\u50b3\u7d66\u5468\u570d 2 \u96bb', hit: function (a, c) { if (!roll(10)) return; others(c.tgt, 2).forEach(function (m) { dot(m, a, 'cat_tongue', c.v * 0.2, 5, 1); }); } });
+  cat('\u55dc\u8840\u9a0e\u58eb\u7684\u96d9\u5200', { t: '\u6253\u5012\u602a\u7269\u6642 10 \u79d2\u50b7\u5bb3 +10%\uff08\u53ef\u758a 3 \u5c64\uff09', kill: function (a) { var s = S(a, 'cat_bk'); s.n = Math.min(3, ((s.u || 0) > tk() ? N(s.n) : 0) + 1); s.u = tk() + 100; }, dmg: function (a) { var s = S(a, 'cat_bk'); return (s.u || 0) > tk() ? 10 * N(s.n) : 0; } });
+  cat('\u9577\u8001\u7684\u96f7\u96fb\u80fd\u91cf', { t: '\u540c\u4e00\u76ee\u6a19\u9023\u7e8c\u88ab\u4f60\u7684\u9b54\u6cd5\u6253\u4e2d 3 \u6b21\u6642\u9ebb\u75fa 1 \u79d2\uff08\u982d\u76ee\u6539\u6210\u77ed\u66ab\u786c\u76f4\uff09', hit: function (a, c) { if (c.kind !== 'magic') return; var s = S(a, 'cat_eld'); if (s.t === c.tgt) s.n = N(s.n) + 1; else { s.t = c.tgt; s.n = 1; } if (s.n >= 3) { s.n = 0; stat(c.tgt, 'paralyze', 1); } } });
+  cat('\u98a8\u7cbe\u9748\u738b\u7684\u72c2\u562f', { t: '\u9b54\u6cd5\u6253\u4e2d\u6642 10% \u8b93\u76ee\u6a19\u6d6e\u7a7a 1 \u79d2\uff08\u4e0d\u80fd\u653b\u64ca\uff0c\u982d\u76ee\u7121\u6548\uff09\uff1b\u5c0d\u6d6e\u7a7a\u7684\u602a\u50b7\u5bb3 +50%', hit: function (a, c) { if (c.kind === 'magic' && !c.tgt.boss && roll(10)) { stat(c.tgt, 'stun', 1); mk(c.tgt).air = tk() + 10; } }, dmg: function (a, c) { return (mk(c.tgt).air || 0) > tk() ? 50 : 0; } });
+  cat('\u706b\u4e4b\u7259\u7684\u9918\u71fc', { t: '\u547d\u4e2d\u6642 15% \u9ede\u71c3\u5730\u9762 3 \u79d2\uff08\u6bcf\u79d2\u90a3\u4e00\u4e0b\u7684 30%\uff09', hit: function (a, c) { if (roll(15)) dot(c.tgt, a, 'cat_ember', c.v * 0.3, 3, 1); } });
+  cat('\u98a8\u4e4b\u7259\u7684\u5fae\u98a8', { t: '\u6253\u5012\u602a\u7269\u6642\u518d\u5206\u88c2 2 \u9053\u98a8\u5203\uff08\u4f60\u50b7\u5bb3\u7684 50%\uff09', kill: function (a, c) { var v = panel(a) * 0.5; others(c.m, 2).forEach(function (m) { hit(m, v); }); } });
+  cat('\u8725\u8734\u9818\u4e3b\u7684\u738b\u51a0', { t: '\u6253\u5012\u602a\u7269\u6642\u5168\u968a\u5bf5\u7269 10 \u79d2\u50b7\u5bb3 +30%', kill: function (a) { S(a, 'cat_liz').u = tk() + 100; }, comp: function (a, c) { return c.src === 'pet' && (S(a, 'cat_liz').u || 0) > tk() ? 30 : 0; } });
   var CATKEY = {};   
   var catInit = function () { try { (W.AFK_RELIC_CATALOG || []).forEach(function (x) { if (CAT[x.name]) CATKEY[x.key] = x.name; }); } catch (e) {} };
 
@@ -2167,7 +2167,7 @@
       if (M[b] && (s >= 1 || M[b].s0)) add(M[b], scale(M[b].v[M[b].s0 ? s : s - 1], mul), s, d, slot);    
       if (HUNTER_ITEM[b] && s >= 1) add({ hunt: HUNTER_ITEM[b] }, null, s, d, slot);
       if (bd.relicEcho) {
-        var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(d); dd._b = b; dd.relicEffectKey = bd.relicEffectKey; dd.relicSourceId = bd.relicSourceId; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/神官|書/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
+        var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(d); dd._b = b; dd.relicEffectKey = bd.relicEffectKey; dd.relicSourceId = bd.relicSourceId; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/\u795e\u5b98|\u66f8/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
         if (E && s >= 1) add(E, scale(E.v[s - 1], mul), s, dd, slot);
         var sm = DB.mobs[bd.relicSourceId], f0 = famOf(sm);
         if (f0) add({ hunt: f0, grudge: 1 }, null, s, d, slot);
@@ -2299,7 +2299,7 @@
     if (t % 10 === 0 && DOTM.size) DOTM.forEach(function (m) {
       var o = MK_.get(m); if (!o || !alive(m)) { DOTM.delete(m); return; }
       o.dots = o.dots.filter(function (d) { return d.until > t; }); if (!o.dots.length) { DOTM.delete(m); return; }
-      var sum = 0, f = famOf(m); o.dots.forEach(function (d) { var mul = 1; if (d.src && f === '蟲蛛') eachK('hunt', d.src, function (x) { if (x.hunt === '蟲蛛') mul = Math.max(mul, HUNT['蟲蛛'].dotX(d.src, x.s)); }); sum += d.per * mul; });
+      var sum = 0, f = famOf(m); o.dots.forEach(function (d) { var mul = 1; if (d.src && f === '\u87f2\u86db') eachK('hunt', d.src, function (x) { if (x.hunt === '\u87f2\u86db') mul = Math.max(mul, HUNT['\u87f2\u86db'].dotX(d.src, x.s)); }); sum += d.per * mul; });
       if (sum > 0) { try { if (typeof W.__afkDotCap === 'function') sum = Math.max(0, N(W.__afkDotCap(m, sum, 'relicmech'))) || sum; } catch (e) {} hit(m, sum); }
     });
   };
@@ -2356,34 +2356,34 @@
   var textFor = function (base, d, s, fxId) {
     var out = [], bd = DB.items[base] || d, mul = (TMUL[base] || 1.15) / 1.15;
     if (M[base] && (s >= 1 || M[base].s0)) out.push(M[base].t(scale(M[base].v[M[base].s0 ? s : s - 1], mul)));
-    if (HUNTER_ITEM[base] && s >= 1) out.push('對' + HUNTER_ITEM[base] + '系' + HUNT[HUNTER_ITEM[base]].t(s));
+    if (HUNTER_ITEM[base] && s >= 1) out.push('\u5c0d' + HUNTER_ITEM[base] + '\u7cfb' + HUNT[HUNTER_ITEM[base]].t(s));
     if (bd.relicEcho) {
-      var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(bd); dd._b = base; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/神官|書/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
+      var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(bd); dd._b = base; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/\u795e\u5b98|\u66f8/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
       if (E && s >= 1) out.push(E.t(scale(E.v[s - 1], mul), dd));
-      if (s >= 2) { var sm = DB.mobs[bd.relicSourceId]; out.push(EW[eleOfMob(sm)] + '之力：' + eleText(ROLE_OF(bd, accIdx(base)), eleOfMob(sm), s >= 4 ? 1 : 0)); }
+      if (s >= 2) { var sm = DB.mobs[bd.relicSourceId]; out.push(EW[eleOfMob(sm)] + '\u4e4b\u529b\uff1a' + eleText(ROLE_OF(bd, accIdx(base)), eleOfMob(sm), s >= 4 ? 1 : 0)); }
     }
-    var hf = s >= 2 ? hunterAffix(base, fxId) : null; if (hf) out.push('種族獵手（' + hf + '系）：對' + hf + '系傷害 +10%；' + HUNT[hf].t(Math.min(4, s)));
+    var hf = s >= 2 ? hunterAffix(base, fxId) : null; if (hf) out.push('\u7a2e\u65cf\u7375\u624b\uff08' + hf + '\u7cfb\uff09\uff1a\u5c0d' + hf + '\u7cfb\u50b7\u5bb3 +10%\uff1b' + HUNT[hf].t(Math.min(4, s)));
     if (s >= 4 && CATKEY[base]) out.push(CAT[CATKEY[base]].t);
-    else if (s >= 3 && CATKEY[base] && CAT[CATKEY[base]].asc) out.push(CAT[CATKEY[base]].t.split('；')[0]);
-    return out.filter(Boolean).join('；');
+    else if (s >= 3 && CATKEY[base] && CAT[CATKEY[base]].asc) out.push(CAT[CATKEY[base]].t.split('\uff1b')[0]);
+    return out.filter(Boolean).join('\uff1b');
   };
   var hookTier = function () {
     var o = W.__afkRelicTier; if (typeof o !== 'function' || o.__afkRM) return false;
     var f = function (d, b, n, asc) {
       var r = o.apply(this, arguments);
-      try { var base = d && d.relicBase; if (base && on()) { var s = tier(n, asc), tx = textFor(base, d, s, d.relicFx); if (tx) { d.d = String(d.d || '').replace(/\u200b〔[^〕]*〕[^\u200b]*$/, '') + '\u200b〔' + (s < 3 ? '強化 ' : '') + STAGE_N[s] + '〕' + tx + '。'; } } } catch (e) {}
+      try { var base = d && d.relicBase; if (base && on()) { var s = tier(n, asc), tx = textFor(base, d, s, d.relicFx); if (tx) { d.d = String(d.d || '').replace(/\u200b\u3014[^\u3015]*\u3015[^\u200b]*$/, '') + '\u200b\u3014' + (s < 3 ? '\u5f37\u5316 ' : '') + STAGE_N[s] + '\u3015' + tx + '\u3002'; } } } catch (e) {}
       return r;
     };
     f.__afkRM = true; W.__afkRelicTier = f; return true;
   };
   
   var baseText = function () {
-    try { (W.__afkEchoRelic && W.__afkEchoRelic.KEYS || []).forEach(function (k) { var d = DB.items[k], sm = d && DB.mobs[d.relicSourceId], f = famOf(sm); if (!d || !f || /原主之仇/.test(d.d || '')) return; d.d = String(d.d || '') + '〔原主之仇〕對' + f + '系傷害 +5%、受到的傷害 −5%；' + HUNT[f].t(0) + '。'; }); } catch (e) {}
+    try { (W.__afkEchoRelic && W.__afkEchoRelic.KEYS || []).forEach(function (k) { var d = DB.items[k], sm = d && DB.mobs[d.relicSourceId], f = famOf(sm); if (!d || !f || /\u539f\u4e3b\u4e4b\u4ec7/.test(d.d || '')) return; d.d = String(d.d || '') + '\u3014\u539f\u4e3b\u4e4b\u4ec7\u3015\u5c0d' + f + '\u7cfb\u50b7\u5bb3 +5%\u3001\u53d7\u5230\u7684\u50b7\u5bb3 \u22125%\uff1b' + HUNT[f].t(0) + '\u3002'; }); } catch (e) {}
   };
   
   var rebuild = function () {
     var D = W.__afkRelicData; if (!D || !D.parseId || !D.ensure) return;
-    Object.getOwnPropertyNames(DB.items).forEach(function (id) { var q = D.parseId(id); if (!q) return; var b = q.base, bd = DB.items[b]; if (!(M[b] || HUNTER_ITEM[b] || (bd && bd.relicEcho) || CATKEY[b] || q.fx)) return; var d = DB.items[id]; if (d && /〔新機制/.test(d.d || '') && !(d.relicEvoKey && M[b])) return; try { delete DB.items[id]; D.ensure(id); } catch (e) {} });
+    Object.getOwnPropertyNames(DB.items).forEach(function (id) { var q = D.parseId(id); if (!q) return; var b = q.base, bd = DB.items[b]; if (!(M[b] || HUNTER_ITEM[b] || (bd && bd.relicEcho) || CATKEY[b] || q.fx)) return; var d = DB.items[id]; if (d && /\u3014\u65b0\u6a5f\u5236/.test(d.d || '') && !(d.relicEvoKey && M[b])) return; try { delete DB.items[id]; D.ensure(id); } catch (e) {} });
     GEN++;
   };
 

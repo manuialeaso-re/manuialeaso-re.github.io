@@ -103,7 +103,7 @@
         body.d = {};              
         return {
             v: 2,
-            n: String(p.name || '無名'),
+            n: String(p.name || '\u7121\u540d'),
             cls: String(p.cls || ''),
             avatar: String(p.avatar || ''),
             lv: Math.max(1, Math.min(100, Math.floor(Number(p.lv) || 1))),
@@ -163,7 +163,7 @@
         });
         p.alignmentValue = (typeof pvpClampAlignment === 'function') ? pvpClampAlignment(p.alignmentValue) : 0;
         card.align = p.alignmentValue;
-        card.n = String(card.n || p.name || '無名').slice(0, 24);
+        card.n = String(card.n || p.name || '\u7121\u540d').slice(0, 24);
         card.avatar = (typeof TROLL_CLASS_BY_AVATAR !== 'undefined' && TROLL_CLASS_BY_AVATAR[card.avatar]) ? card.avatar : _pvpFallbackAvatar(p.cls);
         card.clan = String(card.clan || '').slice(0, 16);
         card.stats = _pvpSanitizeSnapshot(card.stats);
@@ -171,8 +171,8 @@
         return card;
     }
     function _pvpFallbackAvatar(cls) {
-        let m = { royal: '王子', knight: '男騎士', mage: '男法師', elf: '男妖精', dark: '男黑暗妖精', illusion: '男幻術士', dragon: '男龍騎士', warrior: '男戰士' };
-        return m[cls] || '男戰士';
+        let m = { royal: '\u738b\u5b50', knight: '\u7537\u9a0e\u58eb', mage: '\u7537\u6cd5\u5e2b', elf: '\u7537\u5996\u7cbe', dark: '\u7537\u9ed1\u6697\u5996\u7cbe', illusion: '\u7537\u5e7b\u8853\u58eb', dragon: '\u7537\u9f8d\u9a0e\u58eb', warrior: '\u7537\u6230\u58eb' };
+        return m[cls] || '\u7537\u6230\u58eb';
     }
 
     
@@ -307,7 +307,7 @@
         }
         
         mob.n = card.n;
-        mob.race = '玩家';
+        mob.race = '\u73a9\u5bb6';
         mob.exp = 0; mob.goldMin = 0; mob.goldMax = 0;
         mob.trollPlayer = true;
         mob._pvpDuelFoe = true;                       
@@ -315,9 +315,9 @@
         mob._pvpAvatar = card.avatar;
         mob._pvpAlignment = Number(card.align) || 0;
         mob._npcClanName = card.clan || '';
-        mob.img = 'assets/classanim/' + (card.avatar || '男戰士') + 'F/unarmed_idle_0.png';
+        mob.img = 'assets/classanim/' + (card.avatar || '\u7537\u6230\u58eb') + 'F/unarmed_idle_0.png';
         if (typeof MOB_ANIM_NAMES !== 'undefined' && typeof MOB_ANIM_ALIAS !== 'undefined') {
-            let _dir = '玩家' + (card.avatar || '男戰士');
+            let _dir = '\u73a9\u5bb6' + (card.avatar || '\u7537\u6230\u58eb');
             if (MOB_ANIM_ALIAS[card.n] !== _dir) {
                 MOB_ANIM_ALIAS[card.n] = _dir;
                 if (typeof _mobAnimCache !== 'undefined') delete _mobAnimCache[card.n];
@@ -377,13 +377,13 @@
             tp.disabled = locked;
             tp.classList.toggle('opacity-50', locked);
             tp.classList.toggle('cursor-not-allowed', locked);
-            tp.title = locked ? '決鬥進行中無法使用瞬間移動' : '優先使用卷軸，在本圖隨機移動';
+            tp.title = locked ? '\u6c7a\u9b25\u9032\u884c\u4e2d\u7121\u6cd5\u4f7f\u7528\u77ac\u9593\u79fb\u52d5' : '\u512a\u5148\u4f7f\u7528\u5377\u8ef8\uff0c\u5728\u672c\u5716\u96a8\u6a5f\u79fb\u52d5';
         }
         let rt = document.getElementById('btn-return-town');
         if (!rt) return;
-        if (locked) rt.textContent = '投降';
-        else if (inArena) rt.textContent = '回村';
-        rt.title = locked ? '投降並記錄本場敗北' : '';
+        if (locked) rt.textContent = '\u6295\u964d';
+        else if (inArena) rt.textContent = '\u56de\u6751';
+        rt.title = locked ? '\u6295\u964d\u4e26\u8a18\u9304\u672c\u5834\u6557\u5317' : '';
         ['bg-emerald-800', 'hover:bg-emerald-700', 'border-emerald-500'].forEach(function (c) { rt.classList.toggle(c, !locked); });
         ['bg-red-800', 'hover:bg-red-700', 'border-red-500'].forEach(function (c) { rt.classList.toggle(c, locked); });
     }
@@ -407,7 +407,7 @@
         try { calcStats(); } catch (e) {}
         try { renderTabs(true); } catch (e) {}
         try { updateUI(); } catch (e) {}
-        try { logSys('<span class="text-slate-300">⚔️ 決鬥是一對一的較量，你的協力傭兵在場邊等候（不會被解散，結束後自動歸隊）。</span>'); } catch (e) {}
+        try { logSys('<span class="text-slate-300">\u2694\ufe0f \u6c7a\u9b25\u662f\u4e00\u5c0d\u4e00\u7684\u8f03\u91cf\uff0c\u4f60\u7684\u5354\u529b\u50ad\u5175\u5728\u5834\u908a\u7b49\u5019\uff08\u4e0d\u6703\u88ab\u89e3\u6563\uff0c\u7d50\u675f\u5f8c\u81ea\u52d5\u6b78\u968a\uff09\u3002</span>'); } catch (e) {}
     }
 
     function _pvpUnbenchAllies() {
@@ -464,7 +464,7 @@
         let sel = document.getElementById('map-select');
         if (sel && !Array.prototype.some.call(sel.options, function (o) { return o.value === PVP_ARENA_MAP; })) {
             let o = document.createElement('option');
-            o.value = PVP_ARENA_MAP; o.textContent = '決鬥競技場';
+            o.value = PVP_ARENA_MAP; o.textContent = '\u6c7a\u9b25\u7af6\u6280\u5834';
             sel.appendChild(o);
         }
         if (sel) sel.value = PVP_ARENA_MAP;
@@ -474,15 +474,15 @@
 
     function pvpArenaStart(card) {
         if (!card) return false;
-        if (player.dead) { alert('你已倒下，無法開始決鬥。'); return false; }
-        if (_duel) { alert('目前已有一場決鬥進行中。'); return false; }
+        if (player.dead) { alert('\u4f60\u5df2\u5012\u4e0b\uff0c\u7121\u6cd5\u958b\u59cb\u6c7a\u9b25\u3002'); return false; }
+        if (_duel) { alert('\u76ee\u524d\u5df2\u6709\u4e00\u5834\u6c7a\u9b25\u9032\u884c\u4e2d\u3002'); return false; }
         if (typeof mapState === 'undefined' || !mapState) return false;
         if (mapState.current !== PVP_ARENA_MAP) {           
             try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
-            if (!pvpArenaEnter()) { alert('無法進入決鬥競技場。'); return false; }
+            if (!pvpArenaEnter()) { alert('\u7121\u6cd5\u9032\u5165\u6c7a\u9b25\u7af6\u6280\u5834\u3002'); return false; }
         }
         let mob = pvpCardToMob(card);
-        if (!mob) { alert('無法解析這張名片的角色資料，請確認名片完整。'); return false; }
+        if (!mob) { alert('\u7121\u6cd5\u89e3\u6790\u9019\u5f35\u540d\u7247\u7684\u89d2\u8272\u8cc7\u6599\uff0c\u8acb\u78ba\u8a8d\u540d\u7247\u5b8c\u6574\u3002'); return false; }
         mapState.mobs = [null, null, null, null, null];
         mob.uid = (typeof uid === 'function') ? uid() : ('pvp' + Date.now());
         mob._born = (typeof _mobBornSeq !== 'undefined') ? ++_mobBornSeq : 1;
@@ -498,7 +498,7 @@
         _pvpHidePanels();    
         try { renderMobs(); updateUI(); } catch (e) {}
         _pvpSyncTravelButtons();
-        try { logSys('<span class="text-rose-300 font-bold">⚔️ 決鬥開始：</span>對手 <span class="text-amber-300 font-bold">' + _pvpEsc(card.n) + '</span>（Lv.' + card.lv + '・戰力 ' + (mob._pvpPower || 0).toLocaleString() + '）'); } catch (e) {}
+        try { logSys('<span class="text-rose-300 font-bold">\u2694\ufe0f \u6c7a\u9b25\u958b\u59cb\uff1a</span>\u5c0d\u624b <span class="text-amber-300 font-bold">' + _pvpEsc(card.n) + '</span>\uff08Lv.' + card.lv + '\u30fb\u6230\u529b ' + (mob._pvpPower || 0).toLocaleString() + '\uff09'); } catch (e) {}
         _pvpRenderPanel();
         return true;
     }
@@ -536,8 +536,8 @@
         if (a.history.length > PVP_HISTORY_MAX) a.history.length = PVP_HISTORY_MAX;
         try {
             logSys(win
-                ? '<span class="text-emerald-300 font-bold">🏆 決鬥勝利：</span>擊敗 ' + _pvpEsc(foeName) + '！（' + a.wins + ' 勝 ' + a.losses + ' 敗・連勝 ' + a.streak + '）'
-                : '<span class="text-rose-400 font-bold">💀 決鬥落敗：</span>敗給 ' + _pvpEsc(foeName) + '。（' + a.wins + ' 勝 ' + a.losses + ' 敗）');
+                ? '<span class="text-emerald-300 font-bold">\ud83c\udfc6 \u6c7a\u9b25\u52dd\u5229\uff1a</span>\u64ca\u6557 ' + _pvpEsc(foeName) + '\uff01\uff08' + a.wins + ' \u52dd ' + a.losses + ' \u6557\u30fb\u9023\u52dd ' + a.streak + '\uff09'
+                : '<span class="text-rose-400 font-bold">\ud83d\udc80 \u6c7a\u9b25\u843d\u6557\uff1a</span>\u6557\u7d66 ' + _pvpEsc(foeName) + '\u3002\uff08' + a.wins + ' \u52dd ' + a.losses + ' \u6557\uff09');
         } catch (e) {}
         _duel = null;
         _pvpSyncTravelButtons();
@@ -554,9 +554,9 @@
         let old = document.getElementById('pvp-result-modal');
         if (old) old.remove();
         let a = (player && player.pvpArena) || { wins: 0, losses: 0, streak: 0 };
-        let title = win ? '玩家獲勝' : '挑戰者獲勝';
+        let title = win ? '\u73a9\u5bb6\u7372\u52dd' : '\u6311\u6230\u8005\u7372\u52dd';
         let color = win ? 'text-emerald-300' : 'text-rose-300';
-        let icon = win ? '🏆' : '💀';
+        let icon = win ? '\ud83c\udfc6' : '\ud83d\udc80';
         let overlay = document.createElement('div');
         overlay.id = 'pvp-result-modal';
         
@@ -566,13 +566,13 @@
             '<div class="text-center" style="width:min(420px,100%);padding:24px;">' +
                 '<div class="mb-2" style="font-size:40px;line-height:1;">' + icon + '</div>' +
                 '<div class="text-2xl font-bold mb-2 ' + color + '">' + title + '</div>' +
-                '<div class="text-sm text-slate-200">對手：' + _pvpEsc(foeName || '') + '</div>' +
-                '<div class="text-xs text-slate-400 mb-4">目前戰績 ' + (a.wins || 0) + ' 勝 ' + (a.losses || 0) + ' 敗・連勝 ' + (a.streak || 0) + '</div>' +
+                '<div class="text-sm text-slate-200">\u5c0d\u624b\uff1a' + _pvpEsc(foeName || '') + '</div>' +
+                '<div class="text-xs text-slate-400 mb-4">\u76ee\u524d\u6230\u7e3e ' + (a.wins || 0) + ' \u52dd ' + (a.losses || 0) + ' \u6557\u30fb\u9023\u52dd ' + (a.streak || 0) + '</div>' +
                 '<div class="flex gap-3">' +
-                    '<button type="button" class="btn flex-1 py-2 font-bold" onclick="pvpResultContinue()">繼續</button>' +
-                    '<button type="button" class="btn flex-1 py-2 font-bold" onclick="pvpResultReturn()">回村莊</button>' +
+                    '<button type="button" class="btn flex-1 py-2 font-bold" onclick="pvpResultContinue()">\u7e7c\u7e8c</button>' +
+                    '<button type="button" class="btn flex-1 py-2 font-bold" onclick="pvpResultReturn()">\u56de\u6751\u838a</button>' +
                 '</div>' +
-                '<div class="text-xs text-slate-400 leading-relaxed mt-3">「繼續」留在競技場並補滿狀態，可直接開下一場；「回村莊」回到古魯丁。</div>' +
+                '<div class="text-xs text-slate-400 leading-relaxed mt-3">\u300c\u7e7c\u7e8c\u300d\u7559\u5728\u7af6\u6280\u5834\u4e26\u88dc\u6eff\u72c0\u614b\uff0c\u53ef\u76f4\u63a5\u958b\u4e0b\u4e00\u5834\uff1b\u300c\u56de\u6751\u838a\u300d\u56de\u5230\u53e4\u9b6f\u4e01\u3002</div>' +
             '</div>';
         document.body.appendChild(overlay);
     }
@@ -597,7 +597,7 @@
         let m = document.getElementById('pvp-result-modal'); if (m) m.remove();
         if (!_duel) _pvpClearFoe();   
         _pvpRestoreInArena();
-        try { logSys('<span class="text-slate-300">⚔️ 你留在競技場整備，準備下一場決鬥。</span>'); } catch (e) {}
+        try { logSys('<span class="text-slate-300">\u2694\ufe0f \u4f60\u7559\u5728\u7af6\u6280\u5834\u6574\u5099\uff0c\u6e96\u5099\u4e0b\u4e00\u5834\u6c7a\u9b25\u3002</span>'); } catch (e) {}
         try { saveGame(); } catch (e) {}
         openPvpArena();   
         _pvpSyncEntryButton();
@@ -625,7 +625,7 @@
             }
             if (typeof setMapSelectors === 'function') setMapSelectors(PVP_HOME_MAP);
             if (typeof changeMap === 'function') changeMap(true);
-            try { logSys('<span class="text-slate-300">⚔️ 決鬥結束，巴魯特把你送回了古魯丁村莊。</span>'); } catch (e) {}
+            try { logSys('<span class="text-slate-300">\u2694\ufe0f \u6c7a\u9b25\u7d50\u675f\uff0c\u5df4\u9b6f\u7279\u628a\u4f60\u9001\u56de\u4e86\u53e4\u9b6f\u4e01\u6751\u838a\u3002</span>'); } catch (e) {}
             try { saveGame(); } catch (e) {}
         } catch (e) {}
     }
@@ -636,7 +636,7 @@
         if (!_duel) return;
         _duel = null;
         _pvpSyncTravelButtons();
-        if (reason) { try { logSys('<span class="text-slate-400">⚔️ 決鬥中止：' + _pvpEsc(reason) + '</span>'); } catch (e) {} }
+        if (reason) { try { logSys('<span class="text-slate-400">\u2694\ufe0f \u6c7a\u9b25\u4e2d\u6b62\uff1a' + _pvpEsc(reason) + '</span>'); } catch (e) {} }
         _pvpRenderPanel();
     }
 
@@ -645,7 +645,7 @@
         let foeName = _duel.name;
         
         mapState.mobs = [null, null, null, null, null];
-        try { logSys('<span class="text-rose-300 font-bold">⚔️ 你向 ' + _pvpEsc(foeName) + ' 投降了。</span>'); } catch (e) {}
+        try { logSys('<span class="text-rose-300 font-bold">\u2694\ufe0f \u4f60\u5411 ' + _pvpEsc(foeName) + ' \u6295\u964d\u4e86\u3002</span>'); } catch (e) {}
         _pvpRecord(false, foeName);
         try { renderMobs(); updateUI(); } catch (e) {}
         return true;
@@ -666,7 +666,7 @@
             try { vfxKill(mob); } catch (e) {}
             try { playMobKill(mob); } catch (e) {}
             if (mob.curHp > 0) mob.curHp = 0;
-            try { logCombat('擊敗了 <span class="' + getMobColor(mob.lv) + '">' + _pvpEsc(foeName) + '</span>！', 'player-heavy'); } catch (e) {}
+            try { logCombat('\u64ca\u6557\u4e86 <span class="' + getMobColor(mob.lv) + '">' + _pvpEsc(foeName) + '</span>\uff01', 'player-heavy'); } catch (e) {}
             try { renderMobs(); updateUI(); } catch (e) {}
             if (typeof state !== 'undefined' && state && !state.inTick && typeof settleDeadMobs === 'function') {
                 try { settleDeadMobs(); } catch (e) {}
@@ -681,7 +681,7 @@
         window.manualCast = function (skId) {
             let sk = (typeof DB !== 'undefined' && DB.skills) ? DB.skills[skId] : null;
             if (pvpArenaTravelLocked() && sk && sk.mEff === 'teleport') {
-                try { logSys('<span class="text-red-400">決鬥進行中無法使用傳送術；可按「投降」結束本場。</span>'); } catch (e) {}
+                try { logSys('<span class="text-red-400">\u6c7a\u9b25\u9032\u884c\u4e2d\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\uff1b\u53ef\u6309\u300c\u6295\u964d\u300d\u7d50\u675f\u672c\u5834\u3002</span>'); } catch (e) {}
                 return false;
             }
             return _pvpOrigManualCast.apply(this, arguments);
@@ -693,7 +693,7 @@
             let it = (typeof player !== 'undefined' && player && Array.isArray(player.inv)) ? player.inv.find(function (x) { return x && x.uid === itemUid; }) : null;
             let dd = it && typeof DB !== 'undefined' && DB.items ? DB.items[it.id] : null;
             if (pvpArenaTravelLocked() && dd && dd.eff === 'teleport_scroll') {
-                try { logSys('<span class="text-red-400">決鬥進行中無法使用瞬間移動卷軸；可按「投降」結束本場。</span>'); } catch (e) {}
+                try { logSys('<span class="text-red-400">\u6c7a\u9b25\u9032\u884c\u4e2d\u7121\u6cd5\u4f7f\u7528\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\uff1b\u53ef\u6309\u300c\u6295\u964d\u300d\u7d50\u675f\u672c\u5834\u3002</span>'); } catch (e) {}
                 return false;
             }
             return _pvpOrigUseItem.apply(this, arguments);
@@ -734,10 +734,10 @@
         if (!_duel) return;
         if (typeof player === 'undefined' || !player || !player.cls) { _duel = null; return; }
         if (player.dead) { _pvpRecord(false, _duel.name); return; }
-        if (typeof mapState !== 'undefined' && mapState && mapState.current !== PVP_ARENA_MAP) { pvpArenaAbort('已離開競技場'); return; }
+        if (typeof mapState !== 'undefined' && mapState && mapState.current !== PVP_ARENA_MAP) { pvpArenaAbort('\u5df2\u96e2\u958b\u7af6\u6280\u5834'); return; }
         
         let alive = (mapState.mobs || []).some(function (m) { return m && m.uid === _duel.uid && !m._dead; });
-        if (!alive) pvpArenaAbort('對手已離場');
+        if (!alive) pvpArenaAbort('\u5c0d\u624b\u5df2\u96e2\u5834');
     }, 1000);
 
     
@@ -759,8 +759,8 @@
         overlay.innerHTML =
             '<div style="width:min(620px,100%);max-height:92vh;overflow:auto;padding:18px;">' +
                 '<div class="flex items-center justify-between mb-3" style="border-bottom:1px solid #594638;padding-bottom:10px;">' +
-                    '<h3 class="font-bold" style="font-size:20px;">⚔️ 決鬥競技場</h3>' +
-                    '<button type="button" class="btn py-1 px-4" onclick="document.getElementById(\'pvp-arena-modal\').remove()">關閉</button>' +
+                    '<h3 class="font-bold" style="font-size:20px;">\u2694\ufe0f \u6c7a\u9b25\u7af6\u6280\u5834</h3>' +
+                    '<button type="button" class="btn py-1 px-4" onclick="document.getElementById(\'pvp-arena-modal\').remove()">\u95dc\u9589</button>' +
                 '</div>' +
                 '<div id="pvp-arena-body-modal"></div>' +
             '</div>';
@@ -790,7 +790,7 @@
         for (let n = 1; n <= SAVE_SLOT_MAX; n++) {
             if (String(n) === String(currentSlot)) continue;
             let sum = (typeof slotSummary === 'function') ? slotSummary(n) : null;
-            if (sum) slots.push({ n: n, label: '存檔' + n + '　' + (sum.name || '未命名') + '（' + sum.cls + ' Lv.' + sum.lv + '）' });
+            if (sum) slots.push({ n: n, label: '\u5b58\u6a94' + n + '\u3000' + (sum.name || '\u672a\u547d\u540d') + '\uff08' + sum.cls + ' Lv.' + sum.lv + '\uff09' });
         }
         
         
@@ -805,56 +805,56 @@
         let html = '';
         
         html += '<div class="' + CARD + ' text-center" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' +
-            '<div><div class="text-xs text-slate-400">勝</div><b class="text-emerald-300 text-lg">' + (a.wins || 0) + '</b></div>' +
-            '<div><div class="text-xs text-slate-400">敗</div><b class="text-rose-300 text-lg">' + (a.losses || 0) + '</b></div>' +
-            '<div><div class="text-xs text-slate-400">連勝</div><b class="text-amber-300 text-lg">' + (a.streak || 0) + '</b></div>' +
-            '<div><div class="text-xs text-slate-400">最高連勝</div><b class="text-violet-300 text-lg">' + (a.best || 0) + '</b></div>' +
+            '<div><div class="text-xs text-slate-400">\u52dd</div><b class="text-emerald-300 text-lg">' + (a.wins || 0) + '</b></div>' +
+            '<div><div class="text-xs text-slate-400">\u6557</div><b class="text-rose-300 text-lg">' + (a.losses || 0) + '</b></div>' +
+            '<div><div class="text-xs text-slate-400">\u9023\u52dd</div><b class="text-amber-300 text-lg">' + (a.streak || 0) + '</b></div>' +
+            '<div><div class="text-xs text-slate-400">\u6700\u9ad8\u9023\u52dd</div><b class="text-violet-300 text-lg">' + (a.best || 0) + '</b></div>' +
             '</div>';
         
         if (_duel) {
             html += '<div class="' + CARD + '">' +
-                '<b class="text-rose-300">決鬥進行中：</b><span class="text-sm text-slate-200">' + _pvpEsc(_duel.name) + '（戰力 ' + (_duel.power || 0).toLocaleString() + '）</span>' +
-                '<div class="' + NOTE + ' mt-2">關閉本視窗即可觀戰。擊敗對手＝勝；自己倒下＝敗。</div>' +
+                '<b class="text-rose-300">\u6c7a\u9b25\u9032\u884c\u4e2d\uff1a</b><span class="text-sm text-slate-200">' + _pvpEsc(_duel.name) + '\uff08\u6230\u529b ' + (_duel.power || 0).toLocaleString() + '\uff09</span>' +
+                '<div class="' + NOTE + ' mt-2">\u95dc\u9589\u672c\u8996\u7a97\u5373\u53ef\u89c0\u6230\u3002\u64ca\u6557\u5c0d\u624b\uff1d\u52dd\uff1b\u81ea\u5df1\u5012\u4e0b\uff1d\u6557\u3002</div>' +
                 '</div>';
         }
         
         html += '<div class="' + CARD + '">' +
-            '<div class="' + HEAD + '">① 我的對戰名片</div>' +
-            '<div class="' + NOTE + ' mb-2">把下面這串字給對手，他就能挑戰你。名片只含戰鬥資料（職業／等級／六維／裝備／技能／精通），不含背包、倉庫與金幣。</div>' +
+            '<div class="' + HEAD + '">\u2460 \u6211\u7684\u5c0d\u6230\u540d\u7247</div>' +
+            '<div class="' + NOTE + ' mb-2">\u628a\u4e0b\u9762\u9019\u4e32\u5b57\u7d66\u5c0d\u624b\uff0c\u4ed6\u5c31\u80fd\u6311\u6230\u4f60\u3002\u540d\u7247\u53ea\u542b\u6230\u9b25\u8cc7\u6599\uff08\u8077\u696d\uff0f\u7b49\u7d1a\uff0f\u516d\u7dad\uff0f\u88dd\u5099\uff0f\u6280\u80fd\uff0f\u7cbe\u901a\uff09\uff0c\u4e0d\u542b\u80cc\u5305\u3001\u5009\u5eab\u8207\u91d1\u5e63\u3002</div>' +
             '<textarea id="pvp-my-card" readonly class="' + FIELD + ' text-sky-300" style="' + FIELD_S + '"></textarea>' +
             '<div class="flex gap-2 mt-2">' +
-                '<button type="button" class="btn flex-1 py-2 font-bold" onclick="pvpCopyMyCard()">複製名片</button>' +
-                '<button type="button" class="btn flex-1 py-2" onclick="pvpDownloadMyCard()">存成檔案</button>' +
+                '<button type="button" class="btn flex-1 py-2 font-bold" onclick="pvpCopyMyCard()">\u8907\u88fd\u540d\u7247</button>' +
+                '<button type="button" class="btn flex-1 py-2" onclick="pvpDownloadMyCard()">\u5b58\u6210\u6a94\u6848</button>' +
             '</div></div>';
         
         html += '<div class="' + CARD + '">' +
-            '<div class="' + HEAD + '">② 選擇對手</div>';
+            '<div class="' + HEAD + '">\u2461 \u9078\u64c7\u5c0d\u624b</div>';
         if (slots.length) {
-            html += '<div class="' + NOTE + ' mb-2">本機其他存檔位（免交換名片）：</div>' +
+            html += '<div class="' + NOTE + ' mb-2">\u672c\u6a5f\u5176\u4ed6\u5b58\u6a94\u4f4d\uff08\u514d\u4ea4\u63db\u540d\u7247\uff09\uff1a</div>' +
                 '<div class="flex gap-2 mb-3">' +
                 '<select id="pvp-slot-sel" class="flex-1 text-sm" style="padding:6px;border-radius:4px;">' +
                 slots.map(function (s) { return '<option value="' + s.n + '">' + _pvpEsc(s.label) + '</option>'; }).join('') +
                 '</select>' +
-                '<button type="button" class="btn py-2 px-4 font-bold shrink-0" onclick="pvpChallengeSlot()">挑戰</button>' +
+                '<button type="button" class="btn py-2 px-4 font-bold shrink-0" onclick="pvpChallengeSlot()">\u6311\u6230</button>' +
                 '</div>';
         }
-        html += '<div class="' + NOTE + ' mb-2">貼上對手名片：</div>' +
-            '<textarea id="pvp-foe-card" placeholder="貼上 FB5PVP1: 開頭的名片字串" class="' + FIELD + ' text-slate-200" style="' + FIELD_S + '"></textarea>' +
-            '<button type="button" class="btn w-full py-2 mt-2 font-bold" onclick="pvpChallengePasted()">解析名片並挑戰</button>' +
+        html += '<div class="' + NOTE + ' mb-2">\u8cbc\u4e0a\u5c0d\u624b\u540d\u7247\uff1a</div>' +
+            '<textarea id="pvp-foe-card" placeholder="\u8cbc\u4e0a FB5PVP1: \u958b\u982d\u7684\u540d\u7247\u5b57\u4e32" class="' + FIELD + ' text-slate-200" style="' + FIELD_S + '"></textarea>' +
+            '<button type="button" class="btn w-full py-2 mt-2 font-bold" onclick="pvpChallengePasted()">\u89e3\u6790\u540d\u7247\u4e26\u6311\u6230</button>' +
             '</div>';
         if (!inArena) {
-            html += '<div class="' + CARD + ' text-sm text-sky-300">🚪 按下挑戰後，管理者會直接把你送進決鬥競技場。</div>';
+            html += '<div class="' + CARD + ' text-sm text-sky-300">\ud83d\udeaa \u6309\u4e0b\u6311\u6230\u5f8c\uff0c\u7ba1\u7406\u8005\u6703\u76f4\u63a5\u628a\u4f60\u9001\u9032\u6c7a\u9b25\u7af6\u6280\u5834\u3002</div>';
         }
         
         if (a.history && a.history.length) {
             html += '<div class="' + CARD + '">' +
-                '<div class="' + HEAD + '">近期戰績</div>' +
+                '<div class="' + HEAD + '">\u8fd1\u671f\u6230\u7e3e</div>' +
                 '<div class="text-sm" style="max-height:150px;overflow:auto;line-height:1.9;">' +
                 a.history.map(function (h) {
-                    return '<div><span class="' + (h.w ? 'text-emerald-300' : 'text-rose-300') + ' font-bold">' + (h.w ? '勝' : '敗') + '</span>　<span class="text-slate-300">' + _pvpEsc(h.n) + '</span></div>';
+                    return '<div><span class="' + (h.w ? 'text-emerald-300' : 'text-rose-300') + ' font-bold">' + (h.w ? '\u52dd' : '\u6557') + '</span>\u3000<span class="text-slate-300">' + _pvpEsc(h.n) + '</span></div>';
                 }).join('') + '</div></div>';
         }
-        html += '<div class="' + NOTE + ' mt-3">決鬥不給經驗與金幣，只記錄勝負戰績；落敗完全無損失（不扣經驗、不掉裝備、不影響性向值）。任一方倒下即分出勝負，接著可選擇留在競技場再戰或回古魯丁村莊。對手會還原名片匯出時的核心攻防、血量、攻速與施法速度；職業攻擊與技能仍依決鬥曲線平衡。</div>';
+        html += '<div class="' + NOTE + ' mt-3">\u6c7a\u9b25\u4e0d\u7d66\u7d93\u9a57\u8207\u91d1\u5e63\uff0c\u53ea\u8a18\u9304\u52dd\u8ca0\u6230\u7e3e\uff1b\u843d\u6557\u5b8c\u5168\u7121\u640d\u5931\uff08\u4e0d\u6263\u7d93\u9a57\u3001\u4e0d\u6389\u88dd\u5099\u3001\u4e0d\u5f71\u97ff\u6027\u5411\u503c\uff09\u3002\u4efb\u4e00\u65b9\u5012\u4e0b\u5373\u5206\u51fa\u52dd\u8ca0\uff0c\u63a5\u8457\u53ef\u9078\u64c7\u7559\u5728\u7af6\u6280\u5834\u518d\u6230\u6216\u56de\u53e4\u9b6f\u4e01\u6751\u838a\u3002\u5c0d\u624b\u6703\u9084\u539f\u540d\u7247\u532f\u51fa\u6642\u7684\u6838\u5fc3\u653b\u9632\u3001\u8840\u91cf\u3001\u653b\u901f\u8207\u65bd\u6cd5\u901f\u5ea6\uff1b\u8077\u696d\u653b\u64ca\u8207\u6280\u80fd\u4ecd\u4f9d\u6c7a\u9b25\u66f2\u7dda\u5e73\u8861\u3002</div>';
         body.innerHTML = html;
         let ta = body.querySelector('#pvp-my-card');   
         if (ta) ta.value = pvpCardEncode(pvpCardBuild());
@@ -866,8 +866,8 @@
         
         contentDiv.innerHTML =
             '<div class="text-slate-300 text-sm leading-relaxed mb-3">' +
-                '巴魯特：想知道自己的本事到哪？把你的<b class="text-amber-300">對戰名片</b>交給對手，或是拿他的名片來——我安排場地，剩下的靠你自己。' +
-                '<div class="text-xs text-slate-400 mt-2">決鬥不給經驗與金幣，只留下勝負；落敗完全無損失。</div>' +
+                '\u5df4\u9b6f\u7279\uff1a\u60f3\u77e5\u9053\u81ea\u5df1\u7684\u672c\u4e8b\u5230\u54ea\uff1f\u628a\u4f60\u7684<b class="text-amber-300">\u5c0d\u6230\u540d\u7247</b>\u4ea4\u7d66\u5c0d\u624b\uff0c\u6216\u662f\u62ff\u4ed6\u7684\u540d\u7247\u4f86\u2014\u2014\u6211\u5b89\u6392\u5834\u5730\uff0c\u5269\u4e0b\u7684\u9760\u4f60\u81ea\u5df1\u3002' +
+                '<div class="text-xs text-slate-400 mt-2">\u6c7a\u9b25\u4e0d\u7d66\u7d93\u9a57\u8207\u91d1\u5e63\uff0c\u53ea\u7559\u4e0b\u52dd\u8ca0\uff1b\u843d\u6557\u5b8c\u5168\u7121\u640d\u5931\u3002</div>' +
             '</div>' +
             '<div id="pvp-arena-body"></div>';
         _pvpRenderPanel();
@@ -881,7 +881,7 @@
         let ok = false;
         try { ok = document.execCommand('copy'); } catch (e) {}
         if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {} }
-        alert(ok ? '名片已複製，貼給對手即可。' : '複製失敗，請手動全選複製。');
+        alert(ok ? '\u540d\u7247\u5df2\u8907\u88fd\uff0c\u8cbc\u7d66\u5c0d\u624b\u5373\u53ef\u3002' : '\u8907\u88fd\u5931\u6557\uff0c\u8acb\u624b\u52d5\u5168\u9078\u8907\u88fd\u3002');
     }
     function pvpDownloadMyCard() {
         let card = pvpCardBuild();
@@ -889,7 +889,7 @@
         let blob = new Blob([pvpCardEncode(card)], { type: 'text/plain' });
         let url = URL.createObjectURL(blob);
         let a = document.createElement('a');
-        a.href = url; a.download = '對戰名片_' + (card.n || '角色') + '_Lv' + card.lv + '.txt';
+        a.href = url; a.download = '\u5c0d\u6230\u540d\u7247_' + (card.n || '\u89d2\u8272') + '_Lv' + card.lv + '.txt';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     }
@@ -897,15 +897,15 @@
         let sel = _pvpField('pvp-slot-sel');
         if (!sel) return;
         let card = pvpCardFromSlot(sel.value);
-        if (!card) { alert('讀取該存檔位失敗。'); return; }
+        if (!card) { alert('\u8b80\u53d6\u8a72\u5b58\u6a94\u4f4d\u5931\u6557\u3002'); return; }
         pvpArenaStart(card);   
     }
     function pvpChallengePasted() {
         let ta = _pvpField('pvp-foe-card');
         if (!ta) return;
         let res = pvpCardDecode(ta.value);
-        if (!res) { alert('名片格式無法辨識。請確認完整複製了 FB5PVP1: 開頭的字串。'); return; }
-        if (!res.ok && !confirm('這張名片的簽章不符（可能被編輯過）。仍要挑戰嗎？')) return;
+        if (!res) { alert('\u540d\u7247\u683c\u5f0f\u7121\u6cd5\u8fa8\u8b58\u3002\u8acb\u78ba\u8a8d\u5b8c\u6574\u8907\u88fd\u4e86 FB5PVP1: \u958b\u982d\u7684\u5b57\u4e32\u3002'); return; }
+        if (!res.ok && !confirm('\u9019\u5f35\u540d\u7247\u7684\u7c3d\u7ae0\u4e0d\u7b26\uff08\u53ef\u80fd\u88ab\u7de8\u8f2f\u904e\uff09\u3002\u4ecd\u8981\u6311\u6230\u55ce\uff1f')) return;
         pvpArenaStart(res.card);   
     }
 
@@ -917,7 +917,7 @@
             let result = _pvpOrigChangeMap.apply(this, arguments);
             let after = (typeof mapState !== 'undefined' && mapState) ? String(mapState.current || '') : '';
             if (after !== before) {
-                if (before === PVP_ARENA_MAP && _duel) pvpArenaAbort('已離開競技場');
+                if (before === PVP_ARENA_MAP && _duel) pvpArenaAbort('\u5df2\u96e2\u958b\u7af6\u6280\u5834');
                 if (after === PVP_ARENA_MAP && !_duel) { try { openPvpArena(); } catch (e) {} }   
             }
             _pvpSyncEntryButton();
@@ -934,7 +934,7 @@
         btn = document.createElement('button');
         btn.id = 'pvp-arena-entry';
         btn.type = 'button';
-        btn.textContent = '⚔️ 決鬥面板';
+        btn.textContent = '\u2694\ufe0f \u6c7a\u9b25\u9762\u677f';
         btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:10050;border:1px solid #b91c1c;border-radius:8px;background:#7f1d1d;color:#fee2e2;font-weight:700;padding:8px 14px;cursor:pointer;box-shadow:0 4px 16px #000a;';
         btn.onclick = function () { openPvpArena(); };
         document.body.appendChild(btn);

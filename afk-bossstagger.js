@@ -21,7 +21,7 @@
     poise.v += CFG.poisePer;
     if (poise.v >= 100) {
       poise.v = 0; poise.until = now + CFG.immune;
-      try { if (!s.ff && typeof logCombat === 'function') logCombat('<span class="text-amber-200 font-bold">【不動】</span>穩住了腳步，3 秒內不會再被頭目的重擊打斷。', 'player'); } catch (e) {}
+      try { if (!s.ff && typeof logCombat === 'function') logCombat('<span class="text-amber-200 font-bold">\u3010\u4e0d\u52d5\u3011</span>\u7a69\u4f4f\u4e86\u8173\u6b65\uff0c3 \u79d2\u5167\u4e0d\u6703\u518d\u88ab\u982d\u76ee\u7684\u91cd\u64ca\u6253\u65b7\u3002', 'player'); } catch (e) {}
     }
     return true;
   };

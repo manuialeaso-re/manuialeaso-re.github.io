@@ -1,83 +1,83 @@
 
 const MAP_CATEGORIES = {
     village: [
-        {v:'town_silver_knight',t:'銀騎士村'}, {v:'town_elf',t:'妖精森林'}, {v:'town_talking',t:'說話之島'},
-        {v:'town_gludio',t:'燃柳村'}, {v:'town_gludin',t:'古魯丁村莊'}, {v:'town_giran',t:'奇岩'}, {v:'town_heine',t:'海音'},
-        {v:'town_oren',t:'歐瑞村莊'}, {v:'town_aden',t:'亞丁',c:'#facc15'}, {v:'town_ivory_tower',t:'象牙塔'}, {v:'town_witon',t:'威頓村'},
-        {v:'town_sherine',t:'席琳神殿',c:'#4ade80',classicHide:true}, {v:'town_silent',t:'沉默洞穴',c:'#a78bfa'}, {v:'town_hyperia',t:'希培利亞村莊',c:'#c084fc'}, {v:'town_behemoth',t:'貝希摩斯',c:'#f59e0b'}, {v:'town_flame_audience',t:'炎魔謁見所',c:'#ff6b35',questReq:'demonTemple',affinityReq:1000}, {v:'town_elder_council',t:'長老會議廳',c:'#a5b4fc'}
+        {v:'town_silver_knight',t:'\u9280\u9a0e\u58eb\u6751'}, {v:'town_elf',t:'\u5996\u7cbe\u68ee\u6797'}, {v:'town_talking',t:'\u8aaa\u8a71\u4e4b\u5cf6'},
+        {v:'town_gludio',t:'\u71c3\u67f3\u6751'}, {v:'town_gludin',t:'\u53e4\u9b6f\u4e01\u6751\u838a'}, {v:'town_giran',t:'\u5947\u5ca9'}, {v:'town_heine',t:'\u6d77\u97f3'},
+        {v:'town_oren',t:'\u6b50\u745e\u6751\u838a'}, {v:'town_aden',t:'\u4e9e\u4e01',c:'#facc15'}, {v:'town_ivory_tower',t:'\u8c61\u7259\u5854'}, {v:'town_witon',t:'\u5a01\u9813\u6751'},
+        {v:'town_sherine',t:'\u5e2d\u7433\u795e\u6bbf',c:'#4ade80',classicHide:true}, {v:'town_silent',t:'\u6c89\u9ed8\u6d1e\u7a74',c:'#a78bfa'}, {v:'town_hyperia',t:'\u5e0c\u57f9\u5229\u4e9e\u6751\u838a',c:'#c084fc'}, {v:'town_behemoth',t:'\u8c9d\u5e0c\u6469\u65af',c:'#f59e0b'}, {v:'town_flame_audience',t:'\u708e\u9b54\u8b01\u898b\u6240',c:'#ff6b35',questReq:'demonTemple',affinityReq:1000}, {v:'town_elder_council',t:'\u9577\u8001\u6703\u8b70\u5ef3',c:'#a5b4fc'}
     ],
     wild: [
-        {v:'silver_knight',t:'銀騎士地區'}, {v:'talking_island',t:'說話之島周邊'}, {v:'zone_01',t:'妖精森林周邊'},
-        {v:'talking_island_port',t:'說話之島港口'}, {v:'elf_forest',t:'妖魔森林'}, {v:'gludio',t:'古魯丁'},
-        {v:'windwood',t:'風木'}, {v:'desert',t:'沙漠'}, {v:'kent',t:'肯特'}, {v:'dragon_valley',t:'龍之谷'},
-        {v:'fire_dragon',t:'火龍窟'}, {v:'giran',t:'奇岩'}, {v:'heine',t:'海音'}, {v:'twilight_mt',t:'黃昏山脈'}, {v:'mirror_forest',t:'鏡子森林'},
-        {v:'zone_02',t:'歐瑞'}, {v:'zone_03',t:'歐瑞雪原'}, {v:'zone_04',t:'艾爾摩激戰地'}, {v:'zone_05',t:'國境要塞'},
-        {v:'silent_outer',t:'沉默洞穴周邊',c:'#a78bfa'},
-        {v:'elf_grave',t:'精靈墓穴',c:'#67e8f9'}, {v:'hidden_cave',t:'大洞穴隱遁者村莊地區',c:'#a78bfa'}, {v:'giant_tomb',t:'古代巨人之墓',c:'#d6d3d1'}
+        {v:'silver_knight',t:'\u9280\u9a0e\u58eb\u5730\u5340'}, {v:'talking_island',t:'\u8aaa\u8a71\u4e4b\u5cf6\u5468\u908a'}, {v:'zone_01',t:'\u5996\u7cbe\u68ee\u6797\u5468\u908a'},
+        {v:'talking_island_port',t:'\u8aaa\u8a71\u4e4b\u5cf6\u6e2f\u53e3'}, {v:'elf_forest',t:'\u5996\u9b54\u68ee\u6797'}, {v:'gludio',t:'\u53e4\u9b6f\u4e01'},
+        {v:'windwood',t:'\u98a8\u6728'}, {v:'desert',t:'\u6c99\u6f20'}, {v:'kent',t:'\u80af\u7279'}, {v:'dragon_valley',t:'\u9f8d\u4e4b\u8c37'},
+        {v:'fire_dragon',t:'\u706b\u9f8d\u7a9f'}, {v:'giran',t:'\u5947\u5ca9'}, {v:'heine',t:'\u6d77\u97f3'}, {v:'twilight_mt',t:'\u9ec3\u660f\u5c71\u8108'}, {v:'mirror_forest',t:'\u93e1\u5b50\u68ee\u6797'},
+        {v:'zone_02',t:'\u6b50\u745e'}, {v:'zone_03',t:'\u6b50\u745e\u96ea\u539f'}, {v:'zone_04',t:'\u827e\u723e\u6469\u6fc0\u6230\u5730'}, {v:'zone_05',t:'\u570b\u5883\u8981\u585e'},
+        {v:'silent_outer',t:'\u6c89\u9ed8\u6d1e\u7a74\u5468\u908a',c:'#a78bfa'},
+        {v:'elf_grave',t:'\u7cbe\u9748\u5893\u7a74',c:'#67e8f9'}, {v:'hidden_cave',t:'\u5927\u6d1e\u7a74\u96b1\u9041\u8005\u6751\u838a\u5730\u5340',c:'#a78bfa'}, {v:'giant_tomb',t:'\u53e4\u4ee3\u5de8\u4eba\u4e4b\u5893',c:'#d6d3d1'}
     ],
     dungeon: [
-        {v:'zone_06',t:'古魯丁地監1樓'},{v:'zone_07',t:'古魯丁地監2樓'},{v:'zone_08',t:'古魯丁地監3樓'},{v:'zone_09',t:'古魯丁地監4樓'},{v:'zone_10',t:'古魯丁地監5樓'},{v:'zone_11',t:'古魯丁地監6樓'},{v:'zone_12',t:'古魯丁地監7樓'},
-        {v:'zone_13',t:'說話之島地監1樓'},{v:'zone_14',t:'說話之島地監2樓'},
-        {v:'zone_15',t:'眠龍洞穴1樓'},{v:'zone_16',t:'眠龍洞穴2樓'},{v:'zone_17',t:'眠龍洞穴3樓'},
-        {v:'crystal_cave1',t:'水晶洞穴1樓'},{v:'crystal_cave2',t:'水晶洞穴2樓'},{v:'crystal_cave3',t:'水晶洞穴3樓'},
-        {v:'zone_18',t:'奇岩地監1樓'},{v:'zone_19',t:'奇岩地監2樓'},{v:'zone_20',t:'奇岩地監3樓'},{v:'zone_21',t:'奇岩地監4樓'},
-        {v:'zone_22',t:'沙漠地監1樓'},{v:'zone_23',t:'沙漠地監2樓'},{v:'zone_24',t:'沙漠地監3樓'},{v:'zone_25',t:'沙漠地監4樓'},
-        {v:'zone_26',t:'龍之谷地監1樓'},{v:'zone_27',t:'龍之谷地監2樓'},{v:'zone_28',t:'龍之谷地監3樓'},{v:'zone_29',t:'龍之谷地監4樓'},{v:'zone_30',t:'龍之谷地監5樓'},{v:'zone_31',t:'龍之谷地監6樓'},
-        {v:'zone_32',t:'螞蟻洞窟1樓'},{v:'zone_33',t:'螞蟻洞窟2樓'},
-        {v:'zone_34',t:'地下通道1樓'},{v:'zone_35',t:'地下通道2樓'},{v:'zone_36',t:'地下通道3樓'},
-        {v:'eva_kingdom',t:'伊娃王國'},
-        {v:'zone_37',t:'象牙塔4樓'},{v:'zone_38',t:'象牙塔5樓'},{v:'zone_39',t:'象牙塔6樓'},{v:'zone_40',t:'象牙塔7樓'},{v:'zone_41',t:'象牙塔8樓'},
-        {v:'rastabad_cave1',t:'拉斯塔巴德地下洞穴1樓'},{v:'rastabad_cave2',t:'拉斯塔巴德地下洞穴2樓'},{v:'rastabad_cave3',t:'拉斯塔巴德地下洞穴3樓'},
-        {v:'rastabad_gate',t:'拉斯塔巴德正門'},
-        {v:'rastabad_beast',t:'魔獸訓練場'},
-        {v:'dark_magic_lab',t:'黑魔法研究室'},
-        {v:'necro_training',t:'冥法軍訓練場'},
-        {v:'elder_room',t:'格蘭肯神殿．長老之室'},
+        {v:'zone_06',t:'\u53e4\u9b6f\u4e01\u5730\u76e31\u6a13'},{v:'zone_07',t:'\u53e4\u9b6f\u4e01\u5730\u76e32\u6a13'},{v:'zone_08',t:'\u53e4\u9b6f\u4e01\u5730\u76e33\u6a13'},{v:'zone_09',t:'\u53e4\u9b6f\u4e01\u5730\u76e34\u6a13'},{v:'zone_10',t:'\u53e4\u9b6f\u4e01\u5730\u76e35\u6a13'},{v:'zone_11',t:'\u53e4\u9b6f\u4e01\u5730\u76e36\u6a13'},{v:'zone_12',t:'\u53e4\u9b6f\u4e01\u5730\u76e37\u6a13'},
+        {v:'zone_13',t:'\u8aaa\u8a71\u4e4b\u5cf6\u5730\u76e31\u6a13'},{v:'zone_14',t:'\u8aaa\u8a71\u4e4b\u5cf6\u5730\u76e32\u6a13'},
+        {v:'zone_15',t:'\u7720\u9f8d\u6d1e\u7a741\u6a13'},{v:'zone_16',t:'\u7720\u9f8d\u6d1e\u7a742\u6a13'},{v:'zone_17',t:'\u7720\u9f8d\u6d1e\u7a743\u6a13'},
+        {v:'crystal_cave1',t:'\u6c34\u6676\u6d1e\u7a741\u6a13'},{v:'crystal_cave2',t:'\u6c34\u6676\u6d1e\u7a742\u6a13'},{v:'crystal_cave3',t:'\u6c34\u6676\u6d1e\u7a743\u6a13'},
+        {v:'zone_18',t:'\u5947\u5ca9\u5730\u76e31\u6a13'},{v:'zone_19',t:'\u5947\u5ca9\u5730\u76e32\u6a13'},{v:'zone_20',t:'\u5947\u5ca9\u5730\u76e33\u6a13'},{v:'zone_21',t:'\u5947\u5ca9\u5730\u76e34\u6a13'},
+        {v:'zone_22',t:'\u6c99\u6f20\u5730\u76e31\u6a13'},{v:'zone_23',t:'\u6c99\u6f20\u5730\u76e32\u6a13'},{v:'zone_24',t:'\u6c99\u6f20\u5730\u76e33\u6a13'},{v:'zone_25',t:'\u6c99\u6f20\u5730\u76e34\u6a13'},
+        {v:'zone_26',t:'\u9f8d\u4e4b\u8c37\u5730\u76e31\u6a13'},{v:'zone_27',t:'\u9f8d\u4e4b\u8c37\u5730\u76e32\u6a13'},{v:'zone_28',t:'\u9f8d\u4e4b\u8c37\u5730\u76e33\u6a13'},{v:'zone_29',t:'\u9f8d\u4e4b\u8c37\u5730\u76e34\u6a13'},{v:'zone_30',t:'\u9f8d\u4e4b\u8c37\u5730\u76e35\u6a13'},{v:'zone_31',t:'\u9f8d\u4e4b\u8c37\u5730\u76e36\u6a13'},
+        {v:'zone_32',t:'\u879e\u87fb\u6d1e\u7a9f1\u6a13'},{v:'zone_33',t:'\u879e\u87fb\u6d1e\u7a9f2\u6a13'},
+        {v:'zone_34',t:'\u5730\u4e0b\u901a\u90531\u6a13'},{v:'zone_35',t:'\u5730\u4e0b\u901a\u90532\u6a13'},{v:'zone_36',t:'\u5730\u4e0b\u901a\u90533\u6a13'},
+        {v:'eva_kingdom',t:'\u4f0a\u5a03\u738b\u570b'},
+        {v:'zone_37',t:'\u8c61\u7259\u58544\u6a13'},{v:'zone_38',t:'\u8c61\u7259\u58545\u6a13'},{v:'zone_39',t:'\u8c61\u7259\u58546\u6a13'},{v:'zone_40',t:'\u8c61\u7259\u58547\u6a13'},{v:'zone_41',t:'\u8c61\u7259\u58548\u6a13'},
+        {v:'rastabad_cave1',t:'\u62c9\u65af\u5854\u5df4\u5fb7\u5730\u4e0b\u6d1e\u7a741\u6a13'},{v:'rastabad_cave2',t:'\u62c9\u65af\u5854\u5df4\u5fb7\u5730\u4e0b\u6d1e\u7a742\u6a13'},{v:'rastabad_cave3',t:'\u62c9\u65af\u5854\u5df4\u5fb7\u5730\u4e0b\u6d1e\u7a743\u6a13'},
+        {v:'rastabad_gate',t:'\u62c9\u65af\u5854\u5df4\u5fb7\u6b63\u9580'},
+        {v:'rastabad_beast',t:'\u9b54\u7378\u8a13\u7df4\u5834'},
+        {v:'dark_magic_lab',t:'\u9ed1\u9b54\u6cd5\u7814\u7a76\u5ba4'},
+        {v:'necro_training',t:'\u51a5\u6cd5\u8ecd\u8a13\u7df4\u5834'},
+        {v:'elder_room',t:'\u683c\u862d\u80af\u795e\u6bbf\uff0e\u9577\u8001\u4e4b\u5ba4'},
         
-        {v:'demon_temple',t:'魔族神殿',c:'#9b2c2c',questReq:'demonTemple'},
-        {v:'shadow_temple',t:'暗影神殿',c:'#7c3aed',keyHoldReq:'item_shadow_temple_key',affinityReq:1000}
+        {v:'demon_temple',t:'\u9b54\u65cf\u795e\u6bbf',c:'#9b2c2c',questReq:'demonTemple'},
+        {v:'shadow_temple',t:'\u6697\u5f71\u795e\u6bbf',c:'#7c3aed',keyHoldReq:'item_shadow_temple_key',affinityReq:1000}
     ],
     special: [
-        {v:'training',t:'新兵修練場'}, {v:'dream_island',t:'夢幻之島'},   
-        {v:'king_baranka_room',t:'魔獸軍王之室',c:'#f87171',needKey:'item_king_key'},
-        {v:'law_king_room',t:'法令軍王之室',c:'#f87171',needKey:'item_king_key'},
-        {v:'necro_king_room',t:'冥法軍王之室',c:'#f87171',needKey:'item_king_key'},
-        {v:'assassin_king_room',t:'暗殺軍王之室',c:'#f87171',needKey:'item_king_key'},
-        {v:'antaras_lair',t:'安塔瑞斯棲息地',c:'#fb923c'}, {v:'fafurion_lair',t:'法利昂洞穴',c:'#60a5fa'}, {v:'valakas_lair',t:'巴拉卡斯巢穴',c:'#f87171'}
+        {v:'training',t:'\u65b0\u5175\u4fee\u7df4\u5834'}, {v:'dream_island',t:'\u5922\u5e7b\u4e4b\u5cf6'},   
+        {v:'king_baranka_room',t:'\u9b54\u7378\u8ecd\u738b\u4e4b\u5ba4',c:'#f87171',needKey:'item_king_key'},
+        {v:'law_king_room',t:'\u6cd5\u4ee4\u8ecd\u738b\u4e4b\u5ba4',c:'#f87171',needKey:'item_king_key'},
+        {v:'necro_king_room',t:'\u51a5\u6cd5\u8ecd\u738b\u4e4b\u5ba4',c:'#f87171',needKey:'item_king_key'},
+        {v:'assassin_king_room',t:'\u6697\u6bba\u8ecd\u738b\u4e4b\u5ba4',c:'#f87171',needKey:'item_king_key'},
+        {v:'antaras_lair',t:'\u5b89\u5854\u745e\u65af\u68f2\u606f\u5730',c:'#fb923c'}, {v:'fafurion_lair',t:'\u6cd5\u5229\u6602\u6d1e\u7a74',c:'#60a5fa'}, {v:'valakas_lair',t:'\u5df4\u62c9\u5361\u65af\u5de2\u7a74',c:'#f87171'}
     ],
     
     tower: [
-        {v:'town_pride', t:'傲慢之塔1樓', c:'#facc15'},
-        {v:'pride_2_10',   t:'傲慢之塔2~10樓',   c:'#fca5a5', prideReq:'jenis'},
-        {v:'pride_11_20',  t:'傲慢之塔11~20樓',  c:'#fca5a5', prideReq:11},
-        {v:'pride_21_30',  t:'傲慢之塔21~30樓',  c:'#fca5a5', prideReq:21},
-        {v:'pride_31_40',  t:'傲慢之塔31~40樓',  c:'#fca5a5', prideReq:31},
-        {v:'pride_41_50',  t:'傲慢之塔41~50樓',  c:'#fca5a5', prideReq:41},
-        {v:'pride_51_60',  t:'傲慢之塔51~60樓',  c:'#fca5a5', prideReq:51},
-        {v:'pride_61_70',  t:'傲慢之塔61~70樓',  c:'#fca5a5', prideReq:61},
-        {v:'pride_71_80',  t:'傲慢之塔71~80樓',  c:'#fca5a5', prideReq:71},
-        {v:'pride_81_90',  t:'傲慢之塔81~90樓',  c:'#fca5a5', prideReq:81},
-        {v:'pride_91_100', t:'傲慢之塔91~100樓', c:'#fca5a5', prideReq:91}
+        {v:'town_pride', t:'\u50b2\u6162\u4e4b\u58541\u6a13', c:'#facc15'},
+        {v:'pride_2_10',   t:'\u50b2\u6162\u4e4b\u58542~10\u6a13',   c:'#fca5a5', prideReq:'jenis'},
+        {v:'pride_11_20',  t:'\u50b2\u6162\u4e4b\u585411~20\u6a13',  c:'#fca5a5', prideReq:11},
+        {v:'pride_21_30',  t:'\u50b2\u6162\u4e4b\u585421~30\u6a13',  c:'#fca5a5', prideReq:21},
+        {v:'pride_31_40',  t:'\u50b2\u6162\u4e4b\u585431~40\u6a13',  c:'#fca5a5', prideReq:31},
+        {v:'pride_41_50',  t:'\u50b2\u6162\u4e4b\u585441~50\u6a13',  c:'#fca5a5', prideReq:41},
+        {v:'pride_51_60',  t:'\u50b2\u6162\u4e4b\u585451~60\u6a13',  c:'#fca5a5', prideReq:51},
+        {v:'pride_61_70',  t:'\u50b2\u6162\u4e4b\u585461~70\u6a13',  c:'#fca5a5', prideReq:61},
+        {v:'pride_71_80',  t:'\u50b2\u6162\u4e4b\u585471~80\u6a13',  c:'#fca5a5', prideReq:71},
+        {v:'pride_81_90',  t:'\u50b2\u6162\u4e4b\u585481~90\u6a13',  c:'#fca5a5', prideReq:81},
+        {v:'pride_91_100', t:'\u50b2\u6162\u4e4b\u585491~100\u6a13', c:'#fca5a5', prideReq:91}
     ],
     
     rift: [
-        {v:'town_rift', t:'時空裂痕入口', c:'#a78bfa'},
-        {v:'thebes_desert', t:'底比斯 沙漠', c:'#fcd34d'},
-        {v:'thebes_pyramid', t:'底比斯 金字塔內部', c:'#fcd34d'},
-        {v:'thebes_temple', t:'底比斯 歐西里斯祭壇', c:'#f87171', needKey:'item_thebes_altar_key'},
-        {v:'tikal_area', t:'提卡爾神廟地區', c:'#86efac'},
-        {v:'tikal_deep', t:'提卡爾神廟地區深處', c:'#86efac'},
-        {v:'tikal_altar', t:'提卡爾 庫庫爾坎祭壇', c:'#f87171', needKey:'item_tikal_altar_key'},
-        {v:'sunrise_castle', t:'日出之國城墎', c:'#fbbf24'},
-        {v:'sunrise_east', t:'日出之國東之地', c:'#f9a8d4'},
-        {v:'sunrise_west', t:'日出之國西之地', c:'#d6d3d1'},
-        {v:'sunrise_north', t:'日出之國北之地', c:'#93c5fd'}
+        {v:'town_rift', t:'\u6642\u7a7a\u88c2\u75d5\u5165\u53e3', c:'#a78bfa'},
+        {v:'thebes_desert', t:'\u5e95\u6bd4\u65af \u6c99\u6f20', c:'#fcd34d'},
+        {v:'thebes_pyramid', t:'\u5e95\u6bd4\u65af \u91d1\u5b57\u5854\u5167\u90e8', c:'#fcd34d'},
+        {v:'thebes_temple', t:'\u5e95\u6bd4\u65af \u6b50\u897f\u91cc\u65af\u796d\u58c7', c:'#f87171', needKey:'item_thebes_altar_key'},
+        {v:'tikal_area', t:'\u63d0\u5361\u723e\u795e\u5edf\u5730\u5340', c:'#86efac'},
+        {v:'tikal_deep', t:'\u63d0\u5361\u723e\u795e\u5edf\u5730\u5340\u6df1\u8655', c:'#86efac'},
+        {v:'tikal_altar', t:'\u63d0\u5361\u723e \u5eab\u5eab\u723e\u574e\u796d\u58c7', c:'#f87171', needKey:'item_tikal_altar_key'},
+        {v:'sunrise_castle', t:'\u65e5\u51fa\u4e4b\u570b\u57ce\u588e', c:'#fbbf24'},
+        {v:'sunrise_east', t:'\u65e5\u51fa\u4e4b\u570b\u6771\u4e4b\u5730', c:'#f9a8d4'},
+        {v:'sunrise_west', t:'\u65e5\u51fa\u4e4b\u570b\u897f\u4e4b\u5730', c:'#d6d3d1'},
+        {v:'sunrise_north', t:'\u65e5\u51fa\u4e4b\u570b\u5317\u4e4b\u5730', c:'#93c5fd'}
     ],
     
     pirate_island: [
-        {v:'town_pirate_village', t:'海賊島村莊', c:'#38bdf8'},
-        {v:'pirate_wild', t:'海賊島', c:'#38bdf8'},
-        {v:'pirate_dungeon', t:'海賊島地監', c:'#38bdf8'}
+        {v:'town_pirate_village', t:'\u6d77\u8cca\u5cf6\u6751\u838a', c:'#38bdf8'},
+        {v:'pirate_wild', t:'\u6d77\u8cca\u5cf6', c:'#38bdf8'},
+        {v:'pirate_dungeon', t:'\u6d77\u8cca\u5cf6\u5730\u76e3', c:'#38bdf8'}
     ]
 };
 
@@ -86,78 +86,78 @@ const MAP_CATEGORIES = {
 
 
 const MAP_REGIONS = [
-    { key: 'silverknight', label: '銀騎士村', maps: [
-        {v:'town_silver_knight', t:'銀騎士村莊'}, {v:'silver_knight', t:'銀騎士村周邊'}, {v:'training', t:'新兵修練場'}
+    { key: 'silverknight', label: '\u9280\u9a0e\u58eb\u6751', maps: [
+        {v:'town_silver_knight', t:'\u9280\u9a0e\u58eb\u6751\u838a'}, {v:'silver_knight', t:'\u9280\u9a0e\u58eb\u6751\u5468\u908a'}, {v:'training', t:'\u65b0\u5175\u4fee\u7df4\u5834'}
     ]},
-    { key: 'fairyforest', label: '妖精森林', maps: [
-        {v:'town_elf', t:'妖精森林村莊'}, {v:'zone_01', t:'妖精森林周邊'},
-        {v:'zone_15', t:'眠龍洞穴1樓'}, {v:'zone_16', t:'眠龍洞穴2樓'}, {v:'zone_17', t:'眠龍洞穴3樓'}
+    { key: 'fairyforest', label: '\u5996\u7cbe\u68ee\u6797', maps: [
+        {v:'town_elf', t:'\u5996\u7cbe\u68ee\u6797\u6751\u838a'}, {v:'zone_01', t:'\u5996\u7cbe\u68ee\u6797\u5468\u908a'},
+        {v:'zone_15', t:'\u7720\u9f8d\u6d1e\u7a741\u6a13'}, {v:'zone_16', t:'\u7720\u9f8d\u6d1e\u7a742\u6a13'}, {v:'zone_17', t:'\u7720\u9f8d\u6d1e\u7a743\u6a13'}
     ]},
-    { key: 'talkingisland', label: '說話之島', maps: [
-        {v:'town_talking', t:'說話之島村莊'}, {v:'talking_island_port', t:'說話之島港口'}, {v:'talking_island', t:'說話之島周邊'},
-        {v:'zone_13', t:'說話之島地監1樓'}, {v:'zone_14', t:'說話之島地監2樓'}
+    { key: 'talkingisland', label: '\u8aaa\u8a71\u4e4b\u5cf6', maps: [
+        {v:'town_talking', t:'\u8aaa\u8a71\u4e4b\u5cf6\u6751\u838a'}, {v:'talking_island_port', t:'\u8aaa\u8a71\u4e4b\u5cf6\u6e2f\u53e3'}, {v:'talking_island', t:'\u8aaa\u8a71\u4e4b\u5cf6\u5468\u908a'},
+        {v:'zone_13', t:'\u8aaa\u8a71\u4e4b\u5cf6\u5730\u76e31\u6a13'}, {v:'zone_14', t:'\u8aaa\u8a71\u4e4b\u5cf6\u5730\u76e32\u6a13'}
     ]},
-    { key: 'burningwillow', label: '燃柳村', maps: [
-        {v:'town_gludio', t:'燃柳村莊'}, {v:'elf_forest', t:'妖魔森林'},
-        {v:'town_pirate_village', t:'海賊島村莊'}, {v:'pirate_wild', t:'海賊島周邊'}, {v:'pirate_dungeon', t:'海賊島地監'},
-        {v:'elf_grave', t:'精靈墓穴'}, {v:'hidden_cave', t:'大洞穴隱遁者村莊地區'}
+    { key: 'burningwillow', label: '\u71c3\u67f3\u6751', maps: [
+        {v:'town_gludio', t:'\u71c3\u67f3\u6751\u838a'}, {v:'elf_forest', t:'\u5996\u9b54\u68ee\u6797'},
+        {v:'town_pirate_village', t:'\u6d77\u8cca\u5cf6\u6751\u838a'}, {v:'pirate_wild', t:'\u6d77\u8cca\u5cf6\u5468\u908a'}, {v:'pirate_dungeon', t:'\u6d77\u8cca\u5cf6\u5730\u76e3'},
+        {v:'elf_grave', t:'\u7cbe\u9748\u5893\u7a74'}, {v:'hidden_cave', t:'\u5927\u6d1e\u7a74\u96b1\u9041\u8005\u6751\u838a\u5730\u5340'}
     ]},
-    { key: 'gludin', label: '古魯丁', maps: [
-        {v:'town_gludin', t:'古魯丁村莊'}, {v:'gludio', t:'古魯丁周邊'},
-        {v:'zone_06', t:'古魯丁地監1樓'}, {v:'zone_07', t:'古魯丁地監2樓'}, {v:'zone_08', t:'古魯丁地監3樓'}, {v:'zone_09', t:'古魯丁地監4樓'}, {v:'zone_10', t:'古魯丁地監5樓'}, {v:'zone_11', t:'古魯丁地監6樓'}, {v:'zone_12', t:'古魯丁地監7樓'}
+    { key: 'gludin', label: '\u53e4\u9b6f\u4e01', maps: [
+        {v:'town_gludin', t:'\u53e4\u9b6f\u4e01\u6751\u838a'}, {v:'gludio', t:'\u53e4\u9b6f\u4e01\u5468\u908a'},
+        {v:'zone_06', t:'\u53e4\u9b6f\u4e01\u5730\u76e31\u6a13'}, {v:'zone_07', t:'\u53e4\u9b6f\u4e01\u5730\u76e32\u6a13'}, {v:'zone_08', t:'\u53e4\u9b6f\u4e01\u5730\u76e33\u6a13'}, {v:'zone_09', t:'\u53e4\u9b6f\u4e01\u5730\u76e34\u6a13'}, {v:'zone_10', t:'\u53e4\u9b6f\u4e01\u5730\u76e35\u6a13'}, {v:'zone_11', t:'\u53e4\u9b6f\u4e01\u5730\u76e36\u6a13'}, {v:'zone_12', t:'\u53e4\u9b6f\u4e01\u5730\u76e37\u6a13'}
     ]},
-    { key: 'kent', label: '肯特', castleCity: 'kent', castleAt: 0, maps: [
-        {v:'kent', t:'肯特周邊'}
+    { key: 'kent', label: '\u80af\u7279', castleCity: 'kent', castleAt: 0, maps: [
+        {v:'kent', t:'\u80af\u7279\u5468\u908a'}
     ]},
-    { key: 'windwood', label: '風木', castleCity: 'windwood', castleAt: 0, maps: [
-        {v:'windwood', t:'風木周邊'}, {v:'desert', t:'沙漠'},
-        {v:'zone_22', t:'沙漠地監1樓'}, {v:'zone_23', t:'沙漠地監2樓'}, {v:'zone_24', t:'沙漠地監3樓'}, {v:'zone_25', t:'沙漠地監4樓'},
-        {v:'zone_32', t:'螞蟻洞窟1樓'}, {v:'zone_33', t:'螞蟻洞窟2樓'}
+    { key: 'windwood', label: '\u98a8\u6728', castleCity: 'windwood', castleAt: 0, maps: [
+        {v:'windwood', t:'\u98a8\u6728\u5468\u908a'}, {v:'desert', t:'\u6c99\u6f20'},
+        {v:'zone_22', t:'\u6c99\u6f20\u5730\u76e31\u6a13'}, {v:'zone_23', t:'\u6c99\u6f20\u5730\u76e32\u6a13'}, {v:'zone_24', t:'\u6c99\u6f20\u5730\u76e33\u6a13'}, {v:'zone_25', t:'\u6c99\u6f20\u5730\u76e34\u6a13'},
+        {v:'zone_32', t:'\u879e\u87fb\u6d1e\u7a9f1\u6a13'}, {v:'zone_33', t:'\u879e\u87fb\u6d1e\u7a9f2\u6a13'}
     ]},
-    { key: 'heine', label: '海音', castleCity: 'heine', castleAt: 1, maps: [
-        {v:'town_heine', t:'海音城鎮'}, {v:'heine', t:'海音周邊'}, {v:'mirror_forest', t:'鏡子森林'},
-        {v:'zone_34', t:'地下通道1樓'}, {v:'zone_35', t:'地下通道2樓'}, {v:'zone_36', t:'地下通道3樓'},
-        {v:'eva_kingdom', t:'伊娃王國'}, {v:'fafurion_lair', t:'法利昂洞穴'}
+    { key: 'heine', label: '\u6d77\u97f3', castleCity: 'heine', castleAt: 1, maps: [
+        {v:'town_heine', t:'\u6d77\u97f3\u57ce\u93ae'}, {v:'heine', t:'\u6d77\u97f3\u5468\u908a'}, {v:'mirror_forest', t:'\u93e1\u5b50\u68ee\u6797'},
+        {v:'zone_34', t:'\u5730\u4e0b\u901a\u90531\u6a13'}, {v:'zone_35', t:'\u5730\u4e0b\u901a\u90532\u6a13'}, {v:'zone_36', t:'\u5730\u4e0b\u901a\u90533\u6a13'},
+        {v:'eva_kingdom', t:'\u4f0a\u5a03\u738b\u570b'}, {v:'fafurion_lair', t:'\u6cd5\u5229\u6602\u6d1e\u7a74'}
     ]},
-    { key: 'giran', label: '奇岩', maps: [
-        {v:'town_giran', t:'奇岩城鎮'}, {v:'giran', t:'奇岩周邊'},
-        {v:'zone_18', t:'奇岩地監1樓'}, {v:'zone_19', t:'奇岩地監2樓'}, {v:'zone_20', t:'奇岩地監3樓'}, {v:'zone_21', t:'奇岩地監4樓'}
+    { key: 'giran', label: '\u5947\u5ca9', maps: [
+        {v:'town_giran', t:'\u5947\u5ca9\u57ce\u93ae'}, {v:'giran', t:'\u5947\u5ca9\u5468\u908a'},
+        {v:'zone_18', t:'\u5947\u5ca9\u5730\u76e31\u6a13'}, {v:'zone_19', t:'\u5947\u5ca9\u5730\u76e32\u6a13'}, {v:'zone_20', t:'\u5947\u5ca9\u5730\u76e33\u6a13'}, {v:'zone_21', t:'\u5947\u5ca9\u5730\u76e34\u6a13'}
     ]},
-    { key: 'dragonvalley', label: '龍之谷', maps: [
-        {v:'dragon_valley', t:'龍之谷'},
-        {v:'zone_26', t:'龍之谷地監1樓'}, {v:'zone_27', t:'龍之谷地監2樓'}, {v:'zone_28', t:'龍之谷地監3樓'}, {v:'zone_29', t:'龍之谷地監4樓'}, {v:'zone_30', t:'龍之谷地監5樓'}, {v:'zone_31', t:'龍之谷地監6樓'},
-        {v:'antaras_lair', t:'安塔瑞斯棲息地'}, {v:'town_silent', t:'沉默洞穴'}, {v:'silent_outer', t:'沉默洞穴周邊'}
+    { key: 'dragonvalley', label: '\u9f8d\u4e4b\u8c37', maps: [
+        {v:'dragon_valley', t:'\u9f8d\u4e4b\u8c37'},
+        {v:'zone_26', t:'\u9f8d\u4e4b\u8c37\u5730\u76e31\u6a13'}, {v:'zone_27', t:'\u9f8d\u4e4b\u8c37\u5730\u76e32\u6a13'}, {v:'zone_28', t:'\u9f8d\u4e4b\u8c37\u5730\u76e33\u6a13'}, {v:'zone_29', t:'\u9f8d\u4e4b\u8c37\u5730\u76e34\u6a13'}, {v:'zone_30', t:'\u9f8d\u4e4b\u8c37\u5730\u76e35\u6a13'}, {v:'zone_31', t:'\u9f8d\u4e4b\u8c37\u5730\u76e36\u6a13'},
+        {v:'antaras_lair', t:'\u5b89\u5854\u745e\u65af\u68f2\u606f\u5730'}, {v:'town_silent', t:'\u6c89\u9ed8\u6d1e\u7a74'}, {v:'silent_outer', t:'\u6c89\u9ed8\u6d1e\u7a74\u5468\u908a'}
     ]},
-    { key: 'witon', label: '威頓', maps: [
-        {v:'town_witon', t:'威頓村莊'}, {v:'fire_dragon', t:'火龍窟'}, {v:'valakas_lair', t:'巴拉卡斯巢穴'}, {v:'town_behemoth', t:'貝希摩斯'}
+    { key: 'witon', label: '\u5a01\u9813', maps: [
+        {v:'town_witon', t:'\u5a01\u9813\u6751\u838a'}, {v:'fire_dragon', t:'\u706b\u9f8d\u7a9f'}, {v:'valakas_lair', t:'\u5df4\u62c9\u5361\u65af\u5de2\u7a74'}, {v:'town_behemoth', t:'\u8c9d\u5e0c\u6469\u65af'}
     ]},
-    { key: 'oren', label: '歐瑞', maps: [
-        {v:'town_oren', t:'歐瑞村莊'}, {v:'zone_02', t:'歐瑞周邊'}, {v:'zone_03', t:'歐瑞雪原'}, {v:'zone_04', t:'艾爾摩激戰地'}, {v:'zone_05', t:'國境要塞'},
-        {v:'town_ivory_tower', t:'象牙塔（1~3樓）'}, {v:'zone_37', t:'象牙塔4樓'}, {v:'zone_38', t:'象牙塔5樓'}, {v:'zone_39', t:'象牙塔6樓'}, {v:'zone_40', t:'象牙塔7樓'}, {v:'zone_41', t:'象牙塔8樓'},
-        {v:'crystal_cave1', t:'水晶洞穴1樓'}, {v:'crystal_cave2', t:'水晶洞穴2樓'}, {v:'crystal_cave3', t:'水晶洞穴3樓'},
-        {v:'shadow_temple', t:'暗影神殿'}, {v:'town_hyperia', t:'希培利亞'}
+    { key: 'oren', label: '\u6b50\u745e', maps: [
+        {v:'town_oren', t:'\u6b50\u745e\u6751\u838a'}, {v:'zone_02', t:'\u6b50\u745e\u5468\u908a'}, {v:'zone_03', t:'\u6b50\u745e\u96ea\u539f'}, {v:'zone_04', t:'\u827e\u723e\u6469\u6fc0\u6230\u5730'}, {v:'zone_05', t:'\u570b\u5883\u8981\u585e'},
+        {v:'town_ivory_tower', t:'\u8c61\u7259\u5854\uff081~3\u6a13\uff09'}, {v:'zone_37', t:'\u8c61\u7259\u58544\u6a13'}, {v:'zone_38', t:'\u8c61\u7259\u58545\u6a13'}, {v:'zone_39', t:'\u8c61\u7259\u58546\u6a13'}, {v:'zone_40', t:'\u8c61\u7259\u58547\u6a13'}, {v:'zone_41', t:'\u8c61\u7259\u58548\u6a13'},
+        {v:'crystal_cave1', t:'\u6c34\u6676\u6d1e\u7a741\u6a13'}, {v:'crystal_cave2', t:'\u6c34\u6676\u6d1e\u7a742\u6a13'}, {v:'crystal_cave3', t:'\u6c34\u6676\u6d1e\u7a743\u6a13'},
+        {v:'shadow_temple', t:'\u6697\u5f71\u795e\u6bbf'}, {v:'town_hyperia', t:'\u5e0c\u57f9\u5229\u4e9e'}
     ]},
-    { key: 'aden', label: '亞丁', maps: [
-        {v:'town_aden', t:'亞丁城鎮'}, {v:'twilight_mt', t:'黃昏山脈'}, {v:'dream_island', t:'夢幻之島'}
+    { key: 'aden', label: '\u4e9e\u4e01', maps: [
+        {v:'town_aden', t:'\u4e9e\u4e01\u57ce\u93ae'}, {v:'twilight_mt', t:'\u9ec3\u660f\u5c71\u8108'}, {v:'dream_island', t:'\u5922\u5e7b\u4e4b\u5cf6'}
     ]},
-    { key: 'tower', label: '傲慢之塔', maps: [
-        {v:'town_pride', t:'傲慢之塔1樓'}, {v:'pride_2_10', t:'傲慢之塔2~10樓'}, {v:'pride_11_20', t:'傲慢之塔11~20樓'}, {v:'pride_21_30', t:'傲慢之塔21~30樓'}, {v:'pride_31_40', t:'傲慢之塔31~40樓'}, {v:'pride_41_50', t:'傲慢之塔41~50樓'}, {v:'pride_51_60', t:'傲慢之塔51~60樓'}, {v:'pride_61_70', t:'傲慢之塔61~70樓'}, {v:'pride_71_80', t:'傲慢之塔71~80樓'}, {v:'pride_81_90', t:'傲慢之塔81~90樓'}, {v:'pride_91_100', t:'傲慢之塔91~100樓'}
+    { key: 'tower', label: '\u50b2\u6162\u4e4b\u5854', maps: [
+        {v:'town_pride', t:'\u50b2\u6162\u4e4b\u58541\u6a13'}, {v:'pride_2_10', t:'\u50b2\u6162\u4e4b\u58542~10\u6a13'}, {v:'pride_11_20', t:'\u50b2\u6162\u4e4b\u585411~20\u6a13'}, {v:'pride_21_30', t:'\u50b2\u6162\u4e4b\u585421~30\u6a13'}, {v:'pride_31_40', t:'\u50b2\u6162\u4e4b\u585431~40\u6a13'}, {v:'pride_41_50', t:'\u50b2\u6162\u4e4b\u585441~50\u6a13'}, {v:'pride_51_60', t:'\u50b2\u6162\u4e4b\u585451~60\u6a13'}, {v:'pride_61_70', t:'\u50b2\u6162\u4e4b\u585461~70\u6a13'}, {v:'pride_71_80', t:'\u50b2\u6162\u4e4b\u585471~80\u6a13'}, {v:'pride_81_90', t:'\u50b2\u6162\u4e4b\u585481~90\u6a13'}, {v:'pride_91_100', t:'\u50b2\u6162\u4e4b\u585491~100\u6a13'}
     ]},
-    { key: 'rastabad', label: '拉斯塔巴德', maps: [
-        {v:'rastabad_cave1', t:'拉斯塔巴德地下洞穴1樓'}, {v:'rastabad_cave2', t:'拉斯塔巴德地下洞穴2樓'}, {v:'rastabad_cave3', t:'拉斯塔巴德地下洞穴3樓'},
-        {v:'rastabad_gate', t:'拉斯塔巴德正門'}, {v:'giant_tomb', t:'古代巨人之墓'},
-        {v:'demon_temple', t:'魔族神殿'}, {v:'town_flame_audience', t:'炎魔謁見所'},
-        {v:'rastabad_beast', t:'魔獸訓練場'}, {v:'dark_magic_lab', t:'黑魔法研究室'}, {v:'necro_training', t:'冥法軍訓練場'}, {v:'elder_room', t:'格蘭肯神殿．長老之室'},
-        {v:'town_elder_council', t:'長老會議廳'},   
-        {v:'king_baranka_room', t:'魔獸君王之室'}, {v:'law_king_room', t:'法令君王之室'}, {v:'necro_king_room', t:'冥法君王之室'}, {v:'assassin_king_room', t:'暗殺君王之室'}
+    { key: 'rastabad', label: '\u62c9\u65af\u5854\u5df4\u5fb7', maps: [
+        {v:'rastabad_cave1', t:'\u62c9\u65af\u5854\u5df4\u5fb7\u5730\u4e0b\u6d1e\u7a741\u6a13'}, {v:'rastabad_cave2', t:'\u62c9\u65af\u5854\u5df4\u5fb7\u5730\u4e0b\u6d1e\u7a742\u6a13'}, {v:'rastabad_cave3', t:'\u62c9\u65af\u5854\u5df4\u5fb7\u5730\u4e0b\u6d1e\u7a743\u6a13'},
+        {v:'rastabad_gate', t:'\u62c9\u65af\u5854\u5df4\u5fb7\u6b63\u9580'}, {v:'giant_tomb', t:'\u53e4\u4ee3\u5de8\u4eba\u4e4b\u5893'},
+        {v:'demon_temple', t:'\u9b54\u65cf\u795e\u6bbf'}, {v:'town_flame_audience', t:'\u708e\u9b54\u8b01\u898b\u6240'},
+        {v:'rastabad_beast', t:'\u9b54\u7378\u8a13\u7df4\u5834'}, {v:'dark_magic_lab', t:'\u9ed1\u9b54\u6cd5\u7814\u7a76\u5ba4'}, {v:'necro_training', t:'\u51a5\u6cd5\u8ecd\u8a13\u7df4\u5834'}, {v:'elder_room', t:'\u683c\u862d\u80af\u795e\u6bbf\uff0e\u9577\u8001\u4e4b\u5ba4'},
+        {v:'town_elder_council', t:'\u9577\u8001\u6703\u8b70\u5ef3'},   
+        {v:'king_baranka_room', t:'\u9b54\u7378\u541b\u738b\u4e4b\u5ba4'}, {v:'law_king_room', t:'\u6cd5\u4ee4\u541b\u738b\u4e4b\u5ba4'}, {v:'necro_king_room', t:'\u51a5\u6cd5\u541b\u738b\u4e4b\u5ba4'}, {v:'assassin_king_room', t:'\u6697\u6bba\u541b\u738b\u4e4b\u5ba4'}
     ]},
-    { key: 'rift', label: '時空裂痕', maps: [
-        {v:'town_rift', t:'時空裂痕入口'}, {v:'thebes_desert', t:'底比斯 沙漠'}, {v:'thebes_pyramid', t:'底比斯 金字塔內部'}, {v:'thebes_temple', t:'底比斯 歐西里斯祭壇'},
-        {v:'tikal_area', t:'提卡爾神廟地區'}, {v:'tikal_deep', t:'提卡爾神廟地區深處'}, {v:'tikal_altar', t:'提卡爾 庫庫爾坎祭壇'},
-        {v:'sunrise_castle', t:'日出之國城墎'}, {v:'sunrise_east', t:'日出之國東之地'}, {v:'sunrise_west', t:'日出之國西之地'}, {v:'sunrise_north', t:'日出之國北之地'}
+    { key: 'rift', label: '\u6642\u7a7a\u88c2\u75d5', maps: [
+        {v:'town_rift', t:'\u6642\u7a7a\u88c2\u75d5\u5165\u53e3'}, {v:'thebes_desert', t:'\u5e95\u6bd4\u65af \u6c99\u6f20'}, {v:'thebes_pyramid', t:'\u5e95\u6bd4\u65af \u91d1\u5b57\u5854\u5167\u90e8'}, {v:'thebes_temple', t:'\u5e95\u6bd4\u65af \u6b50\u897f\u91cc\u65af\u796d\u58c7'},
+        {v:'tikal_area', t:'\u63d0\u5361\u723e\u795e\u5edf\u5730\u5340'}, {v:'tikal_deep', t:'\u63d0\u5361\u723e\u795e\u5edf\u5730\u5340\u6df1\u8655'}, {v:'tikal_altar', t:'\u63d0\u5361\u723e \u5eab\u5eab\u723e\u574e\u796d\u58c7'},
+        {v:'sunrise_castle', t:'\u65e5\u51fa\u4e4b\u570b\u57ce\u588e'}, {v:'sunrise_east', t:'\u65e5\u51fa\u4e4b\u570b\u6771\u4e4b\u5730'}, {v:'sunrise_west', t:'\u65e5\u51fa\u4e4b\u570b\u897f\u4e4b\u5730'}, {v:'sunrise_north', t:'\u65e5\u51fa\u4e4b\u570b\u5317\u4e4b\u5730'}
     ]},
-    { key: 'sherine', label: '席琳神殿', maps: [
-        {v:'town_sherine', t:'席琳神殿'}
+    { key: 'sherine', label: '\u5e2d\u7433\u795e\u6bbf', maps: [
+        {v:'town_sherine', t:'\u5e2d\u7433\u795e\u6bbf'}
     ]}
 ];
 
@@ -188,9 +188,9 @@ function regionMapList(rk) {
 function regionHasVisible(rk) { return regionMapList(rk).some(m => !(m.classicHide && player.classicMode)); }
 
 const SIEGE_CITY = {
-    kent:     { key:'kent',     name:'肯特城', outer:'kent_outer', outerName:'肯特外門區', inner:'kent_inner', innerName:'肯特內城', castle:'town_kent_castle',     castleName:'肯特城', gate:'肯特城門', tower:'肯特守護塔' },
-    windwood: { key:'windwood', name:'風木城', outer:'ww_outer',   outerName:'風木外門區', inner:'ww_inner',   innerName:'風木內城', castle:'town_windwood_castle', castleName:'風木城', gate:'風木城門', tower:'風木守護塔' },
-    heine:    { key:'heine',    name:'海音城', outer:'heine_outer', outerName:'海音外門區', inner:'heine_inner', innerName:'海音內城', castle:'town_heine_castle', castleName:'海音城', gate:'海音城門', tower:'海音守護塔' }
+    kent:     { key:'kent',     name:'\u80af\u7279\u57ce', outer:'kent_outer', outerName:'\u80af\u7279\u5916\u9580\u5340', inner:'kent_inner', innerName:'\u80af\u7279\u5167\u57ce', castle:'town_kent_castle',     castleName:'\u80af\u7279\u57ce', gate:'\u80af\u7279\u57ce\u9580', tower:'\u80af\u7279\u5b88\u8b77\u5854' },
+    windwood: { key:'windwood', name:'\u98a8\u6728\u57ce', outer:'ww_outer',   outerName:'\u98a8\u6728\u5916\u9580\u5340', inner:'ww_inner',   innerName:'\u98a8\u6728\u5167\u57ce', castle:'town_windwood_castle', castleName:'\u98a8\u6728\u57ce', gate:'\u98a8\u6728\u57ce\u9580', tower:'\u98a8\u6728\u5b88\u8b77\u5854' },
+    heine:    { key:'heine',    name:'\u6d77\u97f3\u57ce', outer:'heine_outer', outerName:'\u6d77\u97f3\u5916\u9580\u5340', inner:'heine_inner', innerName:'\u6d77\u97f3\u5167\u57ce', castle:'town_heine_castle', castleName:'\u6d77\u97f3\u57ce', gate:'\u6d77\u97f3\u57ce\u9580', tower:'\u6d77\u97f3\u5b88\u8b77\u5854' }
 };
 
 
@@ -260,7 +260,7 @@ const CASTLE_EXTRA = ['windwood_dungeon'];
 function getCastleAreas() {
     if (!siegeVictoryActive()) return [];
     let c = victoryCityCfg();
-    if (c.key === 'windwood') return [{v:'town_windwood_castle', t:'風木城'}, {v:'windwood_dungeon', t:'風木地監', c:'#34d399'}];
+    if (c.key === 'windwood') return [{v:'town_windwood_castle', t:'\u98a8\u6728\u57ce'}, {v:'windwood_dungeon', t:'\u98a8\u6728\u5730\u76e3', c:'#34d399'}];
     return [{v:c.castle, t:c.castleName}];
 }
 function mapCategoryOf(v) {
@@ -276,12 +276,12 @@ function getSiegeAreas() {
     let s = player.siege || {};
     let c = siegeCityCfg();
     if (s.gateKilled) return [{v:c.inner, t:c.innerName}];   
-    return [{v:c.outer, t:c.outerName}, {v:c.inner, t:c.innerName + '（需先攻破城門）', disabled:true, c:'#64748b'}];
+    return [{v:c.outer, t:c.outerName}, {v:c.inner, t:c.innerName + '\uff08\u9700\u5148\u653b\u7834\u57ce\u9580\uff09', disabled:true, c:'#64748b'}];
 }
 function rebuildMapCategoryOptions() {
     let catSel = document.getElementById('map-category'); if (!catSel) return;
     let opts = [];
-    if (player.siege && player.siege.active) opts.push(['siege','攻城']);   
+    if (player.siege && player.siege.active) opts.push(['siege','\u653b\u57ce']);   
     MAP_REGIONS.forEach(r => { if (r.key === 'giran_floors' && (document.documentElement.dataset.playMode === 'dimension')     && !r.maps.some(m => m.v === mapState.current)) return;         if (regionHasVisible(r.key)) opts.push([r.key, r.label]); });   
     let prevCat = catSel.value;
     catSel.innerHTML = opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
@@ -446,7 +446,7 @@ function _cddWinClose() { if (_cddFresh()) return; _cddClose(); }
 window.addEventListener('resize', _cddWinClose);
 window.addEventListener('blur', _cddWinClose);
 
-const SANCTUARY_MAP_NAMES = { dark_elf_sanctuary: '黑暗妖精聖地', cursed_dark_elf_sanctuary: '受詛咒的黑暗妖精聖地', collapsed_elder_council_hall: '崩壞的長老會議廳' };
+const SANCTUARY_MAP_NAMES = { dark_elf_sanctuary: '\u9ed1\u6697\u5996\u7cbe\u8056\u5730', cursed_dark_elf_sanctuary: '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u8056\u5730', collapsed_elder_council_hall: '\u5d29\u58de\u7684\u9577\u8001\u6703\u8b70\u5ef3' };
 
 function updatePrideFloorIndicator() {
     let ind = document.getElementById('pride-floor-indicator');
@@ -456,33 +456,33 @@ function updatePrideFloorIndicator() {
     let cur = mapState.current;
     if (state.prideClimb && typeof cur === 'string' && cur.indexOf('pride_f') === 0) {
         let n = state.prideFloor || parseInt((cur.match(/pride_f(\d+)/) || [])[1]) || 2;
-        ind.textContent = '傲慢之塔 ' + n + ' 樓';
+        ind.textContent = '\u50b2\u6162\u4e4b\u5854 ' + n + ' \u6a13';
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.remove('hidden');   
     } else if (state.oblivion && (cur === 'oblivion_travel' || cur === 'oblivion_island')) {
-        ind.textContent = (cur === 'oblivion_island') ? '遺忘之島' : '遺忘之島途中';
+        ind.textContent = (cur === 'oblivion_island') ? '\u907a\u5fd8\u4e4b\u5cf6' : '\u907a\u5fd8\u4e4b\u5cf6\u9014\u4e2d';
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.add('hidden');   
     } else if (state.riftRun && cur === 'rift_battle') {
         let _se = Math.floor((Date.now() - (state.riftStartMs || Date.now())) / 1000);
-        ind.textContent = '🌀 時空裂痕 ' + fmtPrideTime(_se * 1000);
+        ind.textContent = '\ud83c\udf00 \u6642\u7a7a\u88c2\u75d5 ' + fmtPrideTime(_se * 1000);
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.add('hidden');   
     } else if (isHiddenArea(cur)) {
-        ind.textContent = '🏛️ ' + HIDDEN_AREA_NAMES[cur];   
+        ind.textContent = '\ud83c\udfdb\ufe0f ' + HIDDEN_AREA_NAMES[cur];   
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.add('hidden');
     } else if (state.antharas && typeof ANTHARAS_AREA_NAMES !== 'undefined' && ANTHARAS_AREA_NAMES[cur]) {
-        ind.textContent = '🐉 ' + ANTHARAS_AREA_NAMES[cur];   
+        ind.textContent = '\ud83d\udc09 ' + ANTHARAS_AREA_NAMES[cur];   
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.add('hidden');
     } else if (cur === 'arena_pvp') {
-        ind.textContent = '⚔️ 決鬥競技場';   
+        ind.textContent = '\u2694\ufe0f \u6c7a\u9b25\u7af6\u6280\u5834';   
         ind.classList.remove('hidden');
         if (sel) sel.classList.add('hidden');
         if (cat) cat.classList.add('hidden');
@@ -522,17 +522,17 @@ function getLastTown() {
 function returnToTown(toCastle=false) {
     if(player.dead||document.body.classList.contains('giran-guest'))return;
     const castle=toCastle===true&&(window.__afkCastleWar?.homeCity()||castleOwnerCity());
-    if(toCastle===true&&(!SIEGE_CITY[castle]||!ownsCastle(castle))){logSys('目前沒有可返回的血盟城堡。');return;}
-    if (state.riftRun && mapState.current === 'rift_battle') { logSys('<span class="text-violet-300">扭曲的時空緊緊纏繞著你，無法回村——唯有戰死方能離開時空裂痕。</span>'); return; }   
+    if(toCastle===true&&(!SIEGE_CITY[castle]||!ownsCastle(castle))){logSys('\u76ee\u524d\u6c92\u6709\u53ef\u8fd4\u56de\u7684\u8840\u76df\u57ce\u5821\u3002');return;}
+    if (state.riftRun && mapState.current === 'rift_battle') { logSys('<span class="text-violet-300">\u626d\u66f2\u7684\u6642\u7a7a\u7dca\u7dca\u7e8f\u7e5e\u8457\u4f60\uff0c\u7121\u6cd5\u56de\u6751\u2014\u2014\u552f\u6709\u6230\u6b7b\u65b9\u80fd\u96e2\u958b\u6642\u7a7a\u88c2\u75d5\u3002</span>'); return; }   
     
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法回村。');
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u56de\u6751\u3002');
         return;
     }
     let _wasKingRoom = !!KING_ROOMS[mapState.current];   
     let _kingRegion = _wasKingRoom && typeof mapRegionOf === 'function' ? mapRegionOf(mapState.current) : null;   
     if (state.oblivion) { state.oblivion = null; state._oblivionAdvance = false; }   
-    if (state.antharas) { state.antharas = 0; state._antAdvance = false; logSys('你離開了侵蝕的安塔瑞斯巢穴（挑戰失敗不消耗每日次數，隨時可再次挑戰）。'); }   
+    if (state.antharas) { state.antharas = 0; state._antAdvance = false; logSys('\u4f60\u96e2\u958b\u4e86\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af\u5de2\u7a74\uff08\u6311\u6230\u5931\u6557\u4e0d\u6d88\u8017\u6bcf\u65e5\u6b21\u6578\uff0c\u96a8\u6642\u53ef\u518d\u6b21\u6311\u6230\uff09\u3002'); }   
     const target=castle?SIEGE_CITY[castle].castle:(window.GiranGates?.homeDestination()||getHomeTown());
     setMapSelectors(target);
     changeMap();   
@@ -594,12 +594,12 @@ if (typeof document !== 'undefined' && document.addEventListener) {
 function departToLastBattle() {
     if(player.dead)return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法出發。');
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u51fa\u767c\u3002');
         return;
     }
     if (isHiddenArea(player.lastBattleMap)) { enterHiddenArea(player.lastBattleMap); return; }   
     let tgt = player.lastBattleMap;
-    if (tgt === 'rift_battle') { logSys('<span class="text-violet-300">扭曲的時空已經崩塌消失，沒有可以出發的地圖。</span>'); return; }   
+    if (tgt === 'rift_battle') { logSys('<span class="text-violet-300">\u626d\u66f2\u7684\u6642\u7a7a\u5df2\u7d93\u5d29\u584c\u6d88\u5931\uff0c\u6c92\u6709\u53ef\u4ee5\u51fa\u767c\u7684\u5730\u5716\u3002</span>'); return; }   
     
     if (tgt && SIEGE_OUTER_INNER.includes(tgt) && !(player.siege && player.siege.active)) {
         tgt = 'training';
@@ -625,21 +625,21 @@ function departToLastBattle() {
     }
     
     if (tgt === 'oblivion_travel' || tgt === 'oblivion_island') {
-        logSys('<span class="text-slate-400">沒有可出發地圖，請至海音找依斯巴搭船前往遺忘之島。</span>');
+        logSys('<span class="text-slate-400">\u6c92\u6709\u53ef\u51fa\u767c\u5730\u5716\uff0c\u8acb\u81f3\u6d77\u97f3\u627e\u4f9d\u65af\u5df4\u642d\u8239\u524d\u5f80\u907a\u5fd8\u4e4b\u5cf6\u3002</span>');
         return;
     }
-    if (!tgt || (!DB.maps[tgt] && !KING_ROOMS[tgt])) { logSys('<span class="text-slate-400">尚無上一張戰鬥地圖，請從地圖選單選擇前往。</span>'); return; }
+    if (!tgt || (!DB.maps[tgt] && !KING_ROOMS[tgt])) { logSys('<span class="text-slate-400">\u5c1a\u7121\u4e0a\u4e00\u5f35\u6230\u9b25\u5730\u5716\uff0c\u8acb\u5f9e\u5730\u5716\u9078\u55ae\u9078\u64c7\u524d\u5f80\u3002</span>'); return; }
     if (KING_ROOMS[tgt]) {   
         let _kk = KING_ROOMS[tgt].key || 'item_king_key';
         if (!player.inv.some(i => i.id === _kk && (i.cnt || 1) >= 1)) {
-            logSys(`<span class="text-red-400">鑰匙不足，無法進入${KING_ROOMS[tgt].name || '軍王之室'}。</span>`);
+            logSys(`<span class="text-red-400">\u9470\u5319\u4e0d\u8db3\uff0c\u7121\u6cd5\u9032\u5165${KING_ROOMS[tgt].name || '\u8ecd\u738b\u4e4b\u5ba4'}\u3002</span>`);
             return;
         }
     }
     setMapSelectors(tgt);
     if (document.getElementById('map-select').value !== tgt) {   
         syncMapSelectors();
-        logSys('<span class="text-slate-400">上一張戰鬥地圖目前無法前往。</span>');
+        logSys('<span class="text-slate-400">\u4e0a\u4e00\u5f35\u6230\u9b25\u5730\u5716\u76ee\u524d\u7121\u6cd5\u524d\u5f80\u3002</span>');
         return;
     }
     changeMap();   
@@ -649,32 +649,32 @@ function departToLastBattle() {
 function openSiegeSelect(faction, targetEl) {
     let s = player.siege || {};
     let clan = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
-    if (!clan) { alert('你尚未加入血盟，無法宣布攻城戰。'); return; }
-    if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('此模式沒有創立血盟的王族，無法攻城。'); return; }
-    if (s.active) { alert('攻城戰正在進行中！'); return; }
+    if (!clan) { alert('\u4f60\u5c1a\u672a\u52a0\u5165\u8840\u76df\uff0c\u7121\u6cd5\u5ba3\u5e03\u653b\u57ce\u6230\u3002'); return; }
+    if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('\u6b64\u6a21\u5f0f\u6c92\u6709\u5275\u7acb\u8840\u76df\u7684\u738b\u65cf\uff0c\u7121\u6cd5\u653b\u57ce\u3002'); return; }
+    if (s.active) { alert('\u653b\u57ce\u6230\u6b63\u5728\u9032\u884c\u4e2d\uff01'); return; }
     faction = clan.faction;
     let held = rememberCastleOwnerCity(clan.castle);
     let choice = (city, label, style) => {
         let defender = typeof npcClanCastleDefender === 'function' ? npcClanCastleDefender(city, player) : null;
-        let defenderText = defender ? `<span class="block text-xs font-normal mt-1">守城血盟：${typeof clanEsc === 'function' ? clanEsc(defender.name) : defender.name}</span>` : '';
+        let defenderText = defender ? `<span class="block text-xs font-normal mt-1">\u5b88\u57ce\u8840\u76df\uff1a${typeof clanEsc === 'function' ? clanEsc(defender.name) : defender.name}</span>` : '';
         return held === city
-            ? `<button class="btn flex-1 py-4 text-lg font-bold bg-slate-700 border-slate-500 text-slate-400 opacity-60 cursor-not-allowed" disabled>${label}<span class="block text-xs font-normal mt-1">目前持有</span></button>`
+            ? `<button class="btn flex-1 py-4 text-lg font-bold bg-slate-700 border-slate-500 text-slate-400 opacity-60 cursor-not-allowed" disabled>${label}<span class="block text-xs font-normal mt-1">\u76ee\u524d\u6301\u6709</span></button>`
             : `<button class="btn flex-1 py-4 text-lg font-bold ${style}" onclick="startSiege('${faction}','${city}')">${label}${defenderText}</button>`;
     };
     let el = targetEl || document.getElementById('interaction-content'); if (!el) return;
     el.innerHTML = `
         <div class="flex flex-col gap-4 p-2 items-center text-center">
-            <div class="text-amber-200 font-bold text-lg">⚔ 宣布攻城戰</div>
+            <div class="text-amber-200 font-bold text-lg">\u2694 \u5ba3\u5e03\u653b\u57ce\u6230</div>
             <div class="bg-slate-800/70 border border-red-700/60 rounded p-3 text-sm text-slate-300 leading-relaxed">
-                限時 30 分鐘。<br>
-                攻城戰<span class="text-emerald-300 font-bold">不設冷卻</span>，不論勝負皆可隨時再次宣戰。
+                \u9650\u6642 30 \u5206\u9418\u3002<br>
+                \u653b\u57ce\u6230<span class="text-emerald-300 font-bold">\u4e0d\u8a2d\u51b7\u537b</span>\uff0c\u4e0d\u8ad6\u52dd\u8ca0\u7686\u53ef\u96a8\u6642\u518d\u6b21\u5ba3\u6230\u3002
             </div>
-            <div class="text-slate-300 text-sm">選擇要攻打的城池：</div>
+            <div class="text-slate-300 text-sm">\u9078\u64c7\u8981\u653b\u6253\u7684\u57ce\u6c60\uff1a</div>
             <div class="flex gap-3 w-full">
-                ${choice('kent', '🏰 肯特城', 'bg-red-900 hover:bg-red-800 border-red-500')}
-                ${choice('windwood', '🌲 風木城', 'bg-emerald-900 hover:bg-emerald-800 border-emerald-500')}
+                ${choice('kent', '\ud83c\udff0 \u80af\u7279\u57ce', 'bg-red-900 hover:bg-red-800 border-red-500')}
+                ${choice('windwood', '\ud83c\udf32 \u98a8\u6728\u57ce', 'bg-emerald-900 hover:bg-emerald-800 border-emerald-500')}
             </div>
-            <div class="flex w-full">${choice('heine', '🌊 海音城', 'bg-sky-900 hover:bg-sky-800 border-sky-400 text-sky-100')}</div>
+            <div class="flex w-full">${choice('heine', '\ud83c\udf0a \u6d77\u97f3\u57ce', 'bg-sky-900 hover:bg-sky-800 border-sky-400 text-sky-100')}</div>
         </div>`;
 }
 function startSiege(faction, city) {
@@ -683,19 +683,19 @@ function startSiege(faction, city) {
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(cfg.outer)) return;
     let s = player.siege || (player.siege = { active:false, city:'kent', gateKilled:false, towerKilled:false, endTime:0, kills:0, result:null, cooldownUntil:0, accCdUntil:0 });
     let clan = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
-    if (!clan) { alert('你尚未加入血盟，無法宣布攻城戰。'); return; }
-    if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('此模式沒有創立血盟的王族，無法攻城。'); return; }
-    if (s.active) { alert('攻城戰正在進行中！'); return; }
+    if (!clan) { alert('\u4f60\u5c1a\u672a\u52a0\u5165\u8840\u76df\uff0c\u7121\u6cd5\u5ba3\u5e03\u653b\u57ce\u6230\u3002'); return; }
+    if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('\u6b64\u6a21\u5f0f\u6c92\u6709\u5275\u7acb\u8840\u76df\u7684\u738b\u65cf\uff0c\u7121\u6cd5\u653b\u57ce\u3002'); return; }
+    if (s.active) { alert('\u653b\u57ce\u6230\u6b63\u5728\u9032\u884c\u4e2d\uff01'); return; }
     let held = rememberCastleOwnerCity(clan.castle);
     
-    if (held === city) { alert(`你的血盟目前已持有${cfg.name}。`); return; }
-    if (!confirm(`確定要對【${cfg.name}】宣戰嗎？限時 30 分鐘。`)) return;
+    if (held === city) { alert(`\u4f60\u7684\u8840\u76df\u76ee\u524d\u5df2\u6301\u6709${cfg.name}\u3002`); return; }
+    if (!confirm(`\u78ba\u5b9a\u8981\u5c0d\u3010${cfg.name}\u3011\u5ba3\u6230\u55ce\uff1f\u9650\u6642 30 \u5206\u9418\u3002`)) return;
     if (typeof castleGuardsOnSiegeDeclared === 'function') castleGuardsOnSiegeDeclared();   
     let accCdUntil = Number(s.accCdUntil) || 0;
     let _defender = typeof npcClanCastleDefender === 'function' ? npcClanCastleDefender(city, player) : null;
     player.siege = { active:true, city:city, gateKilled:false, towerKilled:false, endTime: Date.now() + 30*60*1000, kills:0, result:null, cooldownUntil:0, accCdUntil:accCdUntil, npcDefenderClanId:_defender ? _defender.id : null };
-    let _defenderMsg = _defender ? `守城方為 NPC 血盟【${typeof clanEsc === 'function' ? clanEsc(_defender.name) : _defender.name}】，敵軍重生速度加倍。` : '';
-    logSys(`⚔ <span class="text-red-300 font-bold">攻城戰開始！</span>限時 30 分鐘。${_defenderMsg}攻破【${cfg.gate}】後進攻【${cfg.innerName}】，於時限內擊殺【${cfg.tower}】即可獲勝！`);
+    let _defenderMsg = _defender ? `\u5b88\u57ce\u65b9\u70ba NPC \u8840\u76df\u3010${typeof clanEsc === 'function' ? clanEsc(_defender.name) : _defender.name}\u3011\uff0c\u6575\u8ecd\u91cd\u751f\u901f\u5ea6\u52a0\u500d\u3002` : '';
+    logSys(`\u2694 <span class="text-red-300 font-bold">\u653b\u57ce\u6230\u958b\u59cb\uff01</span>\u9650\u6642 30 \u5206\u9418\u3002${_defenderMsg}\u653b\u7834\u3010${cfg.gate}\u3011\u5f8c\u9032\u653b\u3010${cfg.innerName}\u3011\uff0c\u65bc\u6642\u9650\u5167\u64ca\u6bba\u3010${cfg.tower}\u3011\u5373\u53ef\u7372\u52dd\uff01`);
     setMapSelectors(cfg.outer);
     changeMap(true);
     updateUI();
@@ -715,16 +715,16 @@ function endSiege(result) {
         if (setResult && setResult.ok) {
             rememberCastleOwnerCity(_cfg.key);   
             if (typeof npcClanOnSiegeResult === 'function') npcClanOnSiegeResult(_cfg.key, 'win', _npcDefenderClanId);
-            let replaced = setResult.previous && setResult.previous !== _cfg.key && SIEGE_CITY[setResult.previous] ? `，原有的${SIEGE_CITY[setResult.previous].castleName}已放棄` : '';
-            logSys(`🏆🏰 <span class="text-yellow-300 font-bold">攻城獲勝！</span>血盟已永久佔領${_cfg.castleName}${replaced}。同模式所有角色可使用城堡、全商店 8 折，回村按鈕改為回城。`);
+            let replaced = setResult.previous && setResult.previous !== _cfg.key && SIEGE_CITY[setResult.previous] ? `\uff0c\u539f\u6709\u7684${SIEGE_CITY[setResult.previous].castleName}\u5df2\u653e\u68c4` : '';
+            logSys(`\ud83c\udfc6\ud83c\udff0 <span class="text-yellow-300 font-bold">\u653b\u57ce\u7372\u52dd\uff01</span>\u8840\u76df\u5df2\u6c38\u4e45\u4f54\u9818${_cfg.castleName}${replaced}\u3002\u540c\u6a21\u5f0f\u6240\u6709\u89d2\u8272\u53ef\u4f7f\u7528\u57ce\u5821\u3001\u5168\u5546\u5e97 8 \u6298\uff0c\u56de\u6751\u6309\u9215\u6539\u70ba\u56de\u57ce\u3002`);
         } else {
             rememberCastleOwnerCity(typeof clanGetCastleCity === 'function' ? clanGetCastleCity(player) : null);
-            logSys('<span class="text-red-400 font-bold">攻城獲勝，但城堡共用資料寫入失敗。</span>攻城已無冷卻，可立即再次宣戰重試佔領。');
+            logSys('<span class="text-red-400 font-bold">\u653b\u57ce\u7372\u52dd\uff0c\u4f46\u57ce\u5821\u5171\u7528\u8cc7\u6599\u5beb\u5165\u5931\u6557\u3002</span>\u653b\u57ce\u5df2\u7121\u51b7\u537b\uff0c\u53ef\u7acb\u5373\u518d\u6b21\u5ba3\u6230\u91cd\u8a66\u4f54\u9818\u3002');
         }
     } else {
         rememberCastleOwnerCity(typeof clanGetCastleCity === 'function' ? clanGetCastleCity(player) : null);
         if (typeof npcClanOnSiegeResult === 'function') npcClanOnSiegeResult(_cfg.key, 'lose', _npcDefenderClanId);
-        logSys(`🏰 <span class="text-slate-300 font-bold">攻城失敗…</span>時間到，未能攻下${_cfg.tower}。`);
+        logSys(`\ud83c\udff0 <span class="text-slate-300 font-bold">\u653b\u57ce\u5931\u6557\u2026</span>\u6642\u9593\u5230\uff0c\u672a\u80fd\u653b\u4e0b${_cfg.tower}\u3002`);
     }
     { let timer = document.getElementById('siege-timer'); if (timer) timer.classList.add('hidden'); }   
     
@@ -739,7 +739,7 @@ function endSiege(result) {
 function siegeTick() {
     let s = player.siege;
     if (mapState.current && CASTLE_EXTRA.includes(mapState.current) && !(s && s.active) && (!siegeVictoryActive() || victoryCityCfg().key !== 'windwood')) {
-        logSys('<span class="text-amber-300 font-bold">血盟目前未持有風木城，城堡狩獵區不再開放，你被送回村莊。</span>');
+        logSys('<span class="text-amber-300 font-bold">\u8840\u76df\u76ee\u524d\u672a\u6301\u6709\u98a8\u6728\u57ce\uff0c\u57ce\u5821\u72e9\u7375\u5340\u4e0d\u518d\u958b\u653e\uff0c\u4f60\u88ab\u9001\u56de\u6751\u838a\u3002</span>');
         setMapSelectors(getHomeTown());
         changeMap(true);
         updateUI();
@@ -751,7 +751,7 @@ function siegeTick() {
     if (timer) {
         let rem = Math.max(0, (s.endTime || 0) - Date.now());
         let mm = Math.floor(rem / 60000), ss = Math.floor((rem % 60000) / 1000);
-        timer.textContent = `⚔ 攻城剩餘 ${mm}:${String(ss).padStart(2, '0')}`;
+        timer.textContent = `\u2694 \u653b\u57ce\u5269\u9918 ${mm}:${String(ss).padStart(2, '0')}`;
         timer.classList.remove('hidden');
     }
     if (!s.towerKilled && Date.now() >= (s.endTime || 0)) endSiege('lose');
@@ -772,7 +772,7 @@ function handleSiegeKill(mob) {
     s.kills = (s.kills || 0) + 1;
     if (mob.n === c.gate && !s.gateKilled) {
         s.gateKilled = true;
-        logSys(`🏰 <span class="text-yellow-300 font-bold">${c.gate}已被攻破！</span>${c.innerName}已開啟，${c.outerName}關閉。`);
+        logSys(`\ud83c\udff0 <span class="text-yellow-300 font-bold">${c.gate}\u5df2\u88ab\u653b\u7834\uff01</span>${c.innerName}\u5df2\u958b\u555f\uff0c${c.outerName}\u95dc\u9589\u3002`);
         setMapSelectors(c.inner);
         changeMap(true);
     } else if (mob.n === c.tower && !s.towerKilled) {
@@ -788,7 +788,7 @@ function ismaelAccCooldownText() {
     let ms = ismaelAccCooldownMs();
     if (ms <= 0) return '';
     let h = Math.floor(ms / 3600000), m = Math.ceil((ms % 3600000) / 60000);
-    return `${h} 小時 ${m} 分`;
+    return `${h} \u5c0f\u6642 ${m} \u5206`;
 }
 let _obelSel = { map: '', mob: '' };
 let _activePanel = null;   
@@ -810,8 +810,8 @@ function startPanelRefresh() {
 
 
 const OBEL_EXTRA_MAPS = [
-    { v: 'oblivion_travel', t: '遺忘之島途中' }, { v: 'oblivion_island', t: '遺忘之島' },
-    { v: 'windwood_dungeon', t: '風木地監' }
+    { v: 'oblivion_travel', t: '\u907a\u5fd8\u4e4b\u5cf6\u9014\u4e2d' }, { v: 'oblivion_island', t: '\u907a\u5fd8\u4e4b\u5cf6' },
+    { v: 'windwood_dungeon', t: '\u98a8\u6728\u5730\u76e3' }
 ];
 function obelMapList() {
     let out = [];
@@ -823,7 +823,7 @@ function obelMapList() {
     OBEL_EXTRA_MAPS.forEach(e => { if(DB.maps[e.v]) out.push({ v: e.v, t: e.t }); });
     [11, 21, 31, 41, 51, 61, 71, 81, 91].forEach(N => {   
         let _pv = 'pride_' + N + '_' + (N + 9);
-        if(DB.maps[_pv] && typeof prideHasTalisman === 'function' && prideHasTalisman(N, ['dom'])) out.push({ v: _pv, t: '傲慢之塔' + N + '~' + (N + 9) + '樓' });
+        if(DB.maps[_pv] && typeof prideHasTalisman === 'function' && prideHasTalisman(N, ['dom'])) out.push({ v: _pv, t: '\u50b2\u6162\u4e4b\u5854' + N + '~' + (N + 9) + '\u6a13' });
     });
     return out;
 }
@@ -837,25 +837,25 @@ function renderObelNPC(div) {
         let mobName = (DB.mobs[tr.mob] || {}).n || tr.mob;
         div.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">奧貝勒：我正在為你追蹤獵物。</div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u5967\u8c9d\u52d2\uff1a\u6211\u6b63\u5728\u70ba\u4f60\u8ffd\u8e64\u7375\u7269\u3002</div>
             <div class="bg-slate-800/60 border border-slate-600 rounded p-3 text-sm text-slate-200 leading-relaxed">
-                追蹤目標：<span class="text-amber-300 font-bold">${mobName}</span><br>
-                追蹤地區：<span class="text-sky-300">${mapName}</span><br>
-                剩餘時間：<span class="text-green-400 font-bold">${h} 時 ${m} 分</span><br>
-                <span class="text-xs text-slate-400">前往該地區時，每次出怪有 50% 機率為追蹤目標。</span>
+                \u8ffd\u8e64\u76ee\u6a19\uff1a<span class="text-amber-300 font-bold">${mobName}</span><br>
+                \u8ffd\u8e64\u5730\u5340\uff1a<span class="text-sky-300">${mapName}</span><br>
+                \u5269\u9918\u6642\u9593\uff1a<span class="text-green-400 font-bold">${h} \u6642 ${m} \u5206</span><br>
+                <span class="text-xs text-slate-400">\u524d\u5f80\u8a72\u5730\u5340\u6642\uff0c\u6bcf\u6b21\u51fa\u602a\u6709 50% \u6a5f\u7387\u70ba\u8ffd\u8e64\u76ee\u6a19\u3002</span>
             </div>
-            <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold" onclick="obelCancelTracking()">取消追蹤（剩 ${h} 時 ${m} 分）</button>
+            <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold" onclick="obelCancelTracking()">\u53d6\u6d88\u8ffd\u8e64\uff08\u5269 ${h} \u6642 ${m} \u5206\uff09</button>
         </div>`;
         return;
     }
     let maps = obelMapList().filter(x => (DB.maps[x.v] || []).some(id => DB.mobs[id] && !DB.mobs[id].boss));   
-    let mapOpts = '<option value="">— 選擇地區 —</option>' + maps.map(x => `<option value="${x.v}" ${_obelSel.map === x.v ? 'selected' : ''}>${x.t}</option>`).join('');
+    let mapOpts = '<option value="">\u2014 \u9078\u64c7\u5730\u5340 \u2014</option>' + maps.map(x => `<option value="${x.v}" ${_obelSel.map === x.v ? 'selected' : ''}>${x.t}</option>`).join('');
     let mobHtml = '';
     if(_obelSel.map && DB.maps[_obelSel.map]) {
         mobHtml = DB.maps[_obelSel.map].map(id => {
             let mb = DB.mobs[id]; if(!mb) return '';
             if(mb.boss) {
-                return `<label class="flex items-center gap-2 py-1 px-2 rounded opacity-50 cursor-not-allowed"><input type="checkbox" disabled> <span class="${getMobColor(mb.lv)}">${mb.n}</span> <span class="text-xs text-slate-500">Lv${mb.lv}</span> <span class="text-xs text-red-400">（頭目無法追蹤）</span></label>`;
+                return `<label class="flex items-center gap-2 py-1 px-2 rounded opacity-50 cursor-not-allowed"><input type="checkbox" disabled> <span class="${getMobColor(mb.lv)}">${mb.n}</span> <span class="text-xs text-slate-500">Lv${mb.lv}</span> <span class="text-xs text-red-400">\uff08\u982d\u76ee\u7121\u6cd5\u8ffd\u8e64\uff09</span></label>`;
             }
             let checked = _obelSel.mob === id;
             return `<label class="flex items-center gap-2 cursor-pointer py-1 px-2 rounded ${checked ? 'bg-sky-900/50' : ''}"><input type="checkbox" ${checked ? 'checked' : ''} onclick="onObelMobToggle('${id}')"> <span class="${getMobColor(mb.lv)}">${mb.n}</span> <span class="text-xs text-slate-500">Lv${mb.lv}</span></label>`;
@@ -864,10 +864,10 @@ function renderObelNPC(div) {
     let canStart = !!_obelSel.mob;
     div.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">奧貝勒：你想搜索哪一頭魔物？花費 100,000 金幣就能幫你追蹤。</div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u5967\u8c9d\u52d2\uff1a\u4f60\u60f3\u641c\u7d22\u54ea\u4e00\u982d\u9b54\u7269\uff1f\u82b1\u8cbb 100,000 \u91d1\u5e63\u5c31\u80fd\u5e6b\u4f60\u8ffd\u8e64\u3002</div>
             <select class="w-full bg-slate-900 border border-slate-600 text-white px-2 py-2 rounded text-sm" onchange="onObelMapChange(this.value)">${mapOpts}</select>
-            ${_obelSel.map ? `<div class="bg-slate-800/40 border border-slate-700 rounded p-2 max-h-60 overflow-y-auto flex flex-col gap-0.5">${mobHtml || '<span class="text-slate-500 text-sm">此地區無可追蹤的怪物</span>'}</div>` : ''}
-            <button class="btn ${canStart ? 'bg-red-700 hover:bg-red-600 border-red-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold" ${canStart ? '' : 'disabled'} onclick="obelStartTracking()">開始追蹤（消耗 100,000 金幣）</button>
+            ${_obelSel.map ? `<div class="bg-slate-800/40 border border-slate-700 rounded p-2 max-h-60 overflow-y-auto flex flex-col gap-0.5">${mobHtml || '<span class="text-slate-500 text-sm">\u6b64\u5730\u5340\u7121\u53ef\u8ffd\u8e64\u7684\u602a\u7269</span>'}</div>` : ''}
+            <button class="btn ${canStart ? 'bg-red-700 hover:bg-red-600 border-red-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold" ${canStart ? '' : 'disabled'} onclick="obelStartTracking()">\u958b\u59cb\u8ffd\u8e64\uff08\u6d88\u8017 100,000 \u91d1\u5e63\uff09</button>
         </div>`;
 }
 function onObelMapChange(v) { _obelSel.map = v; _obelSel.mob = ''; let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el); }
@@ -875,73 +875,73 @@ function onObelMobToggle(id) { if(DB.mobs[id] && DB.mobs[id].boss) return; _obel
 function obelStartTracking() {
     if(!_obelSel.mob || !_obelSel.map) return;
     const TRACKING_GOLD_COST = 100000;
-    if ((player.gold || 0) < TRACKING_GOLD_COST) { alert(`金幣不足，追蹤需要 ${TRACKING_GOLD_COST.toLocaleString()} 金幣。`); return; }
+    if ((player.gold || 0) < TRACKING_GOLD_COST) { alert(`\u91d1\u5e63\u4e0d\u8db3\uff0c\u8ffd\u8e64\u9700\u8981 ${TRACKING_GOLD_COST.toLocaleString()} \u91d1\u5e63\u3002`); return; }
     player.gold -= TRACKING_GOLD_COST;
     player.tracking = { map: _obelSel.map, mob: _obelSel.mob, until: Date.now() + 8 * 3600 * 1000 };
     _obelSel = { map: '', mob: '' };
     renderTabs(); saveGame();
-    logSys(`花費 ${TRACKING_GOLD_COST.toLocaleString()} 金幣，奧貝勒開始追蹤 <span class="text-amber-300 font-bold">${(DB.mobs[player.tracking.mob] || {}).n}</span>，持續 8 小時。`);
+    logSys(`\u82b1\u8cbb ${TRACKING_GOLD_COST.toLocaleString()} \u91d1\u5e63\uff0c\u5967\u8c9d\u52d2\u958b\u59cb\u8ffd\u8e64 <span class="text-amber-300 font-bold">${(DB.mobs[player.tracking.mob] || {}).n}</span>\uff0c\u6301\u7e8c 8 \u5c0f\u6642\u3002`);
     let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el);
     updateUI();
 }
 function obelCancelTracking() {
-    if(!confirm('確定要取消追蹤嗎？（已支付的金幣不會退還）')) return;
+    if(!confirm('\u78ba\u5b9a\u8981\u53d6\u6d88\u8ffd\u8e64\u55ce\uff1f\uff08\u5df2\u652f\u4ed8\u7684\u91d1\u5e63\u4e0d\u6703\u9000\u9084\uff09')) return;
     player.tracking = null;
     saveGame();
-    logSys('已取消追蹤。');
+    logSys('\u5df2\u53d6\u6d88\u8ffd\u8e64\u3002');
     let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el);
 }
 function renderIsmaelExchange(el) {
     let sw = invCountId('scroll_weapon'), sa = invCountId('scroll_armor');   
     let swc = invCountId('scroll_weapon_c'), sac = invCountId('scroll_armor_c');
     let accOk = ismaelAccAvailable();
-    let accTxt = accOk ? '' : `（購買冷卻尚餘 ${ismaelAccCooldownText()}）`;
+    let accTxt = accOk ? '' : `\uff08\u8cfc\u8cb7\u51b7\u537b\u5c1a\u9918 ${ismaelAccCooldownText()}\uff09`;
     el.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">伊賽馬利：需要稀有的卷軸嗎？我這裡能交換（背包與倉庫的卷軸皆可使用）。</div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u4f0a\u8cfd\u99ac\u5229\uff1a\u9700\u8981\u7a00\u6709\u7684\u5377\u8ef8\u55ce\uff1f\u6211\u9019\u88e1\u80fd\u4ea4\u63db\uff08\u80cc\u5305\u8207\u5009\u5eab\u7684\u5377\u8ef8\u7686\u53ef\u4f7f\u7528\uff09\u3002</div>
             ${(typeof trialQtyBar === 'function') ? trialQtyBar() : ''}
-            <div class="text-xs text-slate-400 -mt-2">🆕 兌換數量共用上方數量列，並自動以「可負擔上限」為準（飾品卷軸購買除外）。</div>
+            <div class="text-xs text-slate-400 -mt-2">\ud83c\udd95 \u514c\u63db\u6578\u91cf\u5171\u7528\u4e0a\u65b9\u6578\u91cf\u5217\uff0c\u4e26\u81ea\u52d5\u4ee5\u300c\u53ef\u8ca0\u64d4\u4e0a\u9650\u300d\u70ba\u6e96\uff08\u98fe\u54c1\u5377\u8ef8\u8cfc\u8cb7\u9664\u5916\uff09\u3002</div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">100 張 <span class="text-sky-300">對武器施法的卷軸</span> → 1 張 <span class="text-amber-300 font-bold">祝福的 對武器施法的卷軸</span><br><span class="text-xs text-slate-400">持有：${sw} 張（無次數限制）</span></div>
-                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelExchange('weapon')">兌換</button>
+                <div class="text-sm text-slate-200 leading-relaxed">100 \u5f35 <span class="text-sky-300">\u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8</span> \u2192 1 \u5f35 <span class="text-amber-300 font-bold">\u795d\u798f\u7684 \u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u6301\u6709\uff1a${sw} \u5f35\uff08\u7121\u6b21\u6578\u9650\u5236\uff09</span></div>
+                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelExchange('weapon')">\u514c\u63db</button>
             </div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">100 張 <span class="text-sky-300">對盔甲施法的卷軸</span> → 1 張 <span class="text-amber-300 font-bold">祝福的 對盔甲施法的卷軸</span><br><span class="text-xs text-slate-400">持有：${sa} 張（無次數限制）</span></div>
-                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelExchange('armor')">兌換</button>
+                <div class="text-sm text-slate-200 leading-relaxed">100 \u5f35 <span class="text-sky-300">\u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8</span> \u2192 1 \u5f35 <span class="text-amber-300 font-bold">\u795d\u798f\u7684 \u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u6301\u6709\uff1a${sa} \u5f35\uff08\u7121\u6b21\u6578\u9650\u5236\uff09</span></div>
+                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelExchange('armor')">\u514c\u63db</button>
             </div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">100 張 <span class="text-sky-300">對武器施法的卷軸</span> → 1 張 <span class="c-cursed">詛咒的 對武器施法的卷軸</span><br><span class="text-xs text-slate-400">持有：${sw} 張（無次數限制）</span></div>
-                <button class="btn bg-purple-800 hover:bg-purple-700 border-purple-500 py-2 px-4 font-bold shrink-0" onclick="ismaelMakeCursed('weapon')">兌換</button>
+                <div class="text-sm text-slate-200 leading-relaxed">100 \u5f35 <span class="text-sky-300">\u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8</span> \u2192 1 \u5f35 <span class="c-cursed">\u8a5b\u5492\u7684 \u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u6301\u6709\uff1a${sw} \u5f35\uff08\u7121\u6b21\u6578\u9650\u5236\uff09</span></div>
+                <button class="btn bg-purple-800 hover:bg-purple-700 border-purple-500 py-2 px-4 font-bold shrink-0" onclick="ismaelMakeCursed('weapon')">\u514c\u63db</button>
             </div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">100 張 <span class="text-sky-300">對盔甲施法的卷軸</span> → 1 張 <span class="c-cursed">詛咒的 對盔甲施法的卷軸</span><br><span class="text-xs text-slate-400">持有：${sa} 張（無次數限制）</span></div>
-                <button class="btn bg-purple-800 hover:bg-purple-700 border-purple-500 py-2 px-4 font-bold shrink-0" onclick="ismaelMakeCursed('armor')">兌換</button>
+                <div class="text-sm text-slate-200 leading-relaxed">100 \u5f35 <span class="text-sky-300">\u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8</span> \u2192 1 \u5f35 <span class="c-cursed">\u8a5b\u5492\u7684 \u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u6301\u6709\uff1a${sa} \u5f35\uff08\u7121\u6b21\u6578\u9650\u5236\uff09</span></div>
+                <button class="btn bg-purple-800 hover:bg-purple-700 border-purple-500 py-2 px-4 font-bold shrink-0" onclick="ismaelMakeCursed('armor')">\u514c\u63db</button>
             </div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">3 張 <span class="c-cursed">詛咒的 對武器施法的卷軸</span> → 1 張 <span class="text-amber-300 font-bold">祝福的 對武器施法的卷軸</span><br><span class="text-xs text-slate-400">持有：${swc} 張（無次數限制）</span></div>
-                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelCursedExchange('weapon')">兌換</button>
+                <div class="text-sm text-slate-200 leading-relaxed">3 \u5f35 <span class="c-cursed">\u8a5b\u5492\u7684 \u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8</span> \u2192 1 \u5f35 <span class="text-amber-300 font-bold">\u795d\u798f\u7684 \u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u6301\u6709\uff1a${swc} \u5f35\uff08\u7121\u6b21\u6578\u9650\u5236\uff09</span></div>
+                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelCursedExchange('weapon')">\u514c\u63db</button>
             </div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">3 張 <span class="c-cursed">詛咒的 對盔甲施法的卷軸</span> → 1 張 <span class="text-amber-300 font-bold">祝福的 對盔甲施法的卷軸</span><br><span class="text-xs text-slate-400">持有：${sac} 張（無次數限制）</span></div>
-                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelCursedExchange('armor')">兌換</button>
+                <div class="text-sm text-slate-200 leading-relaxed">3 \u5f35 <span class="c-cursed">\u8a5b\u5492\u7684 \u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8</span> \u2192 1 \u5f35 <span class="text-amber-300 font-bold">\u795d\u798f\u7684 \u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u6301\u6709\uff1a${sac} \u5f35\uff08\u7121\u6b21\u6578\u9650\u5236\uff09</span></div>
+                <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-4 font-bold shrink-0" onclick="ismaelCursedExchange('armor')">\u514c\u63db</button>
             </div>
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">1,000,000 金幣 → 1 張 <span class="text-sky-300 font-bold">對飾品施法的卷軸</span><br><span class="text-xs text-slate-400">購買後 24 小時可再次購買 ${accTxt}</span></div>
-                <button class="btn ${!accOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : 'bg-yellow-700 hover:bg-yellow-600 border-yellow-500'} py-2 px-4 font-bold shrink-0" ${!accOk ? 'disabled' : ''} onclick="ismaelBuyAcc()">購買</button>
+                <div class="text-sm text-slate-200 leading-relaxed">1,000,000 \u91d1\u5e63 \u2192 1 \u5f35 <span class="text-sky-300 font-bold">\u5c0d\u98fe\u54c1\u65bd\u6cd5\u7684\u5377\u8ef8</span><br><span class="text-xs text-slate-400">\u8cfc\u8cb7\u5f8c 24 \u5c0f\u6642\u53ef\u518d\u6b21\u8cfc\u8cb7 ${accTxt}</span></div>
+                <button class="btn ${!accOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : 'bg-yellow-700 hover:bg-yellow-600 border-yellow-500'} py-2 px-4 font-bold shrink-0" ${!accOk ? 'disabled' : ''} onclick="ismaelBuyAcc()">\u8cfc\u8cb7</button>
             </div>
         </div>`;
 }
 function ismaelExchange(kind) {   
     let id = kind === 'weapon' ? 'scroll_weapon' : 'scroll_armor';
     let outId = kind === 'weapon' ? 'scroll_weapon_b' : 'scroll_armor_b';
-    let nm = kind === 'weapon' ? '對武器施法的卷軸' : '對盔甲施法的卷軸';
+    let nm = kind === 'weapon' ? '\u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8' : '\u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8';
     let have = invCountId(id), maxAff = Math.floor(have / 100);
-    if (maxAff < 1) { alert(`${nm} 不足 100 張（背包＋倉庫共 ${have} 張）。`); return; }
+    if (maxAff < 1) { alert(`${nm} \u4e0d\u8db3 100 \u5f35\uff08\u80cc\u5305\uff0b\u5009\u5eab\u5171 ${have} \u5f35\uff09\u3002`); return; }
     let n = Math.min((typeof trialQtyVal === 'function') ? trialQtyVal() : 1, maxAff);
     consumeMaterialById(id, 100 * n);   
     gainItem(outId, n, true, true);
     renderTabs();
-    logSys(`以 ${100 * n} 張 ${nm} 兌換了 ${n} 張 <span class="text-amber-300 font-bold">祝福的 ${nm}</span>。`);
+    logSys(`\u4ee5 ${100 * n} \u5f35 ${nm} \u514c\u63db\u4e86 ${n} \u5f35 <span class="text-amber-300 font-bold">\u795d\u798f\u7684 ${nm}</span>\u3002`);
     updateUI(); saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
 }
@@ -949,14 +949,14 @@ function ismaelExchange(kind) {
 function ismaelMakeCursed(kind) {
     let id = kind === 'weapon' ? 'scroll_weapon' : 'scroll_armor';
     let outId = kind === 'weapon' ? 'scroll_weapon_c' : 'scroll_armor_c';
-    let nm = kind === 'weapon' ? '對武器施法的卷軸' : '對盔甲施法的卷軸';
+    let nm = kind === 'weapon' ? '\u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8' : '\u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8';
     let have = invCountId(id), maxAff = Math.floor(have / 100);
-    if (maxAff < 1) { alert(`${nm} 不足 100 張（背包＋倉庫共 ${have} 張）。`); return; }
+    if (maxAff < 1) { alert(`${nm} \u4e0d\u8db3 100 \u5f35\uff08\u80cc\u5305\uff0b\u5009\u5eab\u5171 ${have} \u5f35\uff09\u3002`); return; }
     let n = Math.min((typeof trialQtyVal === 'function') ? trialQtyVal() : 1, maxAff);
     consumeMaterialById(id, 100 * n);   
     gainItem(outId, n, true, true);
     renderTabs();
-    logSys(`以 ${100 * n} 張 ${nm} 兌換了 ${n} 張 <span class="c-cursed">詛咒的 ${nm}</span>。`);
+    logSys(`\u4ee5 ${100 * n} \u5f35 ${nm} \u514c\u63db\u4e86 ${n} \u5f35 <span class="c-cursed">\u8a5b\u5492\u7684 ${nm}</span>\u3002`);
     updateUI(); saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
 }
@@ -964,14 +964,14 @@ function ismaelMakeCursed(kind) {
 function ismaelCursedExchange(kind) {
     let id = kind === 'weapon' ? 'scroll_weapon_c' : 'scroll_armor_c';
     let outId = kind === 'weapon' ? 'scroll_weapon_b' : 'scroll_armor_b';
-    let nm = kind === 'weapon' ? '對武器施法的卷軸' : '對盔甲施法的卷軸';
+    let nm = kind === 'weapon' ? '\u5c0d\u6b66\u5668\u65bd\u6cd5\u7684\u5377\u8ef8' : '\u5c0d\u76d4\u7532\u65bd\u6cd5\u7684\u5377\u8ef8';
     let have = invCountId(id), maxAff = Math.floor(have / 3);
-    if (maxAff < 1) { alert(`詛咒的 ${nm} 不足 3 張（背包＋倉庫共 ${have} 張）。`); return; }
+    if (maxAff < 1) { alert(`\u8a5b\u5492\u7684 ${nm} \u4e0d\u8db3 3 \u5f35\uff08\u80cc\u5305\uff0b\u5009\u5eab\u5171 ${have} \u5f35\uff09\u3002`); return; }
     let n = Math.min((typeof trialQtyVal === 'function') ? trialQtyVal() : 1, maxAff);
     consumeMaterialById(id, 3 * n);   
     gainItem(outId, n, true, true);
     renderTabs();
-    logSys(`以 ${3 * n} 張 <span class="c-cursed">詛咒的 ${nm}</span> 兌換了 ${n} 張 <span class="text-amber-300 font-bold">祝福的 ${nm}</span>。`);
+    logSys(`\u4ee5 ${3 * n} \u5f35 <span class="c-cursed">\u8a5b\u5492\u7684 ${nm}</span> \u514c\u63db\u4e86 ${n} \u5f35 <span class="text-amber-300 font-bold">\u795d\u798f\u7684 ${nm}</span>\u3002`);
     updateUI(); saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
 }
@@ -982,25 +982,25 @@ function ismaelCursedExchange(kind) {
 
 
 const ATTR_SCROLLS = {
-    fire:  { id: 'scroll_attr_fire',  n: '火之武器強化卷軸', btn: 'bg-red-900 border-red-500 text-red-200 hover:bg-red-800' },
-    water: { id: 'scroll_attr_water', n: '水之武器強化卷軸', btn: 'bg-blue-900 border-blue-500 text-blue-200 hover:bg-blue-800' },
-    wind:  { id: 'scroll_attr_wind',  n: '風之武器強化卷軸', btn: 'bg-green-900 border-green-500 text-green-200 hover:bg-green-800' },
-    earth: { id: 'scroll_attr_earth', n: '地之武器強化卷軸', btn: 'bg-amber-900 border-amber-600 text-amber-200 hover:bg-amber-800' },
+    fire:  { id: 'scroll_attr_fire',  n: '\u706b\u4e4b\u6b66\u5668\u5f37\u5316\u5377\u8ef8', btn: 'bg-red-900 border-red-500 text-red-200 hover:bg-red-800' },
+    water: { id: 'scroll_attr_water', n: '\u6c34\u4e4b\u6b66\u5668\u5f37\u5316\u5377\u8ef8', btn: 'bg-blue-900 border-blue-500 text-blue-200 hover:bg-blue-800' },
+    wind:  { id: 'scroll_attr_wind',  n: '\u98a8\u4e4b\u6b66\u5668\u5f37\u5316\u5377\u8ef8', btn: 'bg-green-900 border-green-500 text-green-200 hover:bg-green-800' },
+    earth: { id: 'scroll_attr_earth', n: '\u5730\u4e4b\u6b66\u5668\u5f37\u5316\u5377\u8ef8', btn: 'bg-amber-900 border-amber-600 text-amber-200 hover:bg-amber-800' },
 };
 function doBianAttr(slotKey, ele) {
     let item = player.eq[slotKey];
-    if (!item) { logSys('該欄位沒有裝備武器。'); return; }
+    if (!item) { logSys('\u8a72\u6b04\u4f4d\u6c92\u6709\u88dd\u5099\u6b66\u5668\u3002'); return; }
     let d = DB.items[item.id];
-    if (!d || d.type !== 'wpn') { logSys('只能對武器賦予屬性。'); return; }
-    if (isRelic(d)) { logSys('<span class="c-relic">遺物無法賦予屬性。</span>'); return; }   
+    if (!d || d.type !== 'wpn') { logSys('\u53ea\u80fd\u5c0d\u6b66\u5668\u8ce6\u4e88\u5c6c\u6027\u3002'); return; }
+    if (isRelic(d)) { logSys('<span class="c-relic">\u907a\u7269\u7121\u6cd5\u8ce6\u4e88\u5c6c\u6027\u3002</span>'); return; }   
     let cfg = ATTR_SCROLLS[ele]; if (!cfg) return;
     let sc = player.inv.find(i => i.id === cfg.id);
-    if (!sc || sc.cnt < 1) { logSys(`<span class="text-red-400">缺少 ${cfg.n}。</span>`); return; }
+    if (!sc || sc.cnt < 1) { logSys(`<span class="text-red-400">\u7f3a\u5c11 ${cfg.n}\u3002</span>`); return; }
     let cur = getAttrAffix(item.attr);
     let same = !!(cur && cur.ele === ele);
     let nextTier = same ? cur.tier + 1 : 1;   
     if (same && cur.tier >= 5) {
-        if (weaponHasBaseTriggeredSkill(d, item.id)) { logSys('<span class="text-amber-300">此武器無法附加魔法。</span>'); return; }   
+        if (weaponHasBaseTriggeredSkill(d, item.id)) { logSys('<span class="text-amber-300">\u6b64\u6b66\u5668\u7121\u6cd5\u9644\u52a0\u9b54\u6cd5\u3002</span>'); return; }   
         let pool = ATTR_MAGIC_SKILLS[ele] || [];
         if (!pool.length) return;
         let oldMagic = getAttrMagicProc(item);
@@ -1013,13 +1013,13 @@ function doBianAttr(slotKey, ele) {
             item.attrMagic = picked.skId;
             item.attrMagicStar = nextStar;
             let skName = (DB.skills[picked.skId] && DB.skills[picked.skId].n) || picked.skId;
-            let stars = '★'.repeat(nextStar);
-            let result = !oldMagic ? `獲得 ${stars} ${skName}` :
-                sameMagic ? (nextStar > oldStar ? `${skName} 升為 ${stars}` : `${skName} 維持 ${stars}`) :
-                    `改為 ★ ${skName}`;
-            logSys(`<span class="text-yellow-300 font-bold">${oldMagic ? '重抽' : '附加'}魔法成功！</span>${getItemFullName(item)} ${result}，「攻擊時 ${picked.rate * nextStar}% 機率觸發」。`);
+            let stars = '\u2605'.repeat(nextStar);
+            let result = !oldMagic ? `\u7372\u5f97 ${stars} ${skName}` :
+                sameMagic ? (nextStar > oldStar ? `${skName} \u5347\u70ba ${stars}` : `${skName} \u7dad\u6301 ${stars}`) :
+                    `\u6539\u70ba \u2605 ${skName}`;
+            logSys(`<span class="text-yellow-300 font-bold">${oldMagic ? '\u91cd\u62bd' : '\u9644\u52a0'}\u9b54\u6cd5\u6210\u529f\uff01</span>${getItemFullName(item)} ${result}\uff0c\u300c\u653b\u64ca\u6642 ${picked.rate * nextStar}% \u6a5f\u7387\u89f8\u767c\u300d\u3002`);
         } else {
-            logSys(`<span class="text-slate-400">碧恩：魔法刻印沒有回應……${oldMagic ? '原有附加魔法保持不變，' : ''}僅消耗 1 張 ${cfg.n}。</span>`);
+            logSys(`<span class="text-slate-400">\u78a7\u6069\uff1a\u9b54\u6cd5\u523b\u5370\u6c92\u6709\u56de\u61c9\u2026\u2026${oldMagic ? '\u539f\u6709\u9644\u52a0\u9b54\u6cd5\u4fdd\u6301\u4e0d\u8b8a\uff0c' : ''}\u50c5\u6d88\u8017 1 \u5f35 ${cfg.n}\u3002</span>`);
         }
         calcStats(); updateUI(); renderTabs(true); saveGame();
         let _e5 = document.getElementById('interaction-content'); if (_e5) renderBianAttr(_e5);
@@ -1028,17 +1028,17 @@ function doBianAttr(slotKey, ele) {
     let en = Number(item.en) || 0;
     
     let noEnhFree = !!d.noEnhance;   
-    if (nextTier === 4 && en < 10 && !noEnhFree) { logSys('<span class="text-amber-300">武器需 +10 以上才能衝屬性第四階。</span>'); return; }   
-    if (nextTier === 5 && en < 11 && !noEnhFree) { logSys('<span class="text-amber-300">武器需 +11 以上才能衝屬性第五階。</span>'); return; }   
+    if (nextTier === 4 && en < 10 && !noEnhFree) { logSys('<span class="text-amber-300">\u6b66\u5668\u9700 +10 \u4ee5\u4e0a\u624d\u80fd\u885d\u5c6c\u6027\u7b2c\u56db\u968e\u3002</span>'); return; }   
+    if (nextTier === 5 && en < 11 && !noEnhFree) { logSys('<span class="text-amber-300">\u6b66\u5668\u9700 +11 \u4ee5\u4e0a\u624d\u80fd\u885d\u5c6c\u6027\u7b2c\u4e94\u968e\u3002</span>'); return; }   
     sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid);
     if (Math.random() < 0.07) {   
         let oldMagic = getAttrMagicProc(item);
         item.attr = ATTR_ELE_PREFIX[ele] + nextTier;
         if (!same && (item.attrMagic || item.attrMagicStar)) { delete item.attrMagic; delete item.attrMagicStar; }   
         let aff = getAttrAffix(item.attr);
-        logSys(`<span class="text-yellow-300 font-bold">賦予屬性成功！</span>碧恩將 <span class="c-attr-${attrCanon(item.attr)}">${aff.n}</span> 之力銘刻於武器 → ${getItemFullName(item)}（屬性第${aff.tier}階：額外傷害+${aff.dmg}、額外魔法點數+${aff.mp}）。${!same && oldMagic ? '<span class="text-slate-400"> 原有附加魔法已隨屬性轉換消失。</span>' : ''}`);
+        logSys(`<span class="text-yellow-300 font-bold">\u8ce6\u4e88\u5c6c\u6027\u6210\u529f\uff01</span>\u78a7\u6069\u5c07 <span class="c-attr-${attrCanon(item.attr)}">${aff.n}</span> \u4e4b\u529b\u9298\u523b\u65bc\u6b66\u5668 \u2192 ${getItemFullName(item)}\uff08\u5c6c\u6027\u7b2c${aff.tier}\u968e\uff1a\u984d\u5916\u50b7\u5bb3+${aff.dmg}\u3001\u984d\u5916\u9b54\u6cd5\u9ede\u6578+${aff.mp}\uff09\u3002${!same && oldMagic ? '<span class="text-slate-400"> \u539f\u6709\u9644\u52a0\u9b54\u6cd5\u5df2\u96a8\u5c6c\u6027\u8f49\u63db\u6d88\u5931\u3002</span>' : ''}`);
     } else {
-        logSys(`<span class="text-slate-400">碧恩：元素之力潰散了……賦予屬性失敗（僅消耗 1 張 ${cfg.n}，武器安然無恙）。</span>`);
+        logSys(`<span class="text-slate-400">\u78a7\u6069\uff1a\u5143\u7d20\u4e4b\u529b\u6f70\u6563\u4e86\u2026\u2026\u8ce6\u4e88\u5c6c\u6027\u5931\u6557\uff08\u50c5\u6d88\u8017 1 \u5f35 ${cfg.n}\uff0c\u6b66\u5668\u5b89\u7136\u7121\u6059\uff09\u3002</span>`);
     }
     calcStats(); updateUI(); renderTabs(true); saveGame();
     let _e = document.getElementById('interaction-content'); if (_e) renderBianAttr(_e);
@@ -1046,42 +1046,42 @@ function doBianAttr(slotKey, ele) {
 
 function doBianUncurse(slotKey) {
     let item = player.eq[slotKey];
-    if (!item) { logSys('該欄位沒有裝備。'); return; }
-    if (item.bless !== 'cursed') { logSys('該裝備沒有詛咒。'); return; }
+    if (!item) { logSys('\u8a72\u6b04\u4f4d\u6c92\u6709\u88dd\u5099\u3002'); return; }
+    if (item.bless !== 'cursed') { logSys('\u8a72\u88dd\u5099\u6c92\u6709\u8a5b\u5492\u3002'); return; }
     let sc = player.inv.find(i => i.id === 'new_item_uncurse');
     if (sc && sc.cnt >= 1) {
         sc.cnt--; if (sc.cnt <= 0) player.inv = player.inv.filter(i => i.uid !== sc.uid);
     } else if ((player.gold || 0) >= 1000000) {
         player.gold -= 1000000;
-        logSys('花費 1,000,000 金幣請碧恩淨化詛咒。');
+        logSys('\u82b1\u8cbb 1,000,000 \u91d1\u5e63\u8acb\u78a7\u6069\u6de8\u5316\u8a5b\u5492\u3002');
     } else {
-        logSys(`<span class="text-red-400">缺少 解除詛咒的卷軸（或 1,000,000 金幣）。</span>`); return;
+        logSys(`<span class="text-red-400">\u7f3a\u5c11 \u89e3\u9664\u8a5b\u5492\u7684\u5377\u8ef8\uff08\u6216 1,000,000 \u91d1\u5e63\uff09\u3002</span>`); return;
     }
     item.bless = false;   
     calcStats(); updateUI(); renderTabs(true); saveGame();
-    logSys(`碧恩為你的裝備解除了詛咒 → ${getItemFullName(item)}。`);
+    logSys(`\u78a7\u6069\u70ba\u4f60\u7684\u88dd\u5099\u89e3\u9664\u4e86\u8a5b\u5492 \u2192 ${getItemFullName(item)}\u3002`);
     let _e = document.getElementById('interaction-content'); if (_e) renderBianAttr(_e);
 }
 function renderBianAttr(el) {
     
-    let slots = [{ k: 'wpn', n: '武器' }];
-    if (player.eq && player.eq.offwpn) slots.push({ k: 'offwpn', n: '副手武器' });
+    let slots = [{ k: 'wpn', n: '\u6b66\u5668' }];
+    if (player.eq && player.eq.offwpn) slots.push({ k: 'offwpn', n: '\u526f\u624b\u6b66\u5668' });
     let cnt = id => { let it = player.inv.find(i => i.id === id); return it ? it.cnt : 0; };
     let rows = slots.map(sl => {
         let it = player.eq[sl.k];
-        let name = it ? getItemFullName(it) : '<span class="text-slate-500">（未裝備）</span>';
+        let name = it ? getItemFullName(it) : '<span class="text-slate-500">\uff08\u672a\u88dd\u5099\uff09</span>';
         let cur = it && getAttrAffix(it.attr);
-        let curTxt = cur ? `<span class="c-attr-${attrCanon(it.attr)}">${cur.n}（第${cur.tier}階）</span>` : '<span class="text-slate-500">無屬性</span>';
+        let curTxt = cur ? `<span class="c-attr-${attrCanon(it.attr)}">${cur.n}\uff08\u7b2c${cur.tier}\u968e\uff09</span>` : '<span class="text-slate-500">\u7121\u5c6c\u6027</span>';
         let magic = it && getAttrMagicProc(it);
-        if (magic) curTxt += `｜<span class="text-yellow-300">${'★'.repeat(magic.star)} ${(DB.skills[magic.skId] && DB.skills[magic.skId].n) || magic.skId} ${magic.rate}%</span>`;
+        if (magic) curTxt += `\uff5c<span class="text-yellow-300">${'\u2605'.repeat(magic.star)} ${(DB.skills[magic.skId] && DB.skills[magic.skId].n) || magic.skId} ${magic.rate}%</span>`;
         let btns = it ? Object.keys(ATTR_SCROLLS).map(e2 => {
             let c = ATTR_SCROLLS[e2], have = cnt(c.id);
             return have > 0
-                ? `<button class="btn py-1 px-2 text-xs font-bold shrink-0 ${c.btn}" onclick="doBianAttr('${sl.k}','${e2}')">${c.n.slice(0, 2)}強化 (${have})</button>`
-                : `<button class="btn py-1 px-2 text-xs font-bold shrink-0 bg-slate-700 border-slate-600 text-slate-500 cursor-not-allowed" disabled title="缺少 ${c.n}">${c.n.slice(0, 2)}強化 (0)</button>`;
+                ? `<button class="btn py-1 px-2 text-xs font-bold shrink-0 ${c.btn}" onclick="doBianAttr('${sl.k}','${e2}')">${c.n.slice(0, 2)}\u5f37\u5316 (${have})</button>`
+                : `<button class="btn py-1 px-2 text-xs font-bold shrink-0 bg-slate-700 border-slate-600 text-slate-500 cursor-not-allowed" disabled title="\u7f3a\u5c11 ${c.n}">${c.n.slice(0, 2)}\u5f37\u5316 (0)</button>`;
         }).join('') : '';
         return `<div class="flex flex-col gap-1 bg-slate-800/60 border border-slate-600 rounded p-2 text-sm">
-            <span style="overflow-wrap:anywhere"><b class="text-amber-300">${sl.n}</b>：${name}｜${curTxt}</span>
+            <span style="overflow-wrap:anywhere"><b class="text-amber-300">${sl.n}</b>\uff1a${name}\uff5c${curTxt}</span>
             <div class="flex items-center gap-1 flex-wrap">${btns}</div>
         </div>`;
     }).join('');
@@ -1089,28 +1089,28 @@ function renderBianAttr(el) {
     let cursedRows = Object.keys(player.eq).filter(k => player.eq[k] && player.eq[k].bless === 'cursed').map(k => {
         return `<div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-red-900 rounded p-2 text-sm">
             <span class="truncate">${getItemFullName(player.eq[k])}</span>
-            <button class="btn py-1 px-2 text-sm font-bold shrink-0 bg-cyan-800 border-cyan-500 text-cyan-100" onclick="doBianUncurse('${k}')">解除詛咒</button>
+            <button class="btn py-1 px-2 text-sm font-bold shrink-0 bg-cyan-800 border-cyan-500 text-cyan-100" onclick="doBianUncurse('${k}')">\u89e3\u9664\u8a5b\u5492</button>
         </div>`;
     }).join('');
     el.innerHTML = `
         <div class="flex flex-col gap-2 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">碧恩：我能將四大元素之力銘刻於你手中的武器。屬性提升成功率為 <b>7%</b>；第5階使用同屬性卷軸附加／重抽魔法的成功率為 <b>1%</b>。失敗僅消耗卷軸，武器不會消失。</div>
-            <div class="text-xs text-slate-400">無屬性成功→第1階；同屬性成功→提升1階（最高5階）；<b>不同屬性成功→變成該屬性第1階</b>。衝第4階需武器+10以上、第5階需+11以上（<b>無法強化的武器如古老的劍／古老的巨劍免此門檻</b>）。第1~5階：額外傷害/額外魔法點數 +1/+3/+5/+7/+9，一般攻擊轉為該屬性。</div>
-            <div class="text-xs text-slate-400">只有本身沒有攻擊／命中觸發技能的非遺物武器可附加魔法；成功時從該屬性5種魔法中抽選。同技能升1星並使觸發率乘上星數，最高3星；抽到不同技能則改為新技能1星。</div>
-            <div class="text-xs text-slate-400">持有卷軸：<span class="c-attr-fr3">火 ${cnt('scroll_attr_fire')}</span>｜<span class="c-attr-wa3">水 ${cnt('scroll_attr_water')}</span>｜<span class="c-attr-wi3">風 ${cnt('scroll_attr_wind')}</span>｜<span class="c-attr-ea3">地 ${cnt('scroll_attr_earth')}</span></div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u78a7\u6069\uff1a\u6211\u80fd\u5c07\u56db\u5927\u5143\u7d20\u4e4b\u529b\u9298\u523b\u65bc\u4f60\u624b\u4e2d\u7684\u6b66\u5668\u3002\u5c6c\u6027\u63d0\u5347\u6210\u529f\u7387\u70ba <b>7%</b>\uff1b\u7b2c5\u968e\u4f7f\u7528\u540c\u5c6c\u6027\u5377\u8ef8\u9644\u52a0\uff0f\u91cd\u62bd\u9b54\u6cd5\u7684\u6210\u529f\u7387\u70ba <b>1%</b>\u3002\u5931\u6557\u50c5\u6d88\u8017\u5377\u8ef8\uff0c\u6b66\u5668\u4e0d\u6703\u6d88\u5931\u3002</div>
+            <div class="text-xs text-slate-400">\u7121\u5c6c\u6027\u6210\u529f\u2192\u7b2c1\u968e\uff1b\u540c\u5c6c\u6027\u6210\u529f\u2192\u63d0\u53471\u968e\uff08\u6700\u9ad85\u968e\uff09\uff1b<b>\u4e0d\u540c\u5c6c\u6027\u6210\u529f\u2192\u8b8a\u6210\u8a72\u5c6c\u6027\u7b2c1\u968e</b>\u3002\u885d\u7b2c4\u968e\u9700\u6b66\u5668+10\u4ee5\u4e0a\u3001\u7b2c5\u968e\u9700+11\u4ee5\u4e0a\uff08<b>\u7121\u6cd5\u5f37\u5316\u7684\u6b66\u5668\u5982\u53e4\u8001\u7684\u528d\uff0f\u53e4\u8001\u7684\u5de8\u528d\u514d\u6b64\u9580\u6abb</b>\uff09\u3002\u7b2c1~5\u968e\uff1a\u984d\u5916\u50b7\u5bb3/\u984d\u5916\u9b54\u6cd5\u9ede\u6578 +1/+3/+5/+7/+9\uff0c\u4e00\u822c\u653b\u64ca\u8f49\u70ba\u8a72\u5c6c\u6027\u3002</div>
+            <div class="text-xs text-slate-400">\u53ea\u6709\u672c\u8eab\u6c92\u6709\u653b\u64ca\uff0f\u547d\u4e2d\u89f8\u767c\u6280\u80fd\u7684\u975e\u907a\u7269\u6b66\u5668\u53ef\u9644\u52a0\u9b54\u6cd5\uff1b\u6210\u529f\u6642\u5f9e\u8a72\u5c6c\u60275\u7a2e\u9b54\u6cd5\u4e2d\u62bd\u9078\u3002\u540c\u6280\u80fd\u53471\u661f\u4e26\u4f7f\u89f8\u767c\u7387\u4e58\u4e0a\u661f\u6578\uff0c\u6700\u9ad83\u661f\uff1b\u62bd\u5230\u4e0d\u540c\u6280\u80fd\u5247\u6539\u70ba\u65b0\u6280\u80fd1\u661f\u3002</div>
+            <div class="text-xs text-slate-400">\u6301\u6709\u5377\u8ef8\uff1a<span class="c-attr-fr3">\u706b ${cnt('scroll_attr_fire')}</span>\uff5c<span class="c-attr-wa3">\u6c34 ${cnt('scroll_attr_water')}</span>\uff5c<span class="c-attr-wi3">\u98a8 ${cnt('scroll_attr_wind')}</span>\uff5c<span class="c-attr-ea3">\u5730 ${cnt('scroll_attr_earth')}</span></div>
             ${rows}
-            ${cursedRows ? `<div class="text-xs text-slate-400 mt-1">被詛咒的裝備（優先消耗 解除詛咒的卷軸，持有 ${cnt('new_item_uncurse')}；無卷軸時花費 100 萬金幣）：</div>${cursedRows}` : ''}
+            ${cursedRows ? `<div class="text-xs text-slate-400 mt-1">\u88ab\u8a5b\u5492\u7684\u88dd\u5099\uff08\u512a\u5148\u6d88\u8017 \u89e3\u9664\u8a5b\u5492\u7684\u5377\u8ef8\uff0c\u6301\u6709 ${cnt('new_item_uncurse')}\uff1b\u7121\u5377\u8ef8\u6642\u82b1\u8cbb 100 \u842c\u91d1\u5e63\uff09\uff1a</div>${cursedRows}` : ''}
         </div>`;
 }
 function ismaelBuyAcc() {
-    if (!ismaelAccAvailable()) { alert(`購買冷卻中，尚餘 ${ismaelAccCooldownText()}。`); return; }
-    if (player.gold < 1000000) { alert(`金幣不足（需 1,000,000，目前 ${player.gold.toLocaleString()}）。`); return; }
+    if (!ismaelAccAvailable()) { alert(`\u8cfc\u8cb7\u51b7\u537b\u4e2d\uff0c\u5c1a\u9918 ${ismaelAccCooldownText()}\u3002`); return; }
+    if (player.gold < 1000000) { alert(`\u91d1\u5e63\u4e0d\u8db3\uff08\u9700 1,000,000\uff0c\u76ee\u524d ${player.gold.toLocaleString()}\uff09\u3002`); return; }
     player.gold -= 1000000;
     gainItem('scroll_acc', 1, true, true);
     if (!player.siege || typeof player.siege !== 'object') player.siege = {};
     player.siege.accCdUntil = Date.now() + 24 * 3600 * 1000;
     saveGame();   
-    logSys('花費 1,000,000 金幣購買了 1 張 <span class="text-sky-300 font-bold">對飾品施法的卷軸</span>。（24 小時後可再次購買）');
+    logSys('\u82b1\u8cbb 1,000,000 \u91d1\u5e63\u8cfc\u8cb7\u4e86 1 \u5f35 <span class="text-sky-300 font-bold">\u5c0d\u98fe\u54c1\u65bd\u6cd5\u7684\u5377\u8ef8</span>\u3002\uff0824 \u5c0f\u6642\u5f8c\u53ef\u518d\u6b21\u8cfc\u8cb7\uff09');
     updateUI();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
 }
@@ -1121,7 +1121,7 @@ function changeMap(force) {
     if (!force && player.statuses &&
         (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
         syncMapSelectors();   
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法切換地圖。');
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u5207\u63db\u5730\u5716\u3002');
         return;
     }
     let _changeTarget = document.getElementById('map-select').value;
@@ -1137,7 +1137,7 @@ function changeMap(force) {
         if (!force && _tgt && _tgt !== mapState.current) {
             let _def = null;
             for (let _cat in MAP_CATEGORIES) { let _e = (MAP_CATEGORIES[_cat] || []).find(m => m.v === _tgt); if (_e) { _def = _e; break; } }
-            if (_def && mapOptDisabled(_def)) { syncMapSelectors(); logSys('<span class="text-red-400">尚未滿足進入條件，無法前往該地點。</span>'); return; }
+            if (_def && mapOptDisabled(_def)) { syncMapSelectors(); logSys('<span class="text-red-400">\u5c1a\u672a\u6eff\u8db3\u9032\u5165\u689d\u4ef6\uff0c\u7121\u6cd5\u524d\u5f80\u8a72\u5730\u9ede\u3002</span>'); return; }
         }
     }
     
@@ -1147,10 +1147,10 @@ function changeMap(force) {
         for (let _cat in MAP_CATEGORIES) { let _e = (MAP_CATEGORIES[_cat] || []).find(m => m.v === _tgt); if (_e) { _need = _e.needKey; break; } }
         if (!force && _need && _tgt !== _prev) {
             let _ki = player.inv.findIndex(i => i.id === _need && (i.cnt || 1) >= 1);
-            if (_ki < 0) { syncMapSelectors(); logSys('<span class="text-red-400">沒有 軍王的鑰匙，無法進入。</span>'); return; }
+            if (_ki < 0) { syncMapSelectors(); logSys('<span class="text-red-400">\u6c92\u6709 \u8ecd\u738b\u7684\u9470\u5319\uff0c\u7121\u6cd5\u9032\u5165\u3002</span>'); return; }
             let _kit = player.inv[_ki];
             if ((_kit.cnt || 1) > 1) _kit.cnt -= 1; else player.inv.splice(_ki, 1);
-            logSys(`<span class="text-amber-300">你消耗了 1 把 ${DB.items[_need] ? DB.items[_need].n : '鑰匙'}，開啟了大門。</span>`);
+            logSys(`<span class="text-amber-300">\u4f60\u6d88\u8017\u4e86 1 \u628a ${DB.items[_need] ? DB.items[_need].n : '\u9470\u5319'}\uff0c\u958b\u555f\u4e86\u5927\u9580\u3002</span>`);
             renderTabs(true); saveGame();
         }
     }
@@ -1166,13 +1166,13 @@ function changeMap(force) {
         if (!force && /^pride_\d+_\d+$/.test(_tgt) && _tgt !== mapState.current) {
             let _tier = parseInt(_tgt.match(/^pride_(\d+)_/)[1]);
             if (_tier >= 11) {
-                if (!DB.maps[_tgt]) { syncMapSelectors(); logSys('<span class="text-amber-300">傲慢之塔 ' + _tier + '~' + (_tier + 9) + ' 樓尚未開放，敬請期待後續更新。</span>'); return; }
+                if (!DB.maps[_tgt]) { syncMapSelectors(); logSys('<span class="text-amber-300">\u50b2\u6162\u4e4b\u5854 ' + _tier + '~' + (_tier + 9) + ' \u6a13\u5c1a\u672a\u958b\u653e\uff0c\u656c\u8acb\u671f\u5f85\u5f8c\u7e8c\u66f4\u65b0\u3002</span>'); return; }
                 if (!prideHasTalisman(_tier, ['pass', 'dom'])) {   
                     let _si = player.inv.findIndex(i => { let d = DB.items[i.id]; return d && d.prideKind === 'scroll' && d.prideTier === _tier && (i.cnt || 1) >= 1; });
-                    if (_si < 0) { syncMapSelectors(); logSys('<span class="text-red-400">沒有對應的傲慢之塔傳送符／支配符／移動卷軸，無法進入。</span>'); return; }
+                    if (_si < 0) { syncMapSelectors(); logSys('<span class="text-red-400">\u6c92\u6709\u5c0d\u61c9\u7684\u50b2\u6162\u4e4b\u5854\u50b3\u9001\u7b26\uff0f\u652f\u914d\u7b26\uff0f\u79fb\u52d5\u5377\u8ef8\uff0c\u7121\u6cd5\u9032\u5165\u3002</span>'); return; }
                     let _sit = player.inv[_si];
                     if ((_sit.cnt || 1) > 1) _sit.cnt -= 1; else player.inv.splice(_si, 1);
-                    logSys('<span class="text-sky-300">你消耗了 1 張 傲慢之塔移動卷軸(' + _tier + 'F)，進入了樓層。</span>');
+                    logSys('<span class="text-sky-300">\u4f60\u6d88\u8017\u4e86 1 \u5f35 \u50b2\u6162\u4e4b\u5854\u79fb\u52d5\u5377\u8ef8(' + _tier + 'F)\uff0c\u9032\u5165\u4e86\u6a13\u5c64\u3002</span>');
                     renderTabs(true); saveGame();
                 }
             }
@@ -1264,25 +1264,25 @@ function changeMap(force) {
 
 
 function toggleSherineWorld() {
-    if ((player.lv || 1) < 40) { logSys('<span class="text-red-400">等級未達 40，席琳對你的祈禱沒有回應。</span>'); return; }
+    if ((player.lv || 1) < 40) { logSys('<span class="text-red-400">\u7b49\u7d1a\u672a\u9054 40\uff0c\u5e2d\u7433\u5c0d\u4f60\u7684\u7948\u79b1\u6c92\u6709\u56de\u61c9\u3002</span>'); return; }
     player.sherineWorld = !player.sherineWorld;
     if (player.sherineWorld) player.sherineMad = false;   
     applySherineTheme();
     logSys(player.sherineWorld
-        ? '<span class="c-sherine font-bold">【席琳的世界】已開啟。</span><span class="text-slate-400">漆黑的濃霧滲入大地……怪物變得更加兇猛，但報酬也更加豐厚。</span>'
-        : '<span class="text-slate-300">【席琳的世界】已關閉，世界恢復了平靜。</span>');
+        ? '<span class="c-sherine font-bold">\u3010\u5e2d\u7433\u7684\u4e16\u754c\u3011\u5df2\u958b\u555f\u3002</span><span class="text-slate-400">\u6f06\u9ed1\u7684\u6fc3\u9727\u6ef2\u5165\u5927\u5730\u2026\u2026\u602a\u7269\u8b8a\u5f97\u66f4\u52a0\u5147\u731b\uff0c\u4f46\u5831\u916c\u4e5f\u66f4\u52a0\u8c50\u539a\u3002</span>'
+        : '<span class="text-slate-300">\u3010\u5e2d\u7433\u7684\u4e16\u754c\u3011\u5df2\u95dc\u9589\uff0c\u4e16\u754c\u6062\u5fa9\u4e86\u5e73\u975c\u3002</span>');
     saveGame();
     renderMobs();
     let el = document.getElementById('interaction-content'); if (el) renderSherinePray(el);
 }
 function toggleSherineMad() {
-    if ((player.lv || 1) < 40) { logSys('<span class="text-red-400">等級未達 40，席琳對你的祈禱沒有回應。</span>'); return; }
+    if ((player.lv || 1) < 40) { logSys('<span class="text-red-400">\u7b49\u7d1a\u672a\u9054 40\uff0c\u5e2d\u7433\u5c0d\u4f60\u7684\u7948\u79b1\u6c92\u6709\u56de\u61c9\u3002</span>'); return; }
     player.sherineMad = !player.sherineMad;
     if (player.sherineMad) player.sherineWorld = false;   
     applySherineTheme();
     logSys(player.sherineMad
-        ? '<span class="c-sherine font-bold">【瘋狂的席琳世界】已開啟。</span><span class="text-red-400">大地染上猩紅的瘋狂……怪物的力量達到極致，報酬亦然。慎之。</span>'
-        : '<span class="text-slate-300">【瘋狂的席琳世界】已關閉，世界恢復了平靜。</span>');
+        ? '<span class="c-sherine font-bold">\u3010\u760b\u72c2\u7684\u5e2d\u7433\u4e16\u754c\u3011\u5df2\u958b\u555f\u3002</span><span class="text-red-400">\u5927\u5730\u67d3\u4e0a\u7329\u7d05\u7684\u760b\u72c2\u2026\u2026\u602a\u7269\u7684\u529b\u91cf\u9054\u5230\u6975\u81f4\uff0c\u5831\u916c\u4ea6\u7136\u3002\u614e\u4e4b\u3002</span>'
+        : '<span class="text-slate-300">\u3010\u760b\u72c2\u7684\u5e2d\u7433\u4e16\u754c\u3011\u5df2\u95dc\u9589\uff0c\u4e16\u754c\u6062\u5fa9\u4e86\u5e73\u975c\u3002</span>');
     saveGame();
     renderMobs();
     let el = document.getElementById('interaction-content'); if (el) renderSherinePray(el);
@@ -1293,19 +1293,19 @@ function renderSherinePray(div) {
     let lvOk = (player.lv || 1) >= 40;
     div.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">席琳：旅人啊……是否願意凝視這個世界的另一面？（需等級 40 以上，可自由開啟/關閉；兩種世界互斥）</div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u5e2d\u7433\uff1a\u65c5\u4eba\u554a\u2026\u2026\u662f\u5426\u9858\u610f\u51dd\u8996\u9019\u500b\u4e16\u754c\u7684\u53e6\u4e00\u9762\uff1f\uff08\u9700\u7b49\u7d1a 40 \u4ee5\u4e0a\uff0c\u53ef\u81ea\u7531\u958b\u555f/\u95dc\u9589\uff1b\u5169\u7a2e\u4e16\u754c\u4e92\u65a5\uff09</div>
             <div class="bg-slate-800/60 border ${on ? 'border-red-700' : 'border-slate-600'} rounded p-3 text-sm leading-relaxed">
-                <div class="font-bold mb-1 ${on ? 'c-sherine' : 'text-slate-200'}">席琳的世界：目前 ${on ? '<span class="text-red-300">開啟</span>' : '<span class="text-slate-400">關閉</span>'}</div>
-                <div class="text-slate-200 text-xs">怪物 HP×3、傷害×2、經驗/金錢×5，掉落×3，可能出現<span class="c-sherine font-bold">珍稀套裝裝備</span>與<span class="c-sherine font-bold">席琳結晶</span>。</div>
+                <div class="font-bold mb-1 ${on ? 'c-sherine' : 'text-slate-200'}">\u5e2d\u7433\u7684\u4e16\u754c\uff1a\u76ee\u524d ${on ? '<span class="text-red-300">\u958b\u555f</span>' : '<span class="text-slate-400">\u95dc\u9589</span>'}</div>
+                <div class="text-slate-200 text-xs">\u602a\u7269 HP×3\u3001\u50b7\u5bb3×2\u3001\u7d93\u9a57/\u91d1\u9322×5\uff0c\u6389\u843d×3\uff0c\u53ef\u80fd\u51fa\u73fe<span class="c-sherine font-bold">\u73cd\u7a00\u5957\u88dd\u88dd\u5099</span>\u8207<span class="c-sherine font-bold">\u5e2d\u7433\u7d50\u6676</span>\u3002</div>
             </div>
             <button class="btn py-3 text-base font-bold ${!lvOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : (on ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-red-800 hover:bg-red-700 border-red-600')}"
-                ${!lvOk ? 'disabled' : ''} onclick="toggleSherineWorld()">${!lvOk ? '等級不足（需 Lv40）' : (on ? '🙏 祈禱：關閉席琳的世界' : '🙏 祈禱：開啟席琳的世界')}</button>
+                ${!lvOk ? 'disabled' : ''} onclick="toggleSherineWorld()">${!lvOk ? '\u7b49\u7d1a\u4e0d\u8db3\uff08\u9700 Lv40\uff09' : (on ? '\ud83d\ude4f \u7948\u79b1\uff1a\u95dc\u9589\u5e2d\u7433\u7684\u4e16\u754c' : '\ud83d\ude4f \u7948\u79b1\uff1a\u958b\u555f\u5e2d\u7433\u7684\u4e16\u754c')}</button>
             <div class="bg-slate-900/70 border ${mad ? 'border-rose-600' : 'border-slate-700'} rounded p-3 text-sm leading-relaxed">
-                <div class="font-bold mb-1 ${mad ? 'c-sherine' : 'text-rose-300'}">🔥 瘋狂的席琳世界：目前 ${mad ? '<span class="text-rose-300">開啟</span>' : '<span class="text-slate-400">關閉</span>'}</div>
-                <div class="text-slate-200 text-xs">極致試煉。怪物 HP×5、AC 降低（一般怪−10、頭目−20）、MR 提高（最多額外＋200）、命中×2、傷害×3、經驗/金錢×10，掉落與詞綴×5；<span class="c-sherine font-bold">套裝效果與席琳結晶掉率為一般席琳的 3 倍</span>。</div>
+                <div class="font-bold mb-1 ${mad ? 'c-sherine' : 'text-rose-300'}">\ud83d\udd25 \u760b\u72c2\u7684\u5e2d\u7433\u4e16\u754c\uff1a\u76ee\u524d ${mad ? '<span class="text-rose-300">\u958b\u555f</span>' : '<span class="text-slate-400">\u95dc\u9589</span>'}</div>
+                <div class="text-slate-200 text-xs">\u6975\u81f4\u8a66\u7149\u3002\u602a\u7269 HP×5\u3001AC \u964d\u4f4e\uff08\u4e00\u822c\u602a\u221210\u3001\u982d\u76ee\u221220\uff09\u3001MR \u63d0\u9ad8\uff08\u6700\u591a\u984d\u5916\uff0b200\uff09\u3001\u547d\u4e2d×2\u3001\u50b7\u5bb3×3\u3001\u7d93\u9a57/\u91d1\u9322×10\uff0c\u6389\u843d\u8207\u8a5e\u7db4×5\uff1b<span class="c-sherine font-bold">\u5957\u88dd\u6548\u679c\u70ba\u4e00\u822c\u5e2d\u7433\u7684 3 \u500d\uff0c\u5e2d\u7433\u7d50\u6676\u6389\u7387\u8ddf\u4e00\u822c\u5e2d\u7433\u4e00\u6a23</span>\u3002</div>
             </div>
             <button class="btn py-3 text-base font-bold ${!lvOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : (mad ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-rose-900 hover:bg-rose-800 border-rose-600')}"
-                ${!lvOk ? 'disabled' : ''} onclick="toggleSherineMad()">${!lvOk ? '等級不足（需 Lv40）' : (mad ? '🙏 祈禱：關閉瘋狂的席琳世界' : '🔥 祈禱：開啟瘋狂的席琳世界')}</button>
+                ${!lvOk ? 'disabled' : ''} onclick="toggleSherineMad()">${!lvOk ? '\u7b49\u7d1a\u4e0d\u8db3\uff08\u9700 Lv40\uff09' : (mad ? '\ud83d\ude4f \u7948\u79b1\uff1a\u95dc\u9589\u760b\u72c2\u7684\u5e2d\u7433\u4e16\u754c' : '\ud83d\udd25 \u7948\u79b1\uff1a\u958b\u555f\u760b\u72c2\u7684\u5e2d\u7433\u4e16\u754c')}</button>
         </div>`;
 }
 
@@ -1314,7 +1314,7 @@ function hanAcceptQuest() {
     if ((player.lv || 1) < 50) return;
     player.masteryQuest = 'active';
     let boss = MASTERY_DATA[player.cls].boss;
-    logSys(`<span class="text-amber-300 font-bold">【精通任務】</span>漢：去吧，擊敗 <span class="text-red-300 font-bold">${boss}</span>，把「精通之證」帶回來給我。`);
+    logSys(`<span class="text-amber-300 font-bold">\u3010\u7cbe\u901a\u4efb\u52d9\u3011</span>\u6f22\uff1a\u53bb\u5427\uff0c\u64ca\u6557 <span class="text-red-300 font-bold">${boss}</span>\uff0c\u628a\u300c\u7cbe\u901a\u4e4b\u8b49\u300d\u5e36\u56de\u4f86\u7d66\u6211\u3002`);
     saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderHanNPC(el);
 }
@@ -1323,12 +1323,12 @@ function hanSubmitProof() {
     
     
     if (questCountId('item_mastery_proof') < 1) {
-        if (player.inv.some(i => i.id === 'item_mastery_proof' && i.lock)) logSys('精通之證已被上鎖，解鎖後才能交付。');
+        if (player.inv.some(i => i.id === 'item_mastery_proof' && i.lock)) logSys('\u7cbe\u901a\u4e4b\u8b49\u5df2\u88ab\u4e0a\u9396\uff0c\u89e3\u9396\u5f8c\u624d\u80fd\u4ea4\u4ed8\u3002');
         return;
     }
     questConsumeId('item_mastery_proof', 1);
     player.masteryQuest = 'done';
-    logSys('<span class="text-amber-300 font-bold">【精通任務】</span>漢：很好……你已證明了自己。現在，選擇你的「道」吧。');
+    logSys('<span class="text-amber-300 font-bold">\u3010\u7cbe\u901a\u4efb\u52d9\u3011</span>\u6f22\uff1a\u5f88\u597d\u2026\u2026\u4f60\u5df2\u8b49\u660e\u4e86\u81ea\u5df1\u3002\u73fe\u5728\uff0c\u9078\u64c7\u4f60\u7684\u300c\u9053\u300d\u5427\u3002');
     saveGame();
     updateUI();   
     let el = document.getElementById('interaction-content'); if (el) renderHanNPC(el);
@@ -1342,17 +1342,17 @@ function chooseMastery(id) {
     if ((typeof _afkM === 'function' ? _afkM(player, 'e_sword') : player.mastery === 'e_sword') && id !== 'e_sword' && player.eq.wpn && isEquipCursed('wpn')) {
         let wd = DB.items[player.eq.wpn.id];
         let stillOk = reqAllowsClass(wd, player.cls) || loadUpAllows(player.eq.wpn.id);
-        if (!stillOk) { logSys('<span class="text-red-400 font-bold">手中被詛咒的騎士武器無法卸下，無法切換精通！</span><span class="text-red-300">請先至象牙塔『碧恩』處解除詛咒。</span>'); return; }
+        if (!stillOk) { logSys('<span class="text-red-400 font-bold">\u624b\u4e2d\u88ab\u8a5b\u5492\u7684\u9a0e\u58eb\u6b66\u5668\u7121\u6cd5\u5378\u4e0b\uff0c\u7121\u6cd5\u5207\u63db\u7cbe\u901a\uff01</span><span class="text-red-300">\u8acb\u5148\u81f3\u8c61\u7259\u5854\u300e\u78a7\u6069\u300f\u8655\u89e3\u9664\u8a5b\u5492\u3002</span>'); return; }
     }
     
     if (player.mastery !== null) {
         let cost = masteryChangeCost();
         if (player.gold < cost.gold) {
-            logSys(`<span class="text-red-400 font-bold">更換精通需要 ${cost.gold.toLocaleString()} 金幣。</span>`);
+            logSys(`<span class="text-red-400 font-bold">\u66f4\u63db\u7cbe\u901a\u9700\u8981 ${cost.gold.toLocaleString()} \u91d1\u5e63\u3002</span>`);
             return;
         }
         
-        if (!confirm(`確定要將精通由「${md.list[player.mastery].n}」更換為「${md.list[id].n}」嗎？\n將消耗 ${cost.gold.toLocaleString()} 金幣。`)) return;
+        if (!confirm(`\u78ba\u5b9a\u8981\u5c07\u7cbe\u901a\u7531\u300c${md.list[player.mastery].n}\u300d\u66f4\u63db\u70ba\u300c${md.list[id].n}\u300d\u55ce\uff1f\n\u5c07\u6d88\u8017 ${cost.gold.toLocaleString()} \u91d1\u5e63\u3002`)) return;
         player.gold -= cost.gold;
         player.masteryChangeCnt = (player.masteryChangeCnt || 0) + 1;
     }
@@ -1361,7 +1361,7 @@ function chooseMastery(id) {
     
     if (prev === 'e_spirit' && player.summon && (player.summon.skId === 'sk_elf_summon' || player.summon.skId === 'sk_elf_summon2')) {
         player.buffs[player.summon.skId] = 0; player.summon = null;   
-        logSys('屬性精靈隨著精通的轉移而消散了。');
+        logSys('\u5c6c\u6027\u7cbe\u9748\u96a8\u8457\u7cbe\u901a\u7684\u8f49\u79fb\u800c\u6d88\u6563\u4e86\u3002');
     }
     
     if (prev === 'e_spirit' && (player._summonV2Sk === 'sk_elf_summon' || player._summonV2Sk === 'sk_elf_summon2')
@@ -1369,7 +1369,7 @@ function chooseMastery(id) {
         const _onA = player._summonV2On;
         summonV2DismissAll(true);
         player._summonV2On = _onA;   
-        logSys('屬性精靈隨著精通的轉移而消散了。');
+        logSys('\u5c6c\u6027\u7cbe\u9748\u96a8\u8457\u7cbe\u901a\u7684\u8f49\u79fb\u800c\u6d88\u6563\u4e86\u3002');
     }
     
     if (id === 'e_spirit' && prev !== 'e_spirit' && player._summonV2Sk === 'sk_elf_summon2'
@@ -1377,7 +1377,7 @@ function chooseMastery(id) {
         const on = player._summonV2On;
         summonV2DismissAll(true);
         player._summonV2On = on;   
-        logSys('精靈之力開始昇華——強力精靈將以「精靈王」之姿重新現身。');
+        logSys('\u7cbe\u9748\u4e4b\u529b\u958b\u59cb\u6607\u83ef\u2014\u2014\u5f37\u529b\u7cbe\u9748\u5c07\u4ee5\u300c\u7cbe\u9748\u738b\u300d\u4e4b\u59ff\u91cd\u65b0\u73fe\u8eab\u3002');
     }
     
     
@@ -1390,9 +1390,9 @@ function chooseMastery(id) {
     if (prev === 'e_sword' && player.eq.wpn) {
         let wd = DB.items[player.eq.wpn.id];
         let ok = reqAllowsClass(wd, player.cls) || loadUpAllows(player.eq.wpn.id);
-        if (!ok) { returnEquipToInv('wpn'); logSys('失去劍術精通，無法再駕馭手中的騎士武器，已自動卸下。'); }
+        if (!ok) { returnEquipToInv('wpn'); logSys('\u5931\u53bb\u528d\u8853\u7cbe\u901a\uff0c\u7121\u6cd5\u518d\u99d5\u99ad\u624b\u4e2d\u7684\u9a0e\u58eb\u6b66\u5668\uff0c\u5df2\u81ea\u52d5\u5378\u4e0b\u3002'); }
     }
-    logSys(`<span class="text-amber-300 font-bold">【精通】</span>你領悟了 <span class="text-yellow-300 font-bold">${md.list[id].n}</span>——${md.list[id].msg}！`);
+    logSys(`<span class="text-amber-300 font-bold">\u3010\u7cbe\u901a\u3011</span>\u4f60\u9818\u609f\u4e86 <span class="text-yellow-300 font-bold">${md.list[id].n}</span>\u2014\u2014${md.list[id].msg}\uff01`);
     calcStats();
     renderSkillSelects();   
     renderTabs(true);
@@ -1402,16 +1402,16 @@ function chooseMastery(id) {
 function renderHanNPC(div) {
     let md = MASTERY_DATA[player.cls];
     if ((player.lv || 1) < 50) {
-        div.innerHTML = `<div class="p-6 text-slate-400">漢瞇起眼打量著你……<br><span class="text-red-400">「還不夠。等你站上 50 級的高度，再來與我談『精通』二字。」</span></div>`;
+        div.innerHTML = `<div class="p-6 text-slate-400">\u6f22\u7787\u8d77\u773c\u6253\u91cf\u8457\u4f60\u2026\u2026<br><span class="text-red-400">\u300c\u9084\u4e0d\u5920\u3002\u7b49\u4f60\u7ad9\u4e0a 50 \u7d1a\u7684\u9ad8\u5ea6\uff0c\u518d\u4f86\u8207\u6211\u8ac7\u300e\u7cbe\u901a\u300f\u4e8c\u5b57\u3002\u300d</span></div>`;
         return;
     }
     let q = player.masteryQuest;
     if (!q) {   
         div.innerHTML = `
         <div class="flex flex-col gap-4 p-2 items-center text-center">
-            <div class="text-slate-300 leading-relaxed">${player.cls === 'dark' ? '漢：每個走到極致的黑暗妖精，都要回答同一個問題——<br><span class="text-amber-200 font-bold">你的「信念」是什麼</span>' : `漢：每個走到極限的${({knight:'騎士',mage:'法師',elf:'妖精',illusion:'幻術士',dragon:'龍騎士',warrior:'戰士',royal:'王族'})[player.cls]}，都要回答同一個問題——<br><span class="text-amber-200 font-bold">你的「道」是什麼？</span>`}</div>
-            <div class="bg-slate-800/70 border border-amber-700/60 rounded p-3 text-sm text-slate-300">擊敗 <span class="text-red-300 font-bold">${md.boss}</span>，取回 <span class="text-blue-300 font-bold">精通之證</span>，我便為你開啟精通之路。</div>
-            <button class="btn px-10 py-3 text-lg font-bold bg-amber-800 hover:bg-amber-700 border-amber-500" onclick="hanAcceptQuest()">🏅 接取精通任務</button>
+            <div class="text-slate-300 leading-relaxed">${player.cls === 'dark' ? '\u6f22\uff1a\u6bcf\u500b\u8d70\u5230\u6975\u81f4\u7684\u9ed1\u6697\u5996\u7cbe\uff0c\u90fd\u8981\u56de\u7b54\u540c\u4e00\u500b\u554f\u984c\u2014\u2014<br><span class="text-amber-200 font-bold">\u4f60\u7684\u300c\u4fe1\u5ff5\u300d\u662f\u4ec0\u9ebc</span>' : `\u6f22\uff1a\u6bcf\u500b\u8d70\u5230\u6975\u9650\u7684${({knight:'\u9a0e\u58eb',mage:'\u6cd5\u5e2b',elf:'\u5996\u7cbe',illusion:'\u5e7b\u8853\u58eb',dragon:'\u9f8d\u9a0e\u58eb',warrior:'\u6230\u58eb',royal:'\u738b\u65cf'})[player.cls]}\uff0c\u90fd\u8981\u56de\u7b54\u540c\u4e00\u500b\u554f\u984c\u2014\u2014<br><span class="text-amber-200 font-bold">\u4f60\u7684\u300c\u9053\u300d\u662f\u4ec0\u9ebc\uff1f</span>`}</div>
+            <div class="bg-slate-800/70 border border-amber-700/60 rounded p-3 text-sm text-slate-300">\u64ca\u6557 <span class="text-red-300 font-bold">${md.boss}</span>\uff0c\u53d6\u56de <span class="text-blue-300 font-bold">\u7cbe\u901a\u4e4b\u8b49</span>\uff0c\u6211\u4fbf\u70ba\u4f60\u958b\u555f\u7cbe\u901a\u4e4b\u8def\u3002</div>
+            <button class="btn px-10 py-3 text-lg font-bold bg-amber-800 hover:bg-amber-700 border-amber-500" onclick="hanAcceptQuest()">\ud83c\udfc5 \u63a5\u53d6\u7cbe\u901a\u4efb\u52d9</button>
         </div>`;
         return;
     }
@@ -1419,10 +1419,10 @@ function renderHanNPC(div) {
         let hasProof = questCountId('item_mastery_proof') >= 1;   
         div.innerHTML = `
         <div class="flex flex-col gap-4 p-2 items-center text-center">
-            <div class="text-slate-300 leading-relaxed">漢：${hasProof ? '哦……你手中的氣息，是貨真價實的證明。' : `<span class="text-red-300 font-bold">${md.boss}</span> 還在等著你。把「精通之證」帶回來。`}</div>
+            <div class="text-slate-300 leading-relaxed">\u6f22\uff1a${hasProof ? '\u54e6\u2026\u2026\u4f60\u624b\u4e2d\u7684\u6c23\u606f\uff0c\u662f\u8ca8\u771f\u50f9\u5be6\u7684\u8b49\u660e\u3002' : `<span class="text-red-300 font-bold">${md.boss}</span> \u9084\u5728\u7b49\u8457\u4f60\u3002\u628a\u300c\u7cbe\u901a\u4e4b\u8b49\u300d\u5e36\u56de\u4f86\u3002`}</div>
             ${hasProof
-                ? `<button class="btn px-10 py-3 text-lg font-bold bg-amber-800 hover:bg-amber-700 border-amber-500" onclick="hanSubmitProof()">🏅 交付 精通之證</button>`
-                : `<div class="text-slate-500 text-sm">（接取任務後擊敗指定頭目必定獲得；身上已有一枚時不會重複掉落）</div>`}
+                ? `<button class="btn px-10 py-3 text-lg font-bold bg-amber-800 hover:bg-amber-700 border-amber-500" onclick="hanSubmitProof()">\ud83c\udfc5 \u4ea4\u4ed8 \u7cbe\u901a\u4e4b\u8b49</button>`
+                : `<div class="text-slate-500 text-sm">\uff08\u63a5\u53d6\u4efb\u52d9\u5f8c\u64ca\u6557\u6307\u5b9a\u982d\u76ee\u5fc5\u5b9a\u7372\u5f97\uff1b\u8eab\u4e0a\u5df2\u6709\u4e00\u679a\u6642\u4e0d\u6703\u91cd\u8907\u6389\u843d\uff09</div>`}
         </div>`;
         return;
     }
@@ -1430,13 +1430,13 @@ function renderHanNPC(div) {
     let cur = player.mastery;
     let cost = masteryChangeCost();
     let costTxt = (cur === null)
-        ? '<span class="text-emerald-300 font-bold">初次選擇免費</span>'
-        : `更換費用：<span class="text-yellow-300 font-bold">${cost.gold.toLocaleString()} 金幣</span>（固定費用）`;
+        ? '<span class="text-emerald-300 font-bold">\u521d\u6b21\u9078\u64c7\u514d\u8cbb</span>'
+        : `\u66f4\u63db\u8cbb\u7528\uff1a<span class="text-yellow-300 font-bold">${cost.gold.toLocaleString()} \u91d1\u5e63</span>\uff08\u56fa\u5b9a\u8cbb\u7528\uff09`;
     let btn = (id) => {
         let m = md.list[id];
         let active = cur === id;
         return `<button class="btn w-full h-full py-3 px-2 border-2 ${MASTERY_POS_STYLE[m.pos]} ${active ? 'ring-2 ring-yellow-300 shadow-[0_0_14px_rgba(253,224,71,0.6)]' : ''}" onclick="chooseMastery('${id}')" title="${m.d}">
-            <div class="font-bold text-base ${active ? 'text-yellow-300' : 'text-white'}">${active ? '★ ' : ''}${m.n}</div>
+            <div class="font-bold text-base ${active ? 'text-yellow-300' : 'text-white'}">${active ? '\u2605 ' : ''}${m.n}</div>
             <div class="text-[11px] text-slate-300 leading-tight mt-1">${m.msg}</div>
         </button>`;
     };
@@ -1444,19 +1444,19 @@ function renderHanNPC(div) {
     let byPos = {}; ids.forEach(k => byPos[md.list[k].pos] = k);
     div.innerHTML = `
     <div class="flex flex-col gap-3 p-2 items-center">
-        <div class="text-amber-200 font-bold text-lg tracking-widest">—— 精 通 之 道 ——</div>
+        <div class="text-amber-200 font-bold text-lg tracking-widest">\u2014\u2014 \u7cbe \u901a \u4e4b \u9053 \u2014\u2014</div>
         <div class="text-slate-400 text-xs">${costTxt}</div>
         <div class="grid gap-2 w-full max-w-[560px]" style="grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(3, 96px);">
             <div></div><div class="h-full">${btn(byPos.top)}</div><div></div>
             <div class="h-full">${btn(byPos.left)}</div>
             <div class="flex items-center justify-center bg-slate-900/80 border-2 border-amber-600/70 rounded shadow-[0_0_18px_rgba(245,158,11,0.35)] h-full">
-                <img src="${md.logo}" class="w-3/5 h-3/5 object-contain" onerror="this.outerHTML='<span class=\\'text-4xl\\'>🏅</span>'">
+                <img src="${md.logo}" class="w-3/5 h-3/5 object-contain" onerror="this.outerHTML='<span class=\\'text-4xl\\'>\ud83c\udfc5</span>'">
             </div>
             <div class="h-full">${btn(byPos.right)}</div>
             <div></div><div class="h-full">${btn(byPos.bottom)}</div><div></div>
         </div>
-        ${cur ? `<div class="text-sm text-slate-300">目前精通：<span class="text-yellow-300 font-bold">${md.list[cur].n}</span></div>` : ''}
-        <div class="text-slate-500 text-xs">將滑鼠移至按鈕可查看完整效果說明。</div>
+        ${cur ? `<div class="text-sm text-slate-300">\u76ee\u524d\u7cbe\u901a\uff1a<span class="text-yellow-300 font-bold">${md.list[cur].n}</span></div>` : ''}
+        <div class="text-slate-500 text-xs">\u5c07\u6ed1\u9f20\u79fb\u81f3\u6309\u9215\u53ef\u67e5\u770b\u5b8c\u6574\u6548\u679c\u8aaa\u660e\u3002</div>
     </div>`;
 }
 
@@ -1482,26 +1482,26 @@ function renderPrideEntrance(container) {
     
     let rankBlock = (r, sherine) => {
         r = r || { best: null, last: null, isNew: false };
-        let lastTxt = r.last ? `第 ${r.last.floor} 樓，花費時間 ${fmtPrideTime(r.last.ms)}` : '尚無紀錄';
-        let bestTxt = r.best ? `第 ${r.best.floor} 樓，花費時間 ${fmtPrideTime(r.best.ms)}` : '尚無紀錄';
+        let lastTxt = r.last ? `\u7b2c ${r.last.floor} \u6a13\uff0c\u82b1\u8cbb\u6642\u9593 ${fmtPrideTime(r.last.ms)}` : '\u5c1a\u7121\u7d00\u9304';
+        let bestTxt = r.best ? `\u7b2c ${r.best.floor} \u6a13\uff0c\u82b1\u8cbb\u6642\u9593 ${fmtPrideTime(r.best.ms)}` : '\u5c1a\u7121\u7d00\u9304';
         let newBadge = (r.isNew && r.best) ? ' <span class="text-yellow-300 font-bold animate-pulse">new</span>' : '';
         let titleCls = sherine ? 'c-sherine' : 'text-amber-300';
         let bodyCls = sherine ? 'text-green-300' : 'text-slate-200';
-        let title = sherine ? '排名紀錄（席琳的世界）' : '排名紀錄（一般）';
+        let title = sherine ? '\u6392\u540d\u7d00\u9304\uff08\u5e2d\u7433\u7684\u4e16\u754c\uff09' : '\u6392\u540d\u7d00\u9304\uff08\u4e00\u822c\uff09';
         return `<div class="bg-slate-900/70 border ${sherine ? 'border-green-700/60' : 'border-slate-700'} rounded-lg p-3 text-sm leading-relaxed">
             <div class="${titleCls} font-bold mb-1">${title}</div>
-            <div class="${bodyCls}">本次紀錄　${lastTxt}</div>
-            <div class="${bodyCls}">最高紀錄　${bestTxt}${newBadge}</div>
+            <div class="${bodyCls}">\u672c\u6b21\u7d00\u9304\u3000${lastTxt}</div>
+            <div class="${bodyCls}">\u6700\u9ad8\u7d00\u9304\u3000${bestTxt}${newBadge}</div>
         </div>`;
     };
     let box = document.createElement('div');
     box.className = 'w-full mt-2 flex flex-col gap-3';
     box.innerHTML = `
-        <button onclick="startPrideClimb(false)" class="btn w-full py-4 text-xl font-bold bg-rose-800 hover:bg-rose-700 border border-rose-500 text-white shadow-lg">🗼 進入傲慢之塔</button>
-        <button onclick="startPrideClimb(true)" class="btn w-full py-4 text-xl font-bold bg-amber-800 hover:bg-amber-700 border border-amber-500 text-white shadow-lg">🏆 挑戰排名模式</button>
+        <button onclick="startPrideClimb(false)" class="btn w-full py-4 text-xl font-bold bg-rose-800 hover:bg-rose-700 border border-rose-500 text-white shadow-lg">\ud83d\uddfc \u9032\u5165\u50b2\u6162\u4e4b\u5854</button>
+        <button onclick="startPrideClimb(true)" class="btn w-full py-4 text-xl font-bold bg-amber-800 hover:bg-amber-700 border border-amber-500 text-white shadow-lg">\ud83c\udfc6 \u6311\u6230\u6392\u540d\u6a21\u5f0f</button>
         ${rankBlock(player.prideRank, false)}
         ${player.classicMode ? '' : rankBlock(player.prideRankSherine, true)}
-        <div class="text-slate-500 text-xs">排名模式中即使持有支配符也無法使用傳送術與瞬間移動卷軸；回村或擊敗 100 層頭目時結算。${player.classicMode ? '' : '一般與席琳的世界的排名各自獨立計算。'}</div>`;
+        <div class="text-slate-500 text-xs">\u6392\u540d\u6a21\u5f0f\u4e2d\u5373\u4f7f\u6301\u6709\u652f\u914d\u7b26\u4e5f\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u8207\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\uff1b\u56de\u6751\u6216\u64ca\u6557 100 \u5c64\u982d\u76ee\u6642\u7d50\u7b97\u3002${player.classicMode ? '' : '\u4e00\u822c\u8207\u5e2d\u7433\u7684\u4e16\u754c\u7684\u6392\u540d\u5404\u81ea\u7368\u7acb\u8a08\u7b97\u3002'}</div>`;
     container.appendChild(box);
 }
 
@@ -1522,8 +1522,8 @@ function sanctuaryEnter(mapKey, costId) {
     if (!Object.prototype.hasOwnProperty.call(SANCT_ENTRY, mapKey) || SANCT_ENTRY[mapKey] !== costId) return;
     let d0 = DB.items[costId];
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(mapKey)) return;
-    if (!_sanctConsume(costId)) { logSys(`<span class="text-red-400">沒有 ${d0 ? d0.n : costId}，無法進入。</span>`); return; }
-    logSys(`<span class="text-amber-300">你交出了 1 個 ${d0 ? d0.n : costId}，${mapKey === 'collapsed_elder_council_hall' ? '被傳送到了 崩壞的長老會議廳' : '踏入了 ' + (mapKey === 'dark_elf_sanctuary' ? '黑暗妖精聖地' : '受詛咒的黑暗妖精聖地')}……</span>`);
+    if (!_sanctConsume(costId)) { logSys(`<span class="text-red-400">\u6c92\u6709 ${d0 ? d0.n : costId}\uff0c\u7121\u6cd5\u9032\u5165\u3002</span>`); return; }
+    logSys(`<span class="text-amber-300">\u4f60\u4ea4\u51fa\u4e86 1 \u500b ${d0 ? d0.n : costId}\uff0c${mapKey === 'collapsed_elder_council_hall' ? '\u88ab\u50b3\u9001\u5230\u4e86 \u5d29\u58de\u7684\u9577\u8001\u6703\u8b70\u5ef3' : '\u8e0f\u5165\u4e86 ' + (mapKey === 'dark_elf_sanctuary' ? '\u9ed1\u6697\u5996\u7cbe\u8056\u5730' : '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u8056\u5730')}\u2026\u2026</span>`);
     closeNpcInteraction();
     try { if (typeof closeWarehouseWindow === 'function') closeWarehouseWindow(); } catch (e) {}   
     saveSiegeBossHp();
@@ -1555,14 +1555,14 @@ function renderDantesGate(div) {
     let books = _sanctItemCount('item_dk_book'), seals = _sanctItemCount('item_giltas_seal'), orbs = _sanctItemCount('item_summonorb_full');
     div.innerHTML = `
         <div class="text-sm text-slate-300 space-y-2">
-            <p>「嗚！嗚！嗚！……你也為了嘲笑我的愚蠢而來的嗎？<br><br>快離開吧，已經太遲了。」</p>
-            <p class="text-xs text-slate-400">持有：死亡騎士之書 ×${books}．吉爾塔斯的封印 ×${seals}．完整的召喚球 ×${orbs}</p>
+            <p>\u300c\u55da\uff01\u55da\uff01\u55da\uff01\u2026\u2026\u4f60\u4e5f\u70ba\u4e86\u5632\u7b11\u6211\u7684\u611a\u8822\u800c\u4f86\u7684\u55ce\uff1f<br><br>\u5feb\u96e2\u958b\u5427\uff0c\u5df2\u7d93\u592a\u9072\u4e86\u3002\u300d</p>
+            <p class="text-xs text-slate-400">\u6301\u6709\uff1a\u6b7b\u4ea1\u9a0e\u58eb\u4e4b\u66f8 ×${books}\uff0e\u5409\u723e\u5854\u65af\u7684\u5c01\u5370 ×${seals}\uff0e\u5b8c\u6574\u7684\u53ec\u559a\u7403 ×${orbs}</p>
             <div class="space-y-2 pt-2">
-                <button class="w-full text-left px-3 py-2 rounded bg-indigo-900/60 hover:bg-indigo-800 border border-indigo-500/40 ${books < 1 ? 'opacity-50' : ''}" onclick="sanctuaryEnter('dark_elf_sanctuary','item_dk_book')">⚔️ 進入 黑暗妖精聖地</button>
-                <button class="w-full text-left px-3 py-2 rounded bg-rose-900/60 hover:bg-rose-800 border border-rose-500/40 ${books < 1 ? 'opacity-50' : ''}" onclick="sanctuaryEnter('cursed_dark_elf_sanctuary','item_dk_book')">💀 進入 受詛咒的黑暗妖精聖地</button>
-                <button class="w-full text-left px-3 py-2 rounded bg-purple-900/60 hover:bg-purple-800 border border-purple-500/40 ${seals < 1 ? 'opacity-50' : ''}" onclick="sanctuaryEnter('collapsed_elder_council_hall','item_giltas_seal')">👑 交出 吉爾塔斯的封印</button>
+                <button class="w-full text-left px-3 py-2 rounded bg-indigo-900/60 hover:bg-indigo-800 border border-indigo-500/40 ${books < 1 ? 'opacity-50' : ''}" onclick="sanctuaryEnter('dark_elf_sanctuary','item_dk_book')">\u2694\ufe0f \u9032\u5165 \u9ed1\u6697\u5996\u7cbe\u8056\u5730</button>
+                <button class="w-full text-left px-3 py-2 rounded bg-rose-900/60 hover:bg-rose-800 border border-rose-500/40 ${books < 1 ? 'opacity-50' : ''}" onclick="sanctuaryEnter('cursed_dark_elf_sanctuary','item_dk_book')">\ud83d\udc80 \u9032\u5165 \u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u8056\u5730</button>
+                <button class="w-full text-left px-3 py-2 rounded bg-purple-900/60 hover:bg-purple-800 border border-purple-500/40 ${seals < 1 ? 'opacity-50' : ''}" onclick="sanctuaryEnter('collapsed_elder_council_hall','item_giltas_seal')">\ud83d\udc51 \u4ea4\u51fa \u5409\u723e\u5854\u65af\u7684\u5c01\u5370</button>
             </div>
-            <p class="text-xs text-slate-500 pt-1">挑戰吉爾塔斯時若身上持有 完整的召喚球：戰敗回村將消耗 1 顆，吉爾塔斯的 HP 會保持不變（暫停回血）直到你再次進入；沒有完整的召喚球則重新進入將是全新的吉爾塔斯。</p>
+            <p class="text-xs text-slate-500 pt-1">\u6311\u6230\u5409\u723e\u5854\u65af\u6642\u82e5\u8eab\u4e0a\u6301\u6709 \u5b8c\u6574\u7684\u53ec\u559a\u7403\uff1a\u6230\u6557\u56de\u6751\u5c07\u6d88\u8017 1 \u9846\uff0c\u5409\u723e\u5854\u65af\u7684 HP \u6703\u4fdd\u6301\u4e0d\u8b8a\uff08\u66ab\u505c\u56de\u8840\uff09\u76f4\u5230\u4f60\u518d\u6b21\u9032\u5165\uff1b\u6c92\u6709\u5b8c\u6574\u7684\u53ec\u559a\u7403\u5247\u91cd\u65b0\u9032\u5165\u5c07\u662f\u5168\u65b0\u7684\u5409\u723e\u5854\u65af\u3002</p>
         </div>`;
 }
 
@@ -1577,9 +1577,9 @@ function renderArkataBuyback(el) {
         let ok = (player.gold || 0) >= cost;
         return `
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm text-slate-200 leading-relaxed">Lv <span class="text-amber-300 font-bold">${r.lv}</span> 陣亡${when ? `<span class="text-xs text-slate-500">（${when}）</span>` : ''}　損失 <span class="text-red-300 font-bold">${(r.loss || 0).toLocaleString()}</span> 經驗<br>
-                    <span class="text-xs text-slate-400">買回 <span class="text-emerald-300 font-bold">${back.toLocaleString()}</span> 經驗（50%）・費用 <span class="text-yellow-300">${cost.toLocaleString()}</span> 金幣</span></div>
-                <button class="btn ${ok ? 'bg-yellow-700 hover:bg-yellow-600 border-yellow-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold shrink-0" ${ok ? '' : 'disabled'} onclick="arkataBuyback(${i})">買回</button>
+                <div class="text-sm text-slate-200 leading-relaxed">Lv <span class="text-amber-300 font-bold">${r.lv}</span> \u9663\u4ea1${when ? `<span class="text-xs text-slate-500">\uff08${when}\uff09</span>` : ''}\u3000\u640d\u5931 <span class="text-red-300 font-bold">${(r.loss || 0).toLocaleString()}</span> \u7d93\u9a57<br>
+                    <span class="text-xs text-slate-400">\u8cb7\u56de <span class="text-emerald-300 font-bold">${back.toLocaleString()}</span> \u7d93\u9a57\uff0850%\uff09\u30fb\u8cbb\u7528 <span class="text-yellow-300">${cost.toLocaleString()}</span> \u91d1\u5e63</span></div>
+                <button class="btn ${ok ? 'bg-yellow-700 hover:bg-yellow-600 border-yellow-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold shrink-0" ${ok ? '' : 'disabled'} onclick="arkataBuyback(${i})">\u8cb7\u56de</button>
             </div>`;
     }).join('');
     
@@ -1594,22 +1594,22 @@ function renderArkataBuyback(el) {
         let ok = dia >= ARKATA_REDEEM_COST;
         return `
             <div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-slate-600 rounded p-3">
-                <div class="text-sm leading-relaxed"><span class="${cl} font-bold">${nm}</span>${when ? `<span class="text-xs text-slate-500">（${when} 遺失）</span>` : ''}<br>
-                    <span class="text-xs text-slate-400">贖回費用 <span class="text-sky-300 font-bold">${ARKATA_REDEEM_COST.toLocaleString()}</span> 龍之鑽石</span></div>
-                <button class="btn ${ok ? 'bg-sky-800 hover:bg-sky-700 border-sky-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold shrink-0" ${ok ? '' : 'disabled'} onclick="arkataRedeemItem(${i})">贖回</button>
+                <div class="text-sm leading-relaxed"><span class="${cl} font-bold">${nm}</span>${when ? `<span class="text-xs text-slate-500">\uff08${when} \u907a\u5931\uff09</span>` : ''}<br>
+                    <span class="text-xs text-slate-400">\u8d16\u56de\u8cbb\u7528 <span class="text-sky-300 font-bold">${ARKATA_REDEEM_COST.toLocaleString()}</span> \u9f8d\u4e4b\u947d\u77f3</span></div>
+                <button class="btn ${ok ? 'bg-sky-800 hover:bg-sky-700 border-sky-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold shrink-0" ${ok ? '' : 'disabled'} onclick="arkataRedeemItem(${i})">\u8d16\u56de</button>
             </div>`;
     }).join('');
     el.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
-            <div class="text-slate-300 text-sm leading-relaxed">聖使阿卡塔：逝者失去的事物不會真正消散——我能以聖光為你凝聚回來。</div>
+            <div class="text-slate-300 text-sm leading-relaxed">\u8056\u4f7f\u963f\u5361\u5854\uff1a\u901d\u8005\u5931\u53bb\u7684\u4e8b\u7269\u4e0d\u6703\u771f\u6b63\u6d88\u6563\u2014\u2014\u6211\u80fd\u4ee5\u8056\u5149\u70ba\u4f60\u51dd\u805a\u56de\u4f86\u3002</div>
 
-            <div class="text-sky-300 font-bold text-sm border-b border-sky-900/60 pb-1">裝備贖回</div>
-            <div class="text-xs text-slate-400">邪惡狀態下死亡遺失的裝備會被記錄：${lost.length} / 5（滿 5 件後新的遺失會擠掉最舊的一筆）・持有龍之鑽石：<span class="text-sky-300">${dia.toLocaleString()}</span></div>
-            ${itemRows || '<div class="text-slate-500 text-sm bg-slate-800/40 border border-slate-700 rounded p-4 text-center">目前沒有遺失的裝備紀錄。</div>'}
+            <div class="text-sky-300 font-bold text-sm border-b border-sky-900/60 pb-1">\u88dd\u5099\u8d16\u56de</div>
+            <div class="text-xs text-slate-400">\u90aa\u60e1\u72c0\u614b\u4e0b\u6b7b\u4ea1\u907a\u5931\u7684\u88dd\u5099\u6703\u88ab\u8a18\u9304\uff1a${lost.length} / 5\uff08\u6eff 5 \u4ef6\u5f8c\u65b0\u7684\u907a\u5931\u6703\u64e0\u6389\u6700\u820a\u7684\u4e00\u7b46\uff09\u30fb\u6301\u6709\u9f8d\u4e4b\u947d\u77f3\uff1a<span class="text-sky-300">${dia.toLocaleString()}</span></div>
+            ${itemRows || '<div class="text-slate-500 text-sm bg-slate-800/40 border border-slate-700 rounded p-4 text-center">\u76ee\u524d\u6c92\u6709\u907a\u5931\u7684\u88dd\u5099\u7d00\u9304\u3002</div>'}
             ${player.classicMode ? `
-            <div class="text-amber-300 font-bold text-sm border-b border-amber-900/60 pb-1 mt-2">死亡經驗買回</div>
-            <div class="text-xs text-slate-400">每筆死亡紀錄可花費「死亡時等級×等級×1000」金幣，取回實際損失經驗的一半。死亡紀錄：${log.length} / 10（滿 10 筆後新的死亡會擠掉最舊的一筆）・持有金幣：<span class="text-yellow-300">${(player.gold || 0).toLocaleString()}</span></div>
-            ${rows || '<div class="text-slate-500 text-sm bg-slate-800/40 border border-slate-700 rounded p-4 text-center">目前沒有死亡紀錄。願聖光持續眷顧你。</div>'}` : ''}
+            <div class="text-amber-300 font-bold text-sm border-b border-amber-900/60 pb-1 mt-2">\u6b7b\u4ea1\u7d93\u9a57\u8cb7\u56de</div>
+            <div class="text-xs text-slate-400">\u6bcf\u7b46\u6b7b\u4ea1\u7d00\u9304\u53ef\u82b1\u8cbb\u300c\u6b7b\u4ea1\u6642\u7b49\u7d1a×\u7b49\u7d1a×1000\u300d\u91d1\u5e63\uff0c\u53d6\u56de\u5be6\u969b\u640d\u5931\u7d93\u9a57\u7684\u4e00\u534a\u3002\u6b7b\u4ea1\u7d00\u9304\uff1a${log.length} / 10\uff08\u6eff 10 \u7b46\u5f8c\u65b0\u7684\u6b7b\u4ea1\u6703\u64e0\u6389\u6700\u820a\u7684\u4e00\u7b46\uff09\u30fb\u6301\u6709\u91d1\u5e63\uff1a<span class="text-yellow-300">${(player.gold || 0).toLocaleString()}</span></div>
+            ${rows || '<div class="text-slate-500 text-sm bg-slate-800/40 border border-slate-700 rounded p-4 text-center">\u76ee\u524d\u6c92\u6709\u6b7b\u4ea1\u7d00\u9304\u3002\u9858\u8056\u5149\u6301\u7e8c\u7737\u9867\u4f60\u3002</div>'}` : ''}
         </div>`;
 }
 const ARKATA_REDEEM_COST = 1000;   
@@ -1620,10 +1620,10 @@ function arkataRedeemItem(i) {
     let rec = list[i];
     let host = document.getElementById('interaction-content');
     if (!rec || !rec.item || !DB.items[rec.item.id]) { list.splice(i, 1); if (host) renderArkataBuyback(host); return; }   
-    if (typeof pandoraGetSharedDiamonds !== 'function' || typeof pandoraAdjustSharedDiamonds !== 'function') { logSys('<span class="text-red-400">龍之鑽石系統尚未載入，請重新整理後再試。</span>'); return; }
-    if (pandoraGetSharedDiamonds() < ARKATA_REDEEM_COST) { logSys(`<span class="text-red-400">龍之鑽石不足（需要 ${ARKATA_REDEEM_COST.toLocaleString()}）。</span>`); return; }
+    if (typeof pandoraGetSharedDiamonds !== 'function' || typeof pandoraAdjustSharedDiamonds !== 'function') { logSys('<span class="text-red-400">\u9f8d\u4e4b\u947d\u77f3\u7cfb\u7d71\u5c1a\u672a\u8f09\u5165\uff0c\u8acb\u91cd\u65b0\u6574\u7406\u5f8c\u518d\u8a66\u3002</span>'); return; }
+    if (pandoraGetSharedDiamonds() < ARKATA_REDEEM_COST) { logSys(`<span class="text-red-400">\u9f8d\u4e4b\u947d\u77f3\u4e0d\u8db3\uff08\u9700\u8981 ${ARKATA_REDEEM_COST.toLocaleString()}\uff09\u3002</span>`); return; }
     let pay = pandoraAdjustSharedDiamonds(-ARKATA_REDEEM_COST);
-    if (!pay || !pay.ok) { logSys(`<span class="text-red-400">${(pay && pay.error) || '扣款失敗，請再試一次。'}</span>`); return; }
+    if (!pay || !pay.ok) { logSys(`<span class="text-red-400">${(pay && pay.error) || '\u6263\u6b3e\u5931\u6557\uff0c\u8acb\u518d\u8a66\u4e00\u6b21\u3002'}</span>`); return; }
     let snap = JSON.parse(JSON.stringify(rec.item));
     list.splice(i, 1);   
     snap.uid = uid(); snap.cnt = 1; snap.lock = false; snap.junk = false;
@@ -1631,7 +1631,7 @@ function arkataRedeemItem(i) {
     if (typeof registerEquipObtained === 'function') registerEquipObtained(snap.id);   
     if (typeof auditTrackGain === 'function') auditTrackGain({ id: snap.id, cnt: 1 });
     let nm = (typeof getItemFullName === 'function') ? getItemFullName(snap) : (DB.items[snap.id] ? DB.items[snap.id].n : snap.id);
-    logSys(`<span class="text-sky-300">聖使阿卡塔以聖光為你尋回了 <span class="font-bold">${nm}</span>（花費 ${ARKATA_REDEEM_COST.toLocaleString()} 龍之鑽石）。</span>`);
+    logSys(`<span class="text-sky-300">\u8056\u4f7f\u963f\u5361\u5854\u4ee5\u8056\u5149\u70ba\u4f60\u5c0b\u56de\u4e86 <span class="font-bold">${nm}</span>\uff08\u82b1\u8cbb ${ARKATA_REDEEM_COST.toLocaleString()} \u9f8d\u4e4b\u947d\u77f3\uff09\u3002</span>`);
     if (typeof renderTabs === 'function') renderTabs();
     updateUI(); saveGame();
     if (host) renderArkataBuyback(host);
@@ -1644,12 +1644,12 @@ function arkataBuyback(i) {
     let cost = (typeof window.__afkBuybackCost === 'function') ? window.__afkBuybackCost(r) : (r.lv || 1) * (r.lv || 1) * 1000;    
     let back = Math.floor((r.loss || 0) * 0.5);
     if (back <= 0) { log.splice(i, 1); renderArkataBuyback(document.getElementById('interaction-content')); return; }   
-    if ((player.gold || 0) < cost) { logSys('金幣不足，無法買回經驗。'); return; }
+    if ((player.gold || 0) < cost) { logSys('\u91d1\u5e63\u4e0d\u8db3\uff0c\u7121\u6cd5\u8cb7\u56de\u7d93\u9a57\u3002'); return; }
     player.gold -= cost;
     log.splice(i, 1);   
     player.exp += back;
     checkLvUp();
-    logSys(`<span class="text-emerald-300">聖使阿卡塔為你凝聚回 ${back.toLocaleString()} 點經驗（花費 ${cost.toLocaleString()} 金幣）。</span>`);
+    logSys(`<span class="text-emerald-300">\u8056\u4f7f\u963f\u5361\u5854\u70ba\u4f60\u51dd\u805a\u56de ${back.toLocaleString()} \u9ede\u7d93\u9a57\uff08\u82b1\u8cbb ${cost.toLocaleString()} \u91d1\u5e63\uff09\u3002</span>`);
     if (typeof calcStats === 'function') calcStats();
     updateUI(); saveGame();
     renderArkataBuyback(document.getElementById('interaction-content'));
@@ -1786,9 +1786,9 @@ function interactNPC(npcId, townId) {
         
         contentDiv.innerHTML = `
             <div class="flex flex-col items-center justify-center h-full text-slate-500 py-12">
-                <span class="text-6xl mb-4">🚧</span>
-                <span class="text-xl font-bold text-slate-400">系統建置中</span>
-                <span class="text-sm mt-2">此 NPC 的 [${npc.title}] 功能將在後續版本開放。</span>
+                <span class="text-6xl mb-4">\ud83d\udea7</span>
+                <span class="text-xl font-bold text-slate-400">\u7cfb\u7d71\u5efa\u7f6e\u4e2d</span>
+                <span class="text-sm mt-2">\u6b64 NPC \u7684 [${npc.title}] \u529f\u80fd\u5c07\u5728\u5f8c\u7e8c\u7248\u672c\u958b\u653e\u3002</span>
             </div>
         `;
     }
@@ -2027,7 +2027,7 @@ function ensureTownAllyGuilds() {
         let town = DB.towns[townId];
         if (!town || !Array.isArray(town.npcs) || town.npcs.some(npc => npc && npc.type === 'ally')) return;
         let id = 'npc_ally_' + townId.replace(/^town_/, '');
-        town.npcs.push({ id:id, n:'傭兵公會', title:'協力', type:'ally', d:'傭兵公會替你牽起命運的絲線，召喚其他存檔位的角色一起作戰，並可管理出戰隊員的裝備與專屬任務。' });
+        town.npcs.push({ id:id, n:'\u50ad\u5175\u516c\u6703', title:'\u5354\u529b', type:'ally', d:'\u50ad\u5175\u516c\u6703\u66ff\u4f60\u727d\u8d77\u547d\u904b\u7684\u7d72\u7dda\uff0c\u53ec\u559a\u5176\u4ed6\u5b58\u6a94\u4f4d\u7684\u89d2\u8272\u4e00\u8d77\u4f5c\u6230\uff0c\u4e26\u53ef\u7ba1\u7406\u51fa\u6230\u968a\u54e1\u7684\u88dd\u5099\u8207\u5c08\u5c6c\u4efb\u52d9\u3002' });
         let overrides = TOWN_NPC_POS_OVERRIDE[townId] || (TOWN_NPC_POS_OVERRIDE[townId] = {});
         overrides[id] = ALLY_GUILD_TOWN_SPOTS[townId];
     });
@@ -2120,7 +2120,7 @@ let _townNpcSprites = [];
 function _townCastleCrownHtml(npc) {
     if (!npc || typeof siegeVictoryActive !== 'function' || !siegeVictoryActive()) return '';
     let royalNpc = npc.id === 'npc_esti' || npc.id === 'npc_tros';
-    let royalPlayer = !!npc._wanderer && (npc.avatar === '王子' || npc.avatar === '公主');
+    let royalPlayer = !!npc._wanderer && (npc.avatar === '\u738b\u5b50' || npc.avatar === '\u516c\u4e3b');
     return (royalNpc || royalPlayer)
         ? '<img class="tn-castle-crown" src="assets/ui/castle-crown.gif?v=v3.6.22" alt="" aria-hidden="true" draggable="false">'
         : '';
@@ -2176,8 +2176,8 @@ function townResidentsForMap(townId) {
         return npc;
     });
     
-    if (townId === 'town_pride') vis.push({ id: '_pride_entrance', n: '傲慢之塔', title: '入口', _spr: '1148', _float: 'pride' });
-    if (townId === 'town_rift') vis.push({ id: '_rift_entrance', n: '時空裂痕', title: '入口', _spr: '1149', _float: 'rift' });
+    if (townId === 'town_pride') vis.push({ id: '_pride_entrance', n: '\u50b2\u6162\u4e4b\u5854', title: '\u5165\u53e3', _spr: '1148', _float: 'pride' });
+    if (townId === 'town_rift') vis.push({ id: '_rift_entrance', n: '\u6642\u7a7a\u88c2\u75d5', title: '\u5165\u53e3', _spr: '1149', _float: 'rift' });
     return vis;
 }
 function renderTownNPCMap(townId) {
@@ -2235,7 +2235,7 @@ function renderTownNPCMap(townId) {
             let crownHtml = _townCastleCrownHtml(npc);
             if (crownHtml) el.classList.add('has-castle-crown');
             el.innerHTML =
-                '<div class="tn-label">' + nameHtml + '<span class="tn-title">[' + (npc.title || '玩家收購') + ']</span></div>' +
+                '<div class="tn-label">' + nameHtml + '<span class="tn-title">[' + (npc.title || '\u73a9\u5bb6\u6536\u8cfc') + ']</span></div>' +
                 crownHtml +
                 '<img class="tn-shadow" src="' + shadow0 + '" alt="" onload="this.parentElement.classList.add(\'has-tn-shadow\')" onerror="this.remove()">' +
                 '<img class="tn-body" src="' + body0 + '" alt="">';
@@ -2272,8 +2272,8 @@ function renderTownNPCMap(townId) {
             (cat.shadow === false ? '' : '<img class="tn-shadow" src="assets/npc/' + cat.g + '/idle_s_0.png" alt="" onload="this.parentElement.classList.add(\'has-tn-shadow\')" onerror="this.remove()">') +   
             '<img class="tn-body"' + (cat.tint ? (' style="filter:' + cat.tint + '"') : '') + ' src="assets/npc/' + cat.g + '/idle_0.png" alt="">' +
             (cat.w ? '<img class="tn-weapon" src="assets/npc/' + cat.g + '/idle_w_0.png" alt="" onerror="this.remove()">' : '');   
-        if (npc._float === 'pride') el.onclick = () => openTownFloatWindow('傲慢之塔', '排名挑戰', renderPrideEntrance);
-        else if (npc._float === 'rift') el.onclick = () => openTownFloatWindow('時空裂痕', '進入', renderRiftEntrance);
+        if (npc._float === 'pride') el.onclick = () => openTownFloatWindow('\u50b2\u6162\u4e4b\u5854', '\u6392\u540d\u6311\u6230', renderPrideEntrance);
+        else if (npc._float === 'rift') el.onclick = () => openTownFloatWindow('\u6642\u7a7a\u88c2\u75d5', '\u9032\u5165', renderRiftEntrance);
         else el.onclick = () => interactNPC(npc.id, townId);
         map.appendChild(el);
         let bodyImg = el.querySelector('.tn-body');

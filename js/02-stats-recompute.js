@@ -108,7 +108,7 @@ function recomputeStats() {
         if (ed.con) d.con += ed.con;
         if (ed.wis) d.wis += ed.wis;
         if (ed.cha) d.cha += ed.cha;   
-        if (ed.swordStr && p.eq.wpn) { let _st = getWeaponTags(p.eq.wpn.id); if (_st.includes('單手劍') || _st.includes('雙手劍')) d.str += ed.swordStr; }   
+        if (ed.swordStr && p.eq.wpn) { let _st = getWeaponTags(p.eq.wpn.id); if (_st.includes('\u55ae\u624b\u528d') || _st.includes('\u96d9\u624b\u528d')) d.str += ed.swordStr; }   
     }
     
     if (p.buffs.sk_helm_str1 > 0) p.buffs.sk_ench_wpn = 0;   
@@ -499,11 +499,11 @@ d.mr += (baseMr + bonusMr);
     if(setCheck['emperor'] >= 5) { d.ac -= 20; p.mhp += 100; p.mmp += 20; d.hpR += 10; d.atkSpdPct += 30; d.meleeDmg += 5; d.rangedDmg += 5; }   
     if(setCheck['priest'] >= 5) { d.ac -= 50; d.mr += 50; p.mhp += 300; d.mpR += 30; d.meleeCrit += 5; d.rangedCrit += 5; d.magicCrit += 5; d.meleeCritDmg += 50; d.rangedCritDmg += 50; d.magicCritDmg += 50; }   
     
-    if(!p._setPoly && p.eq && p.eq.wpn && p.eq.wpn.id === 'wpn_cursed_emperor_blade') { let _ceb = findPolyForm('死亡騎士'); if(_ceb) p._setPoly = makePolyState(_ceb.form, _ceb.color); }
+    if(!p._setPoly && p.eq && p.eq.wpn && p.eq.wpn.id === 'wpn_cursed_emperor_blade') { let _ceb = findPolyForm('\u6b7b\u4ea1\u9a0e\u58eb'); if(_ceb) p._setPoly = makePolyState(_ceb.form, _ceb.color); }
     
     if(!p._setPoly && p.eq && p.eq.wpn && (DB.items[p.eq.wpn.id] && DB.items[p.eq.wpn.id].relicBase || p.eq.wpn.id) === 'wpn_uncursed_emperor_blade'  ) { p._setPoly = Object.assign({}, DANTES_POLY_FORM); }
     
-    if(!p._setPoly && p.eq && p.eq.wpn) { let _fdw = DB.items[p.eq.wpn.id]; if (_fdw && _fdw.flameDkMorph) { let _fdk = findPolyForm('烈焰的死亡騎士'); if (_fdk) p._setPoly = makePolyState(_fdk.form, _fdk.color); } }
+    if(!p._setPoly && p.eq && p.eq.wpn) { let _fdw = DB.items[p.eq.wpn.id]; if (_fdw && _fdw.flameDkMorph) { let _fdk = findPolyForm('\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58eb'); if (_fdk) p._setPoly = makePolyState(_fdk.form, _fdk.color); } }
 
     if (!p._setPoly && typeof window.__afkEquipPoly === 'function') { try { window.__afkEquipPoly(p); } catch (e) {} }    
     
@@ -521,45 +521,45 @@ d.mr += (baseMr + bonusMr);
     let _shN = (g) => (_shSets[g] || 0);  
     p._sherineSetCnt = {};   
     for (let g in _shSets) p._sherineSetCnt[g] = _shSets[g];
-    if (_shN('紅獅') >= 2) { d.extraDmg += 5; d.extraMp += 3; }
-    if (_shN('紅獅') >= 3) { d.dr += 10; }
-    p._setRedLion5 = _shN('紅獅') >= 5;          
-    if (_shN('白鳥') >= 2) { d.extraHit += 5; }
-    if (_shN('白鳥') >= 3) { d.cha += 10; }   
-    p._setWhiteBird5 = _shN('白鳥') >= 5;        
-    if (_shN('鐵衛') >= 2) { d.ac -= 3; d.dr += 5; }
-    p._setIron3 = _shN('鐵衛') >= 3;             
-    p._setIron5 = _shN('鐵衛') >= 5;             
-    if (_shN('麗人') >= 2) { d.meleeDmg += 3; d.meleeHit += 3; }
-    if (_shN('麗人') >= 3) { d.meleeCrit += 3; }
-    p._setBeauty5 = _shN('麗人') >= 5;           
+    if (_shN('\u7d05\u7345') >= 2) { d.extraDmg += 5; d.extraMp += 3; }
+    if (_shN('\u7d05\u7345') >= 3) { d.dr += 10; }
+    p._setRedLion5 = _shN('\u7d05\u7345') >= 5;          
+    if (_shN('\u767d\u9ce5') >= 2) { d.extraHit += 5; }
+    if (_shN('\u767d\u9ce5') >= 3) { d.cha += 10; }   
+    p._setWhiteBird5 = _shN('\u767d\u9ce5') >= 5;        
+    if (_shN('\u9435\u885b') >= 2) { d.ac -= 3; d.dr += 5; }
+    p._setIron3 = _shN('\u9435\u885b') >= 3;             
+    p._setIron5 = _shN('\u9435\u885b') >= 5;             
+    if (_shN('\u9e97\u4eba') >= 2) { d.meleeDmg += 3; d.meleeHit += 3; }
+    if (_shN('\u9e97\u4eba') >= 3) { d.meleeCrit += 3; }
+    p._setBeauty5 = _shN('\u9e97\u4eba') >= 5;           
     delete p._beautyMissStack;                    
-    if (_shN('疾風') >= 2) { d.rangedDmg += 3; d.rangedHit += 3; }
-    if (_shN('疾風') >= 3) { d.rangedCrit += 3; }
-    p._setGale5 = _shN('疾風') >= 5;             
-    if (_shN('月光') >= 2) { d.extraDmg += 2; d.extraHit += 3; }
-    if (_shN('月光') >= 3) { d.er += 5; d.mr += 10; }
-    p._setMoon5 = _shN('月光') >= 5;             
-    if (_shN('學徒') >= 2) { d.mpR += 5; d.extraMp += 6; }
-    if (_shN('學徒') >= 3) { d.magicCrit += 3; }
-    p._setApprentice5 = _shN('學徒') >= 5;       
-    if (_shN('魔女') >= 2) { d.magicDmg += 3; }
-    if (_shN('魔女') >= 3) { d.resWater += 10; d.extraMp += 5; }
-    p._setWitch5 = _shN('魔女') >= 5;            
+    if (_shN('\u75be\u98a8') >= 2) { d.rangedDmg += 3; d.rangedHit += 3; }
+    if (_shN('\u75be\u98a8') >= 3) { d.rangedCrit += 3; }
+    p._setGale5 = _shN('\u75be\u98a8') >= 5;             
+    if (_shN('\u6708\u5149') >= 2) { d.extraDmg += 2; d.extraHit += 3; }
+    if (_shN('\u6708\u5149') >= 3) { d.er += 5; d.mr += 10; }
+    p._setMoon5 = _shN('\u6708\u5149') >= 5;             
+    if (_shN('\u5b78\u5f92') >= 2) { d.mpR += 5; d.extraMp += 6; }
+    if (_shN('\u5b78\u5f92') >= 3) { d.magicCrit += 3; }
+    p._setApprentice5 = _shN('\u5b78\u5f92') >= 5;       
+    if (_shN('\u9b54\u5973') >= 2) { d.magicDmg += 3; }
+    if (_shN('\u9b54\u5973') >= 3) { d.resWater += 10; d.extraMp += 5; }
+    p._setWitch5 = _shN('\u9b54\u5973') >= 5;            
     if (!p._setWitch5) p._witchResCnt = 0;       
-    if (_shN('暗影') >= 2) { d.extraDmg += 7; }   
-    p._setShadow3 = _shN('暗影') >= 3;            
-    p._setShadow5 = _shN('暗影') >= 5;            
+    if (_shN('\u6697\u5f71') >= 2) { d.extraDmg += 7; }   
+    p._setShadow3 = _shN('\u6697\u5f71') >= 3;            
+    p._setShadow5 = _shN('\u6697\u5f71') >= 5;            
     
-    p._setIllusion2 = _shN('幻覺') >= 2;
-    p._setIllusion3 = _shN('幻覺') >= 3;
-    p._setIllusion5 = _shN('幻覺') >= 5;
+    p._setIllusion2 = _shN('\u5e7b\u89ba') >= 2;
+    p._setIllusion3 = _shN('\u5e7b\u89ba') >= 3;
+    p._setIllusion5 = _shN('\u5e7b\u89ba') >= 5;
     
-    p._setDragonblood2 = _shN('龍血') >= 2;
-    p._setDragonblood3 = _shN('龍血') >= 3;
-    p._setDragonblood5 = _shN('龍血') >= 5;
+    p._setDragonblood2 = _shN('\u9f8d\u8840') >= 2;
+    p._setDragonblood3 = _shN('\u9f8d\u8840') >= 3;
+    p._setDragonblood5 = _shN('\u9f8d\u8840') >= 5;
     
-    p._setFury5 = _shN('狂怒') >= 5;
+    p._setFury5 = _shN('\u72c2\u6012') >= 5;
 
     
     if (typeof cardCollectionBonus === 'function') cardCollectionBonus(p, d);
@@ -583,8 +583,8 @@ d.mr += (baseMr + bonusMr);
     if (typeof player !== 'undefined' && p === player && !p._allyName && (p._crushFuryUntil || 0) > state.ticks) spdMult *= (1/1.2);   
     { let _ffOn = typeof player !== 'undefined' && p === player && !p._allyName && (p._fangFuryUntil || 0) > state.ticks; let _ffw = p.eq.wpn && DB.items[p.eq.wpn.id]; spdMult *= critFurySpeedMultiplier(_ffOn, _ffw && _ffw.critFuryHaste && _ffw.critFuryHaste.pct); }   
     { let _swMelee = p.eq.wpn ? DB.items[p.eq.wpn.id] : null; if((typeof _afkM === 'function' ? _afkM(p, 'e_sword') : p.mastery === 'e_sword') && _swMelee && !_swMelee.w2h && !_swMelee.isBow && !_swMelee.ranged) spdMult *= (1/1.5); }   
-    { let _aw = p.eq.wpn ? getWeaponTags(p.eq.wpn.id) : []; let _ow = p.eq.offwpn ? getWeaponTags(p.eq.offwpn.id) : []; if((typeof _afkM === 'function' ? _afkM(p, 'k_giantaxe') : p.mastery === 'k_giantaxe') && (_aw.includes('雙手鈍器') || _ow.includes('雙手鈍器'))) spdMult *= (1/1.3); else if((typeof _afkM === 'function' ? _afkM(p, 'k_dualaxe') : p.mastery === 'k_dualaxe') && _aw.includes('單手鈍器') && p.eq.offwpn && _ow.includes('單手鈍器')) spdMult *= (1/1.3); }   
-    { let _rw = p.eq.wpn ? getWeaponTags(p.eq.wpn.id) : []; if((typeof _afkM === 'function' ? _afkM(p, 'k_royal_sword') : p.mastery === 'k_royal_sword') && (_rw.includes('單手劍') || _rw.includes('雙手劍'))) spdMult *= (1/1.5); }   
+    { let _aw = p.eq.wpn ? getWeaponTags(p.eq.wpn.id) : []; let _ow = p.eq.offwpn ? getWeaponTags(p.eq.offwpn.id) : []; if((typeof _afkM === 'function' ? _afkM(p, 'k_giantaxe') : p.mastery === 'k_giantaxe') && (_aw.includes('\u96d9\u624b\u920d\u5668') || _ow.includes('\u96d9\u624b\u920d\u5668'))) spdMult *= (1/1.3); else if((typeof _afkM === 'function' ? _afkM(p, 'k_dualaxe') : p.mastery === 'k_dualaxe') && _aw.includes('\u55ae\u624b\u920d\u5668') && p.eq.offwpn && _ow.includes('\u55ae\u624b\u920d\u5668')) spdMult *= (1/1.3); }   
+    { let _rw = p.eq.wpn ? getWeaponTags(p.eq.wpn.id) : []; if((typeof _afkM === 'function' ? _afkM(p, 'k_royal_sword') : p.mastery === 'k_royal_sword') && (_rw.includes('\u55ae\u624b\u528d') || _rw.includes('\u96d9\u624b\u528d'))) spdMult *= (1/1.5); }   
     { let _iw = p.eq.wpn ? DB.items[p.eq.wpn.id] : null; if(p.cls === 'illusion' && _iw && !_iw.isBow && (((typeof _afkM === 'function' ? _afkM(p, 'i_qigu') : p.mastery === 'i_qigu') && _iw.qigu) || ((typeof _afkM === 'function' ? _afkM(p, 'i_magicsword') : p.mastery === 'i_magicsword') && !_iw.qigu && !isWandWeapon(_iw)))) spdMult *= (1/1.3); }   
     
     if (p.eq.boots && (DB.items[p.eq.boots.id] || {}).statArray) { d.atkSpdPct += statArrayBonus(d.con); d.meleeDmg += statArrayBonus(d.dex); d.rangedDmg += statArrayBonus(d.str); }
@@ -665,7 +665,7 @@ d.mr += (baseMr + bonusMr);
             d.supportCastLock = 600 / (pf.supportCastApm || 72);   
         } else if(pf.apm != null) {   
             let _fam = (p.eq && p.eq.wpn && typeof atkSpdFamily === 'function') ? atkSpdFamily(p.eq.wpn.id) : null;
-            let _apm = (_fam && pf.apm[_fam]) || pf.apm['單手劍'] || 60;
+            let _apm = (_fam && pf.apm[_fam]) || pf.apm['\u55ae\u624b\u528d'] || 60;
             d.aspd = Math.round(6000 / Math.max(1, _apm)) / 100;
             if(pf.cast != null) d.castLock = d.supportCastLock = pf.cast;
             if(pf.stun != null) d.hitstun  = pf.stun;
@@ -692,7 +692,7 @@ d.mr += (baseMr + bonusMr);
     if(p.buffs.sk_soul_up > 0 || window.GiranMagicMerchant?.seconds(p,'sk_soul_up')>0)   { p.mhp = Math.floor(p.mhp * 1.5); p.mmp = Math.floor(p.mmp * 1.5); }   
     if (player.skills.includes('sk_warrior_armorbody')) d.dr += Math.floor((10 - d.ac) / (hasMastery('k_tough') ? 5 : 10));   
     if (p.buffs.sk_warrior_endurance > 0) p.mhp = Math.floor(p.mhp * (1 + (p.lv / 2) / 100));   
-    if (_shN('狂怒') >= 3) p.mhp = Math.floor(p.mhp * 1.2);   
+    if (_shN('\u72c2\u6012') >= 3) p.mhp = Math.floor(p.mhp * 1.2);   
     if((typeof _afkM === 'function' ? _afkM(p, 'i_mana') : p.mastery === 'i_mana')) p.mmp = Math.floor(p.mmp * 2);   
     
     if (typeof getClanBuffStats === 'function') {
@@ -782,7 +782,7 @@ d.mr += (baseMr + bonusMr);
         if (d._cardWeightBonus) _cap += d._cardWeightBonus;   
         if (d._equipWeightBonus) _cap += d._equipWeightBonus;   
         if (d._miscWeightBonus) _cap += d._miscWeightBonus;   
-        if (_shN('狂怒') >= 2) _cap += 500;   
+        if (_shN('\u72c2\u6012') >= 2) _cap += 500;   
         if (window.LineageGrowth) window.LineageGrowth.statBase(p);
         let _limit = window.LineageGrowth ? window.LineageGrowth.weight(p, _wbase + _cap) : _wbase + _cap;
         if(d.giranBookWeight)_limit=Math.floor(_limit*(100+d.giranBookWeight)/100);
@@ -845,20 +845,20 @@ function _ensureDollGlow() {
 
 
 const DOLL_CURSOR_ALIASES = Object.freeze({
-  "鐵門公會 魔法娃娃：雪怪": "魔法娃娃：雪怪",
-  "魔法娃娃：稻草人(商城)": "魔法娃娃：稻草人",
-  "魔法娃娃：雪人(A)": "魔法娃娃：雪人",
-  "魔法娃娃：雪人(B)": "魔法娃娃：雪人",
-  "魔法娃娃：雪人(C)": "魔法娃娃：雪人",
-  "魔法娃娃：雪人(商城)": "魔法娃娃：雪人",
-  "獨眼巨人魔法娃娃": "魔法娃娃：獨眼巨人",
-  "魔法娃娃：丹狄": null,
-  "魔法娃娃：賽利": null,
-  "少女 帕歐 魔法娃娃": null,
-  "少年 帕克 魔法娃娃": null,
-  "魔法師 帕歐 魔法娃娃": null,
-  "騎士 帕克 魔法娃娃": null,
-  "魔法娃娃：勝利的丹狄": null
+  "\u9435\u9580\u516c\u6703 \u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u602a": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u602a",
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u7a3b\u8349\u4eba(\u5546\u57ce)": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u7a3b\u8349\u4eba",
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba(A)": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba",
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba(B)": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba",
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba(C)": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba",
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba(\u5546\u57ce)": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u96ea\u4eba",
+  "\u7368\u773c\u5de8\u4eba\u9b54\u6cd5\u5a03\u5a03": "\u9b54\u6cd5\u5a03\u5a03\uff1a\u7368\u773c\u5de8\u4eba",
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u4e39\u72c4": null,
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u8cfd\u5229": null,
+  "\u5c11\u5973 \u5e15\u6b50 \u9b54\u6cd5\u5a03\u5a03": null,
+  "\u5c11\u5e74 \u5e15\u514b \u9b54\u6cd5\u5a03\u5a03": null,
+  "\u9b54\u6cd5\u5e2b \u5e15\u6b50 \u9b54\u6cd5\u5a03\u5a03": null,
+  "\u9a0e\u58eb \u5e15\u514b \u9b54\u6cd5\u5a03\u5a03": null,
+  "\u9b54\u6cd5\u5a03\u5a03\uff1a\u52dd\u5229\u7684\u4e39\u72c4": null
 });
 function applyDollCursor() {
     if (typeof document === 'undefined' || !document.body) return;
@@ -885,161 +885,161 @@ function applyDollCursor() {
 
 const POLY_TIERS = [
     { min:0, max:9, color:"text-white", forms:[
-        { n:"哥布林", lv:2, atk:23, wlk:19, cast:10, stun:5 },
-        { n:"妖魔", lv:2, atk:33, wlk:20, cast:15, stun:5 },
-        { n:"地靈", lv:3, atk:27, wlk:32, cast:11, stun:6 },
-        { n:"妖魔弓箭手", lv:3, atk:47, wlk:20, cast:15, stun:6 },
-        { n:"侏儒", lv:5, atk:37, wlk:15, cast:15, stun:5 },
-        { n:"人形殭屍", lv:6, atk:26, wlk:50, cast:17, stun:2 },
-        { n:"妖魔鬥士", lv:8, atk:23, wlk:16, cast:15, stun:4 },
-        { n:"狼人", lv:9, atk:21, wlk:16, cast:18, stun:5 },
+        { n:"\u54e5\u5e03\u6797", lv:2, atk:23, wlk:19, cast:10, stun:5 },
+        { n:"\u5996\u9b54", lv:2, atk:33, wlk:20, cast:15, stun:5 },
+        { n:"\u5730\u9748", lv:3, atk:27, wlk:32, cast:11, stun:6 },
+        { n:"\u5996\u9b54\u5f13\u7bad\u624b", lv:3, atk:47, wlk:20, cast:15, stun:6 },
+        { n:"\u4f8f\u5112", lv:5, atk:37, wlk:15, cast:15, stun:5 },
+        { n:"\u4eba\u5f62\u6bad\u5c4d", lv:6, atk:26, wlk:50, cast:17, stun:2 },
+        { n:"\u5996\u9b54\u9b25\u58eb", lv:8, atk:23, wlk:16, cast:15, stun:4 },
+        { n:"\u72fc\u4eba", lv:9, atk:21, wlk:16, cast:18, stun:5 },
     ]},
     { min:10, max:19, color:"text-white", forms:[
-        { n:"骷髏", lv:10, atk:23, wlk:16, cast:15, stun:4 },
-        { n:"甘地妖魔", lv:10, atk:26, wlk:16, cast:11, stun:5 },
-        { n:"骷髏弓箭手", lv:12, atk:28, wlk:18, cast:19, stun:5 },
-        { n:"果凍怪", lv:12, atk:32, wlk:36, cast:13, stun:6 },
-        { n:"骷髏槍兵", lv:13, atk:22, wlk:17, cast:18, stun:5 },
-        { n:"骷髏斧手", lv:13, atk:25, wlk:15, cast:18, stun:6 },
-        { n:"羅孚妖魔", lv:13, atk:26, wlk:16, cast:11, stun:5 },
-        { n:"石頭高崙", lv:13, atk:66, wlk:32, cast:28, stun:1 },
-        { n:"妖魔巡守", lv:14, atk:24, wlk:16, cast:10, stun:6 },
-        { n:"阿吐巴妖魔", lv:15, atk:26, wlk:16, cast:11, stun:5 },
-        { n:"都達瑪拉妖魔", lv:15, atk:29, wlk:16, cast:12, stun:5 },
-        { n:"史巴托", lv:16, atk:21, wlk:18, cast:15, stun:4 },
-        { n:"食屍鬼", lv:16, atk:26, wlk:50, cast:17, stun:2 },
-        { n:"黑騎士", lv:16, atk:28, wlk:12, cast:8, stun:5 },
-        { n:"萊肯", lv:17, atk:22, wlk:16, cast:15, stun:5 },
-        { n:"那魯加妖魔", lv:17, atk:29, wlk:16, cast:12, stun:5 },
+        { n:"\u9ab7\u9acf", lv:10, atk:23, wlk:16, cast:15, stun:4 },
+        { n:"\u7518\u5730\u5996\u9b54", lv:10, atk:26, wlk:16, cast:11, stun:5 },
+        { n:"\u9ab7\u9acf\u5f13\u7bad\u624b", lv:12, atk:28, wlk:18, cast:19, stun:5 },
+        { n:"\u679c\u51cd\u602a", lv:12, atk:32, wlk:36, cast:13, stun:6 },
+        { n:"\u9ab7\u9acf\u69cd\u5175", lv:13, atk:22, wlk:17, cast:18, stun:5 },
+        { n:"\u9ab7\u9acf\u65a7\u624b", lv:13, atk:25, wlk:15, cast:18, stun:6 },
+        { n:"\u7f85\u5b5a\u5996\u9b54", lv:13, atk:26, wlk:16, cast:11, stun:5 },
+        { n:"\u77f3\u982d\u9ad8\u5d19", lv:13, atk:66, wlk:32, cast:28, stun:1 },
+        { n:"\u5996\u9b54\u5de1\u5b88", lv:14, atk:24, wlk:16, cast:10, stun:6 },
+        { n:"\u963f\u5410\u5df4\u5996\u9b54", lv:15, atk:26, wlk:16, cast:11, stun:5 },
+        { n:"\u90fd\u9054\u746a\u62c9\u5996\u9b54", lv:15, atk:29, wlk:16, cast:12, stun:5 },
+        { n:"\u53f2\u5df4\u6258", lv:16, atk:21, wlk:18, cast:15, stun:4 },
+        { n:"\u98df\u5c4d\u9b3c", lv:16, atk:26, wlk:50, cast:17, stun:2 },
+        { n:"\u9ed1\u9a0e\u58eb", lv:16, atk:28, wlk:12, cast:8, stun:5 },
+        { n:"\u840a\u80af", lv:17, atk:22, wlk:16, cast:15, stun:5 },
+        { n:"\u90a3\u9b6f\u52a0\u5996\u9b54", lv:17, atk:29, wlk:16, cast:12, stun:5 },
     ]},
     { min:20, max:29, color:"text-white", forms:[
-        { n:"暴走兔", lv:20, atk:26, wlk:20, cast:14, stun:6 },
-        { n:"長老", lv:21, atk:45, wlk:20, cast:8, stun:7 },
-        { n:"食人妖精", lv:22, atk:21, wlk:16, cast:17, stun:5 },
-        { n:"歐姆民兵", lv:26, atk:38, wlk:32, cast:21, stun:6 },
-        { n:"歐吉", lv:28, atk:30, wlk:24, cast:15, stun:3 },
-        { n:"多羅", lv:28, atk:30, wlk:24, cast:16, stun:3 },
-        { n:"黑暗妖精運送員", lv:28, atk:38, wlk:24, cast:21, stun:6 },
-        { n:"紙人", lv:28, atk:40, wlk:24, cast:22, stun:6 },
+        { n:"\u66b4\u8d70\u5154", lv:20, atk:26, wlk:20, cast:14, stun:6 },
+        { n:"\u9577\u8001", lv:21, atk:45, wlk:20, cast:8, stun:7 },
+        { n:"\u98df\u4eba\u5996\u7cbe", lv:22, atk:21, wlk:16, cast:17, stun:5 },
+        { n:"\u6b50\u59c6\u6c11\u5175", lv:26, atk:38, wlk:32, cast:21, stun:6 },
+        { n:"\u6b50\u5409", lv:28, atk:30, wlk:24, cast:15, stun:3 },
+        { n:"\u591a\u7f85", lv:28, atk:30, wlk:24, cast:16, stun:3 },
+        { n:"\u9ed1\u6697\u5996\u7cbe\u904b\u9001\u54e1", lv:28, atk:38, wlk:24, cast:21, stun:6 },
+        { n:"\u7d19\u4eba", lv:28, atk:40, wlk:24, cast:22, stun:6 },
     ]},
     { min:30, max:39, color:"text-white", forms:[
-        { n:"食人妖精王", lv:30, atk:18, wlk:16, cast:13, stun:4 },
-        { n:"黑暗精靈", lv:30, atk:19, wlk:16, cast:10, stun:5 },
-        { n:"巨人", lv:30, atk:20, wlk:22, cast:11, stun:3 },
-        { n:"格利芬", lv:31, atk:24, wlk:14, cast:13, stun:7 },
-        { n:"卡司特王", lv:33, atk:16, wlk:25, cast:8, stun:3 },
-        { n:"黑暗妖精刺客", lv:33, atk:17, wlk:18, cast:9, stun:5 },
-        { n:"雪怪", lv:33, atk:24, wlk:19, cast:13, stun:3 },
-        { n:"亞力安", lv:34, atk:24, wlk:13, cast:15, stun:5 },
-        { n:"巨大牛人", lv:35, atk:21, wlk:17, cast:12, stun:6 },
-        { n:"阿魯巴", lv:35, atk:24, wlk:16, cast:13, stun:4 },
-        { n:"思克巴", lv:37, atk:20, wlk:16, cast:10, stun:6 },
+        { n:"\u98df\u4eba\u5996\u7cbe\u738b", lv:30, atk:18, wlk:16, cast:13, stun:4 },
+        { n:"\u9ed1\u6697\u7cbe\u9748", lv:30, atk:19, wlk:16, cast:10, stun:5 },
+        { n:"\u5de8\u4eba", lv:30, atk:20, wlk:22, cast:11, stun:3 },
+        { n:"\u683c\u5229\u82ac", lv:31, atk:24, wlk:14, cast:13, stun:7 },
+        { n:"\u5361\u53f8\u7279\u738b", lv:33, atk:16, wlk:25, cast:8, stun:3 },
+        { n:"\u9ed1\u6697\u5996\u7cbe\u523a\u5ba2", lv:33, atk:17, wlk:18, cast:9, stun:5 },
+        { n:"\u96ea\u602a", lv:33, atk:24, wlk:19, cast:13, stun:3 },
+        { n:"\u4e9e\u529b\u5b89", lv:34, atk:24, wlk:13, cast:15, stun:5 },
+        { n:"\u5de8\u5927\u725b\u4eba", lv:35, atk:21, wlk:17, cast:12, stun:6 },
+        { n:"\u963f\u9b6f\u5df4", lv:35, atk:24, wlk:16, cast:13, stun:4 },
+        { n:"\u601d\u514b\u5df4", lv:37, atk:20, wlk:16, cast:10, stun:6 },
     ]},
     { min:40, max:49, color:"text-white", forms:[
-        { n:"獨眼巨人", lv:40, atk:22, wlk:20, cast:12, stun:4 },
-        { n:"思克巴女皇", lv:41, atk:16, wlk:16, cast:9, stun:5 },
-        { n:"西瑪", lv:42, atk:37, wlk:16, cast:20, stun:6 },
-        { n:"巴土瑟", lv:43, atk:37, wlk:16, cast:20, stun:6 },
-        { n:"小惡魔", lv:44, atk:18, wlk:18, cast:10, stun:4 },
-        { n:"卡士柏", lv:44, atk:37, wlk:16, cast:20, stun:6 },
-        { n:"馬庫爾", lv:45, atk:22, wlk:16, cast:8, stun:6 },
-        { n:"重裝歐姆", lv:48, atk:45, wlk:40, cast:25, stun:6 },
+        { n:"\u7368\u773c\u5de8\u4eba", lv:40, atk:22, wlk:20, cast:12, stun:4 },
+        { n:"\u601d\u514b\u5df4\u5973\u7687", lv:41, atk:16, wlk:16, cast:9, stun:5 },
+        { n:"\u897f\u746a", lv:42, atk:37, wlk:16, cast:20, stun:6 },
+        { n:"\u5df4\u571f\u745f", lv:43, atk:37, wlk:16, cast:20, stun:6 },
+        { n:"\u5c0f\u60e1\u9b54", lv:44, atk:18, wlk:18, cast:10, stun:4 },
+        { n:"\u5361\u58eb\u67cf", lv:44, atk:37, wlk:16, cast:20, stun:6 },
+        { n:"\u99ac\u5eab\u723e", lv:45, atk:22, wlk:16, cast:8, stun:6 },
+        { n:"\u91cd\u88dd\u6b50\u59c6", lv:48, atk:45, wlk:40, cast:25, stun:6 },
     ]},
     { min:50, max:59, color:"text-yellow-200", forms:[
-        { n:"巴風特", lv:50, atk:1440/85, atkApm:85, wlk:12, cast:10, stun:5 },
-        { n:"賽尼斯", lv:50, atk:16, atkApm:90, wlk:18, cast:600/84, castApm:84, stun:6 },
-        { n:"黑長者", lv:50, atk:18, atkApm:80, wlk:16, cast:8, stun:6 },
-        { n:"克特", lv:51, atk:16, wlk:16, cast:9, stun:5 },
-        { n:"死亡騎士", lv:52, atk:15, wlk:16, cast:10, stun:5 },
-        { n:"巴列斯", lv:53, atk:1440/88, atkApm:88, wlk:12, cast:10, stun:5 },
-        { n:"艾莉絲", lv:55, atk:16, wlk:16, cast:9, stun:5 },
-        { n:"炎魔", lv:56, atk:17, wlk:18, cast:9, stun:3 },
-        { n:"吸血鬼", lv:56, atk:16, atkApm:90, wlk:24, cast:10, stun:6 },
-        { n:"黑暗巡守", lv:57, atk:19, wlk:16, cast:12, stun:5 },
-        { n:"黑暗騎士", lv:58, atk:14, wlk:16, cast:15, stun:5 },
-        { n:"黑暗法師", lv:58, atk:17, wlk:16, cast:9, stun:6 },
-        { n:"銀光巡守", lv:59, atk:19, wlk:16, cast:11, stun:5 },
+        { n:"\u5df4\u98a8\u7279", lv:50, atk:1440/85, atkApm:85, wlk:12, cast:10, stun:5 },
+        { n:"\u8cfd\u5c3c\u65af", lv:50, atk:16, atkApm:90, wlk:18, cast:600/84, castApm:84, stun:6 },
+        { n:"\u9ed1\u9577\u8005", lv:50, atk:18, atkApm:80, wlk:16, cast:8, stun:6 },
+        { n:"\u514b\u7279", lv:51, atk:16, wlk:16, cast:9, stun:5 },
+        { n:"\u6b7b\u4ea1\u9a0e\u58eb", lv:52, atk:15, wlk:16, cast:10, stun:5 },
+        { n:"\u5df4\u5217\u65af", lv:53, atk:1440/88, atkApm:88, wlk:12, cast:10, stun:5 },
+        { n:"\u827e\u8389\u7d72", lv:55, atk:16, wlk:16, cast:9, stun:5 },
+        { n:"\u708e\u9b54", lv:56, atk:17, wlk:18, cast:9, stun:3 },
+        { n:"\u5438\u8840\u9b3c", lv:56, atk:16, atkApm:90, wlk:24, cast:10, stun:6 },
+        { n:"\u9ed1\u6697\u5de1\u5b88", lv:57, atk:19, wlk:16, cast:12, stun:5 },
+        { n:"\u9ed1\u6697\u9a0e\u58eb", lv:58, atk:14, wlk:16, cast:15, stun:5 },
+        { n:"\u9ed1\u6697\u6cd5\u5e2b", lv:58, atk:17, wlk:16, cast:9, stun:6 },
+        { n:"\u9280\u5149\u5de1\u5b88", lv:59, atk:19, wlk:16, cast:11, stun:5 },
     ]},
     { min:60, max:69, color:"text-yellow-400", forms:[
-        { n:"銀光騎士", lv:60, atk:14, wlk:16, cast:15, stun:5 },
-        { n:"騎士范德", lv:60, atk:16, wlk:16, cast:9, stun:5 },
-        { n:"銀光法師", lv:60, atk:17, wlk:16, cast:9, stun:6 },
-        { n:"惡魔", lv:61, atk:18, wlk:16, cast:9, stun:4 },
-        { n:"黃金巡守", lv:61, apm:{ '弓':80, '十字弓':80, '單手劍':80 }, wlk:16, cast:11, stun:5 },   
-        { n:"黃金騎士", lv:62, atk:14, wlk:16, cast:15, stun:4 },
-        { n:"黃金法師", lv:62, atk:17, wlk:16, cast:9, stun:6 },
-        { n:"白金巡守", lv:63, apm:{ '弓':82, '十字弓':82, '單手劍':82 }, wlk:16, cast:10, stun:5 },   
-        { n:"白金騎士", lv:64, atk:14, wlk:16, cast:15, stun:4 },
-        { n:"白金法師", lv:64, atk:17, wlk:16, cast:9, stun:5 },
+        { n:"\u9280\u5149\u9a0e\u58eb", lv:60, atk:14, wlk:16, cast:15, stun:5 },
+        { n:"\u9a0e\u58eb\u8303\u5fb7", lv:60, atk:16, wlk:16, cast:9, stun:5 },
+        { n:"\u9280\u5149\u6cd5\u5e2b", lv:60, atk:17, wlk:16, cast:9, stun:6 },
+        { n:"\u60e1\u9b54", lv:61, atk:18, wlk:16, cast:9, stun:4 },
+        { n:"\u9ec3\u91d1\u5de1\u5b88", lv:61, apm:{ '\u5f13':80, '\u5341\u5b57\u5f13':80, '\u55ae\u624b\u528d':80 }, wlk:16, cast:11, stun:5 },   
+        { n:"\u9ec3\u91d1\u9a0e\u58eb", lv:62, atk:14, wlk:16, cast:15, stun:4 },
+        { n:"\u9ec3\u91d1\u6cd5\u5e2b", lv:62, atk:17, wlk:16, cast:9, stun:6 },
+        { n:"\u767d\u91d1\u5de1\u5b88", lv:63, apm:{ '\u5f13':82, '\u5341\u5b57\u5f13':82, '\u55ae\u624b\u528d':82 }, wlk:16, cast:10, stun:5 },   
+        { n:"\u767d\u91d1\u9a0e\u58eb", lv:64, atk:14, wlk:16, cast:15, stun:4 },
+        { n:"\u767d\u91d1\u6cd5\u5e2b", lv:64, atk:17, wlk:16, cast:9, stun:5 },
     ]},
     { min:70, max:9999, color:"text-yellow-400", forms:[
-        { n:"死亡", lv:70, atk:18, wlk:24, cast:10, stun:7 },
-        { n:"反王肯恩", lv:75, atk:14.4, atkApm:100, wlk:18, cast:11, stun:6 },
-        { n:"烈焰的死亡騎士", lv:80, apm:{ '單手劍':120,'單手鈍器':103,'雙手鈍器':103,'弓':90,'十字弓':90,'單手矛':111,'雙手矛':111,'魔杖':120,'匕首':131,'雙手劍':103,'雙刀':120,'鋼爪':120,'奇古獸':120,'鎖鏈劍':111,'雙斧':120 }, wlk:16, cast:7, stun:2 },   
-        { n:"莉絲安", lv:80, apm:{ '弓':90, '十字弓':90, '單手劍':90 }, wlk:16, cast:7, stun:2 },   
+        { n:"\u6b7b\u4ea1", lv:70, atk:18, wlk:24, cast:10, stun:7 },
+        { n:"\u53cd\u738b\u80af\u6069", lv:75, atk:14.4, atkApm:100, wlk:18, cast:11, stun:6 },
+        { n:"\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58eb", lv:80, apm:{ '\u55ae\u624b\u528d':120,'\u55ae\u624b\u920d\u5668':103,'\u96d9\u624b\u920d\u5668':103,'\u5f13':90,'\u5341\u5b57\u5f13':90,'\u55ae\u624b\u77db':111,'\u96d9\u624b\u77db':111,'\u9b54\u6756':120,'\u5315\u9996':131,'\u96d9\u624b\u528d':103,'\u96d9\u5200':120,'\u92fc\u722a':120,'\u5947\u53e4\u7378':120,'\u9396\u93c8\u528d':111,'\u96d9\u65a7':120 }, wlk:16, cast:7, stun:2 },   
+        { n:"\u8389\u7d72\u5b89", lv:80, apm:{ '\u5f13':90, '\u5341\u5b57\u5f13':90, '\u55ae\u624b\u528d':90 }, wlk:16, cast:7, stun:2 },   
     ]},
 ];
 
 
 
 const SHANNA_FORM = {
-    n: "夏納", lv: 52, shanna: true, controlOnly: true, keepClassAppearance: true,
+    n: "\u590f\u7d0d", lv: 52, shanna: true, controlOnly: true, keepClassAppearance: true,
     wlk: 16, castApm: 80, supportCastApm: 72, c: "text-yellow-400"
 };
 
 
 
 const TRUE_SHANNA_FORM = {
-    n: "真夏納", lv: 85, trueShanna: true, controlOnly: true, classMorph: true,
+    n: "\u771f\u590f\u7d0d", lv: 85, trueShanna: true, controlOnly: true, classMorph: true,
     wlk: 16, castApm: 85, supportCastApm: 75, c: "text-yellow-400"
 };
 const CONTROL_ONLY_POLY_FORMS = [SHANNA_FORM, TRUE_SHANNA_FORM];
 const SHANNA_APM_PROFILES = {
-    full:   { '單手劍':96, '單手鈍器':84, '雙手鈍器':84, '弓':75, '十字弓':75, '單手矛':90, '雙手矛':90, '魔杖':96, '匕首':102, '雙手劍':84 },
-    six:    { '單手劍':96, '單手鈍器':84, '雙手鈍器':84, '弓':75, '十字弓':75, '單手矛':90, '雙手矛':90, '魔杖':96, '匕首':102 },
-    dark:   { '單手劍':96, '單手鈍器':84, '雙手鈍器':84, '弓':75, '十字弓':75, '匕首':102, '雙刀':96, '鋼爪':96 },
-    dragon: { '單手劍':96, '單手鈍器':84, '雙手鈍器':84, '單手矛':90, '雙手矛':90, '雙手劍':84, '鎖鏈劍':87 },
-    illu:   { '單手鈍器':84, '雙手鈍器':84, '弓':75, '十字弓':75, '魔杖':96, '奇古獸':96 },
-    warrior:{ '單手鈍器':84, '雙手鈍器':84, '單手矛':90, '雙手矛':90, '雙手劍':84, '雙斧':96 }
+    full:   { '\u55ae\u624b\u528d':96, '\u55ae\u624b\u920d\u5668':84, '\u96d9\u624b\u920d\u5668':84, '\u5f13':75, '\u5341\u5b57\u5f13':75, '\u55ae\u624b\u77db':90, '\u96d9\u624b\u77db':90, '\u9b54\u6756':96, '\u5315\u9996':102, '\u96d9\u624b\u528d':84 },
+    six:    { '\u55ae\u624b\u528d':96, '\u55ae\u624b\u920d\u5668':84, '\u96d9\u624b\u920d\u5668':84, '\u5f13':75, '\u5341\u5b57\u5f13':75, '\u55ae\u624b\u77db':90, '\u96d9\u624b\u77db':90, '\u9b54\u6756':96, '\u5315\u9996':102 },
+    dark:   { '\u55ae\u624b\u528d':96, '\u55ae\u624b\u920d\u5668':84, '\u96d9\u624b\u920d\u5668':84, '\u5f13':75, '\u5341\u5b57\u5f13':75, '\u5315\u9996':102, '\u96d9\u5200':96, '\u92fc\u722a':96 },
+    dragon: { '\u55ae\u624b\u528d':96, '\u55ae\u624b\u920d\u5668':84, '\u96d9\u624b\u920d\u5668':84, '\u55ae\u624b\u77db':90, '\u96d9\u624b\u77db':90, '\u96d9\u624b\u528d':84, '\u9396\u93c8\u528d':87 },
+    illu:   { '\u55ae\u624b\u920d\u5668':84, '\u96d9\u624b\u920d\u5668':84, '\u5f13':75, '\u5341\u5b57\u5f13':75, '\u9b54\u6756':96, '\u5947\u53e4\u7378':96 },
+    warrior:{ '\u55ae\u624b\u920d\u5668':84, '\u96d9\u624b\u920d\u5668':84, '\u55ae\u624b\u77db':90, '\u96d9\u624b\u77db':90, '\u96d9\u624b\u528d':84, '\u96d9\u65a7':96 }
 };
 const SHANNA_PROFILE_BY_AVATAR = {
-    '王子':'full', '公主':'full', '男騎士':'full', '女騎士':'full',
-    '男妖精':'six', '女妖精':'six', '男法師':'six', '女法師':'six',
-    '男黑暗妖精':'dark', '女黑暗妖精':'dark',
-    '男龍騎士':'dragon', '女龍騎士':'dragon',
-    '男幻術士':'illu', '女幻術士':'illu',
-    '男戰士':'warrior', '女戰士':'warrior'
+    '\u738b\u5b50':'full', '\u516c\u4e3b':'full', '\u7537\u9a0e\u58eb':'full', '\u5973\u9a0e\u58eb':'full',
+    '\u7537\u5996\u7cbe':'six', '\u5973\u5996\u7cbe':'six', '\u7537\u6cd5\u5e2b':'six', '\u5973\u6cd5\u5e2b':'six',
+    '\u7537\u9ed1\u6697\u5996\u7cbe':'dark', '\u5973\u9ed1\u6697\u5996\u7cbe':'dark',
+    '\u7537\u9f8d\u9a0e\u58eb':'dragon', '\u5973\u9f8d\u9a0e\u58eb':'dragon',
+    '\u7537\u5e7b\u8853\u58eb':'illu', '\u5973\u5e7b\u8853\u58eb':'illu',
+    '\u7537\u6230\u58eb':'warrior', '\u5973\u6230\u58eb':'warrior'
 };
-const SHANNA_DAGGER_LONG_HITSTUN = new Set(['王子', '女騎士', '女妖精', '男法師', '男黑暗妖精', '女黑暗妖精']);
+const SHANNA_DAGGER_LONG_HITSTUN = new Set(['\u738b\u5b50', '\u5973\u9a0e\u58eb', '\u5973\u5996\u7cbe', '\u7537\u6cd5\u5e2b', '\u7537\u9ed1\u6697\u5996\u7cbe', '\u5973\u9ed1\u6697\u5996\u7cbe']);
 function shannaSpeedForActor(p) {
-    let av = (p && p.avatar) || ATK_AV_BY_CLS[(p && p.cls) || ''] || '王子';
+    let av = (p && p.avatar) || ATK_AV_BY_CLS[(p && p.cls) || ''] || '\u738b\u5b50';
     let profile = SHANNA_APM_PROFILES[SHANNA_PROFILE_BY_AVATAR[av]] || SHANNA_APM_PROFILES.full;
     let wid = p && p.eq && p.eq.wpn ? p.eq.wpn.id : null;
     let fam = wid && typeof atkSpdFamily === 'function' ? atkSpdFamily(wid) : null;
-    if (p && p.eq && p.eq.offwpn) fam = '雙斧';
+    if (p && p.eq && p.eq.offwpn) fam = '\u96d9\u65a7';
     let apm = fam ? profile[fam] : null;
-    let hitstun = apm == null ? null : ((fam === '匕首' && SHANNA_DAGGER_LONG_HITSTUN.has(av)) ? 4.2 : 3.3);
+    let hitstun = apm == null ? null : ((fam === '\u5315\u9996' && SHANNA_DAGGER_LONG_HITSTUN.has(av)) ? 4.2 : 3.3);
     return { avatar: av, family: fam, apm, hitstun };
 }
 
-const TRUE_SHANNA_APM = { '單手劍':124, '單手鈍器':107, '雙手鈍器':107, '弓':93, '十字弓':93, '單手矛':115, '雙手矛':115, '魔杖':124, '匕首':135, '雙手劍':107, '雙刀':124, '鋼爪':124, '奇古獸':124, '鎖鏈劍':111, '雙斧':124 };
+const TRUE_SHANNA_APM = { '\u55ae\u624b\u528d':124, '\u55ae\u624b\u920d\u5668':107, '\u96d9\u624b\u920d\u5668':107, '\u5f13':93, '\u5341\u5b57\u5f13':93, '\u55ae\u624b\u77db':115, '\u96d9\u624b\u77db':115, '\u9b54\u6756':124, '\u5315\u9996':135, '\u96d9\u624b\u528d':107, '\u96d9\u5200':124, '\u92fc\u722a':124, '\u5947\u53e4\u7378':124, '\u9396\u93c8\u528d':111, '\u96d9\u65a7':124 };
 function trueShannaSpeedForActor(p) {
-    let av = (p && p.avatar) || ATK_AV_BY_CLS[(p && p.cls) || ''] || '王子';
+    let av = (p && p.avatar) || ATK_AV_BY_CLS[(p && p.cls) || ''] || '\u738b\u5b50';
     let allow = SHANNA_APM_PROFILES[SHANNA_PROFILE_BY_AVATAR[av]] || SHANNA_APM_PROFILES.full;   
     let wid = p && p.eq && p.eq.wpn ? p.eq.wpn.id : null;
     let fam = wid && typeof atkSpdFamily === 'function' ? atkSpdFamily(wid) : null;
-    if (p && p.eq && p.eq.offwpn) fam = '雙斧';
+    if (p && p.eq && p.eq.offwpn) fam = '\u96d9\u65a7';
     let apm = (fam && allow[fam] != null) ? (TRUE_SHANNA_APM[fam] || null) : null;
-    let hitstun = apm == null ? null : ((fam === '匕首' && SHANNA_DAGGER_LONG_HITSTUN.has(av)) ? 2.6 : 2.1);   
-    let wlk = (apm != null && fam === '單手劍') ? 15 : 16;   
+    let hitstun = apm == null ? null : ((fam === '\u5315\u9996' && SHANNA_DAGGER_LONG_HITSTUN.has(av)) ? 2.6 : 2.1);   
+    let wlk = (apm != null && fam === '\u55ae\u624b\u528d') ? 15 : 16;   
     return { avatar: av, family: fam, apm, hitstun, wlk };
 }
 
 
 const RANGED_POLY_FORMS = new Set([
-    "妖魔弓箭手", "妖魔巡守", "骷髏弓箭手", "黑暗精靈",
-    "黑暗巡守", "銀光巡守", "黃金巡守", "白金巡守",
-    "莉絲安"   
+    "\u5996\u9b54\u5f13\u7bad\u624b", "\u5996\u9b54\u5de1\u5b88", "\u9ab7\u9acf\u5f13\u7bad\u624b", "\u9ed1\u6697\u7cbe\u9748",
+    "\u9ed1\u6697\u5de1\u5b88", "\u9280\u5149\u5de1\u5b88", "\u9ec3\u91d1\u5de1\u5b88", "\u767d\u91d1\u5de1\u5b88",
+    "\u8389\u7d72\u5b89"   
 ]);
 function hasRangedPolyWeapon() {
     let w = player.eq && player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
@@ -1104,13 +1104,13 @@ function makePolyState(form, color) { return Object.assign({ c: color }, form); 
 
 
 const SET_POLY_FORMS = {
-    dk:      { n: "真‧死亡騎士", ed: 6, eh: 6,                     atk: 15, wlk: 16, cast: 10, stun: 5, c: "text-yellow-400" },   
-    kurt:    { n: "真‧克特",     ed: 4, eh: 8,                     atk: 16, wlk: 16, cast: 9,  stun: 5, c: "text-yellow-400" },   
-    demon:   { n: "惡魔", ed: 4, eh: 4, mgd: 3, sp: 3, mpr: 3,     atk: 18, wlk: 16, cast: 9, stun: 4, c: "text-red-400" },      
-    darkelf: { n: "高等黑暗精靈", rd: 5, rh: 5,                    atk: 19, wlk: 16, cast: 10, stun: 5, c: "text-violet-300" }     
+    dk:      { n: "\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb", ed: 6, eh: 6,                     atk: 15, wlk: 16, cast: 10, stun: 5, c: "text-yellow-400" },   
+    kurt:    { n: "\u771f\u2027\u514b\u7279",     ed: 4, eh: 8,                     atk: 16, wlk: 16, cast: 9,  stun: 5, c: "text-yellow-400" },   
+    demon:   { n: "\u60e1\u9b54", ed: 4, eh: 4, mgd: 3, sp: 3, mpr: 3,     atk: 18, wlk: 16, cast: 9, stun: 4, c: "text-red-400" },      
+    darkelf: { n: "\u9ad8\u7b49\u9ed1\u6697\u7cbe\u9748", rd: 5, rh: 5,                    atk: 19, wlk: 16, cast: 10, stun: 5, c: "text-violet-300" }     
 };
 
-const DANTES_POLY_FORM = { n: "真死亡騎士 冥皇丹特斯", lv: 99, apm: { '單手劍':124,'單手鈍器':103,'雙手鈍器':103,'弓':90,'十字弓':90,'單手矛':111,'雙手矛':111,'魔杖':120,'匕首':131,'雙手劍':103,'雙刀':120,'鋼爪':120,'奇古獸':120,'鎖鏈劍':111,'雙斧':120 }, wlk: 16, cast: 7, stun: 2, c: "text-yellow-300" };
+const DANTES_POLY_FORM = { n: "\u771f\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af", lv: 99, apm: { '\u55ae\u624b\u528d':124,'\u55ae\u624b\u920d\u5668':103,'\u96d9\u624b\u920d\u5668':103,'\u5f13':90,'\u5341\u5b57\u5f13':90,'\u55ae\u624b\u77db':111,'\u96d9\u624b\u77db':111,'\u9b54\u6756':120,'\u5315\u9996':131,'\u96d9\u624b\u528d':103,'\u96d9\u5200':120,'\u92fc\u722a':120,'\u5947\u53e4\u7378':120,'\u9396\u93c8\u528d':111,'\u96d9\u65a7':120 }, wlk: 16, cast: 7, stun: 2, c: "text-yellow-300" };
 
 
 
@@ -1143,8 +1143,8 @@ function doTeleport(forceBoss, alreadyMoved = false) {
 
 
 const HIDDEN_AREA_PARENT = { zone_37: 'hidden_lab_nolife', zone_38: 'hidden_lab_darkmagic', zone_39: 'hidden_seal_spirit', zone_40: 'hidden_seal_monster', zone_41: 'hidden_seal_demon', zone_33: 'hidden_antqueen' };
-const HIDDEN_AREA_NAMES = { hidden_lab_nolife: '無生物研究室', hidden_lab_darkmagic: '黑魔法研究室', hidden_seal_spirit: '惡靈封印室', hidden_seal_monster: '魔物封印室', hidden_seal_demon: '惡魔封印室', hidden_antqueen: '巨蟻女皇棲息地' };
-const HIDDEN_AREA_BG = { hidden_lab_nolife: '象牙塔4樓', hidden_lab_darkmagic: '象牙塔5樓', hidden_seal_spirit: '象牙塔6樓', hidden_seal_monster: '象牙塔7樓', hidden_seal_demon: '象牙塔8樓', hidden_antqueen: '螞蟻洞穴2樓' };   
+const HIDDEN_AREA_NAMES = { hidden_lab_nolife: '\u7121\u751f\u7269\u7814\u7a76\u5ba4', hidden_lab_darkmagic: '\u9ed1\u9b54\u6cd5\u7814\u7a76\u5ba4', hidden_seal_spirit: '\u60e1\u9748\u5c01\u5370\u5ba4', hidden_seal_monster: '\u9b54\u7269\u5c01\u5370\u5ba4', hidden_seal_demon: '\u60e1\u9b54\u5c01\u5370\u5ba4', hidden_antqueen: '\u5de8\u87fb\u5973\u7687\u68f2\u606f\u5730' };
+const HIDDEN_AREA_BG = { hidden_lab_nolife: '\u8c61\u7259\u58544\u6a13', hidden_lab_darkmagic: '\u8c61\u7259\u58545\u6a13', hidden_seal_spirit: '\u8c61\u7259\u58546\u6a13', hidden_seal_monster: '\u8c61\u7259\u58547\u6a13', hidden_seal_demon: '\u8c61\u7259\u58548\u6a13', hidden_antqueen: '\u879e\u87fb\u6d1e\u7a742\u6a13' };   
 function isHiddenArea(m) { return !!(m && HIDDEN_AREA_NAMES[m]); }
 function enterHiddenArea(hiddenId) {
     if (typeof playTeleportFx === 'function') { try { playTeleportFx(); } catch (e) {} }   
@@ -1154,25 +1154,25 @@ function enterHiddenArea(hiddenId) {
     }
     if (sel) sel.value = hiddenId;
     changeMap(true);   
-    logCombat(`<span class="font-bold" style="color:#e879f9;text-shadow:0 0 8px #c026d3;">空間的裂隙在你眼前展開，你踏入了 ${HIDDEN_AREA_NAMES[hiddenId] || '隱藏狩獵區域'}。</span>`, 'magic');
+    logCombat(`<span class="font-bold" style="color:#e879f9;text-shadow:0 0 8px #c026d3;">\u7a7a\u9593\u7684\u88c2\u9699\u5728\u4f60\u773c\u524d\u5c55\u958b\uff0c\u4f60\u8e0f\u5165\u4e86 ${HIDDEN_AREA_NAMES[hiddenId] || '\u96b1\u85cf\u72e9\u7375\u5340\u57df'}\u3002</span>`, 'magic');
 }
 
 function playerTeleport(scrollOnly = false) {
     let _it = player.inv.find(i => i.id === 'scroll_teleport' && i.cnt > 0)
         || player.inv.find(i => DB.items[i.id]?.eff === 'teleport_scroll' && i.cnt > 0);
     if (_it) { state._manualTpUntil = (state.ticks || 0) + 50; useItem(_it.uid, false); return; }   
-    if (scrollOnly) { logSys('背包中沒有瞬間移動卷軸。'); return; }
+    if (scrollOnly) { logSys('\u80cc\u5305\u4e2d\u6c92\u6709\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\u3002'); return; }
     if (player.skills && player.skills.includes('sk_teleport')) {
         let _sk = DB.skills.sk_teleport;
         if (player.mp >= player.d.getMpCost(_sk.mp, _sk.tier)) { state._manualTpUntil = (state.ticks || 0) + 50; manualCast('sk_teleport'); return; }   
     }
-    logSys('<span class="text-slate-400">你尚未學會傳送術，也沒有瞬間移動卷軸。</span>');
+    logSys('<span class="text-slate-400">\u4f60\u5c1a\u672a\u5b78\u6703\u50b3\u9001\u8853\uff0c\u4e5f\u6c92\u6709\u77ac\u9593\u79fb\u52d5\u5377\u8ef8\u3002</span>');
 }
 
 
 function getPolyState(isDKSet=false, isKurtSet=false) {
-    if (isDKSet)   { let r = findPolyForm("死亡騎士"); return makePolyState(r.form, r.color); }
-    if (isKurtSet) { let r = findPolyForm("克特");     return makePolyState(r.form, r.color); }
+    if (isDKSet)   { let r = findPolyForm("\u6b7b\u4ea1\u9a0e\u58eb"); return makePolyState(r.form, r.color); }
+    if (isKurtSet) { let r = findPolyForm("\u514b\u7279");     return makePolyState(r.form, r.color); }
     let pool = polyRandomCandidates();
     let form = pool[Math.floor(Math.random() * pool.length)];
     let found = findPolyForm(form.n);
@@ -1198,41 +1198,41 @@ function polyFormDesc(f) {
     const fmtSec = v => Math.max(0, Number(v) || 0).toFixed(2);
     const movePct = (f.wlk != null && f.wlk > 0) ? Math.round(100 * 16 / f.wlk) : null;
     if (f.atkApm != null) {
-        p.push(`攻擊間隔 ${fmtSec(60 / Math.max(1, f.atkApm))}秒`);
-        if (f.castApm != null) p.push(`施法速度 ${fmtSec(60 / Math.max(1, f.castApm))}秒`);
-        else if (f.cast != null) p.push(`施法速度 ${fmtSec(f.cast / 10)}秒`);
-        if (f.stun != null) p.push(`受擊硬直 ${fmtSec(f.stun / 10)}秒`);
+        p.push(`\u653b\u64ca\u9593\u9694 ${fmtSec(60 / Math.max(1, f.atkApm))}\u79d2`);
+        if (f.castApm != null) p.push(`\u65bd\u6cd5\u901f\u5ea6 ${fmtSec(60 / Math.max(1, f.castApm))}\u79d2`);
+        else if (f.cast != null) p.push(`\u65bd\u6cd5\u901f\u5ea6 ${fmtSec(f.cast / 10)}\u79d2`);
+        if (f.stun != null) p.push(`\u53d7\u64ca\u786c\u76f4 ${fmtSec(f.stun / 10)}\u79d2`);
     } else if (f.shanna || f.trueShanna) {
         let s = f.trueShanna ? trueShannaSpeedForActor(player) : shannaSpeedForActor(player);   
-        if (s.apm != null) p.push(`攻擊間隔 ${fmtSec(60 / Math.max(1, s.apm))}秒`);
-        p.push(`施法速度 ${fmtSec(60 / Math.max(1, f.castApm))}秒`);
-        if (s.hitstun != null) p.push(`受擊硬直 ${fmtSec(s.hitstun / 10)}秒`);
-        if (f.trueShanna && s.wlk) p.push(`移動速度 ${Math.round(100 * 16 / s.wlk)}%`);   
+        if (s.apm != null) p.push(`\u653b\u64ca\u9593\u9694 ${fmtSec(60 / Math.max(1, s.apm))}\u79d2`);
+        p.push(`\u65bd\u6cd5\u901f\u5ea6 ${fmtSec(60 / Math.max(1, f.castApm))}\u79d2`);
+        if (s.hitstun != null) p.push(`\u53d7\u64ca\u786c\u76f4 ${fmtSec(s.hitstun / 10)}\u79d2`);
+        if (f.trueShanna && s.wlk) p.push(`\u79fb\u52d5\u901f\u5ea6 ${Math.round(100 * 16 / s.wlk)}%`);   
     } else if (f.apm != null) {   
-        p.push(`攻擊間隔 ${fmtSec(60 / Math.max(1, f.apm['單手劍'] || 60))}秒`);
-        if (f.cast != null) p.push(`施法速度 ${fmtSec(f.cast / 10)}秒`);
-        if (f.stun != null) p.push(`受擊硬直 ${fmtSec(f.stun / 10)}秒`);
+        p.push(`\u653b\u64ca\u9593\u9694 ${fmtSec(60 / Math.max(1, f.apm['\u55ae\u624b\u528d'] || 60))}\u79d2`);
+        if (f.cast != null) p.push(`\u65bd\u6cd5\u901f\u5ea6 ${fmtSec(f.cast / 10)}\u79d2`);
+        if (f.stun != null) p.push(`\u53d7\u64ca\u786c\u76f4 ${fmtSec(f.stun / 10)}\u79d2`);
     } else if (f.atk != null) {   
-        p.push(`攻擊間隔 ${fmtSec(Math.round(f.atk * 6000 / 1440) / 100)}秒`);
-        if (f.cast != null) p.push(`施法速度 ${fmtSec(f.cast / 10)}秒`);
-        if (f.stun != null) p.push(`受擊硬直 ${fmtSec(f.stun / 10)}秒`);
+        p.push(`\u653b\u64ca\u9593\u9694 ${fmtSec(Math.round(f.atk * 6000 / 1440) / 100)}\u79d2`);
+        if (f.cast != null) p.push(`\u65bd\u6cd5\u901f\u5ea6 ${fmtSec(f.cast / 10)}\u79d2`);
+        if (f.stun != null) p.push(`\u53d7\u64ca\u786c\u76f4 ${fmtSec(f.stun / 10)}\u79d2`);
     }
-    if (movePct != null && !f.trueShanna) p.push(`移動速度 ${movePct}%`);   
-    if (f.shanna) p.push('保留原職業外觀');
-    if (f.md)  p.push(`近距離傷害+${f.md}`);
-    if (f.mh)  p.push(`近距離命中+${f.mh}`);
-    if (f.rd)  p.push(`遠距離傷害+${f.rd}`);
-    if (f.rh)  p.push(`遠距離命中+${f.rh}`);
-    if (f.ed)  p.push(`額外傷害+${f.ed}`);
-    if (f.eh)  p.push(`額外命中+${f.eh}`);
-    if (f.mgd) p.push(`魔法傷害+${f.mgd}`);
-    if (f.sp)  p.push(`額外魔法點數+${f.sp}`);
-    if (f.mpr) p.push(`MP恢復+${f.mpr}`);
+    if (movePct != null && !f.trueShanna) p.push(`\u79fb\u52d5\u901f\u5ea6 ${movePct}%`);   
+    if (f.shanna) p.push('\u4fdd\u7559\u539f\u8077\u696d\u5916\u89c0');
+    if (f.md)  p.push(`\u8fd1\u8ddd\u96e2\u50b7\u5bb3+${f.md}`);
+    if (f.mh)  p.push(`\u8fd1\u8ddd\u96e2\u547d\u4e2d+${f.mh}`);
+    if (f.rd)  p.push(`\u9060\u8ddd\u96e2\u50b7\u5bb3+${f.rd}`);
+    if (f.rh)  p.push(`\u9060\u8ddd\u96e2\u547d\u4e2d+${f.rh}`);
+    if (f.ed)  p.push(`\u984d\u5916\u50b7\u5bb3+${f.ed}`);
+    if (f.eh)  p.push(`\u984d\u5916\u547d\u4e2d+${f.eh}`);
+    if (f.mgd) p.push(`\u9b54\u6cd5\u50b7\u5bb3+${f.mgd}`);
+    if (f.sp)  p.push(`\u984d\u5916\u9b54\u6cd5\u9ede\u6578+${f.sp}`);
+    if (f.mpr) p.push(`MP\u6062\u5fa9+${f.mpr}`);
     if (f.ac)  p.push(`AC${f.ac}`);
     if (f.er)  p.push(`ER+${f.er}`);
     if (f.mr)  p.push(`MR+${f.mr}`);
-    if (f.spd) p.push(`攻速+${f.spd}%`);
-    return p.join('・');
+    if (f.spd) p.push(`\u653b\u901f+${f.spd}%`);
+    return p.join('\u30fb');
 }
 
 
@@ -1245,9 +1245,9 @@ function openPolySelect(uid) {
         modal.innerHTML =
             '<div class="absolute inset-0 bg-black/60" onclick="closePolyModal()"></div>' +
             '<div class="panel border-slate-500 p-5 relative w-[440px] max-h-[80vh] flex flex-col">' +
-              '<div class="panel-header rounded-md mb-3">變形控制戒指 — 選擇變身</div>' +
+              '<div class="panel-header rounded-md mb-3">\u8b8a\u5f62\u63a7\u5236\u6212\u6307 \u2014 \u9078\u64c7\u8b8a\u8eab</div>' +
               '<div id="poly-modal-list" class="flex flex-col gap-2 overflow-y-auto pr-1"></div>' +
-              '<button class="btn mt-4" onclick="closePolyModal()">取消</button>' +
+              '<button class="btn mt-4" onclick="closePolyModal()">\u53d6\u6d88</button>' +
             '</div>';
         document.body.appendChild(modal);
     }
@@ -1279,14 +1279,14 @@ function confirmPolySelect(uid, name) {
     if (!item) { closePolyModal(); return; }
     let found = findPolyForm(name);
     if (!found || player.lv < found.form.lv || (found.form.controlOnly && !hasPolyRing()) || !polyFormMatchesEquippedWeapon(found.form)) {
-        logSys(`<span class="text-red-300">目前裝備的武器無法使用此變身。</span>`);
+        logSys(`<span class="text-red-300">\u76ee\u524d\u88dd\u5099\u7684\u6b66\u5668\u7121\u6cd5\u4f7f\u7528\u6b64\u8b8a\u8eab\u3002</span>`);
         closePolyModal();
         return;
     }
     let st = getPolyStateByName(name);
     player.poly = st;                             
     player.buffs.poly = DB.items[item.id].dur;
-    logSys(`使用變形卷軸（指定），變身為 <span class="${st.c}">${st.n}</span>。`);
+    logSys(`\u4f7f\u7528\u8b8a\u5f62\u5377\u8ef8\uff08\u6307\u5b9a\uff09\uff0c\u8b8a\u8eab\u70ba <span class="${st.c}">${st.n}</span>\u3002`);
     consume(item);
     calcStats();
     closePolyModal();
@@ -1333,17 +1333,17 @@ function openOsirisBox(uid) {
     if (!item) return;
     let d = DB.items[item.id]; if (!d) return;
     let coreCnt = playerCoreCount();
-    if (coreCnt < 1) { logSys('<span class="text-red-400">缺少 龜裂之核：開啟歐西里斯寶箱每個需消耗 1 顆 龜裂之核（希培利亞・巴特爾可用時空裂痕碎片×100 製作）。</span>'); return; }
+    if (coreCnt < 1) { logSys('<span class="text-red-400">\u7f3a\u5c11 \u9f9c\u88c2\u4e4b\u6838\uff1a\u958b\u555f\u6b50\u897f\u91cc\u65af\u5bf6\u7bb1\u6bcf\u500b\u9700\u6d88\u8017 1 \u9846 \u9f9c\u88c2\u4e4b\u6838\uff08\u5e0c\u57f9\u5229\u4e9e\u30fb\u5df4\u7279\u723e\u53ef\u7528\u6642\u7a7a\u88c2\u75d5\u788e\u7247×100 \u88fd\u4f5c\uff09\u3002</span>'); return; }
     let maxN = Math.min(item.cnt || 1, coreCnt);
     let modal = document.getElementById('osiris-box-modal');
     if (!modal) { modal = document.createElement('div'); modal.id = 'osiris-box-modal'; modal.className = 'hidden fixed inset-0 z-[60] flex items-center justify-center'; document.body.appendChild(modal); }
     modal.innerHTML =
         '<div class="absolute inset-0 bg-black/60" onclick="closeOsirisBoxModal()"></div>' +
         '<div class="panel border-amber-500 p-5 relative w-[420px] flex flex-col">' +
-          `<div class="panel-header rounded-md mb-3">${d.n} — 選擇開啟數量</div>` +
-          `<div class="text-sm text-slate-300 mb-3">每開啟 1 個消耗 <span class="text-amber-300">1 顆 龜裂之核</span>。<br>持有寶箱 <span class="text-amber-300">${item.cnt || 1}</span> 個、龜裂之核 <span class="text-amber-300">${coreCnt}</span> 顆，最多可開啟 <span class="text-amber-300">${maxN}</span> 個。</div>` +
+          `<div class="panel-header rounded-md mb-3">${d.n} \u2014 \u9078\u64c7\u958b\u555f\u6578\u91cf</div>` +
+          `<div class="text-sm text-slate-300 mb-3">\u6bcf\u958b\u555f 1 \u500b\u6d88\u8017 <span class="text-amber-300">1 \u9846 \u9f9c\u88c2\u4e4b\u6838</span>\u3002<br>\u6301\u6709\u5bf6\u7bb1 <span class="text-amber-300">${item.cnt || 1}</span> \u500b\u3001\u9f9c\u88c2\u4e4b\u6838 <span class="text-amber-300">${coreCnt}</span> \u9846\uff0c\u6700\u591a\u53ef\u958b\u555f <span class="text-amber-300">${maxN}</span> \u500b\u3002</div>` +
           `<input id="osiris-box-qty" type="number" min="1" max="${maxN}" value="${maxN}" class="w-full mb-3 px-2 py-1 rounded bg-slate-800 border border-slate-600 text-center text-lg">` +
-          `<div class="flex gap-2"><button class="btn flex-1 bg-amber-800 hover:bg-amber-700 font-bold" onclick="confirmOsirisBox('${uid}')">開啟</button><button class="btn flex-1" onclick="closeOsirisBoxModal()">取消</button></div>` +
+          `<div class="flex gap-2"><button class="btn flex-1 bg-amber-800 hover:bg-amber-700 font-bold" onclick="confirmOsirisBox('${uid}')">\u958b\u555f</button><button class="btn flex-1" onclick="closeOsirisBoxModal()">\u53d6\u6d88</button></div>` +
         '</div>';
     modal.classList.remove('hidden');
     if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal();
@@ -1378,9 +1378,9 @@ function doOpenOsirisBox(uid, n) {
     if ((item.cnt || 0) <= 0) player.inv = player.inv.filter(i => i.uid !== item.uid);
     if (opened > 0) {
         let parts = Object.keys(gained).map(id => `${DB.items[id] ? DB.items[id].n : id}×${gained[id]}`);
-        logSys(`<span class="text-amber-300 font-bold">開啟了 ${opened} 個 ${d.n}：</span>${parts.join('、')}`);
+        logSys(`<span class="text-amber-300 font-bold">\u958b\u555f\u4e86 ${opened} \u500b ${d.n}\uff1a</span>${parts.join('\u3001')}`);
     } else {
-        logSys('<span class="text-red-400">沒有足夠的 龜裂之核 或寶箱，未能開啟。</span>');
+        logSys('<span class="text-red-400">\u6c92\u6709\u8db3\u5920\u7684 \u9f9c\u88c2\u4e4b\u6838 \u6216\u5bf6\u7bb1\uff0c\u672a\u80fd\u958b\u555f\u3002</span>');
     }
     renderTabs(true); updateUI(); saveGame();
     closeOsirisBoxModal();

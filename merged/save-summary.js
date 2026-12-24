@@ -48,7 +48,7 @@
     }
     function decoded(raw,key) {
       try {return bridge.decode(raw).value;}
-      catch {root.GiranDiagnostics?.record('存檔摘要','無法讀取 '+key);return null;}
+      catch {root.GiranDiagnostics?.record('\u5b58\u6a94\u6458\u8981','\u7121\u6cd5\u8b80\u53d6 '+key);return null;}
     }
     if(singleRole) role(singleRole,'guest');
     else {

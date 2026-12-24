@@ -4,50 +4,50 @@
   'use strict';
   const A=W.AFK_CARD_ASCENSION,G=W.LineageGrowth,Z=W.__afkZodiac;
   if(!A||!G||!Z)return;
-  const tiers={bronze:{name:'青銅聖衣',scale:.5,next:'silver'},silver:{name:'白銀聖衣',scale:.75,next:'gold'},gold:{name:'黃金聖衣',scale:1,next:'divine'},divine:{name:'神聖衣',scale:1,next:null}};
-  const special=Object.freeze(['血魔聖衣','冥聖衣','鐵聖衣','次元聖衣','匣之'].map((name,i)=>Object.freeze({id:['blood_demon','underworld','steel','dimension','casket'][i],name,enabled:false,schools:[],stage:null})));
+  const tiers={bronze:{name:'\u9752\u9285\u8056\u8863',scale:.5,next:'silver'},silver:{name:'\u767d\u9280\u8056\u8863',scale:.75,next:'gold'},gold:{name:'\u9ec3\u91d1\u8056\u8863',scale:1,next:'divine'},divine:{name:'\u795e\u8056\u8863',scale:1,next:null}};
+  const special=Object.freeze(['\u8840\u9b54\u8056\u8863','\u51a5\u8056\u8863','\u9435\u8056\u8863','\u6b21\u5143\u8056\u8863','\u5323\u4e4b'].map((name,i)=>Object.freeze({id:['blood_demon','underworld','steel','dimension','casket'][i],name,enabled:false,schools:[],stage:null})));
   const rows=()=>A.catalog.samsara.filter(r=>!r.unique),p=()=>typeof player==='undefined'?null:player;
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function cloth(actor,id){return actor?.cardAscension?.cloth?.[id]||{};}
   function pendingInBattle(actor,id){return actor===p()&&!!state._afkFinal&&state._afkShatter===id;}
   function stage(actor,id){const c=cloth(actor,id);if(c.ex)return 'divine';if(c.broken||c.recoveryPending&&!pendingInBattle(actor,id))return 'broken';if(c.grade&&!tiers[c.grade])return 'unknown';return c.grade||'gold';}
   
-  const IRON=new Set(['守護騎士','守誓君主','不屈戰衛','龍鱗守護者','王盾統帥','森林盾衛','符甲賢者','暗誓衛','鐵壁破陣者','龍盾守望','鏡盾騎士','聖騎士','光輝君主','四季詠者','星輝導師','龍語祭司']);
-  const SPN={blood:'血魔聖衣',iron:'鐵聖衣'},SP_COST=5;
-  function specialKind(actor){try{const C=W.LineageClassCore,v=actor&&actor.classPath,t=v&&C&&C.trees.get(v.route);if(!t)return null;if(t.category==='血咒派')return 'blood';if(IRON.has(t.name))return 'iron';}catch(e){}return null;}
-  function specialForge(id,kind){const actor=p();if(!actor||actor.dead)throw Error('請先復活');if(!/^town_/.test(mapState.current||'')||state._afkFinal)throw Error('請先回村，再找星鑄師');
-    if(!A.owned(id,actor))throw Error('尚未持有這件聖衣');if(stage(actor,id)!=='broken')throw Error('只有碎裂的聖衣可以換成新聖衣');const k=specialKind(actor);if(!k||k!==kind)throw Error('目前的流派不能選這件聖衣');
-    if(questCountId(Z.SAND)<SP_COST)throw Error('材料不足：'+DB.items[Z.SAND].n+' ×'+SP_COST);
-    G.transaction('換成'+SPN[k],()=>{const before=questCountId(Z.SAND);questConsumeId(Z.SAND,SP_COST);if(questCountId(Z.SAND)!==before-SP_COST)throw Error('材料扣除未完成');const s=actor.cardAscension;s.cloth=s.cloth||{};const c=s.cloth[id]=s.cloth[id]||{};Object.assign(c,{grade:'divine',broken:false,recoveryPending:false,ex:true,special:k,dim:false,uses:0,recoveredAt:Date.now()});});
-    logSys('<span class="text-amber-200">星鑄師把碎裂的聖衣重新鍛成了 '+esc(SPN[k])+'。原有收藏與星數保留。</span>');}
-  function label(actor,id){const s=stage(actor,id),sp=cloth(actor,id).special;if(sp&&SPN[sp])return SPN[sp];return s==='broken'?'碎裂聖衣・待回收':s==='unknown'?'聖衣資料待確認':tiers[s].name;}
+  const IRON=new Set(['\u5b88\u8b77\u9a0e\u58eb','\u5b88\u8a93\u541b\u4e3b','\u4e0d\u5c48\u6230\u885b','\u9f8d\u9c57\u5b88\u8b77\u8005','\u738b\u76fe\u7d71\u5e25','\u68ee\u6797\u76fe\u885b','\u7b26\u7532\u8ce2\u8005','\u6697\u8a93\u885b','\u9435\u58c1\u7834\u9663\u8005','\u9f8d\u76fe\u5b88\u671b','\u93e1\u76fe\u9a0e\u58eb','\u8056\u9a0e\u58eb','\u5149\u8f1d\u541b\u4e3b','\u56db\u5b63\u8a60\u8005','\u661f\u8f1d\u5c0e\u5e2b','\u9f8d\u8a9e\u796d\u53f8']);
+  const SPN={blood:'\u8840\u9b54\u8056\u8863',iron:'\u9435\u8056\u8863'},SP_COST=5;
+  function specialKind(actor){try{const C=W.LineageClassCore,v=actor&&actor.classPath,t=v&&C&&C.trees.get(v.route);if(!t)return null;if(t.category==='\u8840\u5492\u6d3e')return 'blood';if(IRON.has(t.name))return 'iron';}catch(e){}return null;}
+  function specialForge(id,kind){const actor=p();if(!actor||actor.dead)throw Error('\u8acb\u5148\u5fa9\u6d3b');if(!/^town_/.test(mapState.current||'')||state._afkFinal)throw Error('\u8acb\u5148\u56de\u6751\uff0c\u518d\u627e\u661f\u9444\u5e2b');
+    if(!A.owned(id,actor))throw Error('\u5c1a\u672a\u6301\u6709\u9019\u4ef6\u8056\u8863');if(stage(actor,id)!=='broken')throw Error('\u53ea\u6709\u788e\u88c2\u7684\u8056\u8863\u53ef\u4ee5\u63db\u6210\u65b0\u8056\u8863');const k=specialKind(actor);if(!k||k!==kind)throw Error('\u76ee\u524d\u7684\u6d41\u6d3e\u4e0d\u80fd\u9078\u9019\u4ef6\u8056\u8863');
+    if(questCountId(Z.SAND)<SP_COST)throw Error('\u6750\u6599\u4e0d\u8db3\uff1a'+DB.items[Z.SAND].n+' ×'+SP_COST);
+    G.transaction('\u63db\u6210'+SPN[k],()=>{const before=questCountId(Z.SAND);questConsumeId(Z.SAND,SP_COST);if(questCountId(Z.SAND)!==before-SP_COST)throw Error('\u6750\u6599\u6263\u9664\u672a\u5b8c\u6210');const s=actor.cardAscension;s.cloth=s.cloth||{};const c=s.cloth[id]=s.cloth[id]||{};Object.assign(c,{grade:'divine',broken:false,recoveryPending:false,ex:true,special:k,dim:false,uses:0,recoveredAt:Date.now()});});
+    logSys('<span class="text-amber-200">\u661f\u9444\u5e2b\u628a\u788e\u88c2\u7684\u8056\u8863\u91cd\u65b0\u935b\u6210\u4e86 '+esc(SPN[k])+'\u3002\u539f\u6709\u6536\u85cf\u8207\u661f\u6578\u4fdd\u7559\u3002</span>');}
+  function label(actor,id){const s=stage(actor,id),sp=cloth(actor,id).special;if(sp&&SPN[sp])return SPN[sp];return s==='broken'?'\u788e\u88c2\u8056\u8863\u30fb\u5f85\u56de\u6536':s==='unknown'?'\u8056\u8863\u8cc7\u6599\u5f85\u78ba\u8a8d':tiers[s].name;}
   function canWear(id,actor){if(!rows().some(r=>r.id===id))return true;return !['broken','unknown'].includes(stage(actor,id));}
   function scale(id,actor,rule){if(!rows().some(r=>r.id===id))return rule;const factor=tiers[stage(actor,id)]?.scale??0;if(factor===1)return rule;const r={...rule};for(const k of Object.keys(r))if(typeof r[k]==='number')r[k]*=factor;return r;}
-  function quote(id,actor){actor=actor||p();const rs=rows(),i=rs.findIndex(r=>r.id===id);if(i<0||!A.owned(id,actor))throw Error('尚未持有這件聖衣');const s=stage(actor,id);
-    if(s==='unknown')throw Error('聖衣階級資料無法辨識，請先備份並檢查存檔');
-    if(s==='divine')throw Error('已是神聖衣');
+  function quote(id,actor){actor=actor||p();const rs=rows(),i=rs.findIndex(r=>r.id===id);if(i<0||!A.owned(id,actor))throw Error('\u5c1a\u672a\u6301\u6709\u9019\u4ef6\u8056\u8863');const s=stage(actor,id);
+    if(s==='unknown')throw Error('\u8056\u8863\u968e\u7d1a\u8cc7\u6599\u7121\u6cd5\u8fa8\u8b58\uff0c\u8acb\u5148\u5099\u4efd\u4e26\u6aa2\u67e5\u5b58\u6a94');
+    if(s==='divine')throw Error('\u5df2\u662f\u795e\u8056\u8863');
     const h=Z.H[i%12],next=s==='broken'?'bronze':tiers[s].next,req=s==='broken'?[]:[{id:Z.SAND,count:3}];
     if(next==='divine')req.push({id:h.seal,count:1});
     return {from:s,next,name:tiers[next].name,req,house:h};
   }
-  function upgrade(id){const actor=p();if(!actor||actor.dead)throw Error('請先復活');if(!/^town_/.test(mapState.current||'')||state._afkFinal)throw Error('請先回村，再找星鑄師回收／升階');
-    const q=quote(id,actor);for(const r of q.req)if(questCountId(r.id)<r.count)throw Error('材料不足：'+DB.items[r.id].n+' ×'+r.count);
-    G.transaction(q.from==='broken'?'回收碎裂聖衣':'聖衣升階',()=>{
-      for(const r of q.req){const before=questCountId(r.id);questConsumeId(r.id,r.count);if(questCountId(r.id)!==before-r.count)throw Error('材料扣除未完成');}
+  function upgrade(id){const actor=p();if(!actor||actor.dead)throw Error('\u8acb\u5148\u5fa9\u6d3b');if(!/^town_/.test(mapState.current||'')||state._afkFinal)throw Error('\u8acb\u5148\u56de\u6751\uff0c\u518d\u627e\u661f\u9444\u5e2b\u56de\u6536\uff0f\u5347\u968e');
+    const q=quote(id,actor);for(const r of q.req)if(questCountId(r.id)<r.count)throw Error('\u6750\u6599\u4e0d\u8db3\uff1a'+DB.items[r.id].n+' ×'+r.count);
+    G.transaction(q.from==='broken'?'\u56de\u6536\u788e\u88c2\u8056\u8863':'\u8056\u8863\u5347\u968e',()=>{
+      for(const r of q.req){const before=questCountId(r.id);questConsumeId(r.id,r.count);if(questCountId(r.id)!==before-r.count)throw Error('\u6750\u6599\u6263\u9664\u672a\u5b8c\u6210');}
       const s=actor.cardAscension;s.cloth=s.cloth||{};const c=s.cloth[id]=s.cloth[id]||{};
       Object.assign(c,{grade:q.next,broken:false,recoveryPending:false,ex:q.next==='divine',dim:false,uses:0});
       if(q.from==='broken')c.recoveredAt=Date.now();
     });
-    logSys('<span class="text-amber-200">星鑄師已完成：'+esc(label(actor,id))+'。原有收藏與星數保留。</span>');return q;
+    logSys('<span class="text-amber-200">\u661f\u9444\u5e2b\u5df2\u5b8c\u6210\uff1a'+esc(label(actor,id))+'\u3002\u539f\u6709\u6536\u85cf\u8207\u661f\u6578\u4fdd\u7559\u3002</span>');return q;
   }
-  function renderNpc(actor){const K=W.__afkNpcKit;let h='<div class="ax-h">聖衣回收與修練</div><div class="ax-note">最終戰碎裂的舊聖衣，免費回收成青銅，再依序升為白銀、黃金、神聖衣（原 EX）。青銅／白銀的聖衣數值為原黃金的 50%／75%；黃金與神聖衣沿用原數值。原有星數與收藏保留，封印、光輝及冷卻規則照舊。</div><div class="ax-note">青銅→白銀、白銀→黃金：每階黃金修復之砂 ×3；黃金→神聖衣：砂 ×3＋對應宮之印 ×1。神聖衣不再碎裂、不耗光輝，且可升 ★4。持有砂 '+questCountId(Z.SAND)+'</div>';
+  function renderNpc(actor){const K=W.__afkNpcKit;let h='<div class="ax-h">\u8056\u8863\u56de\u6536\u8207\u4fee\u7df4</div><div class="ax-note">\u6700\u7d42\u6230\u788e\u88c2\u7684\u820a\u8056\u8863\uff0c\u514d\u8cbb\u56de\u6536\u6210\u9752\u9285\uff0c\u518d\u4f9d\u5e8f\u5347\u70ba\u767d\u9280\u3001\u9ec3\u91d1\u3001\u795e\u8056\u8863\uff08\u539f EX\uff09\u3002\u9752\u9285\uff0f\u767d\u9280\u7684\u8056\u8863\u6578\u503c\u70ba\u539f\u9ec3\u91d1\u7684 50%\uff0f75%\uff1b\u9ec3\u91d1\u8207\u795e\u8056\u8863\u6cbf\u7528\u539f\u6578\u503c\u3002\u539f\u6709\u661f\u6578\u8207\u6536\u85cf\u4fdd\u7559\uff0c\u5c01\u5370\u3001\u5149\u8f1d\u53ca\u51b7\u537b\u898f\u5247\u7167\u820a\u3002</div><div class="ax-note">\u9752\u9285\u2192\u767d\u9280\u3001\u767d\u9280\u2192\u9ec3\u91d1\uff1a\u6bcf\u968e\u9ec3\u91d1\u4fee\u5fa9\u4e4b\u7802 ×3\uff1b\u9ec3\u91d1\u2192\u795e\u8056\u8863\uff1a\u7802 ×3\uff0b\u5c0d\u61c9\u5bae\u4e4b\u5370 ×1\u3002\u795e\u8056\u8863\u4e0d\u518d\u788e\u88c2\u3001\u4e0d\u8017\u5149\u8f1d\uff0c\u4e14\u53ef\u5347 \u26054\u3002\u6301\u6709\u7802 '+questCountId(Z.SAND)+'</div>';
     for(const row of rows()){if(!A.owned(row.id,actor))continue;const s=stage(actor,row.id),stars=actor.cardAscension.clothStars?.[row.id]||0;let desc='',buttons=[];
-      if(s==='divine'){desc='已完成修練；升 ★4 需光輝碎片 ×4、黃金修復之砂 ×1。';buttons=[['star:'+row.id,'升 ★4',stars===3]];}
-      else if(s==='unknown')desc='保留資料，請先備份並檢查。';
-      else{const q=quote(row.id,actor),cost=q.req.map(x=>DB.items[x.id].n+' ×'+x.count).join('＋')||'不消耗材料';desc='下一階：'+q.name+'；'+cost;buttons=[['ex:'+row.id,s==='broken'?'回收為青銅':'升為'+q.name,true]];const sk=s==='broken'&&specialKind(actor);if(sk){desc+='；或不修復，換成 '+SPN[sk]+'（黃金修復之砂 ×'+SP_COST+'）';buttons.push(['sp:'+row.id+':'+sk,'換成'+SPN[sk],true]);}}
-      h+=K.rowHtml({key:row.id,name:row.n+' · '+label(actor,row.id)+' ★'+stars,color:s==='broken'?'#d89488':s==='divine'?'#e7d497':s==='bronze'?'#c8a173':s==='silver'?'#bdcbd8':'#d9bc7d',desc,why:'',btns:buttons},'data-zd');
+      if(s==='divine'){desc='\u5df2\u5b8c\u6210\u4fee\u7df4\uff1b\u5347 \u26054 \u9700\u5149\u8f1d\u788e\u7247 ×4\u3001\u9ec3\u91d1\u4fee\u5fa9\u4e4b\u7802 ×1\u3002';buttons=[['star:'+row.id,'\u5347 \u26054',stars===3]];}
+      else if(s==='unknown')desc='\u4fdd\u7559\u8cc7\u6599\uff0c\u8acb\u5148\u5099\u4efd\u4e26\u6aa2\u67e5\u3002';
+      else{const q=quote(row.id,actor),cost=q.req.map(x=>DB.items[x.id].n+' ×'+x.count).join('\uff0b')||'\u4e0d\u6d88\u8017\u6750\u6599';desc='\u4e0b\u4e00\u968e\uff1a'+q.name+'\uff1b'+cost;buttons=[['ex:'+row.id,s==='broken'?'\u56de\u6536\u70ba\u9752\u9285':'\u5347\u70ba'+q.name,true]];const sk=s==='broken'&&specialKind(actor);if(sk){desc+='\uff1b\u6216\u4e0d\u4fee\u5fa9\uff0c\u63db\u6210 '+SPN[sk]+'\uff08\u9ec3\u91d1\u4fee\u5fa9\u4e4b\u7802 ×'+SP_COST+'\uff09';buttons.push(['sp:'+row.id+':'+sk,'\u63db\u6210'+SPN[sk],true]);}}
+      h+=K.rowHtml({key:row.id,name:row.n+' · '+label(actor,row.id)+' \u2605'+stars,color:s==='broken'?'#d89488':s==='divine'?'#e7d497':s==='bronze'?'#c8a173':s==='silver'?'#bdcbd8':'#d9bc7d',desc,why:'',btns:buttons},'data-zd');
     }
-    h+='<div class="ax-h">流派專屬聖衣</div><div class="ax-note">血咒派可以把碎裂的聖衣直接換成「血魔聖衣」（真實傷害 +5%），守護派（承傷、支援流派）換成「鐵聖衣」（真實減傷 +5%），各要黃金修復之砂 ×5；數值略強於神聖衣，之後一樣能升 ★4。「匣之聖衣」在第三套天賦「匣之」開啟後，所有神聖衣、血魔聖衣、鐵聖衣自動升上去。</div>';return h;
+    h+='<div class="ax-h">\u6d41\u6d3e\u5c08\u5c6c\u8056\u8863</div><div class="ax-note">\u8840\u5492\u6d3e\u53ef\u4ee5\u628a\u788e\u88c2\u7684\u8056\u8863\u76f4\u63a5\u63db\u6210\u300c\u8840\u9b54\u8056\u8863\u300d\uff08\u771f\u5be6\u50b7\u5bb3 +5%\uff09\uff0c\u5b88\u8b77\u6d3e\uff08\u627f\u50b7\u3001\u652f\u63f4\u6d41\u6d3e\uff09\u63db\u6210\u300c\u9435\u8056\u8863\u300d\uff08\u771f\u5be6\u6e1b\u50b7 +5%\uff09\uff0c\u5404\u8981\u9ec3\u91d1\u4fee\u5fa9\u4e4b\u7802 ×5\uff1b\u6578\u503c\u7565\u5f37\u65bc\u795e\u8056\u8863\uff0c\u4e4b\u5f8c\u4e00\u6a23\u80fd\u5347 \u26054\u3002\u300c\u5323\u4e4b\u8056\u8863\u300d\u5728\u7b2c\u4e09\u5957\u5929\u8ce6\u300c\u5323\u4e4b\u300d\u958b\u555f\u5f8c\uff0c\u6240\u6709\u795e\u8056\u8863\u3001\u8840\u9b54\u8056\u8863\u3001\u9435\u8056\u8863\u81ea\u52d5\u5347\u4e0a\u53bb\u3002</div>';return h;
   }
   W.LineageClothProgression={tiers,special,stage,label,canWear,scale,quote,upgrade,renderNpc,canUseSpecial:()=>false,specialKind,specialForge,SPN,SP_COST};
 })(window);
@@ -57,230 +57,230 @@
 window.LineageTalentCatalog={
   "branches": {
     "melee": {
-      "A": "近戰直接傷害 +0.5%（第 5 顆為增強節點，見逐點說明）",
-      "B": "近戰命中 +1",
-      "N1": "本職近戰攻擊技能傷害 +2%",
-      "N2": "近戰爆擊率 +0.5 百分點",
+      "A": "\u8fd1\u6230\u76f4\u63a5\u50b7\u5bb3 +0.5%\uff08\u7b2c 5 \u9846\u70ba\u589e\u5f37\u7bc0\u9ede\uff0c\u898b\u9010\u9ede\u8aaa\u660e\uff09",
+      "B": "\u8fd1\u6230\u547d\u4e2d +1",
+      "N1": "\u672c\u8077\u8fd1\u6230\u653b\u64ca\u6280\u80fd\u50b7\u5bb3 +2%",
+      "N2": "\u8fd1\u6230\u7206\u64ca\u7387 +0.5 \u767e\u5206\u9ede",
       "N3": [
-        "近戰技能 MP 成本 −3%",
-        "近戰爆擊傷害 +5 百分點",
-        "近戰命中 +2"
+        "\u8fd1\u6230\u6280\u80fd MP \u6210\u672c \u22123%",
+        "\u8fd1\u6230\u7206\u64ca\u50b7\u5bb3 +5 \u767e\u5206\u9ede",
+        "\u8fd1\u6230\u547d\u4e2d +2"
       ],
-      "K": "破軍：每三次近戰直接命中，取得 8 秒近戰技能傷害 +12%；冷卻 12 秒"
+      "K": "\u7834\u8ecd\uff1a\u6bcf\u4e09\u6b21\u8fd1\u6230\u76f4\u63a5\u547d\u4e2d\uff0c\u53d6\u5f97 8 \u79d2\u8fd1\u6230\u6280\u80fd\u50b7\u5bb3 +12%\uff1b\u51b7\u537b 12 \u79d2"
     },
     "ranged": {
-      "A": "遠攻直接傷害 +0.5%（第 5 顆為增強節點，見逐點說明）",
-      "B": "遠攻命中 +1",
-      "N1": "遠攻攻擊技能傷害 +2%",
-      "N2": "遠攻爆擊率 +0.5 百分點",
+      "A": "\u9060\u653b\u76f4\u63a5\u50b7\u5bb3 +0.5%\uff08\u7b2c 5 \u9846\u70ba\u589e\u5f37\u7bc0\u9ede\uff0c\u898b\u9010\u9ede\u8aaa\u660e\uff09",
+      "B": "\u9060\u653b\u547d\u4e2d +1",
+      "N1": "\u9060\u653b\u653b\u64ca\u6280\u80fd\u50b7\u5bb3 +2%",
+      "N2": "\u9060\u653b\u7206\u64ca\u7387 +0.5 \u767e\u5206\u9ede",
       "N3": [
-        "遠攻技能 MP 成本 −3%",
-        "遠攻爆擊傷害 +5 百分點",
-        "遠攻命中 +2"
+        "\u9060\u653b\u6280\u80fd MP \u6210\u672c \u22123%",
+        "\u9060\u653b\u7206\u64ca\u50b7\u5bb3 +5 \u767e\u5206\u9ede",
+        "\u9060\u653b\u547d\u4e2d +2"
       ],
-      "K": "貫星：對同目標連續三次普攻命中，第三次傷害 +25% 後重新計數；未命中或換目標清零"
+      "K": "\u8cab\u661f\uff1a\u5c0d\u540c\u76ee\u6a19\u9023\u7e8c\u4e09\u6b21\u666e\u653b\u547d\u4e2d\uff0c\u7b2c\u4e09\u6b21\u50b7\u5bb3 +25% \u5f8c\u91cd\u65b0\u8a08\u6578\uff1b\u672a\u547d\u4e2d\u6216\u63db\u76ee\u6a19\u6e05\u96f6"
     },
     "magic": {
-      "A": "法術直接傷害 +1%",
-      "B": "MP 上限 +1%",
-      "N1": "本職攻擊魔法傷害 +2%",
-      "N2": "MP 自然恢復量 +2%",
+      "A": "\u6cd5\u8853\u76f4\u63a5\u50b7\u5bb3 +1%",
+      "B": "MP \u4e0a\u9650 +1%",
+      "N1": "\u672c\u8077\u653b\u64ca\u9b54\u6cd5\u50b7\u5bb3 +2%",
+      "N2": "MP \u81ea\u7136\u6062\u5fa9\u91cf +2%",
       "N3": [
-        "法術命中 +2",
-        "攻擊魔法 MP 成本 −3%",
-        "法術爆擊傷害 +5 百分點"
+        "\u6cd5\u8853\u547d\u4e2d +2",
+        "\u653b\u64ca\u9b54\u6cd5 MP \u6210\u672c \u22123%",
+        "\u6cd5\u8853\u7206\u64ca\u50b7\u5bb3 +5 \u767e\u5206\u9ede"
       ],
-      "K": "法潮：完成三次付費攻擊施法後，下次攻擊魔法傷害 +12%；派生攻擊不計次"
+      "K": "\u6cd5\u6f6e\uff1a\u5b8c\u6210\u4e09\u6b21\u4ed8\u8cbb\u653b\u64ca\u65bd\u6cd5\u5f8c\uff0c\u4e0b\u6b21\u653b\u64ca\u9b54\u6cd5\u50b7\u5bb3 +12%\uff1b\u6d3e\u751f\u653b\u64ca\u4e0d\u8a08\u6b21"
     },
     "defense": {
-      "A": "HP 上限 +1%",
-      "B": "魔防 +2",
-      "N1": "受到普攻傷害 −0.5%",
-      "N2": "火、水、風、地抗性各 +2",
+      "A": "HP \u4e0a\u9650 +1%",
+      "B": "\u9b54\u9632 +2",
+      "N1": "\u53d7\u5230\u666e\u653b\u50b7\u5bb3 \u22120.5%",
+      "N2": "\u706b\u3001\u6c34\u3001\u98a8\u3001\u5730\u6297\u6027\u5404 +2",
       "N3": [
-        "AC −1",
-        "異常狀態抵抗 +2 百分點",
-        "受到的治療量 +4%"
+        "AC \u22121",
+        "\u7570\u5e38\u72c0\u614b\u62b5\u6297 +2 \u767e\u5206\u9ede",
+        "\u53d7\u5230\u7684\u6cbb\u7642\u91cf +4%"
       ],
-      "K": "磐石：受到攻擊後 HP 首次低於 40%，取得自身最大 HP 10% 的護盾，持續 6 秒、冷卻 30 秒；不能救回已死亡角色"
+      "K": "\u78d0\u77f3\uff1a\u53d7\u5230\u653b\u64ca\u5f8c HP \u9996\u6b21\u4f4e\u65bc 40%\uff0c\u53d6\u5f97\u81ea\u8eab\u6700\u5927 HP 10% \u7684\u8b77\u76fe\uff0c\u6301\u7e8c 6 \u79d2\u3001\u51b7\u537b 30 \u79d2\uff1b\u4e0d\u80fd\u6551\u56de\u5df2\u6b7b\u4ea1\u89d2\u8272"
     },
     "support": {
-      "A": "自己施放的治療量 +1.5%",
-      "B": "自己施放的增益持續時間 +2%",
-      "N1": "自己施放的數值增益效果 +1%",
-      "N2": "治療技能 MP 成本 −1%",
+      "A": "\u81ea\u5df1\u65bd\u653e\u7684\u6cbb\u7642\u91cf +1.5%",
+      "B": "\u81ea\u5df1\u65bd\u653e\u7684\u589e\u76ca\u6301\u7e8c\u6642\u9593 +2%",
+      "N1": "\u81ea\u5df1\u65bd\u653e\u7684\u6578\u503c\u589e\u76ca\u6548\u679c +1%",
+      "N2": "\u6cbb\u7642\u6280\u80fd MP \u6210\u672c \u22121%",
       "N3": [
-        "自己產生的護盾量 +4%",
-        "輔助技能 MP 成本 −3%",
-        "自己施放的治療量 +4%"
+        "\u81ea\u5df1\u7522\u751f\u7684\u8b77\u76fe\u91cf +4%",
+        "\u8f14\u52a9\u6280\u80fd MP \u6210\u672c \u22123%",
+        "\u81ea\u5df1\u65bd\u653e\u7684\u6cbb\u7642\u91cf +4%"
       ],
-      "K": "同心：有效施放治療或增益後，存活隊友獲得 6 秒治療受益 +10%；冷卻 12 秒，不複製其他增益"
+      "K": "\u540c\u5fc3\uff1a\u6709\u6548\u65bd\u653e\u6cbb\u7642\u6216\u589e\u76ca\u5f8c\uff0c\u5b58\u6d3b\u968a\u53cb\u7372\u5f97 6 \u79d2\u6cbb\u7642\u53d7\u76ca +10%\uff1b\u51b7\u537b 12 \u79d2\uff0c\u4e0d\u8907\u88fd\u5176\u4ed6\u589e\u76ca"
     },
     "minions": {
-      "A": "自己召喚物／寵物傷害 +1.5%",
-      "B": "自己召喚物／寵物 HP +2%",
-      "N1": "伙伴命中 +1",
-      "N2": "伙伴受到範圍傷害 −1%",
+      "A": "\u81ea\u5df1\u53ec\u559a\u7269\uff0f\u5bf5\u7269\u50b7\u5bb3 +1.5%",
+      "B": "\u81ea\u5df1\u53ec\u559a\u7269\uff0f\u5bf5\u7269 HP +2%",
+      "N1": "\u4f19\u4f34\u547d\u4e2d +1",
+      "N2": "\u4f19\u4f34\u53d7\u5230\u7bc4\u570d\u50b7\u5bb3 \u22121%",
       "N3": [
-        "伙伴四屬性抗性各 +5",
-        "伙伴治療受益量 +4%",
-        "伙伴受到普攻傷害 −2%"
+        "\u4f19\u4f34\u56db\u5c6c\u6027\u6297\u6027\u5404 +5",
+        "\u4f19\u4f34\u6cbb\u7642\u53d7\u76ca\u91cf +4%",
+        "\u4f19\u4f34\u53d7\u5230\u666e\u653b\u50b7\u5bb3 \u22122%"
       ],
-      "K": "共獵：主人直接命中後標記目標 8 秒，自己伙伴對該目標傷害 +10%；冷卻 12 秒，不新增出戰格"
+      "K": "\u5171\u7375\uff1a\u4e3b\u4eba\u76f4\u63a5\u547d\u4e2d\u5f8c\u6a19\u8a18\u76ee\u6a19 8 \u79d2\uff0c\u81ea\u5df1\u4f19\u4f34\u5c0d\u8a72\u76ee\u6a19\u50b7\u5bb3 +10%\uff1b\u51b7\u537b 12 \u79d2\uff0c\u4e0d\u65b0\u589e\u51fa\u6230\u683c"
     },
     "movement": {
-      "A": "移動速度 +1%",
-      "B": "負重上限 +2%",
-      "N1": "移動速度 +2%",
-      "N2": "擊敗敵人後 3 秒移速額外 +2%；重複擊敗只刷新時間",
+      "A": "\u79fb\u52d5\u901f\u5ea6 +1%",
+      "B": "\u8ca0\u91cd\u4e0a\u9650 +2%",
+      "N1": "\u79fb\u52d5\u901f\u5ea6 +2%",
+      "N2": "\u64ca\u6557\u6575\u4eba\u5f8c 3 \u79d2\u79fb\u901f\u984d\u5916 +2%\uff1b\u91cd\u8907\u64ca\u6557\u53ea\u5237\u65b0\u6642\u9593",
       "N3": [
-        "移動速度 +10%、負重上限 +3%",
-        "移動速度 +10%、負重上限 +3%",
-        "捷徑：副本內每擊殺一隻符合條件的怪物，有 5% 機率直接進入下一層"
+        "\u79fb\u52d5\u901f\u5ea6 +10%\u3001\u8ca0\u91cd\u4e0a\u9650 +3%",
+        "\u79fb\u52d5\u901f\u5ea6 +10%\u3001\u8ca0\u91cd\u4e0a\u9650 +3%",
+        "\u6377\u5f91\uff1a\u526f\u672c\u5167\u6bcf\u64ca\u6bba\u4e00\u96bb\u7b26\u5408\u689d\u4ef6\u7684\u602a\u7269\uff0c\u6709 5% \u6a5f\u7387\u76f4\u63a5\u9032\u5165\u4e0b\u4e00\u5c64"
       ],
-      "K": "逐風：每擊敗三個不同敵人，獲得 6 秒移速 +15%；冷卻 12 秒，不縮短固定副本等待或技能冷卻"
+      "K": "\u9010\u98a8\uff1a\u6bcf\u64ca\u6557\u4e09\u500b\u4e0d\u540c\u6575\u4eba\uff0c\u7372\u5f97 6 \u79d2\u79fb\u901f +15%\uff1b\u51b7\u537b 12 \u79d2\uff0c\u4e0d\u7e2e\u77ed\u56fa\u5b9a\u526f\u672c\u7b49\u5f85\u6216\u6280\u80fd\u51b7\u537b"
     }
   },
   "j": {
     "magic+melee+ranged": {
-      "name": "三相戰技",
-      "description": "10 秒內各完成一次近戰、遠攻、法術直接命中後，下次原生攻擊傷害 +30%；冷卻 20 秒"
+      "name": "\u4e09\u76f8\u6230\u6280",
+      "description": "10 \u79d2\u5167\u5404\u5b8c\u6210\u4e00\u6b21\u8fd1\u6230\u3001\u9060\u653b\u3001\u6cd5\u8853\u76f4\u63a5\u547d\u4e2d\u5f8c\uff0c\u4e0b\u6b21\u539f\u751f\u653b\u64ca\u50b7\u5bb3 +30%\uff1b\u51b7\u537b 20 \u79d2"
     },
     "defense+melee+ranged": {
-      "name": "攻守輪轉",
-      "description": "近戰與遠攻交替命中後取得護盾；護盾存在期間，對該目標的近／遠直接傷害 +10%"
+      "name": "\u653b\u5b88\u8f2a\u8f49",
+      "description": "\u8fd1\u6230\u8207\u9060\u653b\u4ea4\u66ff\u547d\u4e2d\u5f8c\u53d6\u5f97\u8b77\u76fe\uff1b\u8b77\u76fe\u5b58\u5728\u671f\u9593\uff0c\u5c0d\u8a72\u76ee\u6a19\u7684\u8fd1\uff0f\u9060\u76f4\u63a5\u50b7\u5bb3 +10%"
     },
     "melee+ranged+support": {
-      "name": "雙鋒戰歌",
-      "description": "近／遠交替命中後，自己下一次有效治療量 +20%；成功治療的隊友獲得近／遠直接傷害 +6%"
+      "name": "\u96d9\u92d2\u6230\u6b4c",
+      "description": "\u8fd1\uff0f\u9060\u4ea4\u66ff\u547d\u4e2d\u5f8c\uff0c\u81ea\u5df1\u4e0b\u4e00\u6b21\u6709\u6548\u6cbb\u7642\u91cf +20%\uff1b\u6210\u529f\u6cbb\u7642\u7684\u968a\u53cb\u7372\u5f97\u8fd1\uff0f\u9060\u76f4\u63a5\u50b7\u5bb3 +6%"
     },
     "melee+minions+ranged": {
-      "name": "合圍狩獵",
-      "description": "近／遠交替命中同目標後，自己一名伙伴對該目標協擊一次，取伙伴普通攻擊基礎 50%；全體伙伴共用冷卻"
+      "name": "\u5408\u570d\u72e9\u7375",
+      "description": "\u8fd1\uff0f\u9060\u4ea4\u66ff\u547d\u4e2d\u540c\u76ee\u6a19\u5f8c\uff0c\u81ea\u5df1\u4e00\u540d\u4f19\u4f34\u5c0d\u8a72\u76ee\u6a19\u5354\u64ca\u4e00\u6b21\uff0c\u53d6\u4f19\u4f34\u666e\u901a\u653b\u64ca\u57fa\u790e 50%\uff1b\u5168\u9ad4\u4f19\u4f34\u5171\u7528\u51b7\u537b"
     },
     "melee+movement+ranged": {
-      "name": "游擊大師",
-      "description": "近／遠交替命中後移速 +20%，且下一次近／遠攻擊命中 +8"
+      "name": "\u6e38\u64ca\u5927\u5e2b",
+      "description": "\u8fd1\uff0f\u9060\u4ea4\u66ff\u547d\u4e2d\u5f8c\u79fb\u901f +20%\uff0c\u4e14\u4e0b\u4e00\u6b21\u8fd1\uff0f\u9060\u653b\u64ca\u547d\u4e2d +8"
     },
     "defense+magic+melee": {
-      "name": "魔鋼誓約",
-      "description": "近戰與法術交替命中後取得護盾；護盾存在期間，近戰與法術技能 MP 成本 −10%"
+      "name": "\u9b54\u92fc\u8a93\u7d04",
+      "description": "\u8fd1\u6230\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u5f8c\u53d6\u5f97\u8b77\u76fe\uff1b\u8b77\u76fe\u5b58\u5728\u671f\u9593\uff0c\u8fd1\u6230\u8207\u6cd5\u8853\u6280\u80fd MP \u6210\u672c \u221210%"
     },
     "magic+melee+support": {
-      "name": "聖咒武裝",
-      "description": "近戰與攻擊法術交替命中後，下次治療或數值增益 +15%；施放後下一次近戰直接傷害 +15%"
+      "name": "\u8056\u5492\u6b66\u88dd",
+      "description": "\u8fd1\u6230\u8207\u653b\u64ca\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u5f8c\uff0c\u4e0b\u6b21\u6cbb\u7642\u6216\u6578\u503c\u589e\u76ca +15%\uff1b\u65bd\u653e\u5f8c\u4e0b\u4e00\u6b21\u8fd1\u6230\u76f4\u63a5\u50b7\u5bb3 +15%"
     },
     "magic+melee+minions": {
-      "name": "契約戰刃",
-      "description": "近戰與法術交替命中同目標後，自己伙伴獲得對該目標傷害 +15%，並回復伙伴最大 HP 3% 一次"
+      "name": "\u5951\u7d04\u6230\u5203",
+      "description": "\u8fd1\u6230\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u540c\u76ee\u6a19\u5f8c\uff0c\u81ea\u5df1\u4f19\u4f34\u7372\u5f97\u5c0d\u8a72\u76ee\u6a19\u50b7\u5bb3 +15%\uff0c\u4e26\u56de\u5fa9\u4f19\u4f34\u6700\u5927 HP 3% \u4e00\u6b21"
     },
     "magic+melee+movement": {
-      "name": "閃襲法刃",
-      "description": "近戰與法術交替命中後移速 +20%；下次近戰或法術技能 MP 成本 −20%"
+      "name": "\u9583\u8972\u6cd5\u5203",
+      "description": "\u8fd1\u6230\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u5f8c\u79fb\u901f +20%\uff1b\u4e0b\u6b21\u8fd1\u6230\u6216\u6cd5\u8853\u6280\u80fd MP \u6210\u672c \u221220%"
     },
     "defense+melee+support": {
-      "name": "誓衛領主",
-      "description": "自身護盾有效時近戰命中，使當下血量比例最低的存活隊友獲得護盾，並提高其治療受益 10%；不轉移或複製原護盾數值"
+      "name": "\u8a93\u885b\u9818\u4e3b",
+      "description": "\u81ea\u8eab\u8b77\u76fe\u6709\u6548\u6642\u8fd1\u6230\u547d\u4e2d\uff0c\u4f7f\u7576\u4e0b\u8840\u91cf\u6bd4\u4f8b\u6700\u4f4e\u7684\u5b58\u6d3b\u968a\u53cb\u7372\u5f97\u8b77\u76fe\uff0c\u4e26\u63d0\u9ad8\u5176\u6cbb\u7642\u53d7\u76ca 10%\uff1b\u4e0d\u8f49\u79fb\u6216\u8907\u88fd\u539f\u8b77\u76fe\u6578\u503c"
     },
     "defense+melee+minions": {
-      "name": "鐵衛共獵",
-      "description": "自己近戰命中後，自己與一名血量比例最低的伙伴各取得護盾；該伙伴下一次普攻傷害 +15%"
+      "name": "\u9435\u885b\u5171\u7375",
+      "description": "\u81ea\u5df1\u8fd1\u6230\u547d\u4e2d\u5f8c\uff0c\u81ea\u5df1\u8207\u4e00\u540d\u8840\u91cf\u6bd4\u4f8b\u6700\u4f4e\u7684\u4f19\u4f34\u5404\u53d6\u5f97\u8b77\u76fe\uff1b\u8a72\u4f19\u4f34\u4e0b\u4e00\u6b21\u666e\u653b\u50b7\u5bb3 +15%"
     },
     "defense+melee+movement": {
-      "name": "破陣先鋒",
-      "description": "近戰命中後取得移速 +20% 與護盾；不提供穿牆、無敵或直接傳送"
+      "name": "\u7834\u9663\u5148\u92d2",
+      "description": "\u8fd1\u6230\u547d\u4e2d\u5f8c\u53d6\u5f97\u79fb\u901f +20% \u8207\u8b77\u76fe\uff1b\u4e0d\u63d0\u4f9b\u7a7f\u7246\u3001\u7121\u6575\u6216\u76f4\u63a5\u50b3\u9001"
     },
     "melee+minions+support": {
-      "name": "獸群戰歌",
-      "description": "有效施放治療／增益後，下次近戰命中使自己伙伴傷害 +12%，並回復伙伴最大 HP 3% 一次"
+      "name": "\u7378\u7fa4\u6230\u6b4c",
+      "description": "\u6709\u6548\u65bd\u653e\u6cbb\u7642\uff0f\u589e\u76ca\u5f8c\uff0c\u4e0b\u6b21\u8fd1\u6230\u547d\u4e2d\u4f7f\u81ea\u5df1\u4f19\u4f34\u50b7\u5bb3 +12%\uff0c\u4e26\u56de\u5fa9\u4f19\u4f34\u6700\u5927 HP 3% \u4e00\u6b21"
     },
     "melee+movement+support": {
-      "name": "行軍誓言",
-      "description": "近戰命中後有效施放治療／增益，自己取得移速 +20%，受益隊友取得治療受益 +10%"
+      "name": "\u884c\u8ecd\u8a93\u8a00",
+      "description": "\u8fd1\u6230\u547d\u4e2d\u5f8c\u6709\u6548\u65bd\u653e\u6cbb\u7642\uff0f\u589e\u76ca\uff0c\u81ea\u5df1\u53d6\u5f97\u79fb\u901f +20%\uff0c\u53d7\u76ca\u968a\u53cb\u53d6\u5f97\u6cbb\u7642\u53d7\u76ca +10%"
     },
     "melee+minions+movement": {
-      "name": "獵群突進",
-      "description": "主人與伙伴在 8 秒內命中同目標後，自己移速 +20%，伙伴下一次普攻傷害 +25%"
+      "name": "\u7375\u7fa4\u7a81\u9032",
+      "description": "\u4e3b\u4eba\u8207\u4f19\u4f34\u5728 8 \u79d2\u5167\u547d\u4e2d\u540c\u76ee\u6a19\u5f8c\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u4f19\u4f34\u4e0b\u4e00\u6b21\u666e\u653b\u50b7\u5bb3 +25%"
     },
     "defense+magic+ranged": {
-      "name": "星幕壁壘",
-      "description": "遠攻與法術交替命中後取得護盾，並使該目標對自己的下一次直接攻擊傷害 −10%"
+      "name": "\u661f\u5e55\u58c1\u58d8",
+      "description": "\u9060\u653b\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u5f8c\u53d6\u5f97\u8b77\u76fe\uff0c\u4e26\u4f7f\u8a72\u76ee\u6a19\u5c0d\u81ea\u5df1\u7684\u4e0b\u4e00\u6b21\u76f4\u63a5\u653b\u64ca\u50b7\u5bb3 \u221210%"
     },
     "magic+ranged+support": {
-      "name": "星詠共鳴",
-      "description": "遠攻與法術交替命中後，下次有效治療／數值增益 +15%；其受益隊友下一次直接攻擊傷害 +8%"
+      "name": "\u661f\u8a60\u5171\u9cf4",
+      "description": "\u9060\u653b\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u5f8c\uff0c\u4e0b\u6b21\u6709\u6548\u6cbb\u7642\uff0f\u6578\u503c\u589e\u76ca +15%\uff1b\u5176\u53d7\u76ca\u968a\u53cb\u4e0b\u4e00\u6b21\u76f4\u63a5\u653b\u64ca\u50b7\u5bb3 +8%"
     },
     "magic+minions+ranged": {
-      "name": "星獸追獵",
-      "description": "遠攻與法術交替命中同目標後，一名伙伴協擊一次，取伙伴普通攻擊基礎 50%，並獲得命中 +8"
+      "name": "\u661f\u7378\u8ffd\u7375",
+      "description": "\u9060\u653b\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u540c\u76ee\u6a19\u5f8c\uff0c\u4e00\u540d\u4f19\u4f34\u5354\u64ca\u4e00\u6b21\uff0c\u53d6\u4f19\u4f34\u666e\u901a\u653b\u64ca\u57fa\u790e 50%\uff0c\u4e26\u7372\u5f97\u547d\u4e2d +8"
     },
     "magic+movement+ranged": {
-      "name": "流星游俠",
-      "description": "遠攻與法術交替命中後移速 +20%；下次遠攻或法術直接攻擊傷害 +15%"
+      "name": "\u6d41\u661f\u6e38\u4fe0",
+      "description": "\u9060\u653b\u8207\u6cd5\u8853\u4ea4\u66ff\u547d\u4e2d\u5f8c\u79fb\u901f +20%\uff1b\u4e0b\u6b21\u9060\u653b\u6216\u6cd5\u8853\u76f4\u63a5\u653b\u64ca\u50b7\u5bb3 +15%"
     },
     "defense+ranged+support": {
-      "name": "守望旗手",
-      "description": "遠攻命中後，下次有效治療同時給受療者護盾；自己取得魔防 +10"
+      "name": "\u5b88\u671b\u65d7\u624b",
+      "description": "\u9060\u653b\u547d\u4e2d\u5f8c\uff0c\u4e0b\u6b21\u6709\u6548\u6cbb\u7642\u540c\u6642\u7d66\u53d7\u7642\u8005\u8b77\u76fe\uff1b\u81ea\u5df1\u53d6\u5f97\u9b54\u9632 +10"
     },
     "defense+minions+ranged": {
-      "name": "獸衛獵陣",
-      "description": "遠攻命中被自己伙伴鎖定的目標後，伙伴獲得護盾；主人對該目標遠攻傷害 +10%"
+      "name": "\u7378\u885b\u7375\u9663",
+      "description": "\u9060\u653b\u547d\u4e2d\u88ab\u81ea\u5df1\u4f19\u4f34\u9396\u5b9a\u7684\u76ee\u6a19\u5f8c\uff0c\u4f19\u4f34\u7372\u5f97\u8b77\u76fe\uff1b\u4e3b\u4eba\u5c0d\u8a72\u76ee\u6a19\u9060\u653b\u50b7\u5bb3 +10%"
     },
     "defense+movement+ranged": {
-      "name": "風牆獵手",
-      "description": "遠攻命中後取得移速 +20% 與護盾；護盾失效不額外重置冷卻"
+      "name": "\u98a8\u7246\u7375\u624b",
+      "description": "\u9060\u653b\u547d\u4e2d\u5f8c\u53d6\u5f97\u79fb\u901f +20% \u8207\u8b77\u76fe\uff1b\u8b77\u76fe\u5931\u6548\u4e0d\u984d\u5916\u91cd\u7f6e\u51b7\u537b"
     },
     "minions+ranged+support": {
-      "name": "牧獵祝福",
-      "description": "有效治療／增益後，下一次遠攻命中使自己伙伴傷害 +12%，並回復伙伴最大 HP 3% 一次"
+      "name": "\u7267\u7375\u795d\u798f",
+      "description": "\u6709\u6548\u6cbb\u7642\uff0f\u589e\u76ca\u5f8c\uff0c\u4e0b\u4e00\u6b21\u9060\u653b\u547d\u4e2d\u4f7f\u81ea\u5df1\u4f19\u4f34\u50b7\u5bb3 +12%\uff0c\u4e26\u56de\u5fa9\u4f19\u4f34\u6700\u5927 HP 3% \u4e00\u6b21"
     },
     "movement+ranged+support": {
-      "name": "疾風號令",
-      "description": "遠攻命中後有效施放治療／增益，自己移速 +20%，受益隊友下一次原生攻擊命中 +8"
+      "name": "\u75be\u98a8\u865f\u4ee4",
+      "description": "\u9060\u653b\u547d\u4e2d\u5f8c\u6709\u6548\u65bd\u653e\u6cbb\u7642\uff0f\u589e\u76ca\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u53d7\u76ca\u968a\u53cb\u4e0b\u4e00\u6b21\u539f\u751f\u653b\u64ca\u547d\u4e2d +8"
     },
     "minions+movement+ranged": {
-      "name": "群獵疾行",
-      "description": "主人遠攻與伙伴在 8 秒內命中同目標後，自己移速 +20%，伙伴對該目標傷害 +12%"
+      "name": "\u7fa4\u7375\u75be\u884c",
+      "description": "\u4e3b\u4eba\u9060\u653b\u8207\u4f19\u4f34\u5728 8 \u79d2\u5167\u547d\u4e2d\u540c\u76ee\u6a19\u5f8c\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u4f19\u4f34\u5c0d\u8a72\u76ee\u6a19\u50b7\u5bb3 +12%"
     },
     "defense+magic+support": {
-      "name": "聖幕法典",
-      "description": "攻擊法術命中後，下次有效治療量 +15% 並給受療者護盾；不把溢補重複計成治療"
+      "name": "\u8056\u5e55\u6cd5\u5178",
+      "description": "\u653b\u64ca\u6cd5\u8853\u547d\u4e2d\u5f8c\uff0c\u4e0b\u6b21\u6709\u6548\u6cbb\u7642\u91cf +15% \u4e26\u7d66\u53d7\u7642\u8005\u8b77\u76fe\uff1b\u4e0d\u628a\u6ea2\u88dc\u91cd\u8907\u8a08\u6210\u6cbb\u7642"
     },
     "defense+magic+minions": {
-      "name": "契約護壁",
-      "description": "攻擊法術命中後，自己及一名血量比例最低的伙伴取得護盾；該伙伴魔防 +10"
+      "name": "\u5951\u7d04\u8b77\u58c1",
+      "description": "\u653b\u64ca\u6cd5\u8853\u547d\u4e2d\u5f8c\uff0c\u81ea\u5df1\u53ca\u4e00\u540d\u8840\u91cf\u6bd4\u4f8b\u6700\u4f4e\u7684\u4f19\u4f34\u53d6\u5f97\u8b77\u76fe\uff1b\u8a72\u4f19\u4f34\u9b54\u9632 +10"
     },
     "defense+magic+movement": {
-      "name": "流光護幕",
-      "description": "攻擊法術命中後取得移速 +20% 與護盾；不降低攻擊施法間隔"
+      "name": "\u6d41\u5149\u8b77\u5e55",
+      "description": "\u653b\u64ca\u6cd5\u8853\u547d\u4e2d\u5f8c\u53d6\u5f97\u79fb\u901f +20% \u8207\u8b77\u76fe\uff1b\u4e0d\u964d\u4f4e\u653b\u64ca\u65bd\u6cd5\u9593\u9694"
     },
     "magic+minions+support": {
-      "name": "靈潮共鳴",
-      "description": "攻擊法術命中後有效施放治療／增益，自己伙伴傷害 +12%，且下一次受到的有效治療量 +20%"
+      "name": "\u9748\u6f6e\u5171\u9cf4",
+      "description": "\u653b\u64ca\u6cd5\u8853\u547d\u4e2d\u5f8c\u6709\u6548\u65bd\u653e\u6cbb\u7642\uff0f\u589e\u76ca\uff0c\u81ea\u5df1\u4f19\u4f34\u50b7\u5bb3 +12%\uff0c\u4e14\u4e0b\u4e00\u6b21\u53d7\u5230\u7684\u6709\u6548\u6cbb\u7642\u91cf +20%"
     },
     "magic+movement+support": {
-      "name": "巡風禱者",
-      "description": "有效施放治療／增益後，自己移速 +20%；下一次攻擊魔法 MP 成本 −20%"
+      "name": "\u5de1\u98a8\u79b1\u8005",
+      "description": "\u6709\u6548\u65bd\u653e\u6cbb\u7642\uff0f\u589e\u76ca\u5f8c\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff1b\u4e0b\u4e00\u6b21\u653b\u64ca\u9b54\u6cd5 MP \u6210\u672c \u221220%"
     },
     "magic+minions+movement": {
-      "name": "星靈疾行",
-      "description": "攻擊法術命中伙伴鎖定目標後，自己移速 +20%，一名伙伴協擊一次，取其普通攻擊基礎 40%"
+      "name": "\u661f\u9748\u75be\u884c",
+      "description": "\u653b\u64ca\u6cd5\u8853\u547d\u4e2d\u4f19\u4f34\u9396\u5b9a\u76ee\u6a19\u5f8c\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u4e00\u540d\u4f19\u4f34\u5354\u64ca\u4e00\u6b21\uff0c\u53d6\u5176\u666e\u901a\u653b\u64ca\u57fa\u790e 40%"
     },
     "defense+minions+support": {
-      "name": "萬靈庇護",
-      "description": "有效治療／增益後，自己與一名血量比例最低的伙伴取得護盾；伙伴受到的治療量 +10%"
+      "name": "\u842c\u9748\u5e87\u8b77",
+      "description": "\u6709\u6548\u6cbb\u7642\uff0f\u589e\u76ca\u5f8c\uff0c\u81ea\u5df1\u8207\u4e00\u540d\u8840\u91cf\u6bd4\u4f8b\u6700\u4f4e\u7684\u4f19\u4f34\u53d6\u5f97\u8b77\u76fe\uff1b\u4f19\u4f34\u53d7\u5230\u7684\u6cbb\u7642\u91cf +10%"
     },
     "defense+movement+support": {
-      "name": "行旅聖域",
-      "description": "有效治療／增益後，自己移速 +20%，當下血量比例最低的存活隊友取得護盾"
+      "name": "\u884c\u65c5\u8056\u57df",
+      "description": "\u6709\u6548\u6cbb\u7642\uff0f\u589e\u76ca\u5f8c\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u7576\u4e0b\u8840\u91cf\u6bd4\u4f8b\u6700\u4f4e\u7684\u5b58\u6d3b\u968a\u53cb\u53d6\u5f97\u8b77\u76fe"
     },
     "defense+minions+movement": {
-      "name": "獸衛行軍",
-      "description": "伙伴命中時，自己移速 +20%，一名血量比例最低的伙伴取得護盾；同次施放或多伙伴同幀只觸發一次"
+      "name": "\u7378\u885b\u884c\u8ecd",
+      "description": "\u4f19\u4f34\u547d\u4e2d\u6642\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u4e00\u540d\u8840\u91cf\u6bd4\u4f8b\u6700\u4f4e\u7684\u4f19\u4f34\u53d6\u5f97\u8b77\u76fe\uff1b\u540c\u6b21\u65bd\u653e\u6216\u591a\u4f19\u4f34\u540c\u5e40\u53ea\u89f8\u767c\u4e00\u6b21"
     },
     "minions+movement+support": {
-      "name": "逐風牧靈",
-      "description": "有效治療／增益後，自己移速 +20%，伙伴傷害 +10%、治療受益 +10%"
+      "name": "\u9010\u98a8\u7267\u9748",
+      "description": "\u6709\u6548\u6cbb\u7642\uff0f\u589e\u76ca\u5f8c\uff0c\u81ea\u5df1\u79fb\u901f +20%\uff0c\u4f19\u4f34\u50b7\u5bb3 +10%\u3001\u6cbb\u7642\u53d7\u76ca +10%"
     }
   }
 };
@@ -469,10 +469,10 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
   const riftOK=()=>{try{const p=(typeof player!=='undefined'?player:null),R=W.__afkDimRift;return !!(p&&R&&typeof R.canOpen==='function'&&!R.canOpen(p));}catch(e){return false;}};
   DB.mobs[MOB]={...DB.mobs.nm_002};Object.defineProperty(DB.mobs[MOB],'exp',{enumerable:true,configurable:true,get:()=>riftOK()?1700000:850000,set:()=>{}});DB.maps[MAP]=[MOB];
   W.__afkNoOfflineMaps=(W.__afkNoOfflineMaps||[]).concat(MAP);
-  if(typeof SANCTUARY_MAP_NAMES!=='undefined')SANCTUARY_MAP_NAMES[MAP]='限時蘑菇秘境';
-  if(typeof SPECIAL_AREA_BG!=='undefined')SPECIAL_AREA_BG[MAP]='assets/area/1920x1080/新兵修練場.jpg';
-  function key(){if(!player.enSeed)throw Error('角色識別資料未就緒，請先存檔');return 'lineage_mushroom_quota_'+String(player.enSeed);}
-  function quota(){const g=G.read(player);if(!g)throw Error('成長資料異常');const disk=localStorage.getItem(key()),q=C.quota(disk?JSON.parse(disk):null,Date.now()),own=C.quota(g.mushroom,Date.now());q.used=Math.max(q.used,own.used);return q;}
+  if(typeof SANCTUARY_MAP_NAMES!=='undefined')SANCTUARY_MAP_NAMES[MAP]='\u9650\u6642\u8611\u83c7\u79d8\u5883';
+  if(typeof SPECIAL_AREA_BG!=='undefined')SPECIAL_AREA_BG[MAP]='assets/area/1920x1080/\u65b0\u5175\u4fee\u7df4\u5834.jpg';
+  function key(){if(!player.enSeed)throw Error('\u89d2\u8272\u8b58\u5225\u8cc7\u6599\u672a\u5c31\u7dd2\uff0c\u8acb\u5148\u5b58\u6a94');return 'lineage_mushroom_quota_'+String(player.enSeed);}
+  function quota(){const g=G.read(player);if(!g)throw Error('\u6210\u9577\u8cc7\u6599\u7570\u5e38');const disk=localStorage.getItem(key()),q=C.quota(disk?JSON.parse(disk):null,Date.now()),own=C.quota(g.mushroom,Date.now());q.used=Math.max(q.used,own.used);return q;}
   function remaining(){return Math.max(0,1800000-quota().used+(leaseOwner===player&&leaseDay===C.dayKey(Date.now())?lease:0));}
   
   const mercs=()=>(player.allies||[]).filter(a=>a&&a.enSeed&&String(a.enSeed)!==String(player.enSeed));
@@ -483,22 +483,22 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
   function reserve(){
     if(leaseOwner!==player||leaseDay!==C.dayKey(Date.now())){lease=0;leaseOwner=player;leaseDay=C.dayKey(Date.now());}if(lease>0)return true;
     const q=quota();if(q.used>=1800000)return false;if(mDone().length)return false;const n=Math.min(1000,1800000-q.used);q.used+=n;
-    const raw=JSON.stringify(q);localStorage.setItem(key(),raw);if(localStorage.getItem(key())!==raw)throw Error('副本時間無法保存');
+    const raw=JSON.stringify(q);localStorage.setItem(key(),raw);if(localStorage.getItem(key())!==raw)throw Error('\u526f\u672c\u6642\u9593\u7121\u6cd5\u4fdd\u5b58');
     G.read(player).mushroom=q;lease=n;chargeMercs(n);return true;
   }
   function town(){state.antharas=0;state._afkDragon=null;setMapSelectors('town_talking');changeMap(true);}
-  function enterMushroom(){if(player.dead)throw Error('請先復活');if(!remaining())throw Error('今天的 30 分鐘已用完');if(state.antharas||state.riftRun)throw Error('請先離開目前副本');
-    {const d=mDone();if(d.length)throw Error('傭兵「'+d.map(a=>a.name||'?').join('、')+'」今天的蘑菇秘境時間已經用完（當主角或當傭兵進去過都算），請先讓他離隊');}
-    const before={lease,leaseOwner,leaseDay};try{G.transaction('進入蘑菇秘境',()=>{if(!reserve())throw Error('今日時間已用完');enterOblivionMap(MAP);if(mapState.current!==MAP)throw Error('無法進入副本');});}catch(e){lease=before.lease;leaseOwner=before.leaseOwner;leaseDay=before.leaseDay;throw e;}
+  function enterMushroom(){if(player.dead)throw Error('\u8acb\u5148\u5fa9\u6d3b');if(!remaining())throw Error('\u4eca\u5929\u7684 30 \u5206\u9418\u5df2\u7528\u5b8c');if(state.antharas||state.riftRun)throw Error('\u8acb\u5148\u96e2\u958b\u76ee\u524d\u526f\u672c');
+    {const d=mDone();if(d.length)throw Error('\u50ad\u5175\u300c'+d.map(a=>a.name||'?').join('\u3001')+'\u300d\u4eca\u5929\u7684\u8611\u83c7\u79d8\u5883\u6642\u9593\u5df2\u7d93\u7528\u5b8c\uff08\u7576\u4e3b\u89d2\u6216\u7576\u50ad\u5175\u9032\u53bb\u904e\u90fd\u7b97\uff09\uff0c\u8acb\u5148\u8b93\u4ed6\u96e2\u968a');}
+    const before={lease,leaseOwner,leaseDay};try{G.transaction('\u9032\u5165\u8611\u83c7\u79d8\u5883',()=>{if(!reserve())throw Error('\u4eca\u65e5\u6642\u9593\u5df2\u7528\u5b8c');enterOblivionMap(MAP);if(mapState.current!==MAP)throw Error('\u7121\u6cd5\u9032\u5165\u526f\u672c');});}catch(e){lease=before.lease;leaseOwner=before.leaseOwner;leaseDay=before.leaseDay;throw e;}
   }
   const bosses={antharas:'ant_antharas_s7',fafurion:'cr_fafurion_d7',valakas:'cr_valakas_d7',lindvior:'cr_lindvior_d7',hardin:'afk_hd_hardin',halpas:'afk_hp_halpas'};
-  const names={antharas:'安塔瑞斯',fafurion:'法利昂',valakas:'巴拉卡斯',lindvior:'林德拜爾',hardin:'哈汀的時空',halpas:'闇龍的低語'};
+  const names={antharas:'\u5b89\u5854\u745e\u65af',fafurion:'\u6cd5\u5229\u6602',valakas:'\u5df4\u62c9\u5361\u65af',lindvior:'\u6797\u5fb7\u62dc\u723e',hardin:'\u54c8\u6c40\u7684\u6642\u7a7a',halpas:'\u95c7\u9f8d\u7684\u4f4e\u8a9e'};
   function special(id){
     const [type,mode,key]=id.split(':'),g=W.__afkGuardRing,z=W.__afkZodiac;
     if(type==='gr'&&g?.KN[key]&&['dream','rift'].includes(mode))return{map:g.mapOf(key),api:g,check:()=>g.canEnter(key,mode)||'',enter:()=>g.enter(key,mode),clears:()=>N(player.afkGuard?.clears?.[key]),matches:q=>q?.k===key&&q.mode===mode};
     const nz=W.__afkNewZones;
     if(type==='nz'&&nz?.SBY[key]&&['dream','rift'].includes(mode)){const x=nz.exped;return{map:nz.SBY[key].map,api:{growthCheckpoint:x.growthCheckpoint,growthRestore:x.growthRestore,run:x.run},check:()=>x.check(key,mode)||'',enter:()=>x.enter(key),clears:()=>x.clears(key),matches:q=>q?.id===key};}
-    if(type==='zd'&&z?.H.some(h=>h.k===mode))return{map:z.MAP,api:z,check:()=>z.canEnter(player)||(!z.today().some(h=>h.k===mode)?'今天未開放這一宮':''),enter:()=>z.enter(mode),clears:()=>N(player.afkZodiac?.clears?.[mode]),matches:q=>q?.k===mode};
+    if(type==='zd'&&z?.H.some(h=>h.k===mode))return{map:z.MAP,api:z,check:()=>z.canEnter(player)||(!z.today().some(h=>h.k===mode)?'\u4eca\u5929\u672a\u958b\u653e\u9019\u4e00\u5bae':''),enter:()=>z.enter(mode),clears:()=>N(player.afkZodiac?.clears?.[mode]),matches:q=>q?.k===mode};
     return null;
   }
   function activityTransaction(label,fn){
@@ -506,22 +506,22 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
     try{return G.transaction(label,fn);}catch(e){for(const [api,q] of native){try{api.growthRestore(q);}catch{api.growthRestore(null);}}throw e;}
   }
   function rows(){
-    const base=Object.keys(bosses).map(id=>({id,name:names[id],points:true,kind:'dream',fee:'原生入場條件'})).concat((W.__afkRiftDg?W.__afkRiftDg.D:[]).filter(d=>!d.endless).flatMap(d=>(d.pick?d.pick.map(pk=>[':'+pk[0],'・'+pk[1]]):[['','']]).map(([ks,ns])=>({id:'rd:'+d.id+ks,name:d.n+ns,points:false,kind:d.noRift?'dream':'rift',fee:(d.fee.blood||0)+' 血龍鑽'+(d.fee.items||[]).map(x=>'、'+(DB.items[x[0]]||{}).n+' ×'+x[1]).join('')}))));   
+    const base=Object.keys(bosses).map(id=>({id,name:names[id],points:true,kind:'dream',fee:'\u539f\u751f\u5165\u5834\u689d\u4ef6'})).concat((W.__afkRiftDg?W.__afkRiftDg.D:[]).filter(d=>!d.endless).flatMap(d=>(d.pick?d.pick.map(pk=>[':'+pk[0],'\u30fb'+pk[1]]):[['','']]).map(([ks,ns])=>({id:'rd:'+d.id+ks,name:d.n+ns,points:false,kind:d.noRift?'dream':'rift',fee:(d.fee.blood||0)+' \u8840\u9f8d\u947d'+(d.fee.items||[]).map(x=>'\u3001'+(DB.items[x[0]]||{}).n+' ×'+x[1]).join('')}))));   
     const g=W.__afkGuardRing,z=W.__afkZodiac;
-    if(g)for(const kind of ['dream','rift'])for(const key of g.KEYS)base.push({id:'gr:'+kind+':'+key,name:'守護者之戒・'+g.DGK[key].map,points:false,kind,fee:'完成騎士劇情；每日 '+g.DG.daily[kind]+' 次，付一次費用打完今天剩下的次數'});
+    if(g)for(const kind of ['dream','rift'])for(const key of g.KEYS)base.push({id:'gr:'+kind+':'+key,name:'\u5b88\u8b77\u8005\u4e4b\u6212\u30fb'+g.DGK[key].map,points:false,kind,fee:'\u5b8c\u6210\u9a0e\u58eb\u5287\u60c5\uff1b\u6bcf\u65e5 '+g.DG.daily[kind]+' \u6b21\uff0c\u4ed8\u4e00\u6b21\u8cbb\u7528\u6253\u5b8c\u4eca\u5929\u5269\u4e0b\u7684\u6b21\u6578'});
     const nz=W.__afkNewZones;   
-    if(nz&&nz.exped)for(const kind of ['dream','rift'])for(const d of nz.SOLO)base.push({id:'nz:'+kind+':'+d.id,name:'單人副本・'+d.n+(d.pick?'（打'+d.pick[0][1]+'）':''),points:false,kind,fee:'每天一次；入場費 '+(kind==='rift'?'500 血龍鑽':'1,000 龍鑽')+'另付；要在'+((DB.towns[d.town]||{}).n||'村莊')+'出發（會自動移過去）'});
-    if(z)for(const h of z.H)base.push({id:'zd:'+h.k,name:'黃道十二宮・'+h.n,points:false,kind:'dream',fee:'二轉後；每日開放三宮，選一宮挑戰一次'});
+    if(nz&&nz.exped)for(const kind of ['dream','rift'])for(const d of nz.SOLO)base.push({id:'nz:'+kind+':'+d.id,name:'\u55ae\u4eba\u526f\u672c\u30fb'+d.n+(d.pick?'\uff08\u6253'+d.pick[0][1]+'\uff09':''),points:false,kind,fee:'\u6bcf\u5929\u4e00\u6b21\uff1b\u5165\u5834\u8cbb '+(kind==='rift'?'500 \u8840\u9f8d\u947d':'1,000 \u9f8d\u947d')+'\u53e6\u4ed8\uff1b\u8981\u5728'+((DB.towns[d.town]||{}).n||'\u6751\u838a')+'\u51fa\u767c\uff08\u6703\u81ea\u52d5\u79fb\u904e\u53bb\uff09'});
+    if(z)for(const h of z.H)base.push({id:'zd:'+h.k,name:'\u9ec3\u9053\u5341\u4e8c\u5bae\u30fb'+h.n,points:false,kind:'dream',fee:'\u4e8c\u8f49\u5f8c\uff1b\u6bcf\u65e5\u958b\u653e\u4e09\u5bae\uff0c\u9078\u4e00\u5bae\u6311\u6230\u4e00\u6b21'});
     return base;
   }
   function round(){const g=G.read(player);return g&&g.expedition;}
   function quote(ids){
     const allowed=new Set(rows().map(x=>x.id));ids=[...new Set(ids)].filter(id=>allowed.has(id));
-    if(!ids.length)throw Error('請選擇副本');
-    if(ids.filter(id=>id.startsWith('zd:')).length>1)throw Error('黃道十二宮每日三選一，一輪只能選擇一宮');
+    if(!ids.length)throw Error('\u8acb\u9078\u64c7\u526f\u672c');
+    if(ids.filter(id=>id.startsWith('zd:')).length>1)throw Error('\u9ec3\u9053\u5341\u4e8c\u5bae\u6bcf\u65e5\u4e09\u9078\u4e00\uff0c\u4e00\u8f2a\u53ea\u80fd\u9078\u64c7\u4e00\u5bae');
     const rift=ids.filter(id=>rows().some(x=>x.id===id&&x.kind==='rift')).length;
-    if(rift&&rift!==ids.length)throw Error('一般夢域鏡與次元裂縫請分成兩輪，各付對應費用');
-    return rift?{kind:'rift',currency:'blood',amount:1000,label:'1,000 血龍鑽'}:{kind:'dream',currency:'diamond',amount:10000,label:'10,000 龍鑽'};
+    if(rift&&rift!==ids.length)throw Error('\u4e00\u822c\u5922\u57df\u93e1\u8207\u6b21\u5143\u88c2\u7e2b\u8acb\u5206\u6210\u5169\u8f2a\uff0c\u5404\u4ed8\u5c0d\u61c9\u8cbb\u7528');
+    return rift?{kind:'rift',currency:'blood',amount:1000,label:'1,000 \u8840\u9f8d\u947d'}:{kind:'dream',currency:'diamond',amount:10000,label:'10,000 \u9f8d\u947d'};
   }
   function paidRound(r){
     if(!r||!Array.isArray(r.queue)||!r.queue.length)return false;
@@ -530,16 +530,16 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
     try{const q=quote(r.queue);return r.paid===q.amount&&r.payment.amount===q.amount&&r.payment.currency===q.currency&&r.payment.kind===q.kind;}catch(e){return false;}
   }
   function why(id){
-    if(player.dead)return '請先復活';
+    if(player.dead)return '\u8acb\u5148\u5fa9\u6d3b';
     const native=special(id);if(native)return native.check();
-    if(!player.sherineDream||!player.sherineMad)return '需要開啟夢域鏡模式';
-    if(bosses[id]&&W.__afkExpedition?.store(player).got[bosses[id]]){return '✓ 今天已打完（遠征點數已拿）';}
+    if(!player.sherineDream||!player.sherineMad)return '\u9700\u8981\u958b\u555f\u5922\u57df\u93e1\u6a21\u5f0f';
+    if(bosses[id]&&W.__afkExpedition?.store(player).got[bosses[id]]){return '\u2713 \u4eca\u5929\u5df2\u6253\u5b8c\uff08\u9060\u5f81\u9ede\u6578\u5df2\u62ff\uff09';}
     if(id==='hardin')return W.__afkHardin.canEnter()||'';
     if(id==='halpas')return W.__afkHalpas.canEnter('halpas')||'';
-    if(id.startsWith('rd:')){const [did,pk]=rdParts(id),d=W.__afkRiftDg.BYID[did];return d?W.__afkRiftDg.canEnter(d,pk)||'':'未知副本';}
-    if(!bosses[id])return '未知副本';
+    if(id.startsWith('rd:')){const [did,pk]=rdParts(id),d=W.__afkRiftDg.BYID[did];return d?W.__afkRiftDg.canEnter(d,pk)||'':'\u672a\u77e5\u526f\u672c';}
+    if(!bosses[id])return '\u672a\u77e5\u526f\u672c';
     const used=id==='antharas'?antharasPartyUsedToday():W.__afkCorrupt.withCtx(id,()=>antharasPartyUsedToday());
-    return used.length?'隊伍成員今天已通關此龍巢':'';
+    return used.length?'\u968a\u4f0d\u6210\u54e1\u4eca\u5929\u5df2\u901a\u95dc\u6b64\u9f8d\u5de2':'';
   }
   
   
@@ -549,22 +549,22 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
     prep(id);const err=why(id);if(err)throw Error(err);const old=mapState.current,native=special(id),r=round();r.itemAt=Date.now();
     if(native){r.clearBefore=native.clears();native.enter();}
     else if(id==='antharas')antharasEnter();else if(id==='hardin')W.__afkHardin.enter();else if(id==='halpas')W.__afkHalpas.enter('halpas');else if(id.startsWith('rd:')){const [did,pk]=rdParts(id);W.__afkRiftDg.enter(did,pk);}else afkCorruptEnter(id);
-    if(mapState.current===old)throw Error('未成功進入 '+(names[id]||id));
+    if(mapState.current===old)throw Error('\u672a\u6210\u529f\u9032\u5165 '+(names[id]||id));
     r.map=mapState.current;r.maps=id==='antharas'?['antharas_nest_1','antharas_nest_2','antharas_nest_3','antharas_lair']:W.__afkCorrupt.areasOf[id]||[mapState.current];r.status='running';r.reason='';state.running=true;
     checkpoint();
   }
   function start(ids,choice){
-    if(round()&&!['done','cancelled'].includes(round().status))throw Error('請繼續或結束已付款的這輪遠征');
-    const allowed=new Set(rows().map(x=>x.id));ids=[...new Set(ids)].filter(id=>allowed.has(id));if(!ids.length)throw Error('請選擇副本');
+    if(round()&&!['done','cancelled'].includes(round().status))throw Error('\u8acb\u7e7c\u7e8c\u6216\u7d50\u675f\u5df2\u4ed8\u6b3e\u7684\u9019\u8f2a\u9060\u5f81');
+    const allowed=new Set(rows().map(x=>x.id));ids=[...new Set(ids)].filter(id=>allowed.has(id));if(!ids.length)throw Error('\u8acb\u9078\u64c7\u526f\u672c');
     const payment=quote(ids);ids.sort((a,b)=>Number(!bosses[a])-Number(!bosses[b]));
     
     ids=ids.flatMap(id=>{const m=/^gr:(dream|rift):/.exec(id),g=W.__afkGuardRing;return m&&g?Array(Math.max(1,N(g.DG.daily[m[1]]))).fill(id):[id];});
-    if(!/^town_/.test(mapState.current||''))throw Error('請先回村再開始遠征');
+    if(!/^town_/.test(mapState.current||''))throw Error('\u8acb\u5148\u56de\u6751\u518d\u958b\u59cb\u9060\u5f81');
     const here0=mapState.current;prep(ids[0]);const err=why(ids[0]);if(err){if(mapState.current!==here0){try{setMapSelectors(here0);changeMap(true);}catch(e){}}throw Error(err);}
-    if((payment.currency==='blood'?G.blood():pandoraGetSharedDiamonds())<payment.amount)throw Error('餘額不足，需要 '+payment.label+'（副本門票另計）');
-    return activityTransaction('啟動自動遠征',()=>{
+    if((payment.currency==='blood'?G.blood():pandoraGetSharedDiamonds())<payment.amount)throw Error('\u9918\u984d\u4e0d\u8db3\uff0c\u9700\u8981 '+payment.label+'\uff08\u526f\u672c\u9580\u7968\u53e6\u8a08\uff09');
+    return activityTransaction('\u555f\u52d5\u81ea\u52d5\u9060\u5f81',()=>{
       G.read(player).expedition={v:2,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),queue:ids,index:0,status:'starting',paid:payment.amount,payment,choice:choice==='stop'?'stop':'ritual',completed:[],created:Date.now()};
-      if(payment.currency==='blood')G.spendBlood(payment.amount);else{const pay=pandoraAdjustSharedDiamonds(-payment.amount);if(!pay||!pay.ok)throw Error('龍鑽扣款失敗');}enter(ids[0]);
+      if(payment.currency==='blood')G.spendBlood(payment.amount);else{const pay=pandoraAdjustSharedDiamonds(-payment.amount);if(!pay||!pay.ok)throw Error('\u9f8d\u947d\u6263\u6b3e\u5931\u6557');}enter(ids[0]);
     });
   }
   function checkpoint(){const r=round();if(!r||r.status!=='running')return;const id=r.queue[r.index],rd=id.startsWith('rd:')?W.__afkRiftDg.growthCheckpoint():null,native=special(id)?.api.growthCheckpoint();
@@ -572,9 +572,9 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
     if((rd||native)&&typeof normalizeFacingRefsForSave==='function')normalizeFacingRefsForSave();
     r.checkpoint={map:mapState.current,ticks:state.ticks,antharas:state.antharas,dragon:state._afkDragon,hardin:id==='hardin'?C.copy(W.__afkHardin.run()):null,halpas:id==='halpas'?C.copy(W.__afkHalpas.run()):null,rd,native:native||null,battlefield:rd||native?C.copy(mapState):null};}
   function pause(reason,failed=false){const r=round();if(r&&r.status==='running'){if(failed)r.checkpoint=null;else checkpoint();r.status='paused';r.reason=reason;state.running=false;saveGame();}}
-  function resume(){const r=round();if(!paidRound(r)||r.status!=='paused')throw Error('沒有可繼續的已付款遠征');if(player.dead)throw Error('請先復活');
+  function resume(){const r=round();if(!paidRound(r)||r.status!=='paused')throw Error('\u6c92\u6709\u53ef\u7e7c\u7e8c\u7684\u5df2\u4ed8\u6b3e\u9060\u5f81');if(player.dead)throw Error('\u8acb\u5148\u5fa9\u6d3b');
     const cp=r.checkpoint,id=r.queue[r.index],native=special(id);
-    return activityTransaction('繼續已付款遠征',()=>{
+    return activityTransaction('\u7e7c\u7e8c\u5df2\u4ed8\u6b3e\u9060\u5f81',()=>{
       if(native&&native.clears()>r.clearBefore){r.status='running';finishJob();return;}
       if(native&&cp?.native&&cp.battlefield&&cp.map===native.map&&cp.battlefield.current===native.map&&native.matches(cp.native)){
         Object.keys(mapState).forEach(k=>{if(!(k in cp.battlefield))delete mapState[k];});Object.assign(mapState,C.copy(cp.battlefield));native.api.growthRestore(cp.native);
@@ -591,33 +591,33 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
       }else{state.antharas=0;state._afkDragon=null;enter(id);}
     });
   }
-  function cancel(){const r=round();if(r)G.transaction('結束本輪遠征',()=>{r.status='cancelled';r.reason='玩家結束本輪，不自動再扣款';});}
+  function cancel(){const r=round();if(r)G.transaction('\u7d50\u675f\u672c\u8f2a\u9060\u5f81',()=>{r.status='cancelled';r.reason='\u73a9\u5bb6\u7d50\u675f\u672c\u8f2a\uff0c\u4e0d\u81ea\u52d5\u518d\u6263\u6b3e';});}
   
   
   function saved(){const ok=saveGame();if(ok===true)return true;return typeof catchupActive==='function'&&catchupActive()&&typeof _ffSavePending!=='undefined'&&_ffSavePending===true;}
   function finishJob(){const r=round();if(!r||r.status!=='running')return;r.completed.push(r.queue[r.index]);r.index++;r.checkpoint=null;
-    if(r.index>=r.queue.length){r.status='done';r.reason='本輪完成';saveGame();return;}
-    r.status='between';if(!saved()){r.status='paused';r.reason='通關紀錄尚未保存，已停止自動切換；請先保存再繼續';state.running=false;return;}scheduleNext(r.id);
+    if(r.index>=r.queue.length){r.status='done';r.reason='\u672c\u8f2a\u5b8c\u6210';saveGame();return;}
+    r.status='between';if(!saved()){r.status='paused';r.reason='\u901a\u95dc\u7d00\u9304\u5c1a\u672a\u4fdd\u5b58\uff0c\u5df2\u505c\u6b62\u81ea\u52d5\u5207\u63db\uff1b\u8acb\u5148\u4fdd\u5b58\u518d\u7e7c\u7e8c';state.running=false;return;}scheduleNext(r.id);
   }
   
-  function skipUsed(r){while(r.index<r.queue.length){const q=r.queue[r.index],n=special(q);if(!n||!/^gr:/.test(q))break;let w='';try{w=n.check();}catch(e){w='';}if(!/用完/.test(w))break;(r.skipped=r.skipped||[]).push(r.index);r.completed.push(q);r.index++;}if(r.index>=r.queue.length){r.status='done';r.reason='本輪完成';saveGame();return true;}return false;}
-  function scheduleNext(id){setTimeout(()=>{const r=round();if(!r||r.id!==id||r.status!=='between')return;if(skipUsed(r))return;try{state.antharas=0;state._afkDragon=null;activityTransaction('進入遠征下一項',()=>enter(r.queue[r.index]));}catch(e){const current=round();current.status='paused';current.reason=e.message;saveGame();}},1800);}
+  function skipUsed(r){while(r.index<r.queue.length){const q=r.queue[r.index],n=special(q);if(!n||!/^gr:/.test(q))break;let w='';try{w=n.check();}catch(e){w='';}if(!/\u7528\u5b8c/.test(w))break;(r.skipped=r.skipped||[]).push(r.index);r.completed.push(q);r.index++;}if(r.index>=r.queue.length){r.status='done';r.reason='\u672c\u8f2a\u5b8c\u6210';saveGame();return true;}return false;}
+  function scheduleNext(id){setTimeout(()=>{const r=round();if(!r||r.id!==id||r.status!=='between')return;if(skipUsed(r))return;try{state.antharas=0;state._afkDragon=null;activityTransaction('\u9032\u5165\u9060\u5f81\u4e0b\u4e00\u9805',()=>enter(r.queue[r.index]));}catch(e){const current=round();current.status='paused';current.reason=e.message;saveGame();}},1800);}
   
   function rdCleared(id,q){if(!String(id).startsWith('rd:')||!W.__afkRiftDg)return false;const [did,pk]=rdParts(id),d=W.__afkRiftDg.BYID[did];return W.__afkRiftDg.store().clear[did+(d&&d.pickChain&&pk?pk:pk?'@'+pk:'')]>=(q.itemAt||q.created);}
   function checkRound(){const r=round();if(!r)return;if(r.status==='running'){
     if(rdCleared(r.queue[r.index],r)){finishJob();return;}   
     const native=special(r.queue[r.index]);if(native&&native.clears()>r.clearBefore){finishJob();return;}
-    if(player.dead||player.hp<=0){pause('隊伍戰敗，復活後重新進場仍受每日次數限制',!!native);return;}
-    if(!(r.maps||[r.map]).includes(mapState.current)){pause('已離開副本，繼續時重新進場',!!native);return;}
-    if(native&&!native.api.run()){pause('試煉已結束或失敗，重新進場仍受每日次數限制',true);return;}
+    if(player.dead||player.hp<=0){pause('\u968a\u4f0d\u6230\u6557\uff0c\u5fa9\u6d3b\u5f8c\u91cd\u65b0\u9032\u5834\u4ecd\u53d7\u6bcf\u65e5\u6b21\u6578\u9650\u5236',!!native);return;}
+    if(!(r.maps||[r.map]).includes(mapState.current)){pause('\u5df2\u96e2\u958b\u526f\u672c\uff0c\u7e7c\u7e8c\u6642\u91cd\u65b0\u9032\u5834',!!native);return;}
+    if(native&&!native.api.run()){pause('\u8a66\u7149\u5df2\u7d50\u675f\u6216\u5931\u6557\uff0c\u91cd\u65b0\u9032\u5834\u4ecd\u53d7\u6bcf\u65e5\u6b21\u6578\u9650\u5236',true);return;}
     if(r.queue[r.index]==='hardin'){const h=W.__afkHardin.run();if(h&&h.stage==='choice')W.__afkHardin.choose(r.choice);}
     if(r.checkpoint&&r.checkpoint.map!==mapState.current&&(r.maps||[]).includes(mapState.current)){checkpoint();lastCheckpoint=state.ticks;}   
-    if(state.ticks-lastCheckpoint>=300){checkpoint();if(!saved()){pause('存檔失敗，已暫停遠征');state.running=false;}lastCheckpoint=state.ticks;}
+    if(state.ticks-lastCheckpoint>=300){checkpoint();if(!saved()){pause('\u5b58\u6a94\u5931\u6557\uff0c\u5df2\u66ab\u505c\u9060\u5f81');state.running=false;}lastCheckpoint=state.ticks;}
   }}
   function shortcut(before){
     if(advancing||!C.movement(G.read(player)).shortcut||Math.random()>=.05)return;
     const D=W.__afkRiftDg,r=D&&D.run();if(!r||mapState.current!==D.MAP||!D.growthCanShortcut(before))return;
-    advancing=true;try{if(D.growthShortcut(before))logSys('發現捷徑，前往下一層');}finally{advancing=false;}
+    advancing=true;try{if(D.growthShortcut(before))logSys('\u767c\u73fe\u6377\u5f91\uff0c\u524d\u5f80\u4e0b\u4e00\u5c64');}finally{advancing=false;}
   }
   const oKill=W.killMob;W.killMob=function(i){const m=mapState.mobs[i],d=W.__afkRiftDg&&W.__afkRiftDg.run(),before=d?{id:d.id,si:d.si,wave:d.wave}:null;
     const r=oKill.apply(this,arguments);if(m&&m._dead&&!seen.has(m)){seen.add(m);W.LineageTalents.killed(player,m);const q=round();if(q&&q.status==='running'){
@@ -631,18 +631,18 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
     const base=DB.mobs[MOB];mapState.mobs[i]={...base,mobId:MOB,curHp:base.hp,uid:uid(),_born:++_mobBornSeq,_bornMs:Date.now(),_magCd:{},justHit:false,st:newMobStatus()};
   };
   const oTick=W.tick;W.tick=function(){const inMushroom=mapState.current===MAP,t=state.ticks;
-    if(inMushroom&&!player.dead&&state.running){try{if(!reserve()){town();logSys(mDone().length?'隊伍裡有傭兵今天的蘑菇秘境時間用完了，回到村莊。':'今日蘑菇秘境時間已用完。');return;}}catch(e){state.running=false;logSys(e.message);return;}}
+    if(inMushroom&&!player.dead&&state.running){try{if(!reserve()){town();logSys(mDone().length?'\u968a\u4f0d\u88e1\u6709\u50ad\u5175\u4eca\u5929\u7684\u8611\u83c7\u79d8\u5883\u6642\u9593\u7528\u5b8c\u4e86\uff0c\u56de\u5230\u6751\u838a\u3002':'\u4eca\u65e5\u8611\u83c7\u79d8\u5883\u6642\u9593\u5df2\u7528\u5b8c\u3002');return;}}catch(e){state.running=false;logSys(e.message);return;}}
     const r=oTick.apply(this,arguments);if(inMushroom&&state.ticks>t)lease=Math.max(0,lease-(state.ticks-t)*100);
     if(player.dead&&round()?.status==='running')checkRound();
     if(state.ticks>t&&state.ticks%10===0){checkRound();W.LineageTalents.tick();if(W.LineageGrowthUI)W.LineageGrowthUI.clock();}return r;
   };
   
   
-  function autoResume(id){setTimeout(()=>{try{const r=round();if(!r||r.id!==id||r.status!=='paused'||!/^已讀取已付款的遠征/.test(r.reason||''))return;if(player.dead)return;
-    resume();logSys('<span class="text-violet-300">🧭 自動繼續已付款的遠征。</span>');}catch(e){const r=round();if(r&&r.id===id&&r.status==='paused')r.reason='自動繼續失敗：'+e.message+'（可以手動按繼續）';}},4000);}
+  function autoResume(id){setTimeout(()=>{try{const r=round();if(!r||r.id!==id||r.status!=='paused'||!/^\u5df2\u8b80\u53d6\u5df2\u4ed8\u6b3e\u7684\u9060\u5f81/.test(r.reason||''))return;if(player.dead)return;
+    resume();logSys('<span class="text-violet-300">\ud83e\udded \u81ea\u52d5\u7e7c\u7e8c\u5df2\u4ed8\u6b3e\u7684\u9060\u5f81\u3002</span>');}catch(e){const r=round();if(r&&r.id===id&&r.status==='paused')r.reason='\u81ea\u52d5\u7e7c\u7e8c\u5931\u6557\uff1a'+e.message+'\uff08\u53ef\u4ee5\u624b\u52d5\u6309\u7e7c\u7e8c\uff09';}},4000);}
   W.LineageActivities={MAP,MOB,quota,remaining,enterMushroom,rows,round,quote,paidRound,why,start,pause,resume,cancel,checkpoint,finishJob};
   
-  const loaded=new WeakSet();const oUI=W.updateUI;W.updateUI=function(){if(player&&player.cls&&!loaded.has(player)){loaded.add(player);const r=round();if(r&&['running','between','starting'].includes(r.status)){r.status='paused';r.reason='已讀取已付款的遠征，按繼續恢復';autoResume(r.id);}}return oUI.apply(this,arguments);};
+  const loaded=new WeakSet();const oUI=W.updateUI;W.updateUI=function(){if(player&&player.cls&&!loaded.has(player)){loaded.add(player);const r=round();if(r&&['running','between','starting'].includes(r.status)){r.status='paused';r.reason='\u5df2\u8b80\u53d6\u5df2\u4ed8\u6b3e\u7684\u9060\u5f81\uff0c\u6309\u7e7c\u7e8c\u6062\u5fa9';autoResume(r.id);}}return oUI.apply(this,arguments);};
 })(window);
 
 }catch(e){try{console.error("[pack] merged/activities.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -651,57 +651,57 @@ window.LineageTalentCatalog.nodeDescription=window.LineageGrowthCore.nodeDescrip
   'use strict';
   const C=W.LineageGrowthCore,T=W.LineageTalentCatalog;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const marks={melee:['鋒刃','#cc8a73'],ranged:['鷹眼','#99ae7c'],magic:['星火','#9caad5'],defense:['壁壘','#c5b68c'],support:['共鳴','#c7af84'],minions:['靈契','#b29ac3'],movement:['逐風','#8fb9c0']};
-  const paragonMarks={fortitude:['堅韌','#c5b68c'],mind:['心智','#9caad5'],valor:['武勇','#cc8a73'],ward:['抑咒','#9caad5']};
+  const marks={melee:['\u92d2\u5203','#cc8a73'],ranged:['\u9df9\u773c','#99ae7c'],magic:['\u661f\u706b','#9caad5'],defense:['\u58c1\u58d8','#c5b68c'],support:['\u5171\u9cf4','#c7af84'],minions:['\u9748\u5951','#b29ac3'],movement:['\u9010\u98a8','#8fb9c0']};
+  const paragonMarks={fortitude:['\u5805\u97cc','#c5b68c'],mind:['\u5fc3\u667a','#9caad5'],valor:['\u6b66\u52c7','#cc8a73'],ward:['\u6291\u5492','#9caad5']};
   function icon(k){return '<span class="growth-emblem growth-emblem--'+(marks[k]||paragonMarks[k]?k:'magic')+'" aria-hidden="true"></span>';}
   const positions={A:[[230,100],[177,126],[150,177],[177,228],[230,254]],B:[[470,100],[523,126],[550,177],[523,228],[470,254]],N1:[[230,309],[177,335],[150,386],[177,437],[230,463]],N2:[[470,309],[523,335],[550,386],[523,437],[470,463]],N3:[[350,420],[350,477],[350,534]],K:[[350,606]]};
   function graph(d){const nodes=[],edges=[];for(const [s,pts]of Object.entries(positions))pts.forEach(([x,y],i)=>{const id=d+'.'+s+'.'+(i+1);nodes.push({id,s,i:i+1,x,y,cost:C.sections[s][1]});if(i)edges.push([d+'.'+s+'.'+i,id]);});
     edges.push(['origin',d+'.A.1'],['origin',d+'.B.1'],[d+'.A.5',d+'.N1.1'],[d+'.B.5',d+'.N2.1'],[d+'.N1.5',d+'.N3.1'],[d+'.N2.5',d+'.N3.1'],[d+'.N3.3',d+'.K.1']);return {nodes,edges};}
   function state(g,draft,id,rb){const [,s]=id.split('.'),cost=C.sections[s][1];return draft.nodes.includes(id)?'lit':g.unlocked&&C.canAdd(draft,id)&&C.spent(draft)+cost<=C.earned(g,rb)?'available':'locked';}
   function description(id){const [d,s,n]=id.split('.');return C.nodeDescription(id)||(s==='N3'?T.branches[d][s][Number(n)-1]:T.branches[d][s]);}
-  function reason(g,draft,id,rb){if(draft.nodes.includes(id))return '已點亮';if(!g.unlocked)return '一轉 Lv100 解鎖';if(!C.canAdd(draft,id))return '需先完成前置節點；每個方向完成 K 後，才能選下一方向（最多三系）。';if(C.spent(draft)+C.sections[id.split('.')[1]][1]>C.earned(g,rb))return '可用天賦點數不足';return '可點亮 · 點擊圓點配置';}
-  function inspect(g,draft,id,rb){const [d,s,n]=id.split('.'),status=state(g,draft,id,rb);return '<span class="growth-eyebrow">'+C.directions[d]+' · '+(s==='K'?'核心':s+' · '+n)+'</span><div class="growth-insignia" style="--branch:'+marks[d][1]+'">'+icon(d)+'</div><h3>'+marks[d][0]+' · '+(s==='K'?'核心 K':s+' 節點 '+n+(C.enhanced(id)?' · 增強':''))+'</h3><p class="growth-effect">'+esc(description(id))+'</p><div class="growth-detail-cost"><span>點亮消耗</span><b>'+C.sections[s][1]+' 點</b></div><p class="growth-state '+status+'">'+esc(reason(g,draft,id,rb))+'</p><div class="growth-inspect-rule">A／B 第五顆增強<br>N1／N2 第一顆增強<br>A → N1 · B → N2<br>四組全滿 → N3 → K<br>每系 44 點 · 三系加 J 共 135 點</div>';}
+  function reason(g,draft,id,rb){if(draft.nodes.includes(id))return '\u5df2\u9ede\u4eae';if(!g.unlocked)return '\u4e00\u8f49 Lv100 \u89e3\u9396';if(!C.canAdd(draft,id))return '\u9700\u5148\u5b8c\u6210\u524d\u7f6e\u7bc0\u9ede\uff1b\u6bcf\u500b\u65b9\u5411\u5b8c\u6210 K \u5f8c\uff0c\u624d\u80fd\u9078\u4e0b\u4e00\u65b9\u5411\uff08\u6700\u591a\u4e09\u7cfb\uff09\u3002';if(C.spent(draft)+C.sections[id.split('.')[1]][1]>C.earned(g,rb))return '\u53ef\u7528\u5929\u8ce6\u9ede\u6578\u4e0d\u8db3';return '\u53ef\u9ede\u4eae · \u9ede\u64ca\u5713\u9ede\u914d\u7f6e';}
+  function inspect(g,draft,id,rb){const [d,s,n]=id.split('.'),status=state(g,draft,id,rb);return '<span class="growth-eyebrow">'+C.directions[d]+' · '+(s==='K'?'\u6838\u5fc3':s+' · '+n)+'</span><div class="growth-insignia" style="--branch:'+marks[d][1]+'">'+icon(d)+'</div><h3>'+marks[d][0]+' · '+(s==='K'?'\u6838\u5fc3 K':s+' \u7bc0\u9ede '+n+(C.enhanced(id)?' · \u589e\u5f37':''))+'</h3><p class="growth-effect">'+esc(description(id))+'</p><div class="growth-detail-cost"><span>\u9ede\u4eae\u6d88\u8017</span><b>'+C.sections[s][1]+' \u9ede</b></div><p class="growth-state '+status+'">'+esc(reason(g,draft,id,rb))+'</p><div class="growth-inspect-rule">A\uff0fB \u7b2c\u4e94\u9846\u589e\u5f37<br>N1\uff0fN2 \u7b2c\u4e00\u9846\u589e\u5f37<br>A \u2192 N1 · B \u2192 N2<br>\u56db\u7d44\u5168\u6eff \u2192 N3 \u2192 K<br>\u6bcf\u7cfb 44 \u9ede · \u4e09\u7cfb\u52a0 J \u5171 135 \u9ede</div>';}
   function talent(g,draft,dir,selected,rb){const earned=C.earned(g,rb),used=C.spent(draft),cores=draft.order.filter(d=>C.complete(draft,d,'K')).length,geo=graph(dir),points=new Map(geo.nodes.map(n=>[n.id,n]));points.set('origin',{x:350,y:55});
     const colors=marks[dir],sel=selected&&selected.startsWith(dir+'.')?selected:dir+'.A.1';
-    let h='<div class="growth-heading"><div><span class="growth-eyebrow">TALENT CONSTELLATION</span><h3>天賦星圖</h3></div><div class="growth-balance"><b>'+Math.max(0,earned-used)+'</b><span>可用天賦點<small>已配置 '+used+' / '+earned+'</small></span></div><div class="growth-core-count"><b>'+cores+'<em> / 3</em></b><span>核心已點亮</span></div></div>';
-    h+='<div class="growth-talent-layout growth-dir--'+dir+'" style="--branch:'+colors[1]+'"><aside class="growth-paths"><p class="growth-eyebrow">選擇成長方向</p>'+Object.entries(C.directions).map(([d,label])=>'<button type="button" class="growth-path '+(d===dir?'selected':'')+' '+(C.complete(draft,d,'K')?'complete':'')+'" data-growth="direction:'+d+'" aria-pressed="'+(d===dir)+'" style="--path-color:'+marks[d][1]+'"><i>'+icon(d)+'</i><span>'+label+'<small>'+marks[d][0]+'</small></span><b>'+(draft.order.includes(d)?String(draft.order.indexOf(d)+1).padStart(2,'0'):'·')+'</b></button>').join('')+'<p class="growth-path-note">點亮一系核心後<br>再從其餘方向擇一</p></aside>';
-    h+='<div class="growth-star-panel"><div class="growth-star-caption"><span>'+C.directions[dir]+' · '+colors[0]+'</span><small>○ 未解鎖　◉ 可點亮　● 已點亮</small></div><div class="growth-tree-scroll" tabindex="0" aria-label="天賦星圖，可左右捲動"><div class="growth-tree"><svg class="growth-wires" viewBox="0 0 700 670" aria-hidden="true"><defs><radialGradient id="growth-halo"><stop stop-color="'+colors[1]+'" stop-opacity=".09"/><stop offset="1" stop-color="'+colors[1]+'" stop-opacity="0"/></radialGradient></defs><circle cx="350" cy="318" r="300" fill="url(#growth-halo)"/><g class="growth-etch"><circle cx="350" cy="318" r="291"/><circle cx="350" cy="318" r="282"/><path d="M350 18v600M50 318h600M138 106l424 424M138 530l424-424"/><circle cx="350" cy="318" r="92"/></g>';
+    let h='<div class="growth-heading"><div><span class="growth-eyebrow">TALENT CONSTELLATION</span><h3>\u5929\u8ce6\u661f\u5716</h3></div><div class="growth-balance"><b>'+Math.max(0,earned-used)+'</b><span>\u53ef\u7528\u5929\u8ce6\u9ede<small>\u5df2\u914d\u7f6e '+used+' / '+earned+'</small></span></div><div class="growth-core-count"><b>'+cores+'<em> / 3</em></b><span>\u6838\u5fc3\u5df2\u9ede\u4eae</span></div></div>';
+    h+='<div class="growth-talent-layout growth-dir--'+dir+'" style="--branch:'+colors[1]+'"><aside class="growth-paths"><p class="growth-eyebrow">\u9078\u64c7\u6210\u9577\u65b9\u5411</p>'+Object.entries(C.directions).map(([d,label])=>'<button type="button" class="growth-path '+(d===dir?'selected':'')+' '+(C.complete(draft,d,'K')?'complete':'')+'" data-growth="direction:'+d+'" aria-pressed="'+(d===dir)+'" style="--path-color:'+marks[d][1]+'"><i>'+icon(d)+'</i><span>'+label+'<small>'+marks[d][0]+'</small></span><b>'+(draft.order.includes(d)?String(draft.order.indexOf(d)+1).padStart(2,'0'):'·')+'</b></button>').join('')+'<p class="growth-path-note">\u9ede\u4eae\u4e00\u7cfb\u6838\u5fc3\u5f8c<br>\u518d\u5f9e\u5176\u9918\u65b9\u5411\u64c7\u4e00</p></aside>';
+    h+='<div class="growth-star-panel"><div class="growth-star-caption"><span>'+C.directions[dir]+' · '+colors[0]+'</span><small>\u25cb \u672a\u89e3\u9396\u3000\u25c9 \u53ef\u9ede\u4eae\u3000\u25cf \u5df2\u9ede\u4eae</small></div><div class="growth-tree-scroll" tabindex="0" aria-label="\u5929\u8ce6\u661f\u5716\uff0c\u53ef\u5de6\u53f3\u6372\u52d5"><div class="growth-tree"><svg class="growth-wires" viewBox="0 0 700 670" aria-hidden="true"><defs><radialGradient id="growth-halo"><stop stop-color="'+colors[1]+'" stop-opacity=".09"/><stop offset="1" stop-color="'+colors[1]+'" stop-opacity="0"/></radialGradient></defs><circle cx="350" cy="318" r="300" fill="url(#growth-halo)"/><g class="growth-etch"><circle cx="350" cy="318" r="291"/><circle cx="350" cy="318" r="282"/><path d="M350 18v600M50 318h600M138 106l424 424M138 530l424-424"/><circle cx="350" cy="318" r="92"/></g>';
     for(const [a,b]of geo.edges){const p=points.get(a),q=points.get(b),status=state(g,draft,b,rb),lit=(a==='origin'||draft.nodes.includes(a))&&draft.nodes.includes(b);h+='<path class="growth-wire '+(lit?'lit':status==='available'?'available':'')+'" d="M'+p.x+' '+p.y+' L'+q.x+' '+q.y+'"/>';}
     h+='</svg><div class="growth-origin">'+icon(dir)+'</div>';
-    for(const [s,x,y]of [['A',205,177],['B',495,177],['N1',205,386],['N2',495,386]])h+='<div class="growth-cluster-label" style="left:'+x/7+'%;top:'+y/6.7+'%"><b>'+s+'</b><span>'+C.sections[s][1]+' 點／顆</span></div>';
-    h+='<div class="growth-merge-label">N3 <span>3 點／顆</span></div>';
-    for(const n of geo.nodes){const status=state(g,draft,n.id,rb);h+='<button type="button" data-growth="node:'+n.id+'" data-node="'+n.id+'" aria-disabled="'+(status!=='available')+'" aria-label="'+esc(C.directions[dir]+' '+n.s+' '+n.i+'，'+n.cost+' 點，'+reason(g,draft,n.id,rb)+'。'+description(n.id))+'" title="'+esc(description(n.id))+'" class="growth-node '+status+' '+(n.s==='K'?'keystone':n.s==='N3'||C.enhanced(n.id)?'notable':'')+' '+(sel===n.id?'inspected':'')+'" style="left:'+n.x/7+'%;top:'+n.y/6.7+'%">'+('<i class="growth-node-emblem">'+icon(dir)+'</i><span class="growth-node-rank">'+(n.s==='K'?'K':n.i)+'</span>')+'</button>';}
-    h+='<span class="growth-core-label">'+colors[0]+'核心 · 5 點</span></div></div><p class="growth-tree-hint">游標移至圓點查看效果；點擊可用節點點亮。小視窗可橫向捲動星圖。</p></div>';
-    h+='<aside class="growth-inspector" aria-label="節點說明">'+inspect(g,draft,sel,rb)+'</aside></div>';
+    for(const [s,x,y]of [['A',205,177],['B',495,177],['N1',205,386],['N2',495,386]])h+='<div class="growth-cluster-label" style="left:'+x/7+'%;top:'+y/6.7+'%"><b>'+s+'</b><span>'+C.sections[s][1]+' \u9ede\uff0f\u9846</span></div>';
+    h+='<div class="growth-merge-label">N3 <span>3 \u9ede\uff0f\u9846</span></div>';
+    for(const n of geo.nodes){const status=state(g,draft,n.id,rb);h+='<button type="button" data-growth="node:'+n.id+'" data-node="'+n.id+'" aria-disabled="'+(status!=='available')+'" aria-label="'+esc(C.directions[dir]+' '+n.s+' '+n.i+'\uff0c'+n.cost+' \u9ede\uff0c'+reason(g,draft,n.id,rb)+'\u3002'+description(n.id))+'" title="'+esc(description(n.id))+'" class="growth-node '+status+' '+(n.s==='K'?'keystone':n.s==='N3'||C.enhanced(n.id)?'notable':'')+' '+(sel===n.id?'inspected':'')+'" style="left:'+n.x/7+'%;top:'+n.y/6.7+'%">'+('<i class="growth-node-emblem">'+icon(dir)+'</i><span class="growth-node-rank">'+(n.s==='K'?'K':n.i)+'</span>')+'</button>';}
+    h+='<span class="growth-core-label">'+colors[0]+'\u6838\u5fc3 · 5 \u9ede</span></div></div><p class="growth-tree-hint">\u6e38\u6a19\u79fb\u81f3\u5713\u9ede\u67e5\u770b\u6548\u679c\uff1b\u9ede\u64ca\u53ef\u7528\u7bc0\u9ede\u9ede\u4eae\u3002\u5c0f\u8996\u7a97\u53ef\u6a6b\u5411\u6372\u52d5\u661f\u5716\u3002</p></div>';
+    h+='<aside class="growth-inspector" aria-label="\u7bc0\u9ede\u8aaa\u660e">'+inspect(g,draft,sel,rb)+'</aside></div>';
     const j=T.j[draft.order.slice().sort().join('+')],canJ=g.unlocked&&!draft.j&&cores===3&&used+3<=earned;
-    h+='<div class="growth-ultimate '+(draft.j?'lit':'')+'"><div class="growth-core-slots">'+[0,1,2].map(i=>{const d=draft.order[i];return '<i class="'+(d&&C.complete(draft,d,'K')?'lit':'')+'">'+(d?icon(d):'<span>'+(i+1)+'</span>')+'</i>';}).join('')+'</div><div><span class="growth-eyebrow">三系共鳴 · 終極 J</span><h3>'+esc(j?j.name:'三顆核心，交織命運')+'</h3><p>'+esc(j?j.description:'完成三個不同方向的核心，解鎖對應的三系混合效果。')+'</p></div><button type="button" data-growth="j" class="growth-j '+(draft.j?'lit':'')+'" '+(!canJ?'disabled':'')+' aria-label="'+(draft.j?'J 已點亮':'點亮 J，消耗 3 點')+'">J<small>'+(draft.j?'已點亮':'3 點')+'</small></button></div>';
-    h+='<div class="growth-bottom"><p class="growth-note">一轉 Lv100 開放。Lv101–200 每級 1 點，一轉加 15、二轉加 20。<br>點下去就立刻生效並鎖定，不能拿掉。要重新配點請按「洗點」：花 50,000 血龍鑽，目前的點數全部退還。</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="wash:talent" '+(!g.unlocked?'disabled':'')+'>洗點（50,000 血龍鑽）</button></div></div>';
-    if(draft.order.includes('minions'))h+='<p class="growth-note">馭靈強化既有召喚物與寵物，不會新增召喚資格；協律效果需有效施放治療或增益。</p>';
+    h+='<div class="growth-ultimate '+(draft.j?'lit':'')+'"><div class="growth-core-slots">'+[0,1,2].map(i=>{const d=draft.order[i];return '<i class="'+(d&&C.complete(draft,d,'K')?'lit':'')+'">'+(d?icon(d):'<span>'+(i+1)+'</span>')+'</i>';}).join('')+'</div><div><span class="growth-eyebrow">\u4e09\u7cfb\u5171\u9cf4 · \u7d42\u6975 J</span><h3>'+esc(j?j.name:'\u4e09\u9846\u6838\u5fc3\uff0c\u4ea4\u7e54\u547d\u904b')+'</h3><p>'+esc(j?j.description:'\u5b8c\u6210\u4e09\u500b\u4e0d\u540c\u65b9\u5411\u7684\u6838\u5fc3\uff0c\u89e3\u9396\u5c0d\u61c9\u7684\u4e09\u7cfb\u6df7\u5408\u6548\u679c\u3002')+'</p></div><button type="button" data-growth="j" class="growth-j '+(draft.j?'lit':'')+'" '+(!canJ?'disabled':'')+' aria-label="'+(draft.j?'J \u5df2\u9ede\u4eae':'\u9ede\u4eae J\uff0c\u6d88\u8017 3 \u9ede')+'">J<small>'+(draft.j?'\u5df2\u9ede\u4eae':'3 \u9ede')+'</small></button></div>';
+    h+='<div class="growth-bottom"><p class="growth-note">\u4e00\u8f49 Lv100 \u958b\u653e\u3002Lv101\u2013200 \u6bcf\u7d1a 1 \u9ede\uff0c\u4e00\u8f49\u52a0 15\u3001\u4e8c\u8f49\u52a0 20\u3002<br>\u9ede\u4e0b\u53bb\u5c31\u7acb\u523b\u751f\u6548\u4e26\u9396\u5b9a\uff0c\u4e0d\u80fd\u62ff\u6389\u3002\u8981\u91cd\u65b0\u914d\u9ede\u8acb\u6309\u300c\u6d17\u9ede\u300d\uff1a\u82b1 50,000 \u8840\u9f8d\u947d\uff0c\u76ee\u524d\u7684\u9ede\u6578\u5168\u90e8\u9000\u9084\u3002</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="wash:talent" '+(!g.unlocked?'disabled':'')+'>\u6d17\u9ede\uff0850,000 \u8840\u9f8d\u947d\uff09</button></div></div>';
+    if(draft.order.includes('minions'))h+='<p class="growth-note">\u99ad\u9748\u5f37\u5316\u65e2\u6709\u53ec\u559a\u7269\u8207\u5bf5\u7269\uff0c\u4e0d\u6703\u65b0\u589e\u53ec\u559a\u8cc7\u683c\uff1b\u5354\u5f8b\u6548\u679c\u9700\u6709\u6548\u65bd\u653e\u6cbb\u7642\u6216\u589e\u76ca\u3002</p>';
     return h;
   }
   
-  const PDESC={bloodline:()=>{try{return W.LineageBloodline?W.LineageBloodline.desc(W.player||(typeof player!=='undefined'?player:null)):'開啟你這個職業的血脈。';}catch(e){return '開啟你這個職業的血脈。';}},
-    starInherit:'要先開命脈。投入 1 點＝0 階、2 點＝1 階、3 點＝2 階、4 點＝3 階。0 階：密奧卡的光環效果 ×1.2；1 階：裝著的太陽神凱布利（日輪聖甲蟲 Lv100 在說話之島莉娜那裡換）變成「太陽神拉」，一般攻擊命中時 5% 降下火系魔法；2 階：流派技能傷害 +15%、冷卻 −1 秒（大絕、龍魔法除外）；3 階：得到神聖衣的變身效果，全部變身卡點亮。',
-    abnDur:'你讓怪物陷入的異常狀態（暈眩、凍結、緩速等）持續時間變長。',abnRes:'你中異常狀態時，多一次這個機率可以抵抗掉。',dmgAll:'你造成的傷害提高。',finalDmg2:'最後再乘一次的傷害加成，跟最終傷害分開相乘。',
-    minDef:'寵物、召喚物、城堡守衛受到的傷害降低。',minDmg:'寵物、召喚物、城堡守衛造成的傷害提高。',minChase:'寵物、召喚物、城堡守衛攻擊後，有這個機率再打一下同樣的傷害。',minRecast:'寵物、召喚物施放技能時，有這個機率再施放一次。',minFinalDef:'寵物、召喚物、城堡守衛最後再乘一次的減傷。',
-    dmgTaken:'你受到的傷害降低。',antiCrit:'敵人對你的爆擊率降低這麼多百分點。',heavyDef:'敵人對你重擊時，多出來的那部分傷害降低。',critDef:'敵人對你爆擊時的傷害降低。',finalDef2:'最後再乘一次的減傷，跟最終減傷分開相乘。',
-    minHeavyDef:'敵人對寵物、召喚物、城堡守衛重擊時，多出來的那部分傷害降低。',minCritDef:'敵人對寵物、召喚物、城堡守衛爆擊時的傷害降低。',minAntiCrit:'敵人對寵物、召喚物、城堡守衛的爆擊率降低這麼多百分點。',cdr3:'技能冷卻縮短；三項施法冷卻合計最多 15%。',pexp:'得到的巔峰經驗增加。',
-movement:'移動速度提高這個百分比。',trueDamage:'每次一般攻擊命中，追加一擊真實傷害：（武器最大傷害＋主屬性換算的傷害＋對應的傷害加成）× 這個百分比。',trueDefense:'受到的傷害在最後再減少這個百分比。',hp:'最大 HP 提高這個百分比。',mp:'最大 MP 提高這個百分比。',physical:'近距離與遠距離的直接傷害提高。',magic:'魔法的直接傷害提高。',companions:'寵物、召喚物與夥伴的攻擊傷害提高。',healing:'你施放的治療法術，恢復量提高。',curse:'次元裂縫裡，火、水、風、地四屬性抗性被侵蝕後的最低保留值提高（每點 +0.5）。',spread:'你對主目標造成的傷害，其他敵人各受到這個百分比的傷害（擴散出去的不會再擴散）。',debuff:'目標身上有任何負面狀態時，造成的傷害提高這個百分比。',dot:'目標正在流血或中毒時，造成的傷害提高這個百分比。',weak:'你的攻擊屬性剋制目標，或目標身上有降屬性抗性的效果時，造成的傷害提高這個百分比。',boss:'對頭目造成的傷害提高這個百分比。',bossDef:'受到頭目的傷害減少這個百分比。',stats:'力量、敏捷、智力、精神、體質、魅力各增加這個點數。',cdr1:'技能的施法冷卻縮短這個百分比（大絕不算；跟 Ⅱ 合計最多 10%）。',lbUp:'限界解放的效果再提高這個百分比。',chase:'一般攻擊後，有這個機率再打一次（追擊出來的那一下不會再追擊）。',critDmg:'近距離、遠距離、法術的爆擊傷害都提高這個百分點。',cdr2:'技能的施法冷卻再縮短這個百分比（大絕不算）。',finalDef:'受到的傷害在所有減傷算完之後，再減少這個百分比。',finalDmg:'造成的傷害在所有加成算完之後，再提高這個百分比。',leech:'造成傷害的這個百分比轉為自己的 HP。'};
+  const PDESC={bloodline:()=>{try{return W.LineageBloodline?W.LineageBloodline.desc(W.player||(typeof player!=='undefined'?player:null)):'\u958b\u555f\u4f60\u9019\u500b\u8077\u696d\u7684\u8840\u8108\u3002';}catch(e){return '\u958b\u555f\u4f60\u9019\u500b\u8077\u696d\u7684\u8840\u8108\u3002';}},
+    starInherit:'\u8981\u5148\u958b\u547d\u8108\u3002\u6295\u5165 1 \u9ede\uff1d0 \u968e\u30012 \u9ede\uff1d1 \u968e\u30013 \u9ede\uff1d2 \u968e\u30014 \u9ede\uff1d3 \u968e\u30020 \u968e\uff1a\u5bc6\u5967\u5361\u7684\u5149\u74b0\u6548\u679c ×1.2\uff1b1 \u968e\uff1a\u88dd\u8457\u7684\u592a\u967d\u795e\u51f1\u5e03\u5229\uff08\u65e5\u8f2a\u8056\u7532\u87f2 Lv100 \u5728\u8aaa\u8a71\u4e4b\u5cf6\u8389\u5a1c\u90a3\u88e1\u63db\uff09\u8b8a\u6210\u300c\u592a\u967d\u795e\u62c9\u300d\uff0c\u4e00\u822c\u653b\u64ca\u547d\u4e2d\u6642 5% \u964d\u4e0b\u706b\u7cfb\u9b54\u6cd5\uff1b2 \u968e\uff1a\u6d41\u6d3e\u6280\u80fd\u50b7\u5bb3 +15%\u3001\u51b7\u537b \u22121 \u79d2\uff08\u5927\u7d55\u3001\u9f8d\u9b54\u6cd5\u9664\u5916\uff09\uff1b3 \u968e\uff1a\u5f97\u5230\u795e\u8056\u8863\u7684\u8b8a\u8eab\u6548\u679c\uff0c\u5168\u90e8\u8b8a\u8eab\u5361\u9ede\u4eae\u3002',
+    abnDur:'\u4f60\u8b93\u602a\u7269\u9677\u5165\u7684\u7570\u5e38\u72c0\u614b\uff08\u6688\u7729\u3001\u51cd\u7d50\u3001\u7de9\u901f\u7b49\uff09\u6301\u7e8c\u6642\u9593\u8b8a\u9577\u3002',abnRes:'\u4f60\u4e2d\u7570\u5e38\u72c0\u614b\u6642\uff0c\u591a\u4e00\u6b21\u9019\u500b\u6a5f\u7387\u53ef\u4ee5\u62b5\u6297\u6389\u3002',dmgAll:'\u4f60\u9020\u6210\u7684\u50b7\u5bb3\u63d0\u9ad8\u3002',finalDmg2:'\u6700\u5f8c\u518d\u4e58\u4e00\u6b21\u7684\u50b7\u5bb3\u52a0\u6210\uff0c\u8ddf\u6700\u7d42\u50b7\u5bb3\u5206\u958b\u76f8\u4e58\u3002',
+    minDef:'\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u53d7\u5230\u7684\u50b7\u5bb3\u964d\u4f4e\u3002',minDmg:'\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u9020\u6210\u7684\u50b7\u5bb3\u63d0\u9ad8\u3002',minChase:'\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u653b\u64ca\u5f8c\uff0c\u6709\u9019\u500b\u6a5f\u7387\u518d\u6253\u4e00\u4e0b\u540c\u6a23\u7684\u50b7\u5bb3\u3002',minRecast:'\u5bf5\u7269\u3001\u53ec\u559a\u7269\u65bd\u653e\u6280\u80fd\u6642\uff0c\u6709\u9019\u500b\u6a5f\u7387\u518d\u65bd\u653e\u4e00\u6b21\u3002',minFinalDef:'\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u6700\u5f8c\u518d\u4e58\u4e00\u6b21\u7684\u6e1b\u50b7\u3002',
+    dmgTaken:'\u4f60\u53d7\u5230\u7684\u50b7\u5bb3\u964d\u4f4e\u3002',antiCrit:'\u6575\u4eba\u5c0d\u4f60\u7684\u7206\u64ca\u7387\u964d\u4f4e\u9019\u9ebc\u591a\u767e\u5206\u9ede\u3002',heavyDef:'\u6575\u4eba\u5c0d\u4f60\u91cd\u64ca\u6642\uff0c\u591a\u51fa\u4f86\u7684\u90a3\u90e8\u5206\u50b7\u5bb3\u964d\u4f4e\u3002',critDef:'\u6575\u4eba\u5c0d\u4f60\u7206\u64ca\u6642\u7684\u50b7\u5bb3\u964d\u4f4e\u3002',finalDef2:'\u6700\u5f8c\u518d\u4e58\u4e00\u6b21\u7684\u6e1b\u50b7\uff0c\u8ddf\u6700\u7d42\u6e1b\u50b7\u5206\u958b\u76f8\u4e58\u3002',
+    minHeavyDef:'\u6575\u4eba\u5c0d\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u91cd\u64ca\u6642\uff0c\u591a\u51fa\u4f86\u7684\u90a3\u90e8\u5206\u50b7\u5bb3\u964d\u4f4e\u3002',minCritDef:'\u6575\u4eba\u5c0d\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u7206\u64ca\u6642\u7684\u50b7\u5bb3\u964d\u4f4e\u3002',minAntiCrit:'\u6575\u4eba\u5c0d\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u57ce\u5821\u5b88\u885b\u7684\u7206\u64ca\u7387\u964d\u4f4e\u9019\u9ebc\u591a\u767e\u5206\u9ede\u3002',cdr3:'\u6280\u80fd\u51b7\u537b\u7e2e\u77ed\uff1b\u4e09\u9805\u65bd\u6cd5\u51b7\u537b\u5408\u8a08\u6700\u591a 15%\u3002',pexp:'\u5f97\u5230\u7684\u5dd4\u5cf0\u7d93\u9a57\u589e\u52a0\u3002',
+movement:'\u79fb\u52d5\u901f\u5ea6\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',trueDamage:'\u6bcf\u6b21\u4e00\u822c\u653b\u64ca\u547d\u4e2d\uff0c\u8ffd\u52a0\u4e00\u64ca\u771f\u5be6\u50b7\u5bb3\uff1a\uff08\u6b66\u5668\u6700\u5927\u50b7\u5bb3\uff0b\u4e3b\u5c6c\u6027\u63db\u7b97\u7684\u50b7\u5bb3\uff0b\u5c0d\u61c9\u7684\u50b7\u5bb3\u52a0\u6210\uff09× \u9019\u500b\u767e\u5206\u6bd4\u3002',trueDefense:'\u53d7\u5230\u7684\u50b7\u5bb3\u5728\u6700\u5f8c\u518d\u6e1b\u5c11\u9019\u500b\u767e\u5206\u6bd4\u3002',hp:'\u6700\u5927 HP \u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',mp:'\u6700\u5927 MP \u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',physical:'\u8fd1\u8ddd\u96e2\u8207\u9060\u8ddd\u96e2\u7684\u76f4\u63a5\u50b7\u5bb3\u63d0\u9ad8\u3002',magic:'\u9b54\u6cd5\u7684\u76f4\u63a5\u50b7\u5bb3\u63d0\u9ad8\u3002',companions:'\u5bf5\u7269\u3001\u53ec\u559a\u7269\u8207\u5925\u4f34\u7684\u653b\u64ca\u50b7\u5bb3\u63d0\u9ad8\u3002',healing:'\u4f60\u65bd\u653e\u7684\u6cbb\u7642\u6cd5\u8853\uff0c\u6062\u5fa9\u91cf\u63d0\u9ad8\u3002',curse:'\u6b21\u5143\u88c2\u7e2b\u88e1\uff0c\u706b\u3001\u6c34\u3001\u98a8\u3001\u5730\u56db\u5c6c\u6027\u6297\u6027\u88ab\u4fb5\u8755\u5f8c\u7684\u6700\u4f4e\u4fdd\u7559\u503c\u63d0\u9ad8\uff08\u6bcf\u9ede +0.5\uff09\u3002',spread:'\u4f60\u5c0d\u4e3b\u76ee\u6a19\u9020\u6210\u7684\u50b7\u5bb3\uff0c\u5176\u4ed6\u6575\u4eba\u5404\u53d7\u5230\u9019\u500b\u767e\u5206\u6bd4\u7684\u50b7\u5bb3\uff08\u64f4\u6563\u51fa\u53bb\u7684\u4e0d\u6703\u518d\u64f4\u6563\uff09\u3002',debuff:'\u76ee\u6a19\u8eab\u4e0a\u6709\u4efb\u4f55\u8ca0\u9762\u72c0\u614b\u6642\uff0c\u9020\u6210\u7684\u50b7\u5bb3\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',dot:'\u76ee\u6a19\u6b63\u5728\u6d41\u8840\u6216\u4e2d\u6bd2\u6642\uff0c\u9020\u6210\u7684\u50b7\u5bb3\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',weak:'\u4f60\u7684\u653b\u64ca\u5c6c\u6027\u524b\u5236\u76ee\u6a19\uff0c\u6216\u76ee\u6a19\u8eab\u4e0a\u6709\u964d\u5c6c\u6027\u6297\u6027\u7684\u6548\u679c\u6642\uff0c\u9020\u6210\u7684\u50b7\u5bb3\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',boss:'\u5c0d\u982d\u76ee\u9020\u6210\u7684\u50b7\u5bb3\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',bossDef:'\u53d7\u5230\u982d\u76ee\u7684\u50b7\u5bb3\u6e1b\u5c11\u9019\u500b\u767e\u5206\u6bd4\u3002',stats:'\u529b\u91cf\u3001\u654f\u6377\u3001\u667a\u529b\u3001\u7cbe\u795e\u3001\u9ad4\u8cea\u3001\u9b45\u529b\u5404\u589e\u52a0\u9019\u500b\u9ede\u6578\u3002',cdr1:'\u6280\u80fd\u7684\u65bd\u6cd5\u51b7\u537b\u7e2e\u77ed\u9019\u500b\u767e\u5206\u6bd4\uff08\u5927\u7d55\u4e0d\u7b97\uff1b\u8ddf \u2161 \u5408\u8a08\u6700\u591a 10%\uff09\u3002',lbUp:'\u9650\u754c\u89e3\u653e\u7684\u6548\u679c\u518d\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',chase:'\u4e00\u822c\u653b\u64ca\u5f8c\uff0c\u6709\u9019\u500b\u6a5f\u7387\u518d\u6253\u4e00\u6b21\uff08\u8ffd\u64ca\u51fa\u4f86\u7684\u90a3\u4e00\u4e0b\u4e0d\u6703\u518d\u8ffd\u64ca\uff09\u3002',critDmg:'\u8fd1\u8ddd\u96e2\u3001\u9060\u8ddd\u96e2\u3001\u6cd5\u8853\u7684\u7206\u64ca\u50b7\u5bb3\u90fd\u63d0\u9ad8\u9019\u500b\u767e\u5206\u9ede\u3002',cdr2:'\u6280\u80fd\u7684\u65bd\u6cd5\u51b7\u537b\u518d\u7e2e\u77ed\u9019\u500b\u767e\u5206\u6bd4\uff08\u5927\u7d55\u4e0d\u7b97\uff09\u3002',finalDef:'\u53d7\u5230\u7684\u50b7\u5bb3\u5728\u6240\u6709\u6e1b\u50b7\u7b97\u5b8c\u4e4b\u5f8c\uff0c\u518d\u6e1b\u5c11\u9019\u500b\u767e\u5206\u6bd4\u3002',finalDmg:'\u9020\u6210\u7684\u50b7\u5bb3\u5728\u6240\u6709\u52a0\u6210\u7b97\u5b8c\u4e4b\u5f8c\uff0c\u518d\u63d0\u9ad8\u9019\u500b\u767e\u5206\u6bd4\u3002',leech:'\u9020\u6210\u50b7\u5bb3\u7684\u9019\u500b\u767e\u5206\u6bd4\u8f49\u70ba\u81ea\u5df1\u7684 HP\u3002'};
   
-  function lbHtml(){try{const L=W.__afkLimitBreak,d=L&&L.describe();if(!d)return'';return'<div class="growth-lb growth-lb--'+(player&&player.cls||'')+'"><span class="growth-eyebrow">LIMIT BREAK</span><b>限界解放・'+d.cls+'</b><small>'+d.rule+'</small><em>'+(d.active?'目前：'+d.now:'二轉後生效')+'</em></div>';}catch(e){return'';}}
+  function lbHtml(){try{const L=W.__afkLimitBreak,d=L&&L.describe();if(!d)return'';return'<div class="growth-lb growth-lb--'+(player&&player.cls||'')+'"><span class="growth-eyebrow">LIMIT BREAK</span><b>\u9650\u754c\u89e3\u653e\u30fb'+d.cls+'</b><small>'+d.rule+'</small><em>'+(d.active?'\u76ee\u524d\uff1a'+d.now:'\u4e8c\u8f49\u5f8c\u751f\u6548')+'</em></div>';}catch(e){return'';}}
   
-  function pgStepHtml(){const cur=W.__afkPgStep||1,k=cur>=1e9?'all':String(cur);return'<div class="growth-pgstep"><span>每按一次 ＋ 加</span>'+[['1','1 點'],['10','10 點'],['100','100 點'],['all','加滿']].map(x=>'<button type="button" data-growth="pgstep:'+x[0]+'" class="'+(x[0]===k?'is-on':'')+'">'+x[1]+'</button>').join('')+'</div>';}
+  function pgStepHtml(){const cur=W.__afkPgStep||1,k=cur>=1e9?'all':String(cur);return'<div class="growth-pgstep"><span>\u6bcf\u6309\u4e00\u6b21 \uff0b \u52a0</span>'+[['1','1 \u9ede'],['10','10 \u9ede'],['100','100 \u9ede'],['all','\u52a0\u6eff']].map(x=>'<button type="button" data-growth="pgstep:'+x[0]+'" class="'+(x[0]===k?'is-on':'')+'">'+x[1]+'</button>').join('')+'</div>';}
   function paragon(g,pg,rb,e100){const spent=Object.values(pg).reduce((a,b)=>a+b,0),cost=C.xpCost(rb,e100,g.paragon.level+1),mult=C.levelMult?C.levelMult(g.paragon.level+1):1,icons={movement:'movement',trueDamage:'melee',trueDefense:'defense',hp:'fortitude',mp:'mind',physical:'valor',magic:'magic',companions:'minions',healing:'support',curse:'ward',spread:'valor',debuff:'ward',dot:'ward',weak:'magic',boss:'melee',bossDef:'defense',stats:'fortitude',cdr1:'mind',lbUp:'valor',chase:'melee',critDmg:'melee',cdr2:'mind',finalDef:'defense',finalDmg:'valor',leech:'minions',bloodline:'fortitude',starInherit:'magic',abnDur:'ward',abnRes:'ward',dmgAll:'valor',finalDmg2:'valor',minDef:'minions',minDmg:'minions',minChase:'minions',minRecast:'minions',minFinalDef:'minions',dmgTaken:'defense',antiCrit:'defense',heavyDef:'defense',critDef:'defense',finalDef2:'defense',minHeavyDef:'minions',minCritDef:'minions',minAntiCrit:'minions',cdr3:'mind',pexp:'fortitude'};
-    let h='<div class="growth-heading"><div><span class="growth-eyebrow">PARAGON ASCENSION</span><h3>巔峰之路</h3></div><div class="growth-balance"><b>'+Math.max(0,g.paragon.level-spent)+'</b><span>可用巔峰點<small>已配置 '+spent+' / '+g.paragon.level+'</small></span></div></div><div class="growth-paragon-rank"><div class="growth-rank-seal"><span>P</span><b>'+g.paragon.level+'</b></div><div><span class="growth-eyebrow">巔峰等級上限 '+(C.PMAX||1000).toLocaleString()+'</span><h3>'+ (g.paragon.level===(C.PMAX||1000)?'已達巔峰等級上限':'向更高的境界邁進')+'</h3><div class="growth-xp"><i style="width:'+Math.min(100,g.paragon.xp/cost*100)+'%"></i></div><small>'+Math.floor(g.paragon.xp).toLocaleString()+' / '+cost.toLocaleString()+' 經驗 · '+Number(((rb>=2?3:2)*mult).toFixed(3))+' × E100</small></div></div>'+lbHtml()+pgStepHtml()+'<div class="growth-paragon-grid">';
-    let sec=0;const seen=new Set([0]),NEED=k=>C.need?C.need(k):(C.paragon[k].need||0);for(const [k,d]of Object.entries(C.paragon)){if(d.tester&&!(C.tester&&C.tester()))continue;const nd=NEED(k),gk=d.grp||nd;if(gk!==sec&&!(C.tester&&C.tester()&&seen.has(gk))){sec=gk;seen.add(gk);h+='<h4 class="growth-para-sec">'+(d.grp?d.grp:'巔峰 '+nd.toLocaleString()+' 等開放')+(nd&&g.paragon.level<nd?'<small>（目前 P'+g.paragon.level+'）</small>':'')+'</h4>';}const locked=!!(nd&&g.paragon.level<nd),sign=(k==='trueDefense'||d.neg)?'−':'+',unit=k==='curse'?' 四抗保底':(d.unit||'%');const n=pg[k]||0,value=Math.min(d.cap,n*d.step),cap=isFinite(d.cap)?Math.ceil(d.cap/d.step):(C.PMAX||1000),color=(marks[icons[k]]||paragonMarks[icons[k]]||['','#c5b68c'])[1];h+='<article class="growth-stat'+(locked?' is-locked':'')+'" data-paragon="'+k+'" style="--branch:'+color+'"><div class="growth-stat-title"><i><span class="growth-emblem growth-para growth-para--'+k+'" aria-hidden="true"></span></i><div><h3>'+d.name+'</h3><span class="growth-stat-value">'+(d.once?(n>=d.once?'已開啟':'未開啟（'+n+'／'+d.once+' 點）'):sign+Number(value.toFixed(2))+unit)+'</span></div></div><p class="growth-stat-desc">'+(typeof PDESC[k]==='function'?PDESC[k]():(PDESC[k]||(()=>{const x=W.__afkPgDesc&&W.__afkPgDesc[k];return typeof x==='function'?x():(x||'');})()))+'</p><p>'+(d.once?'花 '+d.once+' 點開啟':'每點 '+d.step+unit+' · '+(isFinite(d.cap)?'上限 '+d.cap+unit:'無單項上限'))+(d.reqKey?' · 要先開'+C.paragon[d.reqKey].name:'')+(locked?' · 巔峰 '+nd.toLocaleString()+' 等開放':'')+'</p><div class="growth-stat-meter"><i style="width:'+Math.min(100,n/cap*100)+'%"></i></div><div class="growth-stat-controls"><span>投入點數</span><button type="button" hidden data-growth="pg-:'+k+'" aria-label="減少'+d.name+' 1 點" '+(n<=(Number(g.paragon.points[k])||0)?'disabled':'')+'>−</button><b>'+n+'</b><button type="button" data-growth="pg+:'+k+'" aria-label="增加'+d.name+' 1 點" '+(!g.unlocked||locked||spent>=g.paragon.level||n>=cap||(d.reqKey&&(pg[d.reqKey]||0)<d.reqPts)?'disabled':'')+'>＋</button></div></article>';}
-    return h+'</div><div class="growth-bottom"><p class="growth-note">與一般等級分開。一轉 Lv100 起累積，二轉低於 Lv100 暫停。按住 ＋ 可以連續加點。<br>點下去就立刻生效並鎖定，不能拿掉。要重新配點請按「洗點」：每 1000 等 5 萬血龍鑽（巔峰等級 ÷ 1000，無條件進位），目前的點數全部退還。</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="wash:paragon" '+(!g.unlocked?'disabled':'')+'>洗點（'+(50000*Math.max(1,Math.ceil((g.paragon.level||0)/1000))).toLocaleString()+' 血龍鑽）</button></div></div>';
+    let h='<div class="growth-heading"><div><span class="growth-eyebrow">PARAGON ASCENSION</span><h3>\u5dd4\u5cf0\u4e4b\u8def</h3></div><div class="growth-balance"><b>'+Math.max(0,g.paragon.level-spent)+'</b><span>\u53ef\u7528\u5dd4\u5cf0\u9ede<small>\u5df2\u914d\u7f6e '+spent+' / '+g.paragon.level+'</small></span></div></div><div class="growth-paragon-rank"><div class="growth-rank-seal"><span>P</span><b>'+g.paragon.level+'</b></div><div><span class="growth-eyebrow">\u5dd4\u5cf0\u7b49\u7d1a\u4e0a\u9650 '+(C.PMAX||1000).toLocaleString()+'</span><h3>'+ (g.paragon.level===(C.PMAX||1000)?'\u5df2\u9054\u5dd4\u5cf0\u7b49\u7d1a\u4e0a\u9650':'\u5411\u66f4\u9ad8\u7684\u5883\u754c\u9081\u9032')+'</h3><div class="growth-xp"><i style="width:'+Math.min(100,g.paragon.xp/cost*100)+'%"></i></div><small>'+Math.floor(g.paragon.xp).toLocaleString()+' / '+cost.toLocaleString()+' \u7d93\u9a57 · '+Number(((rb>=2?3:2)*mult).toFixed(3))+' × E100</small></div></div>'+lbHtml()+pgStepHtml()+'<div class="growth-paragon-grid">';
+    let sec=0;const seen=new Set([0]),NEED=k=>C.need?C.need(k):(C.paragon[k].need||0);for(const [k,d]of Object.entries(C.paragon)){if(d.tester&&!(C.tester&&C.tester()))continue;const nd=NEED(k),gk=d.grp||nd;if(gk!==sec&&!(C.tester&&C.tester()&&seen.has(gk))){sec=gk;seen.add(gk);h+='<h4 class="growth-para-sec">'+(d.grp?d.grp:'\u5dd4\u5cf0 '+nd.toLocaleString()+' \u7b49\u958b\u653e')+(nd&&g.paragon.level<nd?'<small>\uff08\u76ee\u524d P'+g.paragon.level+'\uff09</small>':'')+'</h4>';}const locked=!!(nd&&g.paragon.level<nd),sign=(k==='trueDefense'||d.neg)?'\u2212':'+',unit=k==='curse'?' \u56db\u6297\u4fdd\u5e95':(d.unit||'%');const n=pg[k]||0,value=Math.min(d.cap,n*d.step),cap=isFinite(d.cap)?Math.ceil(d.cap/d.step):(C.PMAX||1000),color=(marks[icons[k]]||paragonMarks[icons[k]]||['','#c5b68c'])[1];h+='<article class="growth-stat'+(locked?' is-locked':'')+'" data-paragon="'+k+'" style="--branch:'+color+'"><div class="growth-stat-title"><i><span class="growth-emblem growth-para growth-para--'+k+'" aria-hidden="true"></span></i><div><h3>'+d.name+'</h3><span class="growth-stat-value">'+(d.once?(n>=d.once?'\u5df2\u958b\u555f':'\u672a\u958b\u555f\uff08'+n+'\uff0f'+d.once+' \u9ede\uff09'):sign+Number(value.toFixed(2))+unit)+'</span></div></div><p class="growth-stat-desc">'+(typeof PDESC[k]==='function'?PDESC[k]():(PDESC[k]||(()=>{const x=W.__afkPgDesc&&W.__afkPgDesc[k];return typeof x==='function'?x():(x||'');})()))+'</p><p>'+(d.once?'\u82b1 '+d.once+' \u9ede\u958b\u555f':'\u6bcf\u9ede '+d.step+unit+' · '+(isFinite(d.cap)?'\u4e0a\u9650 '+d.cap+unit:'\u7121\u55ae\u9805\u4e0a\u9650'))+(d.reqKey?' · \u8981\u5148\u958b'+C.paragon[d.reqKey].name:'')+(locked?' · \u5dd4\u5cf0 '+nd.toLocaleString()+' \u7b49\u958b\u653e':'')+'</p><div class="growth-stat-meter"><i style="width:'+Math.min(100,n/cap*100)+'%"></i></div><div class="growth-stat-controls"><span>\u6295\u5165\u9ede\u6578</span><button type="button" hidden data-growth="pg-:'+k+'" aria-label="\u6e1b\u5c11'+d.name+' 1 \u9ede" '+(n<=(Number(g.paragon.points[k])||0)?'disabled':'')+'>\u2212</button><b>'+n+'</b><button type="button" data-growth="pg+:'+k+'" aria-label="\u589e\u52a0'+d.name+' 1 \u9ede" '+(!g.unlocked||locked||spent>=g.paragon.level||n>=cap||(d.reqKey&&(pg[d.reqKey]||0)<d.reqPts)?'disabled':'')+'>\uff0b</button></div></article>';}
+    return h+'</div><div class="growth-bottom"><p class="growth-note">\u8207\u4e00\u822c\u7b49\u7d1a\u5206\u958b\u3002\u4e00\u8f49 Lv100 \u8d77\u7d2f\u7a4d\uff0c\u4e8c\u8f49\u4f4e\u65bc Lv100 \u66ab\u505c\u3002\u6309\u4f4f \uff0b \u53ef\u4ee5\u9023\u7e8c\u52a0\u9ede\u3002<br>\u9ede\u4e0b\u53bb\u5c31\u7acb\u523b\u751f\u6548\u4e26\u9396\u5b9a\uff0c\u4e0d\u80fd\u62ff\u6389\u3002\u8981\u91cd\u65b0\u914d\u9ede\u8acb\u6309\u300c\u6d17\u9ede\u300d\uff1a\u6bcf 1000 \u7b49 5 \u842c\u8840\u9f8d\u947d\uff08\u5dd4\u5cf0\u7b49\u7d1a ÷ 1000\uff0c\u7121\u689d\u4ef6\u9032\u4f4d\uff09\uff0c\u76ee\u524d\u7684\u9ede\u6578\u5168\u90e8\u9000\u9084\u3002</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="wash:paragon" '+(!g.unlocked?'disabled':'')+'>\u6d17\u9ede\uff08'+(50000*Math.max(1,Math.ceil((g.paragon.level||0)/1000))).toLocaleString()+' \u8840\u9f8d\u947d\uff09</button></div></div>';
   }
   function updateParagon(root,g,pg){
     const text=(el,value)=>{value=String(value);if(el.textContent!==value)el.textContent=value;};
     const spent=Object.values(pg).reduce((a,b)=>a+b,0),balance=root.querySelector('.growth-balance');
-    text(balance.querySelector('b'),Math.max(0,g.paragon.level-spent));text(balance.querySelector('small'),'已配置 '+spent+' / '+g.paragon.level);
+    text(balance.querySelector('b'),Math.max(0,g.paragon.level-spent));text(balance.querySelector('small'),'\u5df2\u914d\u7f6e '+spent+' / '+g.paragon.level);
     for(const el of root.querySelectorAll('[data-paragon]')){const k=el.dataset.paragon,d=C.paragon[k],n=pg[k]||0,cap=Math.min(C.PMAX||1000,Math.ceil(d.cap/d.step));
-      text(el.querySelector('.growth-stat-value'),d.once?(n>=d.once?'已開啟':'未開啟（'+n+'／'+d.once+' 點）'):((k==='trueDefense'||d.neg)?'−':'+')+Number(Math.min(d.cap,n*d.step).toFixed(2))+(k==='curse'?' 四抗保底':(d.unit||'%')));
+      text(el.querySelector('.growth-stat-value'),d.once?(n>=d.once?'\u5df2\u958b\u555f':'\u672a\u958b\u555f\uff08'+n+'\uff0f'+d.once+' \u9ede\uff09'):((k==='trueDefense'||d.neg)?'\u2212':'+')+Number(Math.min(d.cap,n*d.step).toFixed(2))+(k==='curse'?' \u56db\u6297\u4fdd\u5e95':(d.unit||'%')));
       el.querySelector('.growth-stat-meter i').style.width=Math.min(100,n/cap*100)+'%';text(el.querySelector('.growth-stat-controls b'),n);
       el.querySelector('[data-growth^="pg-:"]').disabled=n<=(Number(g.paragon.points[k])||0);el.querySelector('[data-growth^="pg+:"]').disabled=!g.unlocked||!!((C.need?C.need(k):d.need||0)>g.paragon.level)||spent>=g.paragon.level||n>=cap||!!(d.reqKey&&(pg[d.reqKey]||0)<d.reqPts);
     }
@@ -710,15 +710,15 @@ movement:'移動速度提高這個百分比。',trueDamage:'每次一般攻擊�
   
   function constellation(o){const D=o.dirs.find(x=>x.k===o.dir)||o.dirs[0],dir=D.k,geo=graph(dir),points=new Map(geo.nodes.map(n=>[n.id,n]));points.set('origin',{x:350,y:55});
     const em=u=>'<span class="growth-emblem" style="background-image:url('+u+')" aria-hidden="true"></span>',sel=o.selected&&o.selected.startsWith(dir+'.')?o.selected:dir+'.A.1',lit=id=>o.state(id)==='lit';
-    let h='<div class="growth-talent-layout growth-xtree" style="--branch:'+D.color+'"><aside class="growth-paths"><p class="growth-eyebrow">選擇方向</p>'+o.dirs.map(x=>'<button type="button" class="growth-path '+(x.k===dir?'selected':'')+' '+(lit(x.k+'.K.1')?'complete':'')+'" data-growth="'+o.cmd+'dir|'+x.k+'" aria-pressed="'+(x.k===dir)+'" style="--path-color:'+x.color+'"><i>'+em(x.icon)+'</i><span>'+esc(x.name)+'<small>'+esc(x.sub)+'</small></span><b>'+(o.order.includes(x.k)?String(o.order.indexOf(x.k)+1).padStart(2,'0'):'·')+'</b></button>').join('')+'<p class="growth-path-note">點亮一系核心後<br>再從其餘方向擇一（最多三系）</p></aside>';
-    h+='<div class="growth-star-panel"><div class="growth-star-caption"><span>'+esc(D.name+' · '+D.sub)+'</span><small>○ 未解鎖　◉ 可點亮　● 已點亮</small></div><div class="growth-tree-scroll" tabindex="0"><div class="growth-tree" style="background-image:url('+D.bg+') !important"><svg class="growth-wires" viewBox="0 0 700 670" aria-hidden="true"><defs><radialGradient id="growth-halo-x"><stop stop-color="'+D.color+'" stop-opacity=".09"/><stop offset="1" stop-color="'+D.color+'" stop-opacity="0"/></radialGradient></defs><circle cx="350" cy="318" r="300" fill="url(#growth-halo-x)"/><g class="growth-etch"><circle cx="350" cy="318" r="291"/><circle cx="350" cy="318" r="282"/><path d="M350 18v600M50 318h600M138 106l424 424M138 530l424-424"/><circle cx="350" cy="318" r="92"/></g>';
+    let h='<div class="growth-talent-layout growth-xtree" style="--branch:'+D.color+'"><aside class="growth-paths"><p class="growth-eyebrow">\u9078\u64c7\u65b9\u5411</p>'+o.dirs.map(x=>'<button type="button" class="growth-path '+(x.k===dir?'selected':'')+' '+(lit(x.k+'.K.1')?'complete':'')+'" data-growth="'+o.cmd+'dir|'+x.k+'" aria-pressed="'+(x.k===dir)+'" style="--path-color:'+x.color+'"><i>'+em(x.icon)+'</i><span>'+esc(x.name)+'<small>'+esc(x.sub)+'</small></span><b>'+(o.order.includes(x.k)?String(o.order.indexOf(x.k)+1).padStart(2,'0'):'·')+'</b></button>').join('')+'<p class="growth-path-note">\u9ede\u4eae\u4e00\u7cfb\u6838\u5fc3\u5f8c<br>\u518d\u5f9e\u5176\u9918\u65b9\u5411\u64c7\u4e00\uff08\u6700\u591a\u4e09\u7cfb\uff09</p></aside>';
+    h+='<div class="growth-star-panel"><div class="growth-star-caption"><span>'+esc(D.name+' · '+D.sub)+'</span><small>\u25cb \u672a\u89e3\u9396\u3000\u25c9 \u53ef\u9ede\u4eae\u3000\u25cf \u5df2\u9ede\u4eae</small></div><div class="growth-tree-scroll" tabindex="0"><div class="growth-tree" style="background-image:url('+D.bg+') !important"><svg class="growth-wires" viewBox="0 0 700 670" aria-hidden="true"><defs><radialGradient id="growth-halo-x"><stop stop-color="'+D.color+'" stop-opacity=".09"/><stop offset="1" stop-color="'+D.color+'" stop-opacity="0"/></radialGradient></defs><circle cx="350" cy="318" r="300" fill="url(#growth-halo-x)"/><g class="growth-etch"><circle cx="350" cy="318" r="291"/><circle cx="350" cy="318" r="282"/><path d="M350 18v600M50 318h600M138 106l424 424M138 530l424-424"/><circle cx="350" cy="318" r="92"/></g>';
     for(const [a,b]of geo.edges){const p=points.get(a),q=points.get(b),st=o.state(b),on=(a==='origin'||lit(a))&&lit(b);h+='<path class="growth-wire '+(on?'lit':st==='available'?'available':'')+'" d="M'+p.x+' '+p.y+' L'+q.x+' '+q.y+'"/>';}
     h+='</svg><div class="growth-origin">'+em(D.icon)+'</div>';
-    for(const [s,x,y]of [['A',205,177],['B',495,177],['N1',205,386],['N2',495,386]])h+='<div class="growth-cluster-label" style="left:'+x/7+'%;top:'+y/6.7+'%"><b>'+s+'</b><span>'+o.costs[s]+' 點／顆</span></div>';
-    h+='<div class="growth-merge-label">N3 <span>'+o.costs.N3+' 點／顆</span></div>';
-    for(const n of geo.nodes){const st=o.state(n.id),d=o.desc(n.id);h+='<button type="button" data-growth="'+o.cmd+'node|'+n.id+'" data-xnode="'+n.id+'" aria-disabled="'+(st!=='available')+'" aria-label="'+esc(D.name+' '+n.s+' '+n.i+'，'+o.costs[n.s]+' 點。'+d)+'" title="'+esc(d)+'" class="growth-node '+st+' '+(n.s==='K'?'keystone':n.s==='N3'||(n.s==='A'||n.s==='B')&&n.i===5?'notable':'')+' '+(sel===n.id?'inspected':'')+'" style="left:'+n.x/7+'%;top:'+n.y/6.7+'%"><i class="growth-node-emblem">'+em(D.icon)+'</i><span class="growth-node-rank">'+(n.s==='K'?'K':n.i)+'</span></button>';}
-    h+='<span class="growth-core-label">'+esc(o.coreLabel(dir))+'</span></div></div><p class="growth-tree-hint">游標移至圓點查看效果；點擊可用節點點亮。小視窗可橫向捲動星圖。</p></div>';
-    h+='<aside class="growth-inspector" aria-label="節點說明">'+o.inspect(sel)+'</aside></div>';
+    for(const [s,x,y]of [['A',205,177],['B',495,177],['N1',205,386],['N2',495,386]])h+='<div class="growth-cluster-label" style="left:'+x/7+'%;top:'+y/6.7+'%"><b>'+s+'</b><span>'+o.costs[s]+' \u9ede\uff0f\u9846</span></div>';
+    h+='<div class="growth-merge-label">N3 <span>'+o.costs.N3+' \u9ede\uff0f\u9846</span></div>';
+    for(const n of geo.nodes){const st=o.state(n.id),d=o.desc(n.id);h+='<button type="button" data-growth="'+o.cmd+'node|'+n.id+'" data-xnode="'+n.id+'" aria-disabled="'+(st!=='available')+'" aria-label="'+esc(D.name+' '+n.s+' '+n.i+'\uff0c'+o.costs[n.s]+' \u9ede\u3002'+d)+'" title="'+esc(d)+'" class="growth-node '+st+' '+(n.s==='K'?'keystone':n.s==='N3'||(n.s==='A'||n.s==='B')&&n.i===5?'notable':'')+' '+(sel===n.id?'inspected':'')+'" style="left:'+n.x/7+'%;top:'+n.y/6.7+'%"><i class="growth-node-emblem">'+em(D.icon)+'</i><span class="growth-node-rank">'+(n.s==='K'?'K':n.i)+'</span></button>';}
+    h+='<span class="growth-core-label">'+esc(o.coreLabel(dir))+'</span></div></div><p class="growth-tree-hint">\u6e38\u6a19\u79fb\u81f3\u5713\u9ede\u67e5\u770b\u6548\u679c\uff1b\u9ede\u64ca\u53ef\u7528\u7bc0\u9ede\u9ede\u4eae\u3002\u5c0f\u8996\u7a97\u53ef\u6a6b\u5411\u6372\u52d5\u661f\u5716\u3002</p></div>';
+    h+='<aside class="growth-inspector" aria-label="\u7bc0\u9ede\u8aaa\u660e">'+o.inspect(sel)+'</aside></div>';
     return h;}
   W.LineageGrowthViews={talent,paragon,inspect,graph,state,updateParagon,constellation};
 })(window);
@@ -728,23 +728,23 @@ movement:'移動速度提高這個百分比。',trueDamage:'每次一般攻擊�
 (function(W){
   'use strict';const N0=n=>Number(n)||0;
   
-  const expThumb=id=>{const nzm=/^nz:\w+:(\w+)$/.exec(id),nzd=nzm&&window.__afkNewZones&&window.__afkNewZones.SBY[nzm[1]];if(nzd)return '<i class="growth-thumb" style="background-image:url(\''+encodeURI(nzd.bg||'')+'\')" aria-hidden="true"></i>';const m=/^gr:\w+:(\w+)$/.exec(id),z=/^zd:(\w+)$/.exec(id),r=/^rd:(\w+)/.exec(id),u=m?'assets/ui/growth-v5/exp/gr_'+m[1]+'.webp':z?'assets/icons/zodiac/zd_card_'+z[1]+'.webp':r?(r[1]==='doom'?'assets/ui/growth-v5/exp/doom.webp':r[1]==='dragons'?'assets/area/1920x1080/'+({'安塔瑞斯':'侵蝕的安塔瑞斯','法利昂':'破滅的法利昂','林德拜爾':'災厄的林德拜爾','巴拉卡斯':'深淵的巴拉卡斯'}[String(id).split(':')[2]]||'侵蝕的安塔瑞斯')+'巢穴深處.jpg':r[1]==='anakin'?'assets/area/1920x1080/rift_anakin.jpg':'assets/ui/growth-v5/exp/rd_'+r[1]+'.webp'):'assets/ui/growth-v5/exp/'+id+'.webp';return '<i class="growth-thumb'+(z?' growth-thumb--card':'')+'" style="background-image:url(\''+encodeURI(u)+'\')" aria-hidden="true"></i>'};
+  const expThumb=id=>{const nzm=/^nz:\w+:(\w+)$/.exec(id),nzd=nzm&&window.__afkNewZones&&window.__afkNewZones.SBY[nzm[1]];if(nzd)return '<i class="growth-thumb" style="background-image:url(\''+encodeURI(nzd.bg||'')+'\')" aria-hidden="true"></i>';const m=/^gr:\w+:(\w+)$/.exec(id),z=/^zd:(\w+)$/.exec(id),r=/^rd:(\w+)/.exec(id),u=m?'assets/ui/growth-v5/exp/gr_'+m[1]+'.webp':z?'assets/icons/zodiac/zd_card_'+z[1]+'.webp':r?(r[1]==='doom'?'assets/ui/growth-v5/exp/doom.webp':r[1]==='dragons'?'assets/area/1920x1080/'+({'\u5b89\u5854\u745e\u65af':'\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af','\u6cd5\u5229\u6602':'\u7834\u6ec5\u7684\u6cd5\u5229\u6602','\u6797\u5fb7\u62dc\u723e':'\u707d\u5384\u7684\u6797\u5fb7\u62dc\u723e','\u5df4\u62c9\u5361\u65af':'\u6df1\u6df5\u7684\u5df4\u62c9\u5361\u65af'}[String(id).split(':')[2]]||'\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af')+'\u5de2\u7a74\u6df1\u8655.jpg':r[1]==='anakin'?'assets/area/1920x1080/rift_anakin.jpg':'assets/ui/growth-v5/exp/rd_'+r[1]+'.webp'):'assets/ui/growth-v5/exp/'+id+'.webp';return '<i class="growth-thumb'+(z?' growth-thumb--card':'')+'" style="background-image:url(\''+encodeURI(u)+'\')" aria-hidden="true"></i>'};
   const G=W.LineageGrowth,C=W.LineageGrowthCore,T=W.LineageTalentCatalog,A=W.LineageActivities,V=W.LineageGrowthViews;
   let panel=null,tab='talent',draft=null,pg=null,direction='melee',selected='melee.A.1',jobGroup='dream',inspected=null;
   
-  const JOB_CAT_N={boss:'王與秘境',rd:'裂縫副本',nz:'單人副本',zd:'黃道十二宮',gr:'守護者之戒'};
+  const JOB_CAT_N={boss:'\u738b\u8207\u79d8\u5883',rd:'\u88c2\u7e2b\u526f\u672c',nz:'\u55ae\u4eba\u526f\u672c',zd:'\u9ec3\u9053\u5341\u4e8c\u5bae',gr:'\u5b88\u8b77\u8005\u4e4b\u6212'};
   const jobCat=id=>{const m=/^(rd|nz|zd|gr):/.exec(String(id));return m?m[1]:'boss';};
   W.__growthCat=function(btn,group,cat){try{(W.__growthCatSel=W.__growthCatSel||{})[group]=cat;const box=btn.parentNode;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));const q=box.nextElementSibling;if(q)q.dataset.cat=cat;}catch(e){}};
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const button=(label,action,disabled)=>'<button type="button" data-growth="'+esc(action)+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
   function error(e){const el=panel&&panel.querySelector('[role="status"]');if(el)el.textContent=e.message||e;}
-  function open(kind){if(!player||!player.cls)return;tab=kind||'talent';const g=G.read(player);if(!g){alert('成長資料格式異常，請先匯出備份再進行存檔檢查。');return;}
-    draft=C.copy(g.talent);pg=C.copy(g.paragon.points);if(!panel){panel=document.createElement('div');panel.id='growth-overlay';panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="growth-title"><header><div class="growth-title-mark" aria-hidden="true">◇</div><h2 id="growth-title">天賦・巔峰・遠征<small>CHARACTER GROWTH</small></h2>'+button('關閉','close')+'</header><nav></nav><div class="growth-body"></div><footer><div role="status" aria-live="polite"></div></footer></section>';panel.addEventListener('click',click);(()=>{let t0=null,t1=null;const stop=()=>{clearTimeout(t0);clearInterval(t1);t0=t1=null;};panel.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-growth^="pg+:"],[data-growth^="pg-:"]');if(!b)return;stop();t0=setTimeout(()=>{let n=0;t1=setInterval(()=>{n++;for(let i=0;i<(n>40?10:n>15?3:1);i++){const cur=panel.querySelector('[data-growth="'+b.dataset.growth+'"]');if(!cur||cur.disabled){stop();return;}cur.click();}},35);},350);});['pointerup','pointercancel','pointerleave'].forEach(k=>panel.addEventListener(k,stop));})();panel.addEventListener('change',e=>{if(e.target.matches('input[name="growth-job"]')){if(e.target.checked&&e.target.value.startsWith('zd:'))panel.querySelectorAll('input[name="growth-job"]').forEach(x=>{if(x!==e.target&&x.value.startsWith('zd:'))x.checked=false;});updateQuote();}});
+  function open(kind){if(!player||!player.cls)return;tab=kind||'talent';const g=G.read(player);if(!g){alert('\u6210\u9577\u8cc7\u6599\u683c\u5f0f\u7570\u5e38\uff0c\u8acb\u5148\u532f\u51fa\u5099\u4efd\u518d\u9032\u884c\u5b58\u6a94\u6aa2\u67e5\u3002');return;}
+    draft=C.copy(g.talent);pg=C.copy(g.paragon.points);if(!panel){panel=document.createElement('div');panel.id='growth-overlay';panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="growth-title"><header><div class="growth-title-mark" aria-hidden="true">\u25c7</div><h2 id="growth-title">\u5929\u8ce6\u30fb\u5dd4\u5cf0\u30fb\u9060\u5f81<small>CHARACTER GROWTH</small></h2>'+button('\u95dc\u9589','close')+'</header><nav></nav><div class="growth-body"></div><footer><div role="status" aria-live="polite"></div></footer></section>';panel.addEventListener('click',click);(()=>{let t0=null,t1=null;const stop=()=>{clearTimeout(t0);clearInterval(t1);t0=t1=null;};panel.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-growth^="pg+:"],[data-growth^="pg-:"]');if(!b)return;stop();t0=setTimeout(()=>{let n=0;t1=setInterval(()=>{n++;for(let i=0;i<(n>40?10:n>15?3:1);i++){const cur=panel.querySelector('[data-growth="'+b.dataset.growth+'"]');if(!cur||cur.disabled){stop();return;}cur.click();}},35);},350);});['pointerup','pointercancel','pointerleave'].forEach(k=>panel.addEventListener(k,stop));})();panel.addEventListener('change',e=>{if(e.target.matches('input[name="growth-job"]')){if(e.target.checked&&e.target.value.startsWith('zd:'))panel.querySelectorAll('input[name="growth-job"]').forEach(x=>{if(x!==e.target&&x.value.startsWith('zd:'))x.checked=false;});updateQuote();}});
       const inspect=e=>{const x=e.target.closest('[data-xnode]');if(x&&panel){const X=(W.LineageGrowthExtraTabs||{})[tab];if(X&&X.inspect&&inspected!==x.dataset.xnode){inspected=x.dataset.xnode;const host=panel.querySelector('.growth-inspector');if(host)try{host.innerHTML=X.inspect(inspected);}catch(er){}}return;}const b=e.target.closest('[data-node]');if(!b||!panel||inspected===b.dataset.node)return;inspected=b.dataset.node;selected=inspected;const host=panel.querySelector('.growth-inspector');if(host)host.innerHTML=V.inspect(G.read(player),draft,b.dataset.node,player.rebirth||0);};panel.addEventListener('mouseover',inspect);panel.addEventListener('focusin',inspect);panel.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const els=[...panel.querySelectorAll('button:not(:disabled),input,select')],first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});document.body.appendChild(panel);}render();panel.querySelector('.growth-body').scrollTop=0;panel.querySelector('header button').focus();}
   function close(){if(pgTimer)commitPg();if(panel){panel.remove();panel=null;}document.querySelector('#growth-launch button')?.focus();}
   function render(){if(!panel)return;inspected=null;panel.dataset.page=tab;const g=G.read(player);if(!g)return;
     const XT=W.LineageGrowthExtraTabs||{},xt=Object.keys(XT).filter(k=>{try{return XT[k].visible();}catch(e){return false;}}).sort((a,b)=>(XT[a].order||9)-(XT[b].order||9));if(XT[tab]&&xt.indexOf(tab)<0)tab='talent';
-    panel.querySelector('nav').innerHTML=[['talent','天賦']].concat(xt.filter(k=>(XT[k].order||9)<2).map(k=>[k,XT[k].name]),[['paragon','巔峰']],xt.filter(k=>(XT[k].order||9)>=2).map(k=>[k,XT[k].name]),[['activities','秘境與遠征']]).map(x=>'<button type="button" data-growth="tab:'+x[0]+'" aria-current="'+(tab===x[0]?'page':'false')+'">'+x[1]+'</button>').join('');
+    panel.querySelector('nav').innerHTML=[['talent','\u5929\u8ce6']].concat(xt.filter(k=>(XT[k].order||9)<2).map(k=>[k,XT[k].name]),[['paragon','\u5dd4\u5cf0']],xt.filter(k=>(XT[k].order||9)>=2).map(k=>[k,XT[k].name]),[['activities','\u79d8\u5883\u8207\u9060\u5f81']]).map(x=>'<button type="button" data-growth="tab:'+x[0]+'" aria-current="'+(tab===x[0]?'page':'false')+'">'+x[1]+'</button>').join('');
     let h='';if(tab==='talent'){
       h=V.talent(g,draft,direction,selected,player.rebirth||0);
     }else if(tab==='paragon'){
@@ -753,38 +753,38 @@ movement:'移動速度提高這個百分比。',trueDamage:'每次一般攻擊�
       h=XT[tab].view();
     }else{
       let left;try{left=Math.ceil(A.remaining()/1000);}catch(e){left=0;}
-      h='<div class="growth-banner growth-banner--mushroom"><h3>蘑菇秘境</h3></div><p>每天共 30 分鐘 · 今日剩餘 '+Math.floor(left/60)+' 分 '+left%60+' 秒</p><p>只出現蘑菇（不掉一般道具，極少數會掉遺物「CJ的幸運符」）。基礎經驗 17 → 850,000（能進次元裂縫的角色 1,700,000）；每日台灣時間 00:00 重置。此副本不計離線戰鬥。帶進去的傭兵（你的其他角色）也一起扣時間，當傭兵進去過的角色，自己再進來時時間一樣算在內。</p>'+button('進入蘑菇秘境','mushroom',left<=0);
-      h+='<div class="growth-banner growth-banner--'+(jobGroup==='rift'?'rift':'dream')+'"><h3>夢域鏡自動遠征</h3></div><p>一般夢域鏡每輪 10,000 龍鑽；次元裂縫副本每輪 1,000 血龍鑽。兩類分開啟動，不混排。各副本原有門票另計；戰敗或離場會暫停，繼續已付款輪次不再收啟動費。</p><p>守護者之戒可勾選五位騎士的試煉，每輪各挑戰一次，劇情與每日次數照原規則。黃道十二宮二轉後開放，每日三選一，當天只能挑戰一宮。</p>';
-      const r=A.round();if(r)h+='<p>本輪：'+esc({running:'進行中',paused:'暫停',between:'準備下一項',done:'完成',cancelled:'已結束',starting:'準備中'}[r.status]||r.status)+' · '+r.completed.length+'/'+r.queue.length+' · '+esc(r.reason||'')+'</p>'+(()=>{const nm={};try{A.rows().forEach(x=>nm[x.id]=x.name);}catch(e){}return '<ol class="growth-round-list">'+r.queue.map((id,i)=>{const skip=(r.skipped||[]).includes(i),done=i<r.index||(r.status==='done'&&r.completed.includes(id)),cur=!done&&i===r.index&&!['done','cancelled'].includes(r.status);return '<li class="'+(done?'done':cur?'cur':'')+'"><span>'+(done?'✓':cur?'▶':'・')+'</span>'+esc(nm[id]||id)+'<small>'+(skip?'今天次數已用完':done?'已打完':cur?({running:'進行中',paused:'暫停中',between:'準備進入',starting:'準備進入'}[r.status]||'進行中'):(r.status==='cancelled'?'沒有打':'還沒打'))+'</small></li>';}).join('')+'</ol>';})()+(r.status==='paused'?button('繼續已付款的本輪','resume'):r.status==='running'?button('暫停','pause'):'')+(!['done','cancelled'].includes(r.status)?button('結束本輪','cancel'):'');
-      h+='<div class="growth-job-groups">'+[['dream','一般夢域鏡 · 10,000 龍鑽'],['rift','次元裂縫 · 1,000 血龍鑽']].map(([id,n])=>'<button type="button" data-growth="jobGroup:'+id+'" aria-pressed="'+(jobGroup===id)+'">'+n+'</button>').join('')+'</div>'+(()=>{const rows=A.rows().filter(x=>(x.kind||(x.id.startsWith('rd:')?'rift':'dream'))===jobGroup),cats=[];rows.forEach(x=>{const c=jobCat(x.id);if(!cats.includes(c))cats.push(c);});let cur=W.__growthCatSel&&W.__growthCatSel[jobGroup];if(!cats.includes(cur))cur=cats[0];(W.__growthCatSel=W.__growthCatSel||{})[jobGroup]=cur;return '<div class="growth-job-cats">'+cats.map(c=>'<button type="button" onclick="__growthCat(this,\''+jobGroup+'\',\''+c+'\')" aria-pressed="'+(c===cur)+'">'+JOB_CAT_N[c]+' <small>'+rows.filter(x=>jobCat(x.id)===c).length+'</small></button>').join('')+'</div><div class="growth-queue" data-cat="'+cur+'">'+rows.map(x=>{const why=A.why(x.id);return '<label data-cat="'+jobCat(x.id)+'"><input type="checkbox" name="growth-job" value="'+esc(x.id)+'" '+(x.points&&!why?'checked':'')+(why?' disabled':'')+'>'+expThumb(x.id)+'<span>'+esc(x.name)+(x.points?' · 遠征點數':'')+'<small>'+esc(x.fee)+(why?' · '+esc(why):'')+'</small></span></label>';}).join('')+'</div>';})()+'<label>哈汀劇情選擇 <select id="growth-hardin"><option value="ritual">讓儀式完成</option><option value="stop">阻止儀式</option></select></label><div class="growth-actions">'+button('選擇副本後開始一輪','start',r&&!['done','cancelled'].includes(r.status))+'</div>';
+      h='<div class="growth-banner growth-banner--mushroom"><h3>\u8611\u83c7\u79d8\u5883</h3></div><p>\u6bcf\u5929\u5171 30 \u5206\u9418 · \u4eca\u65e5\u5269\u9918 '+Math.floor(left/60)+' \u5206 '+left%60+' \u79d2</p><p>\u53ea\u51fa\u73fe\u8611\u83c7\uff08\u4e0d\u6389\u4e00\u822c\u9053\u5177\uff0c\u6975\u5c11\u6578\u6703\u6389\u907a\u7269\u300cCJ\u7684\u5e78\u904b\u7b26\u300d\uff09\u3002\u57fa\u790e\u7d93\u9a57 17 \u2192 850,000\uff08\u80fd\u9032\u6b21\u5143\u88c2\u7e2b\u7684\u89d2\u8272 1,700,000\uff09\uff1b\u6bcf\u65e5\u53f0\u7063\u6642\u9593 00:00 \u91cd\u7f6e\u3002\u6b64\u526f\u672c\u4e0d\u8a08\u96e2\u7dda\u6230\u9b25\u3002\u5e36\u9032\u53bb\u7684\u50ad\u5175\uff08\u4f60\u7684\u5176\u4ed6\u89d2\u8272\uff09\u4e5f\u4e00\u8d77\u6263\u6642\u9593\uff0c\u7576\u50ad\u5175\u9032\u53bb\u904e\u7684\u89d2\u8272\uff0c\u81ea\u5df1\u518d\u9032\u4f86\u6642\u6642\u9593\u4e00\u6a23\u7b97\u5728\u5167\u3002</p>'+button('\u9032\u5165\u8611\u83c7\u79d8\u5883','mushroom',left<=0);
+      h+='<div class="growth-banner growth-banner--'+(jobGroup==='rift'?'rift':'dream')+'"><h3>\u5922\u57df\u93e1\u81ea\u52d5\u9060\u5f81</h3></div><p>\u4e00\u822c\u5922\u57df\u93e1\u6bcf\u8f2a 10,000 \u9f8d\u947d\uff1b\u6b21\u5143\u88c2\u7e2b\u526f\u672c\u6bcf\u8f2a 1,000 \u8840\u9f8d\u947d\u3002\u5169\u985e\u5206\u958b\u555f\u52d5\uff0c\u4e0d\u6df7\u6392\u3002\u5404\u526f\u672c\u539f\u6709\u9580\u7968\u53e6\u8a08\uff1b\u6230\u6557\u6216\u96e2\u5834\u6703\u66ab\u505c\uff0c\u7e7c\u7e8c\u5df2\u4ed8\u6b3e\u8f2a\u6b21\u4e0d\u518d\u6536\u555f\u52d5\u8cbb\u3002</p><p>\u5b88\u8b77\u8005\u4e4b\u6212\u53ef\u52fe\u9078\u4e94\u4f4d\u9a0e\u58eb\u7684\u8a66\u7149\uff0c\u6bcf\u8f2a\u5404\u6311\u6230\u4e00\u6b21\uff0c\u5287\u60c5\u8207\u6bcf\u65e5\u6b21\u6578\u7167\u539f\u898f\u5247\u3002\u9ec3\u9053\u5341\u4e8c\u5bae\u4e8c\u8f49\u5f8c\u958b\u653e\uff0c\u6bcf\u65e5\u4e09\u9078\u4e00\uff0c\u7576\u5929\u53ea\u80fd\u6311\u6230\u4e00\u5bae\u3002</p>';
+      const r=A.round();if(r)h+='<p>\u672c\u8f2a\uff1a'+esc({running:'\u9032\u884c\u4e2d',paused:'\u66ab\u505c',between:'\u6e96\u5099\u4e0b\u4e00\u9805',done:'\u5b8c\u6210',cancelled:'\u5df2\u7d50\u675f',starting:'\u6e96\u5099\u4e2d'}[r.status]||r.status)+' · '+r.completed.length+'/'+r.queue.length+' · '+esc(r.reason||'')+'</p>'+(()=>{const nm={};try{A.rows().forEach(x=>nm[x.id]=x.name);}catch(e){}return '<ol class="growth-round-list">'+r.queue.map((id,i)=>{const skip=(r.skipped||[]).includes(i),done=i<r.index||(r.status==='done'&&r.completed.includes(id)),cur=!done&&i===r.index&&!['done','cancelled'].includes(r.status);return '<li class="'+(done?'done':cur?'cur':'')+'"><span>'+(done?'\u2713':cur?'\u25b6':'\u30fb')+'</span>'+esc(nm[id]||id)+'<small>'+(skip?'\u4eca\u5929\u6b21\u6578\u5df2\u7528\u5b8c':done?'\u5df2\u6253\u5b8c':cur?({running:'\u9032\u884c\u4e2d',paused:'\u66ab\u505c\u4e2d',between:'\u6e96\u5099\u9032\u5165',starting:'\u6e96\u5099\u9032\u5165'}[r.status]||'\u9032\u884c\u4e2d'):(r.status==='cancelled'?'\u6c92\u6709\u6253':'\u9084\u6c92\u6253'))+'</small></li>';}).join('')+'</ol>';})()+(r.status==='paused'?button('\u7e7c\u7e8c\u5df2\u4ed8\u6b3e\u7684\u672c\u8f2a','resume'):r.status==='running'?button('\u66ab\u505c','pause'):'')+(!['done','cancelled'].includes(r.status)?button('\u7d50\u675f\u672c\u8f2a','cancel'):'');
+      h+='<div class="growth-job-groups">'+[['dream','\u4e00\u822c\u5922\u57df\u93e1 · 10,000 \u9f8d\u947d'],['rift','\u6b21\u5143\u88c2\u7e2b · 1,000 \u8840\u9f8d\u947d']].map(([id,n])=>'<button type="button" data-growth="jobGroup:'+id+'" aria-pressed="'+(jobGroup===id)+'">'+n+'</button>').join('')+'</div>'+(()=>{const rows=A.rows().filter(x=>(x.kind||(x.id.startsWith('rd:')?'rift':'dream'))===jobGroup),cats=[];rows.forEach(x=>{const c=jobCat(x.id);if(!cats.includes(c))cats.push(c);});let cur=W.__growthCatSel&&W.__growthCatSel[jobGroup];if(!cats.includes(cur))cur=cats[0];(W.__growthCatSel=W.__growthCatSel||{})[jobGroup]=cur;return '<div class="growth-job-cats">'+cats.map(c=>'<button type="button" onclick="__growthCat(this,\''+jobGroup+'\',\''+c+'\')" aria-pressed="'+(c===cur)+'">'+JOB_CAT_N[c]+' <small>'+rows.filter(x=>jobCat(x.id)===c).length+'</small></button>').join('')+'</div><div class="growth-queue" data-cat="'+cur+'">'+rows.map(x=>{const why=A.why(x.id);return '<label data-cat="'+jobCat(x.id)+'"><input type="checkbox" name="growth-job" value="'+esc(x.id)+'" '+(x.points&&!why?'checked':'')+(why?' disabled':'')+'>'+expThumb(x.id)+'<span>'+esc(x.name)+(x.points?' · \u9060\u5f81\u9ede\u6578':'')+'<small>'+esc(x.fee)+(why?' · '+esc(why):'')+'</small></span></label>';}).join('')+'</div>';})()+'<label>\u54c8\u6c40\u5287\u60c5\u9078\u64c7 <select id="growth-hardin"><option value="ritual">\u8b93\u5100\u5f0f\u5b8c\u6210</option><option value="stop">\u963b\u6b62\u5100\u5f0f</option></select></label><div class="growth-actions">'+button('\u9078\u64c7\u526f\u672c\u5f8c\u958b\u59cb\u4e00\u8f2a','start',r&&!['done','cancelled'].includes(r.status))+'</div>';
     }
     const body=panel.querySelector('.growth-body'),top=body.scrollTop,left=body.querySelector('.growth-tree-scroll')?.scrollLeft||0,focus=document.activeElement?.dataset?.growth;
     body.innerHTML=h;body.scrollTop=top;const tree=body.querySelector('.growth-tree-scroll');if(tree)tree.scrollLeft=left;
     if(focus){const b=[...panel.querySelectorAll('[data-growth]')].find(x=>x.dataset.growth===focus);if(b&&!b.disabled)b.focus({preventScroll:true});}
-    panel.querySelector('footer [role="status"]').textContent='持有血龍鑽 '+G.blood().toLocaleString();if(tab==='activities')updateQuote();
+    panel.querySelector('footer [role="status"]').textContent='\u6301\u6709\u8840\u9f8d\u947d '+G.blood().toLocaleString();if(tab==='activities')updateQuote();
   }
-  function updateQuote(){if(!panel)return;const b=panel.querySelector('[data-growth="start"]');if(!b)return;try{const q=A.quote([...panel.querySelectorAll('input[name="growth-job"]:checked')].map(x=>x.value));b.textContent='確認支付 '+q.label+'，開始一輪';b.disabled=!!A.round()&&!['done','cancelled'].includes(A.round().status);}catch(e){b.textContent=e.message;b.disabled=true;}}
+  function updateQuote(){if(!panel)return;const b=panel.querySelector('[data-growth="start"]');if(!b)return;try{const q=A.quote([...panel.querySelectorAll('input[name="growth-job"]:checked')].map(x=>x.value));b.textContent='\u78ba\u8a8d\u652f\u4ed8 '+q.label+'\uff0c\u958b\u59cb\u4e00\u8f2a';b.disabled=!!A.round()&&!['done','cancelled'].includes(A.round().status);}catch(e){b.textContent=e.message;b.disabled=true;}}
   
   function commitT(){try{G.commitTalent(draft);draft=C.copy(G.read(player).talent);}catch(err){draft=C.copy(G.read(player).talent);error(err);}}
   let pgTimer=null;
   function commitPg(){clearTimeout(pgTimer);pgTimer=null;try{G.commitParagon(pg);}catch(err){error(err);}pg=C.copy(G.read(player).paragon.points);const g=G.read(player);if(panel&&g)V.updateParagon(panel,g,pg);}
   function commitPgSoon(){clearTimeout(pgTimer);pgTimer=setTimeout(commitPg,400);}
   function click(e){const b=e.target.closest('[data-growth]');if(!b||b.disabled)return;const [cmd,arg]=b.dataset.growth.split(':');try{
-    if(cmd==='ext'){const a=String(b.dataset.growth.slice(4)).split('|'),X=(W.LineageGrowthExtraTabs||{})[a[0]];if(X){const r=X.click(a[1],a.slice(2).join('|'));if(r&&typeof r.then==='function')r.then(()=>{render();error('已洗點，點數全部退還');},err=>error(err));}render();return;}
+    if(cmd==='ext'){const a=String(b.dataset.growth.slice(4)).split('|'),X=(W.LineageGrowthExtraTabs||{})[a[0]];if(X){const r=X.click(a[1],a.slice(2).join('|'));if(r&&typeof r.then==='function')r.then(()=>{render();error('\u5df2\u6d17\u9ede\uff0c\u9ede\u6578\u5168\u90e8\u9000\u9084');},err=>error(err));}render();return;}
     if(cmd==='backup'){G.downloadBackup();return;}if(cmd==='close'){close();return;}if(cmd==='tab'){tab=arg;panel.querySelector('.growth-body').scrollTop=0;}if(cmd==='direction'){direction=arg;selected=arg+'.A.1';}if(cmd==='jobGroup')jobGroup=arg;
     if(cmd==='node'){selected=arg;if(V.state(G.read(player),draft,arg,player.rebirth||0)==='available'){draft=C.add(draft,arg);commitT();}}if(cmd==='j'&&G.read(player).unlocked&&!draft.j&&draft.order.length===3&&draft.order.every(d=>C.complete(draft,d,'K'))&&C.spent(draft)+3<=C.earned(G.read(player),player.rebirth||0)){draft.j=true;commitT();}
     if(cmd==='clearTalent')draft=C.copy(G.read(player).talent);if(cmd==='clearParagon')pg=C.copy(G.read(player).paragon.points);
-    if(cmd==='wash'){const nm=arg==='talent'?'天賦':'巔峰',wc=arg==='talent'?G.WASH:(G.paragonWash?G.paragonWash(G.read(player)):G.WASH);if(!confirm('花 '+wc.toLocaleString()+' 血龍鑽洗掉'+nm+'目前的全部點數？\n點數會全部退還，讓你重新配一次。'))return;G.respec(arg);draft=C.copy(G.read(player).talent);pg=C.copy(G.read(player).paragon.points);render();error(nm+'已洗點，點數全部退還');return;}
+    if(cmd==='wash'){const nm=arg==='talent'?'\u5929\u8ce6':'\u5dd4\u5cf0',wc=arg==='talent'?G.WASH:(G.paragonWash?G.paragonWash(G.read(player)):G.WASH);if(!confirm('\u82b1 '+wc.toLocaleString()+' \u8840\u9f8d\u947d\u6d17\u6389'+nm+'\u76ee\u524d\u7684\u5168\u90e8\u9ede\u6578\uff1f\n\u9ede\u6578\u6703\u5168\u90e8\u9000\u9084\uff0c\u8b93\u4f60\u91cd\u65b0\u914d\u4e00\u6b21\u3002'))return;G.respec(arg);draft=C.copy(G.read(player).talent);pg=C.copy(G.read(player).paragon.points);render();error(nm+'\u5df2\u6d17\u9ede\uff0c\u9ede\u6578\u5168\u90e8\u9000\u9084');return;}
     if(cmd==='pgstep'){W.__afkPgStep=arg==='all'?1e9:(Number(arg)||1);panel.querySelectorAll('[data-growth^="pgstep:"]').forEach(x=>x.classList.toggle('is-on',x.dataset.growth==='pgstep:'+arg));return;}   
     if(cmd==='pg+'||cmd==='pg-'){const g=G.read(player),d=C.paragon[arg];if(!g||!d)return;const used=Object.values(pg).reduce((a,b)=>a+b,0),n=pg[arg]||0;if(cmd==='pg+'&&g.unlocked&&used<g.paragon.level&&!((C.need?C.need(arg):d.need||0)>g.paragon.level)&&!(d.tester&&!(C.tester&&C.tester()))&&!(d.reqKey&&(pg[d.reqKey]||0)<d.reqPts)&&n<Math.min(C.PMAX||1000,Math.ceil(d.cap/d.step))){pg[arg]=n+Math.max(1,Math.min(W.__afkPgStep||1,g.paragon.level-used,Math.min(C.PMAX||1000,Math.ceil(d.cap/d.step))-n));commitPgSoon();}else if(cmd==='pg-')pg[arg]=Math.max(N0(g.paragon.points[arg]),n-1);V.updateParagon(panel,g,pg);return;}
     if(cmd==='saveTalent'){G.commitTalent(draft);draft=C.copy(G.read(player).talent);}if(cmd==='saveParagon'){G.commitParagon(pg);pg=C.copy(G.read(player).paragon.points);}
     if(cmd==='mushroom'){A.enterMushroom();close();W.LineageMobile?.go('adventure');return;}
     if(cmd==='start'){A.start([...panel.querySelectorAll('input[name="growth-job"]:checked')].map(x=>x.value),panel.querySelector('#growth-hardin').value);close();W.LineageMobile?.go('adventure');return;}
-    if(cmd==='resume'){A.resume();close();return;}if(cmd==='pause')A.pause('玩家暫停');if(cmd==='cancel')A.cancel();render();if(cmd==='saveTalent'||cmd==='saveParagon')error('配置已保存');
+    if(cmd==='resume'){A.resume();close();return;}if(cmd==='pause')A.pause('\u73a9\u5bb6\u66ab\u505c');if(cmd==='cancel')A.cancel();render();if(cmd==='saveTalent'||cmd==='saveParagon')error('\u914d\u7f6e\u5df2\u4fdd\u5b58');
   }catch(err){error(err);}}
-  function refreshSummary(){const host=document.getElementById('tab-stats');if(!host)return;let bar=document.getElementById('growth-launch');if(!bar){bar=document.createElement('div');bar.id='growth-launch';bar.className='growth-actions';bar.innerHTML=button('天賦・巔峰','open');bar.addEventListener('click',e=>{if(e.target.closest('button'))open('talent');});host.prepend(bar);}}
-  function clock(){let el=document.getElementById('growth-clock');if(mapState.current!==A.MAP){el?.remove();return;} const hd=document.getElementById('map-adventure-heading'),inHd=!!(hd&&hd.offsetParent),host=inHd?hd:document.getElementById('battle-view');if(!el){el=document.createElement('span');el.id='growth-clock';}if(host&&el.parentElement!==host)host.appendChild(el);el.classList.toggle('in-heading',inHd);try{const n=Math.ceil(A.remaining()/1000);const text='蘑菇秘境 '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(el.textContent!==text)el.textContent=text;}catch(e){el.textContent='副本時間紀錄異常';}}
-  const npc=W.interactNPC;if(npc)W.interactNPC=function(id){const result=npc.apply(this,arguments);if(id===W.__afkExpedition?.NPC_ID){const host=document.getElementById('afk-exped');if(host&&!host.querySelector('[data-growth-entry]')){const b=document.createElement('button');b.className='btn';b.dataset.growthEntry='activities';b.textContent='秘境與自動遠征';b.onclick=()=>{W.closeNpcInteraction?.();open('activities');};host.prepend(b);}}return result;};
+  function refreshSummary(){const host=document.getElementById('tab-stats');if(!host)return;let bar=document.getElementById('growth-launch');if(!bar){bar=document.createElement('div');bar.id='growth-launch';bar.className='growth-actions';bar.innerHTML=button('\u5929\u8ce6\u30fb\u5dd4\u5cf0','open');bar.addEventListener('click',e=>{if(e.target.closest('button'))open('talent');});host.prepend(bar);}}
+  function clock(){let el=document.getElementById('growth-clock');if(mapState.current!==A.MAP){el?.remove();return;} const hd=document.getElementById('map-adventure-heading'),inHd=!!(hd&&hd.offsetParent),host=inHd?hd:document.getElementById('battle-view');if(!el){el=document.createElement('span');el.id='growth-clock';}if(host&&el.parentElement!==host)host.appendChild(el);el.classList.toggle('in-heading',inHd);try{const n=Math.ceil(A.remaining()/1000);const text='\u8611\u83c7\u79d8\u5883 '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(el.textContent!==text)el.textContent=text;}catch(e){el.textContent='\u526f\u672c\u6642\u9593\u7d00\u9304\u7570\u5e38';}}
+  const npc=W.interactNPC;if(npc)W.interactNPC=function(id){const result=npc.apply(this,arguments);if(id===W.__afkExpedition?.NPC_ID){const host=document.getElementById('afk-exped');if(host&&!host.querySelector('[data-growth-entry]')){const b=document.createElement('button');b.className='btn';b.dataset.growthEntry='activities';b.textContent='\u79d8\u5883\u8207\u81ea\u52d5\u9060\u5f81';b.onclick=()=>{W.closeNpcInteraction?.();open('activities');};host.prepend(b);}}return result;};
   W.LineageGrowthUI={open,close,render,refreshSummary,clock};refreshSummary();
   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)close();});
 })(window);

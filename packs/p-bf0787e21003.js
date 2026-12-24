@@ -48,7 +48,7 @@
   if(panel.dataset.mobileMapMounted==='true')return null;
   panel.dataset.mobileMapMounted='true';
   const controls=maps.parentElement;controls.id='lm-map-controls';
-  category.setAttribute('aria-label','地區');maps.setAttribute('aria-label','目的地');
+  category.setAttribute('aria-label','\u5730\u5340');maps.setAttribute('aria-label','\u76ee\u7684\u5730');
   function refresh(){
    panel.dataset.safeArea=String(String(maps.value||'').startsWith('town_'));
   }
@@ -64,11 +64,11 @@
   const doc=bar.ownerDocument;
   if(stage.querySelector('#lm-status-toggle'))return null;
   const toggle=doc.createElement('button');toggle.type='button';toggle.id='lm-status-toggle';
-  toggle.setAttribute('aria-label','角色狀態');toggle.setAttribute('aria-controls','status-icon-bar');toggle.setAttribute('aria-expanded','false');
-  toggle.innerHTML='<span aria-hidden="true">✧</span><small>0</small>';stage.appendChild(toggle);
-  bar.setAttribute('role','group');bar.setAttribute('aria-label','目前角色狀態');
+  toggle.setAttribute('aria-label','\u89d2\u8272\u72c0\u614b');toggle.setAttribute('aria-controls','status-icon-bar');toggle.setAttribute('aria-expanded','false');
+  toggle.innerHTML='<span aria-hidden="true">\u2727</span><small>0</small>';stage.appendChild(toggle);
+  bar.setAttribute('role','group');bar.setAttribute('aria-label','\u76ee\u524d\u89d2\u8272\u72c0\u614b');
   function setExpanded(open){stage.classList.toggle('lm-status-expanded',open);toggle.setAttribute('aria-expanded',String(open));}
-  function refresh(){const count=bar.querySelectorAll('.status-icon').length;toggle.querySelector('small').textContent=String(count);toggle.setAttribute('aria-label','角色狀態，'+count+' 項');bar.dataset.empty=String(!count);}
+  function refresh(){const count=bar.querySelectorAll('.status-icon').length;toggle.querySelector('small').textContent=String(count);toggle.setAttribute('aria-label','\u89d2\u8272\u72c0\u614b\uff0c'+count+' \u9805');bar.dataset.empty=String(!count);}
   toggle.addEventListener('click',()=>setExpanded(toggle.getAttribute('aria-expanded')!=='true'));
   
   bar.addEventListener('click',event=>{const icon=event.target.closest('.status-icon');if(!icon)return;bar.dataset.selectedStatus=icon.getAttribute('title')||icon.querySelector('img')?.alt||'';bar.querySelectorAll('.status-icon').forEach(el=>el.classList.toggle('lm-status-selected',el===icon));});

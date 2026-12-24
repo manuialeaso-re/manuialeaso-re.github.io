@@ -6,8 +6,8 @@ window.GiranGates=(()=>{
     if(c&&c.key!==key){c.world.dispose();return null;}
     return c;
   }
-  fetch('world/portals.json').then(r=>{if(!r.ok)throw Error('無法載入傳點資料');return r.json();})
-    .then(rows=>{gates=rows;generation++;}).catch(error=>window.GiranDiagnostics?.record('傳點',error.message));
+  fetch('world/portals.json').then(r=>{if(!r.ok)throw Error('\u7121\u6cd5\u8f09\u5165\u50b3\u9ede\u8cc7\u6599');return r.json();})
+    .then(rows=>{gates=rows;generation++;}).catch(error=>window.GiranDiagnostics?.record('\u50b3\u9ede',error.message));
   function destination(key){
     if(next && next.key===key){const result=next;next=null;return result;}
     const saved=typeof player!=='undefined' && player?.giranWorld;
@@ -39,7 +39,7 @@ window.GiranGates=(()=>{
     const city=SIEGE_CITY[castleFloors[g.sourceMap??g.map]];
     if(city){
       const key=ownsCastle(city.key)?city.castle:city.inner;
-      return {...g,key,title:'→ '+(key===city.castle?city.castleName:city.innerName)};
+      return {...g,key,title:'\u2192 '+(key===city.castle?city.castleName:city.innerName)};
     }
     const from=SIEGE_CITY[castleFloors[terrain.sourceMap??terrain.world.map.id]];
     if(from&&(g.sourceMap??g.map)===4){
@@ -48,7 +48,7 @@ window.GiranGates=(()=>{
       
       const name=allowed(from.outer)?from.outer:Object.keys(map4).filter(k=>map4[k].map===4&&DB.maps[k]?.length&&mapCategoryOf(k)==='wild'&&allowed(k)&&distance(map4[k],at)<=WILD_RADIUS).sort((a,b)=>distance(map4[a],at)-distance(map4[b],at))[0]
         ||townNear(map4,4,at,mapRegionOf(from.castle)||from.key);
-      if(name)return {...g,key:name,title:'→ '+(name===from.outer?from.outerName:mapDisplayName(name))};
+      if(name)return {...g,key:name,title:'\u2192 '+(name===from.outer?from.outerName:mapDisplayName(name))};
     }
     return g;
   }
@@ -316,7 +316,7 @@ window.GiranGates=(()=>{
         for(const g of rows){
           const button=document.createElement('button');button.type='button';button.className='g-world-gate g-native-gate';button.dataset.destination=g.key;
           button.dataset.mapX=g.x;button.dataset.mapY=g.y;
-          const icon=document.createElement('span');icon.textContent='↳';const label=document.createElement('b');label.textContent=g.title.replace(/^[↑↓→←↔]\s*/,'');
+          const icon=document.createElement('span');icon.textContent='\u21b3';const label=document.createElement('b');label.textContent=g.title.replace(/^[\u2191\u2193\u2192\u2190\u2194]\s*/,'');
           button.append(icon,label);container.append(button);
           button.onclick=e=>{
             e.stopPropagation();

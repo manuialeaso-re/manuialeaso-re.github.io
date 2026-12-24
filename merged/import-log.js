@@ -1,7 +1,7 @@
 
 
 (function(W){'use strict';
- const KEY='lineage_import_history_v1',MAX=60,EDITION='單機git舊版';
+ const KEY='lineage_import_history_v1',MAX=60,EDITION='\u55ae\u6a5fgit\u820a\u7248';
  const dg=s=>{try{return W.LineageIdentityDigest(String(s)).slice(0,24);}catch(e){return '';}};
  const list=raw=>{try{const a=JSON.parse(raw||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'):[];}catch(e){return [];}};
  const merge=(...all)=>{const m=new Map();for(const x of all.flat())m.set(x.id,x);return [...m.values()].sort((a,b)=>String(a.at).localeCompare(String(b.at))).filter((x,i,a)=>i<10||i>=a.length-(MAX-10));};   
@@ -51,7 +51,7 @@
  }
  function entry(kind,text,keys,src,noId){
   const at=new Date().toISOString(),a=src&&src.app||{},file=dg(text);
-  return {id:dg(at+'|'+file),at,kind,file,from:{edition:String(a.edition||'舊版（沒有版本標記）').slice(0,60),ver:String(a.ver||'').slice(0,40),exportedAt:String(src&&src.exportedAt||'').slice(0,40)},
+  return {id:dg(at+'|'+file),at,kind,file,from:{edition:String(a.edition||'\u820a\u7248\uff08\u6c92\u6709\u7248\u672c\u6a19\u8a18\uff09').slice(0,60),ver:String(a.ver||'').slice(0,40),exportedAt:String(src&&src.exportedAt||'').slice(0,40)},
    roles:rolesOf(keys).map(({slot,id})=>({slot,id})),issues:check(keys).concat(edited(src)?[{code:'FILE_EDITED'}]:[]).concat(noId?[{code:'ITEM_NO_ID',count:noId}]:[])};
  }
  const history=()=>{try{return list(localStorage.getItem(KEY));}catch(e){return [];}};
@@ -63,6 +63,6 @@
   
   full(pack,keys,text,noId){return JSON.stringify(merge(list(pack.keys[KEY]),srcHistory(pack),history(),[entry('full',text,keys,pack,noId)]));},
   
-  role(doc,slot,raw,text){const keys={['lineage_idle_save_'+slot]:raw};try{localStorage.setItem(KEY,JSON.stringify(merge(srcHistory(doc.meta),history(),[entry('role',text,keys,doc.meta)])));return true;}catch(e){console.warn('[import-log] 沒有記下這次匯入',e);return false;}}
+  role(doc,slot,raw,text){const keys={['lineage_idle_save_'+slot]:raw};try{localStorage.setItem(KEY,JSON.stringify(merge(srcHistory(doc.meta),history(),[entry('role',text,keys,doc.meta)])));return true;}catch(e){console.warn('[import-log] \u6c92\u6709\u8a18\u4e0b\u9019\u6b21\u532f\u5165',e);return false;}}
  });
 })(window);

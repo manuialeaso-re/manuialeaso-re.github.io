@@ -41,12 +41,12 @@ function weaponSourceMult(ent) {
     if (w.isWand) return 1.0;                                          
     if (w.chainsword) return 1.2;                                      
     let tags = (typeof getWeaponTags === 'function') ? getWeaponTags(wRef.id) : [];
-    if (ent.eq.offwpn && tags.indexOf('單手鈍器') !== -1) return 1.2;  
-    if (tags.indexOf('武士刀') !== -1) return 1.2;                     
-    if (tags.indexOf('雙手劍') !== -1 || tags.indexOf('雙手鈍器') !== -1) return 1.2;
-    if (tags.indexOf('矛') !== -1) return w.w2h ? 1.2 : 1.5;           
-    if (tags.indexOf('單手劍') !== -1 || tags.indexOf('單手鈍器') !== -1) return 1.5;
-    if (tags.indexOf('匕首') !== -1 || tags.indexOf('雙刀') !== -1 || tags.indexOf('鋼爪') !== -1) return 1.0;
+    if (ent.eq.offwpn && tags.indexOf('\u55ae\u624b\u920d\u5668') !== -1) return 1.2;  
+    if (tags.indexOf('\u6b66\u58eb\u5200') !== -1) return 1.2;                     
+    if (tags.indexOf('\u96d9\u624b\u528d') !== -1 || tags.indexOf('\u96d9\u624b\u920d\u5668') !== -1) return 1.2;
+    if (tags.indexOf('\u77db') !== -1) return w.w2h ? 1.2 : 1.5;           
+    if (tags.indexOf('\u55ae\u624b\u528d') !== -1 || tags.indexOf('\u55ae\u624b\u920d\u5668') !== -1) return 1.5;
+    if (tags.indexOf('\u5315\u9996') !== -1 || tags.indexOf('\u96d9\u5200') !== -1 || tags.indexOf('\u92fc\u722a') !== -1) return 1.0;
     return 1.0;                                                        
 }
 

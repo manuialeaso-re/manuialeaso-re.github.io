@@ -6,7 +6,7 @@
   function base(value) {
     if (!value) return '';
     const url=new URL(value,site);
-    if (!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash) throw Error('部署網址格式錯誤');
+    if (!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash) throw Error('\u90e8\u7f72\u7db2\u5740\u683c\u5f0f\u932f\u8aa4');
     return url.href.replace(/\/+$/,'');
   }
   const mediaBase=base(root.LINEAGE_MEDIA_BASE), remote=mediaBase?new URL(mediaBase+'/'):site;
@@ -14,11 +14,11 @@
   const data=root.LineageMediaPaths, locals=new Set(data.local), sets=new Map();
   const native=/^(?:assets|public|art-fix|art-v3|brace-art|guardring-art)\//;
   
-  const refreshed=new Set(["卡魯塔", "土精靈王", "地之牙", "地靈之主", "夢幻之島地精靈王", "夢幻之島大鬼火", "夢幻之島水精靈王", "夢幻之島火炎蛋", "夢幻之島火精靈王", "夢幻之島閃電球", "夢幻之島風精靈王", "夢幻之島鬼火", "恐怖的火炎蛋", "水之牙", "水精靈王", "污染的地精靈", "深淵地靈", "深淵水靈", "深淵火靈", "深淵風靈", "火之牙", "火炎蛋", "火焰之靈魂(紅)", "火焰之靈魂(藍)", "火精靈王", "紅鬼魂", "象牙塔閃電球", "風之牙", "風精靈王", "風靈之主", "鬼魂"]);
-  const refreshed1129=new Set(["底比斯 斯芬克斯", "火蜥蜴", "火焰戰士", "遺忘之島卡司特王", "水靈之主", "希爾黛斯"]);
-  const refreshed1130=new Set(["底比斯 巴斯", "底比斯 曼陀羅草", "底比斯 聖甲蟲", "高等蜥蜴人", "地獄束縛犬"]);   
+  const refreshed=new Set(["\u5361\u9b6f\u5854", "\u571f\u7cbe\u9748\u738b", "\u5730\u4e4b\u7259", "\u5730\u9748\u4e4b\u4e3b", "\u5922\u5e7b\u4e4b\u5cf6\u5730\u7cbe\u9748\u738b", "\u5922\u5e7b\u4e4b\u5cf6\u5927\u9b3c\u706b", "\u5922\u5e7b\u4e4b\u5cf6\u6c34\u7cbe\u9748\u738b", "\u5922\u5e7b\u4e4b\u5cf6\u706b\u708e\u86cb", "\u5922\u5e7b\u4e4b\u5cf6\u706b\u7cbe\u9748\u738b", "\u5922\u5e7b\u4e4b\u5cf6\u9583\u96fb\u7403", "\u5922\u5e7b\u4e4b\u5cf6\u98a8\u7cbe\u9748\u738b", "\u5922\u5e7b\u4e4b\u5cf6\u9b3c\u706b", "\u6050\u6016\u7684\u706b\u708e\u86cb", "\u6c34\u4e4b\u7259", "\u6c34\u7cbe\u9748\u738b", "\u6c61\u67d3\u7684\u5730\u7cbe\u9748", "\u6df1\u6df5\u5730\u9748", "\u6df1\u6df5\u6c34\u9748", "\u6df1\u6df5\u706b\u9748", "\u6df1\u6df5\u98a8\u9748", "\u706b\u4e4b\u7259", "\u706b\u708e\u86cb", "\u706b\u7130\u4e4b\u9748\u9b42(\u7d05)", "\u706b\u7130\u4e4b\u9748\u9b42(\u85cd)", "\u706b\u7cbe\u9748\u738b", "\u7d05\u9b3c\u9b42", "\u8c61\u7259\u5854\u9583\u96fb\u7403", "\u98a8\u4e4b\u7259", "\u98a8\u7cbe\u9748\u738b", "\u98a8\u9748\u4e4b\u4e3b", "\u9b3c\u9b42"]);
+  const refreshed1129=new Set(["\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af", "\u706b\u8725\u8734", "\u706b\u7130\u6230\u58eb", "\u907a\u5fd8\u4e4b\u5cf6\u5361\u53f8\u7279\u738b", "\u6c34\u9748\u4e4b\u4e3b", "\u5e0c\u723e\u9edb\u65af"]);
+  const refreshed1130=new Set(["\u5e95\u6bd4\u65af \u5df4\u65af", "\u5e95\u6bd4\u65af \u66fc\u9640\u7f85\u8349", "\u5e95\u6bd4\u65af \u8056\u7532\u87f2", "\u9ad8\u7b49\u8725\u8734\u4eba", "\u5730\u7344\u675f\u7e1b\u72ac"]);   
   
-  const saint1129=/^assets\/morphanim\/(?:白羊|金牛|雙子|巨蟹|獅子|處女|天秤|天蠍|摩羯|水瓶|雙魚)座聖衣・神[2F]?\/idle(?:_s)?_(?:[1-9]|1[0-3])\.png$/;
+  const saint1129=/^assets\/morphanim\/(?:\u767d\u7f8a|\u91d1\u725b|\u96d9\u5b50|\u5de8\u87f9|\u7345\u5b50|\u8655\u5973|\u5929\u79e4|\u5929\u880d|\u6469\u7faf|\u6c34\u74f6|\u96d9\u9b5a)\u5ea7\u8056\u8863\u30fb\u795e[2F]?\/idle(?:_s)?_(?:[1-9]|1[0-3])\.png$/;
   function stamp(key){if(saint1129.test(key))return '?v=s1129';const m=/^assets\/anim\/([^/]+)\/d[0-7]\/walk_\d+\.(?:png|webp)$/.exec(key);if(!m)return '';if(refreshed1130.has(m[1]))return '?v=w1130';if(refreshed1129.has(m[1]))return '?v=w1129';return refreshed.has(m[1])&&key.endsWith('.png')?'?v=w1128b':'';}
   function has(key, dirs=data.dirs) {
     const pos=key.lastIndexOf('/'), dir=pos<0?'':key.slice(0,pos);
@@ -104,10 +104,10 @@
     return null;
   }
   function fallbackDirs(t,n){
-    const out=[],b=n.replace(/^(神話|天上|時空|輪迴)・/,''),core=b.replace(/(d[3-7]|[2F])$/,'');
+    const out=[],b=n.replace(/^(\u795e\u8a71|\u5929\u4e0a|\u6642\u7a7a|\u8f2a\u8ff4)\u30fb/,''),core=b.replace(/(d[3-7]|[2F])$/,'');
     for(const x of [n.replace(/(d[3-7]|[2F])$/,''),n.replace(/(d[3-7]|[2F])$/,'')+'2',b,core,core+'2',core+'F'])if(x&&x!==n)out.push(x);
     const mp=revertMap.dirs[t==='anim'?core:t+':'+core]||revertMap.dirs[t==='anim'?n:t+':'+n];if(mp)out.push(mp);
-    if(t==='morphanim')out.push('死亡騎士2');
+    if(t==='morphanim')out.push('\u6b7b\u4ea1\u9a0e\u58eb2');
     return [...new Set(out)];
   }
   function revert(key){
@@ -119,7 +119,7 @@
     const t=m[1],n=m[2],rest=m[3];
     let to=revertMap.dirs[t==='anim'?n:t+':'+n];
     if(!to&&avail(key))return key;
-    if(!to&&n.includes('＠')){const b=n.split('＠')[0];to=revertMap.dirs[b]||b;}
+    if(!to&&n.includes('\uff20')){const b=n.split('\uff20')[0];to=revertMap.dirs[b]||b;}
     if(/\.sheet\./.test(rest))return key;
     const f=FRAME.exec(rest);
     if(!f)return to?'assets/'+t+'/'+to+'/'+rest:key;
@@ -348,7 +348,7 @@
     }
     function decoded(raw,key) {
       try {return bridge.decode(raw).value;}
-      catch {root.GiranDiagnostics?.record('存檔摘要','無法讀取 '+key);return null;}
+      catch {root.GiranDiagnostics?.record('\u5b58\u6a94\u6458\u8981','\u7121\u6cd5\u8b80\u53d6 '+key);return null;}
     }
     if(singleRole) role(singleRole,'guest');
     else {

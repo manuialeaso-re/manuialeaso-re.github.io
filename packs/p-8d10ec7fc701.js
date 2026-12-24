@@ -44,7 +44,7 @@
     if (same) { same.cnt = Math.max(1, Math.floor(Number(same.cnt) || 1)) + 1; p.inv.splice(p.inv.indexOf(one), 1); one = same; }
     return one;
   };
-  var TAG = '<span class="font-bold" style="color:#fbbf24;border:1px solid #fbbf24;border-radius:4px;padding:0 6px;margin-right:4px">綁定</span><span style="color:#fde68a;font-size:12px">不能上寄賣攤</span>';
+  var TAG = '<span class="font-bold" style="color:#fbbf24;border:1px solid #fbbf24;border-radius:4px;padding:0 6px;margin-right:4px">\u7d81\u5b9a</span><span style="color:#fde68a;font-size:12px">\u4e0d\u80fd\u4e0a\u5bc4\u8ce3\u6524</span>';
   var tagHook = function () {
     var o = W.buildItemDescHTML; if (typeof o !== 'function' || o.__afkBoundTag) return;
     var f = function (item) { var r = o.apply(this, arguments); try { if (item && item.bnd && typeof r === 'string') r = '<div>' + TAG + '</div>' + r; } catch (e) {} return r; };
@@ -103,20 +103,20 @@
   var ui = { cat: 'wpn', q: '', ask: null, msg: '', err: '' };
   var ico = function (id) { var K = W.__afkNpcKit; return K && K.itemIco ? K.itemIco(id) : ''; };
   var buy = function (id) {
-    var p = P(); if (!p) return '請先進入遊戲。';
-    if (p.classicMode) return '經典模式沒有遺物自選。';
-    if (!pickable(id)) return '這件遺物不能買。';
-    var r = rec(p); if (r.b[id]) return '這件遺物已經買過了（每件只能買一次）。';
-    if (blood() < PRICE) return '血龍鑽不夠（要 ' + fmt(PRICE) + ' 顆）。';
-    if (!spend(PRICE)) return '扣血龍鑽失敗。';
+    var p = P(); if (!p) return '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u6c92\u6709\u907a\u7269\u81ea\u9078\u3002';
+    if (!pickable(id)) return '\u9019\u4ef6\u907a\u7269\u4e0d\u80fd\u8cb7\u3002';
+    var r = rec(p); if (r.b[id]) return '\u9019\u4ef6\u907a\u7269\u5df2\u7d93\u8cb7\u904e\u4e86\uff08\u6bcf\u4ef6\u53ea\u80fd\u8cb7\u4e00\u6b21\uff09\u3002';
+    if (blood() < PRICE) return '\u8840\u9f8d\u947d\u4e0d\u5920\uff08\u8981 ' + fmt(PRICE) + ' \u9846\uff09\u3002';
+    if (!spend(PRICE)) return '\u6263\u8840\u9f8d\u947d\u5931\u6557\u3002';
     r.b[id] = Date.now();
     try { if (W.__afkBound) W.__afkBound.gain(id); else gainItem(id, 1, true, true, false); } catch (e) { console.warn('[AFK-relicshop]', e); }   
-    try { if (typeof logSys === 'function') logSys('<span class="text-purple-300 font-bold">遺物自選：花 ' + fmt(PRICE) + ' 血龍鑽買到 +0 ' + esc(DB.items[id].n) + '。</span>'); } catch (e) {}
+    try { if (typeof logSys === 'function') logSys('<span class="text-purple-300 font-bold">\u907a\u7269\u81ea\u9078\uff1a\u82b1 ' + fmt(PRICE) + ' \u8840\u9f8d\u947d\u8cb7\u5230 +0 ' + esc(DB.items[id].n) + '\u3002</span>'); } catch (e) {}
     try { if (typeof saveGame === 'function') saveGame(); if (typeof updateUI === 'function') updateUI(); } catch (e) {}
     return '';
   };
-  var CAT_N = { wpn: '武器', arm: '防具', acc: '飾品' };
-  var CN = { royal: '王族', knight: '騎士', elf: '妖精', mage: '法師', dark: '黑暗妖精', dragon: '龍騎士', illusion: '幻術士', warrior: '戰士' };
+  var CAT_N = { wpn: '\u6b66\u5668', arm: '\u9632\u5177', acc: '\u98fe\u54c1' };
+  var CN = { royal: '\u738b\u65cf', knight: '\u9a0e\u58eb', elf: '\u5996\u7cbe', mage: '\u6cd5\u5e2b', dark: '\u9ed1\u6697\u5996\u7cbe', dragon: '\u9f8d\u9a0e\u58eb', illusion: '\u5e7b\u8853\u58eb', warrior: '\u6230\u58eb' };
   var css = function () {
     if (document.getElementById('afk-rshop-css')) return;
     var s = document.createElement('style'); s.id = 'afk-rshop-css';
@@ -131,23 +131,23 @@
     var p = P(), r = rec(p), q = ui.q;
     var rows = list().filter(function (id) { var d = DB.items[id]; return d.type === ui.cat && (!q || d.n.indexOf(q) >= 0); });
     var bought = Object.keys(r.b).length;
-    var h = '<div class="afk-rs" id="afk-rs-page"><div class="font-bold" style="color:#e9d5ff;font-size:16px">遺物自選</div>'
-      + '<div class="dim">用血龍鑽買 +0 遺物：每件 ' + fmt(PRICE) + ' 顆，同一件每個角色只能買一次。王者系列、新地區、次元遺物不賣。買到的是<b style="color:#fbbf24">綁定</b>，不能上寄賣攤。</div>'
-      + '<div class="bar">持有血龍鑽 <b style="color:#fda4af">' + fmt(blood()) + '</b>　已買 ' + bought + ' 件</div>'
+    var h = '<div class="afk-rs" id="afk-rs-page"><div class="font-bold" style="color:#e9d5ff;font-size:16px">\u907a\u7269\u81ea\u9078</div>'
+      + '<div class="dim">\u7528\u8840\u9f8d\u947d\u8cb7 +0 \u907a\u7269\uff1a\u6bcf\u4ef6 ' + fmt(PRICE) + ' \u9846\uff0c\u540c\u4e00\u4ef6\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u8cb7\u4e00\u6b21\u3002\u738b\u8005\u7cfb\u5217\u3001\u65b0\u5730\u5340\u3001\u6b21\u5143\u907a\u7269\u4e0d\u8ce3\u3002\u8cb7\u5230\u7684\u662f<b style="color:#fbbf24">\u7d81\u5b9a</b>\uff0c\u4e0d\u80fd\u4e0a\u5bc4\u8ce3\u6524\u3002</div>'
+      + '<div class="bar">\u6301\u6709\u8840\u9f8d\u947d <b style="color:#fda4af">' + fmt(blood()) + '</b>\u3000\u5df2\u8cb7 ' + bought + ' \u4ef6</div>'
       + '<div class="bar">' + Object.keys(CAT_N).map(function (k) { return '<button type="button" data-rs="cat:' + k + '" aria-pressed="' + (ui.cat === k) + '">' + CAT_N[k] + '</button>'; }).join('')
-      + '<input data-rs-in="q" placeholder="搜尋名稱" value="' + esc(q) + '" aria-label="搜尋遺物"></div>';
+      + '<input data-rs-in="q" placeholder="\u641c\u5c0b\u540d\u7a31" value="' + esc(q) + '" aria-label="\u641c\u5c0b\u907a\u7269"></div>';
     if (ui.err) h += '<div class="err">' + esc(ui.err) + '</div>';
     if (ui.msg) h += '<div class="ok">' + esc(ui.msg) + '</div>';
-    if (!rows.length) h += '<div class="dim">沒有符合的遺物。</div>';
+    if (!rows.length) h += '<div class="dim">\u6c92\u6709\u7b26\u5408\u7684\u907a\u7269\u3002</div>';
     rows.slice(0, 150).forEach(function (id) {
       var d = DB.items[id], done = !!r.b[id], ask = ui.ask === id;
       h += '<div class="row">' + ico(id) + '<div class="nm"><div class="' + (typeof getItemColor === 'function' ? getItemColor({ id: id }) : '') + '">' + esc(d.n) + '</div>'
-        + (d.req && d.req !== 'all' ? '<div class="dim">' + esc(String(d.req).split(',').map(function (c) { return CN[c] || c; }).join('、')) + '</div>' : '') + '</div>'
-        + (done ? '<span class="dim">已買過</span>'
-          : ask ? '<button type="button" class="go" data-rs="ok:' + esc(id) + '">確定 ' + fmt(PRICE) + '</button><button type="button" data-rs="no">取消</button>'
-          : '<button type="button" data-rs="ask:' + esc(id) + '"' + (blood() < PRICE ? ' disabled' : '') + '>買</button>') + '</div>';
+        + (d.req && d.req !== 'all' ? '<div class="dim">' + esc(String(d.req).split(',').map(function (c) { return CN[c] || c; }).join('\u3001')) + '</div>' : '') + '</div>'
+        + (done ? '<span class="dim">\u5df2\u8cb7\u904e</span>'
+          : ask ? '<button type="button" class="go" data-rs="ok:' + esc(id) + '">\u78ba\u5b9a ' + fmt(PRICE) + '</button><button type="button" data-rs="no">\u53d6\u6d88</button>'
+          : '<button type="button" data-rs="ask:' + esc(id) + '"' + (blood() < PRICE ? ' disabled' : '') + '>\u8cb7</button>') + '</div>';
     });
-    if (rows.length > 150) h += '<div class="dim">只列前 150 件，請用搜尋縮小範圍。</div>';
+    if (rows.length > 150) h += '<div class="dim">\u53ea\u5217\u524d 150 \u4ef6\uff0c\u8acb\u7528\u641c\u5c0b\u7e2e\u5c0f\u7bc4\u570d\u3002</div>';
     return h + '</div>';
   };
   var paint = function (box) {
@@ -160,7 +160,7 @@
       if (k === 'cat') { ui.cat = v; ui.ask = null; }
       else if (k === 'ask') ui.ask = v;
       else if (k === 'no') ui.ask = null;
-      else if (k === 'ok') { var e = buy(v); ui.ask = null; if (e) ui.err = e; else ui.msg = '買到 +0 ' + DB.items[v].n + '，放進背包了。'; }
+      else if (k === 'ok') { var e = buy(v); ui.ask = null; if (e) ui.err = e; else ui.msg = '\u8cb7\u5230 +0 ' + DB.items[v].n + '\uff0c\u653e\u9032\u80cc\u5305\u4e86\u3002'; }
       paint(box);
     });
     var inp = pg.querySelector('[data-rs-in="q"]');
@@ -168,7 +168,7 @@
     if (inp) inp.addEventListener('change', function () { ui.q = inp.value.trim(); paint(box); });
   };
   (W.__afkMarketTabs = W.__afkMarketTabs || []).push({
-    id: 'relicshop', label: '🏺 遺物自選',
+    id: 'relicshop', label: '\ud83c\udffa \u907a\u7269\u81ea\u9078',
     show: function () { var p = P(); return !!p && !p.classicMode; },
     render: function (box) { css(); paint(box); }
   });
@@ -188,7 +188,7 @@
     king: { cur: 'blood', lo: 1000000, hi: 2525000 },
     boss: { cur: 'blood', lo: 1825000, hi: 3575000 }
   };
-  var CUR_N = { dia: '龍之鑽石', blood: '血龍鑽' };
+  var CUR_N = { dia: '\u9f8d\u4e4b\u947d\u77f3', blood: '\u8840\u9f8d\u947d' };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var fmt = function (n) { return (Number(n) || 0).toLocaleString(); };
@@ -291,7 +291,7 @@
     var L = info().list; if (!L.length) return null;
     var id = L[Math.min(L.length - 1, Math.floor(rng('afkBmRelicPick') * L.length))], pr = priceOf(id);
     var a = acct(); a.n += 1; if (a.n >= CAP) { a.n = 0; a.e += 1; a.cd = Date.now() + CD_MS; } acctSave(a);
-    try { if (typeof logSys === 'function') logSys('<span class="text-amber-300 font-bold">🏺【潘朵拉黑市】上架了遺物：' + esc(DB.items[id].n) + '（' + fmt(pr.price) + ' ' + CUR_N[pr.cur] + '）！</span>'); } catch (e) {}
+    try { if (typeof logSys === 'function') logSys('<span class="text-amber-300 font-bold">\ud83c\udffa\u3010\u6f58\u6735\u62c9\u9ed1\u5e02\u3011\u4e0a\u67b6\u4e86\u907a\u7269\uff1a' + esc(DB.items[id].n) + '\uff08' + fmt(pr.price) + ' ' + CUR_N[pr.cur] + '\uff09\uff01</span>'); } catch (e) {}
     var slot = { id: id, price: pr.price, afkCur: pr.cur, afkRelic: 1, weight: 1, setTick: nowT, sold: false, bless: false }; slot.k = sSig(slot); return slot;
   };
   var oStock = W._pandoraStock;
@@ -320,25 +320,25 @@
     W.buyPandoraItem = function (i) {
       var p = P(), m = p && p.pandoraMarket2, s = m && m.slots && m.slots[i];
       var d0 = s && DB.items[s.id];
-      if (s && !s.sold && ((d0 && d0.relic) || s.afkRelic) && (!s.afkRelic || s.k !== sSig(s))) { s.sold = true; msg('<span class="text-red-400">這件商品的資料不正確，已經下架。</span>'); try { pandoraRenderMarket(_pandoraDiv); } catch (e) {} return; }   
+      if (s && !s.sold && ((d0 && d0.relic) || s.afkRelic) && (!s.afkRelic || s.k !== sSig(s))) { s.sold = true; msg('<span class="text-red-400">\u9019\u4ef6\u5546\u54c1\u7684\u8cc7\u6599\u4e0d\u6b63\u78ba\uff0c\u5df2\u7d93\u4e0b\u67b6\u3002</span>'); try { pandoraRenderMarket(_pandoraDiv); } catch (e) {} return; }   
       if (!s || !s.afkRelic) return oBuy.apply(this, arguments);
       var d = DB.items[s.id];
-      if (!d) { msg('<span class="text-red-400">商品已不存在。</span>'); return; }
-      if (s.sold) { msg('<span class="text-red-400">此商品已售出，請等待該格輪換。</span>'); return; }
-      if (!active()) { msg('<span class="text-red-400">經典模式不能買遺物。</span>'); return; }
-      var cn = CUR_N[s.afkCur] || '龍之鑽石';
-      if (have(s.afkCur) < s.price) { msg('<span class="text-red-400">' + cn + '不夠！要 ' + fmt(s.price) + '。</span>'); return; }
-      if (!confirm('花 ' + fmt(s.price) + ' ' + cn + '買 +0「' + d.n + '」？')) return;
-      if (s.sold || have(s.afkCur) < s.price || !pay(s.afkCur, s.price)) { msg('<span class="text-red-400">購買失敗，' + cn + '不夠。</span>'); return; }
+      if (!d) { msg('<span class="text-red-400">\u5546\u54c1\u5df2\u4e0d\u5b58\u5728\u3002</span>'); return; }
+      if (s.sold) { msg('<span class="text-red-400">\u6b64\u5546\u54c1\u5df2\u552e\u51fa\uff0c\u8acb\u7b49\u5f85\u8a72\u683c\u8f2a\u63db\u3002</span>'); return; }
+      if (!active()) { msg('<span class="text-red-400">\u7d93\u5178\u6a21\u5f0f\u4e0d\u80fd\u8cb7\u907a\u7269\u3002</span>'); return; }
+      var cn = CUR_N[s.afkCur] || '\u9f8d\u4e4b\u947d\u77f3';
+      if (have(s.afkCur) < s.price) { msg('<span class="text-red-400">' + cn + '\u4e0d\u5920\uff01\u8981 ' + fmt(s.price) + '\u3002</span>'); return; }
+      if (!confirm('\u82b1 ' + fmt(s.price) + ' ' + cn + '\u8cb7 +0\u300c' + d.n + '\u300d\uff1f')) return;
+      if (s.sold || have(s.afkCur) < s.price || !pay(s.afkCur, s.price)) { msg('<span class="text-red-400">\u8cfc\u8cb7\u5931\u6557\uff0c' + cn + '\u4e0d\u5920\u3002</span>'); return; }
       s.sold = true;
       try { gainItem(s.id, 1, true, true, false); } catch (e) { console.warn('[AFK-bmrelic] gain', e); }
-      try { logSys('在潘朵拉黑市花費 <span class="text-amber-300">' + fmt(s.price) + '</span> ' + cn + '購買了 <span class="font-bold ' + (typeof getItemColor === 'function' ? getItemColor({ id: s.id }) : '') + '">' + esc(d.n) + '</span>。'); } catch (e) {}
+      try { logSys('\u5728\u6f58\u6735\u62c9\u9ed1\u5e02\u82b1\u8cbb <span class="text-amber-300">' + fmt(s.price) + '</span> ' + cn + '\u8cfc\u8cb7\u4e86 <span class="font-bold ' + (typeof getItemColor === 'function' ? getItemColor({ id: s.id }) : '') + '">' + esc(d.n) + '</span>\u3002'); } catch (e) {}
       if (p.pandoraAnnounce === s.id) { p.pandoraAnnounce = null; p.pandoraAnnounceBless = false; try { renderPandoraBanner(); } catch (e) {} }
       try { updateUI(); saveGame(); } catch (e) {}
       try { pandoraTipHide(); } catch (e) {}
       try { pandoraRenderMarket(_pandoraDiv); } catch (e) {}
       try { renderSyslogPandora(); } catch (e) {}
-      msg('<span class="text-green-400">購買成功！</span>');
+      msg('<span class="text-green-400">\u8cfc\u8cb7\u6210\u529f\uff01</span>');
     };
   }
 
@@ -359,8 +359,8 @@
           if (!s || !DB.items[s.id]) return;
           var c = cards[ci++]; if (!c || !s.afkRelic) return;
           c.style.borderColor = '#f59e0b'; c.style.boxShadow = '0 0 10px rgba(245,158,11,.55)';
-          var cn = CUR_N[s.afkCur] || '龍之鑽石', pe = c.querySelector('.pandora-card-price');
-          if (pe) { pe.innerHTML = fmt(s.price) + '<span class="text-slate-500"> ' + (s.afkCur === 'blood' ? '血龍鑽' : '龍鑽') + '</span>'; pe.style.color = s.afkCur === 'blood' ? '#fda4af' : '#67e8f9'; }
+          var cn = CUR_N[s.afkCur] || '\u9f8d\u4e4b\u947d\u77f3', pe = c.querySelector('.pandora-card-price');
+          if (pe) { pe.innerHTML = fmt(s.price) + '<span class="text-slate-500"> ' + (s.afkCur === 'blood' ? '\u8840\u9f8d\u947d' : '\u9f8d\u947d') + '</span>'; pe.style.color = s.afkCur === 'blood' ? '#fda4af' : '#67e8f9'; }
           var b = c.querySelector('button'); if (!b || s.sold) return;
           var ok = have(s.afkCur) >= s.price;
           b.disabled = !ok;
@@ -377,7 +377,7 @@
       try {
         var p = P(), s = p && p.pandoraMarket2 && p.pandoraMarket2.slots[i]; if (!s || !s.afkRelic) return r;
         var el = document.getElementById('pandora-tooltip'), pe = el && el.querySelector('.text-yellow-300');
-        if (pe) pe.innerHTML = '售價 ' + fmt(s.price) + ' ' + (CUR_N[s.afkCur] || '龍之鑽石') + '<span style="color:#f59e0b;">（遺物）</span>' + (s.sold ? '<span style="color:#64748b;">（已售出）</span>' : '');
+        if (pe) pe.innerHTML = '\u552e\u50f9 ' + fmt(s.price) + ' ' + (CUR_N[s.afkCur] || '\u9f8d\u4e4b\u947d\u77f3') + '<span style="color:#f59e0b;">\uff08\u907a\u7269\uff09</span>' + (s.sold ? '<span style="color:#64748b;">\uff08\u5df2\u552e\u51fa\uff09</span>' : '');
       } catch (e) {}
       return r;
     };

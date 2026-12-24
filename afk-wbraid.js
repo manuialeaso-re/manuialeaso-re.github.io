@@ -4,51 +4,51 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'wbraid', name: '多人討伐', group: '遊戲內容', desc: '三隊討伐。' });
+  if (T && T.register) T.register({ id: 'wbraid', name: '\u591a\u4eba\u8a0e\u4f10', group: '\u904a\u6232\u5167\u5bb9', desc: '\u4e09\u968a\u8a0e\u4f10\u3002' });
   var on = function () { return !T || T.enabled('wbraid'); };
-  var MAP = 'afk_wbraid', MAP_N = '遠征的戰場', TOWN = 'town_giran', NPC_ID = 'afk_npc_wbraid', NPC_N = '遠征隊長 蕾娜';
+  var MAP = 'afk_wbraid', MAP_N = '\u9060\u5f81\u7684\u6230\u5834', TOWN = 'town_giran', NPC_ID = 'afk_npc_wbraid', NPC_N = '\u9060\u5f81\u968a\u9577 \u857e\u5a1c';
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 2000000e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 2000000e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 2000000e8, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '\u5de8\u4eba\u7684\u907a\u8de1', need: '\u968a\u9577\u4e00\u8f49\u4ee5\u4e0a', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 2000000e8, bosses: [['\u907a\u8de1\u7684\u5de8\u4eba\u738b', ['\u5de8\u4eba', '\u5df4\u98a8\u7279']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '\u7834\u7a7a\u77f3\u3001\u6b21\u5143\u7d50\u6676\uff08\u6212\uff09' },
+    twin: { n: '\u96d9\u738b\u4e4b\u9593', need: '\u968a\u9577\u4e8c\u8f49\u4ee5\u4e0a', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 2000000e8, bosses: [['\u767d\u4e4b\u738b', ['\u6b7b\u4ea1\u9a0e\u58eb', '\u5df4\u98a8\u7279']], ['\u9ed1\u4e4b\u738b', ['\u5df4\u98a8\u7279']]], loot: [[SHARD, 10]], lootN: '\u4e4b\u9b42\u788e\u7247' },
+    sky: { n: '\u5929\u7a7a\u7684\u88c2\u53e3', need: '\u968a\u9577\u5df2\u9032\u5165\u6b21\u5143\u88c2\u7e2b', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 2000000e8, bosses: [['\u88c2\u53e3\u7684\u5b88\u671b\u8005', ['\u5b89\u5854\u745e\u65af', '\u5df4\u98a8\u7279']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '\u5929\u7a7a\u7684\u7e2b\u7dda\u3001\u7570\u5316\u6b21\u5143\u7d50\u6676' }
   };
   
   var MM = W.__afkWbMonth || null, BREAK = 'afk_wbx_break';
   var okR1 = function (p) { return Number(p.rebirth) >= 1; }, okR2 = function (p) { return Number(p.rebirth) >= 2; }, okRift = function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } };
-  var NEED = { 1: ['隊長二轉以上', okR2], 2: ['隊長已進入次元裂縫', okRift], 3: ['隊長一轉以上', okR1], 0: ['隊長二轉以上', okR2] };
+  var NEED = { 1: ['\u968a\u9577\u4e8c\u8f49\u4ee5\u4e0a', okR2], 2: ['\u968a\u9577\u5df2\u9032\u5165\u6b21\u5143\u88c2\u7e2b', okRift], 3: ['\u968a\u9577\u4e00\u8f49\u4ee5\u4e0a', okR1], 0: ['\u968a\u9577\u4e8c\u8f49\u4ee5\u4e0a', okR2] };
   var LOOT = { twin: [[SHARD, 10]], sky: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], giant: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], brk: [[BREAK, 2]] };
-  var LOOT_N = { twin: '之魂碎片', sky: '天空的縫線、異化次元結晶', giant: '破空石、次元結晶（戒）', brk: '破咒石' };
+  var LOOT_N = { twin: '\u4e4b\u9b42\u788e\u7247', sky: '\u5929\u7a7a\u7684\u7e2b\u7dda\u3001\u7570\u5316\u6b21\u5143\u7d50\u6676', giant: '\u7834\u7a7a\u77f3\u3001\u6b21\u5143\u7d50\u6676\uff08\u6212\uff09', brk: '\u7834\u5492\u77f3' };
   var addRaid = function (id, wk, slot, n, bosses, mat, mech, tip) {   
     if (RAIDS[id]) { RAIDS[id].wk = wk; RAIDS[id].slot = slot; RAIDS[id].mat = mat; RAIDS[id].mech = mech; RAIDS[id].tip = tip; return; }
     RAIDS[id] = { n: n, need: NEED[slot][0], ok: NEED[slot][1], ms: 5 * 60000, cap: 2000000e8, bosses: bosses, loot: LOOT[mat], lootN: LOOT_N[mat], wk: wk, slot: slot, mat: mat, mech: mech, tip: tip };
   };
-  var TIP_W = '弱點每 2 分鐘露出、藏起一次：露出時傷害 ×2，藏起時 ×0.5。', TIP_T = '兩隻王被削下的量相差太多會狂暴，要平均地打。';
+  var TIP_W = '\u5f31\u9ede\u6bcf 2 \u5206\u9418\u9732\u51fa\u3001\u85cf\u8d77\u4e00\u6b21\uff1a\u9732\u51fa\u6642\u50b7\u5bb3 ×2\uff0c\u85cf\u8d77\u6642 ×0.5\u3002', TIP_T = '\u5169\u96bb\u738b\u88ab\u524a\u4e0b\u7684\u91cf\u76f8\u5dee\u592a\u591a\u6703\u72c2\u66b4\uff0c\u8981\u5e73\u5747\u5730\u6253\u3002';
   addRaid('twin', 0, 1, '', null, 'twin', 'twin', TIP_T);
-  addRaid('dragon', 0, 2, '被侵蝕的龍谷', [['被侵蝕的古老飛龍', ['龍之谷的古老飛龍', '飛龍', '巴風特']], ['被侵蝕的黑鱗幼龍', ['黑鱗的幼龍', '飛龍', '巴風特']]], 'sky', 'twin', TIP_T);
+  addRaid('dragon', 0, 2, '\u88ab\u4fb5\u8755\u7684\u9f8d\u8c37', [['\u88ab\u4fb5\u8755\u7684\u53e4\u8001\u98db\u9f8d', ['\u9f8d\u4e4b\u8c37\u7684\u53e4\u8001\u98db\u9f8d', '\u98db\u9f8d', '\u5df4\u98a8\u7279']], ['\u88ab\u4fb5\u8755\u7684\u9ed1\u9c57\u5e7c\u9f8d', ['\u9ed1\u9c57\u7684\u5e7c\u9f8d', '\u98db\u9f8d', '\u5df4\u98a8\u7279']]], 'sky', 'twin', TIP_T);
   addRaid('giant', 0, 3, '', null, 'giant', 'weak', TIP_W);
-  addRaid('crypt', 1, 1, '亞丁地底的密室', [['反王的近衛隊長', ['黑騎士隊長', '巴風特']], ['叛亂的黑暗長老', ['叛亂的黑暗長老', '巴風特']]], 'twin', 'twin', TIP_T);
-  addRaid('mirror', 1, 2, '象牙塔的鏡門', [['鏡中的哈汀', ['大魔法師 哈汀', '巴風特']], ['大魔法師 歐林', ['大魔法師 歐林', '巴風特']]], 'sky', 'twin', TIP_T);
-  addRaid('altar', 1, 3, '拉斯塔巴德的祭壇', [['法令軍王蕾雅', ['法令軍王蕾雅', '巴風特']], ['冥法軍王海露拜', ['冥法軍王海露拜', '巴風特']]], 'giant', 'twin', TIP_T);
-  addRaid('thebes', 2, 1, '底比斯的沙之神殿', [['底比斯 賀洛斯', ['底比斯 賀洛斯', '巴風特']], ['沙暴的獅身人面', ['沙暴的獅身人面', '巴風特']]], 'twin', 'twin', TIP_T);
-  addRaid('tikal', 2, 2, '提卡爾的羽蛇祭壇', [['羽蛇的祭司 庫庫', ['羽蛇的祭司 庫庫', '巴風特']], ['提卡爾的雌蛇', ['提卡爾杰弗雷庫(雌)', '巴風特']]], 'sky', 'twin', TIP_T);
-  addRaid('yokai', 2, 3, '日出之國的百鬼夜行', [['白面金毛九尾狐・玉藻', ['白面金毛九尾狐・玉藻', '巴風特']], ['無名的落武者', ['無名的落武者', '巴風特']]], 'giant', 'twin', TIP_T);
-  addRaid('bayun', 3, 1, '拜溫之塔', [['背誓的銀騎士 歐德', ['背誓的銀騎士 歐德', '巴風特']], ['搜尋之光', ['搜尋之光', '巴風特']]], 'twin', 'twin', TIP_T);
+  addRaid('crypt', 1, 1, '\u4e9e\u4e01\u5730\u5e95\u7684\u5bc6\u5ba4', [['\u53cd\u738b\u7684\u8fd1\u885b\u968a\u9577', ['\u9ed1\u9a0e\u58eb\u968a\u9577', '\u5df4\u98a8\u7279']], ['\u53db\u4e82\u7684\u9ed1\u6697\u9577\u8001', ['\u53db\u4e82\u7684\u9ed1\u6697\u9577\u8001', '\u5df4\u98a8\u7279']]], 'twin', 'twin', TIP_T);
+  addRaid('mirror', 1, 2, '\u8c61\u7259\u5854\u7684\u93e1\u9580', [['\u93e1\u4e2d\u7684\u54c8\u6c40', ['\u5927\u9b54\u6cd5\u5e2b \u54c8\u6c40', '\u5df4\u98a8\u7279']], ['\u5927\u9b54\u6cd5\u5e2b \u6b50\u6797', ['\u5927\u9b54\u6cd5\u5e2b \u6b50\u6797', '\u5df4\u98a8\u7279']]], 'sky', 'twin', TIP_T);
+  addRaid('altar', 1, 3, '\u62c9\u65af\u5854\u5df4\u5fb7\u7684\u796d\u58c7', [['\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5', ['\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5', '\u5df4\u98a8\u7279']], ['\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc', ['\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc', '\u5df4\u98a8\u7279']]], 'giant', 'twin', TIP_T);
+  addRaid('thebes', 2, 1, '\u5e95\u6bd4\u65af\u7684\u6c99\u4e4b\u795e\u6bbf', [['\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af', ['\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af', '\u5df4\u98a8\u7279']], ['\u6c99\u66b4\u7684\u7345\u8eab\u4eba\u9762', ['\u6c99\u66b4\u7684\u7345\u8eab\u4eba\u9762', '\u5df4\u98a8\u7279']]], 'twin', 'twin', TIP_T);
+  addRaid('tikal', 2, 2, '\u63d0\u5361\u723e\u7684\u7fbd\u86c7\u796d\u58c7', [['\u7fbd\u86c7\u7684\u796d\u53f8 \u5eab\u5eab', ['\u7fbd\u86c7\u7684\u796d\u53f8 \u5eab\u5eab', '\u5df4\u98a8\u7279']], ['\u63d0\u5361\u723e\u7684\u96cc\u86c7', ['\u63d0\u5361\u723e\u6770\u5f17\u96f7\u5eab(\u96cc)', '\u5df4\u98a8\u7279']]], 'sky', 'twin', TIP_T);
+  addRaid('yokai', 2, 3, '\u65e5\u51fa\u4e4b\u570b\u7684\u767e\u9b3c\u591c\u884c', [['\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u7389\u85fb', ['\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u7389\u85fb', '\u5df4\u98a8\u7279']], ['\u7121\u540d\u7684\u843d\u6b66\u8005', ['\u7121\u540d\u7684\u843d\u6b66\u8005', '\u5df4\u98a8\u7279']]], 'giant', 'twin', TIP_T);
+  addRaid('bayun', 3, 1, '\u62dc\u6eab\u4e4b\u5854', [['\u80cc\u8a93\u7684\u9280\u9a0e\u58eb \u6b50\u5fb7', ['\u80cc\u8a93\u7684\u9280\u9a0e\u58eb \u6b50\u5fb7', '\u5df4\u98a8\u7279']], ['\u641c\u5c0b\u4e4b\u5149', ['\u641c\u5c0b\u4e4b\u5149', '\u5df4\u98a8\u7279']]], 'twin', 'twin', TIP_T);
   addRaid('sky', 3, 2, '', null, 'sky', '', '');
-  addRaid('roots', 3, 3, '世界之樹的根脈', [['墮落的樹妖 黛菈', ['墮落的樹妖 黛菈', '巴風特']], ['島嶼的老樹精 哥倫', ['島嶼的老樹精 哥倫', '巴風特']]], 'giant', 'twin', TIP_T);
-  ['異界的阿納金', '腐化的阿納金', '時空的阿納金', '破碎地獄的阿納金'].forEach(function (nm, wk) { addRaid('anakin' + wk, wk, 0, nm, [[nm, ['墮光天使 阿納金', '巴風特']]], 'brk', 'weak', TIP_W); });
+  addRaid('roots', 3, 3, '\u4e16\u754c\u4e4b\u6a39\u7684\u6839\u8108', [['\u58ae\u843d\u7684\u6a39\u5996 \u9edb\u83c8', ['\u58ae\u843d\u7684\u6a39\u5996 \u9edb\u83c8', '\u5df4\u98a8\u7279']], ['\u5cf6\u5dbc\u7684\u8001\u6a39\u7cbe \u54e5\u502b', ['\u5cf6\u5dbc\u7684\u8001\u6a39\u7cbe \u54e5\u502b', '\u5df4\u98a8\u7279']]], 'giant', 'twin', TIP_T);
+  ['\u7570\u754c\u7684\u963f\u7d0d\u91d1', '\u8150\u5316\u7684\u963f\u7d0d\u91d1', '\u6642\u7a7a\u7684\u963f\u7d0d\u91d1', '\u7834\u788e\u5730\u7344\u7684\u963f\u7d0d\u91d1'].forEach(function (nm, wk) { addRaid('anakin' + wk, wk, 0, nm, [[nm, ['\u58ae\u5149\u5929\u4f7f \u963f\u7d0d\u91d1', '\u5df4\u98a8\u7279']]], 'brk', 'weak', TIP_W); });
   
   
   var POINTER = 'afk_wander_pointer', PT_NEED = 5, PT_MS = 10 * 60000, CLOSED = !!W.__afkOnlineClosed;
-  L.addItem(POINTER, { n: '時空指針', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, noTrade: true, noSell: true, d: '這一版用不到，會保留在存檔裡。' });
+  L.addItem(POINTER, { n: '\u6642\u7a7a\u6307\u91dd', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, noTrade: true, noSell: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
   var ptHave = function () { return K.have(POINTER) || 0; };
-  var RDAYS = { 1: [1, 4], 2: [2, 5], 3: [3, 6], 0: [0] }, RDAY_N = { 1: '週一、週四', 2: '週二、週五', 3: '週三、週六', 0: '週日' };
+  var RDAYS = { 1: [1, 4], 2: [2, 5], 3: [3, 6], 0: [0] }, RDAY_N = { 1: '\u9031\u4e00\u3001\u9031\u56db', 2: '\u9031\u4e8c\u3001\u9031\u4e94', 3: '\u9031\u4e09\u3001\u9031\u516d', 0: '\u9031\u65e5' };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
   var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString(); };
   var cm = function (x) { try { return x.toLocaleString('en-US', { maximumFractionDigits: 2 }); } catch (e) { return String(x); } };
-  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' \u4eac' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' \u5146' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' \u5104' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' \u842c' : fmt(n); };
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   var TN = function () { try { var s0 = P() && P().afkWbRaid, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };
@@ -56,11 +56,11 @@
   var FREE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !(function () { try { return sessionStorage.getItem('wbRaidLiveTest'); } catch (e) { return null; } })();   
   var wkNow = function () { return MM ? MM.weekIdx() : 0; };
   var openDay = function (id) { if (FREE || (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbRaidAnyDay)) return true; var c = RAIDS[id]; if (!c) return false; var d = MM ? MM.wdOf() : tw().getUTCDay(); return c.wk === wkNow() && (RDAYS[c.slot] || []).indexOf(d) >= 0; };
-  var dayN = function (id) { var c = RAIDS[id]; return c ? '第 ' + (c.wk + 1) + ' 週的' + RDAY_N[c.slot] : ''; };   
+  var dayN = function (id) { var c = RAIDS[id]; return c ? '\u7b2c ' + (c.wk + 1) + ' \u9031\u7684' + RDAY_N[c.slot] : ''; };   
 
-  L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '這一版用不到，會保留在存檔裡。' });
-  L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '這一版用不到，會保留在存檔裡。' });
-  L.addItem(SHARD, { n: '之魂碎片', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '雙王之間散落的魂之碎片，之魂進階的材料。' });
+  L.addItem(POINT, { n: '\u8a0e\u4f10\u9ede\u6578', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
+  L.addItem(TICKET, { n: '\u907a\u7269\u81ea\u9078\u5377', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u9019\u4e00\u7248\u7528\u4e0d\u5230\uff0c\u6703\u4fdd\u7559\u5728\u5b58\u6a94\u88e1\u3002' });
+  L.addItem(SHARD, { n: '\u4e4b\u9b42\u788e\u7247', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/\u54c1\u8cea\u947d\u77f3.png', noUse: true, d: '\u96d9\u738b\u4e4b\u9593\u6563\u843d\u7684\u9b42\u4e4b\u788e\u7247\uff0c\u4e4b\u9b42\u9032\u968e\u7684\u6750\u6599\u3002' });
 
   
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWbRaid && !DB.mobs[k].afkWorldBoss) return k; return null; };
@@ -80,21 +80,21 @@
     } catch (e) {}
   };
   try { regPlate(); W.addEventListener('load', regPlate); setTimeout(regPlate, 3000); } catch (e) {}
-  var RAID_ART = { '遺跡的巨人王': 1, '白之王': 1, '黑之王': 1, '裂口的守望者': 1,
+  var RAID_ART = { '\u907a\u8de1\u7684\u5de8\u4eba\u738b': 1, '\u767d\u4e4b\u738b': 1, '\u9ed1\u4e4b\u738b': 1, '\u88c2\u53e3\u7684\u5b88\u671b\u8005': 1,
     
-    '異界的阿納金': '討伐_異界的阿納金', '腐化的阿納金': '討伐_腐化的阿納金', '時空的阿納金': '討伐_時空的阿納金', '破碎地獄的阿納金': '討伐_破碎地獄的阿納金' };
+    '\u7570\u754c\u7684\u963f\u7d0d\u91d1': '\u8a0e\u4f10_\u7570\u754c\u7684\u963f\u7d0d\u91d1', '\u8150\u5316\u7684\u963f\u7d0d\u91d1': '\u8a0e\u4f10_\u8150\u5316\u7684\u963f\u7d0d\u91d1', '\u6642\u7a7a\u7684\u963f\u7d0d\u91d1': '\u8a0e\u4f10_\u6642\u7a7a\u7684\u963f\u7d0d\u91d1', '\u7834\u788e\u5730\u7344\u7684\u963f\u7d0d\u91d1': '\u8a0e\u4f10_\u7834\u788e\u5730\u7344\u7684\u963f\u7d0d\u91d1' };
   var defineBosses = function (cfg) {
     cfg.bosses.forEach(function (b, i) {
       var id = i ? BOSS + '_' + i : BOSS, pk = protoByNames(b[1]), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
       Object.keys(base).forEach(function (k) { if (/^(n|afkTtmi|hard|img|transformTo|regenHp|regenFix|regenEvery)$/.test(k) || /drop|loot|item/i.test(k)) delete base[k]; });
-      DB.mobs[id] = Object.assign(base, { n: b[0], boss: true, s: 'L', e: 'none', lv: 100, hp: REAL_HP, ac: -90, mr: 120, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '主動', afkWbRaid: true });
+      DB.mobs[id] = Object.assign(base, { n: b[0], boss: true, s: 'L', e: 'none', lv: 100, hp: REAL_HP, ac: -90, mr: 120, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '\u4e3b\u52d5', afkWbRaid: true });
       if (pk && DB.mobs[pk].img) DB.mobs[id].img = DB.mobs[pk].img;
       try { L.aliasAnim(b[0], pk ? DB.mobs[pk].n : b[1][0]); } catch (e) {}
       
       var af = RAID_ART[b[0]] === 1 ? b[0] : RAID_ART[b[0]];
       if (af) { try { if (typeof MOB_ANIM_8DIR !== 'undefined') { MOB_ANIM_8DIR.add(b[0]); MOB_ANIM_8DIR.add(af); } try { if (typeof MOB_ANIM_NAMES !== 'undefined') { MOB_ANIM_NAMES.add(b[0]); MOB_ANIM_NAMES.add(af); } } catch (e1) {} if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (af === b[0]) delete MOB_ANIM_ALIAS[b[0]]; else MOB_ANIM_ALIAS[b[0]] = af; } DB.mobs[id].img = 'assets/anim/' + af + '/d5/idle_0.png'; } catch (e) {} }
       ownLook(b[0], !!RAID_ART[b[0]]);
-      try { if (af && W.__afkWorldBoss && W.__afkWorldBoss.regArt) W.__afkWorldBoss.regArt(af); if (af && W.__afkArtBig) W.__afkArtBig.set(b[0], (b[0] === '遺跡的巨人王' || /^討伐_/.test(af)) ? 'afk-art-huge' : 'afk-art-big'); } catch (e2) {}
+      try { if (af && W.__afkWorldBoss && W.__afkWorldBoss.regArt) W.__afkWorldBoss.regArt(af); if (af && W.__afkArtBig) W.__afkArtBig.set(b[0], (b[0] === '\u907a\u8de1\u7684\u5de8\u4eba\u738b' || /^\u8a0e\u4f10_/.test(af)) ? 'afk-art-huge' : 'afk-art-big'); } catch (e2) {}
     });
   };
   (function () {
@@ -103,7 +103,7 @@
     try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]); } catch (e) {}
     try { SPECIAL_AREA_BG[MAP] = 'world/art/wb/scene/expedition_battlefield.jpg'; } catch (e) {}
     try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = MAP_N; } catch (e) {}
-    try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '遠征隊輪番上陣的戰場。王不會倒下，只能在時間內盡量削下牠的力量。'; } catch (e) {}
+    try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '\u9060\u5f81\u968a\u8f2a\u756a\u4e0a\u9663\u7684\u6230\u5834\u3002\u738b\u4e0d\u6703\u5012\u4e0b\uff0c\u53ea\u80fd\u5728\u6642\u9593\u5167\u76e1\u91cf\u524a\u4e0b\u7260\u7684\u529b\u91cf\u3002'; } catch (e) {}
   })();
   var here = function () { return typeof mapState !== 'undefined' && mapState.current === MAP; };
 
@@ -177,7 +177,7 @@
     var S = ST(), ph = phR(r), old = r.ph || 1; if (!S || ph <= old) return;
     var a0 = S.phAtk(old), a1 = S.phAtk(ph); r.ph = ph;
     bosses().forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(2, Math.round(m.dmg[1] * a1 / a0))]; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) * 0.9); });
-    sys('<span class="font-bold" style="color:#f472b6">⚔️ 照你這隊的進度，' + esc(RAIDS[r.id].n) + '的王進入第 ' + ph + ' 階段（三隊都這樣打＝完成 ' + S.phasePct(ph) + '%）！攻擊 +' + Math.round((a1 - 1) * 100) + '%、出手更快。</span>');
+    sys('<span class="font-bold" style="color:#f472b6">\u2694\ufe0f \u7167\u4f60\u9019\u968a\u7684\u9032\u5ea6\uff0c' + esc(RAIDS[r.id].n) + '\u7684\u738b\u9032\u5165\u7b2c ' + ph + ' \u968e\u6bb5\uff08\u4e09\u968a\u90fd\u9019\u6a23\u6253\uff1d\u5b8c\u6210 ' + S.phasePct(ph) + '%\uff09\uff01\u653b\u64ca +' + Math.round((a1 - 1) * 100) + '%\u3001\u51fa\u624b\u66f4\u5feb\u3002</span>');
   };
   var placeBosses = function () {
     var p = P(), r = run(), cfg = RAIDS[r.id], lv = Math.max(80, Number(p && p.lv) || 80), k = lv / 100;
@@ -203,52 +203,52 @@
       (allies || []).forEach(function (a) { if (a && a !== p) sA += W.__afkSealedEq(a); });
       if (!sN && !sA) return '';
       var t = [];
-      if (sN) t.push('你身上有 ' + sN + ' 件封印的裝備' + (inf && inf.out ? '（造成傷害 −' + Math.round(inf.out * 100) + '%、受到傷害 +' + Math.round(inf.inn * 100) + '%）' : ''));
-      if (sA) t.push(what + '身上共有 ' + sA + ' 件封印的裝備（各自打折）');
-      return t.join('，') + '。可以照常挑戰，只是傷害會減少；卸下或等封印解除就恢復。';
+      if (sN) t.push('\u4f60\u8eab\u4e0a\u6709 ' + sN + ' \u4ef6\u5c01\u5370\u7684\u88dd\u5099' + (inf && inf.out ? '\uff08\u9020\u6210\u50b7\u5bb3 \u2212' + Math.round(inf.out * 100) + '%\u3001\u53d7\u5230\u50b7\u5bb3 +' + Math.round(inf.inn * 100) + '%\uff09' : ''));
+      if (sA) t.push(what + '\u8eab\u4e0a\u5171\u6709 ' + sA + ' \u4ef6\u5c01\u5370\u7684\u88dd\u5099\uff08\u5404\u81ea\u6253\u6298\uff09');
+      return t.join('\uff0c') + '\u3002\u53ef\u4ee5\u7167\u5e38\u6311\u6230\uff0c\u53ea\u662f\u50b7\u5bb3\u6703\u6e1b\u5c11\uff1b\u5378\u4e0b\u6216\u7b49\u5c01\u5370\u89e3\u9664\u5c31\u6062\u5fa9\u3002';
     } catch (e) { return ''; }
   };
   var why = function (id) {
-    var p = P(), s = store(), cfg = RAIDS[id]; if (!p || !s || !cfg) return '沒有角色';
-    if (!on()) return '多人副本目前關閉中';
+    var p = P(), s = store(), cfg = RAIDS[id]; if (!p || !s || !cfg) return '\u6c92\u6709\u89d2\u8272';
+    if (!on()) return '\u591a\u4eba\u526f\u672c\u76ee\u524d\u95dc\u9589\u4e2d';
     if (CLOSED) {   
-      if (p.classicMode) return '經典模式沒有討伐副本';
-      if (p.dead) return '倒下的時候不能出發';
-      if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '上一場還沒結束';
-      try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能出發，先解散傭兵契約'; } catch (e) {}
-      if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
-      if (!cfg.ok(p)) return '需要' + cfg.need;
-      if (ptHave() < PT_NEED) return '時空指針不夠（需要 ' + PT_NEED + ' 個，身上 ' + ptHave() + ' 個）';
+      if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u6c92\u6709\u8a0e\u4f10\u526f\u672c';
+      if (p.dead) return '\u5012\u4e0b\u7684\u6642\u5019\u4e0d\u80fd\u51fa\u767c';
+      if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '\u4e0a\u4e00\u5834\u9084\u6c92\u7d50\u675f';
+      try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '\u53d7\u50f1\u7576\u50ad\u5175\u7684\u6642\u5019\u4e0d\u80fd\u51fa\u767c\uff0c\u5148\u89e3\u6563\u50ad\u5175\u5951\u7d04'; } catch (e) {}
+      if (ffBusy()) return '\u96e2\u7dda\u639b\u6a5f\u9084\u5728\u7d50\u7b97\uff0c\u7b49\u5b83\u8dd1\u5b8c\u518d\u4f86';
+      if (!cfg.ok(p)) return '\u9700\u8981' + cfg.need;
+      if (ptHave() < PT_NEED) return '\u6642\u7a7a\u6307\u91dd\u4e0d\u5920\uff08\u9700\u8981 ' + PT_NEED + ' \u500b\uff0c\u8eab\u4e0a ' + ptHave() + ' \u500b\uff09';
       return '';
     }
-    if (p.classicMode) return '經典模式沒有多人副本';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u6c92\u6709\u591a\u4eba\u526f\u672c';
     
-    if (p.dead) return '倒下的時候不能出發';
-    if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '上一場還沒結束';
-    try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能出發，先解散傭兵契約'; } catch (e) {}
-    if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
-    if (!openDay(id)) return '只在' + dayN(id) + '開放';
-    if (!cfg.ok(p)) return '需要' + cfg.need;
-    if (teams()[0].length < TEAM_MATES) return '要帶 ' + TEAM_MATES + ' 名傭兵才能出發，隊伍裡的傭兵不夠';   
-    if (!FREE && s.dayRun === dayKey()) return '今天已經出戰過了，結果在 0:00 截止後公布';
+    if (p.dead) return '\u5012\u4e0b\u7684\u6642\u5019\u4e0d\u80fd\u51fa\u767c';
+    if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '\u4e0a\u4e00\u5834\u9084\u6c92\u7d50\u675f';
+    try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '\u53d7\u50f1\u7576\u50ad\u5175\u7684\u6642\u5019\u4e0d\u80fd\u51fa\u767c\uff0c\u5148\u89e3\u6563\u50ad\u5175\u5951\u7d04'; } catch (e) {}
+    if (ffBusy()) return '\u96e2\u7dda\u639b\u6a5f\u9084\u5728\u7d50\u7b97\uff0c\u7b49\u5b83\u8dd1\u5b8c\u518d\u4f86';
+    if (!openDay(id)) return '\u53ea\u5728' + dayN(id) + '\u958b\u653e';
+    if (!cfg.ok(p)) return '\u9700\u8981' + cfg.need;
+    if (teams()[0].length < TEAM_MATES) return '\u8981\u5e36 ' + TEAM_MATES + ' \u540d\u50ad\u5175\u624d\u80fd\u51fa\u767c\uff0c\u968a\u4f0d\u88e1\u7684\u50ad\u5175\u4e0d\u5920';   
+    if (!FREE && s.dayRun === dayKey()) return '\u4eca\u5929\u5df2\u7d93\u51fa\u6230\u904e\u4e86\uff0c\u7d50\u679c\u5728 0:00 \u622a\u6b62\u5f8c\u516c\u5e03';
     return '';
   };
   var enter = function (id) {
     regPlate();
-    var p = P(), s = store(), w = why(id), cfg = RAIDS[id]; if (w) { sys('<span class="text-rose-300">' + esc(w) + '。</span>'); return false; }
+    var p = P(), s = store(), w = why(id), cfg = RAIDS[id]; if (w) { sys('<span class="text-rose-300">' + esc(w) + '\u3002</span>'); return false; }
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     var tm = teams();
-    try { var sn0 = sealNote(tm[0] || [], '出戰的傭兵'); if (sn0) sys('<span class="text-amber-300">🔒 ' + esc(sn0) + '</span>'); } catch (eSN) {}
-    if (CLOSED) { if (!K.take(POINTER, PT_NEED)) { sys('<span class="text-rose-300">時空指針不夠。</span>'); return false; } }
+    try { var sn0 = sealNote(tm[0] || [], '\u51fa\u6230\u7684\u50ad\u5175'); if (sn0) sys('<span class="text-amber-300">\ud83d\udd12 ' + esc(sn0) + '</span>'); } catch (eSN) {}
+    if (CLOSED) { if (!K.take(POINTER, PT_NEED)) { sys('<span class="text-rose-300">\u6642\u7a7a\u6307\u91dd\u4e0d\u5920\u3002</span>'); return false; } }
     else { s.runs[id] = (Number(s.runs[id]) || 0) + 1; s.dayRun = dayKey(); }
     var wst = W.__afkWbStage ? W.__afkWbStage.get('raid') : 1;   
-    s.run = { stage: wst, hpm: W.__afkWbStage ? (W.__afkWbStage.kOf ? W.__afkWbStage.kOf('raid') : W.__afkWbStage.hp('raid', wst)) : 1, sup: 1,     id: id, start: Date.now(), until: Date.now() + (CLOSED ? PT_MS : cfg.ms), team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '夥伴'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
+    s.run = { stage: wst, hpm: W.__afkWbStage ? (W.__afkWbStage.kOf ? W.__afkWbStage.kOf('raid') : W.__afkWbStage.hp('raid', wst)) : 1, sup: 1,     id: id, start: Date.now(), until: Date.now() + (CLOSED ? PT_MS : cfg.ms), team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '\u5925\u4f34'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBosses();
     try { raidStow(); } catch (eS) {}
-    if (CLOSED) sys('<span class="font-bold" style="color:#93c5fd">🧭 時空指針找到了「' + esc(cfg.n) + '」！' + ((s.run.teamNames[0] || []).length ? '你和 ' + esc(s.run.teamNames[0].join('、')) + ' 上場' : '你一個人上場') + '，打 10 分鐘，結束馬上結算。</span>');
-    else sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。你和 ' + ((s.run.teamNames[0] || []).join('、') || '（沒有傭兵）') + ' 上場，打 5 分鐘；另外兩隊由其他玩家出戰，0:00 截止後合計。</span>');
+    if (CLOSED) sys('<span class="font-bold" style="color:#93c5fd">\ud83e\udded \u6642\u7a7a\u6307\u91dd\u627e\u5230\u4e86\u300c' + esc(cfg.n) + '\u300d\uff01' + ((s.run.teamNames[0] || []).length ? '\u4f60\u548c ' + esc(s.run.teamNames[0].join('\u3001')) + ' \u4e0a\u5834' : '\u4f60\u4e00\u500b\u4eba\u4e0a\u5834') + '\uff0c\u6253 10 \u5206\u9418\uff0c\u7d50\u675f\u99ac\u4e0a\u7d50\u7b97\u3002</span>');
+    else sys('<span class="font-bold" style="color:#93c5fd">\u2694\ufe0f \u9060\u5f81\u958b\u59cb\uff1a' + esc(cfg.n) + '\u3002\u4f60\u548c ' + ((s.run.teamNames[0] || []).join('\u3001') || '\uff08\u6c92\u6709\u50ad\u5175\uff09') + ' \u4e0a\u5834\uff0c\u6253 5 \u5206\u9418\uff1b\u53e6\u5916\u5169\u968a\u7531\u5176\u4ed6\u73a9\u5bb6\u51fa\u6230\uff0c0:00 \u622a\u6b62\u5f8c\u5408\u8a08\u3002</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { calcStats(); } catch (e) {}
     showBattle(); hud();
@@ -257,17 +257,17 @@
   var pointerGo = function () {
     var p = P(); if (!p) return false;
     var ok = Object.keys(RAIDS).filter(function (id) { var c = RAIDS[id]; return c && c.bosses && c.ok(p); });
-    if (!ok.length) { sys('<span class="text-rose-300">目前沒有你符合條件的討伐副本（至少要一轉）。</span>'); return false; }
+    if (!ok.length) { sys('<span class="text-rose-300">\u76ee\u524d\u6c92\u6709\u4f60\u7b26\u5408\u689d\u4ef6\u7684\u8a0e\u4f10\u526f\u672c\uff08\u81f3\u5c11\u8981\u4e00\u8f49\uff09\u3002</span>'); return false; }
     return enter(ok[Math.floor(Math.random() * ok.length)]);
   };
   var nextTeam = function (reason) {
     var r = run(); if (!r) return false;
     if (r.team + 1 >= r.teamKeys.length) return false;
     r.team++; r.teamAt = TN();
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ ' + (reason === 'down' ? '這一隊的夥伴都倒下了，' : reason === 'time' ? '這一隊的時間到了，' : reason === 'weak' ? '跟著弱點，' : '') + '換第 ' + (r.team + 1) + ' 隊上場（你、' + esc(r.teamNames[r.team].join('、')) + '）。</span>');
+    sys('<span class="font-bold" style="color:#93c5fd">\u2694\ufe0f ' + (reason === 'down' ? '\u9019\u4e00\u968a\u7684\u5925\u4f34\u90fd\u5012\u4e0b\u4e86\uff0c' : reason === 'time' ? '\u9019\u4e00\u968a\u7684\u6642\u9593\u5230\u4e86\uff0c' : reason === 'weak' ? '\u8ddf\u8457\u5f31\u9ede\uff0c' : '') + '\u63db\u7b2c ' + (r.team + 1) + ' \u968a\u4e0a\u5834\uff08\u4f60\u3001' + esc(r.teamNames[r.team].join('\u3001')) + '\uff09\u3002</span>');
     hud(); return true;
   };
-  var give = function (id, n) { if (!(n > 0) || !DB.items[id]) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-wbraid] 發獎', e); return 0; } };
+  var give = function (id, n) { if (!(n > 0) || !DB.items[id]) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-wbraid] \u767c\u734e', e); return 0; } };
   var cfg0 = function (r) { return RAIDS[r.id] || { ms: 5 * 60000 }; };
   
   
@@ -281,20 +281,20 @@
     if (!(e.dmg > 0)) { e.sent = 0; e.ready = 1; return; }   
     e.sent = 2;
     fetch(API + '/raid/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), hb: (function () { try { return (JSON.parse(localStorage.getItem('afk_hb_id') || 'null') || {}).uid || ''; } catch (x) { return ''; } })(), hbt: (function () { try { return (JSON.parse(localStorage.getItem('afk_hb_id') || 'null') || {}).token || ''; } catch (x) { return ''; } })(),     name: (P() || {}).name || '', boss: e.id, dmg: e.dmg }) })
-      .then(function (r) { return r.json(); }).then(function (j) { e.sent = j && j.ok ? 1 : 0; if (!e.sent && j && /鎖定/.test(j.error || '')) { e.locked = 1; e.sent = 1; e.ready = 1; } if (e.sent) { try { saveGame(); } catch (x) {} } }).catch(function () { e.sent = 0; });   
+      .then(function (r) { return r.json(); }).then(function (j) { e.sent = j && j.ok ? 1 : 0; if (!e.sent && j && /\u9396\u5b9a/.test(j.error || '')) { e.locked = 1; e.sent = 1; e.ready = 1; } if (e.sent) { try { saveGame(); } catch (x) {} } }).catch(function () { e.sent = 0; });   
   };
   var asking = false;
   var resolve = function () {
     var s = store(); if (FREE || asking || !s || !Array.isArray(s.pend)) return;
     var today = dayKey();
     s.pend.forEach(function (e) { if (e.day === today && !e.sent) submit(e); });
-    if (W.__afkOnlineClosed) { s.pend.forEach(function (x) { if (x.day !== '測試') x.ready = 1; }); return; }
-    var e = s.pend.filter(function (x) { return x.day !== '測試' && x.day < today && !x.ready; })[0]; if (!e) return;
+    if (W.__afkOnlineClosed) { s.pend.forEach(function (x) { if (x.day !== '\u6e2c\u8a66') x.ready = 1; }); return; }
+    var e = s.pend.filter(function (x) { return x.day !== '\u6e2c\u8a66' && x.day < today && !x.ready; })[0]; if (!e) return;
     if (!e.sent || Date.now() - e.at > 3 * 86400000 || !uidOf()) { e.ready = 1; return; }   
     asking = true;
     fetch(API + '/raid/result?uid=' + uidOf() + '&day=' + e.day).then(function (r) { return r.json(); }).then(function (j) {
       asking = false;
-      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.top = j.top || null; e.teams = j.teams.map(function (t) { return { n: String(t.n || '隊伍').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX * hpmOf(e), Number(t.d) || 0)), me: !!t.me, npc: !!t.npc }; }); e.ready = 1; }
+      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.top = j.top || null; e.teams = j.teams.map(function (t) { return { n: String(t.n || '\u968a\u4f0d').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX * hpmOf(e), Number(t.d) || 0)), me: !!t.me, npc: !!t.npc }; }); e.ready = 1; }
       else if (j && j.none) e.ready = 1;
     }).catch(function () { asking = false; });
   };
@@ -326,10 +326,10 @@
     var p = P(), s = store(), cfg = RAIDS[r.id], dmg = Math.max(0, Math.min(SUBMIT_MAX * (r.hpm || 1), Math.floor(r.score)));
     r.pct = 0; r.reward = '';
     s.pend = Array.isArray(s.pend) ? s.pend : [];
-    var ent = { id: r.id, day: (FREE || CLOSED) ? '測試' : dayKey(), dmg: dmg, raw: Math.floor(r.score) || 0, at: Date.now(), stage: r.stage || 1, hpm: r.hpm || 1 };
+    var ent = { id: r.id, day: (FREE || CLOSED) ? '\u6e2c\u8a66' : dayKey(), dmg: dmg, raw: Math.floor(r.score) || 0, at: Date.now(), stage: r.stage || 1, hpm: r.hpm || 1 };
     s.pend.push(ent); submit(ent);
     try { if (W.__afkSunExp) W.__afkSunExp('raid'); } catch (e) {}   
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ ' + (CLOSED ? '時空指針討伐結束' : '遠征結束') + '（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + '，你的隊伍打出 ' + big(dmg) + '，已送出。' + (CLOSED ? '馬上結算。' : FREE ? '（測試版：馬上結算）' : '0:00 截止後可以看結果、領獎勵。') + '</span>');
+    sys('<span class="font-bold" style="color:#93c5fd">\u2694\ufe0f ' + (CLOSED ? '\u6642\u7a7a\u6307\u91dd\u8a0e\u4f10\u7d50\u675f' : '\u9060\u5f81\u7d50\u675f') + '\uff08' + (reason === 'time' ? '\u6642\u9593\u5230' : reason === 'dead' ? '\u4f60\u5012\u4e0b\u4e86' : reason === 'ff' ? '\u96e2\u7dda\u7d50\u7b97\u4e2d\u65b7\u4e86\u9019\u4e00\u5834' : '\u96e2\u958b\u6230\u5834') + '\uff09\uff1a' + esc(cfg.n) + '\uff0c\u4f60\u7684\u968a\u4f0d\u6253\u51fa ' + big(dmg) + '\uff0c\u5df2\u9001\u51fa\u3002' + (CLOSED ? '\u99ac\u4e0a\u7d50\u7b97\u3002' : FREE ? '\uff08\u6e2c\u8a66\u7248\uff1a\u99ac\u4e0a\u7d50\u7b97\uff09' : '0:00 \u622a\u6b62\u5f8c\u53ef\u4ee5\u770b\u7d50\u679c\u3001\u9818\u734e\u52f5\u3002') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
     hud(); try { saveGame(); } catch (e) {}
@@ -340,36 +340,36 @@
     var p = P(), s = store(); if (!p || !s || !Array.isArray(s.pend) || !s.pend.length || run()) return 0;
     var today = dayKey(), keep = [], done = 0;
     s.pend.forEach(function (e) {
-      if (e.day !== '測試' && (e.day >= today || !e.ready)) { keep.push(e); return; }
+      if (e.day !== '\u6e2c\u8a66' && (e.day >= today || !e.ready)) { keep.push(e); return; }
       var cfg = RAIDS[e.id]; if (!cfg) return;
-      var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '你的隊伍', d: e.dmg, me: true }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K), npc: true }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K), npc: true }];
+      var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '\u4f60\u7684\u968a\u4f0d', d: e.dmg, me: true }, { n: '\u50ad\u5175\u5718\uff08\u88dc\u4f4d\uff09', d: Math.floor(e.dmg * NPC_K), npc: true }, { n: '\u50ad\u5175\u5718\uff08\u88dc\u4f4d\uff09', d: Math.floor(e.dmg * NPC_K), npc: true }];
       var total = teamsDmg.reduce(function (a, t) { return a + (Number(t.d) || 0); }, 0), pctRaw = (total - (Number(e.dmg) || 0) + Math.max(Number(e.dmg) || 0, Number(e.raw) || 0)) / (TOTAL_CAP * hpmOf(e)) * 100, phE = ST() && ST().phaseOf ? ST().phaseOf(total, TOTAL_CAP * hpmOf(e)) : 1, pct = ST() && ST().phasePct ? ST().phasePct(phE) : Math.min(300, total / (TOTAL_CAP * hpmOf(e)) * 100), out = [];       
       
-      var cleanN = function (x) { return String(x || '').replace(/[<>&"'\u0000-\u001f]/g, '').trim().slice(0, 16) || '旅人'; };
+      var cleanN = function (x) { return String(x || '').replace(/[<>&"'\u0000-\u001f]/g, '').trim().slice(0, 16) || '\u65c5\u4eba'; };
       var notTop = !!(e.top && !(cleanN(e.top.name) === cleanN((P() || {}).name) && (Number(e.dmg) || 0) >= (Number(e.top.dmg) || 0)));
       if (e.locked) {   
-        s.last = { id: e.id, day: e.day, pct: 0, teams: teamsDmg, reward: '帳號已被管理員鎖定，不發獎勵' };
-        sys('<span class="text-red-400 font-bold">⚔️ 多人討伐結算：' + esc(cfg.n) + '　帳號已被管理員鎖定，不發獎勵。</span>');
+        s.last = { id: e.id, day: e.day, pct: 0, teams: teamsDmg, reward: '\u5e33\u865f\u5df2\u88ab\u7ba1\u7406\u54e1\u9396\u5b9a\uff0c\u4e0d\u767c\u734e\u52f5' };
+        sys('<span class="text-red-400 font-bold">\u2694\ufe0f \u591a\u4eba\u8a0e\u4f10\u7d50\u7b97\uff1a' + esc(cfg.n) + '\u3000\u5e33\u865f\u5df2\u88ab\u7ba1\u7406\u54e1\u9396\u5b9a\uff0c\u4e0d\u767c\u734e\u52f5\u3002</span>');
         done++; return;
       }
       if (notTop) {
-        out.push('這個帳號今天由「' + cleanN(e.top.name) + '」的隊伍代表（傷害最高），這隻角色不發獎勵');
-        s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, teams: teamsDmg, reward: out.join('；') };
-        sys('<span class="font-bold" style="color:#93c5fd">⚔️ 多人討伐結算：' + esc(cfg.n) + '　' + esc(out[0]) + '。</span>');
+        out.push('\u9019\u500b\u5e33\u865f\u4eca\u5929\u7531\u300c' + cleanN(e.top.name) + '\u300d\u7684\u968a\u4f0d\u4ee3\u8868\uff08\u50b7\u5bb3\u6700\u9ad8\uff09\uff0c\u9019\u96bb\u89d2\u8272\u4e0d\u767c\u734e\u52f5');
+        s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, teams: teamsDmg, reward: out.join('\uff1b') };
+        sys('<span class="font-bold" style="color:#93c5fd">\u2694\ufe0f \u591a\u4eba\u8a0e\u4f10\u7d50\u7b97\uff1a' + esc(cfg.n) + '\u3000' + esc(out[0]) + '\u3002</span>');
         done++; return;
       }
       var pts = pct >= 200 ? 50 : pct >= 150 ? 38 : pct >= 100 ? 25 : pct >= 60 ? 15 : pct >= 30 ? 8 : 0, got = Math.min(pts, Math.max(0, WK_POINT - s.wkPoint));
       s.wkPoint += got;
-      if (give(POINT, got)) out.push('討伐點數 ' + got);
-      if (pts > got) out.push('這週的討伐點數已達上限 ' + WK_POINT);
+      if (give(POINT, got)) out.push('\u8a0e\u4f10\u9ede\u6578 ' + got);
+      if (pts > got) out.push('\u9019\u9031\u7684\u8a0e\u4f10\u9ede\u6578\u5df2\u9054\u4e0a\u9650 ' + WK_POINT);
       if (pct >= 100) cfg.loot.forEach(function (l) { var n = Math.round(l[1] * (pct >= 200 ? 2 : pct >= 150 ? 1.5 : 1)); if (give(l[0], n)) out.push(DB.items[l[0]].n + ' ×' + n); });
       try { if (W.__afkWbStage) out = out.concat(W.__afkWbStage.stageRewards(e.stage || 1, pct)); } catch (eS) {}   
       var sc = myScore(Number(e.dmg) || 0, teamsDmg), mm = myMats(e.id, sc, e.stage);
-      mm.forEach(function (x) { if (give(x[0], x[1])) out.push('個人 ' + DB.items[x[0]].n + ' ×' + x[1]); });
-      try { if (MM && sc >= 5) { var sid = MM.soulId(MM.randSoul(cfg.wk || 0)), sn = Math.max(1, Math.round(2 * (W.__afkWbStage ? W.__afkWbStage.matMul(e.stage || 1) : 1))); if (give(sid, sn)) out.push('個人 ' + DB.items[sid].n + ' ×' + sn); } } catch (eM) {}   
-      if (e.day !== '測試') try { if (W.__afkWbStage && pctRaw > 0) W.__afkWbStage.report('raid', pctRaw, e.stage || 1, hpmOf(e)); } catch (eR) {}
-      s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, ph: phE, teams: teamsDmg, reward: out.join('；') };
-      sys('<span class="font-bold" style="color:#93c5fd">⚔️ ' + (CLOSED ? '時空指針結算' : '多人討伐結算') + '：' + esc(cfg.n) + '　' + teamsDmg.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計打到第 ' + phE + ' 階段，完成 ' + s.last.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '沒有達到 30%，這次沒有獎勵。') + '</span>');
+      mm.forEach(function (x) { if (give(x[0], x[1])) out.push('\u500b\u4eba ' + DB.items[x[0]].n + ' ×' + x[1]); });
+      try { if (MM && sc >= 5) { var sid = MM.soulId(MM.randSoul(cfg.wk || 0)), sn = Math.max(1, Math.round(2 * (W.__afkWbStage ? W.__afkWbStage.matMul(e.stage || 1) : 1))); if (give(sid, sn)) out.push('\u500b\u4eba ' + DB.items[sid].n + ' ×' + sn); } } catch (eM) {}   
+      if (e.day !== '\u6e2c\u8a66') try { if (W.__afkWbStage && pctRaw > 0) W.__afkWbStage.report('raid', pctRaw, e.stage || 1, hpmOf(e)); } catch (eR) {}
+      s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, ph: phE, teams: teamsDmg, reward: out.join('\uff1b') };
+      sys('<span class="font-bold" style="color:#93c5fd">\u2694\ufe0f ' + (CLOSED ? '\u6642\u7a7a\u6307\u91dd\u7d50\u7b97' : '\u591a\u4eba\u8a0e\u4f10\u7d50\u7b97') + '\uff1a' + esc(cfg.n) + '\u3000' + teamsDmg.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('\u3001') + '\u3000\u5408\u8a08\u6253\u5230\u7b2c ' + phE + ' \u968e\u6bb5\uff0c\u5b8c\u6210 ' + s.last.pct + '%\u3002' + (out.length ? '\u7372\u5f97\uff1a' + esc(out.join('\uff1b')) + '\u3002' : '\u6c92\u6709\u9054\u5230 30%\uff0c\u9019\u6b21\u6c92\u6709\u734e\u52f5\u3002') + '</span>');
       done++;
     });
     s.pend = keep;
@@ -423,22 +423,22 @@
         if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbNoNukeTest) {   } else if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
         else {
           if (!m._dead && m.curHp > 0) { m._wrAllow = 1; m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd); m._wrAllow = 0; }
-          if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); }
+          if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">\u7167\u8840\u91cf\u6bd4\u4f8b\u6263\u8840\u7684\u6548\u679c\uff0c\u4e00\u5834\u9060\u5f81\u53ea\u751f\u6548\u4e00\u6b21\u3002</span>'); }
         }
       }
       add[i] += Math.min(d, cfg.cap * (r.hpm || 1) * 0.05);
     });
     var mult = 1;
     if (cfg.mech === 'weak') {
-      if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = r.weak ? 0 : 1; castAnim(); sys('<span style="color:#93c5fd">' + (r.weak ? esc(cfg.bosses[0][0]) + '把弱點藏起來了（傷害 ×0.5）。' : esc(cfg.bosses[0][0]) + '的弱點露出來了（傷害 ×2）。') + '</span>'); }
+      if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = r.weak ? 0 : 1; castAnim(); sys('<span style="color:#93c5fd">' + (r.weak ? esc(cfg.bosses[0][0]) + '\u628a\u5f31\u9ede\u85cf\u8d77\u4f86\u4e86\uff08\u50b7\u5bb3 ×0.5\uff09\u3002' : esc(cfg.bosses[0][0]) + '\u7684\u5f31\u9ede\u9732\u51fa\u4f86\u4e86\uff08\u50b7\u5bb3 ×2\uff09\u3002') + '</span>'); }
       mult = r.weak ? 0.5 : 2;
     }
     r.part[0] += add[0]; r.part[1] += add[1]; r.raw += add[0] + add[1]; r.score += (add[0] + add[1]) * mult * (r.sup || 1);
     try { phUpR(r); } catch (eP) {}
     if (cfg.mech === 'twin' && cfg.bosses.length === 2) {
       var gap = Math.abs(r.part[0] - r.part[1]) > cfg.cap * (r.hpm || 1) * 0.10;
-      if (gap && !r.rage) { r.rage = 1; castAnim(); bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; }); sys('<span class="text-rose-300 font-bold">兩隻王的差距太大，牠們狂暴了！把落後的那一隻追上來。</span>'); }
-      else if (!gap && r.rage) { r.rage = 0; bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(2, Math.round(m.dmg[1] / 2))]; }); sys('<span style="color:#93c5fd">兩隻王的差距拉平了，狂暴平息。</span>'); }
+      if (gap && !r.rage) { r.rage = 1; castAnim(); bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; }); sys('<span class="text-rose-300 font-bold">\u5169\u96bb\u738b\u7684\u5dee\u8ddd\u592a\u5927\uff0c\u7260\u5011\u72c2\u66b4\u4e86\uff01\u628a\u843d\u5f8c\u7684\u90a3\u4e00\u96bb\u8ffd\u4e0a\u4f86\u3002</span>'); }
+      else if (!gap && r.rage) { r.rage = 0; bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(2, Math.round(m.dmg[1] / 2))]; }); sys('<span style="color:#93c5fd">\u5169\u96bb\u738b\u7684\u5dee\u8ddd\u62c9\u5e73\u4e86\uff0c\u72c2\u66b4\u5e73\u606f\u3002</span>'); }
     }
     
     var cur = mates().filter(onField);
@@ -475,15 +475,15 @@
       box = document.createElement('div'); box.id = 'afk-wr-hud';
       box.style.cssText = 'position:absolute;top:8px;right:8px;z-index:30;min-width:200px;max-width:48%;background:rgba(8,20,40,.86);border:1px solid #3b82f6;border-radius:10px;padding:8px 10px;color:#e2e8f0;font-size:13px;line-height:1.5';
       if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(box);
-      box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-wrnext]')) { if (!nextTeam('manual')) sys('<span class="text-rose-300">已經是最後一隊了。</span>'); } });
+      box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-wrnext]')) { if (!nextTeam('manual')) sys('<span class="text-rose-300">\u5df2\u7d93\u662f\u6700\u5f8c\u4e00\u968a\u4e86\u3002</span>'); } });
     }
     var nar = bv.clientWidth < 420; box.style.left = nar ? '8px' : 'auto'; box.style.right = nar ? 'auto' : '8px'; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '150px' : '200px';
     var cfg = RAIDS[r.id], pct = r.score / cfg.cap * 100, extra = '';
-    if (cfg.mech === 'weak') extra = '<div style="color:' + (!r.weak ? '#86efac' : '#fca5a5') + '">' + (!r.weak ? '弱點露出（傷害 ×2）' : '弱點藏起（傷害 ×0.5）') + '　' + mmss(120000 - (TN() - r.weakAt)) + ' 後變化</div>';
-    if (cfg.mech === 'twin' && cfg.bosses.length === 2) extra = '<div>' + esc(cfg.bosses[0][0]) + ' ' + big(r.part[0]) + '　' + esc(cfg.bosses[1][0]) + ' ' + big(r.part[1]) + (r.rage ? '　<b style="color:#f87171">狂暴中</b>' : '') + '</div>';
-    box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
-      + extra + '<div>你的隊伍已打出 <b style="color:#fde68a">' + big(r.score) + '</b></div>'
-      + (function () { var S = ST(); if (!S || !S.nextAt) return ''; var ph = phR(r), hi = S.nextAt(ph, p4Of(r)); return '<div>王的階段 <b style="color:#f472b6">' + ph + '</b>／7' + (hi ? '<span style="float:right;color:#94a3b8">下一階段：這隊 ' + big(hi / 3) + '</span>' : '') + '</div>'; })();
+    if (cfg.mech === 'weak') extra = '<div style="color:' + (!r.weak ? '#86efac' : '#fca5a5') + '">' + (!r.weak ? '\u5f31\u9ede\u9732\u51fa\uff08\u50b7\u5bb3 ×2\uff09' : '\u5f31\u9ede\u85cf\u8d77\uff08\u50b7\u5bb3 ×0.5\uff09') + '\u3000' + mmss(120000 - (TN() - r.weakAt)) + ' \u5f8c\u8b8a\u5316</div>';
+    if (cfg.mech === 'twin' && cfg.bosses.length === 2) extra = '<div>' + esc(cfg.bosses[0][0]) + ' ' + big(r.part[0]) + '\u3000' + esc(cfg.bosses[1][0]) + ' ' + big(r.part[1]) + (r.rage ? '\u3000<b style="color:#f87171">\u72c2\u66b4\u4e2d</b>' : '') + '</div>';
+    box.innerHTML = '<div style="color:#93c5fd;font-weight:700">\u2694\ufe0f ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
+      + extra + '<div>\u4f60\u7684\u968a\u4f0d\u5df2\u6253\u51fa <b style="color:#fde68a">' + big(r.score) + '</b></div>'
+      + (function () { var S = ST(); if (!S || !S.nextAt) return ''; var ph = phR(r), hi = S.nextAt(ph, p4Of(r)); return '<div>\u738b\u7684\u968e\u6bb5 <b style="color:#f472b6">' + ph + '</b>\uff0f7' + (hi ? '<span style="float:right;color:#94a3b8">\u4e0b\u4e00\u968e\u6bb5\uff1a\u9019\u968a ' + big(hi / 3) + '</span>' : '') + '</div>'; })();
   };
   
   setInterval(function () { try { var p = P(); if (!p || p.dead || !here() || run() || ffBusy()) return; setMapSelectors(TOWN); changeMap(true); } catch (e) {} }, 3000);
@@ -504,10 +504,10 @@
   SHOP.push({ id: 'afk_pet_branch', n: 1, cost: 80, p3: 1 });
   SHOP.push({ id: 'afk_egg_raid', n: 1, cost: 400, p3: 1 });   
   var buy = function (i) {
-    var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d || (e.p3 && !p3on())) return '沒有這個兌換項目';
-    if (!on()) return '多人副本還在準備中';
-    if (!K.take(POINT, e.cost)) return '討伐點數不夠（需要 ' + e.cost + '）';
-    give(e.id, e.n); sys('<span class="text-amber-200">用 ' + e.cost + ' 點討伐點數換到了 ' + esc(d.n) + ' ×' + e.n + '。</span>'); try { saveGame(); } catch (er) {}
+    var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d || (e.p3 && !p3on())) return '\u6c92\u6709\u9019\u500b\u514c\u63db\u9805\u76ee';
+    if (!on()) return '\u591a\u4eba\u526f\u672c\u9084\u5728\u6e96\u5099\u4e2d';
+    if (!K.take(POINT, e.cost)) return '\u8a0e\u4f10\u9ede\u6578\u4e0d\u5920\uff08\u9700\u8981 ' + e.cost + '\uff09';
+    give(e.id, e.n); sys('<span class="text-amber-200">\u7528 ' + e.cost + ' \u9ede\u8a0e\u4f10\u9ede\u6578\u63db\u5230\u4e86 ' + esc(d.n) + ' ×' + e.n + '\u3002</span>'); try { saveGame(); } catch (er) {}
     return '';
   };
   
@@ -515,88 +515,88 @@
   var clothRows = function () { try { return W.AFK_CARD_ASCENSION.catalog.samsara.filter(function (r) { return !r.unique; }); } catch (e) { return []; } };
   var missingCloth = function () { var p = P(), o = (p && p.cardAscension && p.cardAscension.owned) || {}; return clothRows().filter(function (r) { return !o[r.id]; }); };
   var zodiacAgain = function () {
-    var p = P(), s = store(); if (!p || !s) return '沒有角色';
-    if (!on()) return '多人副本還在準備中';
-    if (s.wkZodiac) return '這週已經換過了';
-    if (!W.__afkZodiac) return '黃道十二宮還沒開放';
-    if (!(p.afkZodiac && p.afkZodiac.day === dayNum())) return '今天還沒有挑戰過黃道十二宮，不需要重置';
-    try { if (W.__afkZodiac.run && W.__afkZodiac.run()) return '還在黃道十二宮裡'; } catch (e) {}
-    if (!K.take(POINT, 100)) return '討伐點數不夠（需要 100）';
+    var p = P(), s = store(); if (!p || !s) return '\u6c92\u6709\u89d2\u8272';
+    if (!on()) return '\u591a\u4eba\u526f\u672c\u9084\u5728\u6e96\u5099\u4e2d';
+    if (s.wkZodiac) return '\u9019\u9031\u5df2\u7d93\u63db\u904e\u4e86';
+    if (!W.__afkZodiac) return '\u9ec3\u9053\u5341\u4e8c\u5bae\u9084\u6c92\u958b\u653e';
+    if (!(p.afkZodiac && p.afkZodiac.day === dayNum())) return '\u4eca\u5929\u9084\u6c92\u6709\u6311\u6230\u904e\u9ec3\u9053\u5341\u4e8c\u5bae\uff0c\u4e0d\u9700\u8981\u91cd\u7f6e';
+    try { if (W.__afkZodiac.run && W.__afkZodiac.run()) return '\u9084\u5728\u9ec3\u9053\u5341\u4e8c\u5bae\u88e1'; } catch (e) {}
+    if (!K.take(POINT, 100)) return '\u8a0e\u4f10\u9ede\u6578\u4e0d\u5920\uff08\u9700\u8981 100\uff09';
     s.wkZodiac = 1; p.afkZodiac.day = 0;
-    sys('<span class="font-bold text-amber-200">星鑄師重新排好了星圖：今天可以再挑戰一次黃道十二宮。</span>'); try { saveGame(); } catch (e) {}
+    sys('<span class="font-bold text-amber-200">\u661f\u9444\u5e2b\u91cd\u65b0\u6392\u597d\u4e86\u661f\u5716\uff1a\u4eca\u5929\u53ef\u4ee5\u518d\u6311\u6230\u4e00\u6b21\u9ec3\u9053\u5341\u4e8c\u5bae\u3002</span>'); try { saveGame(); } catch (e) {}
     return '';
   };
   var clothPick = function (id) {
-    if (!on()) return '多人副本還在準備中';
-    var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '聖衣還沒開放';
-    if (K.have(POINT) < 600) return '討伐點數不夠（需要 600）';
+    if (!on()) return '\u591a\u4eba\u526f\u672c\u9084\u5728\u6e96\u5099\u4e2d';
+    var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '\u8056\u8863\u9084\u6c92\u958b\u653e';
+    if (K.have(POINT) < 600) return '\u8a0e\u4f10\u9ede\u6578\u4e0d\u5920\uff08\u9700\u8981 600\uff09';
     var r = A2.grantClothVoucher(id, 'pick'); if (!r.ok) return r.msg;
-    K.take(POINT, 600); sys('<span class="font-bold text-yellow-300">' + esc(r.text || '得到了一件聖衣。') + '</span>');
+    K.take(POINT, 600); sys('<span class="font-bold text-yellow-300">' + esc(r.text || '\u5f97\u5230\u4e86\u4e00\u4ef6\u8056\u8863\u3002') + '</span>');
     try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     return '';
   };
   
-  var TIERS = [{ n: '初階遺物', cost: 10, lo: 0, hi: 39 }, { n: '中階遺物', cost: 50, lo: 40, hi: 64 }, { n: '高階遺物', cost: 150, lo: 65, hi: 999 }];
+  var TIERS = [{ n: '\u521d\u968e\u907a\u7269', cost: 10, lo: 0, hi: 39 }, { n: '\u4e2d\u968e\u907a\u7269', cost: 50, lo: 40, hi: 64 }, { n: '\u9ad8\u968e\u907a\u7269', cost: 150, lo: 65, hi: 999 }];
   var relicLv = null;
   var buildRelicLv = function () {
     relicLv = {}; var lvOf = {}, bossN = {};
     Object.keys(DB.mobs).forEach(function (k) { var m = DB.mobs[k]; if (!m || !m.n) return; if (m.boss) bossN[m.n] = 1; else if (lvOf[m.n] == null || m.lv < lvOf[m.n]) lvOf[m.n] = Number(m.lv) || 1; });
-    try { Object.keys(MOB_DROPS).forEach(function (mn) { if (bossN[mn] || lvOf[mn] == null) return; (MOB_DROPS[mn] || []).forEach(function (e) { var d = DB.items[e[0]]; if (!d || !d.relic || d.wbRelic || /王者/.test(d.n || '') || /~/.test(e[0])) return; if (relicLv[e[0]] == null || lvOf[mn] < relicLv[e[0]]) relicLv[e[0]] = lvOf[mn]; }); }); } catch (e) {}
+    try { Object.keys(MOB_DROPS).forEach(function (mn) { if (bossN[mn] || lvOf[mn] == null) return; (MOB_DROPS[mn] || []).forEach(function (e) { var d = DB.items[e[0]]; if (!d || !d.relic || d.wbRelic || /\u738b\u8005/.test(d.n || '') || /~/.test(e[0])) return; if (relicLv[e[0]] == null || lvOf[mn] < relicLv[e[0]]) relicLv[e[0]] = lvOf[mn]; }); }); } catch (e) {}
   };
   var relicList = function (ti) { if (!relicLv) buildRelicLv(); var t = TIERS[ti]; return Object.keys(relicLv).filter(function (id) { return relicLv[id] >= t.lo && relicLv[id] <= t.hi; }).sort(function (a, b) { return String(DB.items[a].n).localeCompare(String(DB.items[b].n), 'zh-Hant'); }); };
   var pick = function (ti, id) {
-    var t = TIERS[ti]; if (!t || relicList(ti).indexOf(id) < 0) return '這件遺物不能用這一級的自選卷換';
-    if (!on()) return '多人副本還在準備中';
-    if (!K.take(TICKET, t.cost)) return '遺物自選卷不夠（需要 ' + t.cost + ' 張）';
-    give(id, 1); sys('<span class="font-bold text-yellow-300">用 ' + t.cost + ' 張遺物自選卷換到了 ' + esc(DB.items[id].n) + '。</span>'); try { saveGame(); } catch (e) {}
+    var t = TIERS[ti]; if (!t || relicList(ti).indexOf(id) < 0) return '\u9019\u4ef6\u907a\u7269\u4e0d\u80fd\u7528\u9019\u4e00\u7d1a\u7684\u81ea\u9078\u5377\u63db';
+    if (!on()) return '\u591a\u4eba\u526f\u672c\u9084\u5728\u6e96\u5099\u4e2d';
+    if (!K.take(TICKET, t.cost)) return '\u907a\u7269\u81ea\u9078\u5377\u4e0d\u5920\uff08\u9700\u8981 ' + t.cost + ' \u5f35\uff09';
+    give(id, 1); sys('<span class="font-bold text-yellow-300">\u7528 ' + t.cost + ' \u5f35\u907a\u7269\u81ea\u9078\u5377\u63db\u5230\u4e86 ' + esc(DB.items[id].n) + '\u3002</span>'); try { saveGame(); } catch (e) {}
     return '';
   };
   var ui = { tier: -1, q: '' };
   var paint = function (div) {
     if (!div) return; K.css();
     var p = P(), s = store();
-    if (!on() || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「遠征隊還在整編。等名冊排好，我會來找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人副本準備中，敬請期待。</p></div>'; return; }
+    if (!on() || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">\u300c\u9060\u5f81\u968a\u9084\u5728\u6574\u7de8\u3002\u7b49\u540d\u518a\u6392\u597d\uff0c\u6211\u6703\u4f86\u627e\u4f60\u3002\u300d</p><p style="font-size:15px;color:#fde68a;margin-top:10px">\ud83d\udea7 \u591a\u4eba\u526f\u672c\u6e96\u5099\u4e2d\uff0c\u656c\u8acb\u671f\u5f85\u3002</p></div>'; return; }
     var html;
     if (CLOSED) {
-      var pw = (function () { var p0 = P(), ok = p0 ? Object.keys(RAIDS).filter(function (id) { return RAIDS[id].bosses && RAIDS[id].ok(p0); }) : []; if (!ok.length) return '目前沒有你符合條件的討伐副本（至少要一轉）'; return why(ok[0]); })();
-      html = '<div class="afk-ax"><p class="ax-lore">「遠征隊解散了。不過拿著時空指針，還是找得到那些王——只是這次得靠你自己。」</p>'
-        + '<div style="border:1px solid #0369a1;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#7dd3fc">🧭 時空指針</b>　身上 <b>' + ptHave() + '</b>／' + PT_NEED
-        + '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">用 ' + PT_NEED + ' 個時空指針隨機找到一個你符合條件的討伐副本，你和自己挑的傭兵（可以不帶）打 10 分鐘，結束馬上結算：討伐點數（這週 ' + s.wkPoint + '／' + WK_POINT + '）、副本材料、個人材料，跟原本一樣。不限每天一次、不限開放日。時空指針：Lv80 以上的怪都會掉（一般怪 1%，王、首領、區域霸主 5%）。</div>'
-        + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="pointer"' + (pw ? ' disabled style="opacity:.5"' : '') + '>🧭 出發</button>' + (pw ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(pw) + '</span>' : '') + '</div>'
-        + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return ''; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（最多 ' + TEAM_MATES + ' 名，點名字切換）：' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="margin:2px;' + (on2 ? '' : 'opacity:.55') + '">' + (on2 ? '✓ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div>'; })()
+      var pw = (function () { var p0 = P(), ok = p0 ? Object.keys(RAIDS).filter(function (id) { return RAIDS[id].bosses && RAIDS[id].ok(p0); }) : []; if (!ok.length) return '\u76ee\u524d\u6c92\u6709\u4f60\u7b26\u5408\u689d\u4ef6\u7684\u8a0e\u4f10\u526f\u672c\uff08\u81f3\u5c11\u8981\u4e00\u8f49\uff09'; return why(ok[0]); })();
+      html = '<div class="afk-ax"><p class="ax-lore">\u300c\u9060\u5f81\u968a\u89e3\u6563\u4e86\u3002\u4e0d\u904e\u62ff\u8457\u6642\u7a7a\u6307\u91dd\uff0c\u9084\u662f\u627e\u5f97\u5230\u90a3\u4e9b\u738b\u2014\u2014\u53ea\u662f\u9019\u6b21\u5f97\u9760\u4f60\u81ea\u5df1\u3002\u300d</p>'
+        + '<div style="border:1px solid #0369a1;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#7dd3fc">\ud83e\udded \u6642\u7a7a\u6307\u91dd</b>\u3000\u8eab\u4e0a <b>' + ptHave() + '</b>\uff0f' + PT_NEED
+        + '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">\u7528 ' + PT_NEED + ' \u500b\u6642\u7a7a\u6307\u91dd\u96a8\u6a5f\u627e\u5230\u4e00\u500b\u4f60\u7b26\u5408\u689d\u4ef6\u7684\u8a0e\u4f10\u526f\u672c\uff0c\u4f60\u548c\u81ea\u5df1\u6311\u7684\u50ad\u5175\uff08\u53ef\u4ee5\u4e0d\u5e36\uff09\u6253 10 \u5206\u9418\uff0c\u7d50\u675f\u99ac\u4e0a\u7d50\u7b97\uff1a\u8a0e\u4f10\u9ede\u6578\uff08\u9019\u9031 ' + s.wkPoint + '\uff0f' + WK_POINT + '\uff09\u3001\u526f\u672c\u6750\u6599\u3001\u500b\u4eba\u6750\u6599\uff0c\u8ddf\u539f\u672c\u4e00\u6a23\u3002\u4e0d\u9650\u6bcf\u5929\u4e00\u6b21\u3001\u4e0d\u9650\u958b\u653e\u65e5\u3002\u6642\u7a7a\u6307\u91dd\uff1aLv80 \u4ee5\u4e0a\u7684\u602a\u90fd\u6703\u6389\uff08\u4e00\u822c\u602a 1%\uff0c\u738b\u3001\u9996\u9818\u3001\u5340\u57df\u9738\u4e3b 5%\uff09\u3002</div>'
+        + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="pointer"' + (pw ? ' disabled style="opacity:.5"' : '') + '>\ud83e\udded \u51fa\u767c</button>' + (pw ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(pw) + '</span>' : '') + '</div>'
+        + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return ''; return '<div style="margin-top:6px;font-size:13px">\u51fa\u6230\u50ad\u5175\uff08\u6700\u591a ' + TEAM_MATES + ' \u540d\uff0c\u9ede\u540d\u5b57\u5207\u63db\uff09\uff1a' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="margin:2px;' + (on2 ? '' : 'opacity:.55') + '">' + (on2 ? '\u2713 ' : '') + esc(String(a.name || a._allyName || '\u5925\u4f34')) + '</button>'; }).join('') + '</div>'; })()
         + '</div>'
-        + (s.last ? '<p style="font-size:13px;margin-top:6px">上次結果：' + esc((RAIDS[s.last.id] || {}).n || '') + '　' + esc(s.last.reward || '') + '</p>' : '');
+        + (s.last ? '<p style="font-size:13px;margin-top:6px">\u4e0a\u6b21\u7d50\u679c\uff1a' + esc((RAIDS[s.last.id] || {}).n || '') + '\u3000' + esc(s.last.reward || '') + '</p>' : '');
     }
     else {
     var tm = teams();
-    html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
-      + '<p style="margin-top:8px">' + (MM ? '第 ' + (wkNow() + 1) + ' 週「' + esc(MM.CHAPTER[wkNow()]) + '」：' : '') + Object.keys(RAIDS).filter(function (k) { return RAIDS[k].wk === wkNow(); }).sort(function (a, b) { return (RAIDS[a].slot || 7) - (RAIDS[b].slot || 7); }).map(function (k) { return esc(RAIDS[k].n) + ' ' + RDAY_N[RAIDS[k].slot]; }).join('；') + '。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
-      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘（同一個瀏覽器派好幾隻角色時，只有傷害最高的那一隊進入配對、拿獎勵），傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣；另外照自己這隊的表現給個人材料。守衛不能上場，寵物和召喚物可以。</p>'
-      + (W.__afkWbStage ? '<p style="color:#f0abfc;font-size:12.5px">多人討伐' + esc(W.__afkWbStage.stageLine('raid')) + '。</p>' : '')
-      + (function () { var sn1 = ''; try { sn1 = sealNote(teams()[0] || [], '出戰的傭兵'); } catch (e) {} return sn1 ? '<p style="color:#fcd34d;font-size:12.5px">🔒 ' + esc(sn1) + '</p>' : ''; })()
-      + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">出戰傭兵：隊伍裡沒有傭兵。要帶 2 名傭兵才能出發。</p>'; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（選 2 名，其餘留在場邊）：<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '✔ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div></div>'; })()
-      + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">已送出 ' + s.pend.length + ' 筆，等 0:00 截止後結算。</p>' : '')
-      + (s.last ? '<p style="font-size:13px">上次結果：' + esc((RAIDS[s.last.id] || {}).n || '') + '　' + s.last.teams.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計' + (s.last.ph ? '第 ' + s.last.ph + ' 階段、' : ' ') + s.last.pct + '%' + (s.last.reward ? '　獲得：' + esc(s.last.reward) : '') + '</p>' : '');
+    html = '<div class="afk-ax"><p class="ax-lore">\u300c\u4e00\u968a\u6253\u4e0d\u5012\u7260\uff0c\u4e09\u968a\u52a0\u8d77\u4f86\u5c31\u884c\u3002\u4f60\u51fa\u4e00\u968a\uff0c\u53e6\u5916\u5169\u968a\u6211\u4f86\u627e\u4eba\u3002\u300d</p>'
+      + '<p style="margin-top:8px">' + (MM ? '\u7b2c ' + (wkNow() + 1) + ' \u9031\u300c' + esc(MM.CHAPTER[wkNow()]) + '\u300d\uff1a' : '') + Object.keys(RAIDS).filter(function (k) { return RAIDS[k].wk === wkNow(); }).sort(function (a, b) { return (RAIDS[a].slot || 7) - (RAIDS[b].slot || 7); }).map(function (k) { return esc(RAIDS[k].n) + ' ' + RDAY_N[RAIDS[k].slot]; }).join('\uff1b') + '\u3002\u9019\u9031\u7684\u8a0e\u4f10\u9ede\u6578 ' + s.wkPoint + '\uff0f' + WK_POINT + '\u3000\u8eab\u4e0a ' + K.have(POINT) + ' \u9ede</p>'
+      + '<p style="color:#94a3b8;font-size:12.5px">\u6bcf\u5929 1 \u6b21\uff1a\u4f60\u5e36 2 \u540d\u50ad\u5175\u6253 5 \u5206\u9418\uff08\u540c\u4e00\u500b\u700f\u89bd\u5668\u6d3e\u597d\u5e7e\u96bb\u89d2\u8272\u6642\uff0c\u53ea\u6709\u50b7\u5bb3\u6700\u9ad8\u7684\u90a3\u4e00\u968a\u9032\u5165\u914d\u5c0d\u3001\u62ff\u734e\u52f5\uff09\uff0c\u50b7\u5bb3\u9001\u51fa\u5f8c\u8ddf\u53e6\u5916\u5169\u4f4d\u73a9\u5bb6\u7684\u968a\u4f0d\u5408\u8a08\uff1b0:00 \u622a\u6b62\u6642\u4e0d\u6eff\u4e09\u968a\uff0c\u7a7a\u4f4d\u7531\u50ad\u5175\u5718\u88dc\u4e0a\u3002\u4e09\u968a\u5408\u8a08\u8d8a\u9ad8\u734e\u52f5\u8d8a\u597d\uff0c\u4e09\u500b\u4eba\u62ff\u7684\u4e00\u6a23\uff1b\u53e6\u5916\u7167\u81ea\u5df1\u9019\u968a\u7684\u8868\u73fe\u7d66\u500b\u4eba\u6750\u6599\u3002\u5b88\u885b\u4e0d\u80fd\u4e0a\u5834\uff0c\u5bf5\u7269\u548c\u53ec\u559a\u7269\u53ef\u4ee5\u3002</p>'
+      + (W.__afkWbStage ? '<p style="color:#f0abfc;font-size:12.5px">\u591a\u4eba\u8a0e\u4f10' + esc(W.__afkWbStage.stageLine('raid')) + '\u3002</p>' : '')
+      + (function () { var sn1 = ''; try { sn1 = sealNote(teams()[0] || [], '\u51fa\u6230\u7684\u50ad\u5175'); } catch (e) {} return sn1 ? '<p style="color:#fcd34d;font-size:12.5px">\ud83d\udd12 ' + esc(sn1) + '</p>' : ''; })()
+      + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">\u51fa\u6230\u50ad\u5175\uff1a\u968a\u4f0d\u88e1\u6c92\u6709\u50ad\u5175\u3002\u8981\u5e36 2 \u540d\u50ad\u5175\u624d\u80fd\u51fa\u767c\u3002</p>'; return '<div style="margin-top:6px;font-size:13px">\u51fa\u6230\u50ad\u5175\uff08\u9078 2 \u540d\uff0c\u5176\u9918\u7559\u5728\u5834\u908a\uff09\uff1a<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '\u2714 ' : '') + esc(String(a.name || a._allyName || '\u5925\u4f34')) + '</button>'; }).join('') + '</div></div>'; })()
+      + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">\u5df2\u9001\u51fa ' + s.pend.length + ' \u7b46\uff0c\u7b49 0:00 \u622a\u6b62\u5f8c\u7d50\u7b97\u3002</p>' : '')
+      + (s.last ? '<p style="font-size:13px">\u4e0a\u6b21\u7d50\u679c\uff1a' + esc((RAIDS[s.last.id] || {}).n || '') + '\u3000' + s.last.teams.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('\u3001') + '\u3000\u5408\u8a08' + (s.last.ph ? '\u7b2c ' + s.last.ph + ' \u968e\u6bb5\u3001' : ' ') + s.last.pct + '%' + (s.last.reward ? '\u3000\u7372\u5f97\uff1a' + esc(s.last.reward) : '') + '</p>' : '');
     Object.keys(RAIDS).filter(function (k) { return RAIDS[k].wk === wkNow(); }).sort(function (a, b) { return (RAIDS[a].slot || 7) - (RAIDS[b].slot || 7); }).forEach(function (id) {
-      var c = RAIDS[id], w = why(id), tip = (c.tip || '') + RDAY_N[c.slot] + '開放。';
-      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '三隊合計 30% 給 8 點、60% 給 15 點、100% 給 25 點、150% 給 38 點、200% 給 50 點；100% 以上另外給' + c.lootN + '。個人材料：自己這隊的傷害分（1 億 3 分～100 兆 15 分）＋同組比例分（最多 10 分），5／10／15／20／25 分各一級，照階段放大。</span>'
-        + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>出發</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
+      var c = RAIDS[id], w = why(id), tip = (c.tip || '') + RDAY_N[c.slot] + '\u958b\u653e\u3002';
+      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>\u3000' + c.need + '\u3001' + Math.round(c.ms / 60000) + ' \u5206\u9418<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '\u4e09\u968a\u5408\u8a08 30% \u7d66 8 \u9ede\u300160% \u7d66 15 \u9ede\u3001100% \u7d66 25 \u9ede\u3001150% \u7d66 38 \u9ede\u3001200% \u7d66 50 \u9ede\uff1b100% \u4ee5\u4e0a\u53e6\u5916\u7d66' + c.lootN + '\u3002\u500b\u4eba\u6750\u6599\uff1a\u81ea\u5df1\u9019\u968a\u7684\u50b7\u5bb3\u5206\uff081 \u5104 3 \u5206\uff5e100 \u5146 15 \u5206\uff09\uff0b\u540c\u7d44\u6bd4\u4f8b\u5206\uff08\u6700\u591a 10 \u5206\uff09\uff0c5\uff0f10\uff0f15\uff0f20\uff0f25 \u5206\u5404\u4e00\u7d1a\uff0c\u7167\u968e\u6bb5\u653e\u5927\u3002</span>'
+        + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>\u51fa\u767c</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
     });
     }
-    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'
-      + SHOP.filter(function (e) { return DB.items[e.id] && (!e.p3 || p3on()); }).map(function (e) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '</span><button type="button" class="btn" data-wrbuy="' + SHOP.indexOf(e) + '"' + (K.have(POINT) < e.cost ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 點</button></div>'; }).join('') + '</div>';
-    var mc = missingCloth(), zw = s.wkZodiac ? '這週已經換過了' : '';
-    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">特別兌換</b>'
-      + '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">黃道十二宮再打一次<span style="color:#94a3b8;font-size:12.5px">　今天已經挑戰過的話，可以再挑戰一次。每週 1 次。' + (zw ? '<span style="color:#fca5a5">' + zw + '</span>' : '') + '</span></span><button type="button" class="btn" data-wrzd="1"' + (zw || K.have(POINT) < 100 ? ' disabled style="opacity:.5"' : '') + '>100 點</button></div>'
-      + '<div style="margin-top:8px">聖衣自選<span style="color:#94a3b8;font-size:12.5px">　指定一件還沒有的聖衣（拿到的是封印型態）。</span></div>'
-      + (mc.length ? mc.map(function (r) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:12px"><span style="flex:1">' + esc(r.n) + '</span><button type="button" class="btn" data-wrcloth="' + esc(r.id) + '"' + (K.have(POINT) < 600 ? ' disabled style="opacity:.5"' : '') + '>600 點</button></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding-left:12px">十二件聖衣你都有了。</div>')
+    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">\u8a0e\u4f10\u9ede\u6578\u514c\u63db</b>'
+      + SHOP.filter(function (e) { return DB.items[e.id] && (!e.p3 || p3on()); }).map(function (e) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '</span><button type="button" class="btn" data-wrbuy="' + SHOP.indexOf(e) + '"' + (K.have(POINT) < e.cost ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' \u9ede</button></div>'; }).join('') + '</div>';
+    var mc = missingCloth(), zw = s.wkZodiac ? '\u9019\u9031\u5df2\u7d93\u63db\u904e\u4e86' : '';
+    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">\u7279\u5225\u514c\u63db</b>'
+      + '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">\u9ec3\u9053\u5341\u4e8c\u5bae\u518d\u6253\u4e00\u6b21<span style="color:#94a3b8;font-size:12.5px">\u3000\u4eca\u5929\u5df2\u7d93\u6311\u6230\u904e\u7684\u8a71\uff0c\u53ef\u4ee5\u518d\u6311\u6230\u4e00\u6b21\u3002\u6bcf\u9031 1 \u6b21\u3002' + (zw ? '<span style="color:#fca5a5">' + zw + '</span>' : '') + '</span></span><button type="button" class="btn" data-wrzd="1"' + (zw || K.have(POINT) < 100 ? ' disabled style="opacity:.5"' : '') + '>100 \u9ede</button></div>'
+      + '<div style="margin-top:8px">\u8056\u8863\u81ea\u9078<span style="color:#94a3b8;font-size:12.5px">\u3000\u6307\u5b9a\u4e00\u4ef6\u9084\u6c92\u6709\u7684\u8056\u8863\uff08\u62ff\u5230\u7684\u662f\u5c01\u5370\u578b\u614b\uff09\u3002</span></div>'
+      + (mc.length ? mc.map(function (r) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:12px"><span style="flex:1">' + esc(r.n) + '</span><button type="button" class="btn" data-wrcloth="' + esc(r.id) + '"' + (K.have(POINT) < 600 ? ' disabled style="opacity:.5"' : '') + '>600 \u9ede</button></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding-left:12px">\u5341\u4e8c\u4ef6\u8056\u8863\u4f60\u90fd\u6709\u4e86\u3002</div>')
       + '</div>';
-    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">遺物自選</b>　身上 ' + K.have(TICKET) + ' 張自選卷<div style="margin-top:6px">'
-      + TIERS.map(function (t, i) { return '<button type="button" class="btn" data-wrtier="' + i + '" style="margin-right:6px' + (ui.tier === i ? ';outline:2px solid #fde68a' : '') + '">' + t.n + '（' + t.cost + ' 張）</button>'; }).join('') + '</div>';
+    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">\u907a\u7269\u81ea\u9078</b>\u3000\u8eab\u4e0a ' + K.have(TICKET) + ' \u5f35\u81ea\u9078\u5377<div style="margin-top:6px">'
+      + TIERS.map(function (t, i) { return '<button type="button" class="btn" data-wrtier="' + i + '" style="margin-right:6px' + (ui.tier === i ? ';outline:2px solid #fde68a' : '') + '">' + t.n + '\uff08' + t.cost + ' \u5f35\uff09</button>'; }).join('') + '</div>';
     if (ui.tier >= 0) {
       var list = relicList(ui.tier).filter(function (id) { return !ui.q || String(DB.items[id].n).indexOf(ui.q) >= 0; });
-      html += '<input type="text" data-wrq="1" value="' + esc(ui.q) + '" placeholder="輸入名稱篩選" style="margin-top:6px;width:100%;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:4px 8px;color:#e2e8f0">'
-        + '<div style="max-height:240px;overflow:auto;margin-top:6px">' + (list.length ? list.slice(0, 120).map(function (id) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px">' + K.itemIco(id, true) + '<span style="flex:1">' + esc(DB.items[id].n) + '</span><button type="button" class="btn" data-wrpick="' + esc(id) + '"' + (K.have(TICKET) < TIERS[ui.tier].cost ? ' disabled style="opacity:.5"' : '') + '>換這件</button></div>'; }).join('') + (list.length > 120 ? '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">還有 ' + (list.length - 120) + ' 件，輸入名稱縮小範圍。</div>' : '') : '<div style="color:#94a3b8;font-size:12.5px">沒有符合的遺物。</div>') + '</div>';
+      html += '<input type="text" data-wrq="1" value="' + esc(ui.q) + '" placeholder="\u8f38\u5165\u540d\u7a31\u7be9\u9078" style="margin-top:6px;width:100%;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:4px 8px;color:#e2e8f0">'
+        + '<div style="max-height:240px;overflow:auto;margin-top:6px">' + (list.length ? list.slice(0, 120).map(function (id) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px">' + K.itemIco(id, true) + '<span style="flex:1">' + esc(DB.items[id].n) + '</span><button type="button" class="btn" data-wrpick="' + esc(id) + '"' + (K.have(TICKET) < TIERS[ui.tier].cost ? ' disabled style="opacity:.5"' : '') + '>\u63db\u9019\u4ef6</button></div>'; }).join('') + (list.length > 120 ? '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">\u9084\u6709 ' + (list.length - 120) + ' \u4ef6\uff0c\u8f38\u5165\u540d\u7a31\u7e2e\u5c0f\u7bc4\u570d\u3002</div>' : '') : '<div style="color:#94a3b8;font-size:12.5px">\u6c92\u6709\u7b26\u5408\u7684\u907a\u7269\u3002</div>') + '</div>';
     }
     html += '</div></div>';
     div.innerHTML = html;
@@ -609,14 +609,14 @@
       else if ((v = c('data-wrcloth')) != null) w = clothPick(v);
       else if ((v = c('data-wrtier')) != null) { ui.tier = ui.tier === Number(v) ? -1 : Number(v); ui.q = ''; }
       else if ((v = c('data-wrpick')) != null) w = pick(ui.tier, v);
-      else if ((v = c('data-wrmate')) != null) { if (run()) w = '這一場還沒結束'; else w = togglePick(v); }
+      else if ((v = c('data-wrmate')) != null) { if (run()) w = '\u9019\u4e00\u5834\u9084\u6c92\u7d50\u675f'; else w = togglePick(v); }
       else return;
-      if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>');
+      if (w) sys('<span class="text-rose-300">' + esc(w) + '\u3002</span>');
       paint(div);
     };
   };
   
-  K.hookNpc(NPC_ID, NPC_N, '多人副本', function (div) { paint(div); });
+  K.hookNpc(NPC_ID, NPC_N, '\u591a\u4eba\u526f\u672c', function (div) { paint(div); });
   W.__afkWbRaid = { _t: { resolve: function () { return resolve(); }, settle: function () { return settle(); }, dayKey: function (t) { return dayKey(t); }, store: function () { return store(); } }, RAIDS: RAIDS, paint: function (d) { return paint(d); }, SHOP: SHOP, zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
-  try { console.log('[AFK-wbraid] 已啟用：多人副本（奇岩 遠征隊長 蕾娜；目前只開給測試裝置）'); } catch (e) {}
+  try { console.log('[AFK-wbraid] \u5df2\u555f\u7528\uff1a\u591a\u4eba\u526f\u672c\uff08\u5947\u5ca9 \u9060\u5f81\u968a\u9577 \u857e\u5a1c\uff1b\u76ee\u524d\u53ea\u958b\u7d66\u6e2c\u8a66\u88dd\u7f6e\uff09'); } catch (e) {}
 })();

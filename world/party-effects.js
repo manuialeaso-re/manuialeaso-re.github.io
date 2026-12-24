@@ -35,32 +35,32 @@ window.GiranPartyEffects=(()=>{
       seen.add(unit.uid);
       out.push({unit,kind,owner,name:unit.n||unit.form});
     }
-    for(const p of petsOutList())take(p,'寵物',player);
+    for(const p of petsOutList())take(p,'\u5bf5\u7269',player);
     for(const s of summonRenderList()){
       const owner=window.AFK_RELIC_COMPANIONS?.ownerOf(s)||player.allies?.find(a=>a.summon===s)||player;
-      take(s,'召喚物',owner);
+      take(s,'\u53ec\u559a\u7269',owner);
     }
     return out;
   }
   function companionBenefit(id,entry){
     const {unit,owner,kind}=entry,skill=DB.skills[id],d=skill.d||{};
     const spirit=unit.skId==='sk_elf_summon'||unit.skId==='sk_elf_summon2';
-    if(d.ac)return {active:true,label:'AC −'+d.ac};
-    if(d.meleeDmg)return {active:true,label:'近戰傷害 +'+d.meleeDmg};
+    if(d.ac)return {active:true,label:'AC \u2212'+d.ac};
+    if(d.meleeDmg)return {active:true,label:'\u8fd1\u6230\u50b7\u5bb3 +'+d.meleeDmg};
     if(d.magicDmg){
-      if(kind==='寵物'){
+      if(kind==='\u5bf5\u7269'){
         const magic=PET_BOOK[unit.form]?.sk?.some(sk=>sk.d&&sk.kind==='magic');
-        return {active:!!magic,label:magic?'法術傷害 +'+d.magicDmg:'沒有傷害法術'};
+        return {active:!!magic,label:magic?'\u6cd5\u8853\u50b7\u5bb3 +'+d.magicDmg:'\u6c92\u6709\u50b7\u5bb3\u6cd5\u8853'};
       }
       const base=(owner.d?.magicDmg||0)+(spirit?0:_sumOwnerMdBonus(owner));
       const capped=base-(owner.buffs?.[id]>0?d.magicDmg:0)>=12;
-      return {active:!capped,label:capped?'主人魔傷已達倍率上限 12':'魔傷 +'+d.magicDmg+' 計入召喚倍率'};
+      return {active:!capped,label:capped?'\u4e3b\u4eba\u9b54\u50b7\u5df2\u9054\u500d\u7387\u4e0a\u9650 12':'\u9b54\u50b7 +'+d.magicDmg+' \u8a08\u5165\u53ec\u559a\u500d\u7387'};
     }
     const effects=[];
-    if(d.extraHit)effects.push('命中 +'+d.extraHit);
-    if(d.extraDmg&&(!spirit||id==='sk_royal_burnweapon'))effects.push('普攻傷害 +'+d.extraDmg);
-    if(skill.dmgTakenReduce)effects.push('承傷 −'+skill.dmgTakenReduce+'%');
-    return {active:effects.length>0,label:effects.join('、')};
+    if(d.extraHit)effects.push('\u547d\u4e2d +'+d.extraHit);
+    if(d.extraDmg&&(!spirit||id==='sk_royal_burnweapon'))effects.push('\u666e\u653b\u50b7\u5bb3 +'+d.extraDmg);
+    if(skill.dmgTakenReduce)effects.push('\u627f\u50b7 \u2212'+skill.dmgTakenReduce+'%');
+    return {active:effects.length>0,label:effects.join('\u3001')};
   }
   function current(){
     const team=[player,...GiranPartyView.combatAllies().filter(Boolean)],rows=new Map();
@@ -74,23 +74,23 @@ window.GiranPartyEffects=(()=>{
       if(p!==player)owners.set(p,player);
       for(const id of ['haste','brave','elfcookie','cautious']){
         const equip=id==='haste'&&p._equipHaste;
-        if(equip||mercPermanentPotionFor(p,id))add(id,BUFF_NAMES[id]||id,'藥水狀態',p,Infinity,equip?'裝備':'傭兵職業常駐');
+        if(equip||mercPermanentPotionFor(p,id))add(id,BUFF_NAMES[id]||id,'\u85e5\u6c34\u72c0\u614b',p,Infinity,equip?'\u88dd\u5099':'\u50ad\u5175\u8077\u696d\u5e38\u99d0');
       }
       for(const [id,s] of foods(p)){
         const owner=p===player||player.buffs?.['ttmi_food:'+id]>=s?player:p;
-        add('ttmi_food:'+id,DB.items[id].n,'料理',p,s,owner.name||owner._allyName);
+        add('ttmi_food:'+id,DB.items[id].n,'\u6599\u7406',p,s,owner.name||owner._allyName);
       }
       const merchant=window.GiranMagicMerchant;
-      for(const id of merchant?.allKeys||[]){const sec=merchant.seconds(p,id);if(sec>0)add(id,BUFF_NAMES[id]||DB.skills[id]?.n||id,'倫德羅強化',p,sec,'倫德羅');}
+      for(const id of merchant?.allKeys||[]){const sec=merchant.seconds(p,id);if(sec>0)add(id,BUFF_NAMES[id]||DB.skills[id]?.n||id,'\u502b\u5fb7\u7f85\u5f37\u5316',p,sec,'\u502b\u5fb7\u7f85');}
       for(const row of window.__afkBuffIcons?.rows(p)||[]){
-        if(!row.key.startsWith('ttmi_food:')&&row.sec>0)add(row.key,row.name,row.key.startsWith('cloth_')?'聖衣':'個人補給',p,row.sec,p.name);
+        if(!row.key.startsWith('ttmi_food:')&&row.sec>0)add(row.key,row.name,row.key.startsWith('cloth_')?'\u8056\u8863':'\u500b\u4eba\u88dc\u7d66',p,row.sec,p.name);
         if(row.desc&&rows.has(row.key))rows.get(row.key).description=row.desc;
       }
       for(const [id,s] of Object.entries(p.buffs||{})){
         if(!(Number(s)>0)||id.startsWith('ttmi_food:'))continue;
         const n=DB.skills[id]?.n||(typeof BUFF_NAMES!=='undefined'&&BUFF_NAMES[id]);if(!n)continue;
-        if(auras.includes(id)){for(const a of team.filter(living))add(id,n,'全隊光環',a,s,p.name);}
-        else add(id,n,typeof TEAM_SHARE_BUFFS!=='undefined'&&TEAM_SHARE_BUFFS.has(id)?'共享法術':'個人狀態',p,s,p.name);
+        if(auras.includes(id)){for(const a of team.filter(living))add(id,n,'\u5168\u968a\u5149\u74b0',a,s,p.name);}
+        else add(id,n,typeof TEAM_SHARE_BUFFS!=='undefined'&&TEAM_SHARE_BUFFS.has(id)?'\u5171\u4eab\u6cd5\u8853':'\u500b\u4eba\u72c0\u614b',p,s,p.name);
       }
     }
     const roster=companions();
@@ -105,25 +105,25 @@ window.GiranPartyEffects=(()=>{
     if(classes)for(const owner of team.filter(living)){
       for(const skill of classes.activeAuras(owner)){
         const seconds=classes.state(owner).cd['upkeep:'+skill.id]-state.ticks/10;
-        const label=skill.description.split('。')[0];
-        if(!rows.has(skill.id))rows.set(skill.id,{id:skill.id,name:skill.name,kind:'流派光環',members:new Map(),companions:new Map()});
+        const label=skill.description.split('\u3002')[0];
+        if(!rows.has(skill.id))rows.set(skill.id,{id:skill.id,name:skill.name,kind:'\u6d41\u6d3e\u5149\u74b0',members:new Map(),companions:new Map()});
         const row=rows.get(skill.id);
         for(const who of team.filter(living)){
           if(skill.plan.ops.some(op=>classes.acceptsAura(who,op)))add(skill.id,skill.name,row.kind,who,seconds,owner.name);
         }
         for(const e of roster){
           const applies=skill.plan.ops.some(op=>{
-            if(!classes.acceptsAura(e.unit,op)||op.key==='healingIn'&&e.unit._noHeal||op.key==='control'&&e.kind==='召喚物')return false;
+            if(!classes.acceptsAura(e.unit,op)||op.key==='healingIn'&&e.unit._noHeal||op.key==='control'&&e.kind==='\u53ec\u559a\u7269')return false;
             if(op.key==='damage'||op.key==='hit'){
               if(op.filter==='ranged')return false;
-              if(['magic','element','rangedElement'].includes(op.filter))return e.kind==='寵物'
+              if(['magic','element','rangedElement'].includes(op.filter))return e.kind==='\u5bf5\u7269'
                 ?PET_BOOK[e.unit.form]?.sk?.some(sk=>sk.kind==='magic')
                 :['sk_elf_summon','sk_elf_summon2'].includes(e.unit.skId)||!!_sumTierOf(e.unit.form)?.mob.proc?.some(proc=>proc.ele&&proc.ele!=='none');
             }
             return true;
           });
           if((row.companions.get(e.unit)?.seconds||0)>=seconds)continue;
-          row.companions.set(e.unit,{active:applies,label:applies?label:skill.plan.ops.every(op=>op.summonsOnly)?'限召喚物':'此夥伴沒有適用的招式或狀態',by:owner.name,seconds});
+          row.companions.set(e.unit,{active:applies,label:applies?label:skill.plan.ops.every(op=>op.summonsOnly)?'\u9650\u53ec\u559a\u7269':'\u6b64\u5925\u4f34\u6c92\u6709\u9069\u7528\u7684\u62db\u5f0f\u6216\u72c0\u614b',by:owner.name,seconds});
         }
       }
     }
@@ -132,26 +132,26 @@ window.GiranPartyEffects=(()=>{
     const known=new Set();
     for(const row of rows.values()){known.add(row.name);known.add(STATUS_ICON_SKILLS[row.id]);}
     for(const status of document.getElementById('status-icon-bar')?.statusRows||[]){
-      const label=status.label.replace('（隊友提供）','');
+      const label=status.label.replace('\uff08\u968a\u53cb\u63d0\u4f9b\uff09','');
       if(known.has(label))continue;
       const id='status:'+status.name;
-      add(id,label,label.startsWith('異常：')?'異常狀態':'角色狀態',player,status.ticks>0?status.ticks:Infinity,status.ally?'隊友':'本人');
+      add(id,label,label.startsWith('\u7570\u5e38\uff1a')?'\u7570\u5e38\u72c0\u614b':'\u89d2\u8272\u72c0\u614b',player,status.ticks>0?status.ticks:Infinity,status.ally?'\u968a\u53cb':'\u672c\u4eba');
       rows.get(id).companions=new Map();
     }
     return {team,companions:roster,rows:[...rows.values()]};
   }
   function coverage(row,roster){
-    return ['寵物','召喚物'].map(kind=>{
+    return ['\u5bf5\u7269','\u53ec\u559a\u7269'].map(kind=>{
       const units=roster.filter(e=>e.kind===kind);
       return units.length?kind+' '+units.filter(e=>row.companions.get(e.unit)?.active).length+'/'+units.length:'';
-    }).filter(Boolean).join('・');
+    }).filter(Boolean).join('\u30fb');
   }
   function markIcons(bar){
     if(!bar?.childElementCount)return;
     const {team,companions:roster,rows}=current(),lookup=new Map();
     for(const r of rows){lookup.set(r.name,r);if(typeof STATUS_ICON_SKILLS!=='undefined'&&STATUS_ICON_SKILLS[r.id])lookup.set(STATUS_ICON_SKILLS[r.id],r);}
     for(const el of bar.querySelectorAll('.status-icon')){
-      const name=(el.querySelector('img')?.alt||'').replace('（隊友提供）','');
+      const name=(el.querySelector('img')?.alt||'').replace('\uff08\u968a\u53cb\u63d0\u4f9b\uff09','');
       const row=lookup.get(name);
       if(!row){
         if(el.dataset.effectId!==undefined){
@@ -160,7 +160,7 @@ window.GiranPartyEffects=(()=>{
         continue;
       }
       const scope=row.members.size===team.length?'whole':row.members.size>1?'some':'self';
-      const description=[row.kind,row.members.size+' / '+team.length+' 人',coverage(row,roster),'點開查看明細'].filter(Boolean).join('，');
+      const description=[row.kind,row.members.size+' / '+team.length+' \u4eba',coverage(row,roster),'\u9ede\u958b\u67e5\u770b\u660e\u7d30'].filter(Boolean).join('\uff0c');
       if(el.dataset.effectId!==row.id)el.dataset.effectId=row.id;
       if(el.dataset.scope!==scope)el.dataset.scope=scope;
       if(el.getAttribute('aria-description')!==description)el.setAttribute('aria-description',description);
@@ -171,7 +171,7 @@ window.GiranPartyEffects=(()=>{
     if(!list)return;
     const all=current(),team=member?[member]:all.team,roster=member?all.companions.filter(c=>c.owner===member):all.companions;
     const rows=member?all.rows.filter(r=>r.members.has(member)||roster.some(c=>r.companions.get(c.unit)?.active)):all.rows,existing=new Map([...list.querySelectorAll('details')].map(el=>[el.dataset.effect,el]));
-    if(!rows.length){if(!list.querySelector('.ga-empty'))list.replaceChildren(make('p','ga-empty','目前沒有生效的隊伍增益。'));return;}
+    if(!rows.length){if(!list.querySelector('.ga-empty'))list.replaceChildren(make('p','ga-empty','\u76ee\u524d\u6c92\u6709\u751f\u6548\u7684\u968a\u4f0d\u589e\u76ca\u3002'));return;}
     list.querySelector('.ga-empty')?.remove();
     for(const row of rows){
       let box=existing.get(row.id);
@@ -182,16 +182,16 @@ window.GiranPartyEffects=(()=>{
       }
       existing.delete(row.id);
       const extra=row.companions.size?coverage(row,roster):'';
-      box.firstChild.lastChild.textContent=[(member?(row.members.has(member)?'本人受益':'夥伴受益'):row.members.size+' / '+team.length+' 人'),extra].filter(Boolean).join('・');
+      box.firstChild.lastChild.textContent=[(member?(row.members.has(member)?'\u672c\u4eba\u53d7\u76ca':'\u5925\u4f34\u53d7\u76ca'):row.members.size+' / '+team.length+' \u4eba'),extra].filter(Boolean).join('\u30fb');
       if(!box.open&&!box.querySelector('.ga-effect-row'))box.ontoggle=()=>{if(box.open&&box.isConnected)paint(list,member);};
       if(!box.open)continue;
       for(let i=0;i<team.length;i++){
         const who=team[i],rec=row.members.get(who);
         let line=box.children[i+1];if(!line){line=make('div');box.append(line);}if(line.className!=='ga-effect-row'){line.className='ga-effect-row';line.replaceChildren(make('span'),make('span'));}
-        line.firstChild.textContent=(who===all.team[0]?'隊長・':'')+(who.name||who._allyName||'隊員');
+        line.firstChild.textContent=(who===all.team[0]?'\u968a\u9577\u30fb':'')+(who.name||who._allyName||'\u968a\u54e1');
         const clock=rec?Math.ceil(rec.seconds):0;
-        line.lastChild.textContent=rec?(Number.isFinite(clock)?('剩餘 '+Math.floor(clock/60)+' 分 '+clock%60+' 秒'):rec.by+'・常駐'):(living(who)?'未生效':'已倒地');
-        if(rec?.by)line.title='來源・'+rec.by;else line.removeAttribute('title');
+        line.lastChild.textContent=rec?(Number.isFinite(clock)?('\u5269\u9918 '+Math.floor(clock/60)+' \u5206 '+clock%60+' \u79d2'):rec.by+'\u30fb\u5e38\u99d0'):(living(who)?'\u672a\u751f\u6548':'\u5df2\u5012\u5730');
+        if(rec?.by)line.title='\u4f86\u6e90\u30fb'+rec.by;else line.removeAttribute('title');
       }
       let pos=1+team.length;
       for(const entry of roster){
@@ -199,13 +199,13 @@ window.GiranPartyEffects=(()=>{
         let line=box.children[pos++];if(!line){line=make('div');box.append(line);}
         line.className='ga-companion-effect';
         const number=roster.filter(e=>e.kind===entry.kind).indexOf(entry)+1;
-        line.textContent=entry.kind+' '+number+'・'+entry.name+'（'+(entry.owner.name||entry.owner._allyName)+'）　'+rec.label+'・來源 '+rec.by;
+        line.textContent=entry.kind+' '+number+'\u30fb'+entry.name+'\uff08'+(entry.owner.name||entry.owner._allyName)+'\uff09\u3000'+rec.label+'\u30fb\u4f86\u6e90 '+rec.by;
         line.classList.toggle('ga-inactive',!rec.active);
       }
       if(roster.length&&!row.companions.size){
         let line=box.children[pos++];if(!line){line=make('div');box.append(line);}
         line.className='ga-companion-effect ga-inactive';
-        line.textContent='此狀態加持角色。寵物另依主人面板繼承部分能力。';
+        line.textContent='\u6b64\u72c0\u614b\u52a0\u6301\u89d2\u8272\u3002\u5bf5\u7269\u53e6\u4f9d\u4e3b\u4eba\u9762\u677f\u7e7c\u627f\u90e8\u5206\u80fd\u529b\u3002';
       }
       if(row.description){
         let line=box.children[pos++];if(!line){line=make('p');box.append(line);}

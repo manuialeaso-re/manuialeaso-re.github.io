@@ -50,75 +50,75 @@ function _fxBandRefH(fallbackH) {
     return fallbackH;
 }
 const SPELL_FX = {
-    '光箭': { dir:'光箭', dirPrefix:'167-', dirs:4, n:4, fps:12, blend:'screen', proj:true, nw:32, nh:40, ax:0.50, ay:0.50 },
-    '冰矛圍籬': { dir:'冰矛圍籬', dirPrefix:'756-', dirs:8, n:4, fps:12, blend:'screen', proj:true, nw:49, nh:44, ax:0.50, ay:0.50 },
-    '冰箭': { dir:'冰箭', dirPrefix:'1797-', dirs:8, n:4, fps:12, blend:'screen', proj:true, nw:15, nh:21, ax:0.50, ay:0.50 },
-    '冰錐': { dir:'冰錐', dirPrefix:'1809-', dirs:8, n:3, fps:12, blend:'screen', proj:true, nw:35, nh:59, ax:0.50, ay:0.50 },
+    '\u5149\u7bad': { dir:'\u5149\u7bad', dirPrefix:'167-', dirs:4, n:4, fps:12, blend:'screen', proj:true, nw:32, nh:40, ax:0.50, ay:0.50 },
+    '\u51b0\u77db\u570d\u7c6c': { dir:'\u51b0\u77db\u570d\u7c6c', dirPrefix:'756-', dirs:8, n:4, fps:12, blend:'screen', proj:true, nw:49, nh:44, ax:0.50, ay:0.50 },
+    '\u51b0\u7bad': { dir:'\u51b0\u7bad', dirPrefix:'1797-', dirs:8, n:4, fps:12, blend:'screen', proj:true, nw:15, nh:21, ax:0.50, ay:0.50 },
+    '\u51b0\u9310': { dir:'\u51b0\u9310', dirPrefix:'1809-', dirs:8, n:3, fps:12, blend:'screen', proj:true, nw:35, nh:59, ax:0.50, ay:0.50 },
     
     
     
-    '冰裂術': { dir:'冰裂術', dirPrefix:'3685-', shadowDirPrefix:'3686-', dirs:8, n:13, fps:16, w:0.85, ax:0.255, ay:0.740, targetVc:0.90 },
-    '冰雪暴': { dir:'冰雪暴', prefix:'757-0', n:23, fps:16, blend:'screen', h:1.35, ax:0.50, ay:0.55 },
-    '吸血鬼之吻': { dir:'吸血鬼之吻', dirPrefix:'236-', dirs:8, n:6, fps:12, blend:'screen', proj:true, nw:63, nh:96, ax:0.50, ay:0.50 },
-    '呼喚盟友': { dir:'呼喚盟友', prefix:'2281-0', n:7, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '地獄之牙': { dir:'地獄之牙', prefix:'1801-0', n:9, fps:14, blend:'screen', h:0.7, ax:0.50, ay:0.55 },
+    '\u51b0\u88c2\u8853': { dir:'\u51b0\u88c2\u8853', dirPrefix:'3685-', shadowDirPrefix:'3686-', dirs:8, n:13, fps:16, w:0.85, ax:0.255, ay:0.740, targetVc:0.90 },
+    '\u51b0\u96ea\u66b4': { dir:'\u51b0\u96ea\u66b4', prefix:'757-0', n:23, fps:16, blend:'screen', h:1.35, ax:0.50, ay:0.55 },
+    '\u5438\u8840\u9b3c\u4e4b\u543b': { dir:'\u5438\u8840\u9b3c\u4e4b\u543b', dirPrefix:'236-', dirs:8, n:6, fps:12, blend:'screen', proj:true, nw:63, nh:96, ax:0.50, ay:0.50 },
+    '\u547c\u559a\u76df\u53cb': { dir:'\u547c\u559a\u76df\u53cb', prefix:'2281-0', n:7, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u5730\u7344\u4e4b\u7259': { dir:'\u5730\u7344\u4e4b\u7259', prefix:'1801-0', n:9, fps:14, blend:'screen', h:0.7, ax:0.50, ay:0.55 },
     
     
     
-    '地獄火': { dir:'大地崩裂', prefix:'dk', n:9, fps:14, w:0.95, ax:0.50, ay:0.68, targetVc:0.85, blend:'screen' },
-    '地裂術': { dir:'地裂術', prefix:'129-1', n:10, fps:14, w:0.85, ax:0.50, ay:0.82, targetVc:0.92 },
-    '污濁之水': { dir:'污濁之水', prefix:'mw', n:10, fps:12, h:1.1, ax:0.50, ay:0.55 },
-    '復仇尖石': { dir:'地裂術', prefix:'129-1', n:10, fps:14, w:0.85, ax:0.50, ay:0.82, targetVc:0.92 },   
-    '大地崩裂': { dir:'大地崩裂', prefix:'dk', n:9, fps:14, w:0.95, ax:0.50, ay:0.68, targetVc:0.85, blend:'screen' },   
-    '煉獄火': { dir:'大地崩裂', prefix:'dk', n:9, fps:14, w:0.95, ax:0.50, ay:0.68, targetVc:0.85, blend:'screen' },   
-    '地面障礙': { dir:'地面障礙', prefix:'2250-0', n:13, fps:14, blend:'screen', w:0.9, ax:0.50, ay:0.82, targetVc:0.9 },
-    '壞物術': { dir:'壞物術', prefix:'172-0', n:15, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '寒冰氣息': { dir:'寒冰氣息', prefix:'1804-0', n:21, fps:16, blend:'screen', h:1.2, ax:0.50, ay:0.55 },
+    '\u5730\u7344\u706b': { dir:'\u5927\u5730\u5d29\u88c2', prefix:'dk', n:9, fps:14, w:0.95, ax:0.50, ay:0.68, targetVc:0.85, blend:'screen' },
+    '\u5730\u88c2\u8853': { dir:'\u5730\u88c2\u8853', prefix:'129-1', n:10, fps:14, w:0.85, ax:0.50, ay:0.82, targetVc:0.92 },
+    '\u6c61\u6fc1\u4e4b\u6c34': { dir:'\u6c61\u6fc1\u4e4b\u6c34', prefix:'mw', n:10, fps:12, h:1.1, ax:0.50, ay:0.55 },
+    '\u5fa9\u4ec7\u5c16\u77f3': { dir:'\u5730\u88c2\u8853', prefix:'129-1', n:10, fps:14, w:0.85, ax:0.50, ay:0.82, targetVc:0.92 },   
+    '\u5927\u5730\u5d29\u88c2': { dir:'\u5927\u5730\u5d29\u88c2', prefix:'dk', n:9, fps:14, w:0.95, ax:0.50, ay:0.68, targetVc:0.85, blend:'screen' },   
+    '\u7149\u7344\u706b': { dir:'\u5927\u5730\u5d29\u88c2', prefix:'dk', n:9, fps:14, w:0.95, ax:0.50, ay:0.68, targetVc:0.85, blend:'screen' },   
+    '\u5730\u9762\u969c\u7919': { dir:'\u5730\u9762\u969c\u7919', prefix:'2250-0', n:13, fps:14, blend:'screen', w:0.9, ax:0.50, ay:0.82, targetVc:0.9 },
+    '\u58de\u7269\u8853': { dir:'\u58de\u7269\u8853', prefix:'172-0', n:15, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u5bd2\u51b0\u6c23\u606f': { dir:'\u5bd2\u51b0\u6c23\u606f', prefix:'1804-0', n:21, fps:16, blend:'screen', h:1.2, ax:0.50, ay:0.55 },
     
-    '寒冰尖刺': { dir:'寒冰尖刺', prefix:'3687-0', shadowPrefix:'3688-0', n:12, fps:14, w:0.95, ax:0.366, ay:0.651, targetVc:0.90 },
-    '寒冷戰慄': { dir:'寒冷戰慄', dirPrefix:'252-', dirs:8, n:6, fps:12, blend:'screen', proj:true, nw:63, nh:96, ax:0.50, ay:0.50 },
-    '封印禁地': { dir:'封印禁地', prefix:'2241-0', n:13, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '岩牢': { dir:'岩牢', prefix:'1805-0', n:17, fps:14, blend:'screen', h:1.2, ax:0.50, ay:0.55 },
-    '弱化術': { dir:'弱化術', prefix:'2228-0', n:9, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '會心一擊': { dir:'會心一擊', prefix:'2952-0', n:16, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '木乃伊的詛咒': { dir:'木乃伊的詛咒', prefix:'746-0', n:8, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '極光雷電': { dir:'極光雷電', dirPrefix:'170-', dirs:8, n:6, fps:12, blend:'screen', proj:true, nw:122, nh:255, projScale:0.5, ax:0.50, ay:0.50 },
-    '極道落雷': { dir:'極道落雷', prefix:'10-0', n:6, fps:14, blend:'screen', h:2, ax:0.50, ay:0.98 },
+    '\u5bd2\u51b0\u5c16\u523a': { dir:'\u5bd2\u51b0\u5c16\u523a', prefix:'3687-0', shadowPrefix:'3688-0', n:12, fps:14, w:0.95, ax:0.366, ay:0.651, targetVc:0.90 },
+    '\u5bd2\u51b7\u6230\u6144': { dir:'\u5bd2\u51b7\u6230\u6144', dirPrefix:'252-', dirs:8, n:6, fps:12, blend:'screen', proj:true, nw:63, nh:96, ax:0.50, ay:0.50 },
+    '\u5c01\u5370\u7981\u5730': { dir:'\u5c01\u5370\u7981\u5730', prefix:'2241-0', n:13, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u5ca9\u7262': { dir:'\u5ca9\u7262', prefix:'1805-0', n:17, fps:14, blend:'screen', h:1.2, ax:0.50, ay:0.55 },
+    '\u5f31\u5316\u8853': { dir:'\u5f31\u5316\u8853', prefix:'2228-0', n:9, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u6703\u5fc3\u4e00\u64ca': { dir:'\u6703\u5fc3\u4e00\u64ca', prefix:'2952-0', n:16, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u6728\u4e43\u4f0a\u7684\u8a5b\u5492': { dir:'\u6728\u4e43\u4f0a\u7684\u8a5b\u5492', prefix:'746-0', n:8, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u6975\u5149\u96f7\u96fb': { dir:'\u6975\u5149\u96f7\u96fb', dirPrefix:'170-', dirs:8, n:6, fps:12, blend:'screen', proj:true, nw:122, nh:255, projScale:0.5, ax:0.50, ay:0.50 },
+    '\u6975\u9053\u843d\u96f7': { dir:'\u6975\u9053\u843d\u96f7', prefix:'10-0', n:6, fps:14, blend:'screen', h:2, ax:0.50, ay:0.98 },
     
-    '審判落雷': { dir:'審判落雷', prefix:'jl', n:12, fps:14, blend:'screen', h:2, ax:0.413, ay:0.762 },
-    
-    
-    '致命落雷': { dir:'審判落雷', prefix:'jl', n:12, fps:14, blend:'screen', h:2, ax:0.413, ay:0.762 },
-    '毒咒': { dir:'毒咒', prefix:'745-0', n:8, fps:14, blend:'screen', h:0.8, ax:0.50, ay:0.55 },
-    '沉睡之霧': { dir:'沉睡之霧', prefix:'760-0', n:21, fps:16, blend:'screen', h:0.9, ax:0.50, ay:0.55 },
-    '流星雨': { dir:'流星雨', prefix:'762-0', n:20, fps:16, blend:'screen', h:1.9, ax:0.50, ay:0.88 },
-    '火箭': { dir:'火箭', dirPrefix:'1583-', dirs:4, n:4, fps:12, blend:'screen', proj:true, nw:31, nh:40, ax:0.50, ay:0.50 },
-    '火風暴': { dir:'火風暴', prefix:'1819-0', n:14, fps:14, blend:'screen', h:1.3, ax:0.50, ay:0.55 },
-    '烈炎術': { dir:'烈炎術', prefix:'1811-0', n:19, fps:16, blend:'screen', h:1.2, ax:0.50, ay:0.55 },
+    '\u5be9\u5224\u843d\u96f7': { dir:'\u5be9\u5224\u843d\u96f7', prefix:'jl', n:12, fps:14, blend:'screen', h:2, ax:0.413, ay:0.762 },
     
     
+    '\u81f4\u547d\u843d\u96f7': { dir:'\u5be9\u5224\u843d\u96f7', prefix:'jl', n:12, fps:14, blend:'screen', h:2, ax:0.413, ay:0.762 },
+    '\u6bd2\u5492': { dir:'\u6bd2\u5492', prefix:'745-0', n:8, fps:14, blend:'screen', h:0.8, ax:0.50, ay:0.55 },
+    '\u6c89\u7761\u4e4b\u9727': { dir:'\u6c89\u7761\u4e4b\u9727', prefix:'760-0', n:21, fps:16, blend:'screen', h:0.9, ax:0.50, ay:0.55 },
+    '\u6d41\u661f\u96e8': { dir:'\u6d41\u661f\u96e8', prefix:'762-0', n:20, fps:16, blend:'screen', h:1.9, ax:0.50, ay:0.88 },
+    '\u706b\u7bad': { dir:'\u706b\u7bad', dirPrefix:'1583-', dirs:4, n:4, fps:12, blend:'screen', proj:true, nw:31, nh:40, ax:0.50, ay:0.50 },
+    '\u706b\u98a8\u66b4': { dir:'\u706b\u98a8\u66b4', prefix:'1819-0', n:14, fps:14, blend:'screen', h:1.3, ax:0.50, ay:0.55 },
+    '\u70c8\u708e\u8853': { dir:'\u70c8\u708e\u8853', prefix:'1811-0', n:19, fps:16, blend:'screen', h:1.2, ax:0.50, ay:0.55 },
     
     
-    '熾焰地裂術': { dir:'熾焰地裂術', dirPrefix:'1783-', dirs:8, n:9, fps:14, blend:'screen', w:1.0, ax:0.50, ay:0.80, targetVc:0.88 },
-    '燃燒的火球': { dir:'燃燒的火球', dirPrefix:'171-', dirs:8, n:5, fps:12, blend:'screen', proj:true, nw:43, nh:49, ax:0.50, ay:0.50 },
-    '爆裂的火球': { dir:'燃燒的火球', dirPrefix:'171-', dirs:8, n:5, fps:12, blend:'screen', proj:true, nw:43, nh:49, ax:0.50, ay:0.50 },   
-    '疾病術': { dir:'疾病術', prefix:'2230-0', n:11, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '究極光裂術': { dir:'究極光裂術', prefix:'1815-0', layers:['1816-0', '1817-0'], n:21, fps:16, blend:'screen', h:1.9, ax:0.50, ay:0.85 },
-    '緩速術': { dir:'緩速術', prefix:'752-0', n:8, fps:14, blend:'screen', h:0.85, ax:0.50, ay:0.55 },
-    '衝擊之暈': { dir:'衝擊之暈', prefix:'4434-0', n:6, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '起死回生術': { dir:'起死回生術', prefix:'754-0', n:21, fps:16, blend:'screen', h:1.3, ax:0.50, ay:0.55 },
-    '迷魅術': { dir:'迷魅術', prefix:'228-0', n:7, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '闇盲咒術': { dir:'闇盲咒術', prefix:'746-0', n:8, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '雷霆風暴': { dir:'雷霆風暴', prefix:'3924-0', n:13, fps:14, blend:'screen', h:1.3, ax:0.50, ay:0.55 },
-    '震裂術': { dir:'震裂術', prefix:'1812-0', n:16, fps:14, blend:'screen', h:1.25, ax:0.50, ay:0.6 },
-    '風刃': { dir:'風刃', prefix:'1799-0', n:5, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '魔法封印': { dir:'魔法封印', prefix:'2177-0', n:17, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '魔法消除': { dir:'魔法消除', prefix:'2181-0', n:19, fps:16, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '黑闇之影': { dir:'黑闇之影', prefix:'2175-0', n:8, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
-    '龍捲風': { dir:'龍捲風', prefix:'758-0', n:20, fps:16, h:1.5, ax:0.50, ay:0.82, targetVc:0.9 },   
     
-    '能量感測':   { dir: '能量感測',   n: 8, fps: 12, blend: 'screen', h: 0.85, ax: 0.50, ay: 0.55,
-                    byEle: { fire: { prefix: '火' }, water: { prefix: '水' }, earth: { prefix: '地' }, wind: { prefix: '風' } } },
+    
+    '\u71be\u7130\u5730\u88c2\u8853': { dir:'\u71be\u7130\u5730\u88c2\u8853', dirPrefix:'1783-', dirs:8, n:9, fps:14, blend:'screen', w:1.0, ax:0.50, ay:0.80, targetVc:0.88 },
+    '\u71c3\u71d2\u7684\u706b\u7403': { dir:'\u71c3\u71d2\u7684\u706b\u7403', dirPrefix:'171-', dirs:8, n:5, fps:12, blend:'screen', proj:true, nw:43, nh:49, ax:0.50, ay:0.50 },
+    '\u7206\u88c2\u7684\u706b\u7403': { dir:'\u71c3\u71d2\u7684\u706b\u7403', dirPrefix:'171-', dirs:8, n:5, fps:12, blend:'screen', proj:true, nw:43, nh:49, ax:0.50, ay:0.50 },   
+    '\u75be\u75c5\u8853': { dir:'\u75be\u75c5\u8853', prefix:'2230-0', n:11, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u7a76\u6975\u5149\u88c2\u8853': { dir:'\u7a76\u6975\u5149\u88c2\u8853', prefix:'1815-0', layers:['1816-0', '1817-0'], n:21, fps:16, blend:'screen', h:1.9, ax:0.50, ay:0.85 },
+    '\u7de9\u901f\u8853': { dir:'\u7de9\u901f\u8853', prefix:'752-0', n:8, fps:14, blend:'screen', h:0.85, ax:0.50, ay:0.55 },
+    '\u885d\u64ca\u4e4b\u6688': { dir:'\u885d\u64ca\u4e4b\u6688', prefix:'4434-0', n:6, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u8d77\u6b7b\u56de\u751f\u8853': { dir:'\u8d77\u6b7b\u56de\u751f\u8853', prefix:'754-0', n:21, fps:16, blend:'screen', h:1.3, ax:0.50, ay:0.55 },
+    '\u8ff7\u9b45\u8853': { dir:'\u8ff7\u9b45\u8853', prefix:'228-0', n:7, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u95c7\u76f2\u5492\u8853': { dir:'\u95c7\u76f2\u5492\u8853', prefix:'746-0', n:8, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u96f7\u9706\u98a8\u66b4': { dir:'\u96f7\u9706\u98a8\u66b4', prefix:'3924-0', n:13, fps:14, blend:'screen', h:1.3, ax:0.50, ay:0.55 },
+    '\u9707\u88c2\u8853': { dir:'\u9707\u88c2\u8853', prefix:'1812-0', n:16, fps:14, blend:'screen', h:1.25, ax:0.50, ay:0.6 },
+    '\u98a8\u5203': { dir:'\u98a8\u5203', prefix:'1799-0', n:5, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u9b54\u6cd5\u5c01\u5370': { dir:'\u9b54\u6cd5\u5c01\u5370', prefix:'2177-0', n:17, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u9b54\u6cd5\u6d88\u9664': { dir:'\u9b54\u6cd5\u6d88\u9664', prefix:'2181-0', n:19, fps:16, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u9ed1\u95c7\u4e4b\u5f71': { dir:'\u9ed1\u95c7\u4e4b\u5f71', prefix:'2175-0', n:8, fps:14, blend:'screen', h:1, ax:0.50, ay:0.55 },
+    '\u9f8d\u6372\u98a8': { dir:'\u9f8d\u6372\u98a8', prefix:'758-0', n:20, fps:16, h:1.5, ax:0.50, ay:0.82, targetVc:0.9 },   
+    
+    '\u80fd\u91cf\u611f\u6e2c':   { dir: '\u80fd\u91cf\u611f\u6e2c',   n: 8, fps: 12, blend: 'screen', h: 0.85, ax: 0.50, ay: 0.55,
+                    byEle: { fire: { prefix: '\u706b' }, water: { prefix: '\u6c34' }, earth: { prefix: '\u5730' }, wind: { prefix: '\u98a8' } } },
 };
 
 
@@ -130,7 +130,7 @@ function _pickFxDir(dirs, base) {
 }
 
 const MOB_ANIM_DEATH_FX = {
-    '冰之女王侍女': { n: 25, ew: 158, eh: 115, anchored: { ox: -26, oy: 10, bw: 101, bh: 114 } },
+    '\u51b0\u4e4b\u5973\u738b\u4f8d\u5973': { n: 25, ew: 158, eh: 115, anchored: { ox: -26, oy: 10, bw: 101, bh: 114 } },
 };   
 
 
@@ -147,80 +147,80 @@ function playSpellFx(name, mob, caster = player) {
     return GiranBattleFx.queue(name, caster, mob);
 }
 const SELF_FX = {
-    '中級治癒術': { dir:'中級治癒術', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.5 },
-    '保護罩': { dir:'保護罩', prefix:'221-0', n:5, fps:14, blend:'screen', h:0.50, overHead:true },
-    '全部治癒術': { dir:'全部治癒術', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.62 },
-    '冥想術': { dir:'冥想術', prefix:'2173-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
-    '冰雪颶風': { dir:'冰雪颶風', prefix:'3933-0', n:31, fps:14, blend:'screen', h:0.50, overHead:true },
-    '初級治癒術': { dir:'初級治癒術', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.42 },
-    '力量提升': { dir:'力量提升', prefix:'3909-0', n:18, fps:14, blend:'screen', h:0.50, overHead:true },
-    '加速術': { dir:'加速術', prefix:'755-0', n:6, fps:14, blend:'screen', h:0.50, overHead:true },
-    '反擊屏障': { dir:'反擊屏障', prefix:'5832-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
-    '單屬性防禦': { dir:'單屬性防禦', prefix:'2285-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '堅固防護': { dir:'堅固防護', prefix:'5831-0', n:14, fps:14, blend:'screen', h:0.50, overHead:true },
-    '增幅防禦': { dir:'增幅防禦', prefix:'4824-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
-    '大地屏障': { dir:'大地屏障', prefix:'2251-0', n:21, fps:14, blend:'screen', h:0.50, overHead:true },
-    '大地的祝福': { dir:'大地的祝福', prefix:'2287-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '大地防護': { dir:'大地防護', prefix:'2249-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '尖刺盔甲': { dir:'尖刺盔甲', prefix:'4648-0', n:22, fps:14, blend:'screen', h:0.50, overHead:true },
-    '屬性之火': { dir:'屬性之火', prefix:'4402-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
-    '屬性防禦': { dir:'屬性防禦', prefix:'2184-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '強力加速術': { dir:'強力加速術', prefix:'3104-0', n:6, fps:14, blend:'screen', h:0.50, overHead:true },
-    '影之防護': { dir:'影之防護', prefix:'2943-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '心靈轉換': { dir:'心靈轉換', prefix:'2179-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
-    '擬似魔法武器': { dir:'擬似魔法武器', prefix:'747-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
-    '敏捷提升': { dir:'敏捷提升', prefix:'3910-0', n:18, fps:14, blend:'screen', h:0.50, overHead:true },
-    '暗影之牙': { dir:'暗影之牙', prefix:'2951-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '暗影閃避': { dir:'暗影閃避', prefix:'2950-0', n:15, fps:14, blend:'screen', h:0.50, overHead:true },
-    '暗隱術': { dir:'暗隱術', prefix:'2944-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
-    '暴風之眼': { dir:'暴風之眼', prefix:'2288-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '暴風神射': { dir:'暴風神射', prefix:'2248-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '毒性抵抗': { dir:'毒性抵抗', prefix:'2948-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
-    '水之元氣': { dir:'水之元氣', prefix:'4401-0', n:21, fps:14, blend:'screen', h:0.50, overHead:true },
-    '治癒能量風暴': { dir:'治癒能量風暴', prefix:'hs', n:19, fps:14, blend:'screen', h:0.60, overHead:true },
-    '淨化精神': { dir:'淨化精神', prefix:'2180-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
-    '火焰武器': { dir:'火焰武器', prefix:'2182-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
-    '火牢': { dir:'火牢', prefix:'168-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
-    '烈炎武器': { dir:'烈炎武器', prefix:'2242-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '烈焰之魂': { dir:'烈焰之魂', prefix:'5833-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '無所遁形術': { dir:'無所遁形術', prefix:'749-0', n:23, fps:14, blend:'screen', h:0.50, overHead:true },
-    '燃燒鬥志': { dir:'燃燒鬥志', prefix:'2946-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
-    '狂暴術': { dir:'狂暴術', prefix:'3943-0', n:27, fps:14, blend:'screen', h:0.50, overHead:true },
-    '生命之泉': { dir:'生命之泉', prefix:'2243-0', n:16, fps:16, blend:'screen', h:0.5 },
-    '生命的祝福': { dir:'生命的祝福', prefix:'2244-0', n:16, fps:16, blend:'screen', h:0.5 },
-    '祝福魔法武器': { dir:'祝福魔法武器', prefix:'2176-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
-    '神聖武器': { dir:'神聖武器', prefix:'2165-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '神聖疾走': { dir:'神聖疾走', prefix:'3936-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '精準射擊': { dir:'精準射擊', prefix:'5826-0', n:12, fps:14, blend:'screen', h:0.50, overHead:true },
-    '精準目標': { dir:'精準目標', prefix:'1765-0', n:31, fps:14, blend:'screen', h:0.50, overHead:true },
-    '絕對屏障': { dir:'絕對屏障', prefix:'2234-0', n:31, fps:14, blend:'screen', h:0.50, overHead:true },
-    '聖潔之光': { dir:'聖潔之光', prefix:'227-0', n:7, fps:16, blend:'screen', h:0.5 },
-    '聖結界': { dir:'聖結界', prefix:'228-0', n:7, fps:14, blend:'screen', h:0.50, overHead:true },
-    '能量激發': { dir:'能量激發', prefix:'5825-0', n:16, fps:14, blend:'screen', h:0.50, overHead:true },
-    '行走加速': { dir:'行走加速', prefix:'2945-0', n:6, fps:14, blend:'screen', h:0.50, overHead:true },
-    '負重強化': { dir:'負重強化', prefix:'2170-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '返生術': { dir:'返生術', prefix:'3944-0', n:24, fps:14, blend:'screen', h:0.55 },
-    '通暢氣脈術': { dir:'通暢氣脈術', prefix:'750-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
-    '造屍術': { dir:'造屍術', prefix:'226-0', n:7, fps:14, blend:'screen', h:0.50, overHead:true },
-    '鋼鐵防護': { dir:'鋼鐵防護', prefix:'2252-0', n:15, fps:14, blend:'screen', h:0.50, overHead:true },
-    '鎧甲護持': { dir:'鎧甲護持', prefix:'748-0', n:20, fps:14, blend:'screen', h:0.50, overHead:true },
-    '鏡反射': { dir:'鏡反射', prefix:'4395-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '附加劇毒': { dir:'附加劇毒', prefix:'2942-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
-    '雙重破壞': { dir:'雙重破壞', prefix:'2949-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '靈魂昇華': { dir:'靈魂昇華', prefix:'3935-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
-    '風之疾走': { dir:'風之疾走', prefix:'2247-0', n:14, fps:14, blend:'screen', h:0.50, overHead:true },
-    '風之神射': { dir:'風之神射', prefix:'2246-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
-    '體力回復術': { dir:'體力回復術', prefix:'759-0', n:10, fps:16, blend:'screen', h:0.5 },
-    '體能激發': { dir:'體能激發', prefix:'4400-0', n:16, fps:14, blend:'screen', h:0.50, overHead:true },
-    '體魄強健術': { dir:'體魄強健術', prefix:'751-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
-    '高級治癒術': { dir:'高級治癒術', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.58 },
-    '魂體轉換': { dir:'魂體轉換', prefix:'2178-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
-    '魔力奪取': { dir:'魔力奪取', prefix:'2171-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
-    '魔法屏障': { dir:'魔法屏障', prefix:'2174-0', n:15, fps:14, blend:'screen', h:0.50, overHead:true },
-    '魔法相消術': { dir:'魔法相消術', prefix:'870-0', n:1, fps:16, blend:'screen', h:0.5 },
-    '魔法防禦': { dir:'魔法防禦', prefix:'2186-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u4e2d\u7d1a\u6cbb\u7652\u8853': { dir:'\u4e2d\u7d1a\u6cbb\u7652\u8853', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.5 },
+    '\u4fdd\u8b77\u7f69': { dir:'\u4fdd\u8b77\u7f69', prefix:'221-0', n:5, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5168\u90e8\u6cbb\u7652\u8853': { dir:'\u5168\u90e8\u6cbb\u7652\u8853', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.62 },
+    '\u51a5\u60f3\u8853': { dir:'\u51a5\u60f3\u8853', prefix:'2173-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u51b0\u96ea\u98b6\u98a8': { dir:'\u51b0\u96ea\u98b6\u98a8', prefix:'3933-0', n:31, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u521d\u7d1a\u6cbb\u7652\u8853': { dir:'\u521d\u7d1a\u6cbb\u7652\u8853', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.42 },
+    '\u529b\u91cf\u63d0\u5347': { dir:'\u529b\u91cf\u63d0\u5347', prefix:'3909-0', n:18, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u52a0\u901f\u8853': { dir:'\u52a0\u901f\u8853', prefix:'755-0', n:6, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u53cd\u64ca\u5c4f\u969c': { dir:'\u53cd\u64ca\u5c4f\u969c', prefix:'5832-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u55ae\u5c6c\u6027\u9632\u79a6': { dir:'\u55ae\u5c6c\u6027\u9632\u79a6', prefix:'2285-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5805\u56fa\u9632\u8b77': { dir:'\u5805\u56fa\u9632\u8b77', prefix:'5831-0', n:14, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u589e\u5e45\u9632\u79a6': { dir:'\u589e\u5e45\u9632\u79a6', prefix:'4824-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5927\u5730\u5c4f\u969c': { dir:'\u5927\u5730\u5c4f\u969c', prefix:'2251-0', n:21, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5927\u5730\u7684\u795d\u798f': { dir:'\u5927\u5730\u7684\u795d\u798f', prefix:'2287-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5927\u5730\u9632\u8b77': { dir:'\u5927\u5730\u9632\u8b77', prefix:'2249-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5c16\u523a\u76d4\u7532': { dir:'\u5c16\u523a\u76d4\u7532', prefix:'4648-0', n:22, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5c6c\u6027\u4e4b\u706b': { dir:'\u5c6c\u6027\u4e4b\u706b', prefix:'4402-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5c6c\u6027\u9632\u79a6': { dir:'\u5c6c\u6027\u9632\u79a6', prefix:'2184-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5f37\u529b\u52a0\u901f\u8853': { dir:'\u5f37\u529b\u52a0\u901f\u8853', prefix:'3104-0', n:6, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5f71\u4e4b\u9632\u8b77': { dir:'\u5f71\u4e4b\u9632\u8b77', prefix:'2943-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u5fc3\u9748\u8f49\u63db': { dir:'\u5fc3\u9748\u8f49\u63db', prefix:'2179-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u64ec\u4f3c\u9b54\u6cd5\u6b66\u5668': { dir:'\u64ec\u4f3c\u9b54\u6cd5\u6b66\u5668', prefix:'747-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u654f\u6377\u63d0\u5347': { dir:'\u654f\u6377\u63d0\u5347', prefix:'3910-0', n:18, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u6697\u5f71\u4e4b\u7259': { dir:'\u6697\u5f71\u4e4b\u7259', prefix:'2951-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u6697\u5f71\u9583\u907f': { dir:'\u6697\u5f71\u9583\u907f', prefix:'2950-0', n:15, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u6697\u96b1\u8853': { dir:'\u6697\u96b1\u8853', prefix:'2944-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u66b4\u98a8\u4e4b\u773c': { dir:'\u66b4\u98a8\u4e4b\u773c', prefix:'2288-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u66b4\u98a8\u795e\u5c04': { dir:'\u66b4\u98a8\u795e\u5c04', prefix:'2248-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u6bd2\u6027\u62b5\u6297': { dir:'\u6bd2\u6027\u62b5\u6297', prefix:'2948-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u6c34\u4e4b\u5143\u6c23': { dir:'\u6c34\u4e4b\u5143\u6c23', prefix:'4401-0', n:21, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u6cbb\u7652\u80fd\u91cf\u98a8\u66b4': { dir:'\u6cbb\u7652\u80fd\u91cf\u98a8\u66b4', prefix:'hs', n:19, fps:14, blend:'screen', h:0.60, overHead:true },
+    '\u6de8\u5316\u7cbe\u795e': { dir:'\u6de8\u5316\u7cbe\u795e', prefix:'2180-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u706b\u7130\u6b66\u5668': { dir:'\u706b\u7130\u6b66\u5668', prefix:'2182-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u706b\u7262': { dir:'\u706b\u7262', prefix:'168-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u70c8\u708e\u6b66\u5668': { dir:'\u70c8\u708e\u6b66\u5668', prefix:'2242-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u70c8\u7130\u4e4b\u9b42': { dir:'\u70c8\u7130\u4e4b\u9b42', prefix:'5833-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u7121\u6240\u9041\u5f62\u8853': { dir:'\u7121\u6240\u9041\u5f62\u8853', prefix:'749-0', n:23, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u71c3\u71d2\u9b25\u5fd7': { dir:'\u71c3\u71d2\u9b25\u5fd7', prefix:'2946-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u72c2\u66b4\u8853': { dir:'\u72c2\u66b4\u8853', prefix:'3943-0', n:27, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u751f\u547d\u4e4b\u6cc9': { dir:'\u751f\u547d\u4e4b\u6cc9', prefix:'2243-0', n:16, fps:16, blend:'screen', h:0.5 },
+    '\u751f\u547d\u7684\u795d\u798f': { dir:'\u751f\u547d\u7684\u795d\u798f', prefix:'2244-0', n:16, fps:16, blend:'screen', h:0.5 },
+    '\u795d\u798f\u9b54\u6cd5\u6b66\u5668': { dir:'\u795d\u798f\u9b54\u6cd5\u6b66\u5668', prefix:'2176-0', n:17, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u795e\u8056\u6b66\u5668': { dir:'\u795e\u8056\u6b66\u5668', prefix:'2165-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u795e\u8056\u75be\u8d70': { dir:'\u795e\u8056\u75be\u8d70', prefix:'3936-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u7cbe\u6e96\u5c04\u64ca': { dir:'\u7cbe\u6e96\u5c04\u64ca', prefix:'5826-0', n:12, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u7cbe\u6e96\u76ee\u6a19': { dir:'\u7cbe\u6e96\u76ee\u6a19', prefix:'1765-0', n:31, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u7d55\u5c0d\u5c4f\u969c': { dir:'\u7d55\u5c0d\u5c4f\u969c', prefix:'2234-0', n:31, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u8056\u6f54\u4e4b\u5149': { dir:'\u8056\u6f54\u4e4b\u5149', prefix:'227-0', n:7, fps:16, blend:'screen', h:0.5 },
+    '\u8056\u7d50\u754c': { dir:'\u8056\u7d50\u754c', prefix:'228-0', n:7, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u80fd\u91cf\u6fc0\u767c': { dir:'\u80fd\u91cf\u6fc0\u767c', prefix:'5825-0', n:16, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u884c\u8d70\u52a0\u901f': { dir:'\u884c\u8d70\u52a0\u901f', prefix:'2945-0', n:6, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u8ca0\u91cd\u5f37\u5316': { dir:'\u8ca0\u91cd\u5f37\u5316', prefix:'2170-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u8fd4\u751f\u8853': { dir:'\u8fd4\u751f\u8853', prefix:'3944-0', n:24, fps:14, blend:'screen', h:0.55 },
+    '\u901a\u66a2\u6c23\u8108\u8853': { dir:'\u901a\u66a2\u6c23\u8108\u8853', prefix:'750-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9020\u5c4d\u8853': { dir:'\u9020\u5c4d\u8853', prefix:'226-0', n:7, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u92fc\u9435\u9632\u8b77': { dir:'\u92fc\u9435\u9632\u8b77', prefix:'2252-0', n:15, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u93a7\u7532\u8b77\u6301': { dir:'\u93a7\u7532\u8b77\u6301', prefix:'748-0', n:20, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u93e1\u53cd\u5c04': { dir:'\u93e1\u53cd\u5c04', prefix:'4395-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9644\u52a0\u5287\u6bd2': { dir:'\u9644\u52a0\u5287\u6bd2', prefix:'2942-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u96d9\u91cd\u7834\u58de': { dir:'\u96d9\u91cd\u7834\u58de', prefix:'2949-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9748\u9b42\u6607\u83ef': { dir:'\u9748\u9b42\u6607\u83ef', prefix:'3935-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u98a8\u4e4b\u75be\u8d70': { dir:'\u98a8\u4e4b\u75be\u8d70', prefix:'2247-0', n:14, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u98a8\u4e4b\u795e\u5c04': { dir:'\u98a8\u4e4b\u795e\u5c04', prefix:'2246-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9ad4\u529b\u56de\u5fa9\u8853': { dir:'\u9ad4\u529b\u56de\u5fa9\u8853', prefix:'759-0', n:10, fps:16, blend:'screen', h:0.5 },
+    '\u9ad4\u80fd\u6fc0\u767c': { dir:'\u9ad4\u80fd\u6fc0\u767c', prefix:'4400-0', n:16, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9ad4\u9b44\u5f37\u5065\u8853': { dir:'\u9ad4\u9b44\u5f37\u5065\u8853', prefix:'751-0', n:11, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9ad8\u7d1a\u6cbb\u7652\u8853': { dir:'\u9ad8\u7d1a\u6cbb\u7652\u8853', prefix:'744-0', n:21, fps:16, blend:'screen', h:0.58 },
+    '\u9b42\u9ad4\u8f49\u63db': { dir:'\u9b42\u9ad4\u8f49\u63db', prefix:'2178-0', n:19, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9b54\u529b\u596a\u53d6': { dir:'\u9b54\u529b\u596a\u53d6', prefix:'2171-0', n:9, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9b54\u6cd5\u5c4f\u969c': { dir:'\u9b54\u6cd5\u5c4f\u969c', prefix:'2174-0', n:15, fps:14, blend:'screen', h:0.50, overHead:true },
+    '\u9b54\u6cd5\u76f8\u6d88\u8853': { dir:'\u9b54\u6cd5\u76f8\u6d88\u8853', prefix:'870-0', n:1, fps:16, blend:'screen', h:0.5 },
+    '\u9b54\u6cd5\u9632\u79a6': { dir:'\u9b54\u6cd5\u9632\u79a6', prefix:'2186-0', n:13, fps:14, blend:'screen', h:0.50, overHead:true },
     
-    '傳送術':       { dir: '傳送術',     prefix: '169-0', n: 7,  fps: 14, blend: 'screen', h: 0.85, cy: 0.55 },
+    '\u50b3\u9001\u8853':       { dir: '\u50b3\u9001\u8853',     prefix: '169-0', n: 7,  fps: 14, blend: 'screen', h: 0.85, cy: 0.55 },
 };
 function playSelfFx(name, anchorRect, caster = player) {
     if (_vfxMute()) return false;
@@ -230,10 +230,10 @@ function playSelfFx(name, anchorRect, caster = player) {
 let _teleportFxUntil = 0;   
 function playTeleportFx() {
     try {
-        let cfg = SELF_FX['傳送術'];
+        let cfg = SELF_FX['\u50b3\u9001\u8853'];
         let durMs = cfg ? (cfg.n / (cfg.fps || 14) * 1000) : 500;
         _teleportFxUntil = Date.now() + durMs + 80;   
-        if (typeof playSelfFx === 'function') playSelfFx('傳送術');   
+        if (typeof playSelfFx === 'function') playSelfFx('\u50b3\u9001\u8853');   
     } catch (e) {}
 }
 
@@ -249,7 +249,7 @@ function _partyMemberRect(who) {
 
 
 
-const FREEZE_FX = { dir: '冰凍狀態', stateN: 8, endN: 4, fps: 8, h: 0.38, ax: 0.5, ay: 0.5 };   
+const FREEZE_FX = { dir: '\u51b0\u51cd\u72c0\u614b', stateN: 8, endN: 4, fps: 8, h: 0.38, ax: 0.5, ay: 0.5 };   
 let _freezeFx = {};   
 function _freezePosition(el, r) {
     const art=GiranBattleFx.legacy[FREEZE_FX.dir+'/state'];
@@ -429,7 +429,7 @@ function _vfxFlush() {
         if (!r?.width) continue;
         const x = r.left + r.width / 2, y = r.top + r.height * .4;
         if (!window.__vfxNumOff && layer.childElementCount + numbers.childElementCount < 200) {
-            if (hit.miss) _vfxNumber(x + Math.random() * 18 - 9, y, '未命中', 'miss', false, numbers);
+            if (hit.miss) _vfxNumber(x + Math.random() * 18 - 9, y, '\u672a\u547d\u4e2d', 'miss', false, numbers);
             else _vfxDamageReadout(r, heading, hit.dmg, hit.shield, hit.ele, hit.big, numbers);
         }
         if (!hit.miss && !hit.atDeath && !window.__vfxOff && layer.childElementCount + numbers.childElementCount < 150) {
@@ -489,8 +489,8 @@ function _vfxNumber(x, y, dmg, ele, big, parent) {
     el.style.color = isMiss ? 'rgba(203,213,225,.78)' : (big === 'crit' ? '#ff3b30' : (big === 'heavy' ? '#ffd54f' : (_VFX_ELE_COLOR[ele] || '#f1f5f9')));   
     el.style.fontSize = (isMiss ? 14 : (big ? 38 : 26)) + 'px';
     const dmgText = dmg >= 10000 ? (dmg / 1000).toFixed(1) + 'k' : ('' + dmg);
-    if (tagged) el.dmTag.data=big==='crit'?'爆擊':'重擊';
-    el.dmValue.data=ele==='shield'?'護盾 '+dmgText:dmgText;
+    if (tagged) el.dmTag.data=big==='crit'?'\u7206\u64ca':'\u91cd\u64ca';
+    el.dmValue.data=ele==='shield'?'\u8b77\u76fe '+dmgText:dmgText;
     if (ele==='shield') el.style.color='#93c5fd';
     if (!_vfxAdd(el, parent, tagged?2:0, true)) { if(pool.length<64)pool.push(el); return; }
     const release=event=>{
@@ -868,7 +868,7 @@ function _vfxSlotRect0(uid) {
 function _vfxProjectile(rect, ele) {
     if (!rect || _vfxMute()) return;
     try {
-        GiranBattleFx.spell(ele === 'axe' ? '戰斧投擲' : '魔力彈', player, [{rect}], {element:ele});
+        GiranBattleFx.spell(ele === 'axe' ? '\u6230\u65a7\u6295\u64f2' : '\u9b54\u529b\u5f48', player, [{rect}], {element:ele});
     } catch (e) {}
 }
 
@@ -931,7 +931,7 @@ function vfxRareDrop(name) {
         let layer = _vfxLayer();
         let t = document.createElement('div'); t.className = 'vfx-lvtext';
         t.style.left = cx + 'px'; t.style.top = cy + 'px'; t.style.fontSize = '20px'; t.style.color = '#ffe08a';
-        t.textContent = '✦ ' + (name || '稀有掉落') + ' ✦';
+        t.textContent = '\u2726 ' + (name || '\u7a00\u6709\u6389\u843d') + ' \u2726';
         t.style.animation = 'vfxLvText 1.6s ease-out forwards';
         _vfxAdd(t,layer,1); t.addEventListener('animationend', () => t.remove(), { once: true }); setTimeout(() => { if (t.parentNode) t.remove(); }, 2300);
         let n = 16;
@@ -969,25 +969,25 @@ function vfxCastShake() {
 
 
 const BOSS_ENTRANCE_FX = {
-    '安塔瑞斯':                 { m:'earth', a: '#e6c15a', b: '#7c4a1e', label: '大地之龍　安塔瑞斯' },
-    '法利昂':                   { m:'water', a: '#38bdf8', b: '#075985', label: '深淵之龍　法利昂' },
-    '巴拉卡斯':                 { m:'fire', a: '#ff6a2a', b: '#9a1616', label: '炎之龍王　巴拉卡斯' },
-    '林德拜爾':                 { m:'wind', a: '#6ff0d6', b: '#0f766e', label: '暴風之龍　林德拜爾' },
+    '\u5b89\u5854\u745e\u65af':                 { m:'earth', a: '#e6c15a', b: '#7c4a1e', label: '\u5927\u5730\u4e4b\u9f8d\u3000\u5b89\u5854\u745e\u65af' },
+    '\u6cd5\u5229\u6602':                   { m:'water', a: '#38bdf8', b: '#075985', label: '\u6df1\u6df5\u4e4b\u9f8d\u3000\u6cd5\u5229\u6602' },
+    '\u5df4\u62c9\u5361\u65af':                 { m:'fire', a: '#ff6a2a', b: '#9a1616', label: '\u708e\u4e4b\u9f8d\u738b\u3000\u5df4\u62c9\u5361\u65af' },
+    '\u6797\u5fb7\u62dc\u723e':                 { m:'wind', a: '#6ff0d6', b: '#0f766e', label: '\u66b4\u98a8\u4e4b\u9f8d\u3000\u6797\u5fb7\u62dc\u723e' },
     
-    '被侵蝕的安塔瑞斯':         { m:'earth', a: '#fcd34d', b: '#92400e', label: '侵蝕之龍　被侵蝕的安塔瑞斯' },
-    '被侵蝕的狂怒安塔瑞斯':     { m:'fire', a: '#fb923c', b: '#9a3412', label: '狂怒之龍　被侵蝕的狂怒安塔瑞斯' },
-    '被侵蝕的瘋狂安塔瑞斯':     { m:'dark', a: '#f87171', b: '#7f1d1d', label: '瘋狂之龍　被侵蝕的瘋狂安塔瑞斯' },
-    '喀瑪焰王':                 { m:'lightning', a: '#93c5fd', b: '#1e3a8a', label: '喀瑪焰王' },
-    '喀瑪南王':                 { m:'fire', a: '#fca5a5', b: '#7f1d1d', label: '喀瑪南王' },
-    '喀瑪王':                   { m:'light', a: '#e7e5e4', b: '#44403c', label: '喀瑪王' },
-    '吉爾塔斯':                 { m:'lightning', a: '#2dd4f0', b: '#7c3aed', label: '異界霸主　吉爾塔斯' },
-    '真‧死亡騎士 冥皇丹特斯':   { m:'dark', a: '#c98bff', b: '#4c1d95', label: '冥皇　丹特斯' },
+    '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af':         { m:'earth', a: '#fcd34d', b: '#92400e', label: '\u4fb5\u8755\u4e4b\u9f8d\u3000\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af' },
+    '\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af':     { m:'fire', a: '#fb923c', b: '#9a3412', label: '\u72c2\u6012\u4e4b\u9f8d\u3000\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af' },
+    '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af':     { m:'dark', a: '#f87171', b: '#7f1d1d', label: '\u760b\u72c2\u4e4b\u9f8d\u3000\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af' },
+    '\u5580\u746a\u7130\u738b':                 { m:'lightning', a: '#93c5fd', b: '#1e3a8a', label: '\u5580\u746a\u7130\u738b' },
+    '\u5580\u746a\u5357\u738b':                 { m:'fire', a: '#fca5a5', b: '#7f1d1d', label: '\u5580\u746a\u5357\u738b' },
+    '\u5580\u746a\u738b':                   { m:'light', a: '#e7e5e4', b: '#44403c', label: '\u5580\u746a\u738b' },
+    '\u5409\u723e\u5854\u65af':                 { m:'lightning', a: '#2dd4f0', b: '#7c3aed', label: '\u7570\u754c\u9738\u4e3b\u3000\u5409\u723e\u5854\u65af' },
+    '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af':   { m:'dark', a: '#c98bff', b: '#4c1d95', label: '\u51a5\u7687\u3000\u4e39\u7279\u65af' },
     
-    '白面金毛九尾狐・玉藻':     { m:'dark', a: '#c084fc', b: '#701a75', label: '白面金毛九尾狐　玉藻' },
-    '白面金毛九尾狐・九尾':     { m:'light', a: '#fbbf24', b: '#b45309', label: '白面金毛九尾狐　九尾' },
-    '白面金毛九尾狐・殺生石':   { m:'earth', a: '#a8a29e', b: '#44403c', label: '白面金毛九尾狐　殺生石' },
-    '牛鬼':                     { m:'wind', a: '#a3e635', b: '#3f6212', label: '大妖　牛鬼' },
-    '巨大骷髏':                 { m:'water', a: '#7dd3fc', b: '#1e3a8a', label: '巨大骷髏　餓者髑髏' },
+    '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u7389\u85fb':     { m:'dark', a: '#c084fc', b: '#701a75', label: '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u3000\u7389\u85fb' },
+    '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u4e5d\u5c3e':     { m:'light', a: '#fbbf24', b: '#b45309', label: '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u3000\u4e5d\u5c3e' },
+    '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u6bba\u751f\u77f3':   { m:'earth', a: '#a8a29e', b: '#44403c', label: '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u3000\u6bba\u751f\u77f3' },
+    '\u725b\u9b3c':                     { m:'wind', a: '#a3e635', b: '#3f6212', label: '\u5927\u5996\u3000\u725b\u9b3c' },
+    '\u5de8\u5927\u9ab7\u9acf':                 { m:'water', a: '#7dd3fc', b: '#1e3a8a', label: '\u5de8\u5927\u9ab7\u9acf\u3000\u9913\u8005\u9ad1\u9acf' },
 };
 function vfxBossEntrance(mob, opts) {
     try {
@@ -1062,7 +1062,7 @@ function vfxBossRage(mob) {
         banner.style.top = (r.top + r.height * .30) + 'px';
         banner.style.color = '#ffb4b9';
         banner.style.textShadow = '0 0 8px #fff1a8, 0 0 18px ' + a + ', 0 0 34px ' + b + ', 0 2px 5px #000';
-        banner.innerHTML = '<div class="vfx-boss-sub">◆　頭 目 狂 暴　◆</div><div class="vfx-boss-name">' + (cfg.label || mob.n) + '　陷入狂暴！</div>';
+        banner.innerHTML = '<div class="vfx-boss-sub">\u25c6\u3000\u982d \u76ee \u72c2 \u66b4\u3000\u25c6</div><div class="vfx-boss-name">' + (cfg.label || mob.n) + '\u3000\u9677\u5165\u72c2\u66b4\uff01</div>';
         _vfxAdd(banner,layer,3);
         banner.animate([
             { opacity: 0, transform: 'translate(-50%,-50%) scale(1.8)' },
@@ -1083,7 +1083,7 @@ function _applyVfxPref() {
     if (off) _vfxClearAll();
     let b = document.getElementById('btn-vfx-toggle');
     if (b) {
-        b.textContent = off ? '✨ 戰鬥特效：關閉' : '✨ 戰鬥特效：開啟';
+        b.textContent = off ? '\u2728 \u6230\u9b25\u7279\u6548\uff1a\u95dc\u9589' : '\u2728 \u6230\u9b25\u7279\u6548\uff1a\u958b\u555f';
         b.className = 'btn text-base w-72 py-2.5 ' + (off
             ? 'bg-rose-900 hover:bg-rose-800 border-rose-700'
             : 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600');
@@ -1094,7 +1094,7 @@ function _applyVfxPref() {
     window.__vfxNumOff = numOff;
     let bn = document.getElementById('btn-vfxnum-toggle');
     if (bn) {
-        bn.textContent = numOff ? '🔢 傷害數字：關閉' : '🔢 傷害數字：開啟';
+        bn.textContent = numOff ? '\ud83d\udd22 \u50b7\u5bb3\u6578\u5b57\uff1a\u95dc\u9589' : '\ud83d\udd22 \u50b7\u5bb3\u6578\u5b57\uff1a\u958b\u555f';
         bn.className = 'btn text-base w-72 py-2.5 ' + (numOff
             ? 'bg-rose-900 hover:bg-rose-800 border-rose-700'
             : 'bg-emerald-800 hover:bg-emerald-700 border-emerald-600');
@@ -1196,7 +1196,7 @@ function _renderMobsImpl() {
 
             let _badgeTags = '';
             let _eleBadge = (_showMobEleFlag && m.e && m.e !== 'none')
-                ? `<span class="px-1 rounded text-[10px] font-bold border" style="color:${(typeof RELIC_ELE_COLOR !== 'undefined' && RELIC_ELE_COLOR[m.e]) || '#cbd5e1'};background:rgba(15,23,42,.72);border-color:${(typeof RELIC_ELE_COLOR !== 'undefined' && RELIC_ELE_COLOR[m.e]) || '#cbd5e1'};" title="敵人屬性（巨大螞蟻的複眼）">${(typeof RELIC_ELE_LABEL !== 'undefined' && RELIC_ELE_LABEL[m.e]) || ''}屬性</span>`
+                ? `<span class="px-1 rounded text-[10px] font-bold border" style="color:${(typeof RELIC_ELE_COLOR !== 'undefined' && RELIC_ELE_COLOR[m.e]) || '#cbd5e1'};background:rgba(15,23,42,.72);border-color:${(typeof RELIC_ELE_COLOR !== 'undefined' && RELIC_ELE_COLOR[m.e]) || '#cbd5e1'};" title="\u6575\u4eba\u5c6c\u6027\uff08\u5de8\u5927\u879e\u87fb\u7684\u8907\u773c\uff09">${(typeof RELIC_ELE_LABEL !== 'undefined' && RELIC_ELE_LABEL[m.e]) || ''}\u5c6c\u6027</span>`
                 : '';
             if(_showMobStatus && m.st) {   
                 let order = ['freeze','stun','stone','sleep','paralyze','bind','blind','weaken','disease','vacuum','broken','slow','mrhalf','magicseal','fragile','shatter','armorbreak','confuse','panic','guardbreak','terror','doom','muddywater'];   
@@ -1204,18 +1204,18 @@ function _renderMobsImpl() {
                     `<span class="px-1 rounded bg-purple-900/70 text-purple-200 text-[10px]">${STATUS_NAME[k]}</span>`).join(' ');
             }
             
-            if(_showMobStatus && m.weakExpose > 0) _badgeTags = (_badgeTags ? _badgeTags + ' ' : '') + `<span class="px-1 rounded bg-amber-900/70 text-amber-200 text-[10px] font-bold">弱點${m.weakExpose}</span>`;
+            if(_showMobStatus && m.weakExpose > 0) _badgeTags = (_badgeTags ? _badgeTags + ' ' : '') + `<span class="px-1 rounded bg-amber-900/70 text-amber-200 text-[10px] font-bold">\u5f31\u9ede${m.weakExpose}</span>`;
             
-            if(_showMobStatus && m._grace) _badgeTags = `<span class="px-1 rounded bg-red-950/80 grace-badge text-[10px] font-bold">席琳恩賜</span>` + (_badgeTags ? ' ' + _badgeTags : '');
-            if(_showMobStatus && m._reflectWall && state.ticks <= m._reflectWall.until) { let _rwK = { melee: '近距離', ranged: '遠距離', magic: '魔法' }[m._reflectWall.kind] || ''; _badgeTags = `<span class="px-1 rounded ${m._reflectWall.block ? 'bg-violet-950/80 text-violet-300' : 'bg-red-950/80 text-red-300'} text-[10px] font-bold">${m._reflectWall.block ? '免疫' : '反射'}${_rwK}</span>` + (_badgeTags ? ' ' + _badgeTags : ''); }   
+            if(_showMobStatus && m._grace) _badgeTags = `<span class="px-1 rounded bg-red-950/80 grace-badge text-[10px] font-bold">\u5e2d\u7433\u6069\u8cdc</span>` + (_badgeTags ? ' ' + _badgeTags : '');
+            if(_showMobStatus && m._reflectWall && state.ticks <= m._reflectWall.until) { let _rwK = { melee: '\u8fd1\u8ddd\u96e2', ranged: '\u9060\u8ddd\u96e2', magic: '\u9b54\u6cd5' }[m._reflectWall.kind] || ''; _badgeTags = `<span class="px-1 rounded ${m._reflectWall.block ? 'bg-violet-950/80 text-violet-300' : 'bg-red-950/80 text-red-300'} text-[10px] font-bold">${m._reflectWall.block ? '\u514d\u75ab' : '\u53cd\u5c04'}${_rwK}</span>` + (_badgeTags ? ' ' + _badgeTags : ''); }   
             
-            if(_showMobStatus && m.boss) _badgeTags = `<span class="px-1 rounded bg-amber-900/80 text-amber-200 text-[10px] font-bold border border-amber-500/60">頭目</span>` + (_badgeTags ? ' ' + _badgeTags : '');
-            if(_showMobStatus && _rageNow) _badgeTags = `<span class="px-1 rounded text-[10px] font-bold border" style="color:#fecdd3;background:rgba(127,29,29,.88);border-color:#fb7185;text-shadow:0 0 5px #ef4444;">狂暴</span>` + (_badgeTags ? ' ' + _badgeTags : '');
+            if(_showMobStatus && m.boss) _badgeTags = `<span class="px-1 rounded bg-amber-900/80 text-amber-200 text-[10px] font-bold border border-amber-500/60">\u982d\u76ee</span>` + (_badgeTags ? ' ' + _badgeTags : '');
+            if(_showMobStatus && _rageNow) _badgeTags = `<span class="px-1 rounded text-[10px] font-bold border" style="color:#fecdd3;background:rgba(127,29,29,.88);border-color:#fb7185;text-shadow:0 0 5px #ef4444;">\u72c2\u66b4</span>` + (_badgeTags ? ' ' + _badgeTags : '');
             if(_eleBadge) _badgeTags = _badgeTags ? (_badgeTags + ' ' + _eleBadge) : _eleBadge;
             
             let badges = `<div class="mob-badge-row">${_badgeTags}</div>`;
             
-            let _statRow = !_showMobStatus ? '' : `${(m.bleeds && m.bleeds.length) ? `<span class="text-[11px] font-bold" style="display:inline-flex;align-items:center;line-height:1;" title="出血層數">🩸×${m.bleeds.length}</span>` : ''}${(m._burstPoison && m._burstPoison.left > 0) ? `<span class="text-[11px] font-bold" style="display:inline-flex;align-items:center;line-height:1;color:#a3e635;" title="猛爆劇毒：每秒100固定傷害（5秒）">💥毒</span>` : ''}${(m._bluntShow && state.ticks < m._bluntShow) ? `<span class="text-[11px] font-bold text-amber-300" style="display:inline-flex;align-items:center;line-height:1;" title="鈍擊：攻擊延遲中">🔨鈍</span>` : ''}${(m.hardSkin > 0) ? `<span class="text-[11px] font-bold text-stone-300" style="display:inline-flex;align-items:center;line-height:1;" title="硬皮值：額外物理減傷（魔法不減），可用鈍器/重擊消磨">🛡${m.hardSkin}</span>` : ''}`;
+            let _statRow = !_showMobStatus ? '' : `${(m.bleeds && m.bleeds.length) ? `<span class="text-[11px] font-bold" style="display:inline-flex;align-items:center;line-height:1;" title="\u51fa\u8840\u5c64\u6578">\ud83e\ude78×${m.bleeds.length}</span>` : ''}${(m._burstPoison && m._burstPoison.left > 0) ? `<span class="text-[11px] font-bold" style="display:inline-flex;align-items:center;line-height:1;color:#a3e635;" title="\u731b\u7206\u5287\u6bd2\uff1a\u6bcf\u79d2100\u56fa\u5b9a\u50b7\u5bb3\uff085\u79d2\uff09">\ud83d\udca5\u6bd2</span>` : ''}${(m._bluntShow && state.ticks < m._bluntShow) ? `<span class="text-[11px] font-bold text-amber-300" style="display:inline-flex;align-items:center;line-height:1;" title="\u920d\u64ca\uff1a\u653b\u64ca\u5ef6\u9072\u4e2d">\ud83d\udd28\u920d</span>` : ''}${(m.hardSkin > 0) ? `<span class="text-[11px] font-bold text-stone-300" style="display:inline-flex;align-items:center;line-height:1;" title="\u786c\u76ae\u503c\uff1a\u984d\u5916\u7269\u7406\u6e1b\u50b7\uff08\u9b54\u6cd5\u4e0d\u6e1b\uff09\uff0c\u53ef\u7528\u920d\u5668/\u91cd\u64ca\u6d88\u78e8">\ud83d\udee1${m.hardSkin}</span>` : ''}`;
 
             let _hpBar = !_showMobHp ? '' : `<div class="mob-hp-bar flex justify-center mb-1" style="height:6px;"><div style="width:50px;height:5px;background:#475569;border-radius:3px;overflow:hidden;"><div style="height:100%;background:#ef4444;width:${Math.max(0, Math.min(100, Math.round((m.curHp / (m.hp || 1)) * 100)))}%;"></div></div></div>`;
             let _isBossUnit = BOSS_BIG_MAPS.includes(mapState.current) || m.boss;   
@@ -1226,7 +1226,7 @@ function _renderMobsImpl() {
             if (_yTot) _scat = ` style="transform:translateY(-${_yTot}px);"`;
             
             let _sfCls = '';
-            if (m.siegeEnemy && m.race === '建築' && typeof SIEGE_BUILD_POS !== 'undefined' && SIEGE_BUILD_POS[m.n]) {
+            if (m.siegeEnemy && m.race === '\u5efa\u7bc9' && typeof SIEGE_BUILD_POS !== 'undefined' && SIEGE_BUILD_POS[m.n]) {
                 let _bp = SIEGE_BUILD_POS[m.n];
                 _scat = ` style="left:${_bp.left}%;top:${_bp.top}%;"`;   
                 _sfCls = ' siege-fixed';
@@ -1253,16 +1253,16 @@ function _renderMobsImpl() {
             let _weaponLayer2 = _weaponFx2 ? `<img class="mob-anim-weapon2 w-24 h-24 p-1 object-contain pointer-events-none" ${idleWeapon('idle_w2_')} alt="" aria-hidden="true" onload="this.style.display='';this.style.visibility=''" onerror="this.style.visibility='hidden'">` : '';
             let _npcClanCrown = '';
             if (m._npcClanLeader && m._npcClanConflict && m._npcClanHasCastle && !m._dead && m.curHp > 0) {
-                let _crownAvatar = m._pvpAvatar === '公主' ? '公主' : '王子';
-                let _crownAnchor = _crownAvatar === '公主' ? [33, 82] : [58, 87];
+                let _crownAvatar = m._pvpAvatar === '\u516c\u4e3b' ? '\u516c\u4e3b' : '\u738b\u5b50';
+                let _crownAnchor = _crownAvatar === '\u516c\u4e3b' ? [33, 82] : [58, 87];
                 _npcClanCrown = `<img class="npc-clan-castle-crown" src="assets/ui/castle-crown.gif?v=v3.6.22" alt="" aria-hidden="true" draggable="false" style="left:${_crownAnchor[0]}px;bottom:${_crownAnchor[1]}px;">`;
             }
             let _npcClanNameTag = m._npcClanName
-                ? `<span class="text-[10px] font-bold text-cyan-200 whitespace-nowrap">［${m._npcClanLeader ? '盟主・' : ''}${m._npcClanName}］</span>`
+                ? `<span class="text-[10px] font-bold text-cyan-200 whitespace-nowrap">\uff3b${m._npcClanLeader ? '\u76df\u4e3b\u30fb' : ''}${m._npcClanName}\uff3d</span>`
                 : '';
             _slotHtmls[_k] = `<div class="mob-target ${act}${_rageNow ? ' mob-raging' : ''}${_rowCls}${BOSS_BIG_MAPS.includes(mapState.current) ? ' boss-slot' : (m.boss ? ' boss-zoom' : '')}${_sfCls}" data-uid="${m.uid}"${_scat}>
                         <div class="flex flex-wrap justify-center items-center gap-1 text-sm mb-1 mob-name">
-                            <span class="${getMobNameClass(m)}" title="${m.n}${m._npcClanName ? '・' + m._npcClanName : ''}"${(typeof pvpNameStyle === 'function') ? pvpNameStyle(m) : ''}>${m.n}</span>${_npcClanNameTag}
+                            <span class="${getMobNameClass(m)}" title="${m.n}${m._npcClanName ? '\u30fb' + m._npcClanName : ''}"${(typeof pvpNameStyle === 'function') ? pvpNameStyle(m) : ''}>${m.n}</span>${_npcClanNameTag}
                         </div>
                         ${badges}
                         <div class="flex justify-center mb-1 mob-img-wrap">
@@ -1367,7 +1367,7 @@ function _renderMobsImpl() {
         try {
             let hitUp = Math.max(0, Math.round(((Number(m.rageHitMult) || 1) - 1) * 100));
             let dmgUp = Math.max(0, Math.round(((Number(m.rageDmgMult) || 1) - 1) * 100));
-            if (typeof logCombat === 'function') logCombat(`<span class="font-bold" style="color:#fecdd3;text-shadow:0 0 7px #ef4444;">【頭目狂暴】</span><span class="${getMobColor(m.lv)}">${m.n}</span> 的力量失控！命中提升 ${hitUp}%、傷害提升 ${dmgUp}%！`, 'enemy', 'enemy');
+            if (typeof logCombat === 'function') logCombat(`<span class="font-bold" style="color:#fecdd3;text-shadow:0 0 7px #ef4444;">\u3010\u982d\u76ee\u72c2\u66b4\u3011</span><span class="${getMobColor(m.lv)}">${m.n}</span> \u7684\u529b\u91cf\u5931\u63a7\uff01\u547d\u4e2d\u63d0\u5347 ${hitUp}%\u3001\u50b7\u5bb3\u63d0\u5347 ${dmgUp}%\uff01`, 'enemy', 'enemy');
         } catch(e) {}
         try { vfxBossRage(m); } catch(e) {}
     }
@@ -1390,7 +1390,7 @@ function _renderMobsImpl() {
 const MOB_ANIM_FPS = 8;            
 const MOB_ANIM_MAX_FRAMES = 60;    
 
-const MOB_YLIFT = { '法利昂': 30 };   
+const MOB_YLIFT = { '\u6cd5\u5229\u6602': 30 };   
 
 
 
@@ -1400,8 +1400,8 @@ const MOB_YLIFT = { '法利昂': 30 };
 
 const PVP_DUEL_FOE_POS = { left: 58, top: 70 };
 const SIEGE_BUILD_POS = {
-    '肯特城門': { left: 40, top: 33 }, '風木城門': { left: 41, top: 23 }, '海音城門': { left: 39, top: 23 },
-    '肯特守護塔': { left: 50, top: 48 }, '風木守護塔': { left: 50, top: 48 }, '海音守護塔': { left: 50, top: 48 }
+    '\u80af\u7279\u57ce\u9580': { left: 40, top: 33 }, '\u98a8\u6728\u57ce\u9580': { left: 41, top: 23 }, '\u6d77\u97f3\u57ce\u9580': { left: 39, top: 23 },
+    '\u80af\u7279\u5b88\u8b77\u5854': { left: 50, top: 48 }, '\u98a8\u6728\u5b88\u8b77\u5854': { left: 50, top: 48 }, '\u6d77\u97f3\u5b88\u8b77\u5854': { left: 50, top: 48 }
 };
 let _mobAnimCache = {};            
 let _mobAnimTrimAt = 0;
@@ -1423,131 +1423,131 @@ function _trimMobAnimCaches(now) {
 }
 
 
-const MOB_ANIM_NAMES = new Set([  '提卡爾杰弗雷庫(雄)', '提卡爾杰弗雷庫(雌)', '提卡爾艾庫卡伊拉(藍)', '提卡爾艾庫卡伊拉(黃)', '提卡爾艾庫尤卡(白)', '提卡爾艾庫尤卡(藍)', '提卡爾艾庫巴拉', '提卡爾艾庫巴拉(紅)', '提卡爾艾庫艾托', '提卡爾艾庫艾托(枯竭)', '提卡爾艾庫阿茲特', '提卡爾艾庫阿茲特(黃)', '提卡爾薩德司卡(紅)', '提卡爾薩德司卡(紫)', '提卡爾薩德提歐(藍)', '提卡爾薩德提歐(黃)', '提卡爾薩德泥偶', '提卡爾薩德泥偶(黑)', '海音守護塔','肯特守護塔', '風木守護塔', '長老．巴塔斯', '長老．艾迪爾', '長老．安迪斯', '長老．拉曼斯', '長老．泰瑪斯', '狂暴的歐姆裝甲兵', '重裝歐姆戰士', '血色術士', '長老隨從', '魂騎士', '闇黑君王', '地獄束縛犬', '地元素守護者', '火元素守護者', '血騎士', '拉斯塔巴德近衛隊隊長', '歐姆民兵', '混沌', '死亡', '混沌的司祭(野獸)', '冥法軍王海露拜', '暗殺軍王史雷佛', '混沌的司祭(飛翼)', '墳墓守護者法師', '海賊骷髏首領', '德雷克', '巨大墳墓守護者', '水元素守護者', '風元素守護者', '狂野毒牙', '狂野之毒', '狂野之魔', '高等蜥蜴人', '海賊骷髏士兵', '海賊骷髏刀手', '海賊骷髏', '曼波兔', '重裝蜥蜴人', '狂暴蜥蜴人', '奇異鸚鵡', '藍尾蜥蜴', '墮落', '楊果里恩', '變種楊果里恩', '遺忘之島楊果里恩', '墳墓守護者騎士', '深淵之主', '火焰之魔法師', '污染的地精靈', '墮落的司祭(三階)', '墮落的司祭(四階)', '墮落的司祭(五階)', '魔族暗殺團', '黑暗棲林者', '法令軍王蕾雅', '黑法師', '喚獸師', '魔獸軍王巴蘭卡', '黑暗復仇者', '金屬蜈蚣', '犰狳', '歐姆', '歐姆裝甲兵', '深淵弓箭手', '黑虎', '藏寶箱', '受詛咒的馴獸師', '拉斯塔巴德馴獸師', '馴獸師', '象牙塔惡靈', '遺忘之島多羅', '拉斯塔巴德守門人', '拉斯塔巴德近衛隊', '黑暗妖精警衛(矛)', '黑暗妖精殘兵(十字弓)', '黑暗妖精盜賊', '黑暗妖精警衛(十字弓)', '黑暗妖精殘兵(雙手劍)', '黑暗妖精殘兵(弓)', '黑暗妖精法師', '黑暗妖精士兵', '恐怖的地獄犬', '喬', '闇之精靈', '黑暗精靈使', '魔熊', '冷酷的艾莉絲', '艾莉絲', '邪惡的鐮刀死神', '不死的木乃伊王', '木乃伊王', '闇黑的騎士范德', '騎士范德', '黑暗妖精將軍', '地獄的黑豹', '黑暗妖精巡守', '黑暗妖精殘兵(法師)', '黑暗妖精魔法學徒', '黑暗妖精殘兵(劍)', '殘暴的食屍鬼', '深淵食屍鬼', '食屍鬼', '象牙塔密密', '邪惡密密', '傲慢的潔尼斯女王', '扭曲的潔尼斯女王', '夢幻之島殺人蜂', '闇影格立特', '闇精靈王', '不幸的幻象眼魔', '小幻象眼魔', '夢幻之島鎧甲守衛', '象牙塔炎魔的奴隸', '夢幻之島蘑菇', '恐怖的吸血鬼', '馬昆斯吸血鬼', '獨角獸', '夢幻之島大鬼火', '地靈之主', '深淵地靈', '深淵火靈', '火靈之主', '深淵風靈', '風靈之主', '水靈之主', '深淵水靈', '夢幻之島暴走兔', '夢幻之島鬼火', '夢幻之島閃電球', '象牙塔閃電球', '象牙塔果凍怪', '炎魔的分身', '象牙塔炎魔之影', '梅杜莎', '小惡魔', '炎魔的小惡魔', '象牙塔小惡魔', '死亡之劍', '象牙塔死亡之劍', '不滅的巫妖', '強盜', '古代巨人', '強盜頭目', '骨龍', '奇美拉', '象牙塔奇美拉', '遺忘之島巨大牛人', '殘暴的史巴托', '變形怪首領', '遺忘之島變形怪', '魔狼', '幼龍', '夢魘', '恐怖夢魘', '象牙塔翼魔', '火精靈王', '水精靈王', '土精靈王', '風精靈王', '夢幻之島火精靈王', '夢幻之島水精靈王', '夢幻之島地精靈王', '夢幻之島風精靈王', '火之牙', '風之牙', '水之牙', '地之牙', '冰人', '夢幻之島冰人', '艾爾摩士兵', '受詛咒的艾爾摩士兵', '艾爾摩將軍', '受詛咒的艾爾摩將軍', '鋼鐵高崙', '恐怖的鋼鐵高崙', '象牙塔鋼鐵高崙', '雪怪', '冰之女王', '冰之女王侍女', '冰原老虎', '冷酷冰原老虎', '夢幻之島火炎蛋', '恐怖的火炎蛋', '暗黑火焰弓箭手', '火炎蛋', '火焰弓箭手', '火焰阿西塔基奧', '爆彈花', '阿西塔基奧', '雪人', '龍蠅', '不死鳥', '伊弗利特', '恐怖的伊弗利特', '火焰烈炎獸', '烈炎獸', '暗黑火焰戰士', '火焰戰士', '夢幻之島火蜥蜴', '海星', '火蜥蜴', '熔岩高崙', '鯊魚', '龍龜', '人魚', '伊萊克頓', '奎斯坦修', '希爾黛斯', '活鎧甲', '穴居人', '蛇女', '蟹人', '變種蛇女', '象牙塔活鎧甲', '象牙塔蛇女', '遺忘之島蛇女', '鼠人', '亞力安', '人形殭屍', '侏儒', '侏儒戰士', '依詩蒂', '依詩蒂公主', '克特', '冰原狼人', '冰石高崙', '卡司特', '卡司特王', '卡士柏', '卡瑞', '受詛咒的妖魔殭屍', '史巴托', '哈士奇', '哈柏哥布林', '哈維', '哥布林', '地獄犬', '地靈', '夏洛伯', '多眼怪', '多羅', '夢幻之島冰石高崙', '妖魔', '妖魔巡守', '妖魔弓箭手', '妖魔殭屍', '妖魔法師', '妖魔鬥士', '安塔瑞斯', '安普長老', '密密', '巨人', '巨人戰士', '巨人長老', '巨大兵蟻', '巨大突擊螞蟻', '巨大鱷魚', '巨蟻', '巨蟻女皇', '巫師', '巴列斯', '巴土瑟', '巴拉卡斯', '巴風特', '強化巨蟻', '思克巴', '思克巴女皇', '怪手', '恐怖的殭屍王', '惡魔', '暗黑思克巴女皇', '暗黑萊肯', '暗黑黑騎士', '月之精靈歐薇', '月光朱利安', '朱利安', '杜賓狗', '林德拜爾', '格利芬', '歐吉', '歐熊', '歐薇', '死亡的司祭(巴風特)', '死亡的司祭(思克巴)', '死亡的殭屍王', '死亡騎士', '死神', '殘暴的骷髏斧兵', '殘暴的骷髏槍兵', '殘暴的骷髏神射手', '殘暴的骷髏鬥士', '毒蠍', '污染的安特', '污染的潘', '法利昂', '漂浮之眼', '火焰之影親衛隊(巴風特)', '火焰之靈魂(紅)', '火焰之靈魂(藍)', '炎魔的巴列斯', '炎魔的巴風特', '炎魔的思克巴', '炎魔的思克巴女皇', '炎魔的惡魔', '熊', '牧羊犬', '特羅斯王子', '狼', '狼人', '獨眼巨人', '甘地妖魔', '石頭高崙', '紅鬼魂', '紙人', '羅孚妖魔', '莫妮亞', '萊肯', '蘑菇', '蜥蜴人', '蟑螂人', '西斯', '西瑪', '變形怪', '象牙塔巴列斯之影', '象牙塔巴風特之影', '象牙塔惡魔之影', '象牙塔死神', '象牙塔石頭高崙', '象牙塔紙人', '象牙塔長者', '象牙塔黑長者', '象牙塔黑魔法師', '卡魯塔', '地獄奴隸', '巨大守護螞蟻', '白螞蟻群', '強化白螞蟻群', '巨大白螞蟻', '巨大強化白螞蟻', '冰魔', '底比斯 尖碑石奴', '底比斯 尖碑石奴(黑)', '底比斯 賀洛斯', '底比斯 凱比斯(紅)', '底比斯 凱比斯(黑)', '底比斯 聖甲蟲', '底比斯 聖甲蟲(藍)', '底比斯 巴斯', '底比斯 巴斯(紅)', '底比斯 曼陀羅草', '底比斯 曼陀羅草(白)', '底比斯 阿努比斯', '底比斯 斯芬克斯', '底比斯 斯芬克斯(黑)', '底比斯 阿努斯', '底比斯 阿努斯(黑)', '底比斯 尼荷斯', '底比斯 尼荷斯(藍)', '影魔', '象牙塔影魔', '墮落的司祭(一階)', '墮落的司祭(二階)', '艾爾摩法師', '受詛咒的艾爾摩法師', '狂暴的歐姆', '歐姆戰士', '魔蝙蝠', '墳墓守護者', '哈汀之影', '長老．琪娜', '長老．巴洛斯', '長老．巴陸德', '賽尼斯', '遺忘之島亞力安', '遺忘之島卡司特', '遺忘之島卡司特王', '遺忘之島哈維', '遺忘之島夏洛伯', '遺忘之島巨大鱷魚', '遺忘之島巨斧牛人', '遺忘之島格利芬', '遺忘之島歐熊', '遺忘之島狼人', '遺忘之島獨眼巨人', '遺忘之島萊肯', '遺忘之島蜥蜴人', '遺忘之島邪惡蜥蜴', '遺忘之島鏈鎚牛人', '遺忘之島阿魯巴', '遺忘之島飛龍', '遺忘之島食人妖精', '遺忘之島食人妖精王', '遺忘之島鱷魚', '遺忘之島黑暗精靈', '那魯加妖魔', '邪惡多眼怪', '邪惡蜥蜴', '都達瑪拉妖魔', '鋼鐵阿頓', '長老', '阿吐巴妖魔', '阿頓', '阿魯巴', '飛龍', '食人妖精', '食人妖精王', '馬庫爾', '骷髏', '骷髏弓箭手', '骷髏斧手', '骷髏槍兵', '骷髏神射手', '骷髏警衛', '骷髏鬥士', '鬼魂', '魔女賽尼斯', '魔法師喬', '鱷魚', '黑暗精靈', '黑長者', '黑騎士', '黑騎士搜索隊',   '老虎', '貓', '熊貓', '高麗幼犬', '浣熊', '聖伯納犬', '狐狸', '暴走兔', '小獵犬', '柯利', '袋鼠', '猴子',   '肯特城門', '風木城門', '海音城門',   '受詛咒的黑暗妖精鬥士', '受詛咒的黑暗妖精法師', '受詛咒的黑暗妖精騎士', '食腐獸', '特提斯', '翼龍', '吉爾塔斯', '真‧死亡騎士 冥皇丹特斯',   '嗚釜', '憤怒的嗚釜', '鎌鼬', '鎌鼬長兄', '轆轤首', '唐傘小僧', '牛鬼之子', '河童', '赤鬼', '青鬼', '鵺', '天狗', '阿修羅像', '牛鬼', '白面金毛九尾狐・玉藻', '白面金毛九尾狐・九尾', '白面金毛九尾狐・殺生石', '巨大骷髏',   '喀瑪南', '喀瑪焰', '喀瑪南王', '喀瑪焰王', '喀瑪王', '大地荒龍', '被侵蝕的安塔瑞斯', '被侵蝕的狂怒安塔瑞斯', '被侵蝕的瘋狂安塔瑞斯']);   
+const MOB_ANIM_NAMES = new Set([  '\u63d0\u5361\u723e\u6770\u5f17\u96f7\u5eab(\u96c4)', '\u63d0\u5361\u723e\u6770\u5f17\u96f7\u5eab(\u96cc)', '\u63d0\u5361\u723e\u827e\u5eab\u5361\u4f0a\u62c9(\u85cd)', '\u63d0\u5361\u723e\u827e\u5eab\u5361\u4f0a\u62c9(\u9ec3)', '\u63d0\u5361\u723e\u827e\u5eab\u5c24\u5361(\u767d)', '\u63d0\u5361\u723e\u827e\u5eab\u5c24\u5361(\u85cd)', '\u63d0\u5361\u723e\u827e\u5eab\u5df4\u62c9', '\u63d0\u5361\u723e\u827e\u5eab\u5df4\u62c9(\u7d05)', '\u63d0\u5361\u723e\u827e\u5eab\u827e\u6258', '\u63d0\u5361\u723e\u827e\u5eab\u827e\u6258(\u67af\u7aed)', '\u63d0\u5361\u723e\u827e\u5eab\u963f\u8332\u7279', '\u63d0\u5361\u723e\u827e\u5eab\u963f\u8332\u7279(\u9ec3)', '\u63d0\u5361\u723e\u85a9\u5fb7\u53f8\u5361(\u7d05)', '\u63d0\u5361\u723e\u85a9\u5fb7\u53f8\u5361(\u7d2b)', '\u63d0\u5361\u723e\u85a9\u5fb7\u63d0\u6b50(\u85cd)', '\u63d0\u5361\u723e\u85a9\u5fb7\u63d0\u6b50(\u9ec3)', '\u63d0\u5361\u723e\u85a9\u5fb7\u6ce5\u5076', '\u63d0\u5361\u723e\u85a9\u5fb7\u6ce5\u5076(\u9ed1)', '\u6d77\u97f3\u5b88\u8b77\u5854','\u80af\u7279\u5b88\u8b77\u5854', '\u98a8\u6728\u5b88\u8b77\u5854', '\u9577\u8001\uff0e\u5df4\u5854\u65af', '\u9577\u8001\uff0e\u827e\u8fea\u723e', '\u9577\u8001\uff0e\u5b89\u8fea\u65af', '\u9577\u8001\uff0e\u62c9\u66fc\u65af', '\u9577\u8001\uff0e\u6cf0\u746a\u65af', '\u72c2\u66b4\u7684\u6b50\u59c6\u88dd\u7532\u5175', '\u91cd\u88dd\u6b50\u59c6\u6230\u58eb', '\u8840\u8272\u8853\u58eb', '\u9577\u8001\u96a8\u5f9e', '\u9b42\u9a0e\u58eb', '\u95c7\u9ed1\u541b\u738b', '\u5730\u7344\u675f\u7e1b\u72ac', '\u5730\u5143\u7d20\u5b88\u8b77\u8005', '\u706b\u5143\u7d20\u5b88\u8b77\u8005', '\u8840\u9a0e\u58eb', '\u62c9\u65af\u5854\u5df4\u5fb7\u8fd1\u885b\u968a\u968a\u9577', '\u6b50\u59c6\u6c11\u5175', '\u6df7\u6c8c', '\u6b7b\u4ea1', '\u6df7\u6c8c\u7684\u53f8\u796d(\u91ce\u7378)', '\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc', '\u6697\u6bba\u8ecd\u738b\u53f2\u96f7\u4f5b', '\u6df7\u6c8c\u7684\u53f8\u796d(\u98db\u7ffc)', '\u58b3\u5893\u5b88\u8b77\u8005\u6cd5\u5e2b', '\u6d77\u8cca\u9ab7\u9acf\u9996\u9818', '\u5fb7\u96f7\u514b', '\u5de8\u5927\u58b3\u5893\u5b88\u8b77\u8005', '\u6c34\u5143\u7d20\u5b88\u8b77\u8005', '\u98a8\u5143\u7d20\u5b88\u8b77\u8005', '\u72c2\u91ce\u6bd2\u7259', '\u72c2\u91ce\u4e4b\u6bd2', '\u72c2\u91ce\u4e4b\u9b54', '\u9ad8\u7b49\u8725\u8734\u4eba', '\u6d77\u8cca\u9ab7\u9acf\u58eb\u5175', '\u6d77\u8cca\u9ab7\u9acf\u5200\u624b', '\u6d77\u8cca\u9ab7\u9acf', '\u66fc\u6ce2\u5154', '\u91cd\u88dd\u8725\u8734\u4eba', '\u72c2\u66b4\u8725\u8734\u4eba', '\u5947\u7570\u9e1a\u9d61', '\u85cd\u5c3e\u8725\u8734', '\u58ae\u843d', '\u694a\u679c\u91cc\u6069', '\u8b8a\u7a2e\u694a\u679c\u91cc\u6069', '\u907a\u5fd8\u4e4b\u5cf6\u694a\u679c\u91cc\u6069', '\u58b3\u5893\u5b88\u8b77\u8005\u9a0e\u58eb', '\u6df1\u6df5\u4e4b\u4e3b', '\u706b\u7130\u4e4b\u9b54\u6cd5\u5e2b', '\u6c61\u67d3\u7684\u5730\u7cbe\u9748', '\u58ae\u843d\u7684\u53f8\u796d(\u4e09\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u56db\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u4e94\u968e)', '\u9b54\u65cf\u6697\u6bba\u5718', '\u9ed1\u6697\u68f2\u6797\u8005', '\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5', '\u9ed1\u6cd5\u5e2b', '\u559a\u7378\u5e2b', '\u9b54\u7378\u8ecd\u738b\u5df4\u862d\u5361', '\u9ed1\u6697\u5fa9\u4ec7\u8005', '\u91d1\u5c6c\u8708\u86a3', '\u72b0\u72f3', '\u6b50\u59c6', '\u6b50\u59c6\u88dd\u7532\u5175', '\u6df1\u6df5\u5f13\u7bad\u624b', '\u9ed1\u864e', '\u85cf\u5bf6\u7bb1', '\u53d7\u8a5b\u5492\u7684\u99b4\u7378\u5e2b', '\u62c9\u65af\u5854\u5df4\u5fb7\u99b4\u7378\u5e2b', '\u99b4\u7378\u5e2b', '\u8c61\u7259\u5854\u60e1\u9748', '\u907a\u5fd8\u4e4b\u5cf6\u591a\u7f85', '\u62c9\u65af\u5854\u5df4\u5fb7\u5b88\u9580\u4eba', '\u62c9\u65af\u5854\u5df4\u5fb7\u8fd1\u885b\u968a', '\u9ed1\u6697\u5996\u7cbe\u8b66\u885b(\u77db)', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u5341\u5b57\u5f13)', '\u9ed1\u6697\u5996\u7cbe\u76dc\u8cca', '\u9ed1\u6697\u5996\u7cbe\u8b66\u885b(\u5341\u5b57\u5f13)', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u96d9\u624b\u528d)', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u5f13)', '\u9ed1\u6697\u5996\u7cbe\u6cd5\u5e2b', '\u9ed1\u6697\u5996\u7cbe\u58eb\u5175', '\u6050\u6016\u7684\u5730\u7344\u72ac', '\u55ac', '\u95c7\u4e4b\u7cbe\u9748', '\u9ed1\u6697\u7cbe\u9748\u4f7f', '\u9b54\u718a', '\u51b7\u9177\u7684\u827e\u8389\u7d72', '\u827e\u8389\u7d72', '\u90aa\u60e1\u7684\u942e\u5200\u6b7b\u795e', '\u4e0d\u6b7b\u7684\u6728\u4e43\u4f0a\u738b', '\u6728\u4e43\u4f0a\u738b', '\u95c7\u9ed1\u7684\u9a0e\u58eb\u8303\u5fb7', '\u9a0e\u58eb\u8303\u5fb7', '\u9ed1\u6697\u5996\u7cbe\u5c07\u8ecd', '\u5730\u7344\u7684\u9ed1\u8c79', '\u9ed1\u6697\u5996\u7cbe\u5de1\u5b88', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u6cd5\u5e2b)', '\u9ed1\u6697\u5996\u7cbe\u9b54\u6cd5\u5b78\u5f92', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u528d)', '\u6b98\u66b4\u7684\u98df\u5c4d\u9b3c', '\u6df1\u6df5\u98df\u5c4d\u9b3c', '\u98df\u5c4d\u9b3c', '\u8c61\u7259\u5854\u5bc6\u5bc6', '\u90aa\u60e1\u5bc6\u5bc6', '\u50b2\u6162\u7684\u6f54\u5c3c\u65af\u5973\u738b', '\u626d\u66f2\u7684\u6f54\u5c3c\u65af\u5973\u738b', '\u5922\u5e7b\u4e4b\u5cf6\u6bba\u4eba\u8702', '\u95c7\u5f71\u683c\u7acb\u7279', '\u95c7\u7cbe\u9748\u738b', '\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54', '\u5c0f\u5e7b\u8c61\u773c\u9b54', '\u5922\u5e7b\u4e4b\u5cf6\u93a7\u7532\u5b88\u885b', '\u8c61\u7259\u5854\u708e\u9b54\u7684\u5974\u96b8', '\u5922\u5e7b\u4e4b\u5cf6\u8611\u83c7', '\u6050\u6016\u7684\u5438\u8840\u9b3c', '\u99ac\u6606\u65af\u5438\u8840\u9b3c', '\u7368\u89d2\u7378', '\u5922\u5e7b\u4e4b\u5cf6\u5927\u9b3c\u706b', '\u5730\u9748\u4e4b\u4e3b', '\u6df1\u6df5\u5730\u9748', '\u6df1\u6df5\u706b\u9748', '\u706b\u9748\u4e4b\u4e3b', '\u6df1\u6df5\u98a8\u9748', '\u98a8\u9748\u4e4b\u4e3b', '\u6c34\u9748\u4e4b\u4e3b', '\u6df1\u6df5\u6c34\u9748', '\u5922\u5e7b\u4e4b\u5cf6\u66b4\u8d70\u5154', '\u5922\u5e7b\u4e4b\u5cf6\u9b3c\u706b', '\u5922\u5e7b\u4e4b\u5cf6\u9583\u96fb\u7403', '\u8c61\u7259\u5854\u9583\u96fb\u7403', '\u8c61\u7259\u5854\u679c\u51cd\u602a', '\u708e\u9b54\u7684\u5206\u8eab', '\u8c61\u7259\u5854\u708e\u9b54\u4e4b\u5f71', '\u6885\u675c\u838e', '\u5c0f\u60e1\u9b54', '\u708e\u9b54\u7684\u5c0f\u60e1\u9b54', '\u8c61\u7259\u5854\u5c0f\u60e1\u9b54', '\u6b7b\u4ea1\u4e4b\u528d', '\u8c61\u7259\u5854\u6b7b\u4ea1\u4e4b\u528d', '\u4e0d\u6ec5\u7684\u5deb\u5996', '\u5f37\u76dc', '\u53e4\u4ee3\u5de8\u4eba', '\u5f37\u76dc\u982d\u76ee', '\u9aa8\u9f8d', '\u5947\u7f8e\u62c9', '\u8c61\u7259\u5854\u5947\u7f8e\u62c9', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u5927\u725b\u4eba', '\u6b98\u66b4\u7684\u53f2\u5df4\u6258', '\u8b8a\u5f62\u602a\u9996\u9818', '\u907a\u5fd8\u4e4b\u5cf6\u8b8a\u5f62\u602a', '\u9b54\u72fc', '\u5e7c\u9f8d', '\u5922\u9b58', '\u6050\u6016\u5922\u9b58', '\u8c61\u7259\u5854\u7ffc\u9b54', '\u706b\u7cbe\u9748\u738b', '\u6c34\u7cbe\u9748\u738b', '\u571f\u7cbe\u9748\u738b', '\u98a8\u7cbe\u9748\u738b', '\u5922\u5e7b\u4e4b\u5cf6\u706b\u7cbe\u9748\u738b', '\u5922\u5e7b\u4e4b\u5cf6\u6c34\u7cbe\u9748\u738b', '\u5922\u5e7b\u4e4b\u5cf6\u5730\u7cbe\u9748\u738b', '\u5922\u5e7b\u4e4b\u5cf6\u98a8\u7cbe\u9748\u738b', '\u706b\u4e4b\u7259', '\u98a8\u4e4b\u7259', '\u6c34\u4e4b\u7259', '\u5730\u4e4b\u7259', '\u51b0\u4eba', '\u5922\u5e7b\u4e4b\u5cf6\u51b0\u4eba', '\u827e\u723e\u6469\u58eb\u5175', '\u53d7\u8a5b\u5492\u7684\u827e\u723e\u6469\u58eb\u5175', '\u827e\u723e\u6469\u5c07\u8ecd', '\u53d7\u8a5b\u5492\u7684\u827e\u723e\u6469\u5c07\u8ecd', '\u92fc\u9435\u9ad8\u5d19', '\u6050\u6016\u7684\u92fc\u9435\u9ad8\u5d19', '\u8c61\u7259\u5854\u92fc\u9435\u9ad8\u5d19', '\u96ea\u602a', '\u51b0\u4e4b\u5973\u738b', '\u51b0\u4e4b\u5973\u738b\u4f8d\u5973', '\u51b0\u539f\u8001\u864e', '\u51b7\u9177\u51b0\u539f\u8001\u864e', '\u5922\u5e7b\u4e4b\u5cf6\u706b\u708e\u86cb', '\u6050\u6016\u7684\u706b\u708e\u86cb', '\u6697\u9ed1\u706b\u7130\u5f13\u7bad\u624b', '\u706b\u708e\u86cb', '\u706b\u7130\u5f13\u7bad\u624b', '\u706b\u7130\u963f\u897f\u5854\u57fa\u5967', '\u7206\u5f48\u82b1', '\u963f\u897f\u5854\u57fa\u5967', '\u96ea\u4eba', '\u9f8d\u8805', '\u4e0d\u6b7b\u9ce5', '\u4f0a\u5f17\u5229\u7279', '\u6050\u6016\u7684\u4f0a\u5f17\u5229\u7279', '\u706b\u7130\u70c8\u708e\u7378', '\u70c8\u708e\u7378', '\u6697\u9ed1\u706b\u7130\u6230\u58eb', '\u706b\u7130\u6230\u58eb', '\u5922\u5e7b\u4e4b\u5cf6\u706b\u8725\u8734', '\u6d77\u661f', '\u706b\u8725\u8734', '\u7194\u5ca9\u9ad8\u5d19', '\u9bca\u9b5a', '\u9f8d\u9f9c', '\u4eba\u9b5a', '\u4f0a\u840a\u514b\u9813', '\u594e\u65af\u5766\u4fee', '\u5e0c\u723e\u9edb\u65af', '\u6d3b\u93a7\u7532', '\u7a74\u5c45\u4eba', '\u86c7\u5973', '\u87f9\u4eba', '\u8b8a\u7a2e\u86c7\u5973', '\u8c61\u7259\u5854\u6d3b\u93a7\u7532', '\u8c61\u7259\u5854\u86c7\u5973', '\u907a\u5fd8\u4e4b\u5cf6\u86c7\u5973', '\u9f20\u4eba', '\u4e9e\u529b\u5b89', '\u4eba\u5f62\u6bad\u5c4d', '\u4f8f\u5112', '\u4f8f\u5112\u6230\u58eb', '\u4f9d\u8a69\u8482', '\u4f9d\u8a69\u8482\u516c\u4e3b', '\u514b\u7279', '\u51b0\u539f\u72fc\u4eba', '\u51b0\u77f3\u9ad8\u5d19', '\u5361\u53f8\u7279', '\u5361\u53f8\u7279\u738b', '\u5361\u58eb\u67cf', '\u5361\u745e', '\u53d7\u8a5b\u5492\u7684\u5996\u9b54\u6bad\u5c4d', '\u53f2\u5df4\u6258', '\u54c8\u58eb\u5947', '\u54c8\u67cf\u54e5\u5e03\u6797', '\u54c8\u7dad', '\u54e5\u5e03\u6797', '\u5730\u7344\u72ac', '\u5730\u9748', '\u590f\u6d1b\u4f2f', '\u591a\u773c\u602a', '\u591a\u7f85', '\u5922\u5e7b\u4e4b\u5cf6\u51b0\u77f3\u9ad8\u5d19', '\u5996\u9b54', '\u5996\u9b54\u5de1\u5b88', '\u5996\u9b54\u5f13\u7bad\u624b', '\u5996\u9b54\u6bad\u5c4d', '\u5996\u9b54\u6cd5\u5e2b', '\u5996\u9b54\u9b25\u58eb', '\u5b89\u5854\u745e\u65af', '\u5b89\u666e\u9577\u8001', '\u5bc6\u5bc6', '\u5de8\u4eba', '\u5de8\u4eba\u6230\u58eb', '\u5de8\u4eba\u9577\u8001', '\u5de8\u5927\u5175\u87fb', '\u5de8\u5927\u7a81\u64ca\u879e\u87fb', '\u5de8\u5927\u9c77\u9b5a', '\u5de8\u87fb', '\u5de8\u87fb\u5973\u7687', '\u5deb\u5e2b', '\u5df4\u5217\u65af', '\u5df4\u571f\u745f', '\u5df4\u62c9\u5361\u65af', '\u5df4\u98a8\u7279', '\u5f37\u5316\u5de8\u87fb', '\u601d\u514b\u5df4', '\u601d\u514b\u5df4\u5973\u7687', '\u602a\u624b', '\u6050\u6016\u7684\u6bad\u5c4d\u738b', '\u60e1\u9b54', '\u6697\u9ed1\u601d\u514b\u5df4\u5973\u7687', '\u6697\u9ed1\u840a\u80af', '\u6697\u9ed1\u9ed1\u9a0e\u58eb', '\u6708\u4e4b\u7cbe\u9748\u6b50\u8587', '\u6708\u5149\u6731\u5229\u5b89', '\u6731\u5229\u5b89', '\u675c\u8cd3\u72d7', '\u6797\u5fb7\u62dc\u723e', '\u683c\u5229\u82ac', '\u6b50\u5409', '\u6b50\u718a', '\u6b50\u8587', '\u6b7b\u4ea1\u7684\u53f8\u796d(\u5df4\u98a8\u7279)', '\u6b7b\u4ea1\u7684\u53f8\u796d(\u601d\u514b\u5df4)', '\u6b7b\u4ea1\u7684\u6bad\u5c4d\u738b', '\u6b7b\u4ea1\u9a0e\u58eb', '\u6b7b\u795e', '\u6b98\u66b4\u7684\u9ab7\u9acf\u65a7\u5175', '\u6b98\u66b4\u7684\u9ab7\u9acf\u69cd\u5175', '\u6b98\u66b4\u7684\u9ab7\u9acf\u795e\u5c04\u624b', '\u6b98\u66b4\u7684\u9ab7\u9acf\u9b25\u58eb', '\u6bd2\u880d', '\u6c61\u67d3\u7684\u5b89\u7279', '\u6c61\u67d3\u7684\u6f58', '\u6cd5\u5229\u6602', '\u6f02\u6d6e\u4e4b\u773c', '\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u968a(\u5df4\u98a8\u7279)', '\u706b\u7130\u4e4b\u9748\u9b42(\u7d05)', '\u706b\u7130\u4e4b\u9748\u9b42(\u85cd)', '\u708e\u9b54\u7684\u5df4\u5217\u65af', '\u708e\u9b54\u7684\u5df4\u98a8\u7279', '\u708e\u9b54\u7684\u601d\u514b\u5df4', '\u708e\u9b54\u7684\u601d\u514b\u5df4\u5973\u7687', '\u708e\u9b54\u7684\u60e1\u9b54', '\u718a', '\u7267\u7f8a\u72ac', '\u7279\u7f85\u65af\u738b\u5b50', '\u72fc', '\u72fc\u4eba', '\u7368\u773c\u5de8\u4eba', '\u7518\u5730\u5996\u9b54', '\u77f3\u982d\u9ad8\u5d19', '\u7d05\u9b3c\u9b42', '\u7d19\u4eba', '\u7f85\u5b5a\u5996\u9b54', '\u83ab\u59ae\u4e9e', '\u840a\u80af', '\u8611\u83c7', '\u8725\u8734\u4eba', '\u87d1\u8782\u4eba', '\u897f\u65af', '\u897f\u746a', '\u8b8a\u5f62\u602a', '\u8c61\u7259\u5854\u5df4\u5217\u65af\u4e4b\u5f71', '\u8c61\u7259\u5854\u5df4\u98a8\u7279\u4e4b\u5f71', '\u8c61\u7259\u5854\u60e1\u9b54\u4e4b\u5f71', '\u8c61\u7259\u5854\u6b7b\u795e', '\u8c61\u7259\u5854\u77f3\u982d\u9ad8\u5d19', '\u8c61\u7259\u5854\u7d19\u4eba', '\u8c61\u7259\u5854\u9577\u8005', '\u8c61\u7259\u5854\u9ed1\u9577\u8005', '\u8c61\u7259\u5854\u9ed1\u9b54\u6cd5\u5e2b', '\u5361\u9b6f\u5854', '\u5730\u7344\u5974\u96b8', '\u5de8\u5927\u5b88\u8b77\u879e\u87fb', '\u767d\u879e\u87fb\u7fa4', '\u5f37\u5316\u767d\u879e\u87fb\u7fa4', '\u5de8\u5927\u767d\u879e\u87fb', '\u5de8\u5927\u5f37\u5316\u767d\u879e\u87fb', '\u51b0\u9b54', '\u5e95\u6bd4\u65af \u5c16\u7891\u77f3\u5974', '\u5e95\u6bd4\u65af \u5c16\u7891\u77f3\u5974(\u9ed1)', '\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af', '\u5e95\u6bd4\u65af \u51f1\u6bd4\u65af(\u7d05)', '\u5e95\u6bd4\u65af \u51f1\u6bd4\u65af(\u9ed1)', '\u5e95\u6bd4\u65af \u8056\u7532\u87f2', '\u5e95\u6bd4\u65af \u8056\u7532\u87f2(\u85cd)', '\u5e95\u6bd4\u65af \u5df4\u65af', '\u5e95\u6bd4\u65af \u5df4\u65af(\u7d05)', '\u5e95\u6bd4\u65af \u66fc\u9640\u7f85\u8349', '\u5e95\u6bd4\u65af \u66fc\u9640\u7f85\u8349(\u767d)', '\u5e95\u6bd4\u65af \u963f\u52aa\u6bd4\u65af', '\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af', '\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af(\u9ed1)', '\u5e95\u6bd4\u65af \u963f\u52aa\u65af', '\u5e95\u6bd4\u65af \u963f\u52aa\u65af(\u9ed1)', '\u5e95\u6bd4\u65af \u5c3c\u8377\u65af', '\u5e95\u6bd4\u65af \u5c3c\u8377\u65af(\u85cd)', '\u5f71\u9b54', '\u8c61\u7259\u5854\u5f71\u9b54', '\u58ae\u843d\u7684\u53f8\u796d(\u4e00\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u4e8c\u968e)', '\u827e\u723e\u6469\u6cd5\u5e2b', '\u53d7\u8a5b\u5492\u7684\u827e\u723e\u6469\u6cd5\u5e2b', '\u72c2\u66b4\u7684\u6b50\u59c6', '\u6b50\u59c6\u6230\u58eb', '\u9b54\u8759\u8760', '\u58b3\u5893\u5b88\u8b77\u8005', '\u54c8\u6c40\u4e4b\u5f71', '\u9577\u8001\uff0e\u742a\u5a1c', '\u9577\u8001\uff0e\u5df4\u6d1b\u65af', '\u9577\u8001\uff0e\u5df4\u9678\u5fb7', '\u8cfd\u5c3c\u65af', '\u907a\u5fd8\u4e4b\u5cf6\u4e9e\u529b\u5b89', '\u907a\u5fd8\u4e4b\u5cf6\u5361\u53f8\u7279', '\u907a\u5fd8\u4e4b\u5cf6\u5361\u53f8\u7279\u738b', '\u907a\u5fd8\u4e4b\u5cf6\u54c8\u7dad', '\u907a\u5fd8\u4e4b\u5cf6\u590f\u6d1b\u4f2f', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u5927\u9c77\u9b5a', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u65a7\u725b\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u683c\u5229\u82ac', '\u907a\u5fd8\u4e4b\u5cf6\u6b50\u718a', '\u907a\u5fd8\u4e4b\u5cf6\u72fc\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u7368\u773c\u5de8\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u840a\u80af', '\u907a\u5fd8\u4e4b\u5cf6\u8725\u8734\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u90aa\u60e1\u8725\u8734', '\u907a\u5fd8\u4e4b\u5cf6\u93c8\u939a\u725b\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u963f\u9b6f\u5df4', '\u907a\u5fd8\u4e4b\u5cf6\u98db\u9f8d', '\u907a\u5fd8\u4e4b\u5cf6\u98df\u4eba\u5996\u7cbe', '\u907a\u5fd8\u4e4b\u5cf6\u98df\u4eba\u5996\u7cbe\u738b', '\u907a\u5fd8\u4e4b\u5cf6\u9c77\u9b5a', '\u907a\u5fd8\u4e4b\u5cf6\u9ed1\u6697\u7cbe\u9748', '\u90a3\u9b6f\u52a0\u5996\u9b54', '\u90aa\u60e1\u591a\u773c\u602a', '\u90aa\u60e1\u8725\u8734', '\u90fd\u9054\u746a\u62c9\u5996\u9b54', '\u92fc\u9435\u963f\u9813', '\u9577\u8001', '\u963f\u5410\u5df4\u5996\u9b54', '\u963f\u9813', '\u963f\u9b6f\u5df4', '\u98db\u9f8d', '\u98df\u4eba\u5996\u7cbe', '\u98df\u4eba\u5996\u7cbe\u738b', '\u99ac\u5eab\u723e', '\u9ab7\u9acf', '\u9ab7\u9acf\u5f13\u7bad\u624b', '\u9ab7\u9acf\u65a7\u624b', '\u9ab7\u9acf\u69cd\u5175', '\u9ab7\u9acf\u795e\u5c04\u624b', '\u9ab7\u9acf\u8b66\u885b', '\u9ab7\u9acf\u9b25\u58eb', '\u9b3c\u9b42', '\u9b54\u5973\u8cfd\u5c3c\u65af', '\u9b54\u6cd5\u5e2b\u55ac', '\u9c77\u9b5a', '\u9ed1\u6697\u7cbe\u9748', '\u9ed1\u9577\u8005', '\u9ed1\u9a0e\u58eb', '\u9ed1\u9a0e\u58eb\u641c\u7d22\u968a',   '\u8001\u864e', '\u8c93', '\u718a\u8c93', '\u9ad8\u9e97\u5e7c\u72ac', '\u6d63\u718a', '\u8056\u4f2f\u7d0d\u72ac', '\u72d0\u72f8', '\u66b4\u8d70\u5154', '\u5c0f\u7375\u72ac', '\u67ef\u5229', '\u888b\u9f20', '\u7334\u5b50',   '\u80af\u7279\u57ce\u9580', '\u98a8\u6728\u57ce\u9580', '\u6d77\u97f3\u57ce\u9580',   '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u9b25\u58eb', '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u6cd5\u5e2b', '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u9a0e\u58eb', '\u98df\u8150\u7378', '\u7279\u63d0\u65af', '\u7ffc\u9f8d', '\u5409\u723e\u5854\u65af', '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af',   '\u55da\u91dc', '\u61a4\u6012\u7684\u55da\u91dc', '\u938c\u9f2c', '\u938c\u9f2c\u9577\u5144', '\u8f46\u8f64\u9996', '\u5510\u5098\u5c0f\u50e7', '\u725b\u9b3c\u4e4b\u5b50', '\u6cb3\u7ae5', '\u8d64\u9b3c', '\u9752\u9b3c', '\u9d7a', '\u5929\u72d7', '\u963f\u4fee\u7f85\u50cf', '\u725b\u9b3c', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u7389\u85fb', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u4e5d\u5c3e', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u6bba\u751f\u77f3', '\u5de8\u5927\u9ab7\u9acf',   '\u5580\u746a\u5357', '\u5580\u746a\u7130', '\u5580\u746a\u5357\u738b', '\u5580\u746a\u7130\u738b', '\u5580\u746a\u738b', '\u5927\u5730\u8352\u9f8d', '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af', '\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af', '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af']);   
 
 
 
 
-const MOB_ANIM_BAKED_SHADOW = new Set(['食屍鬼', '殘暴的食屍鬼', '深淵食屍鬼', '妖魔', '妖魔弓箭手', '漂浮之眼', '人形殭屍', '長老', '象牙塔長者', '卡魯塔',   '肯特城門', '風木城門', '海音城門']);   
+const MOB_ANIM_BAKED_SHADOW = new Set(['\u98df\u5c4d\u9b3c', '\u6b98\u66b4\u7684\u98df\u5c4d\u9b3c', '\u6df1\u6df5\u98df\u5c4d\u9b3c', '\u5996\u9b54', '\u5996\u9b54\u5f13\u7bad\u624b', '\u6f02\u6d6e\u4e4b\u773c', '\u4eba\u5f62\u6bad\u5c4d', '\u9577\u8001', '\u8c61\u7259\u5854\u9577\u8005', '\u5361\u9b6f\u5854',   '\u80af\u7279\u57ce\u9580', '\u98a8\u6728\u57ce\u9580', '\u6d77\u97f3\u57ce\u9580']);   
 
-const MOB_SHADOW_TINT = new Set(['影魔', '象牙塔影魔']);
+const MOB_SHADOW_TINT = new Set(['\u5f71\u9b54', '\u8c61\u7259\u5854\u5f71\u9b54']);
 
-const MOB_ANIM_BIG = new Set(['遺忘之島飛龍', '哈維', '遺忘之島哈維', '希爾黛斯']);   
+const MOB_ANIM_BIG = new Set(['\u907a\u5fd8\u4e4b\u5cf6\u98db\u9f8d', '\u54c8\u7dad', '\u907a\u5fd8\u4e4b\u5cf6\u54c8\u7dad', '\u5e0c\u723e\u9edb\u65af']);   
 
 
 const MOB_ANIM_SMALL = new Set([]);
 
 
 
-const MOB_ANIM_SPRITE_SHADOW = new Set([  '老虎', '貓', '熊貓', '高麗幼犬', '浣熊', '聖伯納犬', '狐狸', '暴走兔', '小獵犬', '柯利', '袋鼠', '猴子',   '提卡爾杰弗雷庫(雄)', '提卡爾杰弗雷庫(雌)', '提卡爾艾庫卡伊拉(藍)', '提卡爾艾庫卡伊拉(黃)', '提卡爾艾庫尤卡(白)', '提卡爾艾庫尤卡(藍)', '提卡爾艾庫巴拉', '提卡爾艾庫巴拉(紅)', '提卡爾艾庫艾托', '提卡爾艾庫艾托(枯竭)', '提卡爾艾庫阿茲特', '提卡爾艾庫阿茲特(黃)', '提卡爾薩德司卡(紅)', '提卡爾薩德司卡(紫)', '提卡爾薩德提歐(藍)', '提卡爾薩德提歐(黃)', '提卡爾薩德泥偶', '提卡爾薩德泥偶(黑)', '長老．巴塔斯','長老．艾迪爾', '長老．安迪斯', '長老．拉曼斯', '長老．泰瑪斯', '狂暴的歐姆裝甲兵', '重裝歐姆戰士', '血色術士', '長老隨從', '魂騎士', '闇黑君王', '地獄束縛犬', '地元素守護者', '火元素守護者', '血騎士', '拉斯塔巴德近衛隊隊長', '歐姆民兵', '混沌', '死亡', '混沌的司祭(野獸)', '冥法軍王海露拜', '暗殺軍王史雷佛', '混沌的司祭(飛翼)', '墳墓守護者法師', '海賊骷髏首領', '德雷克', '巨大墳墓守護者', '水元素守護者', '風元素守護者', '狂野毒牙', '狂野之毒', '狂野之魔', '高等蜥蜴人', '海賊骷髏士兵', '海賊骷髏刀手', '海賊骷髏', '曼波兔', '重裝蜥蜴人', '狂暴蜥蜴人', '奇異鸚鵡', '藍尾蜥蜴', '墮落', '墳墓守護者騎士', '火焰之魔法師', '墮落的司祭(三階)', '墮落的司祭(四階)', '墮落的司祭(五階)', '魔族暗殺團', '黑暗棲林者', '法令軍王蕾雅', '黑法師', '喚獸師', '魔獸軍王巴蘭卡', '黑暗復仇者', '金屬蜈蚣', '犰狳', '歐姆', '歐姆裝甲兵', '深淵弓箭手', '石頭高崙', '象牙塔石頭高崙', '黑虎', '藏寶箱', '受詛咒的馴獸師', '拉斯塔巴德馴獸師', '馴獸師', '遺忘之島多羅', '月之精靈歐薇', '歐薇', '拉斯塔巴德守門人', '拉斯塔巴德近衛隊', '黑暗妖精警衛(矛)', '黑暗妖精殘兵(十字弓)', '黑暗妖精盜賊', '黑暗妖精警衛(十字弓)', '黑暗妖精殘兵(雙手劍)', '黑暗妖精殘兵(弓)', '黑暗妖精法師', '黑暗妖精士兵', '恐怖的地獄犬', '喬', '黑暗精靈使', '魔熊', '特羅斯王子', '依詩蒂公主', '依詩蒂', '冷酷的艾莉絲', '艾莉絲', '阿頓', '鋼鐵阿頓', '邪惡的鐮刀死神', '不死的木乃伊王', '木乃伊王', '闇黑的騎士范德', '騎士范德', '黑暗妖精將軍', '地獄的黑豹', '黑暗妖精巡守', '黑暗妖精殘兵(法師)', '黑暗妖精魔法學徒', '黑暗妖精殘兵(劍)', '象牙塔密密', '邪惡密密', '傲慢的潔尼斯女王', '扭曲的潔尼斯女王', '夢幻之島殺人蜂', '闇影格立特', '不幸的幻象眼魔', '小幻象眼魔', '夢幻之島鎧甲守衛', '象牙塔炎魔的奴隸', '夢幻之島蘑菇', '恐怖的殭屍王', '死亡的殭屍王', '恐怖的吸血鬼', '馬昆斯吸血鬼', '獨角獸', '夢幻之島暴走兔', '象牙塔果凍怪', '林德拜爾', '炎魔的分身', '象牙塔炎魔之影', '梅杜莎', '小惡魔', '炎魔的小惡魔', '象牙塔小惡魔', '死亡之劍', '象牙塔死亡之劍', '不滅的巫妖', '強盜', '古代巨人', '強盜頭目', '骨龍', '奇美拉', '象牙塔奇美拉', '遺忘之島巨大牛人', '變形怪', '哈士奇', '變形怪首領', '遺忘之島變形怪', '魔狼', '幼龍', '夢魘', '恐怖夢魘', '象牙塔翼魔', '冰人', '夢幻之島冰人', '艾爾摩士兵', '受詛咒的艾爾摩士兵', '艾爾摩將軍', '受詛咒的艾爾摩將軍', '鋼鐵高崙', '恐怖的鋼鐵高崙', '象牙塔鋼鐵高崙', '雪怪', '冰之女王', '冰之女王侍女', '冰原老虎', '冷酷冰原老虎', '夢幻之島火炎蛋', '恐怖的火炎蛋', '暗黑火焰弓箭手', '火炎蛋', '火焰弓箭手', '火焰阿西塔基奧', '爆彈花', '阿西塔基奧', '雪人', '龍蠅', '巴拉卡斯', '不死鳥', '伊弗利特', '恐怖的伊弗利特', '火焰烈炎獸', '烈炎獸', '暗黑火焰戰士', '火焰戰士', '夢幻之島火蜥蜴', '海星', '火蜥蜴', '熔岩高崙', '鯊魚', '龍龜', '熊', '人魚', '伊萊克頓', '奎斯坦修', '希爾黛斯', '活鎧甲', '穴居人', '蛇女', '蟹人', '變種蛇女', '象牙塔活鎧甲', '象牙塔蛇女', '遺忘之島蛇女', '鼠人', '法利昂', '蟑螂人', '亞力安', '侏儒戰士', '克特', '冰原狼人', '冰石高崙', '卡司特', '卡司特王', '卡士柏', '卡瑞', '受詛咒的妖魔殭屍', '史巴托', '殘暴的史巴托', '哈柏哥布林', '哈維', '哥布林', '地獄犬', '地靈', '多眼怪', '多羅', '夢幻之島冰石高崙', '妖魔巡守', '妖魔殭屍', '妖魔法師', '安塔瑞斯', '安普長老', '密密', '巨人', '巨人戰士', '巨人長老', '巨大兵蟻', '巨大突擊螞蟻', '巨大鱷魚', '巨蟻', '巨蟻女皇', '巫師', '巴列斯', '巴土瑟', '巴風特', '強化巨蟻', '思克巴', '思克巴女皇', '怪手', '惡魔', '暗黑思克巴女皇', '暗黑萊肯', '暗黑黑騎士', '月光朱利安', '朱利安', '杜賓狗', '格利芬', '歐吉', '歐熊', '死亡的司祭(巴風特)', '死亡的司祭(思克巴)', '死亡騎士', '死神', '殘暴的骷髏斧兵', '殘暴的骷髏槍兵', '殘暴的骷髏神射手', '殘暴的骷髏鬥士', '毒蠍', '污染的安特', '污染的潘', '火焰之影親衛隊(巴風特)', '火焰之靈魂(紅)', '火焰之靈魂(藍)', '炎魔的巴列斯', '炎魔的巴風特', '炎魔的思克巴', '炎魔的思克巴女皇', '炎魔的惡魔', '牧羊犬', '狼', '狼人', '獨眼巨人', '甘地妖魔', '紅鬼魂', '紙人', '羅孚妖魔', '莫妮亞', '萊肯', '蘑菇', '蜥蜴人', '西斯', '西瑪', '象牙塔巴列斯之影', '象牙塔巴風特之影', '象牙塔惡魔之影', '象牙塔死神', '象牙塔紙人', '象牙塔黑長者', '象牙塔黑魔法師', '地獄奴隸', '巨大守護螞蟻', '白螞蟻群', '強化白螞蟻群', '巨大白螞蟻', '巨大強化白螞蟻', '冰魔', '底比斯 尖碑石奴', '底比斯 尖碑石奴(黑)', '底比斯 賀洛斯', '底比斯 凱比斯(紅)', '底比斯 凱比斯(黑)', '底比斯 聖甲蟲', '底比斯 聖甲蟲(藍)', '底比斯 巴斯', '底比斯 巴斯(紅)', '底比斯 曼陀羅草', '底比斯 曼陀羅草(白)', '底比斯 阿努比斯', '底比斯 斯芬克斯', '底比斯 斯芬克斯(黑)', '底比斯 阿努斯', '底比斯 阿努斯(黑)', '底比斯 尼荷斯', '底比斯 尼荷斯(藍)', '墮落的司祭(一階)', '墮落的司祭(二階)', '艾爾摩法師', '受詛咒的艾爾摩法師', '狂暴的歐姆', '歐姆戰士', '魔蝙蝠', '墳墓守護者', '哈汀之影', '長老．琪娜', '長老．巴洛斯', '長老．巴陸德', '賽尼斯', '遺忘之島亞力安', '遺忘之島卡司特', '遺忘之島卡司特王', '遺忘之島哈維', '遺忘之島巨大鱷魚', '遺忘之島巨斧牛人', '遺忘之島格利芬', '遺忘之島歐熊', '遺忘之島狼人', '遺忘之島獨眼巨人', '遺忘之島萊肯', '遺忘之島蜥蜴人', '遺忘之島邪惡蜥蜴', '遺忘之島鏈鎚牛人', '遺忘之島阿魯巴', '遺忘之島飛龍', '遺忘之島食人妖精', '遺忘之島食人妖精王', '遺忘之島鱷魚', '遺忘之島黑暗精靈', '那魯加妖魔', '邪惡多眼怪', '邪惡蜥蜴', '都達瑪拉妖魔', '阿吐巴妖魔', '阿魯巴', '飛龍', '食人妖精', '食人妖精王', '馬庫爾', '骷髏', '骷髏弓箭手', '骷髏斧手', '骷髏槍兵', '骷髏神射手', '骷髏警衛', '骷髏鬥士', '鬼魂', '魔女賽尼斯', '魔法師喬', '鱷魚', '黑暗精靈', '黑長者', '黑騎士', '黑騎士搜索隊',   '受詛咒的黑暗妖精鬥士', '受詛咒的黑暗妖精法師', '受詛咒的黑暗妖精騎士', '食腐獸', '特提斯', '翼龍', '吉爾塔斯', '真‧死亡騎士 冥皇丹特斯',   '嗚釜', '憤怒的嗚釜', '鎌鼬', '鎌鼬長兄', '轆轤首', '唐傘小僧', '牛鬼之子', '河童', '赤鬼', '青鬼', '鵺', '天狗', '阿修羅像', '牛鬼', '白面金毛九尾狐・玉藻', '白面金毛九尾狐・九尾', '白面金毛九尾狐・殺生石', '巨大骷髏',   '喀瑪南', '喀瑪焰', '喀瑪南王', '喀瑪焰王', '喀瑪王', '大地荒龍', '被侵蝕的安塔瑞斯', '被侵蝕的狂怒安塔瑞斯', '被侵蝕的瘋狂安塔瑞斯']);   
+const MOB_ANIM_SPRITE_SHADOW = new Set([  '\u8001\u864e', '\u8c93', '\u718a\u8c93', '\u9ad8\u9e97\u5e7c\u72ac', '\u6d63\u718a', '\u8056\u4f2f\u7d0d\u72ac', '\u72d0\u72f8', '\u66b4\u8d70\u5154', '\u5c0f\u7375\u72ac', '\u67ef\u5229', '\u888b\u9f20', '\u7334\u5b50',   '\u63d0\u5361\u723e\u6770\u5f17\u96f7\u5eab(\u96c4)', '\u63d0\u5361\u723e\u6770\u5f17\u96f7\u5eab(\u96cc)', '\u63d0\u5361\u723e\u827e\u5eab\u5361\u4f0a\u62c9(\u85cd)', '\u63d0\u5361\u723e\u827e\u5eab\u5361\u4f0a\u62c9(\u9ec3)', '\u63d0\u5361\u723e\u827e\u5eab\u5c24\u5361(\u767d)', '\u63d0\u5361\u723e\u827e\u5eab\u5c24\u5361(\u85cd)', '\u63d0\u5361\u723e\u827e\u5eab\u5df4\u62c9', '\u63d0\u5361\u723e\u827e\u5eab\u5df4\u62c9(\u7d05)', '\u63d0\u5361\u723e\u827e\u5eab\u827e\u6258', '\u63d0\u5361\u723e\u827e\u5eab\u827e\u6258(\u67af\u7aed)', '\u63d0\u5361\u723e\u827e\u5eab\u963f\u8332\u7279', '\u63d0\u5361\u723e\u827e\u5eab\u963f\u8332\u7279(\u9ec3)', '\u63d0\u5361\u723e\u85a9\u5fb7\u53f8\u5361(\u7d05)', '\u63d0\u5361\u723e\u85a9\u5fb7\u53f8\u5361(\u7d2b)', '\u63d0\u5361\u723e\u85a9\u5fb7\u63d0\u6b50(\u85cd)', '\u63d0\u5361\u723e\u85a9\u5fb7\u63d0\u6b50(\u9ec3)', '\u63d0\u5361\u723e\u85a9\u5fb7\u6ce5\u5076', '\u63d0\u5361\u723e\u85a9\u5fb7\u6ce5\u5076(\u9ed1)', '\u9577\u8001\uff0e\u5df4\u5854\u65af','\u9577\u8001\uff0e\u827e\u8fea\u723e', '\u9577\u8001\uff0e\u5b89\u8fea\u65af', '\u9577\u8001\uff0e\u62c9\u66fc\u65af', '\u9577\u8001\uff0e\u6cf0\u746a\u65af', '\u72c2\u66b4\u7684\u6b50\u59c6\u88dd\u7532\u5175', '\u91cd\u88dd\u6b50\u59c6\u6230\u58eb', '\u8840\u8272\u8853\u58eb', '\u9577\u8001\u96a8\u5f9e', '\u9b42\u9a0e\u58eb', '\u95c7\u9ed1\u541b\u738b', '\u5730\u7344\u675f\u7e1b\u72ac', '\u5730\u5143\u7d20\u5b88\u8b77\u8005', '\u706b\u5143\u7d20\u5b88\u8b77\u8005', '\u8840\u9a0e\u58eb', '\u62c9\u65af\u5854\u5df4\u5fb7\u8fd1\u885b\u968a\u968a\u9577', '\u6b50\u59c6\u6c11\u5175', '\u6df7\u6c8c', '\u6b7b\u4ea1', '\u6df7\u6c8c\u7684\u53f8\u796d(\u91ce\u7378)', '\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc', '\u6697\u6bba\u8ecd\u738b\u53f2\u96f7\u4f5b', '\u6df7\u6c8c\u7684\u53f8\u796d(\u98db\u7ffc)', '\u58b3\u5893\u5b88\u8b77\u8005\u6cd5\u5e2b', '\u6d77\u8cca\u9ab7\u9acf\u9996\u9818', '\u5fb7\u96f7\u514b', '\u5de8\u5927\u58b3\u5893\u5b88\u8b77\u8005', '\u6c34\u5143\u7d20\u5b88\u8b77\u8005', '\u98a8\u5143\u7d20\u5b88\u8b77\u8005', '\u72c2\u91ce\u6bd2\u7259', '\u72c2\u91ce\u4e4b\u6bd2', '\u72c2\u91ce\u4e4b\u9b54', '\u9ad8\u7b49\u8725\u8734\u4eba', '\u6d77\u8cca\u9ab7\u9acf\u58eb\u5175', '\u6d77\u8cca\u9ab7\u9acf\u5200\u624b', '\u6d77\u8cca\u9ab7\u9acf', '\u66fc\u6ce2\u5154', '\u91cd\u88dd\u8725\u8734\u4eba', '\u72c2\u66b4\u8725\u8734\u4eba', '\u5947\u7570\u9e1a\u9d61', '\u85cd\u5c3e\u8725\u8734', '\u58ae\u843d', '\u58b3\u5893\u5b88\u8b77\u8005\u9a0e\u58eb', '\u706b\u7130\u4e4b\u9b54\u6cd5\u5e2b', '\u58ae\u843d\u7684\u53f8\u796d(\u4e09\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u56db\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u4e94\u968e)', '\u9b54\u65cf\u6697\u6bba\u5718', '\u9ed1\u6697\u68f2\u6797\u8005', '\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5', '\u9ed1\u6cd5\u5e2b', '\u559a\u7378\u5e2b', '\u9b54\u7378\u8ecd\u738b\u5df4\u862d\u5361', '\u9ed1\u6697\u5fa9\u4ec7\u8005', '\u91d1\u5c6c\u8708\u86a3', '\u72b0\u72f3', '\u6b50\u59c6', '\u6b50\u59c6\u88dd\u7532\u5175', '\u6df1\u6df5\u5f13\u7bad\u624b', '\u77f3\u982d\u9ad8\u5d19', '\u8c61\u7259\u5854\u77f3\u982d\u9ad8\u5d19', '\u9ed1\u864e', '\u85cf\u5bf6\u7bb1', '\u53d7\u8a5b\u5492\u7684\u99b4\u7378\u5e2b', '\u62c9\u65af\u5854\u5df4\u5fb7\u99b4\u7378\u5e2b', '\u99b4\u7378\u5e2b', '\u907a\u5fd8\u4e4b\u5cf6\u591a\u7f85', '\u6708\u4e4b\u7cbe\u9748\u6b50\u8587', '\u6b50\u8587', '\u62c9\u65af\u5854\u5df4\u5fb7\u5b88\u9580\u4eba', '\u62c9\u65af\u5854\u5df4\u5fb7\u8fd1\u885b\u968a', '\u9ed1\u6697\u5996\u7cbe\u8b66\u885b(\u77db)', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u5341\u5b57\u5f13)', '\u9ed1\u6697\u5996\u7cbe\u76dc\u8cca', '\u9ed1\u6697\u5996\u7cbe\u8b66\u885b(\u5341\u5b57\u5f13)', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u96d9\u624b\u528d)', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u5f13)', '\u9ed1\u6697\u5996\u7cbe\u6cd5\u5e2b', '\u9ed1\u6697\u5996\u7cbe\u58eb\u5175', '\u6050\u6016\u7684\u5730\u7344\u72ac', '\u55ac', '\u9ed1\u6697\u7cbe\u9748\u4f7f', '\u9b54\u718a', '\u7279\u7f85\u65af\u738b\u5b50', '\u4f9d\u8a69\u8482\u516c\u4e3b', '\u4f9d\u8a69\u8482', '\u51b7\u9177\u7684\u827e\u8389\u7d72', '\u827e\u8389\u7d72', '\u963f\u9813', '\u92fc\u9435\u963f\u9813', '\u90aa\u60e1\u7684\u942e\u5200\u6b7b\u795e', '\u4e0d\u6b7b\u7684\u6728\u4e43\u4f0a\u738b', '\u6728\u4e43\u4f0a\u738b', '\u95c7\u9ed1\u7684\u9a0e\u58eb\u8303\u5fb7', '\u9a0e\u58eb\u8303\u5fb7', '\u9ed1\u6697\u5996\u7cbe\u5c07\u8ecd', '\u5730\u7344\u7684\u9ed1\u8c79', '\u9ed1\u6697\u5996\u7cbe\u5de1\u5b88', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u6cd5\u5e2b)', '\u9ed1\u6697\u5996\u7cbe\u9b54\u6cd5\u5b78\u5f92', '\u9ed1\u6697\u5996\u7cbe\u6b98\u5175(\u528d)', '\u8c61\u7259\u5854\u5bc6\u5bc6', '\u90aa\u60e1\u5bc6\u5bc6', '\u50b2\u6162\u7684\u6f54\u5c3c\u65af\u5973\u738b', '\u626d\u66f2\u7684\u6f54\u5c3c\u65af\u5973\u738b', '\u5922\u5e7b\u4e4b\u5cf6\u6bba\u4eba\u8702', '\u95c7\u5f71\u683c\u7acb\u7279', '\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54', '\u5c0f\u5e7b\u8c61\u773c\u9b54', '\u5922\u5e7b\u4e4b\u5cf6\u93a7\u7532\u5b88\u885b', '\u8c61\u7259\u5854\u708e\u9b54\u7684\u5974\u96b8', '\u5922\u5e7b\u4e4b\u5cf6\u8611\u83c7', '\u6050\u6016\u7684\u6bad\u5c4d\u738b', '\u6b7b\u4ea1\u7684\u6bad\u5c4d\u738b', '\u6050\u6016\u7684\u5438\u8840\u9b3c', '\u99ac\u6606\u65af\u5438\u8840\u9b3c', '\u7368\u89d2\u7378', '\u5922\u5e7b\u4e4b\u5cf6\u66b4\u8d70\u5154', '\u8c61\u7259\u5854\u679c\u51cd\u602a', '\u6797\u5fb7\u62dc\u723e', '\u708e\u9b54\u7684\u5206\u8eab', '\u8c61\u7259\u5854\u708e\u9b54\u4e4b\u5f71', '\u6885\u675c\u838e', '\u5c0f\u60e1\u9b54', '\u708e\u9b54\u7684\u5c0f\u60e1\u9b54', '\u8c61\u7259\u5854\u5c0f\u60e1\u9b54', '\u6b7b\u4ea1\u4e4b\u528d', '\u8c61\u7259\u5854\u6b7b\u4ea1\u4e4b\u528d', '\u4e0d\u6ec5\u7684\u5deb\u5996', '\u5f37\u76dc', '\u53e4\u4ee3\u5de8\u4eba', '\u5f37\u76dc\u982d\u76ee', '\u9aa8\u9f8d', '\u5947\u7f8e\u62c9', '\u8c61\u7259\u5854\u5947\u7f8e\u62c9', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u5927\u725b\u4eba', '\u8b8a\u5f62\u602a', '\u54c8\u58eb\u5947', '\u8b8a\u5f62\u602a\u9996\u9818', '\u907a\u5fd8\u4e4b\u5cf6\u8b8a\u5f62\u602a', '\u9b54\u72fc', '\u5e7c\u9f8d', '\u5922\u9b58', '\u6050\u6016\u5922\u9b58', '\u8c61\u7259\u5854\u7ffc\u9b54', '\u51b0\u4eba', '\u5922\u5e7b\u4e4b\u5cf6\u51b0\u4eba', '\u827e\u723e\u6469\u58eb\u5175', '\u53d7\u8a5b\u5492\u7684\u827e\u723e\u6469\u58eb\u5175', '\u827e\u723e\u6469\u5c07\u8ecd', '\u53d7\u8a5b\u5492\u7684\u827e\u723e\u6469\u5c07\u8ecd', '\u92fc\u9435\u9ad8\u5d19', '\u6050\u6016\u7684\u92fc\u9435\u9ad8\u5d19', '\u8c61\u7259\u5854\u92fc\u9435\u9ad8\u5d19', '\u96ea\u602a', '\u51b0\u4e4b\u5973\u738b', '\u51b0\u4e4b\u5973\u738b\u4f8d\u5973', '\u51b0\u539f\u8001\u864e', '\u51b7\u9177\u51b0\u539f\u8001\u864e', '\u5922\u5e7b\u4e4b\u5cf6\u706b\u708e\u86cb', '\u6050\u6016\u7684\u706b\u708e\u86cb', '\u6697\u9ed1\u706b\u7130\u5f13\u7bad\u624b', '\u706b\u708e\u86cb', '\u706b\u7130\u5f13\u7bad\u624b', '\u706b\u7130\u963f\u897f\u5854\u57fa\u5967', '\u7206\u5f48\u82b1', '\u963f\u897f\u5854\u57fa\u5967', '\u96ea\u4eba', '\u9f8d\u8805', '\u5df4\u62c9\u5361\u65af', '\u4e0d\u6b7b\u9ce5', '\u4f0a\u5f17\u5229\u7279', '\u6050\u6016\u7684\u4f0a\u5f17\u5229\u7279', '\u706b\u7130\u70c8\u708e\u7378', '\u70c8\u708e\u7378', '\u6697\u9ed1\u706b\u7130\u6230\u58eb', '\u706b\u7130\u6230\u58eb', '\u5922\u5e7b\u4e4b\u5cf6\u706b\u8725\u8734', '\u6d77\u661f', '\u706b\u8725\u8734', '\u7194\u5ca9\u9ad8\u5d19', '\u9bca\u9b5a', '\u9f8d\u9f9c', '\u718a', '\u4eba\u9b5a', '\u4f0a\u840a\u514b\u9813', '\u594e\u65af\u5766\u4fee', '\u5e0c\u723e\u9edb\u65af', '\u6d3b\u93a7\u7532', '\u7a74\u5c45\u4eba', '\u86c7\u5973', '\u87f9\u4eba', '\u8b8a\u7a2e\u86c7\u5973', '\u8c61\u7259\u5854\u6d3b\u93a7\u7532', '\u8c61\u7259\u5854\u86c7\u5973', '\u907a\u5fd8\u4e4b\u5cf6\u86c7\u5973', '\u9f20\u4eba', '\u6cd5\u5229\u6602', '\u87d1\u8782\u4eba', '\u4e9e\u529b\u5b89', '\u4f8f\u5112\u6230\u58eb', '\u514b\u7279', '\u51b0\u539f\u72fc\u4eba', '\u51b0\u77f3\u9ad8\u5d19', '\u5361\u53f8\u7279', '\u5361\u53f8\u7279\u738b', '\u5361\u58eb\u67cf', '\u5361\u745e', '\u53d7\u8a5b\u5492\u7684\u5996\u9b54\u6bad\u5c4d', '\u53f2\u5df4\u6258', '\u6b98\u66b4\u7684\u53f2\u5df4\u6258', '\u54c8\u67cf\u54e5\u5e03\u6797', '\u54c8\u7dad', '\u54e5\u5e03\u6797', '\u5730\u7344\u72ac', '\u5730\u9748', '\u591a\u773c\u602a', '\u591a\u7f85', '\u5922\u5e7b\u4e4b\u5cf6\u51b0\u77f3\u9ad8\u5d19', '\u5996\u9b54\u5de1\u5b88', '\u5996\u9b54\u6bad\u5c4d', '\u5996\u9b54\u6cd5\u5e2b', '\u5b89\u5854\u745e\u65af', '\u5b89\u666e\u9577\u8001', '\u5bc6\u5bc6', '\u5de8\u4eba', '\u5de8\u4eba\u6230\u58eb', '\u5de8\u4eba\u9577\u8001', '\u5de8\u5927\u5175\u87fb', '\u5de8\u5927\u7a81\u64ca\u879e\u87fb', '\u5de8\u5927\u9c77\u9b5a', '\u5de8\u87fb', '\u5de8\u87fb\u5973\u7687', '\u5deb\u5e2b', '\u5df4\u5217\u65af', '\u5df4\u571f\u745f', '\u5df4\u98a8\u7279', '\u5f37\u5316\u5de8\u87fb', '\u601d\u514b\u5df4', '\u601d\u514b\u5df4\u5973\u7687', '\u602a\u624b', '\u60e1\u9b54', '\u6697\u9ed1\u601d\u514b\u5df4\u5973\u7687', '\u6697\u9ed1\u840a\u80af', '\u6697\u9ed1\u9ed1\u9a0e\u58eb', '\u6708\u5149\u6731\u5229\u5b89', '\u6731\u5229\u5b89', '\u675c\u8cd3\u72d7', '\u683c\u5229\u82ac', '\u6b50\u5409', '\u6b50\u718a', '\u6b7b\u4ea1\u7684\u53f8\u796d(\u5df4\u98a8\u7279)', '\u6b7b\u4ea1\u7684\u53f8\u796d(\u601d\u514b\u5df4)', '\u6b7b\u4ea1\u9a0e\u58eb', '\u6b7b\u795e', '\u6b98\u66b4\u7684\u9ab7\u9acf\u65a7\u5175', '\u6b98\u66b4\u7684\u9ab7\u9acf\u69cd\u5175', '\u6b98\u66b4\u7684\u9ab7\u9acf\u795e\u5c04\u624b', '\u6b98\u66b4\u7684\u9ab7\u9acf\u9b25\u58eb', '\u6bd2\u880d', '\u6c61\u67d3\u7684\u5b89\u7279', '\u6c61\u67d3\u7684\u6f58', '\u706b\u7130\u4e4b\u5f71\u89aa\u885b\u968a(\u5df4\u98a8\u7279)', '\u706b\u7130\u4e4b\u9748\u9b42(\u7d05)', '\u706b\u7130\u4e4b\u9748\u9b42(\u85cd)', '\u708e\u9b54\u7684\u5df4\u5217\u65af', '\u708e\u9b54\u7684\u5df4\u98a8\u7279', '\u708e\u9b54\u7684\u601d\u514b\u5df4', '\u708e\u9b54\u7684\u601d\u514b\u5df4\u5973\u7687', '\u708e\u9b54\u7684\u60e1\u9b54', '\u7267\u7f8a\u72ac', '\u72fc', '\u72fc\u4eba', '\u7368\u773c\u5de8\u4eba', '\u7518\u5730\u5996\u9b54', '\u7d05\u9b3c\u9b42', '\u7d19\u4eba', '\u7f85\u5b5a\u5996\u9b54', '\u83ab\u59ae\u4e9e', '\u840a\u80af', '\u8611\u83c7', '\u8725\u8734\u4eba', '\u897f\u65af', '\u897f\u746a', '\u8c61\u7259\u5854\u5df4\u5217\u65af\u4e4b\u5f71', '\u8c61\u7259\u5854\u5df4\u98a8\u7279\u4e4b\u5f71', '\u8c61\u7259\u5854\u60e1\u9b54\u4e4b\u5f71', '\u8c61\u7259\u5854\u6b7b\u795e', '\u8c61\u7259\u5854\u7d19\u4eba', '\u8c61\u7259\u5854\u9ed1\u9577\u8005', '\u8c61\u7259\u5854\u9ed1\u9b54\u6cd5\u5e2b', '\u5730\u7344\u5974\u96b8', '\u5de8\u5927\u5b88\u8b77\u879e\u87fb', '\u767d\u879e\u87fb\u7fa4', '\u5f37\u5316\u767d\u879e\u87fb\u7fa4', '\u5de8\u5927\u767d\u879e\u87fb', '\u5de8\u5927\u5f37\u5316\u767d\u879e\u87fb', '\u51b0\u9b54', '\u5e95\u6bd4\u65af \u5c16\u7891\u77f3\u5974', '\u5e95\u6bd4\u65af \u5c16\u7891\u77f3\u5974(\u9ed1)', '\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af', '\u5e95\u6bd4\u65af \u51f1\u6bd4\u65af(\u7d05)', '\u5e95\u6bd4\u65af \u51f1\u6bd4\u65af(\u9ed1)', '\u5e95\u6bd4\u65af \u8056\u7532\u87f2', '\u5e95\u6bd4\u65af \u8056\u7532\u87f2(\u85cd)', '\u5e95\u6bd4\u65af \u5df4\u65af', '\u5e95\u6bd4\u65af \u5df4\u65af(\u7d05)', '\u5e95\u6bd4\u65af \u66fc\u9640\u7f85\u8349', '\u5e95\u6bd4\u65af \u66fc\u9640\u7f85\u8349(\u767d)', '\u5e95\u6bd4\u65af \u963f\u52aa\u6bd4\u65af', '\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af', '\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af(\u9ed1)', '\u5e95\u6bd4\u65af \u963f\u52aa\u65af', '\u5e95\u6bd4\u65af \u963f\u52aa\u65af(\u9ed1)', '\u5e95\u6bd4\u65af \u5c3c\u8377\u65af', '\u5e95\u6bd4\u65af \u5c3c\u8377\u65af(\u85cd)', '\u58ae\u843d\u7684\u53f8\u796d(\u4e00\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u4e8c\u968e)', '\u827e\u723e\u6469\u6cd5\u5e2b', '\u53d7\u8a5b\u5492\u7684\u827e\u723e\u6469\u6cd5\u5e2b', '\u72c2\u66b4\u7684\u6b50\u59c6', '\u6b50\u59c6\u6230\u58eb', '\u9b54\u8759\u8760', '\u58b3\u5893\u5b88\u8b77\u8005', '\u54c8\u6c40\u4e4b\u5f71', '\u9577\u8001\uff0e\u742a\u5a1c', '\u9577\u8001\uff0e\u5df4\u6d1b\u65af', '\u9577\u8001\uff0e\u5df4\u9678\u5fb7', '\u8cfd\u5c3c\u65af', '\u907a\u5fd8\u4e4b\u5cf6\u4e9e\u529b\u5b89', '\u907a\u5fd8\u4e4b\u5cf6\u5361\u53f8\u7279', '\u907a\u5fd8\u4e4b\u5cf6\u5361\u53f8\u7279\u738b', '\u907a\u5fd8\u4e4b\u5cf6\u54c8\u7dad', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u5927\u9c77\u9b5a', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u65a7\u725b\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u683c\u5229\u82ac', '\u907a\u5fd8\u4e4b\u5cf6\u6b50\u718a', '\u907a\u5fd8\u4e4b\u5cf6\u72fc\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u7368\u773c\u5de8\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u840a\u80af', '\u907a\u5fd8\u4e4b\u5cf6\u8725\u8734\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u90aa\u60e1\u8725\u8734', '\u907a\u5fd8\u4e4b\u5cf6\u93c8\u939a\u725b\u4eba', '\u907a\u5fd8\u4e4b\u5cf6\u963f\u9b6f\u5df4', '\u907a\u5fd8\u4e4b\u5cf6\u98db\u9f8d', '\u907a\u5fd8\u4e4b\u5cf6\u98df\u4eba\u5996\u7cbe', '\u907a\u5fd8\u4e4b\u5cf6\u98df\u4eba\u5996\u7cbe\u738b', '\u907a\u5fd8\u4e4b\u5cf6\u9c77\u9b5a', '\u907a\u5fd8\u4e4b\u5cf6\u9ed1\u6697\u7cbe\u9748', '\u90a3\u9b6f\u52a0\u5996\u9b54', '\u90aa\u60e1\u591a\u773c\u602a', '\u90aa\u60e1\u8725\u8734', '\u90fd\u9054\u746a\u62c9\u5996\u9b54', '\u963f\u5410\u5df4\u5996\u9b54', '\u963f\u9b6f\u5df4', '\u98db\u9f8d', '\u98df\u4eba\u5996\u7cbe', '\u98df\u4eba\u5996\u7cbe\u738b', '\u99ac\u5eab\u723e', '\u9ab7\u9acf', '\u9ab7\u9acf\u5f13\u7bad\u624b', '\u9ab7\u9acf\u65a7\u624b', '\u9ab7\u9acf\u69cd\u5175', '\u9ab7\u9acf\u795e\u5c04\u624b', '\u9ab7\u9acf\u8b66\u885b', '\u9ab7\u9acf\u9b25\u58eb', '\u9b3c\u9b42', '\u9b54\u5973\u8cfd\u5c3c\u65af', '\u9b54\u6cd5\u5e2b\u55ac', '\u9c77\u9b5a', '\u9ed1\u6697\u7cbe\u9748', '\u9ed1\u9577\u8005', '\u9ed1\u9a0e\u58eb', '\u9ed1\u9a0e\u58eb\u641c\u7d22\u968a',   '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u9b25\u58eb', '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u6cd5\u5e2b', '\u53d7\u8a5b\u5492\u7684\u9ed1\u6697\u5996\u7cbe\u9a0e\u58eb', '\u98df\u8150\u7378', '\u7279\u63d0\u65af', '\u7ffc\u9f8d', '\u5409\u723e\u5854\u65af', '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af',   '\u55da\u91dc', '\u61a4\u6012\u7684\u55da\u91dc', '\u938c\u9f2c', '\u938c\u9f2c\u9577\u5144', '\u8f46\u8f64\u9996', '\u5510\u5098\u5c0f\u50e7', '\u725b\u9b3c\u4e4b\u5b50', '\u6cb3\u7ae5', '\u8d64\u9b3c', '\u9752\u9b3c', '\u9d7a', '\u5929\u72d7', '\u963f\u4fee\u7f85\u50cf', '\u725b\u9b3c', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u7389\u85fb', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u4e5d\u5c3e', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u6bba\u751f\u77f3', '\u5de8\u5927\u9ab7\u9acf',   '\u5580\u746a\u5357', '\u5580\u746a\u7130', '\u5580\u746a\u5357\u738b', '\u5580\u746a\u7130\u738b', '\u5580\u746a\u738b', '\u5927\u5730\u8352\u9f8d', '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af', '\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af', '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af']);   
 
-const MOB_ANIM_WEAPON_FX = new Set([  '提卡爾艾庫巴拉', '提卡爾艾庫巴拉(紅)', '提卡爾艾庫阿茲特', '提卡爾艾庫阿茲特(黃)', '提卡爾薩德司卡(紅)', '提卡爾薩德司卡(紫)', '提卡爾薩德提歐(藍)', '提卡爾薩德提歐(黃)', '長老．艾迪爾','長老．拉曼斯', '血色術士', '長老隨從', '魂騎士', '闇黑君王', '地獄束縛犬', '地元素守護者', '火元素守護者', '血騎士', '混沌', '死亡', '暗殺軍王史雷佛', '德雷克', '巨大墳墓守護者', '風元素守護者', '墳墓守護者騎士', '深淵之主', '深淵風靈', '火靈之主', '水靈之主', '墮落的司祭(四階)', '墮落的司祭(五階)', '魔族暗殺團', '黑暗棲林者', '法令軍王蕾雅', '黑法師', '喚獸師', '魔獸軍王巴蘭卡', '黑虎', '魔熊', '邪惡的鐮刀死神', '不死的木乃伊王', '闇黑的騎士范德', '夢幻之島殺人蜂', '恐怖的吸血鬼', '馬昆斯吸血鬼', '炎魔的分身', '象牙塔炎魔之影', '死亡之劍', '象牙塔死亡之劍', '遺忘之島巨大牛人', '變形怪首領', '夢魘', '恐怖夢魘', '象牙塔翼魔', '鋼鐵高崙', '恐怖的鋼鐵高崙', '象牙塔鋼鐵高崙', '死亡騎士', '卡瑞', '巨蟻女皇', '伊萊克頓', '希爾黛斯', '法利昂', '夢幻之島火蜥蜴', '火蜥蜴', '熔岩高崙', '伊弗利特', '恐怖的伊弗利特', '火焰烈炎獸', '烈炎獸', '暗黑火焰戰士', '火焰戰士', '不死鳥', '暗黑火焰弓箭手', '火焰弓箭手', '火焰阿西塔基奧', '阿西塔基奧', '爆彈花', '龍蠅', '巴拉卡斯', '冰之女王侍女', '底比斯 尖碑石奴', '底比斯 尖碑石奴(黑)', '底比斯 賀洛斯', '底比斯 阿努比斯', '底比斯 阿努斯', '底比斯 阿努斯(黑)', '墳墓守護者', '哈汀之影', '長老．琪娜', '長老．巴洛斯', '墮落的司祭(二階)', '惡魔', '炎魔的惡魔', '象牙塔惡魔之影', '象牙塔果凍怪',   '鎌鼬', '鎌鼬長兄', '白面金毛九尾狐・九尾']);   
+const MOB_ANIM_WEAPON_FX = new Set([  '\u63d0\u5361\u723e\u827e\u5eab\u5df4\u62c9', '\u63d0\u5361\u723e\u827e\u5eab\u5df4\u62c9(\u7d05)', '\u63d0\u5361\u723e\u827e\u5eab\u963f\u8332\u7279', '\u63d0\u5361\u723e\u827e\u5eab\u963f\u8332\u7279(\u9ec3)', '\u63d0\u5361\u723e\u85a9\u5fb7\u53f8\u5361(\u7d05)', '\u63d0\u5361\u723e\u85a9\u5fb7\u53f8\u5361(\u7d2b)', '\u63d0\u5361\u723e\u85a9\u5fb7\u63d0\u6b50(\u85cd)', '\u63d0\u5361\u723e\u85a9\u5fb7\u63d0\u6b50(\u9ec3)', '\u9577\u8001\uff0e\u827e\u8fea\u723e','\u9577\u8001\uff0e\u62c9\u66fc\u65af', '\u8840\u8272\u8853\u58eb', '\u9577\u8001\u96a8\u5f9e', '\u9b42\u9a0e\u58eb', '\u95c7\u9ed1\u541b\u738b', '\u5730\u7344\u675f\u7e1b\u72ac', '\u5730\u5143\u7d20\u5b88\u8b77\u8005', '\u706b\u5143\u7d20\u5b88\u8b77\u8005', '\u8840\u9a0e\u58eb', '\u6df7\u6c8c', '\u6b7b\u4ea1', '\u6697\u6bba\u8ecd\u738b\u53f2\u96f7\u4f5b', '\u5fb7\u96f7\u514b', '\u5de8\u5927\u58b3\u5893\u5b88\u8b77\u8005', '\u98a8\u5143\u7d20\u5b88\u8b77\u8005', '\u58b3\u5893\u5b88\u8b77\u8005\u9a0e\u58eb', '\u6df1\u6df5\u4e4b\u4e3b', '\u6df1\u6df5\u98a8\u9748', '\u706b\u9748\u4e4b\u4e3b', '\u6c34\u9748\u4e4b\u4e3b', '\u58ae\u843d\u7684\u53f8\u796d(\u56db\u968e)', '\u58ae\u843d\u7684\u53f8\u796d(\u4e94\u968e)', '\u9b54\u65cf\u6697\u6bba\u5718', '\u9ed1\u6697\u68f2\u6797\u8005', '\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5', '\u9ed1\u6cd5\u5e2b', '\u559a\u7378\u5e2b', '\u9b54\u7378\u8ecd\u738b\u5df4\u862d\u5361', '\u9ed1\u864e', '\u9b54\u718a', '\u90aa\u60e1\u7684\u942e\u5200\u6b7b\u795e', '\u4e0d\u6b7b\u7684\u6728\u4e43\u4f0a\u738b', '\u95c7\u9ed1\u7684\u9a0e\u58eb\u8303\u5fb7', '\u5922\u5e7b\u4e4b\u5cf6\u6bba\u4eba\u8702', '\u6050\u6016\u7684\u5438\u8840\u9b3c', '\u99ac\u6606\u65af\u5438\u8840\u9b3c', '\u708e\u9b54\u7684\u5206\u8eab', '\u8c61\u7259\u5854\u708e\u9b54\u4e4b\u5f71', '\u6b7b\u4ea1\u4e4b\u528d', '\u8c61\u7259\u5854\u6b7b\u4ea1\u4e4b\u528d', '\u907a\u5fd8\u4e4b\u5cf6\u5de8\u5927\u725b\u4eba', '\u8b8a\u5f62\u602a\u9996\u9818', '\u5922\u9b58', '\u6050\u6016\u5922\u9b58', '\u8c61\u7259\u5854\u7ffc\u9b54', '\u92fc\u9435\u9ad8\u5d19', '\u6050\u6016\u7684\u92fc\u9435\u9ad8\u5d19', '\u8c61\u7259\u5854\u92fc\u9435\u9ad8\u5d19', '\u6b7b\u4ea1\u9a0e\u58eb', '\u5361\u745e', '\u5de8\u87fb\u5973\u7687', '\u4f0a\u840a\u514b\u9813', '\u5e0c\u723e\u9edb\u65af', '\u6cd5\u5229\u6602', '\u5922\u5e7b\u4e4b\u5cf6\u706b\u8725\u8734', '\u706b\u8725\u8734', '\u7194\u5ca9\u9ad8\u5d19', '\u4f0a\u5f17\u5229\u7279', '\u6050\u6016\u7684\u4f0a\u5f17\u5229\u7279', '\u706b\u7130\u70c8\u708e\u7378', '\u70c8\u708e\u7378', '\u6697\u9ed1\u706b\u7130\u6230\u58eb', '\u706b\u7130\u6230\u58eb', '\u4e0d\u6b7b\u9ce5', '\u6697\u9ed1\u706b\u7130\u5f13\u7bad\u624b', '\u706b\u7130\u5f13\u7bad\u624b', '\u706b\u7130\u963f\u897f\u5854\u57fa\u5967', '\u963f\u897f\u5854\u57fa\u5967', '\u7206\u5f48\u82b1', '\u9f8d\u8805', '\u5df4\u62c9\u5361\u65af', '\u51b0\u4e4b\u5973\u738b\u4f8d\u5973', '\u5e95\u6bd4\u65af \u5c16\u7891\u77f3\u5974', '\u5e95\u6bd4\u65af \u5c16\u7891\u77f3\u5974(\u9ed1)', '\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af', '\u5e95\u6bd4\u65af \u963f\u52aa\u6bd4\u65af', '\u5e95\u6bd4\u65af \u963f\u52aa\u65af', '\u5e95\u6bd4\u65af \u963f\u52aa\u65af(\u9ed1)', '\u58b3\u5893\u5b88\u8b77\u8005', '\u54c8\u6c40\u4e4b\u5f71', '\u9577\u8001\uff0e\u742a\u5a1c', '\u9577\u8001\uff0e\u5df4\u6d1b\u65af', '\u58ae\u843d\u7684\u53f8\u796d(\u4e8c\u968e)', '\u60e1\u9b54', '\u708e\u9b54\u7684\u60e1\u9b54', '\u8c61\u7259\u5854\u60e1\u9b54\u4e4b\u5f71', '\u8c61\u7259\u5854\u679c\u51cd\u602a',   '\u938c\u9f2c', '\u938c\u9f2c\u9577\u5144', '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u4e5d\u5c3e']);   
 
-const MOB_ANIM_WEAPON_FX2 = new Set(['德雷克', '夢幻之島殺人蜂', '伊弗利特', '恐怖的伊弗利特', '龍蠅', '冰之女王侍女']);   
+const MOB_ANIM_WEAPON_FX2 = new Set(['\u5fb7\u96f7\u514b', '\u5922\u5e7b\u4e4b\u5cf6\u6bba\u4eba\u8702', '\u4f0a\u5f17\u5229\u7279', '\u6050\u6016\u7684\u4f0a\u5f17\u5229\u7279', '\u9f8d\u8805', '\u51b0\u4e4b\u5973\u738b\u4f8d\u5973']);   
 
 
 
 const MOB_ANIM_SKILL_FX = {
     
-    '被侵蝕的安塔瑞斯':       { startPfx: 'skill_effect', anchored: { ox: -50, oy: 162, bw: 371, bh: 332 } },
-    '被侵蝕的狂怒安塔瑞斯':   { startPfx: 'skill_effect', anchored: { ox: -50, oy: 162, bw: 371, bh: 332 } },
-    '被侵蝕的瘋狂安塔瑞斯':   { startPfx: 'skill_effect', anchored: { ox: -50, oy: 162, bw: 371, bh: 332 } },
-    '死亡騎士':     { startPfx: 'skill_effect_start', endPfx: 'skill_effect_end', h: 1.6, ay: 0.55 },
-    '真‧死亡騎士 冥皇丹特斯': { startPfx: 'skill_effect_start', endPfx: 'skill_effect_end', h: 1.6, ay: 0.55 },   
-    '卡瑞':         { startPfx: 'skill_effect_start', endPfx: 'skill_effect_end', h: 1.6, ay: 0.55 },
-    '卡士柏':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },   
-    '巴土瑟':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
-    '馬庫爾':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
-    '黑長者':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
-    '巫師':         { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
-    '西瑪':         { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
-    '象牙塔黑長者':  { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
-    '地獄犬':       { startPfx: 'skill_effect', anchored: { ox: -37, oy: 28, bw: 69, bh: 65 } },   
+    '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af':       { startPfx: 'skill_effect', anchored: { ox: -50, oy: 162, bw: 371, bh: 332 } },
+    '\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af':   { startPfx: 'skill_effect', anchored: { ox: -50, oy: 162, bw: 371, bh: 332 } },
+    '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af':   { startPfx: 'skill_effect', anchored: { ox: -50, oy: 162, bw: 371, bh: 332 } },
+    '\u6b7b\u4ea1\u9a0e\u58eb':     { startPfx: 'skill_effect_start', endPfx: 'skill_effect_end', h: 1.6, ay: 0.55 },
+    '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af': { startPfx: 'skill_effect_start', endPfx: 'skill_effect_end', h: 1.6, ay: 0.55 },   
+    '\u5361\u745e':         { startPfx: 'skill_effect_start', endPfx: 'skill_effect_end', h: 1.6, ay: 0.55 },
+    '\u5361\u58eb\u67cf':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },   
+    '\u5df4\u571f\u745f':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
+    '\u99ac\u5eab\u723e':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
+    '\u9ed1\u9577\u8005':       { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
+    '\u5deb\u5e2b':         { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
+    '\u897f\u746a':         { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
+    '\u8c61\u7259\u5854\u9ed1\u9577\u8005':  { startPfx: 'cast', h: 0.45, ay: 0.5, feet: true, lift: 0.2 },
+    '\u5730\u7344\u72ac':       { startPfx: 'skill_effect', anchored: { ox: -37, oy: 28, bw: 69, bh: 65 } },   
     
     
     
-    '安塔瑞斯':     { startPfx: 'skill_effect', anchored: { ox: 161, oy: 135, bw: 425, bh: 307 }, delayF: 8, endHoldF: 2 },   
-    '吉爾塔斯':     { startPfx: 'skill_effect', anchored: { ox: 111, oy: 67, bw: 463, bh: 377 } },   
+    '\u5b89\u5854\u745e\u65af':     { startPfx: 'skill_effect', anchored: { ox: 161, oy: 135, bw: 425, bh: 307 }, delayF: 8, endHoldF: 2 },   
+    '\u5409\u723e\u5854\u65af':     { startPfx: 'skill_effect', anchored: { ox: 111, oy: 67, bw: 463, bh: 377 } },   
     
-    '亞力安':       { startPfx: 'skill_effect', anchored: { ox: 44, oy: 31, bw: 134, bh: 114 } },
-    '遺忘之島亞力安': { startPfx: 'skill_effect', anchored: { ox: 44, oy: 31, bw: 134, bh: 114 } },
-    '安普長老':     { startPfx: 'skill_effect', anchored: { ox: -13, oy: 25, bw: 66, bh: 46 } },
-    '思克巴':       { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
-    '思克巴女皇':    { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
-    '暗黑思克巴女皇':  { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
-    '死亡的司祭(思克巴)': { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
-    '炎魔的思克巴':   { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
-    '炎魔的思克巴女皇': { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
-    '惡魔':         { startPfx: 'skill_effect', anchored: { ox: -106, oy: -99, bw: 157, bh: 149 } },
-    '炎魔的惡魔':     { startPfx: 'skill_effect', anchored: { ox: -106, oy: -99, bw: 157, bh: 149 } },
-    '象牙塔惡魔之影':  { startPfx: 'skill_effect', anchored: { ox: -106, oy: -99, bw: 157, bh: 149 } },
-    '邪惡蜥蜴':     { startPfx: 'skill_effect', anchored: { ox: 68, oy: -40, bw: 186, bh: 123 } },
-    '遺忘之島邪惡蜥蜴': { startPfx: 'skill_effect', anchored: { ox: 68, oy: -40, bw: 186, bh: 123 } },
-    '飛龍':         { startPfx: 'skill_effect', anchored: { ox: -179, oy: -2, bw: 370, bh: 307 } },
-    '遺忘之島飛龍':   { startPfx: 'skill_effect', anchored: { ox: -179, oy: -2, bw: 370, bh: 307 } },
-    '黑暗精靈':     { startPfx: 'skill_effect', anchored: { ox: -45, oy: 30, bw: 56, bh: 85 } },
-    '遺忘之島黑暗精靈': { startPfx: 'skill_effect', anchored: { ox: -45, oy: 30, bw: 56, bh: 85 } },
-    '黑法師':       { startPfx: 'skill_effect', anchored: { ox: 39, oy: 50, bw: 97, bh: 130 } },   
+    '\u4e9e\u529b\u5b89':       { startPfx: 'skill_effect', anchored: { ox: 44, oy: 31, bw: 134, bh: 114 } },
+    '\u907a\u5fd8\u4e4b\u5cf6\u4e9e\u529b\u5b89': { startPfx: 'skill_effect', anchored: { ox: 44, oy: 31, bw: 134, bh: 114 } },
+    '\u5b89\u666e\u9577\u8001':     { startPfx: 'skill_effect', anchored: { ox: -13, oy: 25, bw: 66, bh: 46 } },
+    '\u601d\u514b\u5df4':       { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
+    '\u601d\u514b\u5df4\u5973\u7687':    { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
+    '\u6697\u9ed1\u601d\u514b\u5df4\u5973\u7687':  { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
+    '\u6b7b\u4ea1\u7684\u53f8\u796d(\u601d\u514b\u5df4)': { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
+    '\u708e\u9b54\u7684\u601d\u514b\u5df4':   { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
+    '\u708e\u9b54\u7684\u601d\u514b\u5df4\u5973\u7687': { startPfx: 'skill_effect', anchored: { ox: -42, oy: -51, bw: 89, bh: 98 } },
+    '\u60e1\u9b54':         { startPfx: 'skill_effect', anchored: { ox: -106, oy: -99, bw: 157, bh: 149 } },
+    '\u708e\u9b54\u7684\u60e1\u9b54':     { startPfx: 'skill_effect', anchored: { ox: -106, oy: -99, bw: 157, bh: 149 } },
+    '\u8c61\u7259\u5854\u60e1\u9b54\u4e4b\u5f71':  { startPfx: 'skill_effect', anchored: { ox: -106, oy: -99, bw: 157, bh: 149 } },
+    '\u90aa\u60e1\u8725\u8734':     { startPfx: 'skill_effect', anchored: { ox: 68, oy: -40, bw: 186, bh: 123 } },
+    '\u907a\u5fd8\u4e4b\u5cf6\u90aa\u60e1\u8725\u8734': { startPfx: 'skill_effect', anchored: { ox: 68, oy: -40, bw: 186, bh: 123 } },
+    '\u98db\u9f8d':         { startPfx: 'skill_effect', anchored: { ox: -179, oy: -2, bw: 370, bh: 307 } },
+    '\u907a\u5fd8\u4e4b\u5cf6\u98db\u9f8d':   { startPfx: 'skill_effect', anchored: { ox: -179, oy: -2, bw: 370, bh: 307 } },
+    '\u9ed1\u6697\u7cbe\u9748':     { startPfx: 'skill_effect', anchored: { ox: -45, oy: 30, bw: 56, bh: 85 } },
+    '\u907a\u5fd8\u4e4b\u5cf6\u9ed1\u6697\u7cbe\u9748': { startPfx: 'skill_effect', anchored: { ox: -45, oy: 30, bw: 56, bh: 85 } },
+    '\u9ed1\u6cd5\u5e2b':       { startPfx: 'skill_effect', anchored: { ox: 39, oy: 50, bw: 97, bh: 130 } },   
     
-    '伊萊克頓':     { startPfx: 'skill_effect', anchored: { ox: 27, oy: -13, bw: 217, bh: 150 } },
-    '希爾黛斯':     { startPfx: 'skill_effect', anchored: { ox: 184, oy: 159, bw: 399, bh: 300 } },   
-    '法利昂':       { startPfx: 'skill_effect', anchored: { ox: 39, oy: 129, bw: 375, bh: 249 } },
+    '\u4f0a\u840a\u514b\u9813':     { startPfx: 'skill_effect', anchored: { ox: 27, oy: -13, bw: 217, bh: 150 } },
+    '\u5e0c\u723e\u9edb\u65af':     { startPfx: 'skill_effect', anchored: { ox: 184, oy: 159, bw: 399, bh: 300 } },   
+    '\u6cd5\u5229\u6602':       { startPfx: 'skill_effect', anchored: { ox: 39, oy: 129, bw: 375, bh: 249 } },
     
-    '伊弗利特':     { startPfx: 'skill_effect', anchored: { ox: 19, oy: 77, bw: 135, bh: 203 } },
-    '恐怖的伊弗利特': { startPfx: 'skill_effect', anchored: { ox: 19, oy: 77, bw: 135, bh: 203 } },
-    '火焰烈炎獸':   { startPfx: 'skill_effect', anchored: { ox: 59, oy: 31, bw: 133, bh: 124 } },
-    '烈炎獸':       { startPfx: 'skill_effect', anchored: { ox: 59, oy: 31, bw: 133, bh: 124 } },
+    '\u4f0a\u5f17\u5229\u7279':     { startPfx: 'skill_effect', anchored: { ox: 19, oy: 77, bw: 135, bh: 203 } },
+    '\u6050\u6016\u7684\u4f0a\u5f17\u5229\u7279': { startPfx: 'skill_effect', anchored: { ox: 19, oy: 77, bw: 135, bh: 203 } },
+    '\u706b\u7130\u70c8\u708e\u7378':   { startPfx: 'skill_effect', anchored: { ox: 59, oy: 31, bw: 133, bh: 124 } },
+    '\u70c8\u708e\u7378':       { startPfx: 'skill_effect', anchored: { ox: 59, oy: 31, bw: 133, bh: 124 } },
     
-    '不死鳥':       { startPfx: 'skill_effect', startPfx2: 'skill_effect2', anchored: { ox: 252, oy: 8, bw: 640, bh: 477 } },
+    '\u4e0d\u6b7b\u9ce5':       { startPfx: 'skill_effect', startPfx2: 'skill_effect2', anchored: { ox: 252, oy: 8, bw: 640, bh: 477 } },
     
-    '巴拉卡斯':     { startPfx: 'skill_effect', anchored: { ox: 286, oy: 189, bw: 578, bh: 407 } },
+    '\u5df4\u62c9\u5361\u65af':     { startPfx: 'skill_effect', anchored: { ox: 286, oy: 189, bw: 578, bh: 407 } },
     
-    '梅杜莎':       { startPfx: 'skill_effect', anchored: { ox: 18, oy: -10, bw: 101, bh: 71 } },
-    '小惡魔':       { startPfx: 'skill_effect', anchored: { ox: 7, oy: -5, bw: 81, bh: 114 } },
-    '炎魔的小惡魔':   { startPfx: 'skill_effect', anchored: { ox: 7, oy: -5, bw: 81, bh: 114 } },
-    '象牙塔小惡魔':   { startPfx: 'skill_effect', anchored: { ox: 7, oy: -5, bw: 81, bh: 114 } },
-    '不滅的巫妖':     { startPfx: 'skill_effect', anchored: { ox: 1, oy: -9, bw: 173, bh: 212 } },
+    '\u6885\u675c\u838e':       { startPfx: 'skill_effect', anchored: { ox: 18, oy: -10, bw: 101, bh: 71 } },
+    '\u5c0f\u60e1\u9b54':       { startPfx: 'skill_effect', anchored: { ox: 7, oy: -5, bw: 81, bh: 114 } },
+    '\u708e\u9b54\u7684\u5c0f\u60e1\u9b54':   { startPfx: 'skill_effect', anchored: { ox: 7, oy: -5, bw: 81, bh: 114 } },
+    '\u8c61\u7259\u5854\u5c0f\u60e1\u9b54':   { startPfx: 'skill_effect', anchored: { ox: 7, oy: -5, bw: 81, bh: 114 } },
+    '\u4e0d\u6ec5\u7684\u5deb\u5996':     { startPfx: 'skill_effect', anchored: { ox: 1, oy: -9, bw: 173, bh: 212 } },
     
-    '林德拜爾':     { startPfx: 'skill_effect', anchored: { ox: 226, oy: 338, bw: 441, bh: 497 } },
+    '\u6797\u5fb7\u62dc\u723e':     { startPfx: 'skill_effect', anchored: { ox: 226, oy: 338, bw: 441, bh: 497 } },
     
-    '水靈之主':     { startPfx: 'skill_effect', anchored: { ox: 184, oy: 159, bw: 399, bh: 256 } },   
-    '深淵水靈':     { startPfx: 'skill_effect', anchored: { ox: 43, oy: 76, bw: 163, bh: 156 } },
-    '深淵之主':     { startPfx: 'skill_effect', anchored: { ox: -120, oy: -98, bw: 142, bh: 149 } },   
-    '高等蜥蜴人':   { startPfx: 'skill_effect', anchored: { ox: 21, oy: 3, bw: 87, bh: 101 } },   
-    '曼波兔':       { startPfx: 'skill_effect', anchored: { ox: -93, oy: 20, bw: 74, bh: 134 } },   
-    '墮落':         { startPfx: 'skill_effect', anchored: { ox: 50, oy: -30, bw: 221, bh: 283 } },   
-    '德雷克':       { startPfx: 'skill_effect', anchored: { ox: 25, oy: 23, bw: 167, bh: 158 } },   
-    '血色術士':     { startPfx: 'skill_effect', anchored: { ox: 70, oy: 108, bw: 163, bh: 214 } },   
-    '長老．艾迪爾':  { startPfx: 'skill_effect', anchored: { ox: 71, oy: 34, bw: 135, bh: 131 } },   
-    '闇黑君王':     { startPfx: 'skill_effect', anchored: { ox: -19, oy: 19, bw: 156, bh: 203 } },   
-    '死亡':         { startPfx: 'skill_effect', anchored: { ox: 3, oy: -36, bw: 153, bh: 122 } },   
-    '冥法軍王海露拜': { startPfx: 'skill_effect', anchored: { ox: -17, oy: 3, bw: 115, bh: 117 } },   
+    '\u6c34\u9748\u4e4b\u4e3b':     { startPfx: 'skill_effect', anchored: { ox: 184, oy: 159, bw: 399, bh: 256 } },   
+    '\u6df1\u6df5\u6c34\u9748':     { startPfx: 'skill_effect', anchored: { ox: 43, oy: 76, bw: 163, bh: 156 } },
+    '\u6df1\u6df5\u4e4b\u4e3b':     { startPfx: 'skill_effect', anchored: { ox: -120, oy: -98, bw: 142, bh: 149 } },   
+    '\u9ad8\u7b49\u8725\u8734\u4eba':   { startPfx: 'skill_effect', anchored: { ox: 21, oy: 3, bw: 87, bh: 101 } },   
+    '\u66fc\u6ce2\u5154':       { startPfx: 'skill_effect', anchored: { ox: -93, oy: 20, bw: 74, bh: 134 } },   
+    '\u58ae\u843d':         { startPfx: 'skill_effect', anchored: { ox: 50, oy: -30, bw: 221, bh: 283 } },   
+    '\u5fb7\u96f7\u514b':       { startPfx: 'skill_effect', anchored: { ox: 25, oy: 23, bw: 167, bh: 158 } },   
+    '\u8840\u8272\u8853\u58eb':     { startPfx: 'skill_effect', anchored: { ox: 70, oy: 108, bw: 163, bh: 214 } },   
+    '\u9577\u8001\uff0e\u827e\u8fea\u723e':  { startPfx: 'skill_effect', anchored: { ox: 71, oy: 34, bw: 135, bh: 131 } },   
+    '\u95c7\u9ed1\u541b\u738b':     { startPfx: 'skill_effect', anchored: { ox: -19, oy: 19, bw: 156, bh: 203 } },   
+    '\u6b7b\u4ea1':         { startPfx: 'skill_effect', anchored: { ox: 3, oy: -36, bw: 153, bh: 122 } },   
+    '\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc': { startPfx: 'skill_effect', anchored: { ox: -17, oy: 3, bw: 115, bh: 117 } },   
     
-    '恐怖的吸血鬼': { startPfx: 'skill_effect', anchored: { ox: -40, oy: -39, bw: 74, bh: 92 } },
-    '馬昆斯吸血鬼': { startPfx: 'skill_effect', anchored: { ox: -40, oy: -39, bw: 74, bh: 92 } },
+    '\u6050\u6016\u7684\u5438\u8840\u9b3c': { startPfx: 'skill_effect', anchored: { ox: -40, oy: -39, bw: 74, bh: 92 } },
+    '\u99ac\u6606\u65af\u5438\u8840\u9b3c': { startPfx: 'skill_effect', anchored: { ox: -40, oy: -39, bw: 74, bh: 92 } },
     
-    '不幸的幻象眼魔': { startPfx: 'skill_effect', anchored: { ox: -24, oy: -31, bw: 172, bh: 246 } },
-    '小幻象眼魔':   { startPfx: 'skill_effect', anchored: { ox: -24, oy: -31, bw: 172, bh: 246 } },
+    '\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54': { startPfx: 'skill_effect', anchored: { ox: -24, oy: -31, bw: 172, bh: 246 } },
+    '\u5c0f\u5e7b\u8c61\u773c\u9b54':   { startPfx: 'skill_effect', anchored: { ox: -24, oy: -31, bw: 172, bh: 246 } },
     
-    '傲慢的潔尼斯女王': { startPfx: 'skill_effect', anchored: { ox: -58, oy: -30, bw: 128, bh: 116 } },   
-    '扭曲的潔尼斯女王': { startPfx: 'skill_effect', anchored: { ox: 45, oy: 36, bw: 128, bh: 118 } },
+    '\u50b2\u6162\u7684\u6f54\u5c3c\u65af\u5973\u738b': { startPfx: 'skill_effect', anchored: { ox: -58, oy: -30, bw: 128, bh: 116 } },   
+    '\u626d\u66f2\u7684\u6f54\u5c3c\u65af\u5973\u738b': { startPfx: 'skill_effect', anchored: { ox: 45, oy: 36, bw: 128, bh: 118 } },
     
-    '黑暗精靈使': { startPfx: 'skill_effect', anchored: { ox: 11, oy: -28, bw: 54, bh: 83 } },
+    '\u9ed1\u6697\u7cbe\u9748\u4f7f': { startPfx: 'skill_effect', anchored: { ox: 11, oy: -28, bw: 54, bh: 83 } },
     
-    '黑暗妖精法師': { startPfx: 'skill_effect', anchored: { ox: 22, oy: -22, bw: 78, bh: 133 } },
-    '恐怖的地獄犬': { startPfx: 'skill_effect', anchored: { ox: -37, oy: 28, bw: 69, bh: 65 } },
+    '\u9ed1\u6697\u5996\u7cbe\u6cd5\u5e2b': { startPfx: 'skill_effect', anchored: { ox: 22, oy: -22, bw: 78, bh: 133 } },
+    '\u6050\u6016\u7684\u5730\u7344\u72ac': { startPfx: 'skill_effect', anchored: { ox: -37, oy: 28, bw: 69, bh: 65 } },
     
-    '哈汀之影':     { startPfx: 'skill_effect', anchored: { ox: 21, oy: 75, bw: 100, bh: 183 } },   
-    '長老．琪娜':   { startPfx: 'skill_effect', anchored: { ox: 71, oy: -4, bw: 186, bh: 185 } },   
-    '長老．巴洛斯': { startPfx: 'skill_effect', anchored: { ox: -19, oy: -14, bw: 178, bh: 141 } }, 
-    '長老．巴陸德': { startPfx: 'skill_effect', anchored: { ox: 26, oy: 87, bw: 130, bh: 220 } },   
+    '\u54c8\u6c40\u4e4b\u5f71':     { startPfx: 'skill_effect', anchored: { ox: 21, oy: 75, bw: 100, bh: 183 } },   
+    '\u9577\u8001\uff0e\u742a\u5a1c':   { startPfx: 'skill_effect', anchored: { ox: 71, oy: -4, bw: 186, bh: 185 } },   
+    '\u9577\u8001\uff0e\u5df4\u6d1b\u65af': { startPfx: 'skill_effect', anchored: { ox: -19, oy: -14, bw: 178, bh: 141 } }, 
+    '\u9577\u8001\uff0e\u5df4\u9678\u5fb7': { startPfx: 'skill_effect', anchored: { ox: 26, oy: 87, bw: 130, bh: 220 } },   
     
-    '冰之女王':       { startPfx: 'skill_effect', endPfx: 'skill_effect2', anchored: { ox: -48, oy: 50, bw: 165, bh: 162 } },   
-    '底比斯 賀洛斯':   { startPfx: 'skill_effect', anchored: { ox: 16, oy: -41, bw: 221, bh: 174 } },   
-    '底比斯 阿努比斯': { startPfx: 'skill_effect1', startPfx2: 'skill_effect2', startPfx3: 'skill_effect3', anchored: { ox: -67, oy: -152, bw: 97, bh: 189 } },   
+    '\u51b0\u4e4b\u5973\u738b':       { startPfx: 'skill_effect', endPfx: 'skill_effect2', anchored: { ox: -48, oy: 50, bw: 165, bh: 162 } },   
+    '\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af':   { startPfx: 'skill_effect', anchored: { ox: 16, oy: -41, bw: 221, bh: 174 } },   
+    '\u5e95\u6bd4\u65af \u963f\u52aa\u6bd4\u65af': { startPfx: 'skill_effect1', startPfx2: 'skill_effect2', startPfx3: 'skill_effect3', anchored: { ox: -67, oy: -152, bw: 97, bh: 189 } },   
     
-    '底比斯 斯芬克斯':     { startPfx: 'skill_effect', anchored: { ox: 52, oy: 0, bw: 128, bh: 139 } },   
-    '底比斯 斯芬克斯(黑)': { startPfx: 'skill_effect', anchored: { ox: 23, oy: 48, bw: 133, bh: 117 } },  
+    '\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af':     { startPfx: 'skill_effect', anchored: { ox: 52, oy: 0, bw: 128, bh: 139 } },   
+    '\u5e95\u6bd4\u65af \u65af\u82ac\u514b\u65af(\u9ed1)': { startPfx: 'skill_effect', anchored: { ox: 23, oy: 48, bw: 133, bh: 117 } },  
 };
 
 
@@ -1602,15 +1602,15 @@ function _mobImgErr(img) {
 }
 
 
-const MOB_ANIM_ALIAS = { '老虎': '虎男',   
-    '被侵蝕的狂怒安塔瑞斯': '被侵蝕的安塔瑞斯', '被侵蝕的瘋狂安塔瑞斯': '被侵蝕的安塔瑞斯',   
+const MOB_ANIM_ALIAS = { '\u8001\u864e': '\u864e\u7537',   
+    '\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af': '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af', '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af': '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af',   
     
     
-    '阿頓': '玩家男騎士', '鋼鐵阿頓': '玩家男騎士', '依詩蒂': '玩家女騎士',
-    '特羅斯王子': '玩家王子', '依詩蒂公主': '玩家公主',
-    '朱利安': '玩家男妖精', '月光朱利安': '玩家男妖精', '歐薇': '玩家女妖精', '月之精靈歐薇': '玩家女妖精',
-    '喬': '玩家男法師', '魔法師喬': '玩家男法師', '賽尼斯': '玩家女法師', '魔女賽尼斯': '玩家女法師',
-    '闇影格立特': '玩家男黑暗妖精' };
+    '\u963f\u9813': '\u73a9\u5bb6\u7537\u9a0e\u58eb', '\u92fc\u9435\u963f\u9813': '\u73a9\u5bb6\u7537\u9a0e\u58eb', '\u4f9d\u8a69\u8482': '\u73a9\u5bb6\u5973\u9a0e\u58eb',
+    '\u7279\u7f85\u65af\u738b\u5b50': '\u73a9\u5bb6\u738b\u5b50', '\u4f9d\u8a69\u8482\u516c\u4e3b': '\u73a9\u5bb6\u516c\u4e3b',
+    '\u6731\u5229\u5b89': '\u73a9\u5bb6\u7537\u5996\u7cbe', '\u6708\u5149\u6731\u5229\u5b89': '\u73a9\u5bb6\u7537\u5996\u7cbe', '\u6b50\u8587': '\u73a9\u5bb6\u5973\u5996\u7cbe', '\u6708\u4e4b\u7cbe\u9748\u6b50\u8587': '\u73a9\u5bb6\u5973\u5996\u7cbe',
+    '\u55ac': '\u73a9\u5bb6\u7537\u6cd5\u5e2b', '\u9b54\u6cd5\u5e2b\u55ac': '\u73a9\u5bb6\u7537\u6cd5\u5e2b', '\u8cfd\u5c3c\u65af': '\u73a9\u5bb6\u5973\u6cd5\u5e2b', '\u9b54\u5973\u8cfd\u5c3c\u65af': '\u73a9\u5bb6\u5973\u6cd5\u5e2b',
+    '\u95c7\u5f71\u683c\u7acb\u7279': '\u73a9\u5bb6\u7537\u9ed1\u6697\u5996\u7cbe' };
 function _animDir(name) { return (typeof MOB_ANIM_ALIAS !== 'undefined' && MOB_ANIM_ALIAS[name]) ? MOB_ANIM_ALIAS[name] : name; }
 
 
@@ -1765,7 +1765,7 @@ function _mobAnimTrigger(m, k) {
 
 
 
-const MOB_ANIM_8DIR = new Set(['杜賓狗',     '哈柏哥布林', '甘地妖魔', '都達瑪拉妖魔', '妖魔巡守', '狂野毒牙', '狂野之毒', '狂野之魔', '食人妖精', '食人妖精王', '狂暴蜥蜴人', '重裝蜥蜴人', '魔狼', '魔蝙蝠', '巨大守護螞蟻', '強化白螞蟻群', '巨大強化白螞蟻', '地獄奴隸', '闇精靈王', '狼', '熊', '哈士奇', '牧羊犬',  '老虎', '貓', '熊貓', '高麗幼犬', '浣熊', '聖伯納犬', '狐狸', '暴走兔', '小獵犬', '柯利', '袋鼠', '猴子']);   
+const MOB_ANIM_8DIR = new Set(['\u675c\u8cd3\u72d7',     '\u54c8\u67cf\u54e5\u5e03\u6797', '\u7518\u5730\u5996\u9b54', '\u90fd\u9054\u746a\u62c9\u5996\u9b54', '\u5996\u9b54\u5de1\u5b88', '\u72c2\u91ce\u6bd2\u7259', '\u72c2\u91ce\u4e4b\u6bd2', '\u72c2\u91ce\u4e4b\u9b54', '\u98df\u4eba\u5996\u7cbe', '\u98df\u4eba\u5996\u7cbe\u738b', '\u72c2\u66b4\u8725\u8734\u4eba', '\u91cd\u88dd\u8725\u8734\u4eba', '\u9b54\u72fc', '\u9b54\u8759\u8760', '\u5de8\u5927\u5b88\u8b77\u879e\u87fb', '\u5f37\u5316\u767d\u879e\u87fb\u7fa4', '\u5de8\u5927\u5f37\u5316\u767d\u879e\u87fb', '\u5730\u7344\u5974\u96b8', '\u95c7\u7cbe\u9748\u738b', '\u72fc', '\u718a', '\u54c8\u58eb\u5947', '\u7267\u7f8a\u72ac',  '\u8001\u864e', '\u8c93', '\u718a\u8c93', '\u9ad8\u9e97\u5e7c\u72ac', '\u6d63\u718a', '\u8056\u4f2f\u7d0d\u72ac', '\u72d0\u72f8', '\u66b4\u8d70\u5154', '\u5c0f\u7375\u72ac', '\u67ef\u5229', '\u888b\u9f20', '\u7334\u5b50']);   
 let _mob8Cache = {};   
 function _vec2dir(dx, dy) {   
     let oct = Math.round(Math.atan2(dy, dx) * 4 / Math.PI);   
@@ -1937,75 +1937,75 @@ function _mobAnimApply() {
 
 
 
-const MORPH_BATTLE_ANIM = new Set(['克特', '卡司特王', '思克巴女皇', '死亡騎士', '炎魔', '白金法師', '白金騎士', '艾莉絲', '銀光法師', '銀光騎士', '騎士范德', '黃金法師', '黃金騎士', '黑暗法師', '黑暗騎士',
-    '亞力安', '人形殭屍', '侏儒', '哥布林', '地靈', '多羅', '妖魔', '妖魔弓箭手', '小惡魔', '巴列斯', '巴風特', '思克巴', '惡魔', '歐吉', '死亡', '狼人', '萊肯', '食人妖精王', '食屍鬼', '骷髏弓箭手', '骷髏斧手', '骷髏槍兵', '黑暗妖精刺客',   
-    '反王肯恩', '吸血鬼', '巨人', '白金巡守', '賽尼斯', '銀光巡守', '阿魯巴', '黃金巡守', '黑暗巡守', '黑暗精靈',   
-    '卡士柏', '史巴托', '妖魔巡守', '妖魔鬥士', '巨大牛人', '巴土瑟', '暴走兔', '果凍怪', '格利芬', '歐姆民兵', '獨眼巨人', '甘地妖魔', '石頭高崙', '紙人', '羅孚妖魔', '西瑪', '那魯加妖魔', '都達瑪拉妖魔', '重裝歐姆', '長老', '阿吐巴妖魔', '雪怪', '食人妖精', '馬庫爾', '骷髏', '黑暗妖精運送員', '黑長者', '黑騎士',   
-    '真死亡騎士 冥皇丹特斯', '烈焰的死亡騎士', '莉絲安']);   
-const MORPH_BATTLE_ALIAS = { '真‧死亡騎士': '死亡騎士', '真‧克特': '克特', '高等黑暗精靈': '黑暗精靈' };   
+const MORPH_BATTLE_ANIM = new Set(['\u514b\u7279', '\u5361\u53f8\u7279\u738b', '\u601d\u514b\u5df4\u5973\u7687', '\u6b7b\u4ea1\u9a0e\u58eb', '\u708e\u9b54', '\u767d\u91d1\u6cd5\u5e2b', '\u767d\u91d1\u9a0e\u58eb', '\u827e\u8389\u7d72', '\u9280\u5149\u6cd5\u5e2b', '\u9280\u5149\u9a0e\u58eb', '\u9a0e\u58eb\u8303\u5fb7', '\u9ec3\u91d1\u6cd5\u5e2b', '\u9ec3\u91d1\u9a0e\u58eb', '\u9ed1\u6697\u6cd5\u5e2b', '\u9ed1\u6697\u9a0e\u58eb',
+    '\u4e9e\u529b\u5b89', '\u4eba\u5f62\u6bad\u5c4d', '\u4f8f\u5112', '\u54e5\u5e03\u6797', '\u5730\u9748', '\u591a\u7f85', '\u5996\u9b54', '\u5996\u9b54\u5f13\u7bad\u624b', '\u5c0f\u60e1\u9b54', '\u5df4\u5217\u65af', '\u5df4\u98a8\u7279', '\u601d\u514b\u5df4', '\u60e1\u9b54', '\u6b50\u5409', '\u6b7b\u4ea1', '\u72fc\u4eba', '\u840a\u80af', '\u98df\u4eba\u5996\u7cbe\u738b', '\u98df\u5c4d\u9b3c', '\u9ab7\u9acf\u5f13\u7bad\u624b', '\u9ab7\u9acf\u65a7\u624b', '\u9ab7\u9acf\u69cd\u5175', '\u9ed1\u6697\u5996\u7cbe\u523a\u5ba2',   
+    '\u53cd\u738b\u80af\u6069', '\u5438\u8840\u9b3c', '\u5de8\u4eba', '\u767d\u91d1\u5de1\u5b88', '\u8cfd\u5c3c\u65af', '\u9280\u5149\u5de1\u5b88', '\u963f\u9b6f\u5df4', '\u9ec3\u91d1\u5de1\u5b88', '\u9ed1\u6697\u5de1\u5b88', '\u9ed1\u6697\u7cbe\u9748',   
+    '\u5361\u58eb\u67cf', '\u53f2\u5df4\u6258', '\u5996\u9b54\u5de1\u5b88', '\u5996\u9b54\u9b25\u58eb', '\u5de8\u5927\u725b\u4eba', '\u5df4\u571f\u745f', '\u66b4\u8d70\u5154', '\u679c\u51cd\u602a', '\u683c\u5229\u82ac', '\u6b50\u59c6\u6c11\u5175', '\u7368\u773c\u5de8\u4eba', '\u7518\u5730\u5996\u9b54', '\u77f3\u982d\u9ad8\u5d19', '\u7d19\u4eba', '\u7f85\u5b5a\u5996\u9b54', '\u897f\u746a', '\u90a3\u9b6f\u52a0\u5996\u9b54', '\u90fd\u9054\u746a\u62c9\u5996\u9b54', '\u91cd\u88dd\u6b50\u59c6', '\u9577\u8001', '\u963f\u5410\u5df4\u5996\u9b54', '\u96ea\u602a', '\u98df\u4eba\u5996\u7cbe', '\u99ac\u5eab\u723e', '\u9ab7\u9acf', '\u9ed1\u6697\u5996\u7cbe\u904b\u9001\u54e1', '\u9ed1\u9577\u8005', '\u9ed1\u9a0e\u58eb',   
+    '\u771f\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af', '\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58eb', '\u8389\u7d72\u5b89']);   
+const MORPH_BATTLE_ALIAS = { '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb': '\u6b7b\u4ea1\u9a0e\u58eb', '\u771f\u2027\u514b\u7279': '\u514b\u7279', '\u9ad8\u7b49\u9ed1\u6697\u7cbe\u9748': '\u9ed1\u6697\u7cbe\u9748' };   
 
 
 
 
-const MORPH_ANIM_3DIR = new Set(['烈焰的死亡騎士', '真死亡騎士 冥皇丹特斯', '莉絲安',
-    '人形殭屍', '侏儒', '克特', '卡司特王', '卡士柏', '反王肯恩', '吸血鬼', '哥布林', '地靈', '多羅', '妖魔', '妖魔鬥士', '小惡魔', '巨人', '巴列斯', '巴土瑟', '巴風特', '思克巴', '思克巴女皇', '惡魔', '暴走兔', '果凍怪', '格利芬', '歐吉', '歐姆民兵', '死亡', '死亡騎士', '炎魔', '獨眼巨人', '甘地妖魔', '白金巡守', '白金法師', '白金騎士', '石頭高崙', '紙人', '艾莉絲', '萊肯', '西瑪', '賽尼斯', '銀光巡守', '銀光法師', '銀光騎士', '長老', '阿魯巴', '雪怪', '食人妖精', '食屍鬼', '馬庫爾', '騎士范德', '骷髏弓箭手', '骷髏斧手', '骷髏槍兵', '黃金巡守', '黃金法師', '黃金騎士', '黑暗巡守', '黑暗法師', '黑暗精靈', '黑暗騎士', '黑長者', '黑騎士',
-    '骷髏', '史巴托',   
-    '妖魔巡守', '羅孚妖魔', '那魯加妖魔', '都達瑪拉妖魔', '阿吐巴妖魔',   
-    '狼人', '巨大牛人', '重裝歐姆', '食人妖精王', '黑暗妖精刺客', '黑暗妖精運送員',   
-    '妖魔弓箭手',   
-    '亞力安']);   
+const MORPH_ANIM_3DIR = new Set(['\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58eb', '\u771f\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af', '\u8389\u7d72\u5b89',
+    '\u4eba\u5f62\u6bad\u5c4d', '\u4f8f\u5112', '\u514b\u7279', '\u5361\u53f8\u7279\u738b', '\u5361\u58eb\u67cf', '\u53cd\u738b\u80af\u6069', '\u5438\u8840\u9b3c', '\u54e5\u5e03\u6797', '\u5730\u9748', '\u591a\u7f85', '\u5996\u9b54', '\u5996\u9b54\u9b25\u58eb', '\u5c0f\u60e1\u9b54', '\u5de8\u4eba', '\u5df4\u5217\u65af', '\u5df4\u571f\u745f', '\u5df4\u98a8\u7279', '\u601d\u514b\u5df4', '\u601d\u514b\u5df4\u5973\u7687', '\u60e1\u9b54', '\u66b4\u8d70\u5154', '\u679c\u51cd\u602a', '\u683c\u5229\u82ac', '\u6b50\u5409', '\u6b50\u59c6\u6c11\u5175', '\u6b7b\u4ea1', '\u6b7b\u4ea1\u9a0e\u58eb', '\u708e\u9b54', '\u7368\u773c\u5de8\u4eba', '\u7518\u5730\u5996\u9b54', '\u767d\u91d1\u5de1\u5b88', '\u767d\u91d1\u6cd5\u5e2b', '\u767d\u91d1\u9a0e\u58eb', '\u77f3\u982d\u9ad8\u5d19', '\u7d19\u4eba', '\u827e\u8389\u7d72', '\u840a\u80af', '\u897f\u746a', '\u8cfd\u5c3c\u65af', '\u9280\u5149\u5de1\u5b88', '\u9280\u5149\u6cd5\u5e2b', '\u9280\u5149\u9a0e\u58eb', '\u9577\u8001', '\u963f\u9b6f\u5df4', '\u96ea\u602a', '\u98df\u4eba\u5996\u7cbe', '\u98df\u5c4d\u9b3c', '\u99ac\u5eab\u723e', '\u9a0e\u58eb\u8303\u5fb7', '\u9ab7\u9acf\u5f13\u7bad\u624b', '\u9ab7\u9acf\u65a7\u624b', '\u9ab7\u9acf\u69cd\u5175', '\u9ec3\u91d1\u5de1\u5b88', '\u9ec3\u91d1\u6cd5\u5e2b', '\u9ec3\u91d1\u9a0e\u58eb', '\u9ed1\u6697\u5de1\u5b88', '\u9ed1\u6697\u6cd5\u5e2b', '\u9ed1\u6697\u7cbe\u9748', '\u9ed1\u6697\u9a0e\u58eb', '\u9ed1\u9577\u8005', '\u9ed1\u9a0e\u58eb',
+    '\u9ab7\u9acf', '\u53f2\u5df4\u6258',   
+    '\u5996\u9b54\u5de1\u5b88', '\u7f85\u5b5a\u5996\u9b54', '\u90a3\u9b6f\u52a0\u5996\u9b54', '\u90fd\u9054\u746a\u62c9\u5996\u9b54', '\u963f\u5410\u5df4\u5996\u9b54',   
+    '\u72fc\u4eba', '\u5de8\u5927\u725b\u4eba', '\u91cd\u88dd\u6b50\u59c6', '\u98df\u4eba\u5996\u7cbe\u738b', '\u9ed1\u6697\u5996\u7cbe\u523a\u5ba2', '\u9ed1\u6697\u5996\u7cbe\u904b\u9001\u54e1',   
+    '\u5996\u9b54\u5f13\u7bad\u624b',   
+    '\u4e9e\u529b\u5b89']);   
 
 
 
 
-const CLASS_BATTLE_ANIM = new Set(['男騎士', '女騎士', '男妖精', '女妖精', '王子', '公主', '男法師', '女法師', '男黑暗妖精', '女黑暗妖精', '男龍騎士', '女龍騎士', '男幻術士', '女幻術士', '男戰士', '女戰士']);   
-const CLASS_ANIM_WPN_KEY = { '匕首': 'dagger', '單手劍': 'sword1', '雙手劍': 'sword2', '單手鈍器': 'blunt', '雙手鈍器': 'blunt', '弓': 'bow', '十字弓': 'bow', '單手矛': 'spear', '雙手矛': 'spear', '魔杖': 'wand', '雙刀': 'dual', '鋼爪': 'claw', '鎖鏈劍': 'chainsword', '奇古獸': 'qigu' };   
+const CLASS_BATTLE_ANIM = new Set(['\u7537\u9a0e\u58eb', '\u5973\u9a0e\u58eb', '\u7537\u5996\u7cbe', '\u5973\u5996\u7cbe', '\u738b\u5b50', '\u516c\u4e3b', '\u7537\u6cd5\u5e2b', '\u5973\u6cd5\u5e2b', '\u7537\u9ed1\u6697\u5996\u7cbe', '\u5973\u9ed1\u6697\u5996\u7cbe', '\u7537\u9f8d\u9a0e\u58eb', '\u5973\u9f8d\u9a0e\u58eb', '\u7537\u5e7b\u8853\u58eb', '\u5973\u5e7b\u8853\u58eb', '\u7537\u6230\u58eb', '\u5973\u6230\u58eb']);   
+const CLASS_ANIM_WPN_KEY = { '\u5315\u9996': 'dagger', '\u55ae\u624b\u528d': 'sword1', '\u96d9\u624b\u528d': 'sword2', '\u55ae\u624b\u920d\u5668': 'blunt', '\u96d9\u624b\u920d\u5668': 'blunt', '\u5f13': 'bow', '\u5341\u5b57\u5f13': 'bow', '\u55ae\u624b\u77db': 'spear', '\u96d9\u624b\u77db': 'spear', '\u9b54\u6756': 'wand', '\u96d9\u5200': 'dual', '\u92fc\u722a': 'claw', '\u9396\u93c8\u528d': 'chainsword', '\u5947\u53e4\u7378': 'qigu' };   
 
 const CLASS_ANIM_SETS = {
-    '男騎士':     { w: ['unarmed','sword2','dagger','sword1','blunt','bow','spear'], fb: 'sword1' },
-    '女騎士':     { w: ['unarmed','sword2','dagger','sword1','blunt','bow','spear'], fb: 'sword1' },
-    '男妖精':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
-    '女妖精':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
-    '王子':       { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
-    '公主':       { w: ['unarmed','sword1','blunt','dagger','spear','sword2','bow'], fb: 'sword1' },
-    '男法師':     { w: ['unarmed','dagger','sword1','wand','bow','spear','blunt'], fb: 'wand' },
-    '女法師':     { w: ['unarmed','wand','dagger','sword1','spear','bow','blunt'], fb: 'wand' },
-    '男黑暗妖精': { w: ['unarmed','dagger','sword1','bow','dual','claw','gauntlet'], fb: 'dagger' },
-    '女黑暗妖精': { w: ['unarmed','dagger','sword1','bow','dual','claw','gauntlet'], fb: 'dagger' },
-    '男龍騎士':   { w: ['unarmed','sword1','sword2','blunt','chainsword','gauntlet'], fb: 'sword1' },
-    '女龍騎士':   { w: ['unarmed','sword2','sword1','blunt','chainsword','gauntlet'], fb: 'sword1' },
-    '男幻術士':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
-    '女幻術士':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
-    '男戰士':     { w: ['unarmed','dblunt','blunt','spear','sword2'], fb: 'sword2' },
-    '女戰士':     { w: ['unarmed','blunt','dblunt','spear','sword2'], fb: 'sword2' }
+    '\u7537\u9a0e\u58eb':     { w: ['unarmed','sword2','dagger','sword1','blunt','bow','spear'], fb: 'sword1' },
+    '\u5973\u9a0e\u58eb':     { w: ['unarmed','sword2','dagger','sword1','blunt','bow','spear'], fb: 'sword1' },
+    '\u7537\u5996\u7cbe':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
+    '\u5973\u5996\u7cbe':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
+    '\u738b\u5b50':       { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
+    '\u516c\u4e3b':       { w: ['unarmed','sword1','blunt','dagger','spear','sword2','bow'], fb: 'sword1' },
+    '\u7537\u6cd5\u5e2b':     { w: ['unarmed','dagger','sword1','wand','bow','spear','blunt'], fb: 'wand' },
+    '\u5973\u6cd5\u5e2b':     { w: ['unarmed','wand','dagger','sword1','spear','bow','blunt'], fb: 'wand' },
+    '\u7537\u9ed1\u6697\u5996\u7cbe': { w: ['unarmed','dagger','sword1','bow','dual','claw','gauntlet'], fb: 'dagger' },
+    '\u5973\u9ed1\u6697\u5996\u7cbe': { w: ['unarmed','dagger','sword1','bow','dual','claw','gauntlet'], fb: 'dagger' },
+    '\u7537\u9f8d\u9a0e\u58eb':   { w: ['unarmed','sword1','sword2','blunt','chainsword','gauntlet'], fb: 'sword1' },
+    '\u5973\u9f8d\u9a0e\u58eb':   { w: ['unarmed','sword2','sword1','blunt','chainsword','gauntlet'], fb: 'sword1' },
+    '\u7537\u5e7b\u8853\u58eb':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
+    '\u5973\u5e7b\u8853\u58eb':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
+    '\u7537\u6230\u58eb':     { w: ['unarmed','dblunt','blunt','spear','sword2'], fb: 'sword2' },
+    '\u5973\u6230\u58eb':     { w: ['unarmed','blunt','dblunt','spear','sword2'], fb: 'sword2' }
 };
 
 
 
 const TRUE_SHANNA_ANIM_SETS = {
-    '王子':       { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
-    '公主':       { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
-    '男騎士':     { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
-    '女騎士':     { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
-    '男妖精':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
-    '女妖精':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
-    '男法師':     { w: ['unarmed','dagger','sword1','wand','bow','spear','blunt'], fb: 'wand' },
-    '女法師':     { w: ['unarmed','dagger','sword1','wand','bow','spear','blunt'], fb: 'wand' },
-    '男黑暗妖精': { w: ['unarmed','dagger','sword1','bow','dual','claw','blunt'], fb: 'dagger' },
-    '女黑暗妖精': { w: ['unarmed','dagger','sword1','bow','dual','claw','blunt'], fb: 'dagger' },
-    '男龍騎士':   { w: ['unarmed','sword1','sword2','blunt','chainsword','spear'], fb: 'sword1' },
-    '女龍騎士':   { w: ['unarmed','sword1','sword2','blunt','chainsword','spear'], fb: 'sword1' },
-    '男幻術士':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
-    '女幻術士':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
-    '男戰士':     { w: ['unarmed','blunt','spear','dblunt'], fb: 'blunt' },
-    '女戰士':     { w: ['unarmed','blunt','spear','dblunt'], fb: 'blunt' }
+    '\u738b\u5b50':       { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
+    '\u516c\u4e3b':       { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
+    '\u7537\u9a0e\u58eb':     { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
+    '\u5973\u9a0e\u58eb':     { w: ['unarmed','sword1','dagger','spear','bow','blunt','sword2'], fb: 'sword1' },
+    '\u7537\u5996\u7cbe':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
+    '\u5973\u5996\u7cbe':     { w: ['unarmed','bow','dagger','sword1','blunt','spear'], fb: 'sword1' },
+    '\u7537\u6cd5\u5e2b':     { w: ['unarmed','dagger','sword1','wand','bow','spear','blunt'], fb: 'wand' },
+    '\u5973\u6cd5\u5e2b':     { w: ['unarmed','dagger','sword1','wand','bow','spear','blunt'], fb: 'wand' },
+    '\u7537\u9ed1\u6697\u5996\u7cbe': { w: ['unarmed','dagger','sword1','bow','dual','claw','blunt'], fb: 'dagger' },
+    '\u5973\u9ed1\u6697\u5996\u7cbe': { w: ['unarmed','dagger','sword1','bow','dual','claw','blunt'], fb: 'dagger' },
+    '\u7537\u9f8d\u9a0e\u58eb':   { w: ['unarmed','sword1','sword2','blunt','chainsword','spear'], fb: 'sword1' },
+    '\u5973\u9f8d\u9a0e\u58eb':   { w: ['unarmed','sword1','sword2','blunt','chainsword','spear'], fb: 'sword1' },
+    '\u7537\u5e7b\u8853\u58eb':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
+    '\u5973\u5e7b\u8853\u58eb':   { w: ['unarmed','blunt','wand','bow','qigu'], fb: 'wand' },
+    '\u7537\u6230\u58eb':     { w: ['unarmed','blunt','spear','dblunt'], fb: 'blunt' },
+    '\u5973\u6230\u58eb':     { w: ['unarmed','blunt','spear','dblunt'], fb: 'blunt' }
 };
 
 
 
 
 
-const CLASS_ANIM_8DIR = new Set(['男騎士', '女騎士', '男妖精', '女妖精', '王子', '公主', '男法師', '女法師', '男黑暗妖精', '女黑暗妖精', '男龍騎士', '女龍騎士', '男幻術士', '女幻術士', '男戰士', '女戰士']);   
+const CLASS_ANIM_8DIR = new Set(['\u7537\u9a0e\u58eb', '\u5973\u9a0e\u58eb', '\u7537\u5996\u7cbe', '\u5973\u5996\u7cbe', '\u738b\u5b50', '\u516c\u4e3b', '\u7537\u6cd5\u5e2b', '\u5973\u6cd5\u5e2b', '\u7537\u9ed1\u6697\u5996\u7cbe', '\u5973\u9ed1\u6697\u5996\u7cbe', '\u7537\u9f8d\u9a0e\u58eb', '\u5973\u9f8d\u9a0e\u58eb', '\u7537\u5e7b\u8853\u58eb', '\u5973\u5e7b\u8853\u58eb', '\u7537\u6230\u58eb', '\u5973\u6230\u58eb']);   
 const ANIM_DIR_SFX8 = ['2', 'F', '', 'd3', 'd4', 'd5', 'd6', 'd7'];
 const ANIM_DIR_SFX3 = ['2', 'F', '', '', '', '', '2', '2'];
 function _animDirSfx(dir, eight) { let t = eight ? ANIM_DIR_SFX8 : ANIM_DIR_SFX3; let d = t[((dir | 0) % 8 + 8) % 8]; return d == null ? '' : d; }
@@ -2165,7 +2165,7 @@ function _playerMorphRemove() {
 function _playerCastleCrownOn() {
     try {
         if (typeof siegeVictoryActive !== 'function' || !siegeVictoryActive()) return false;
-        return !!(player && (player.cls === 'royal' || player.avatar === '王子' || player.avatar === '公主'));
+        return !!(player && (player.cls === 'royal' || player.avatar === '\u738b\u5b50' || player.avatar === '\u516c\u4e3b'));
     } catch (e) { return false; }
 }
 
@@ -2173,68 +2173,68 @@ function _playerCastleCrownOn() {
 
 
 const PM_CROWN_ANCHOR = {
-    '王子2:blunt':[92,92],'王子2:bow':[90,92],'王子2:dagger':[90,92],'王子2:spear':[89,91],'王子2:sword1':[92,92],'王子2:sword2':[94,94],'王子2:unarmed':[91,95],
-    '王子F:blunt':[88,92],'王子F:bow':[85,93],'王子F:dagger':[84,93],'王子F:spear':[85,93],'王子F:sword1':[89,93],'王子F:sword2':[93,92],'王子F:unarmed':[89,95],
-    '王子:blunt':[85,94],'王子:bow':[84,95],'王子:dagger':[83,95],'王子:spear':[86,95],'王子:sword1':[86,94],'王子:sword2':[82,94],'王子:unarmed':[90,95],
-    '王子d3:blunt':[88,95],'王子d3:bow':[87,97],'王子d3:dagger':[87,97],'王子d3:spear':[87,97],'王子d3:sword1':[88,95],'王子d3:sword2':[81,101],'王子d3:unarmed':[90,96],
-    '王子d4:blunt':[91,96],'王子d4:bow':[92,98],'王子d4:dagger':[93,98],'王子d4:spear':[91,98],'王子d4:sword1':[91,96],'王子d4:sword2':[90,97],'王子d4:unarmed':[91,95],
-    '王子d5:blunt':[93,96],'王子d5:bow':[95,96],'王子d5:dagger':[96,96],'王子d5:spear':[95,96],'王子d5:sword1':[92,95],'王子d5:sword2':[96,100],'王子d5:unarmed':[91,95],
-    '王子d6:blunt':[94,95],'王子d6:bow':[97,94],'王子d6:dagger':[97,94],'王子d6:spear':[98,94],'王子d6:sword1':[94,94],'王子d6:sword2':[94,95],'王子d6:unarmed':[90,96],
-    '王子d7:blunt':[94,94],'王子d7:bow':[96,92],'王子d7:dagger':[96,92],'王子d7:spear':[96,92],'王子d7:sword1':[94,93],'王子d7:sword2':[94,95],'王子d7:unarmed':[90,95],
-    '公主2:blunt':[80,94],'公主2:bow':[80,94],'公主2:dagger':[80,94],'公主2:spear':[80,94],'公主2:sword1':[80,94],'公主2:sword2':[80,94],'公主2:unarmed':[79,94],
-    '公主F:blunt':[80,90],'公主F:bow':[81,91],'公主F:dagger':[80,90],'公主F:spear':[80,90],'公主F:sword1':[80,90],'公主F:sword2':[80,90],'公主F:unarmed':[79,92],
-    '公主:blunt':[79,92],'公主:bow':[80,92],'公主:dagger':[79,92],'公主:spear':[76,92],'公主:sword1':[79,92],'公主:sword2':[79,92],'公主:unarmed':[78,93],
-    '公主d3:blunt':[77,91],'公主d3:bow':[77,91],'公主d3:dagger':[77,91],'公主d3:spear':[74,91],'公主d3:sword1':[77,91],'公主d3:sword2':[78,91],'公主d3:unarmed':[78,92],
-    '公主d4:blunt':[75,91],'公主d4:bow':[74,91],'公主d4:dagger':[75,91],'公主d4:spear':[75,91],'公主d4:sword1':[75,91],'公主d4:sword2':[75,91],'公主d4:unarmed':[76,92],
-    '公主d5:blunt':[75,90],'公主d5:bow':[73,90],'公主d5:dagger':[75,90],'公主d5:spear':[78,92],'公主d5:sword1':[75,90],'公主d5:sword2':[75,90],'公主d5:unarmed':[76,91],
-    '公主d6:blunt':[75,93],'公主d6:bow':[76,93],'公主d6:dagger':[75,93],'公主d6:spear':[76,93],'公主d6:sword1':[75,93],'公主d6:sword2':[75,93],'公主d6:unarmed':[76,93],
-    '公主d7:blunt':[77,94],'公主d7:bow':[78,94],'公主d7:dagger':[77,94],'公主d7:spear':[77,94],'公主d7:sword1':[77,94],'公主d7:sword2':[77,94],'公主d7:unarmed':[77,94],
-    '真夏納王子2:blunt':[122,118],'真夏納王子2:bow':[121,117],'真夏納王子2:dagger':[121,117],'真夏納王子2:spear':[120,116],'真夏納王子2:sword1':[122,118],'真夏納王子2:sword2':[124,121],'真夏納王子2:unarmed':[122,118],
-    '真夏納王子F:blunt':[123,118],'真夏納王子F:bow':[119,118],'真夏納王子F:dagger':[119,119],'真夏納王子F:spear':[119,117],'真夏納王子F:sword1':[123,118],'真夏納王子F:sword2':[123,119],'真夏納王子F:unarmed':[123,118],
-    '真夏納王子:blunt':[121,119],'真夏納王子:bow':[119,120],'真夏納王子:dagger':[118,120],'真夏納王子:spear':[120,119],'真夏納王子:sword1':[122,119],'真夏納王子:sword2':[111,121],'真夏納王子:unarmed':[122,119],
-    '真夏納王子d3:blunt':[123,118],'真夏納王子d3:bow':[124,120],'真夏納王子d3:dagger':[123,120],'真夏納王子d3:spear':[122,121],'真夏納王子d3:sword1':[123,118],'真夏納王子d3:sword2':[107,131],'真夏納王子d3:unarmed':[123,118],
-    '真夏納王子d4:blunt':[125,117],'真夏納王子d4:bow':[127,119],'真夏納王子d4:dagger':[128,119],'真夏納王子d4:spear':[127,120],'真夏納王子d4:sword1':[124,117],'真夏納王子d4:sword2':[123,134],'真夏納王子d4:unarmed':[124,117],
-    '真夏納王子d5:blunt':[126,116],'真夏納王子d5:bow':[129,117],'真夏納王子d5:dagger':[130,117],'真夏納王子d5:spear':[130,117],'真夏納王子d5:sword1':[126,116],'真夏納王子d5:sword2':[135,128],'真夏納王子d5:unarmed':[126,116],
-    '真夏納王子d6:blunt':[125,116],'真夏納王子d6:bow':[126,116],'真夏納王子d6:dagger':[127,116],'真夏納王子d6:spear':[128,116],'真夏納王子d6:sword1':[125,116],'真夏納王子d6:sword2':[126,119],'真夏納王子d6:unarmed':[125,116],
-    '真夏納王子d7:blunt':[123,118],'真夏納王子d7:bow':[123,116],'真夏納王子d7:dagger':[122,116],'真夏納王子d7:spear':[125,115],'真夏納王子d7:sword1':[122,117],'真夏納王子d7:sword2':[123,122],'真夏納王子d7:unarmed':[122,117],
-    '真夏納公主2:blunt':[88,92],'真夏納公主2:bow':[88,92],'真夏納公主2:dagger':[88,92],'真夏納公主2:spear':[83,92],'真夏納公主2:sword1':[88,92],'真夏納公主2:sword2':[87,92],'真夏納公主2:unarmed':[88,92],
-    '真夏納公主F:blunt':[85,91],'真夏納公主F:bow':[84,90],'真夏納公主F:dagger':[85,91],'真夏納公主F:spear':[86,91],'真夏納公主F:sword1':[85,91],'真夏納公主F:sword2':[86,91],'真夏納公主F:unarmed':[85,91],
-    '真夏納公主:blunt':[83,92],'真夏納公主:bow':[82,91],'真夏納公主:dagger':[83,92],'真夏納公主:spear':[88,92],'真夏納公主:sword1':[83,92],'真夏納公主:sword2':[84,92],'真夏納公主:unarmed':[83,92],
-    '真夏納公主d3:blunt':[84,93],'真夏納公主d3:bow':[83,93],'真夏納公主d3:dagger':[84,93],'真夏納公主d3:spear':[83,93],'真夏納公主d3:sword1':[84,93],'真夏納公主d3:sword2':[83,93],'真夏納公主d3:unarmed':[84,93],
-    '真夏納公主d4:blunt':[84,93],'真夏納公主d4:bow':[84,93],'真夏納公主d4:dagger':[84,93],'真夏納公主d4:spear':[84,93],'真夏納公主d4:sword1':[84,93],'真夏納公主d4:sword2':[84,93],'真夏納公主d4:unarmed':[84,93],
-    '真夏納公主d5:blunt':[85,93],'真夏納公主d5:bow':[85,93],'真夏納公主d5:dagger':[86,93],'真夏納公主d5:spear':[86,92],'真夏納公主d5:sword1':[85,93],'真夏納公主d5:sword2':[86,92],'真夏納公主d5:unarmed':[85,93],
-    '真夏納公主d6:blunt':[87,92],'真夏納公主d6:bow':[89,93],'真夏納公主d6:dagger':[87,92],'真夏納公主d6:spear':[87,93],'真夏納公主d6:sword1':[87,92],'真夏納公主d6:sword2':[87,93],'真夏納公主d6:unarmed':[87,92],
-    '真夏納公主d7:blunt':[87,93],'真夏納公主d7:bow':[88,93],'真夏納公主d7:dagger':[87,93],'真夏納公主d7:spear':[89,92],'真夏納公主d7:sword1':[87,93],'真夏納公主d7:sword2':[89,92],'真夏納公主d7:unarmed':[87,93],
-    '亞力安':[94,94],'亞力安2':[45,96],'亞力安F':[94,94],'人形殭屍':[72,91],'人形殭屍2':[65,87],'人形殭屍F':[69,90],'侏儒':[57,73],'侏儒2':[52,76],
-    '侏儒F':[55,73],'克特':[95,91],'克特2':[95,88],'克特F':[93,92],'卡司特王':[82,47],'卡司特王2':[69,46],'卡司特王F':[75,49],'卡士柏':[93,92],
-    '卡士柏2':[55,97],'卡士柏F':[75,95],'反王肯恩':[68,84],'反王肯恩2':[72,84],'反王肯恩F':[68,83],'史巴托':[98,83],'史巴托2':[92,84],'史巴托F':[92,77],
-    '吸血鬼':[40,76],'吸血鬼2':[43,76],'吸血鬼F':[43,76],'哥布林':[57,63],'哥布林2':[51,63],'哥布林F':[52,66],'地靈':[49,63],'地靈2':[44,63],
-    '地靈F':[47,63],'多羅':[98,86],'多羅2':[95,88],'多羅F':[97,87],'妖魔':[63,80],'妖魔2':[56,82],'妖魔F':[58,82],'妖魔巡守':[62,98],
-    '妖魔巡守2':[53,98],'妖魔巡守F':[56,99],'妖魔弓箭手':[69,82],'妖魔弓箭手2':[68,79],'妖魔弓箭手F':[67,80],'妖魔鬥士':[56,72],'妖魔鬥士2':[54,71],'妖魔鬥士F':[53,67],
-    '小惡魔':[64,79],'小惡魔2':[79,80],'小惡魔F':[72,78],'巨人':[80,110],'巨人2':[88,110],'巨人F':[87,111],'巨大牛人':[100,147],'巨大牛人2':[104,156],
-    '巨大牛人F':[113,153],'巴列斯':[79,121],'巴列斯2':[76,120],'巴列斯F':[79,119],'巴土瑟':[93,92],'巴土瑟2':[55,97],'巴土瑟F':[75,95],'巴風特':[107,141],
-    '巴風特2':[105,141],'巴風特F':[106,139],'思克巴':[73,114],'思克巴2':[96,112],'思克巴F':[80,110],'思克巴女皇':[73,115],'思克巴女皇2':[96,113],'思克巴女皇F':[80,111],
-    '惡魔':[78,109],'惡魔2':[109,108],'惡魔F':[94,104],'暴走兔':[41,29],'暴走兔2':[40,29],'暴走兔F':[41,29],'果凍怪':[67,80],'果凍怪2':[67,81],
-    '果凍怪F':[67,78],'格利芬':[82,72],'格利芬2':[76,72],'格利芬F':[79,72],'歐吉':[94,140],'歐吉2':[99,140],'歐吉F':[96,141],'歐姆民兵':[70,53],
-    '歐姆民兵2':[65,53],'歐姆民兵F':[67,54],'死亡':[80,133],'死亡2':[64,123],'死亡F':[77,129],'死亡騎士':[100,113],'死亡騎士2':[90,115],'死亡騎士F':[96,115],
-    '炎魔':[102,138],'炎魔2':[156,139],'炎魔F':[129,136],'烈焰的死亡騎士':[101,112],'烈焰的死亡騎士2':[90,114],'烈焰的死亡騎士F':[95,115],'狼人':[95,112],'狼人2':[96,111],
-    '狼人F':[96,112],'獨眼巨人':[101,109],'獨眼巨人2':[111,109],'獨眼巨人F':[107,108],'甘地妖魔':[59,98],'甘地妖魔2':[59,98],'甘地妖魔F':[59,98],'白金巡守':[65,109],
-    '白金巡守2':[69,110],'白金巡守F':[66,110],'白金法師':[63,100],'白金法師2':[69,98],'白金法師F':[63,98],'白金騎士':[91,114],'白金騎士2':[85,113],'白金騎士F':[87,115],
-    '真死亡騎士 冥皇丹特斯':[101,112],'真死亡騎士 冥皇丹特斯2':[90,114],'真死亡騎士 冥皇丹特斯F':[95,115],'石頭高崙':[77,93],'石頭高崙2':[74,93],'石頭高崙F':[76,89],'紙人':[58,72],'紙人2':[54,73],
-    '紙人F':[56,77],'羅孚妖魔':[60,98],'羅孚妖魔2':[50,98],'羅孚妖魔F':[56,99],'艾莉絲':[92,114],'艾莉絲2':[92,115],'艾莉絲F':[92,114],'莉絲安':[97,108],
-    '莉絲安2':[101,108],'莉絲安F':[98,106],'萊肯':[95,112],'萊肯2':[96,111],'萊肯F':[96,112],'西瑪':[93,92],'西瑪2':[55,97],'西瑪F':[75,95],
-    '賽尼斯':[73,114],'賽尼斯2':[77,114],'賽尼斯F':[75,113],'那魯加妖魔':[94,105],'那魯加妖魔2':[78,118],'那魯加妖魔F':[96,114],'都達瑪拉妖魔':[94,105],'都達瑪拉妖魔2':[78,118],
-    '都達瑪拉妖魔F':[96,114],'重裝歐姆':[117,122],'重裝歐姆2':[109,125],'重裝歐姆F':[114,125],'銀光巡守':[62,103],'銀光巡守2':[66,104],'銀光巡守F':[63,104],'銀光法師':[64,97],
-    '銀光法師2':[69,95],'銀光法師F':[65,94],'銀光騎士':[68,96],'銀光騎士2':[66,96],'銀光騎士F':[67,95],'長老':[78,88],'長老2':[45,87],'長老F':[69,68],
-    '阿吐巴妖魔':[60,98],'阿吐巴妖魔2':[50,98],'阿吐巴妖魔F':[56,99],'阿魯巴':[88,122],'阿魯巴2':[84,125],'阿魯巴F':[87,124],'雪怪':[67,81],'雪怪2':[67,81],
-    '雪怪F':[67,82],'食人妖精':[93,118],'食人妖精2':[90,118],'食人妖精F':[92,119],'食人妖精王':[93,112],'食人妖精王2':[90,112],'食人妖精王F':[92,111],'食屍鬼':[72,91],
-    '食屍鬼2':[65,87],'食屍鬼F':[69,90],'馬庫爾':[93,92],'馬庫爾2':[55,97],'馬庫爾F':[75,95],'騎士范德':[117,109],'騎士范德2':[114,111],'騎士范德F':[116,111],
-    '骷髏':[98,83],'骷髏2':[92,84],'骷髏F':[92,77],'骷髏弓箭手':[57,76],'骷髏弓箭手2':[40,80],'骷髏弓箭手F':[50,79],'骷髏斧手':[54,76],'骷髏斧手2':[40,78],
-    '骷髏斧手F':[48,77],'骷髏槍兵':[68,81],'骷髏槍兵2':[67,82],'骷髏槍兵F':[64,82],'黃金巡守':[66,104],'黃金巡守2':[70,105],'黃金巡守F':[67,105],'黃金法師':[64,97],
-    '黃金法師2':[69,95],'黃金法師F':[65,94],'黃金騎士':[90,113],'黃金騎士2':[86,113],'黃金騎士F':[88,112],'黑暗妖精刺客':[64,103],'黑暗妖精刺客2':[66,103],'黑暗妖精刺客F':[65,101],
-    '黑暗妖精運送員':[70,73],'黑暗妖精運送員2':[67,71],'黑暗妖精運送員F':[68,73],'黑暗巡守':[62,103],'黑暗巡守2':[66,104],'黑暗巡守F':[63,104],'黑暗法師':[59,97],'黑暗法師2':[65,95],
-    '黑暗法師F':[61,94],'黑暗精靈':[94,115],'黑暗精靈2':[94,114],'黑暗精靈F':[93,115],'黑暗騎士':[62,93],'黑暗騎士2':[59,93],'黑暗騎士F':[61,92],'黑長者':[93,92],
-    '黑長者2':[55,97],'黑長者F':[75,95],'黑騎士':[113,129],'黑騎士2':[104,127],'黑騎士F':[107,129],
+    '\u738b\u5b502:blunt':[92,92],'\u738b\u5b502:bow':[90,92],'\u738b\u5b502:dagger':[90,92],'\u738b\u5b502:spear':[89,91],'\u738b\u5b502:sword1':[92,92],'\u738b\u5b502:sword2':[94,94],'\u738b\u5b502:unarmed':[91,95],
+    '\u738b\u5b50F:blunt':[88,92],'\u738b\u5b50F:bow':[85,93],'\u738b\u5b50F:dagger':[84,93],'\u738b\u5b50F:spear':[85,93],'\u738b\u5b50F:sword1':[89,93],'\u738b\u5b50F:sword2':[93,92],'\u738b\u5b50F:unarmed':[89,95],
+    '\u738b\u5b50:blunt':[85,94],'\u738b\u5b50:bow':[84,95],'\u738b\u5b50:dagger':[83,95],'\u738b\u5b50:spear':[86,95],'\u738b\u5b50:sword1':[86,94],'\u738b\u5b50:sword2':[82,94],'\u738b\u5b50:unarmed':[90,95],
+    '\u738b\u5b50d3:blunt':[88,95],'\u738b\u5b50d3:bow':[87,97],'\u738b\u5b50d3:dagger':[87,97],'\u738b\u5b50d3:spear':[87,97],'\u738b\u5b50d3:sword1':[88,95],'\u738b\u5b50d3:sword2':[81,101],'\u738b\u5b50d3:unarmed':[90,96],
+    '\u738b\u5b50d4:blunt':[91,96],'\u738b\u5b50d4:bow':[92,98],'\u738b\u5b50d4:dagger':[93,98],'\u738b\u5b50d4:spear':[91,98],'\u738b\u5b50d4:sword1':[91,96],'\u738b\u5b50d4:sword2':[90,97],'\u738b\u5b50d4:unarmed':[91,95],
+    '\u738b\u5b50d5:blunt':[93,96],'\u738b\u5b50d5:bow':[95,96],'\u738b\u5b50d5:dagger':[96,96],'\u738b\u5b50d5:spear':[95,96],'\u738b\u5b50d5:sword1':[92,95],'\u738b\u5b50d5:sword2':[96,100],'\u738b\u5b50d5:unarmed':[91,95],
+    '\u738b\u5b50d6:blunt':[94,95],'\u738b\u5b50d6:bow':[97,94],'\u738b\u5b50d6:dagger':[97,94],'\u738b\u5b50d6:spear':[98,94],'\u738b\u5b50d6:sword1':[94,94],'\u738b\u5b50d6:sword2':[94,95],'\u738b\u5b50d6:unarmed':[90,96],
+    '\u738b\u5b50d7:blunt':[94,94],'\u738b\u5b50d7:bow':[96,92],'\u738b\u5b50d7:dagger':[96,92],'\u738b\u5b50d7:spear':[96,92],'\u738b\u5b50d7:sword1':[94,93],'\u738b\u5b50d7:sword2':[94,95],'\u738b\u5b50d7:unarmed':[90,95],
+    '\u516c\u4e3b2:blunt':[80,94],'\u516c\u4e3b2:bow':[80,94],'\u516c\u4e3b2:dagger':[80,94],'\u516c\u4e3b2:spear':[80,94],'\u516c\u4e3b2:sword1':[80,94],'\u516c\u4e3b2:sword2':[80,94],'\u516c\u4e3b2:unarmed':[79,94],
+    '\u516c\u4e3bF:blunt':[80,90],'\u516c\u4e3bF:bow':[81,91],'\u516c\u4e3bF:dagger':[80,90],'\u516c\u4e3bF:spear':[80,90],'\u516c\u4e3bF:sword1':[80,90],'\u516c\u4e3bF:sword2':[80,90],'\u516c\u4e3bF:unarmed':[79,92],
+    '\u516c\u4e3b:blunt':[79,92],'\u516c\u4e3b:bow':[80,92],'\u516c\u4e3b:dagger':[79,92],'\u516c\u4e3b:spear':[76,92],'\u516c\u4e3b:sword1':[79,92],'\u516c\u4e3b:sword2':[79,92],'\u516c\u4e3b:unarmed':[78,93],
+    '\u516c\u4e3bd3:blunt':[77,91],'\u516c\u4e3bd3:bow':[77,91],'\u516c\u4e3bd3:dagger':[77,91],'\u516c\u4e3bd3:spear':[74,91],'\u516c\u4e3bd3:sword1':[77,91],'\u516c\u4e3bd3:sword2':[78,91],'\u516c\u4e3bd3:unarmed':[78,92],
+    '\u516c\u4e3bd4:blunt':[75,91],'\u516c\u4e3bd4:bow':[74,91],'\u516c\u4e3bd4:dagger':[75,91],'\u516c\u4e3bd4:spear':[75,91],'\u516c\u4e3bd4:sword1':[75,91],'\u516c\u4e3bd4:sword2':[75,91],'\u516c\u4e3bd4:unarmed':[76,92],
+    '\u516c\u4e3bd5:blunt':[75,90],'\u516c\u4e3bd5:bow':[73,90],'\u516c\u4e3bd5:dagger':[75,90],'\u516c\u4e3bd5:spear':[78,92],'\u516c\u4e3bd5:sword1':[75,90],'\u516c\u4e3bd5:sword2':[75,90],'\u516c\u4e3bd5:unarmed':[76,91],
+    '\u516c\u4e3bd6:blunt':[75,93],'\u516c\u4e3bd6:bow':[76,93],'\u516c\u4e3bd6:dagger':[75,93],'\u516c\u4e3bd6:spear':[76,93],'\u516c\u4e3bd6:sword1':[75,93],'\u516c\u4e3bd6:sword2':[75,93],'\u516c\u4e3bd6:unarmed':[76,93],
+    '\u516c\u4e3bd7:blunt':[77,94],'\u516c\u4e3bd7:bow':[78,94],'\u516c\u4e3bd7:dagger':[77,94],'\u516c\u4e3bd7:spear':[77,94],'\u516c\u4e3bd7:sword1':[77,94],'\u516c\u4e3bd7:sword2':[77,94],'\u516c\u4e3bd7:unarmed':[77,94],
+    '\u771f\u590f\u7d0d\u738b\u5b502:blunt':[122,118],'\u771f\u590f\u7d0d\u738b\u5b502:bow':[121,117],'\u771f\u590f\u7d0d\u738b\u5b502:dagger':[121,117],'\u771f\u590f\u7d0d\u738b\u5b502:spear':[120,116],'\u771f\u590f\u7d0d\u738b\u5b502:sword1':[122,118],'\u771f\u590f\u7d0d\u738b\u5b502:sword2':[124,121],'\u771f\u590f\u7d0d\u738b\u5b502:unarmed':[122,118],
+    '\u771f\u590f\u7d0d\u738b\u5b50F:blunt':[123,118],'\u771f\u590f\u7d0d\u738b\u5b50F:bow':[119,118],'\u771f\u590f\u7d0d\u738b\u5b50F:dagger':[119,119],'\u771f\u590f\u7d0d\u738b\u5b50F:spear':[119,117],'\u771f\u590f\u7d0d\u738b\u5b50F:sword1':[123,118],'\u771f\u590f\u7d0d\u738b\u5b50F:sword2':[123,119],'\u771f\u590f\u7d0d\u738b\u5b50F:unarmed':[123,118],
+    '\u771f\u590f\u7d0d\u738b\u5b50:blunt':[121,119],'\u771f\u590f\u7d0d\u738b\u5b50:bow':[119,120],'\u771f\u590f\u7d0d\u738b\u5b50:dagger':[118,120],'\u771f\u590f\u7d0d\u738b\u5b50:spear':[120,119],'\u771f\u590f\u7d0d\u738b\u5b50:sword1':[122,119],'\u771f\u590f\u7d0d\u738b\u5b50:sword2':[111,121],'\u771f\u590f\u7d0d\u738b\u5b50:unarmed':[122,119],
+    '\u771f\u590f\u7d0d\u738b\u5b50d3:blunt':[123,118],'\u771f\u590f\u7d0d\u738b\u5b50d3:bow':[124,120],'\u771f\u590f\u7d0d\u738b\u5b50d3:dagger':[123,120],'\u771f\u590f\u7d0d\u738b\u5b50d3:spear':[122,121],'\u771f\u590f\u7d0d\u738b\u5b50d3:sword1':[123,118],'\u771f\u590f\u7d0d\u738b\u5b50d3:sword2':[107,131],'\u771f\u590f\u7d0d\u738b\u5b50d3:unarmed':[123,118],
+    '\u771f\u590f\u7d0d\u738b\u5b50d4:blunt':[125,117],'\u771f\u590f\u7d0d\u738b\u5b50d4:bow':[127,119],'\u771f\u590f\u7d0d\u738b\u5b50d4:dagger':[128,119],'\u771f\u590f\u7d0d\u738b\u5b50d4:spear':[127,120],'\u771f\u590f\u7d0d\u738b\u5b50d4:sword1':[124,117],'\u771f\u590f\u7d0d\u738b\u5b50d4:sword2':[123,134],'\u771f\u590f\u7d0d\u738b\u5b50d4:unarmed':[124,117],
+    '\u771f\u590f\u7d0d\u738b\u5b50d5:blunt':[126,116],'\u771f\u590f\u7d0d\u738b\u5b50d5:bow':[129,117],'\u771f\u590f\u7d0d\u738b\u5b50d5:dagger':[130,117],'\u771f\u590f\u7d0d\u738b\u5b50d5:spear':[130,117],'\u771f\u590f\u7d0d\u738b\u5b50d5:sword1':[126,116],'\u771f\u590f\u7d0d\u738b\u5b50d5:sword2':[135,128],'\u771f\u590f\u7d0d\u738b\u5b50d5:unarmed':[126,116],
+    '\u771f\u590f\u7d0d\u738b\u5b50d6:blunt':[125,116],'\u771f\u590f\u7d0d\u738b\u5b50d6:bow':[126,116],'\u771f\u590f\u7d0d\u738b\u5b50d6:dagger':[127,116],'\u771f\u590f\u7d0d\u738b\u5b50d6:spear':[128,116],'\u771f\u590f\u7d0d\u738b\u5b50d6:sword1':[125,116],'\u771f\u590f\u7d0d\u738b\u5b50d6:sword2':[126,119],'\u771f\u590f\u7d0d\u738b\u5b50d6:unarmed':[125,116],
+    '\u771f\u590f\u7d0d\u738b\u5b50d7:blunt':[123,118],'\u771f\u590f\u7d0d\u738b\u5b50d7:bow':[123,116],'\u771f\u590f\u7d0d\u738b\u5b50d7:dagger':[122,116],'\u771f\u590f\u7d0d\u738b\u5b50d7:spear':[125,115],'\u771f\u590f\u7d0d\u738b\u5b50d7:sword1':[122,117],'\u771f\u590f\u7d0d\u738b\u5b50d7:sword2':[123,122],'\u771f\u590f\u7d0d\u738b\u5b50d7:unarmed':[122,117],
+    '\u771f\u590f\u7d0d\u516c\u4e3b2:blunt':[88,92],'\u771f\u590f\u7d0d\u516c\u4e3b2:bow':[88,92],'\u771f\u590f\u7d0d\u516c\u4e3b2:dagger':[88,92],'\u771f\u590f\u7d0d\u516c\u4e3b2:spear':[83,92],'\u771f\u590f\u7d0d\u516c\u4e3b2:sword1':[88,92],'\u771f\u590f\u7d0d\u516c\u4e3b2:sword2':[87,92],'\u771f\u590f\u7d0d\u516c\u4e3b2:unarmed':[88,92],
+    '\u771f\u590f\u7d0d\u516c\u4e3bF:blunt':[85,91],'\u771f\u590f\u7d0d\u516c\u4e3bF:bow':[84,90],'\u771f\u590f\u7d0d\u516c\u4e3bF:dagger':[85,91],'\u771f\u590f\u7d0d\u516c\u4e3bF:spear':[86,91],'\u771f\u590f\u7d0d\u516c\u4e3bF:sword1':[85,91],'\u771f\u590f\u7d0d\u516c\u4e3bF:sword2':[86,91],'\u771f\u590f\u7d0d\u516c\u4e3bF:unarmed':[85,91],
+    '\u771f\u590f\u7d0d\u516c\u4e3b:blunt':[83,92],'\u771f\u590f\u7d0d\u516c\u4e3b:bow':[82,91],'\u771f\u590f\u7d0d\u516c\u4e3b:dagger':[83,92],'\u771f\u590f\u7d0d\u516c\u4e3b:spear':[88,92],'\u771f\u590f\u7d0d\u516c\u4e3b:sword1':[83,92],'\u771f\u590f\u7d0d\u516c\u4e3b:sword2':[84,92],'\u771f\u590f\u7d0d\u516c\u4e3b:unarmed':[83,92],
+    '\u771f\u590f\u7d0d\u516c\u4e3bd3:blunt':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd3:bow':[83,93],'\u771f\u590f\u7d0d\u516c\u4e3bd3:dagger':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd3:spear':[83,93],'\u771f\u590f\u7d0d\u516c\u4e3bd3:sword1':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd3:sword2':[83,93],'\u771f\u590f\u7d0d\u516c\u4e3bd3:unarmed':[84,93],
+    '\u771f\u590f\u7d0d\u516c\u4e3bd4:blunt':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd4:bow':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd4:dagger':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd4:spear':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd4:sword1':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd4:sword2':[84,93],'\u771f\u590f\u7d0d\u516c\u4e3bd4:unarmed':[84,93],
+    '\u771f\u590f\u7d0d\u516c\u4e3bd5:blunt':[85,93],'\u771f\u590f\u7d0d\u516c\u4e3bd5:bow':[85,93],'\u771f\u590f\u7d0d\u516c\u4e3bd5:dagger':[86,93],'\u771f\u590f\u7d0d\u516c\u4e3bd5:spear':[86,92],'\u771f\u590f\u7d0d\u516c\u4e3bd5:sword1':[85,93],'\u771f\u590f\u7d0d\u516c\u4e3bd5:sword2':[86,92],'\u771f\u590f\u7d0d\u516c\u4e3bd5:unarmed':[85,93],
+    '\u771f\u590f\u7d0d\u516c\u4e3bd6:blunt':[87,92],'\u771f\u590f\u7d0d\u516c\u4e3bd6:bow':[89,93],'\u771f\u590f\u7d0d\u516c\u4e3bd6:dagger':[87,92],'\u771f\u590f\u7d0d\u516c\u4e3bd6:spear':[87,93],'\u771f\u590f\u7d0d\u516c\u4e3bd6:sword1':[87,92],'\u771f\u590f\u7d0d\u516c\u4e3bd6:sword2':[87,93],'\u771f\u590f\u7d0d\u516c\u4e3bd6:unarmed':[87,92],
+    '\u771f\u590f\u7d0d\u516c\u4e3bd7:blunt':[87,93],'\u771f\u590f\u7d0d\u516c\u4e3bd7:bow':[88,93],'\u771f\u590f\u7d0d\u516c\u4e3bd7:dagger':[87,93],'\u771f\u590f\u7d0d\u516c\u4e3bd7:spear':[89,92],'\u771f\u590f\u7d0d\u516c\u4e3bd7:sword1':[87,93],'\u771f\u590f\u7d0d\u516c\u4e3bd7:sword2':[89,92],'\u771f\u590f\u7d0d\u516c\u4e3bd7:unarmed':[87,93],
+    '\u4e9e\u529b\u5b89':[94,94],'\u4e9e\u529b\u5b892':[45,96],'\u4e9e\u529b\u5b89F':[94,94],'\u4eba\u5f62\u6bad\u5c4d':[72,91],'\u4eba\u5f62\u6bad\u5c4d2':[65,87],'\u4eba\u5f62\u6bad\u5c4dF':[69,90],'\u4f8f\u5112':[57,73],'\u4f8f\u51122':[52,76],
+    '\u4f8f\u5112F':[55,73],'\u514b\u7279':[95,91],'\u514b\u72792':[95,88],'\u514b\u7279F':[93,92],'\u5361\u53f8\u7279\u738b':[82,47],'\u5361\u53f8\u7279\u738b2':[69,46],'\u5361\u53f8\u7279\u738bF':[75,49],'\u5361\u58eb\u67cf':[93,92],
+    '\u5361\u58eb\u67cf2':[55,97],'\u5361\u58eb\u67cfF':[75,95],'\u53cd\u738b\u80af\u6069':[68,84],'\u53cd\u738b\u80af\u60692':[72,84],'\u53cd\u738b\u80af\u6069F':[68,83],'\u53f2\u5df4\u6258':[98,83],'\u53f2\u5df4\u62582':[92,84],'\u53f2\u5df4\u6258F':[92,77],
+    '\u5438\u8840\u9b3c':[40,76],'\u5438\u8840\u9b3c2':[43,76],'\u5438\u8840\u9b3cF':[43,76],'\u54e5\u5e03\u6797':[57,63],'\u54e5\u5e03\u67972':[51,63],'\u54e5\u5e03\u6797F':[52,66],'\u5730\u9748':[49,63],'\u5730\u97482':[44,63],
+    '\u5730\u9748F':[47,63],'\u591a\u7f85':[98,86],'\u591a\u7f852':[95,88],'\u591a\u7f85F':[97,87],'\u5996\u9b54':[63,80],'\u5996\u9b542':[56,82],'\u5996\u9b54F':[58,82],'\u5996\u9b54\u5de1\u5b88':[62,98],
+    '\u5996\u9b54\u5de1\u5b882':[53,98],'\u5996\u9b54\u5de1\u5b88F':[56,99],'\u5996\u9b54\u5f13\u7bad\u624b':[69,82],'\u5996\u9b54\u5f13\u7bad\u624b2':[68,79],'\u5996\u9b54\u5f13\u7bad\u624bF':[67,80],'\u5996\u9b54\u9b25\u58eb':[56,72],'\u5996\u9b54\u9b25\u58eb2':[54,71],'\u5996\u9b54\u9b25\u58ebF':[53,67],
+    '\u5c0f\u60e1\u9b54':[64,79],'\u5c0f\u60e1\u9b542':[79,80],'\u5c0f\u60e1\u9b54F':[72,78],'\u5de8\u4eba':[80,110],'\u5de8\u4eba2':[88,110],'\u5de8\u4ebaF':[87,111],'\u5de8\u5927\u725b\u4eba':[100,147],'\u5de8\u5927\u725b\u4eba2':[104,156],
+    '\u5de8\u5927\u725b\u4ebaF':[113,153],'\u5df4\u5217\u65af':[79,121],'\u5df4\u5217\u65af2':[76,120],'\u5df4\u5217\u65afF':[79,119],'\u5df4\u571f\u745f':[93,92],'\u5df4\u571f\u745f2':[55,97],'\u5df4\u571f\u745fF':[75,95],'\u5df4\u98a8\u7279':[107,141],
+    '\u5df4\u98a8\u72792':[105,141],'\u5df4\u98a8\u7279F':[106,139],'\u601d\u514b\u5df4':[73,114],'\u601d\u514b\u5df42':[96,112],'\u601d\u514b\u5df4F':[80,110],'\u601d\u514b\u5df4\u5973\u7687':[73,115],'\u601d\u514b\u5df4\u5973\u76872':[96,113],'\u601d\u514b\u5df4\u5973\u7687F':[80,111],
+    '\u60e1\u9b54':[78,109],'\u60e1\u9b542':[109,108],'\u60e1\u9b54F':[94,104],'\u66b4\u8d70\u5154':[41,29],'\u66b4\u8d70\u51542':[40,29],'\u66b4\u8d70\u5154F':[41,29],'\u679c\u51cd\u602a':[67,80],'\u679c\u51cd\u602a2':[67,81],
+    '\u679c\u51cd\u602aF':[67,78],'\u683c\u5229\u82ac':[82,72],'\u683c\u5229\u82ac2':[76,72],'\u683c\u5229\u82acF':[79,72],'\u6b50\u5409':[94,140],'\u6b50\u54092':[99,140],'\u6b50\u5409F':[96,141],'\u6b50\u59c6\u6c11\u5175':[70,53],
+    '\u6b50\u59c6\u6c11\u51752':[65,53],'\u6b50\u59c6\u6c11\u5175F':[67,54],'\u6b7b\u4ea1':[80,133],'\u6b7b\u4ea12':[64,123],'\u6b7b\u4ea1F':[77,129],'\u6b7b\u4ea1\u9a0e\u58eb':[100,113],'\u6b7b\u4ea1\u9a0e\u58eb2':[90,115],'\u6b7b\u4ea1\u9a0e\u58ebF':[96,115],
+    '\u708e\u9b54':[102,138],'\u708e\u9b542':[156,139],'\u708e\u9b54F':[129,136],'\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58eb':[101,112],'\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58eb2':[90,114],'\u70c8\u7130\u7684\u6b7b\u4ea1\u9a0e\u58ebF':[95,115],'\u72fc\u4eba':[95,112],'\u72fc\u4eba2':[96,111],
+    '\u72fc\u4ebaF':[96,112],'\u7368\u773c\u5de8\u4eba':[101,109],'\u7368\u773c\u5de8\u4eba2':[111,109],'\u7368\u773c\u5de8\u4ebaF':[107,108],'\u7518\u5730\u5996\u9b54':[59,98],'\u7518\u5730\u5996\u9b542':[59,98],'\u7518\u5730\u5996\u9b54F':[59,98],'\u767d\u91d1\u5de1\u5b88':[65,109],
+    '\u767d\u91d1\u5de1\u5b882':[69,110],'\u767d\u91d1\u5de1\u5b88F':[66,110],'\u767d\u91d1\u6cd5\u5e2b':[63,100],'\u767d\u91d1\u6cd5\u5e2b2':[69,98],'\u767d\u91d1\u6cd5\u5e2bF':[63,98],'\u767d\u91d1\u9a0e\u58eb':[91,114],'\u767d\u91d1\u9a0e\u58eb2':[85,113],'\u767d\u91d1\u9a0e\u58ebF':[87,115],
+    '\u771f\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af':[101,112],'\u771f\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af2':[90,114],'\u771f\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65afF':[95,115],'\u77f3\u982d\u9ad8\u5d19':[77,93],'\u77f3\u982d\u9ad8\u5d192':[74,93],'\u77f3\u982d\u9ad8\u5d19F':[76,89],'\u7d19\u4eba':[58,72],'\u7d19\u4eba2':[54,73],
+    '\u7d19\u4ebaF':[56,77],'\u7f85\u5b5a\u5996\u9b54':[60,98],'\u7f85\u5b5a\u5996\u9b542':[50,98],'\u7f85\u5b5a\u5996\u9b54F':[56,99],'\u827e\u8389\u7d72':[92,114],'\u827e\u8389\u7d722':[92,115],'\u827e\u8389\u7d72F':[92,114],'\u8389\u7d72\u5b89':[97,108],
+    '\u8389\u7d72\u5b892':[101,108],'\u8389\u7d72\u5b89F':[98,106],'\u840a\u80af':[95,112],'\u840a\u80af2':[96,111],'\u840a\u80afF':[96,112],'\u897f\u746a':[93,92],'\u897f\u746a2':[55,97],'\u897f\u746aF':[75,95],
+    '\u8cfd\u5c3c\u65af':[73,114],'\u8cfd\u5c3c\u65af2':[77,114],'\u8cfd\u5c3c\u65afF':[75,113],'\u90a3\u9b6f\u52a0\u5996\u9b54':[94,105],'\u90a3\u9b6f\u52a0\u5996\u9b542':[78,118],'\u90a3\u9b6f\u52a0\u5996\u9b54F':[96,114],'\u90fd\u9054\u746a\u62c9\u5996\u9b54':[94,105],'\u90fd\u9054\u746a\u62c9\u5996\u9b542':[78,118],
+    '\u90fd\u9054\u746a\u62c9\u5996\u9b54F':[96,114],'\u91cd\u88dd\u6b50\u59c6':[117,122],'\u91cd\u88dd\u6b50\u59c62':[109,125],'\u91cd\u88dd\u6b50\u59c6F':[114,125],'\u9280\u5149\u5de1\u5b88':[62,103],'\u9280\u5149\u5de1\u5b882':[66,104],'\u9280\u5149\u5de1\u5b88F':[63,104],'\u9280\u5149\u6cd5\u5e2b':[64,97],
+    '\u9280\u5149\u6cd5\u5e2b2':[69,95],'\u9280\u5149\u6cd5\u5e2bF':[65,94],'\u9280\u5149\u9a0e\u58eb':[68,96],'\u9280\u5149\u9a0e\u58eb2':[66,96],'\u9280\u5149\u9a0e\u58ebF':[67,95],'\u9577\u8001':[78,88],'\u9577\u80012':[45,87],'\u9577\u8001F':[69,68],
+    '\u963f\u5410\u5df4\u5996\u9b54':[60,98],'\u963f\u5410\u5df4\u5996\u9b542':[50,98],'\u963f\u5410\u5df4\u5996\u9b54F':[56,99],'\u963f\u9b6f\u5df4':[88,122],'\u963f\u9b6f\u5df42':[84,125],'\u963f\u9b6f\u5df4F':[87,124],'\u96ea\u602a':[67,81],'\u96ea\u602a2':[67,81],
+    '\u96ea\u602aF':[67,82],'\u98df\u4eba\u5996\u7cbe':[93,118],'\u98df\u4eba\u5996\u7cbe2':[90,118],'\u98df\u4eba\u5996\u7cbeF':[92,119],'\u98df\u4eba\u5996\u7cbe\u738b':[93,112],'\u98df\u4eba\u5996\u7cbe\u738b2':[90,112],'\u98df\u4eba\u5996\u7cbe\u738bF':[92,111],'\u98df\u5c4d\u9b3c':[72,91],
+    '\u98df\u5c4d\u9b3c2':[65,87],'\u98df\u5c4d\u9b3cF':[69,90],'\u99ac\u5eab\u723e':[93,92],'\u99ac\u5eab\u723e2':[55,97],'\u99ac\u5eab\u723eF':[75,95],'\u9a0e\u58eb\u8303\u5fb7':[117,109],'\u9a0e\u58eb\u8303\u5fb72':[114,111],'\u9a0e\u58eb\u8303\u5fb7F':[116,111],
+    '\u9ab7\u9acf':[98,83],'\u9ab7\u9acf2':[92,84],'\u9ab7\u9acfF':[92,77],'\u9ab7\u9acf\u5f13\u7bad\u624b':[57,76],'\u9ab7\u9acf\u5f13\u7bad\u624b2':[40,80],'\u9ab7\u9acf\u5f13\u7bad\u624bF':[50,79],'\u9ab7\u9acf\u65a7\u624b':[54,76],'\u9ab7\u9acf\u65a7\u624b2':[40,78],
+    '\u9ab7\u9acf\u65a7\u624bF':[48,77],'\u9ab7\u9acf\u69cd\u5175':[68,81],'\u9ab7\u9acf\u69cd\u51752':[67,82],'\u9ab7\u9acf\u69cd\u5175F':[64,82],'\u9ec3\u91d1\u5de1\u5b88':[66,104],'\u9ec3\u91d1\u5de1\u5b882':[70,105],'\u9ec3\u91d1\u5de1\u5b88F':[67,105],'\u9ec3\u91d1\u6cd5\u5e2b':[64,97],
+    '\u9ec3\u91d1\u6cd5\u5e2b2':[69,95],'\u9ec3\u91d1\u6cd5\u5e2bF':[65,94],'\u9ec3\u91d1\u9a0e\u58eb':[90,113],'\u9ec3\u91d1\u9a0e\u58eb2':[86,113],'\u9ec3\u91d1\u9a0e\u58ebF':[88,112],'\u9ed1\u6697\u5996\u7cbe\u523a\u5ba2':[64,103],'\u9ed1\u6697\u5996\u7cbe\u523a\u5ba22':[66,103],'\u9ed1\u6697\u5996\u7cbe\u523a\u5ba2F':[65,101],
+    '\u9ed1\u6697\u5996\u7cbe\u904b\u9001\u54e1':[70,73],'\u9ed1\u6697\u5996\u7cbe\u904b\u9001\u54e12':[67,71],'\u9ed1\u6697\u5996\u7cbe\u904b\u9001\u54e1F':[68,73],'\u9ed1\u6697\u5de1\u5b88':[62,103],'\u9ed1\u6697\u5de1\u5b882':[66,104],'\u9ed1\u6697\u5de1\u5b88F':[63,104],'\u9ed1\u6697\u6cd5\u5e2b':[59,97],'\u9ed1\u6697\u6cd5\u5e2b2':[65,95],
+    '\u9ed1\u6697\u6cd5\u5e2bF':[61,94],'\u9ed1\u6697\u7cbe\u9748':[94,115],'\u9ed1\u6697\u7cbe\u97482':[94,114],'\u9ed1\u6697\u7cbe\u9748F':[93,115],'\u9ed1\u6697\u9a0e\u58eb':[62,93],'\u9ed1\u6697\u9a0e\u58eb2':[59,93],'\u9ed1\u6697\u9a0e\u58ebF':[61,92],'\u9ed1\u9577\u8005':[93,92],
+    '\u9ed1\u9577\u80052':[55,97],'\u9ed1\u9577\u8005F':[75,95],'\u9ed1\u9a0e\u58eb':[113,129],'\u9ed1\u9a0e\u58eb2':[104,127],'\u9ed1\u9a0e\u58ebF':[107,129],
 };
 function _playerBattleCrownApply(crown, form, act) {
     if (!crown) return;
@@ -2248,7 +2248,7 @@ function _playerBattleCrownApply(crown, form, act) {
 }
 function _playerMorphYOffset(form) {
     let k = (form && form.key) || '';
-    return /^morph:萊肯(?:F|2)?$/.test(k) ? 18 : 0;
+    return /^morph:\u840a\u80af(?:F|2)?$/.test(k) ? 18 : 0;
 }
 
 
@@ -2318,7 +2318,7 @@ function _captainMeter(kind) {
     const bar = document.createElement('span');
     bar.className = 'captain-' + kind;
     bar.setAttribute('role', 'meter');
-    bar.setAttribute('aria-label', '隊長 ' + kind.toUpperCase());
+    bar.setAttribute('aria-label', '\u968a\u9577 ' + kind.toUpperCase());
     bar.setAttribute('aria-valuemin', '0');
     const fill = document.createElement('i');
     fill.setAttribute('aria-hidden', 'true');
@@ -2495,7 +2495,7 @@ function _allySpriteTrigger(ally, k, skId) {
             let seq = (a && a !== 'probing') ? ((!st.skGen && a.wskill) ? a.wskill : a.skill) : null;
             if (seq && (Date.now() - st.t) < seq.length * _skillFrameMs(seq.length, (ally.d && ally.d.castLock) || 12)) { st.pendAtk = true; return; }
         }
-        if (k === 'skill') st.skGen = (skId === 'sk_warrior_roar' || skId === '咆哮');   
+        if (k === 'skill') st.skGen = (skId === 'sk_warrior_roar' || skId === '\u5486\u54ee');   
         st.act = k; st.t = Date.now(); st.pendAtk = false;   
     } catch (e) {}
 }

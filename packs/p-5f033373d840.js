@@ -5,15 +5,15 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'shroomboost', name: '蘑菇秘境加強', group: '遊戲內容', desc: '蘑菇秘境：龍鑽、血龍鑽、異界龍鑽、次元遺物、昇華支配遺物換當天的經驗倍率，可以疊加' });
+  if (T && T.register) T.register({ id: 'shroomboost', name: '\u8611\u83c7\u79d8\u5883\u52a0\u5f37', group: '\u904a\u6232\u5167\u5bb9', desc: '\u8611\u83c7\u79d8\u5883\uff1a\u9f8d\u947d\u3001\u8840\u9f8d\u947d\u3001\u7570\u754c\u9f8d\u947d\u3001\u6b21\u5143\u907a\u7269\u3001\u6607\u83ef\u652f\u914d\u907a\u7269\u63db\u7576\u5929\u7684\u7d93\u9a57\u500d\u7387\uff0c\u53ef\u4ee5\u758a\u52a0' });
   if (T && !T.enabled('shroomboost')) return;
   var MOB = 'growth_mushroom_1000', COST = 50000;
   var KINDS = {
-    dia: { n: '加強', cur: '龍鑽', mult: 5 },
-    blood: { n: '史詩加強', cur: '血龍鑽', mult: 2 },
-    myth: { n: '神話加強', cur: '異界龍鑽', cost: 10000, mult: 2 },
-    dim: { n: '次元加強', pay: '次元遺物（次元強化 +0）1 件', mult: 2 },
-    sherine: { n: '席琳祝福', pay: '至高的支配遺物 1 件', mult: 3 }
+    dia: { n: '\u52a0\u5f37', cur: '\u9f8d\u947d', mult: 5 },
+    blood: { n: '\u53f2\u8a69\u52a0\u5f37', cur: '\u8840\u9f8d\u947d', mult: 2 },
+    myth: { n: '\u795e\u8a71\u52a0\u5f37', cur: '\u7570\u754c\u9f8d\u947d', cost: 10000, mult: 2 },
+    dim: { n: '\u6b21\u5143\u52a0\u5f37', pay: '\u6b21\u5143\u907a\u7269\uff08\u6b21\u5143\u5f37\u5316 +0\uff091 \u4ef6', mult: 2 },
+    sherine: { n: '\u5e2d\u7433\u795d\u798f', pay: '\u81f3\u9ad8\u7684\u652f\u914d\u907a\u7269 1 \u4ef6', mult: 3 }
   };
   var ORDER = ['dia', 'blood', 'myth', 'dim', 'sherine'];
   var costText = function (K) { return K.pay || ((K.cost || COST).toLocaleString() + ' ' + K.cur); };
@@ -42,30 +42,30 @@
 
   
   var buy = function (k) {
-    var p = P(), K = KINDS[k]; if (!p || !K) return { ok: false, msg: '請先進入遊戲。' };
-    if (p.classicMode) return { ok: false, msg: '經典模式沒有這個功能。' };
-    var r = rec(p); if (r[k]) return { ok: false, msg: '今天已經買過' + K.n + '了。' };
+    var p = P(), K = KINDS[k]; if (!p || !K) return { ok: false, msg: '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002' };
+    if (p.classicMode) return { ok: false, msg: '\u7d93\u5178\u6a21\u5f0f\u6c92\u6709\u9019\u500b\u529f\u80fd\u3002' };
+    var r = rec(p); if (r[k]) return { ok: false, msg: '\u4eca\u5929\u5df2\u7d93\u8cb7\u904e' + K.n + '\u4e86\u3002' };
     if (k === 'dia') {
       var have = 0; try { have = N(W.pandoraGetSharedDiamonds()); } catch (e) {}
-      if (have < COST) return { ok: false, msg: '龍鑽不足，需要 ' + COST.toLocaleString() + '。' };
+      if (have < COST) return { ok: false, msg: '\u9f8d\u947d\u4e0d\u8db3\uff0c\u9700\u8981 ' + COST.toLocaleString() + '\u3002' };
       var res = {}; try { res = W.pandoraAdjustSharedDiamonds(-COST) || {}; } catch (e) { res = { ok: false }; }
-      if (!res.ok) return { ok: false, msg: res.error || '龍鑽扣款失敗。' };
+      if (!res.ok) return { ok: false, msg: res.error || '\u9f8d\u947d\u6263\u6b3e\u5931\u6557\u3002' };
       r.dia = true;
     } else if (k === 'myth') {
-      var X = W.__afkWbMonth; if (!X || !X.xdia) return { ok: false, msg: '異界龍鑽未就緒。' };
-      if (N(X.xdia.get()) < K.cost) return { ok: false, msg: '異界龍鑽不足，需要 ' + K.cost.toLocaleString() + '。' };
+      var X = W.__afkWbMonth; if (!X || !X.xdia) return { ok: false, msg: '\u7570\u754c\u9f8d\u947d\u672a\u5c31\u7dd2\u3002' };
+      if (N(X.xdia.get()) < K.cost) return { ok: false, msg: '\u7570\u754c\u9f8d\u947d\u4e0d\u8db3\uff0c\u9700\u8981 ' + K.cost.toLocaleString() + '\u3002' };
       X.xdia.adjust(-K.cost); r.myth = true;
     } else if (k === 'dim' || k === 'sherine') {
-      var it = pick(p, k); if (!it) return { ok: false, msg: '背包裡沒有可以用的' + K.pay + '（要沒上鎖、沒裝備）。' };
+      var it = pick(p, k); if (!it) return { ok: false, msg: '\u80cc\u5305\u88e1\u6c92\u6709\u53ef\u4ee5\u7528\u7684' + K.pay + '\uff08\u8981\u6c92\u4e0a\u9396\u3001\u6c92\u88dd\u5099\uff09\u3002' };
       var nm = (DB.items[it.id] && DB.items[it.id].n) || it.id;
       takeOne(p, it); r[k] = true; K._last = nm;
     } else {
-      var G = W.LineageGrowth; if (!G) return { ok: false, msg: '成長系統未就緒。' };
-      if (G.blood() < COST) return { ok: false, msg: '血龍鑽不足，需要 ' + COST.toLocaleString() + '。' };
-      try { G.transaction('蘑菇秘境・史詩加強', function () { G.spendBlood(COST); rec(p).blood = true; }); } catch (e) { return { ok: false, msg: e.message || '血龍鑽扣款失敗。' }; }
+      var G = W.LineageGrowth; if (!G) return { ok: false, msg: '\u6210\u9577\u7cfb\u7d71\u672a\u5c31\u7dd2\u3002' };
+      if (G.blood() < COST) return { ok: false, msg: '\u8840\u9f8d\u947d\u4e0d\u8db3\uff0c\u9700\u8981 ' + COST.toLocaleString() + '\u3002' };
+      try { G.transaction('\u8611\u83c7\u79d8\u5883\u30fb\u53f2\u8a69\u52a0\u5f37', function () { G.spendBlood(COST); rec(p).blood = true; }); } catch (e) { return { ok: false, msg: e.message || '\u8840\u9f8d\u947d\u6263\u6b3e\u5931\u6557\u3002' }; }
     }
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
-    log('<span class="text-amber-300 font-bold">蘑菇秘境・' + K.n + (K._last ? '（用掉 ' + K._last + '）' : '') + '：今天秘境裡的經驗 ×' + K.mult + '（目前合計 ×' + mult(p) + '，午夜重置）。</span>'); K._last = null;
+    log('<span class="text-amber-300 font-bold">\u8611\u83c7\u79d8\u5883\u30fb' + K.n + (K._last ? '\uff08\u7528\u6389 ' + K._last + '\uff09' : '') + '\uff1a\u4eca\u5929\u79d8\u5883\u88e1\u7684\u7d93\u9a57 ×' + K.mult + '\uff08\u76ee\u524d\u5408\u8a08 ×' + mult(p) + '\uff0c\u5348\u591c\u91cd\u7f6e\uff09\u3002</span>'); K._last = null;
     return { ok: true };
   };
 
@@ -76,14 +76,14 @@
     var btn = function (k) {
       var K = KINDS[k], done = !!r[k], armed = arm && arm.k === k && Date.now() - arm.t < 4000;
       return '<button type="button" class="btn" data-shroom-buy="' + k + '"' + (done ? ' disabled' : '') + ' style="padding:6px 10px;margin:4px 6px 0 0">'
-        + (done ? K.n + '（今天已啟用 ×' + K.mult + '）' : armed ? '再按一次：用 ' + costText(K) : K.n + '：用 ' + costText(K) + '，經驗 ×' + K.mult) + '</button>';
+        + (done ? K.n + '\uff08\u4eca\u5929\u5df2\u555f\u7528 ×' + K.mult + '\uff09' : armed ? '\u518d\u6309\u4e00\u6b21\uff1a\u7528 ' + costText(K) : K.n + '\uff1a\u7528 ' + costText(K) + '\uff0c\u7d93\u9a57 ×' + K.mult) + '</button>';
     };
     return '<div id="afk-shroom-boost" style="margin:6px 0 10px;padding:8px 10px;border:1px solid #6b5a35;border-radius:6px;background:#1a1712">'
-      + '<div style="color:#fde68a;font-weight:700">秘境加強（今天有效，台灣時間 00:00 重置）</div>'
-      + '<div style="font-size:13px;color:#e2e8f0;margin-top:2px">全部可以一起用，經驗相乘。今天目前：<b style="color:#86efac">×' + m + '</b>' + (raOn() ? '（含太陽神拉 ×2）' : '') + '</div>'
-      + '<div style="font-size:12px;color:#fde68a;margin-top:2px">裝著太陽神拉：秘境裡每打倒一隻，拉的成長經驗＝這隻給的經驗 ×0.35%（拉 Lv10,000 起 0.175%、Lv20,000 起 0.07%；祝福倍率也算）。</div>'
+      + '<div style="color:#fde68a;font-weight:700">\u79d8\u5883\u52a0\u5f37\uff08\u4eca\u5929\u6709\u6548\uff0c\u53f0\u7063\u6642\u9593 00:00 \u91cd\u7f6e\uff09</div>'
+      + '<div style="font-size:13px;color:#e2e8f0;margin-top:2px">\u5168\u90e8\u53ef\u4ee5\u4e00\u8d77\u7528\uff0c\u7d93\u9a57\u76f8\u4e58\u3002\u4eca\u5929\u76ee\u524d\uff1a<b style="color:#86efac">×' + m + '</b>' + (raOn() ? '\uff08\u542b\u592a\u967d\u795e\u62c9 ×2\uff09' : '') + '</div>'
+      + '<div style="font-size:12px;color:#fde68a;margin-top:2px">\u88dd\u8457\u592a\u967d\u795e\u62c9\uff1a\u79d8\u5883\u88e1\u6bcf\u6253\u5012\u4e00\u96bb\uff0c\u62c9\u7684\u6210\u9577\u7d93\u9a57\uff1d\u9019\u96bb\u7d66\u7684\u7d93\u9a57 ×0.35%\uff08\u62c9 Lv10,000 \u8d77 0.175%\u3001Lv20,000 \u8d77 0.07%\uff1b\u795d\u798f\u500d\u7387\u4e5f\u7b97\uff09\u3002</div>'
       + ORDER.map(btn).join('')
-      + (ORDER.every(function (k) { return r[k]; }) ? '' : '<button type="button" class="btn" data-shroom-buy="all" style="padding:6px 10px;margin:4px 6px 0 0;border-color:#fbbf24;color:#fde68a">' + (arm && arm.k === 'all' && Date.now() - arm.t < 4000 ? '再按一次：今天還沒用的祝福全部用掉' : '全部祝福都用') + '</button>')
+      + (ORDER.every(function (k) { return r[k]; }) ? '' : '<button type="button" class="btn" data-shroom-buy="all" style="padding:6px 10px;margin:4px 6px 0 0;border-color:#fbbf24;color:#fde68a">' + (arm && arm.k === 'all' && Date.now() - arm.t < 4000 ? '\u518d\u6309\u4e00\u6b21\uff1a\u4eca\u5929\u9084\u6c92\u7528\u7684\u795d\u798f\u5168\u90e8\u7528\u6389' : '\u5168\u90e8\u795d\u798f\u90fd\u7528') + '</button>')
       + '</div>';
   };
   var paint = function () {
@@ -98,7 +98,7 @@
     var k = b.getAttribute('data-shroom-buy');
     if (!(arm && arm.k === k && Date.now() - arm.t < 4000)) { arm = { k: k, t: Date.now() }; paint(); setTimeout(paint, 4100); return; }
     arm = null;
-    if (k === 'all') { var r0 = rec(), miss = []; ORDER.forEach(function (kk) { if (r0[kk]) return; var rr = buy(kk); if (!rr.ok) miss.push(KINDS[kk].n + '：' + rr.msg); }); if (miss.length) log('<span class="text-red-400">沒用到的：' + miss.join('；') + '</span>'); paint(); return; }
+    if (k === 'all') { var r0 = rec(), miss = []; ORDER.forEach(function (kk) { if (r0[kk]) return; var rr = buy(kk); if (!rr.ok) miss.push(KINDS[kk].n + '\uff1a' + rr.msg); }); if (miss.length) log('<span class="text-red-400">\u6c92\u7528\u5230\u7684\uff1a' + miss.join('\uff1b') + '</span>'); paint(); return; }
     var res = buy(k); if (!res.ok) log('<span class="text-red-400">' + res.msg + '</span>'); paint();
   }, true);
   
@@ -121,7 +121,7 @@
 (function () {
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
-  if (T && T.register) T.register({ id: 'mercparagon', name: '傭兵累積巔峰經驗', group: '遊戲玩法', desc: '隊伍傭兵擊殺時也累積巔峰經驗，結算時記給該角色' });
+  if (T && T.register) T.register({ id: 'mercparagon', name: '\u50ad\u5175\u7d2f\u7a4d\u5dd4\u5cf0\u7d93\u9a57', group: '\u904a\u6232\u73a9\u6cd5', desc: '\u968a\u4f0d\u50ad\u5175\u64ca\u6bba\u6642\u4e5f\u7d2f\u7a4d\u5dd4\u5cf0\u7d93\u9a57\uff0c\u7d50\u7b97\u6642\u8a18\u7d66\u8a72\u89d2\u8272' });
   if (T && !T.enabled('mercparagon')) return;
   var N = function (x) { return Number(x) || 0; };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
@@ -171,7 +171,7 @@
     var q = readQ(), k = idOf(currentSlot, p.enSeed), v = Math.floor(N(q[k])); if (!(v > 0)) return;
     var G = W.LineageGrowth; if (!G || typeof G.gainXP !== 'function') return;
     delete q[k]; writeQ(q);
-    try { G.gainXP(v); if (typeof logSys === 'function') logSys('<span class="text-emerald-300">當傭兵期間累積的巔峰經驗 ' + v.toLocaleString() + ' 已領取。</span>'); } catch (e) { q = readQ(); q[k] = N(q[k]) + v; writeQ(q); }
+    try { G.gainXP(v); if (typeof logSys === 'function') logSys('<span class="text-emerald-300">\u7576\u50ad\u5175\u671f\u9593\u7d2f\u7a4d\u7684\u5dd4\u5cf0\u7d93\u9a57 ' + v.toLocaleString() + ' \u5df2\u9818\u53d6\u3002</span>'); } catch (e) { q = readQ(); q[k] = N(q[k]) + v; writeQ(q); }
   };
   if (typeof W.loadGame === 'function') { var oLoad = W.loadGame; W.loadGame = function () { var r = oLoad.apply(this, arguments); setTimeout(claim, 500); return r; }; }
   if (typeof W.mercExpClaimPending === 'function') { var oClaim = W.mercExpClaimPending; W.mercExpClaimPending = function () { var r = oClaim.apply(this, arguments); try { claim(); } catch (e) {} return r; }; try { (0, eval)('mercExpClaimPending = window.mercExpClaimPending'); } catch (e) {} }
@@ -187,10 +187,10 @@
   'use strict';
   var W = window;
   
-  var extCC = function (cc) { try { var c0 = cc && cc.CLS; if (c0 && !Object.isFrozen(c0)) [['berserker', '狂戰士'], ['thunder', '雷神'], ['paladin', '神聖劍士'], ['darkknight', '暗黑騎士'], ['runeblade', '魔劍士']].forEach(function (x) { if (!c0[x[0]]) c0[x[0]] = x[1]; }); } catch (e) {} };
+  var extCC = function (cc) { try { var c0 = cc && cc.CLS; if (c0 && !Object.isFrozen(c0)) [['berserker', '\u72c2\u6230\u58eb'], ['thunder', '\u96f7\u795e'], ['paladin', '\u795e\u8056\u528d\u58eb'], ['darkknight', '\u6697\u9ed1\u9a0e\u58eb'], ['runeblade', '\u9b54\u528d\u58eb']].forEach(function (x) { if (!c0[x[0]]) c0[x[0]] = x[1]; }); } catch (e) {} };
   if (W.LineageClassCore) extCC(W.LineageClassCore);
   else try { var ccHold; Object.defineProperty(W, 'LineageClassCore', { configurable: true, enumerable: true, get: function () { return ccHold; }, set: function (v) { ccHold = v; extCC(v); } }); } catch (e) {}   
-  if (W.AFK_TOGGLES && W.AFK_TOGGLES.register) W.AFK_TOGGLES.register({ id: 'awaken', name: '覺醒職業', group: '遊戲內容', def: true, desc: '狂戰士／雷神／神聖劍士／暗黑騎士／魔劍士。創角時可以直接選，也可以找席琳神殿的覺醒導師，交出本職 0 轉 Lv100 魂魄五顆覺醒' });
+  if (W.AFK_TOGGLES && W.AFK_TOGGLES.register) W.AFK_TOGGLES.register({ id: 'awaken', name: '\u89ba\u9192\u8077\u696d', group: '\u904a\u6232\u5167\u5bb9', def: true, desc: '\u72c2\u6230\u58eb\uff0f\u96f7\u795e\uff0f\u795e\u8056\u528d\u58eb\uff0f\u6697\u9ed1\u9a0e\u58eb\uff0f\u9b54\u528d\u58eb\u3002\u5275\u89d2\u6642\u53ef\u4ee5\u76f4\u63a5\u9078\uff0c\u4e5f\u53ef\u4ee5\u627e\u5e2d\u7433\u795e\u6bbf\u7684\u89ba\u9192\u5c0e\u5e2b\uff0c\u4ea4\u51fa\u672c\u8077 0 \u8f49 Lv100 \u9b42\u9b44\u4e94\u9846\u89ba\u9192' });
   if (W.AFK_TOGGLES && !W.AFK_TOGGLES.enabled('awaken')) return;
   if (typeof DB === 'undefined') return;
 
@@ -204,43 +204,43 @@
   
   
   var CLS = {
-    berserker: { n: '狂戰士', create: "狂戰士把痛苦化成怒火，\n流的血越多，揮下的斧越重。\n\n主要能力：力量\n武器：鈍器、矛、雙斧\n\n技能書在席琳神殿，找覺醒導師 伊瑟拉購買。", base: 'warrior', av: ['男戰士', '女戰士'], main: '力量', icon: '狂戰士',
+    berserker: { n: '\u72c2\u6230\u58eb', create: "\u72c2\u6230\u58eb\u628a\u75db\u82e6\u5316\u6210\u6012\u706b\uff0c\n\u6d41\u7684\u8840\u8d8a\u591a\uff0c\u63ee\u4e0b\u7684\u65a7\u8d8a\u91cd\u3002\n\n\u4e3b\u8981\u80fd\u529b\uff1a\u529b\u91cf\n\u6b66\u5668\uff1a\u920d\u5668\u3001\u77db\u3001\u96d9\u65a7\n\n\u6280\u80fd\u66f8\u5728\u5e2d\u7433\u795e\u6bbf\uff0c\u627e\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9\u8cfc\u8cb7\u3002", base: 'warrior', av: ['\u7537\u6230\u58eb', '\u5973\u6230\u58eb'], main: '\u529b\u91cf', icon: '\u72c2\u6230\u58eb',
       g: { hp0: 17, hpI: 10, mp0: 1, mpI: 0.6, mr0: 0, mr: 10, ac: 8, er: 4, xd: 3, xh: 3 },
       start: { str: 17, dex: 12, con: 16, int: 8, wis: 8, cha: 8, pts: 6, put: 'str' } },
-    thunder: { n: '雷神', create: "雷神讓雷電纏上劍與矛，\n以近身的距離施放落雷。\n\n主要能力：智力\n武器：單手劍、矛\n\n技能書在席琳神殿，找覺醒導師 伊瑟拉購買。", base: 'mage', av: ['男騎士', '女騎士'], main: '智力', icon: '雷神',
+    thunder: { n: '\u96f7\u795e', create: "\u96f7\u795e\u8b93\u96f7\u96fb\u7e8f\u4e0a\u528d\u8207\u77db\uff0c\n\u4ee5\u8fd1\u8eab\u7684\u8ddd\u96e2\u65bd\u653e\u843d\u96f7\u3002\n\n\u4e3b\u8981\u80fd\u529b\uff1a\u667a\u529b\n\u6b66\u5668\uff1a\u55ae\u624b\u528d\u3001\u77db\n\n\u6280\u80fd\u66f8\u5728\u5e2d\u7433\u795e\u6bbf\uff0c\u627e\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9\u8cfc\u8cb7\u3002", base: 'mage', av: ['\u7537\u9a0e\u58eb', '\u5973\u9a0e\u58eb'], main: '\u667a\u529b', icon: '\u96f7\u795e',
       g: { hp0: 14, hpI: 7.5, mp0: 4, mpI: 3, mr0: 15, mr: 3, ac: 7, er: 5, xd: 4, xh: 3 },
       start: { str: 10, dex: 10, con: 13, int: 14, wis: 11, cha: 8, pts: 9, put: 'int' } },
-    paladin: { n: '神聖劍士', create: "神聖劍士立下守護的誓言，\n用聖光與劍擋在同伴前面。\n\n主要能力：力量、智力、精神\n武器：單手劍、雙手劍\n\n技能書在席琳神殿，找覺醒導師 伊瑟拉購買。", base: 'knight', av: ['男騎士', '女騎士'], main: '力量、智力、精神', icon: '神聖劍士',
+    paladin: { n: '\u795e\u8056\u528d\u58eb', create: "\u795e\u8056\u528d\u58eb\u7acb\u4e0b\u5b88\u8b77\u7684\u8a93\u8a00\uff0c\n\u7528\u8056\u5149\u8207\u528d\u64cb\u5728\u540c\u4f34\u524d\u9762\u3002\n\n\u4e3b\u8981\u80fd\u529b\uff1a\u529b\u91cf\u3001\u667a\u529b\u3001\u7cbe\u795e\n\u6b66\u5668\uff1a\u55ae\u624b\u528d\u3001\u96d9\u624b\u528d\n\n\u6280\u80fd\u66f8\u5728\u5e2d\u7433\u795e\u6bbf\uff0c\u627e\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9\u8cfc\u8cb7\u3002", base: 'knight', av: ['\u7537\u9a0e\u58eb', '\u5973\u9a0e\u58eb'], main: '\u529b\u91cf\u3001\u667a\u529b\u3001\u7cbe\u795e', icon: '\u795e\u8056\u528d\u58eb',
       g: { hp0: 16, hpI: 8.5, mp0: 3, mpI: 2.5, mr0: 10, mr: 3, ac: 6, er: 5, xd: 4, xh: 3 },
       start: { str: 14, dex: 10, con: 14, int: 11, wis: 11, cha: 8, pts: 7, put: 'str' } },
-    darkknight: { n: '暗黑騎士', create: "暗黑騎士與黑暗訂下契約，\n奪走敵人的靈魂化為己用。\n\n主要能力：力量、敏捷\n武器：單手劍、雙手劍\n\n技能書在席琳神殿，找覺醒導師 伊瑟拉購買。", base: 'dark', av: ['男騎士', '女騎士'], main: '力量、敏捷', icon: '暗黑騎士',
+    darkknight: { n: '\u6697\u9ed1\u9a0e\u58eb', create: "\u6697\u9ed1\u9a0e\u58eb\u8207\u9ed1\u6697\u8a02\u4e0b\u5951\u7d04\uff0c\n\u596a\u8d70\u6575\u4eba\u7684\u9748\u9b42\u5316\u70ba\u5df1\u7528\u3002\n\n\u4e3b\u8981\u80fd\u529b\uff1a\u529b\u91cf\u3001\u654f\u6377\n\u6b66\u5668\uff1a\u55ae\u624b\u528d\u3001\u96d9\u624b\u528d\n\n\u6280\u80fd\u66f8\u5728\u5e2d\u7433\u795e\u6bbf\uff0c\u627e\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9\u8cfc\u8cb7\u3002", base: 'dark', av: ['\u7537\u9a0e\u58eb', '\u5973\u9a0e\u58eb'], main: '\u529b\u91cf\u3001\u654f\u6377', icon: '\u6697\u9ed1\u9a0e\u58eb',
       g: { hp0: 15, hpI: 9.5, mp0: 2, mpI: 1.5, mr0: 10, mr: 3, ac: 6, er: 4, xd: 4, xh: 3 },
       start: { str: 14, dex: 13, con: 12, int: 9, wis: 9, cha: 8, pts: 10, put: 'str' } },
-    runeblade: { n: '魔劍士', create: "魔劍士在劍上刻下符文，\n劍與魔法同時落在敵人身上。\n\n主要能力：力量、敏捷、智力\n武器：單手劍\n\n技能書在席琳神殿，找覺醒導師 伊瑟拉購買。", base: 'dragon', av: ['男黑暗妖精', '女黑暗妖精'], main: '力量、敏捷、智力', icon: '魔劍士',
+    runeblade: { n: '\u9b54\u528d\u58eb', create: "\u9b54\u528d\u58eb\u5728\u528d\u4e0a\u523b\u4e0b\u7b26\u6587\uff0c\n\u528d\u8207\u9b54\u6cd5\u540c\u6642\u843d\u5728\u6575\u4eba\u8eab\u4e0a\u3002\n\n\u4e3b\u8981\u80fd\u529b\uff1a\u529b\u91cf\u3001\u654f\u6377\u3001\u667a\u529b\n\u6b66\u5668\uff1a\u55ae\u624b\u528d\n\n\u6280\u80fd\u66f8\u5728\u5e2d\u7433\u795e\u6bbf\uff0c\u627e\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9\u8cfc\u8cb7\u3002", base: 'dragon', av: ['\u7537\u9ed1\u6697\u5996\u7cbe', '\u5973\u9ed1\u6697\u5996\u7cbe'], main: '\u529b\u91cf\u3001\u654f\u6377\u3001\u667a\u529b', icon: '\u9b54\u528d\u58eb',
       g: { hp0: 15, hpI: 8, mp0: 3, mpI: 2.5, mr0: 15, mr: 3, ac: 7, er: 4, xd: 4, xh: 3 },
       start: { str: 13, dex: 12, con: 13, int: 11, wis: 10, cha: 8, pts: 8, put: 'str' } }
   };
   var BY_BASE = {}; Object.keys(CLS).forEach(function (k) { BY_BASE[CLS[k].base] = k; });
   var isAw = function (p) { return !!(p && CLS[p.cls]); };
-  var BASE_N = { knight: '騎士', mage: '法師', elf: '妖精', dark: '黑暗妖精', illusion: '幻術士', dragon: '龍騎士', warrior: '戰士', royal: '王族' };
+  var BASE_N = { knight: '\u9a0e\u58eb', mage: '\u6cd5\u5e2b', elf: '\u5996\u7cbe', dark: '\u9ed1\u6697\u5996\u7cbe', illusion: '\u5e7b\u8853\u58eb', dragon: '\u9f8d\u9a0e\u58eb', warrior: '\u6230\u58eb', royal: '\u738b\u65cf' };
   W.__awkName = function (c) { return CLS[c] ? CLS[c].n : null; };
   if (typeof W._summaryFromRaw === 'function') { var oSum = W._summaryFromRaw; W._summaryFromRaw = function () { var r = oSum.apply(this, arguments); if (r && CLS[r.cls]) r.cls = CLS[r.cls].n; return r; }; }
 
   
   var fam = function (id) { try { return typeof atkSpdFamily === 'function' ? atkSpdFamily(id) : null; } catch (e) { return null; } };
   var wpnFam = function (p) { return p && p.eq && p.eq.wpn ? fam(p.eq.wpn.id) : null; };
-  var isSpear = function (f) { return f === '單手矛' || f === '雙手矛'; };
+  var isSpear = function (f) { return f === '\u55ae\u624b\u77db' || f === '\u96d9\u624b\u77db'; };
   var offEn = function (p) {   
     var s = p && p.eq && p.eq.shield; return s ? Math.max(0, N(s.en)) : -1;
   };
   var hasOff = function (p) { return !!(p && p.eq && p.eq.shield); };
   var wpnEn = function (p) { return p && p.eq && p.eq.wpn ? Math.max(0, N(p.eq.wpn.en)) : 0; };
   var WEAPONS = {   
-    berserker: ['雙手鈍器', '雙手矛', '單手鈍器', '雙斧'],
-    thunder: ['單手劍', '單手矛', '雙手矛'],
-    paladin: ['單手劍', '雙手劍'],
-    darkknight: ['單手劍', '雙手劍'],
-    runeblade: ['單手劍']
+    berserker: ['\u96d9\u624b\u920d\u5668', '\u96d9\u624b\u77db', '\u55ae\u624b\u920d\u5668', '\u96d9\u65a7'],
+    thunder: ['\u55ae\u624b\u528d', '\u55ae\u624b\u77db', '\u96d9\u624b\u77db'],
+    paladin: ['\u55ae\u624b\u528d', '\u96d9\u624b\u528d'],
+    darkknight: ['\u55ae\u624b\u528d', '\u96d9\u624b\u528d'],
+    runeblade: ['\u55ae\u624b\u528d']
   };
 
   
@@ -248,7 +248,7 @@
   
   
   var SK = {};
-  var ICON = function (cls, name) { return 'assets/icons/awaken/' + CLS[cls].icon + '_' + String(name).replace(/：/g, '_').replace(/（/g, '(').replace(/）/g, ')').replace(/\s/g, '') + '.webp'; };
+  var ICON = function (cls, name) { return 'assets/icons/awaken/' + CLS[cls].icon + '_' + String(name).replace(/\uff1a/g, '_').replace(/\uff08/g, '(').replace(/\uff09/g, ')').replace(/\s/g, '') + '.webp'; };
   var add = function (cls, key, def) {
     def.cls = cls; def.key = key; def.id = 'sk_aw_' + cls + '_' + key;
     if (def.icon !== false) def.img = ICON(cls, def.iconName || def.n);
@@ -297,7 +297,7 @@
   var VULN = 1.5 * 1.1, VULN_SEC = 3, VULN_CD = 12;   
   var stun = function (p, t, sec) {
     if (!alive(t)) return false;
-    if (t.boss) { var s = ms(t); if (N(s.vulnCd) > now()) return true; s.vuln = now() + VULN_SEC + (p && p.cls === 'paladin' && mast(p, 'awp_stun') ? 2 : 0); s.vulnCd = now() + VULN_CD; pop(p, 'vuln', '王易傷 ×1.65', '#fca5a5'); return true; }
+    if (t.boss) { var s = ms(t); if (N(s.vulnCd) > now()) return true; s.vuln = now() + VULN_SEC + (p && p.cls === 'paladin' && mast(p, 'awp_stun') ? 2 : 0); s.vulnCd = now() + VULN_CD; pop(p, 'vuln', '\u738b\u6613\u50b7 ×1.65', '#fca5a5'); return true; }
     var api = R(); if (!api) return false;
     return api.status(t, 'stun', sec, 1) !== false;
   };
@@ -330,13 +330,13 @@
       deal(p, t, 1.0, { magic: true, ele: 'wind', src: 'shock' });
       var shk = (has(p, 'thunder', 'mark2') ? 2 : 1.5) + (mast(p, 'awt_mark') ? 1 : 0) + N(W.__awkShockAdd && W.__awkShockAdd(p)); s.shockUntil = now() + shk;   
       stun(p, t, shk);
-      pop(p, 'shock', '觸電', '#93c5fd');
+      pop(p, 'shock', '\u89f8\u96fb', '#93c5fd');
     }
     if (has(p, 'thunder', 'overload') && S.cnt.marks >= 5 && N(S.cd.overload) <= now()) {
       S.cnt.marks = 0; S.cd.overload = now() + 30;
       heal(p, N(p.mhp) * 0.10); S.buf.overload = now() + (has(p, 'thunder', 'overload2') ? 15 : 10); if (has(p, 'thunder', 'overload2')) S.cd['sk_aw_thunder_stun'] = 0;
       if (typeof recomputeStats === 'function') try { recomputeStats(); } catch (e) {}
-      pop(p, 'overload', '超載充能', '#60a5fa');
+      pop(p, 'overload', '\u8d85\u8f09\u5145\u80fd', '#60a5fa');
     }
   };
   var chainCount = function (p) {
@@ -347,160 +347,160 @@
     try { if (W.__awkChainAdd) n += N(W.__awkChainAdd(p)); } catch (e) {}   
     return n;
   };
-  add('thunder', 'mark', { n: '閃雷標記', tier: '一般', lv: 1, k: 'pas', desc: '一般攻擊有 25% 機率疊 1 層閃電標誌（每層防禦 -2）。疊到 3 層觸電：造成 100% 雷擊並昏迷 1.5 秒（王改成 3 秒內受到的傷害 ×1.65）。',
+  add('thunder', 'mark', { n: '\u9583\u96f7\u6a19\u8a18', tier: '\u4e00\u822c', lv: 1, k: 'pas', desc: '\u4e00\u822c\u653b\u64ca\u6709 25% \u6a5f\u7387\u758a 1 \u5c64\u9583\u96fb\u6a19\u8a8c\uff08\u6bcf\u5c64\u9632\u79a6 -2\uff09\u3002\u758a\u5230 3 \u5c64\u89f8\u96fb\uff1a\u9020\u6210 100% \u96f7\u64ca\u4e26\u660f\u8ff7 1.5 \u79d2\uff08\u738b\u6539\u6210 3 \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 ×1.65\uff09\u3002',
     hit: function (p, t) { var c = has(p, 'thunder', 'mark2') ? 0.35 : 0.25; if (chance(c)) mark(p, t, 1); } });
-  add('thunder', 'mastery', { n: '武器精通', tier: '一般', lv: 5, k: 'pas', desc: '矛和單手劍的傷害 +2（Lv50 起 +4）；拿矛時攻速 +5%。',
-    stat: function (p, d) { var f = wpnFam(p); if (f === '單手劍' || isSpear(f)) d.meleeDmg += LV(p) >= 50 ? 4 : 2; if (isSpear(f)) d.atkSpdPct += 5 + (mast(p, 'awt_valk') ? 30 : 0); } });
-  add('thunder', 'potential', { n: '電位', tier: '一般', lv: 10, k: 'pas', desc: '武器自己會打出的雷擊（例如雷雨之劍）變成打周圍 3 隻，傷害 +30%。' });
-  add('thunder', 'bolt', { n: '落雷', tier: '一般', lv: 15, k: 'pas', desc: '攻擊時有 10% 機率落雷，造成 150% 雷擊。',
+  add('thunder', 'mastery', { n: '\u6b66\u5668\u7cbe\u901a', tier: '\u4e00\u822c', lv: 5, k: 'pas', desc: '\u77db\u548c\u55ae\u624b\u528d\u7684\u50b7\u5bb3 +2\uff08Lv50 \u8d77 +4\uff09\uff1b\u62ff\u77db\u6642\u653b\u901f +5%\u3002',
+    stat: function (p, d) { var f = wpnFam(p); if (f === '\u55ae\u624b\u528d' || isSpear(f)) d.meleeDmg += LV(p) >= 50 ? 4 : 2; if (isSpear(f)) d.atkSpdPct += 5 + (mast(p, 'awt_valk') ? 30 : 0); } });
+  add('thunder', 'potential', { n: '\u96fb\u4f4d', tier: '\u4e00\u822c', lv: 10, k: 'pas', desc: '\u6b66\u5668\u81ea\u5df1\u6703\u6253\u51fa\u7684\u96f7\u64ca\uff08\u4f8b\u5982\u96f7\u96e8\u4e4b\u528d\uff09\u8b8a\u6210\u6253\u5468\u570d 3 \u96bb\uff0c\u50b7\u5bb3 +30%\u3002' });
+  add('thunder', 'bolt', { n: '\u843d\u96f7', tier: '\u4e00\u822c', lv: 15, k: 'pas', desc: '\u653b\u64ca\u6642\u6709 10% \u6a5f\u7387\u843d\u96f7\uff0c\u9020\u6210 150% \u96f7\u64ca\u3002',
     hit: function (p, t) { var up = has(p, 'thunder', 'bolt2'); if (chance(up ? 0.15 : 0.10)) deal(p, t, up ? 2.0 : 1.5, { magic: true, ele: 'wind', src: 'bolt' }); } });
-  add('thunder', 'arrow', { n: '雷電箭', tier: '一般', lv: 20, k: 'act', mp: 10, cd: 4, desc: '造成 120% 雷擊並疊 1 層標誌，20% 機率讓目標僵直 1 秒。',
+  add('thunder', 'arrow', { n: '\u96f7\u96fb\u7bad', tier: '\u4e00\u822c', lv: 20, k: 'act', mp: 10, cd: 4, desc: '\u9020\u6210 120% \u96f7\u64ca\u4e26\u758a 1 \u5c64\u6a19\u8a8c\uff0c20% \u6a5f\u7387\u8b93\u76ee\u6a19\u50f5\u76f4 1 \u79d2\u3002',
     run: function (p, t) { deal(p, t, 1.2, { magic: true, ele: 'wind', src: 'arrow' }); mark(p, t, 1); if (chance(0.2)) stun(p, t, 1); if (has(p, 'thunder', 'chain2')) chainHit(p, t); return true; } });
-  add('thunder', 'plasma', { n: '等離子體推進器', tier: '一般', lv: 25, k: 'pas', desc: '二段加速：攻速 +30%。', stat: function (p, d) { d.atkSpdPct += 30; } });
-  add('thunder', 'stun', { n: '雷電昏迷', tier: '一般', lv: 30, k: 'act', mp: 20, cd: 12, desc: '目標昏迷 2 秒（王改成易傷），傷害減免 -10%，持續 6 秒。',
+  add('thunder', 'plasma', { n: '\u7b49\u96e2\u5b50\u9ad4\u63a8\u9032\u5668', tier: '\u4e00\u822c', lv: 25, k: 'pas', desc: '\u4e8c\u6bb5\u52a0\u901f\uff1a\u653b\u901f +30%\u3002', stat: function (p, d) { d.atkSpdPct += 30; } });
+  add('thunder', 'stun', { n: '\u96f7\u96fb\u660f\u8ff7', tier: '\u4e00\u822c', lv: 30, k: 'act', mp: 20, cd: 12, desc: '\u76ee\u6a19\u660f\u8ff7 2 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\uff0c\u50b7\u5bb3\u6e1b\u514d -10%\uff0c\u6301\u7e8c 6 \u79d2\u3002',
     run: function (p, t) { stun(p, t, 2); deb(t, 'drDown', 0.10, 6); return true; } });
-  add('thunder', 'static', { n: '靜態場', tier: '一般', lv: 35, k: 'act', mp: 15, cd: 6, desc: '周圍範圍 100% 雷擊；連續施放疊加，最多 3 層（第 3 層 ×1.5）。',
+  add('thunder', 'static', { n: '\u975c\u614b\u5834', tier: '\u4e00\u822c', lv: 35, k: 'act', mp: 15, cd: 6, desc: '\u5468\u570d\u7bc4\u570d 100% \u96f7\u64ca\uff1b\u9023\u7e8c\u65bd\u653e\u758a\u52a0\uff0c\u6700\u591a 3 \u5c64\uff08\u7b2c 3 \u5c64 ×1.5\uff09\u3002',
     run: function (p, t) { var S = st(p); S.cnt.static = now() - N(S.cnt.staticAt) < 15 ? Math.min(3, N(S.cnt.static) + 1) : 1; S.cnt.staticAt = now(); var m = S.cnt.static >= 3 ? 1.5 : 1; near(t, 6).forEach(function (x) { deal(p, x, 1.0 * m, { magic: true, ele: 'wind', src: 'static' }); }); return true; } });
-  add('thunder', 'strike', { n: '閃電攻擊', tier: '一般', lv: 38, k: 'pas', desc: '近距離命中 +3、近距離傷害 +3（Lv60 起各 +6）。', stat: function (p, d) { var v = LV(p) >= 60 ? 6 : 3; d.meleeHit += v; d.meleeDmg += v; } });
-  add('thunder', 'crit', { n: '閃電爆擊', tier: '一般', lv: 40, k: 'pas', desc: '武器每強化 +1，近距離爆擊 +0.5%，最多 +7.5%。', stat: function (p, d) { d.meleeCrit += Math.min(7.5, wpnEn(p) * 0.5); } });
-  add('thunder', 'armorhp', { n: '雷霆盔甲', tier: '一般', lv: 42, k: 'pas', desc: '最大 HP + 等級×3。', hp: function (p) { return LV(p) * 3; } });
+  add('thunder', 'strike', { n: '\u9583\u96fb\u653b\u64ca', tier: '\u4e00\u822c', lv: 38, k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u547d\u4e2d +3\u3001\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +3\uff08Lv60 \u8d77\u5404 +6\uff09\u3002', stat: function (p, d) { var v = LV(p) >= 60 ? 6 : 3; d.meleeHit += v; d.meleeDmg += v; } });
+  add('thunder', 'crit', { n: '\u9583\u96fb\u7206\u64ca', tier: '\u4e00\u822c', lv: 40, k: 'pas', desc: '\u6b66\u5668\u6bcf\u5f37\u5316 +1\uff0c\u8fd1\u8ddd\u96e2\u7206\u64ca +0.5%\uff0c\u6700\u591a +7.5%\u3002', stat: function (p, d) { d.meleeCrit += Math.min(7.5, wpnEn(p) * 0.5); } });
+  add('thunder', 'armorhp', { n: '\u96f7\u9706\u76d4\u7532', tier: '\u4e00\u822c', lv: 42, k: 'pas', desc: '\u6700\u5927 HP + \u7b49\u7d1a×3\u3002', hp: function (p) { return LV(p) * 3; } });
   var chainHit = function (p, t) { var cm = has(p, 'thunder', 'valkyrie') ? 1.2 : 1; var cx = mast(p, 'awt_chain'); near(t, chainCount(p)).forEach(function (x, i) { deal(p, x, 0.6 * cm * (cx && N(ms(x).shockUntil) > now() ? 1.5 : 1), { ignoreDr: 0.5, magic: true, ele: 'wind', src: 'chain', show: i < 3 }); }); };
-  add('thunder', 'chain', { n: '鎖鏈閃光', tier: '一般', lv: 45, k: 'pas', desc: '攻擊有 15% 機率打出連鎖閃電，每隻 60% 雷擊。隻數看副手強化值：沒副手 2、+0～4 是 3、+5～6 是 4、+7～8 是 5、+9 以上 6；拿矛多 1 隻。',
+  add('thunder', 'chain', { n: '\u9396\u93c8\u9583\u5149', tier: '\u4e00\u822c', lv: 45, k: 'pas', desc: '\u653b\u64ca\u6709 15% \u6a5f\u7387\u6253\u51fa\u9023\u9396\u9583\u96fb\uff0c\u6bcf\u96bb 60% \u96f7\u64ca\u3002\u96bb\u6578\u770b\u526f\u624b\u5f37\u5316\u503c\uff1a\u6c92\u526f\u624b 2\u3001+0\uff5e4 \u662f 3\u3001+5\uff5e6 \u662f 4\u3001+7\uff5e8 \u662f 5\u3001+9 \u4ee5\u4e0a 6\uff1b\u62ff\u77db\u591a 1 \u96bb\u3002',
     hit: function (p, t) { if (chance((has(p, 'thunder', 'chain2') ? 0.20 : 0.15) * (mast(p, 'awt_chain') ? 1.5 : 1))) chainHit(p, t); } });
-  add('thunder', 'armor', { n: '雷電鎧甲', tier: '一般', lv: 48, k: 'buf', mp: 20, cd: 1200, dur: 1200, desc: '持續 20 分鐘：迴避 +5，迴避成功時有 30% 機率對攻擊者造成 80% 電擊。',
+  add('thunder', 'armor', { n: '\u96f7\u96fb\u93a7\u7532', tier: '\u4e00\u822c', lv: 48, k: 'buf', mp: 20, cd: 1200, dur: 1200, desc: '\u6301\u7e8c 20 \u5206\u9418\uff1a\u8ff4\u907f +5\uff0c\u8ff4\u907f\u6210\u529f\u6642\u6709 30% \u6a5f\u7387\u5c0d\u653b\u64ca\u8005\u9020\u6210 80% \u96fb\u64ca\u3002',
     run: function (p) { st(p).buf.tarmor = now() + 1200; return true; }, stat: function (p, d) { if (buffOn(p, 'tarmor')) d.er += 5; },
     evade: function (p, m) { if (buffOn(p, 'tarmor') && chance(0.3)) deal(p, m, 0.8, { magic: true, ele: 'wind', src: 'tarmor' }); } });
-  add('thunder', 'flash', { n: '雷電一閃', tier: '英雄', lv: 55, k: 'act', mp: 25, cd: 15, desc: '衝到目標面前，造成 250% 傷害並疊 1 層標誌，30% 機率沉默 3 秒。',
+  add('thunder', 'flash', { n: '\u96f7\u96fb\u4e00\u9583', tier: '\u82f1\u96c4', lv: 55, k: 'act', mp: 25, cd: 15, desc: '\u885d\u5230\u76ee\u6a19\u9762\u524d\uff0c\u9020\u6210 250% \u50b7\u5bb3\u4e26\u758a 1 \u5c64\u6a19\u8a8c\uff0c30% \u6a5f\u7387\u6c89\u9ed8 3 \u79d2\u3002',
     run: function (p, t) { var lost = has(p, 'thunder', 'flash2') ? Math.max(0, 1 - N(t.curHp) / Math.max(1, N(t.mhp || t.hp))) * 2 : 0; deal(p, t, 2.5 + lost, { magic: true, ele: 'wind', src: 'flash' }); if (has(p, 'thunder', 'flash2') && !alive(t)) st(p).cd['sk_aw_thunder_flash'] = 0; mark(p, t, 1); if (chance(0.3)) silence(t, 3); return true; } });
-  add('thunder', 'overload', { n: '超載充能', tier: '英雄', lv: 60, k: 'pas', desc: '累積疊滿 5 個標誌時自動發動：回 10% HP，攻速 +15%、近距離爆擊 +5%，持續 10 秒（冷卻 30 秒）。',
+  add('thunder', 'overload', { n: '\u8d85\u8f09\u5145\u80fd', tier: '\u82f1\u96c4', lv: 60, k: 'pas', desc: '\u7d2f\u7a4d\u758a\u6eff 5 \u500b\u6a19\u8a8c\u6642\u81ea\u52d5\u767c\u52d5\uff1a\u56de 10% HP\uff0c\u653b\u901f +15%\u3001\u8fd1\u8ddd\u96e2\u7206\u64ca +5%\uff0c\u6301\u7e8c 10 \u79d2\uff08\u51b7\u537b 30 \u79d2\uff09\u3002',
     stat: function (p, d) { if (buffOn(p, 'overload')) { d.atkSpdPct += 15; d.meleeCrit += has(p, 'thunder', 'overload2') ? 10 : 5; } } });
-  add('thunder', 'guard', { n: '雷霆防護', tier: '英雄', lv: 65, k: 'pas', desc: '傷害減免 + 等級÷15。', stat: function (p, d) { d.dr += Math.floor(LV(p) / 15); } });
-  add('thunder', 'mark2', { n: '雷霆標記（神秘）', tier: '英雄', lv: 70, k: 'pas', desc: '閃電標誌觸發率 25% → 35%；觸電昏迷 1.5 → 2 秒。' });
-  add('thunder', 'bolt2', { n: '落雷（神秘）', tier: '英雄', lv: 75, k: 'pas', desc: '落雷機率 10% → 15%，傷害 150% → 200%。' });
-  add('thunder', 'chain2', { n: '鎖鏈閃光（神秘）', tier: '英雄', lv: 78, k: 'pas', desc: '鎖鏈閃光機率 15% → 20%，雷電箭也會打出鎖鏈閃光。' });
+  add('thunder', 'guard', { n: '\u96f7\u9706\u9632\u8b77', tier: '\u82f1\u96c4', lv: 65, k: 'pas', desc: '\u50b7\u5bb3\u6e1b\u514d + \u7b49\u7d1a÷15\u3002', stat: function (p, d) { d.dr += Math.floor(LV(p) / 15); } });
+  add('thunder', 'mark2', { n: '\u96f7\u9706\u6a19\u8a18\uff08\u795e\u79d8\uff09', tier: '\u82f1\u96c4', lv: 70, k: 'pas', desc: '\u9583\u96fb\u6a19\u8a8c\u89f8\u767c\u7387 25% \u2192 35%\uff1b\u89f8\u96fb\u660f\u8ff7 1.5 \u2192 2 \u79d2\u3002' });
+  add('thunder', 'bolt2', { n: '\u843d\u96f7\uff08\u795e\u79d8\uff09', tier: '\u82f1\u96c4', lv: 75, k: 'pas', desc: '\u843d\u96f7\u6a5f\u7387 10% \u2192 15%\uff0c\u50b7\u5bb3 150% \u2192 200%\u3002' });
+  add('thunder', 'chain2', { n: '\u9396\u93c8\u9583\u5149\uff08\u795e\u79d8\uff09', tier: '\u82f1\u96c4', lv: 78, k: 'pas', desc: '\u9396\u93c8\u9583\u5149\u6a5f\u7387 15% \u2192 20%\uff0c\u96f7\u96fb\u7bad\u4e5f\u6703\u6253\u51fa\u9396\u93c8\u9583\u5149\u3002' });
 
   
-  add('darkknight', 'dk', { n: '黑暗騎士', tier: '一般', lv: 1, k: 'pas', desc: '每次攻擊追加「近距離命中 ×0.5」點暗屬性魔法傷害（物理轉魔法）。',
+  add('darkknight', 'dk', { n: '\u9ed1\u6697\u9a0e\u58eb', tier: '\u4e00\u822c', lv: 1, k: 'pas', desc: '\u6bcf\u6b21\u653b\u64ca\u8ffd\u52a0\u300c\u8fd1\u8ddd\u96e2\u547d\u4e2d ×0.5\u300d\u9ede\u6697\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\uff08\u7269\u7406\u8f49\u9b54\u6cd5\uff09\u3002',
     hit: function (p, t) { var v = Math.max(1, Math.floor(N(p.d && p.d.meleeHit) * 0.5 * (mast(p, 'awk_dark') ? 2 : 1) * (has(p, 'darkknight', 'dk2') ? 2 : 1))); var api = R(); if (api && alive(t)) api.damage(t, Math.floor(v * (typeof mrMult === 'function' ? mrMult(N(t.mr) * (mast(p, 'awk_dark') ? 0.5 : 1)) : 1)), { actor: p, source: 'awk:dk', type: 'magic', element: 'none', origin: 'class', generated: true, direct: true, settle: true }); } });
-  add('darkknight', 'body', { n: '暗黑防護', tier: '一般', lv: 5, k: 'pas', desc: '體質 +1（Lv50 起 +2）。', attr: function (p, d) { d.con += LV(p) >= 50 ? 2 : 1; } });
-  add('darkknight', 'sword', { n: '暗黑之劍', tier: '一般', lv: 10, k: 'pas', desc: '每次攻擊多一道劍氣，造成 45% 傷害。',
+  add('darkknight', 'body', { n: '\u6697\u9ed1\u9632\u8b77', tier: '\u4e00\u822c', lv: 5, k: 'pas', desc: '\u9ad4\u8cea +1\uff08Lv50 \u8d77 +2\uff09\u3002', attr: function (p, d) { d.con += LV(p) >= 50 ? 2 : 1; } });
+  add('darkknight', 'sword', { n: '\u6697\u9ed1\u4e4b\u528d', tier: '\u4e00\u822c', lv: 10, k: 'pas', desc: '\u6bcf\u6b21\u653b\u64ca\u591a\u4e00\u9053\u528d\u6c23\uff0c\u9020\u6210 45% \u50b7\u5bb3\u3002',
     hit: function (p, t) { var n = mast(p, 'awk_wave') ? 3 : 1; near(t, n).forEach(function (x) { deal(p, x, 0.45 * (mast(p, 'awk_wave') ? 1.3 : 1), { src: 'swordwave', show: false }); });     } });
-  add('darkknight', 'impact', { n: '暗黑衝擊', tier: '一般', lv: 15, k: 'pas', desc: '攻擊時有 15% 機率追加 50% 傷害。', hit: function (p, t) { if (chance(0.15)) deal(p, t, 0.5, { src: 'impact' }); } });
-  add('darkknight', 'fatal', { n: '暗黑致命', tier: '一般', lv: 20, k: 'pas', desc: '近距離爆擊 + 等級÷10 %。', stat: function (p, d) { d.meleeCrit += Math.floor(LV(p) / 10); } });
-  add('darkknight', 'stun', { n: '暗黑之暈', tier: '一般', lv: 30, k: 'act', mp: 20, cd: 12, desc: '要拿單手劍和盾或臂甲。昏迷 2 秒（王改成易傷），目標傷害減免 -10%、魔防 -10，持續 6 秒。',
-    can: function (p) { return wpnFam(p) === '單手劍' && hasOff(p); },
+  add('darkknight', 'impact', { n: '\u6697\u9ed1\u885d\u64ca', tier: '\u4e00\u822c', lv: 15, k: 'pas', desc: '\u653b\u64ca\u6642\u6709 15% \u6a5f\u7387\u8ffd\u52a0 50% \u50b7\u5bb3\u3002', hit: function (p, t) { if (chance(0.15)) deal(p, t, 0.5, { src: 'impact' }); } });
+  add('darkknight', 'fatal', { n: '\u6697\u9ed1\u81f4\u547d', tier: '\u4e00\u822c', lv: 20, k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u7206\u64ca + \u7b49\u7d1a÷10 %\u3002', stat: function (p, d) { d.meleeCrit += Math.floor(LV(p) / 10); } });
+  add('darkknight', 'stun', { n: '\u6697\u9ed1\u4e4b\u6688', tier: '\u4e00\u822c', lv: 30, k: 'act', mp: 20, cd: 12, desc: '\u8981\u62ff\u55ae\u624b\u528d\u548c\u76fe\u6216\u81c2\u7532\u3002\u660f\u8ff7 2 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\uff0c\u76ee\u6a19\u50b7\u5bb3\u6e1b\u514d -10%\u3001\u9b54\u9632 -10\uff0c\u6301\u7e8c 6 \u79d2\u3002',
+    can: function (p) { return wpnFam(p) === '\u55ae\u624b\u528d' && hasOff(p); },
     run: function (p, t) { var up = has(p, 'darkknight', 'stun2'); stun(p, t, 2); deb(t, 'drDown', up ? 0.2 : 0.10, up ? 8 : 6); deb(t, 'mrDown', 10, up ? 8 : 6); return true; } });
-  add('darkknight', 'guard', { n: '黑暗守護', tier: '一般', lv: 35, k: 'pas', desc: 'AC -5、魔防 +5。', stat: function (p, d) { d.ac -= 5; d.mr += 5; } });
-  add('darkknight', 'soul', { n: '暗黑之魂', tier: '一般', lv: 40, k: 'pas', desc: '擊殺時回 3% HP、3% MP；20% 機率得到 1 隻虛空的使魔（最多存 2 隻），存滿自動放出，打周圍 200%。',
-    kill: function (p, m) { heal(p, N(p.mhp) * 0.03); p.mp = Math.min(N(p.mmp), N(p.mp) + N(p.mmp) * 0.03); var S = st(p), cap = has(p, 'darkknight', 'soul2') ? 3 : 2; if (chance(mast(p, 'awk_imp') ? 0.4 : 0.2)) { S.cnt.imp = N(S.cnt.imp) + 1; if (mast(p, 'awk_imp')) p.mp = Math.min(N(p.mmp), N(p.mp) + N(p.mmp) * 0.05); if (S.cnt.imp >= cap) { S.cnt.imp = 0; var t = target(); near(t, 6).forEach(function (x) { deal(p, x, mast(p, 'awk_imp') ? 3.0 : 2.0, { magic: true, src: 'imp' }); }); pop(p, 'imp', '虛空的使魔', '#c084fc'); } } } });
-  add('darkknight', 'mirror', { n: '黑暗之鏡', tier: '一般', lv: 42, k: 'pas', desc: '5% 機率把昏迷、恐怖反射回去（副手每 +1 再加 1%，最多 15%）。' });
-  add('darkknight', 'revenge', { n: '暗黑復仇', tier: '一般', lv: 45, k: 'pas', desc: '近距離傷害 + 等級÷10；近距離命中 + 等級÷10。', stat: function (p, d) { d.meleeDmg += Math.floor(LV(p) / 10); d.meleeHit += Math.floor(LV(p) / 10); } });
-  add('darkknight', 'barrier', { n: '復仇屏障', tier: '英雄', lv: 55, k: 'buf', mp: 30, cd: 600, desc: '持續 10 分鐘：受到攻擊時 8% 機率完全迴避；每迴避 5 次放一次「復仇之劍」，造成 300% 傷害。',
+  add('darkknight', 'guard', { n: '\u9ed1\u6697\u5b88\u8b77', tier: '\u4e00\u822c', lv: 35, k: 'pas', desc: 'AC -5\u3001\u9b54\u9632 +5\u3002', stat: function (p, d) { d.ac -= 5; d.mr += 5; } });
+  add('darkknight', 'soul', { n: '\u6697\u9ed1\u4e4b\u9b42', tier: '\u4e00\u822c', lv: 40, k: 'pas', desc: '\u64ca\u6bba\u6642\u56de 3% HP\u30013% MP\uff1b20% \u6a5f\u7387\u5f97\u5230 1 \u96bb\u865b\u7a7a\u7684\u4f7f\u9b54\uff08\u6700\u591a\u5b58 2 \u96bb\uff09\uff0c\u5b58\u6eff\u81ea\u52d5\u653e\u51fa\uff0c\u6253\u5468\u570d 200%\u3002',
+    kill: function (p, m) { heal(p, N(p.mhp) * 0.03); p.mp = Math.min(N(p.mmp), N(p.mp) + N(p.mmp) * 0.03); var S = st(p), cap = has(p, 'darkknight', 'soul2') ? 3 : 2; if (chance(mast(p, 'awk_imp') ? 0.4 : 0.2)) { S.cnt.imp = N(S.cnt.imp) + 1; if (mast(p, 'awk_imp')) p.mp = Math.min(N(p.mmp), N(p.mp) + N(p.mmp) * 0.05); if (S.cnt.imp >= cap) { S.cnt.imp = 0; var t = target(); near(t, 6).forEach(function (x) { deal(p, x, mast(p, 'awk_imp') ? 3.0 : 2.0, { magic: true, src: 'imp' }); }); pop(p, 'imp', '\u865b\u7a7a\u7684\u4f7f\u9b54', '#c084fc'); } } } });
+  add('darkknight', 'mirror', { n: '\u9ed1\u6697\u4e4b\u93e1', tier: '\u4e00\u822c', lv: 42, k: 'pas', desc: '5% \u6a5f\u7387\u628a\u660f\u8ff7\u3001\u6050\u6016\u53cd\u5c04\u56de\u53bb\uff08\u526f\u624b\u6bcf +1 \u518d\u52a0 1%\uff0c\u6700\u591a 15%\uff09\u3002' });
+  add('darkknight', 'revenge', { n: '\u6697\u9ed1\u5fa9\u4ec7', tier: '\u4e00\u822c', lv: 45, k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u50b7\u5bb3 + \u7b49\u7d1a÷10\uff1b\u8fd1\u8ddd\u96e2\u547d\u4e2d + \u7b49\u7d1a÷10\u3002', stat: function (p, d) { d.meleeDmg += Math.floor(LV(p) / 10); d.meleeHit += Math.floor(LV(p) / 10); } });
+  add('darkknight', 'barrier', { n: '\u5fa9\u4ec7\u5c4f\u969c', tier: '\u82f1\u96c4', lv: 55, k: 'buf', mp: 30, cd: 600, desc: '\u6301\u7e8c 10 \u5206\u9418\uff1a\u53d7\u5230\u653b\u64ca\u6642 8% \u6a5f\u7387\u5b8c\u5168\u8ff4\u907f\uff1b\u6bcf\u8ff4\u907f 5 \u6b21\u653e\u4e00\u6b21\u300c\u5fa9\u4ec7\u4e4b\u528d\u300d\uff0c\u9020\u6210 300% \u50b7\u5bb3\u3002',
     run: function (p) { st(p).buf.barrier = now() + 600; return true; },
-    taken: function (p, dmg, mob) { if (buffOn(p, 'barrier') && dmg > 0 && chance(0.08 + (mast(p, 'awk_rev') ? 0.04 : 0) + (has(p, 'darkknight', 'myth_barrier') ? 0.04 : 0))) { var S = st(p); S.cnt.ev = N(S.cnt.ev) + 1; pop(p, 'barrier', '復仇屏障', '#c084fc'); if (S.cnt.ev >= (mast(p, 'awk_rev') ? 3 : 5)) { S.cnt.ev = 0; var t = alive(mob) ? mob : target(); if (t) deal(p, t, 3.0 * (has(p, 'darkknight', 'myth_barrier') ? 2 : 1), { src: 'revsword' }); } return 0; } return dmg; } });
-  add('darkknight', 'eye', { n: '暗黑之眼', tier: '英雄', lv: 60, k: 'pas', desc: '目標 HP 低於 30% 時，近距離爆擊 +15%；攻擊無視目標 10% 傷害減免。' });
-  add('darkknight', 'hand', { n: '黑手', tier: '英雄', lv: 65, k: 'act', mp: 25, cd: 20, desc: '目標受到的近距離傷害 +10%，持續 10 秒。', run: function (p, t) { deb(t, 'meleeVuln', 0.10, 10); return true; } });
-  add('darkknight', 'nether', { n: '幽冥防護', tier: '英雄', lv: 70, k: 'pas', desc: '傷害減免 +3；副手每 +1 再加 0.5，最多 +8。', stat: function (p, d) { d.dr += Math.min(8, 3 + Math.max(0, offEn(p)) * 0.5); } });
-  add('darkknight', 'soul2', { n: '暗黑之魂（復仇者）', tier: '英雄', lv: 75, k: 'pas', desc: '爆擊時吸血，回復 15% 爆擊傷害；虛空的使魔最多存 3 隻。' });
+    taken: function (p, dmg, mob) { if (buffOn(p, 'barrier') && dmg > 0 && chance(0.08 + (mast(p, 'awk_rev') ? 0.04 : 0) + (has(p, 'darkknight', 'myth_barrier') ? 0.04 : 0))) { var S = st(p); S.cnt.ev = N(S.cnt.ev) + 1; pop(p, 'barrier', '\u5fa9\u4ec7\u5c4f\u969c', '#c084fc'); if (S.cnt.ev >= (mast(p, 'awk_rev') ? 3 : 5)) { S.cnt.ev = 0; var t = alive(mob) ? mob : target(); if (t) deal(p, t, 3.0 * (has(p, 'darkknight', 'myth_barrier') ? 2 : 1), { src: 'revsword' }); } return 0; } return dmg; } });
+  add('darkknight', 'eye', { n: '\u6697\u9ed1\u4e4b\u773c', tier: '\u82f1\u96c4', lv: 60, k: 'pas', desc: '\u76ee\u6a19 HP \u4f4e\u65bc 30% \u6642\uff0c\u8fd1\u8ddd\u96e2\u7206\u64ca +15%\uff1b\u653b\u64ca\u7121\u8996\u76ee\u6a19 10% \u50b7\u5bb3\u6e1b\u514d\u3002' });
+  add('darkknight', 'hand', { n: '\u9ed1\u624b', tier: '\u82f1\u96c4', lv: 65, k: 'act', mp: 25, cd: 20, desc: '\u76ee\u6a19\u53d7\u5230\u7684\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +10%\uff0c\u6301\u7e8c 10 \u79d2\u3002', run: function (p, t) { deb(t, 'meleeVuln', 0.10, 10); return true; } });
+  add('darkknight', 'nether', { n: '\u5e7d\u51a5\u9632\u8b77', tier: '\u82f1\u96c4', lv: 70, k: 'pas', desc: '\u50b7\u5bb3\u6e1b\u514d +3\uff1b\u526f\u624b\u6bcf +1 \u518d\u52a0 0.5\uff0c\u6700\u591a +8\u3002', stat: function (p, d) { d.dr += Math.min(8, 3 + Math.max(0, offEn(p)) * 0.5); } });
+  add('darkknight', 'soul2', { n: '\u6697\u9ed1\u4e4b\u9b42\uff08\u5fa9\u4ec7\u8005\uff09', tier: '\u82f1\u96c4', lv: 75, k: 'pas', desc: '\u7206\u64ca\u6642\u5438\u8840\uff0c\u56de\u5fa9 15% \u7206\u64ca\u50b7\u5bb3\uff1b\u865b\u7a7a\u7684\u4f7f\u9b54\u6700\u591a\u5b58 3 \u96bb\u3002' });
 
   
-  add('paladin', 'raid', { n: '神聖狂襲', tier: '一般', lv: 1, k: 'pas', desc: '每攻擊 7 次，有 80% 機率追加一次 150% 的爆擊。',
+  add('paladin', 'raid', { n: '\u795e\u8056\u72c2\u8972', tier: '\u4e00\u822c', lv: 1, k: 'pas', desc: '\u6bcf\u653b\u64ca 7 \u6b21\uff0c\u6709 80% \u6a5f\u7387\u8ffd\u52a0\u4e00\u6b21 150% \u7684\u7206\u64ca\u3002',
     hit: function (p, t) { var S = st(p), n = has(p, 'paladin', 'raid2') ? 2 : mast(p, 'awp_raid') ? 5 : 7, c = has(p, 'paladin', 'raid2') ? 0.5 : 0.8; S.cnt.raid = N(S.cnt.raid) + 1; if (S.cnt.raid >= n) { S.cnt.raid = 0; if (chance(c)) deal(p, t, 1.5 * (mast(p, 'awp_raid') ? 1.5 : 1), { src: 'raid', color: '#fef08a' }); } } });
-  add('paladin', 'recover', { n: '神聖回復', tier: '一般', lv: 5, k: 'pas', desc: '迴避成功時回復 HP，量是「智力 ×2 + 等級」，冷卻 3 秒。',
+  add('paladin', 'recover', { n: '\u795e\u8056\u56de\u5fa9', tier: '\u4e00\u822c', lv: 5, k: 'pas', desc: '\u8ff4\u907f\u6210\u529f\u6642\u56de\u5fa9 HP\uff0c\u91cf\u662f\u300c\u667a\u529b ×2 + \u7b49\u7d1a\u300d\uff0c\u51b7\u537b 3 \u79d2\u3002',
     evade: function (p) { var S = st(p); if (N(S.cd.recover) > now()) return; S.cd.recover = now() + (has(p, 'paladin', 'recover2') ? 1.5 : 3); heal(p, (N(p.d && p.d.int) * 2 + LV(p)) * (mast(p, 'awp_bless') ? 1.5 : 1)); } });
-  add('paladin', 'ench1', { n: '附魔武器：狂襲 Lv1', tier: '一般', lv: 10, k: 'pas', desc: '近距離攻擊有 8% 機率追加 120% 光屬性魔法傷害。',
+  add('paladin', 'ench1', { n: '\u9644\u9b54\u6b66\u5668\uff1a\u72c2\u8972 Lv1', tier: '\u4e00\u822c', lv: 10, k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u653b\u64ca\u6709 8% \u6a5f\u7387\u8ffd\u52a0 120% \u5149\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\u3002',
     hit: function (p, t) { var up = has(p, 'paladin', 'ench3'); if (chance(up ? 0.15 : 0.08)) deal(p, t, 1.2 * (up ? 2 : 1), { magic: true, src: 'ench', color: '#fef9c3', pierceMr: up ? 1 : 0 }); } });
-  add('paladin', 'chaos1', { n: '附魔武器：混亂 Lv1', tier: '一般', lv: 12, k: 'pas', desc: '近距離攻擊有 8% 機率讓目標的傷害 -5%，持續 5 秒。',
+  add('paladin', 'chaos1', { n: '\u9644\u9b54\u6b66\u5668\uff1a\u6df7\u4e82 Lv1', tier: '\u4e00\u822c', lv: 12, k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u653b\u64ca\u6709 8% \u6a5f\u7387\u8b93\u76ee\u6a19\u7684\u50b7\u5bb3 -5%\uff0c\u6301\u7e8c 5 \u79d2\u3002',
     hit: function (p, t) { if (chance(0.08)) deb(t, 'weak', 0.05, 5); } });
-  add('paladin', 'brave', { n: '神聖勇猛', tier: '一般', lv: 15, k: 'pas', desc: '二段加速：攻速 +25%。', stat: function (p, d) { d.atkSpdPct += 25; } });
-  add('paladin', 'master', { n: '神聖劍之精通', tier: '一般', lv: 20, k: 'pas', desc: '拿單手劍時，有 10% 機率追加 50% 傷害（Lv60 起 15%）；近距離命中 + 等級÷10。',
+  add('paladin', 'brave', { n: '\u795e\u8056\u52c7\u731b', tier: '\u4e00\u822c', lv: 15, k: 'pas', desc: '\u4e8c\u6bb5\u52a0\u901f\uff1a\u653b\u901f +25%\u3002', stat: function (p, d) { d.atkSpdPct += 25; } });
+  add('paladin', 'master', { n: '\u795e\u8056\u528d\u4e4b\u7cbe\u901a', tier: '\u4e00\u822c', lv: 20, k: 'pas', desc: '\u62ff\u55ae\u624b\u528d\u6642\uff0c\u6709 10% \u6a5f\u7387\u8ffd\u52a0 50% \u50b7\u5bb3\uff08Lv60 \u8d77 15%\uff09\uff1b\u8fd1\u8ddd\u96e2\u547d\u4e2d + \u7b49\u7d1a÷10\u3002',
     stat: function (p, d) { d.meleeHit += Math.floor(LV(p) / 10); },
-    hit: function (p, t) { if (wpnFam(p) === '單手劍' && chance(LV(p) >= 60 ? 0.15 : 0.10)) deal(p, t, 0.5, { src: 'master', show: false }); } });
-  add('paladin', 'storm', { n: '神聖風暴', tier: '一般', lv: 25, k: 'act', mp: 18, cd: 6, desc: '周圍範圍 140% 光屬性傷害。',
+    hit: function (p, t) { if (wpnFam(p) === '\u55ae\u624b\u528d' && chance(LV(p) >= 60 ? 0.15 : 0.10)) deal(p, t, 0.5, { src: 'master', show: false }); } });
+  add('paladin', 'storm', { n: '\u795e\u8056\u98a8\u66b4', tier: '\u4e00\u822c', lv: 25, k: 'act', mp: 18, cd: 6, desc: '\u5468\u570d\u7bc4\u570d 140% \u5149\u5c6c\u6027\u50b7\u5bb3\u3002',
     run: function (p, t) { near(t, 6).forEach(function (x) { deal(p, x, 1.4, { magic: true, src: 'storm', color: '#fef9c3' }); }); return true; } });
-  add('paladin', 'stun', { n: '神聖衝暈', tier: '一般', lv: 30, k: 'act', mp: 20, cd: 12, desc: '要拿單手劍。昏迷 2 秒（王改成易傷），期間目標不能回血。',
-    can: function (p) { return wpnFam(p) === '單手劍'; },
+  add('paladin', 'stun', { n: '\u795e\u8056\u885d\u6688', tier: '\u4e00\u822c', lv: 30, k: 'act', mp: 20, cd: 12, desc: '\u8981\u62ff\u55ae\u624b\u528d\u3002\u660f\u8ff7 2 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\uff0c\u671f\u9593\u76ee\u6a19\u4e0d\u80fd\u56de\u8840\u3002',
+    can: function (p) { return wpnFam(p) === '\u55ae\u624b\u528d'; },
     run: function (p, t) { var sec = (has(p, 'paladin', 'stun2') ? 2.5 : 2) + (has(p, 'paladin', 'stun3') ? 1 : 0) + (mast(p, 'awp_stun') ? 1 : 0); stun(p, t, sec); deb(t, 'noHeal', 1, sec); if (has(p, 'paladin', 'stun3')) deb(t, 'meleeVuln', 0.15, sec); return true; } });
-  add('paladin', 'judge', { n: '審判', tier: '一般', lv: 33, k: 'act', mp: 15, cd: 10, desc: '要有盾。造成 130% 傷害，目標受到的傷害 +8%（盾每 +1 再加 0.5%），持續 8 秒；擊殺時冷卻重置。',
+  add('paladin', 'judge', { n: '\u5be9\u5224', tier: '\u4e00\u822c', lv: 33, k: 'act', mp: 15, cd: 10, desc: '\u8981\u6709\u76fe\u3002\u9020\u6210 130% \u50b7\u5bb3\uff0c\u76ee\u6a19\u53d7\u5230\u7684\u50b7\u5bb3 +8%\uff08\u76fe\u6bcf +1 \u518d\u52a0 0.5%\uff09\uff0c\u6301\u7e8c 8 \u79d2\uff1b\u64ca\u6bba\u6642\u51b7\u537b\u91cd\u7f6e\u3002',
     can: function (p) { return hasOff(p); },
     run: function (p, t) { deal(p, t, 1.3, { magic: true, src: 'judge', color: '#fef9c3' }); deb(t, 'vuln', 0.08 + Math.max(0, offEn(p)) * 0.005 + N(W.__awkJudgeVuln && W.__awkJudgeVuln(p)), 8); if (!alive(t)) st(p).cd[SK['sk_aw_paladin_judge'].id] = 0; return true; } });
-  add('paladin', 'pray', { n: '神聖祝禱', tier: '一般', lv: 36, k: 'pas', desc: '對不死系、黑暗系怪物的傷害 +15%；打不死系時 3% 機率直接消滅（王無效）。' });
-  add('paladin', 'defense', { n: '神聖防禦', tier: '一般', lv: 40, k: 'pas', desc: '頭盔、盔甲、手套、斗篷、T 恤、長靴，每件的強化值換成最大 HP + 強化值 ×10。',
+  add('paladin', 'pray', { n: '\u795e\u8056\u795d\u79b1', tier: '\u4e00\u822c', lv: 36, k: 'pas', desc: '\u5c0d\u4e0d\u6b7b\u7cfb\u3001\u9ed1\u6697\u7cfb\u602a\u7269\u7684\u50b7\u5bb3 +15%\uff1b\u6253\u4e0d\u6b7b\u7cfb\u6642 3% \u6a5f\u7387\u76f4\u63a5\u6d88\u6ec5\uff08\u738b\u7121\u6548\uff09\u3002' });
+  add('paladin', 'defense', { n: '\u795e\u8056\u9632\u79a6', tier: '\u4e00\u822c', lv: 40, k: 'pas', desc: '\u982d\u76d4\u3001\u76d4\u7532\u3001\u624b\u5957\u3001\u6597\u7bf7\u3001T \u6064\u3001\u9577\u9774\uff0c\u6bcf\u4ef6\u7684\u5f37\u5316\u503c\u63db\u6210\u6700\u5927 HP + \u5f37\u5316\u503c ×10\u3002',
     hp: function (p) { var n = 0; ['helm', 'armor', 'gloves', 'cloak', 'tshirt', 'boots'].forEach(function (k) { var e = p.eq && p.eq[k]; if (e) n += Math.max(0, N(e.en)) * 10; }); return n; } });
-  add('paladin', 'bless', { n: '神聖祝福', tier: '一般', lv: 43, k: 'pas', desc: '防具強化值換成的 AC 再 -20%（防具越強越硬）。',
+  add('paladin', 'bless', { n: '\u795e\u8056\u795d\u798f', tier: '\u4e00\u822c', lv: 43, k: 'pas', desc: '\u9632\u5177\u5f37\u5316\u503c\u63db\u6210\u7684 AC \u518d -20%\uff08\u9632\u5177\u8d8a\u5f37\u8d8a\u786c\uff09\u3002',
     stat: function (p, d) { var n = 0; ['helm', 'armor', 'gloves', 'cloak', 'tshirt', 'boots', 'shield'].forEach(function (k) { var e = p.eq && p.eq[k]; if (e) n += Math.max(0, N(e.en)); }); d.ac -= Math.floor(n * 0.2); } });
-  add('paladin', 'time', { n: '時間消除', tier: '一般', lv: 45, k: 'act', mp: 40, cd: 120, desc: '把一般技能的冷卻全部重置。',
-    can: function (p) { var S = st(p), busy = 0; Object.keys(S.cd).forEach(function (k) { var d = SK[k]; if (d && d.tier === '一般' && N(S.cd[k]) - now() > 4) busy++; }); return busy >= 2; },
-    run: function (p) { var S = st(p); Object.keys(S.cd).forEach(function (k) { var d = SK[k]; if (d && d.tier === '一般' && d.key !== 'time') S.cd[k] = 0; }); pop(p, 'time', '時間消除', '#a5f3fc'); return true; } });
-  add('paladin', 'unity', { n: '團結', tier: '英雄', lv: 50, k: 'pas', desc: '自己和隊伍（含傭兵）經驗 +5%；每多 1 個隊員再 +1.75%，最多 +12%。' });
-  add('paladin', 'protect', { n: '神聖保護', tier: '英雄', lv: 55, k: 'pas', desc: '受到的傷害 - 等級÷8。', taken: function (p, dmg) { return Math.max(0, dmg - Math.floor(LV(p) / 8) * (mast(p, 'awp_guard') ? 2 : 1)); } });
-  add('paladin', 'grace', { n: '神聖恩典', tier: '英雄', lv: 60, k: 'act', heal: 1, mp: 30, cd: 30, ctrl: true, desc: '為隊伍中 HP 比例最低的成員（自己、隊長、傭兵、寵物、召喚物、守衛）立即回復最大 HP 20%，之後 8 秒內自己的藥水回復量 +30%；昏迷中也能用。',
+  add('paladin', 'time', { n: '\u6642\u9593\u6d88\u9664', tier: '\u4e00\u822c', lv: 45, k: 'act', mp: 40, cd: 120, desc: '\u628a\u4e00\u822c\u6280\u80fd\u7684\u51b7\u537b\u5168\u90e8\u91cd\u7f6e\u3002',
+    can: function (p) { var S = st(p), busy = 0; Object.keys(S.cd).forEach(function (k) { var d = SK[k]; if (d && d.tier === '\u4e00\u822c' && N(S.cd[k]) - now() > 4) busy++; }); return busy >= 2; },
+    run: function (p) { var S = st(p); Object.keys(S.cd).forEach(function (k) { var d = SK[k]; if (d && d.tier === '\u4e00\u822c' && d.key !== 'time') S.cd[k] = 0; }); pop(p, 'time', '\u6642\u9593\u6d88\u9664', '#a5f3fc'); return true; } });
+  add('paladin', 'unity', { n: '\u5718\u7d50', tier: '\u82f1\u96c4', lv: 50, k: 'pas', desc: '\u81ea\u5df1\u548c\u968a\u4f0d\uff08\u542b\u50ad\u5175\uff09\u7d93\u9a57 +5%\uff1b\u6bcf\u591a 1 \u500b\u968a\u54e1\u518d +1.75%\uff0c\u6700\u591a +12%\u3002' });
+  add('paladin', 'protect', { n: '\u795e\u8056\u4fdd\u8b77', tier: '\u82f1\u96c4', lv: 55, k: 'pas', desc: '\u53d7\u5230\u7684\u50b7\u5bb3 - \u7b49\u7d1a÷8\u3002', taken: function (p, dmg) { return Math.max(0, dmg - Math.floor(LV(p) / 8) * (mast(p, 'awp_guard') ? 2 : 1)); } });
+  add('paladin', 'grace', { n: '\u795e\u8056\u6069\u5178', tier: '\u82f1\u96c4', lv: 60, k: 'act', heal: 1, mp: 30, cd: 30, ctrl: true, desc: '\u70ba\u968a\u4f0d\u4e2d HP \u6bd4\u4f8b\u6700\u4f4e\u7684\u6210\u54e1\uff08\u81ea\u5df1\u3001\u968a\u9577\u3001\u50ad\u5175\u3001\u5bf5\u7269\u3001\u53ec\u559a\u7269\u3001\u5b88\u885b\uff09\u7acb\u5373\u56de\u5fa9\u6700\u5927 HP 20%\uff0c\u4e4b\u5f8c 8 \u79d2\u5167\u81ea\u5df1\u7684\u85e5\u6c34\u56de\u5fa9\u91cf +30%\uff1b\u660f\u8ff7\u4e2d\u4e5f\u80fd\u7528\u3002',
     can: function (p) { var t = healPick(p); return !!t && t.pct < 0.6; }, run: function (p) { var t = healPick(p); healAny(p, t ? t.m : p, mast(p, 'awp_bless') ? 0.3 : 0.2); st(p).buf.grace = now() + 8; return true; } });
-  add('paladin', 'cross', { n: '神聖十字架', tier: '英雄', lv: 65, k: 'pas', desc: '每 6 秒落下光之十字架，範圍 120%。盾 +0～4 落 1 個、+5～8 落 2 個、+9 以上落 3 個。',
+  add('paladin', 'cross', { n: '\u795e\u8056\u5341\u5b57\u67b6', tier: '\u82f1\u96c4', lv: 65, k: 'pas', desc: '\u6bcf 6 \u79d2\u843d\u4e0b\u5149\u4e4b\u5341\u5b57\u67b6\uff0c\u7bc4\u570d 120%\u3002\u76fe +0\uff5e4 \u843d 1 \u500b\u3001+5\uff5e8 \u843d 2 \u500b\u3001+9 \u4ee5\u4e0a\u843d 3 \u500b\u3002',
     tick: function (p) { var S = st(p); if (N(S.cd.cross) > now()) return; var t = target(); if (!t) return; S.cd.cross = now() + 6 * (W.__afkAwakenExt && W.__afkAwakenExt.suStage && W.__afkAwakenExt.suStage(p) >= 3 ? 0.8 : 1); var e = Math.max(0, offEn(p)), n = !hasOff(p) ? 1 : e >= 9 ? 3 : e >= 5 ? 2 : 1; for (var i = 0; i < n; i++) near(t, 4).forEach(function (x) { deal(p, x, 1.2, { magic: true, src: 'cross', color: '#fef9c3', show: i === 0 }); }); } });
-  add('paladin', 'stun2', { n: '絕世衝暈', tier: '英雄', lv: 70, k: 'pas', desc: '昏迷命中 +8；神聖衝暈昏迷 2 → 2.5 秒。' });
-  add('paladin', 'raid2', { n: '神聖狂襲（預言）', tier: '英雄', lv: 75, k: 'pas', desc: '神聖狂襲改成每 2 次攻擊判定一次，機率 50%。' });
+  add('paladin', 'stun2', { n: '\u7d55\u4e16\u885d\u6688', tier: '\u82f1\u96c4', lv: 70, k: 'pas', desc: '\u660f\u8ff7\u547d\u4e2d +8\uff1b\u795e\u8056\u885d\u6688\u660f\u8ff7 2 \u2192 2.5 \u79d2\u3002' });
+  add('paladin', 'raid2', { n: '\u795e\u8056\u72c2\u8972\uff08\u9810\u8a00\uff09', tier: '\u82f1\u96c4', lv: 75, k: 'pas', desc: '\u795e\u8056\u72c2\u8972\u6539\u6210\u6bcf 2 \u6b21\u653b\u64ca\u5224\u5b9a\u4e00\u6b21\uff0c\u6a5f\u7387 50%\u3002' });
 
   
   
   var LFE = function (p) { return Math.floor((N(p.d && p.d.con) + Math.floor(LV(p) / 5)) * (mast(p, 'awr_life') ? 1.3 : 1) * modsMul('lfeMult', p)); };
   var adaptMax = function (p) { var l = LV(p); return l >= 70 ? 7 : l >= 45 ? 5 : 3; };
   var atkAdaptMax = function (p) { return adaptMax(p) + N(W.__awkAdaptAdd && W.__awkAdaptAdd(p)); };   
-  add('runeblade', 'master', { n: '符石精通', tier: '一般', lv: 1, k: 'pas', desc: '拿單手劍（都算符石劍）時，近距離傷害 + LFE÷10。LFE＝體質＋等級÷5。',
-    stat: function (p, d) { if (wpnFam(p) === '單手劍') d.meleeDmg += Math.floor(LFE(p) / 10); } });
-  add('runeblade', 'speed', { n: '以太推進', tier: '一般', lv: 5, k: 'pas', desc: '二段加速：攻速 +25%。', stat: function (p, d) { d.atkSpdPct += 25; } });
-  add('runeblade', 'life', { n: '以太防禦', tier: '一般', lv: 10, k: 'pas', desc: '最大 HP + 等級×3。', hp: function (p) { return LV(p) * 3; } });
-  add('runeblade', 'weapon', { n: '以太武器', tier: '一般', lv: 15, k: 'pas', desc: '攻擊適應：連續攻擊同一目標，每 3 下升 1 階（每階近距離命中 +1、近距離傷害 +1）。上限 Lv15 是 3 階、Lv45 是 5 階、Lv70 是 7 階；換目標歸零。',
+  add('runeblade', 'master', { n: '\u7b26\u77f3\u7cbe\u901a', tier: '\u4e00\u822c', lv: 1, k: 'pas', desc: '\u62ff\u55ae\u624b\u528d\uff08\u90fd\u7b97\u7b26\u77f3\u528d\uff09\u6642\uff0c\u8fd1\u8ddd\u96e2\u50b7\u5bb3 + LFE÷10\u3002LFE\uff1d\u9ad4\u8cea\uff0b\u7b49\u7d1a÷5\u3002',
+    stat: function (p, d) { if (wpnFam(p) === '\u55ae\u624b\u528d') d.meleeDmg += Math.floor(LFE(p) / 10); } });
+  add('runeblade', 'speed', { n: '\u4ee5\u592a\u63a8\u9032', tier: '\u4e00\u822c', lv: 5, k: 'pas', desc: '\u4e8c\u6bb5\u52a0\u901f\uff1a\u653b\u901f +25%\u3002', stat: function (p, d) { d.atkSpdPct += 25; } });
+  add('runeblade', 'life', { n: '\u4ee5\u592a\u9632\u79a6', tier: '\u4e00\u822c', lv: 10, k: 'pas', desc: '\u6700\u5927 HP + \u7b49\u7d1a×3\u3002', hp: function (p) { return LV(p) * 3; } });
+  add('runeblade', 'weapon', { n: '\u4ee5\u592a\u6b66\u5668', tier: '\u4e00\u822c', lv: 15, k: 'pas', desc: '\u653b\u64ca\u9069\u61c9\uff1a\u9023\u7e8c\u653b\u64ca\u540c\u4e00\u76ee\u6a19\uff0c\u6bcf 3 \u4e0b\u5347 1 \u968e\uff08\u6bcf\u968e\u8fd1\u8ddd\u96e2\u547d\u4e2d +1\u3001\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +1\uff09\u3002\u4e0a\u9650 Lv15 \u662f 3 \u968e\u3001Lv45 \u662f 5 \u968e\u3001Lv70 \u662f 7 \u968e\uff1b\u63db\u76ee\u6a19\u6b78\u96f6\u3002',
     hit: function (p, t) { var S = st(p); if (S.cnt.adT !== t) { S.cnt.adT = t; var keep = mast(p, 'awr_adapt') ? Math.floor(N(S.cnt.adapt) / 2) : 0; S.cnt.adHits = keep * (mast(p, 'awr_adapt') ? 2 : 3); S.cnt.adapt = keep; S.dirty = true; } S.cnt.adHits = N(S.cnt.adHits) + 1; var lv = Math.min(atkAdaptMax(p), Math.floor(S.cnt.adHits / (mast(p, 'awr_adapt') ? 2 : 3))); if (lv !== S.cnt.adapt) { S.cnt.adapt = lv; S.dirty = true; } },
     stat: function (p, d) { var a = N(st(p).cnt.adapt); d.meleeHit += a; d.meleeDmg += a; } });
-  add('runeblade', 'phalanx', { n: '方陣', tier: '一般', lv: 20, k: 'pas', desc: '防禦適應：每次被打升 1 階（每階傷害減免 +1），上限同以太武器；5 秒沒被打就歸零。',
+  add('runeblade', 'phalanx', { n: '\u65b9\u9663', tier: '\u4e00\u822c', lv: 20, k: 'pas', desc: '\u9632\u79a6\u9069\u61c9\uff1a\u6bcf\u6b21\u88ab\u6253\u5347 1 \u968e\uff08\u6bcf\u968e\u50b7\u5bb3\u6e1b\u514d +1\uff09\uff0c\u4e0a\u9650\u540c\u4ee5\u592a\u6b66\u5668\uff1b5 \u79d2\u6c92\u88ab\u6253\u5c31\u6b78\u96f6\u3002',
     taken: function (p, dmg) { var S = st(p); S.cnt.defAt = now(); var v = Math.min(adaptMax(p), N(S.cnt.def) + 1); if (v !== S.cnt.def) { S.cnt.def = v; S.dirty = true; } return dmg; },
     tick: function (p) { var S = st(p); if (N(S.cnt.def) > 0 && now() - N(S.cnt.defAt) > 5) { S.cnt.def = 0; S.dirty = true; } },
     stat: function (p, d) { var a = N(st(p).cnt.def); d.dr += a; if (has(p, 'runeblade', 'phalanx2')) { d.er += a; d.mr += a; } } });
-  add('runeblade', 'strike', { n: '符石打擊', tier: '一般', lv: 25, k: 'pas', desc: '攻擊時有 12% 機率追加 60% 傷害。', hit: function (p, t) { if (chance(0.12)) deal(p, t, 0.6, { src: 'rstrike' }); } });
-  add('runeblade', 'burst', { n: '符石爆裂', tier: '一般', lv: 28, k: 'act', mp: 20, cd: 5, desc: '造成 100% + LFE×3 的魔法傷害。',
+  add('runeblade', 'strike', { n: '\u7b26\u77f3\u6253\u64ca', tier: '\u4e00\u822c', lv: 25, k: 'pas', desc: '\u653b\u64ca\u6642\u6709 12% \u6a5f\u7387\u8ffd\u52a0 60% \u50b7\u5bb3\u3002', hit: function (p, t) { if (chance(0.12)) deal(p, t, 0.6, { src: 'rstrike' }); } });
+  add('runeblade', 'burst', { n: '\u7b26\u77f3\u7206\u88c2', tier: '\u4e00\u822c', lv: 28, k: 'act', mp: 20, cd: 5, desc: '\u9020\u6210 100% + LFE×3 \u7684\u9b54\u6cd5\u50b7\u5bb3\u3002',
     run: function (p, t) { var api = R(); deal(p, t, (1.0 + LFE(p) * 3 / Math.max(1, base(p))) * (has(p, 'runeblade', 'burst2') ? 1.6 : 1), { magic: true, src: 'rburst', color: '#86efac' }); if (mast(p, 'awr_rune')) deal(p, t, 1.0 + LFE(p) * 3 / Math.max(1, base(p)), { magic: true, src: 'rburst', show: false }); if (has(p, 'runeblade', 'cycle')) heal(p, LFE(p) * 2); if (mast(p, 'awr_rune')) heal(p, LFE(p)); return true; } });
-  add('runeblade', 'cycle', { n: '生命期', tier: '一般', lv: 30, k: 'pas', desc: '用符石爆裂或沙子風暴時，回復 LFE×2 的 HP。' });
-  add('runeblade', 'stun', { n: '符石昏迷', tier: '一般', lv: 33, k: 'act', mp: 20, cd: 12, desc: '昏迷 2 秒（王改成易傷）。', run: function (p, t) { stun(p, t, 2); return true; } });
-  add('runeblade', 'armor', { n: '以太盔甲', tier: '一般', lv: 36, k: 'pas', desc: 'AC -3；副手每 +1，傷害減免 +0.5，最多 +5。', stat: function (p, d) { d.ac -= 3; if (hasOff(p)) d.dr += Math.min(5, Math.max(0, offEn(p)) * 0.5); } });
-  add('runeblade', 'illusion', { n: '幻覺反擊', tier: '一般', lv: 40, k: 'pas', desc: '連續迴避 2 次時，幻影反擊一次，造成 200% 傷害。',
+  add('runeblade', 'cycle', { n: '\u751f\u547d\u671f', tier: '\u4e00\u822c', lv: 30, k: 'pas', desc: '\u7528\u7b26\u77f3\u7206\u88c2\u6216\u6c99\u5b50\u98a8\u66b4\u6642\uff0c\u56de\u5fa9 LFE×2 \u7684 HP\u3002' });
+  add('runeblade', 'stun', { n: '\u7b26\u77f3\u660f\u8ff7', tier: '\u4e00\u822c', lv: 33, k: 'act', mp: 20, cd: 12, desc: '\u660f\u8ff7 2 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002', run: function (p, t) { stun(p, t, 2); return true; } });
+  add('runeblade', 'armor', { n: '\u4ee5\u592a\u76d4\u7532', tier: '\u4e00\u822c', lv: 36, k: 'pas', desc: 'AC -3\uff1b\u526f\u624b\u6bcf +1\uff0c\u50b7\u5bb3\u6e1b\u514d +0.5\uff0c\u6700\u591a +5\u3002', stat: function (p, d) { d.ac -= 3; if (hasOff(p)) d.dr += Math.min(5, Math.max(0, offEn(p)) * 0.5); } });
+  add('runeblade', 'illusion', { n: '\u5e7b\u89ba\u53cd\u64ca', tier: '\u4e00\u822c', lv: 40, k: 'pas', desc: '\u9023\u7e8c\u8ff4\u907f 2 \u6b21\u6642\uff0c\u5e7b\u5f71\u53cd\u64ca\u4e00\u6b21\uff0c\u9020\u6210 200% \u50b7\u5bb3\u3002',
     evade: function (p, m) { var S = st(p); S.cnt.ev = N(S.cnt.ev) + 1; if (S.cnt.ev >= Math.max(1, (mast(p, 'awr_ill') ? 1 : 2) - N(W.__awkIllMinus && W.__awkIllMinus(p)))) { S.cnt.ev = 0; var t = alive(m) ? m : target(); if (t) deal(p, t, 2.0 * (has(p, 'runeblade', 'illusion2') ? 1.75 : 1) * (mast(p, 'awr_ill') ? 1.5 : 1), { src: 'illusion' }); } },
     taken: function (p, dmg) { if (dmg > 0) st(p).cnt.ev = 0; return dmg; } });
-  add('runeblade', 'sand', { n: '沙子風暴', tier: '一般', lv: 43, k: 'pas', desc: '攻擊時有 10% 機率捲起沙塵暴，打周圍範圍 120%。',
+  add('runeblade', 'sand', { n: '\u6c99\u5b50\u98a8\u66b4', tier: '\u4e00\u822c', lv: 43, k: 'pas', desc: '\u653b\u64ca\u6642\u6709 10% \u6a5f\u7387\u6372\u8d77\u6c99\u5875\u66b4\uff0c\u6253\u5468\u570d\u7bc4\u570d 120%\u3002',
     hit: function (p, t) { if (chance(0.10)) { near(t, 5).forEach(function (x) { deal(p, x, 1.2, { src: 'sand', show: false }); }); if (has(p, 'runeblade', 'cycle')) heal(p, LFE(p) * 2); } } });
-  add('runeblade', 'sonic', { n: '聲波刀刃', tier: '一般', lv: 45, k: 'act', mp: 15, cd: 8, desc: '造成 150% 傷害；30% 機率再打 1 次。',
+  add('runeblade', 'sonic', { n: '\u8072\u6ce2\u5200\u5203', tier: '\u4e00\u822c', lv: 45, k: 'act', mp: 15, cd: 8, desc: '\u9020\u6210 150% \u50b7\u5bb3\uff1b30% \u6a5f\u7387\u518d\u6253 1 \u6b21\u3002',
     run: function (p, t) { var n = has(p, 'runeblade', 'super') ? Math.min(4, 1 + Math.floor(LFE(p) / 100)) : 1; for (var i = 0; i < n; i++) deal(p, t, 1.5, { src: 'sonic' }); if (chance(0.3)) deal(p, t, 1.5, { src: 'sonic' }); return true; } });
-  add('runeblade', 'super', { n: '超級聲波', tier: '英雄', lv: 55, k: 'pas', desc: '聲波刀刃連打次數 = 1 + LFE÷100，最多 4 次。' });
-  add('runeblade', 'trinity', { n: '三位一體', tier: '英雄', lv: 60, k: 'act', mp: 30, cd: 20, desc: '造成 250% 傷害，接著 8 秒連擊：每次攻擊 +1 段，最多 10 段，每段傷害 +3%；打滿 10 段時目標昏迷 1.5 秒（王改成易傷）。',
+  add('runeblade', 'super', { n: '\u8d85\u7d1a\u8072\u6ce2', tier: '\u82f1\u96c4', lv: 55, k: 'pas', desc: '\u8072\u6ce2\u5200\u5203\u9023\u6253\u6b21\u6578 = 1 + LFE÷100\uff0c\u6700\u591a 4 \u6b21\u3002' });
+  add('runeblade', 'trinity', { n: '\u4e09\u4f4d\u4e00\u9ad4', tier: '\u82f1\u96c4', lv: 60, k: 'act', mp: 30, cd: 20, desc: '\u9020\u6210 250% \u50b7\u5bb3\uff0c\u63a5\u8457 8 \u79d2\u9023\u64ca\uff1a\u6bcf\u6b21\u653b\u64ca +1 \u6bb5\uff0c\u6700\u591a 10 \u6bb5\uff0c\u6bcf\u6bb5\u50b7\u5bb3 +3%\uff1b\u6253\u6eff 10 \u6bb5\u6642\u76ee\u6a19\u660f\u8ff7 1.5 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002',
     run: function (p, t) { deal(p, t, 2.5, { src: 'trinity' }); var S = st(p); S.buf.combo = now() + 8; S.cnt.combo = 0; S.cnt.comboT = t; return true; },
-    hit: function (p, t) { var S = st(p); if (!buffOn(p, 'combo')) return; S.cnt.combo = Math.min(10, N(S.cnt.combo) + 1); if (S.cnt.combo === 10) { S.buf.combo = 0; stun(p, t, 1.5); pop(p, 'combo', '十連擊', '#86efac'); } } });
-  add('runeblade', 'phalanx2', { n: '方陣（王牌）', tier: '英雄', lv: 65, k: 'pas', desc: '防禦適應每階再加 迴避 +1、魔防 +1。' });
-  add('runeblade', 'weapon2', { n: '以太武器（王牌）', tier: '英雄', lv: 70, k: 'pas', desc: '攻擊適應每階再加 無視傷害減免 +0.5。' });
-  add('runeblade', 'fly', { n: '飛劍', tier: '英雄', lv: 75, k: 'pas', desc: '攻速 +10%、昏迷技能冷卻 -2 秒。', stat: function (p, d) { d.atkSpdPct += 10; } });
+    hit: function (p, t) { var S = st(p); if (!buffOn(p, 'combo')) return; S.cnt.combo = Math.min(10, N(S.cnt.combo) + 1); if (S.cnt.combo === 10) { S.buf.combo = 0; stun(p, t, 1.5); pop(p, 'combo', '\u5341\u9023\u64ca', '#86efac'); } } });
+  add('runeblade', 'phalanx2', { n: '\u65b9\u9663\uff08\u738b\u724c\uff09', tier: '\u82f1\u96c4', lv: 65, k: 'pas', desc: '\u9632\u79a6\u9069\u61c9\u6bcf\u968e\u518d\u52a0 \u8ff4\u907f +1\u3001\u9b54\u9632 +1\u3002' });
+  add('runeblade', 'weapon2', { n: '\u4ee5\u592a\u6b66\u5668\uff08\u738b\u724c\uff09', tier: '\u82f1\u96c4', lv: 70, k: 'pas', desc: '\u653b\u64ca\u9069\u61c9\u6bcf\u968e\u518d\u52a0 \u7121\u8996\u50b7\u5bb3\u6e1b\u514d +0.5\u3002' });
+  add('runeblade', 'fly', { n: '\u98db\u528d', tier: '\u82f1\u96c4', lv: 75, k: 'pas', desc: '\u653b\u901f +10%\u3001\u660f\u8ff7\u6280\u80fd\u51b7\u537b -2 \u79d2\u3002', stat: function (p, d) { d.atkSpdPct += 10; } });
 
   
-  add('berserker', 'crush', { n: '粉碎', tier: '一般', lv: 5, k: 'pas', desc: '攻擊時有 10% 機率追加 200% 傷害。', hit: function (p, t) { if (chance(0.10)) deal(p, t, 2.0, { src: 'bcrush' }); } });    
-  add('berserker', 'roar', { n: '咆哮', tier: '一般', lv: 15, k: 'act', mp: 15, cd: 8, desc: '周圍範圍 120%。', run: function (p, t) { near(t, 6).forEach(function (x) { deal(p, x, 1.2, { src: 'roar' }); }); return true; } });
-  add('berserker', 'body', { n: '體能強化', tier: '一般', lv: 20, k: 'pas', desc: '最大 HP + 等級×2。', hp: function (p) { return LV(p) * 2 * (has(p, 'berserker', 'body2') ? 1 : 1); } });
-  add('berserker', 'speed', { n: '速度提升', tier: '一般', lv: 25, k: 'pas', desc: '二段加速：攻速 +30%。', stat: function (p, d) { d.atkSpdPct += 30; } });
-  add('berserker', 'slayer', { n: '屠戮者', tier: '一般', lv: 30, k: 'pas', desc: '拿雙手斧或雙手矛也能帶盾，攻速 +10%。拿斧：12% 機率「鎧甲突襲」造成 350% 傷害並讓目標防禦 -5（5 秒）；拿矛：8% 機率「雙重靈魂」連打 2 下。武器每 +1，機率再 +0.5%。',
-    stat: function (p, d) { var f = wpnFam(p); if (f === '雙手鈍器' || f === '雙手矛') d.atkSpdPct += 10; },
-    hit: function (p, t) { var f = wpnFam(p), c = 0.08 + wpnEn(p) * 0.005; if (f === '雙手鈍器' && chance((c + 0.04) * (mast(p, 'awb_axe') ? 2 : 1))) { deal(p, t, 3.5, { src: 'raid' }); deb(t, 'acDown', mast(p, 'awb_axe') ? 10 : 5, 5); if (mast(p, 'awb_axe')) { var cv = typeof W.__awkCleave === 'function' ? W.__awkCleave(t) : near(t, 2)[1]; if (cv && cv !== t && alive(cv)) deal(p, cv, 1.0, { src: 'raid', show: false }); } }     else if (isSpear(f) && chance(c)) { for (var k = 0; k < (mast(p, 'awb_spear') ? 3 : 2); k++) { var sv = deal(p, t, 1.0, { src: 'soul2', show: k === 0 }); if (mast(p, 'awb_spear')) heal(p, N(sv) * 0.02); } } } });
-  add('berserker', 'warrior', { n: '戰士', tier: '一般', lv: 32, k: 'pas', desc: '近距離命中和近距離傷害各 + 力量÷10。', stat: function (p, d) { var v = Math.floor(N(d.str) / 10); d.meleeHit += v; d.meleeDmg += v; } });
-  add('berserker', 'blood', { n: '力量之血', tier: '一般', lv: 35, k: 'buf', mp: 25, cd: 60, desc: '持續 60 秒：攻擊吸血，回復 3% 傷害（武器每 +1 再 +0.3%）。', run: function (p) { st(p).buf.blood = now() + 60; return true; } });
-  add('berserker', 'potion', { n: '雙重藥水', tier: '一般', lv: 38, k: 'pas', desc: '喝治癒藥水時有 20% 機率效果 ×2。' });
-  add('berserker', 'guard', { n: '鎧甲守衛', tier: '一般', lv: 40, k: 'pas', desc: '傷害減免 + 盾強化值÷2。', stat: function (p, d) { if (hasOff(p)) d.dr += Math.floor(Math.max(0, offEn(p)) / 2); } });
-  add('berserker', 'pressure', { n: '壓力', tier: '一般', lv: 43, k: 'pas', desc: '累積受到最大 HP 30% 的傷害時反擊一次，傷害等於累積量。',
-    taken: function (p, dmg, mob) { var S = st(p); S.cnt.press = N(S.cnt.press) + dmg; if (S.cnt.press >= N(p.mhp) * (mast(p, 'awb_titan') ? 0.2 : 0.3)) { var v = S.cnt.press; S.cnt.press = 0; var t = alive(mob) ? mob : target(); var api = R(); if (t && api) { api.damage(t, Math.floor(v), { actor: p, source: 'awk:press', type: 'physical', origin: 'class', generated: true, direct: true, settle: true }); pop(p, 'press', '壓力反擊', '#fca5a5'); } } return dmg; } });
-  add('berserker', 'arrow', { n: '箭矢防護', tier: '一般', lv: 45, k: 'pas', desc: '迴避 +5；受到的遠距離傷害 - 等級÷10。', stat: function (p, d) { d.er += 5; },
+  add('berserker', 'crush', { n: '\u7c89\u788e', tier: '\u4e00\u822c', lv: 5, k: 'pas', desc: '\u653b\u64ca\u6642\u6709 10% \u6a5f\u7387\u8ffd\u52a0 200% \u50b7\u5bb3\u3002', hit: function (p, t) { if (chance(0.10)) deal(p, t, 2.0, { src: 'bcrush' }); } });    
+  add('berserker', 'roar', { n: '\u5486\u54ee', tier: '\u4e00\u822c', lv: 15, k: 'act', mp: 15, cd: 8, desc: '\u5468\u570d\u7bc4\u570d 120%\u3002', run: function (p, t) { near(t, 6).forEach(function (x) { deal(p, x, 1.2, { src: 'roar' }); }); return true; } });
+  add('berserker', 'body', { n: '\u9ad4\u80fd\u5f37\u5316', tier: '\u4e00\u822c', lv: 20, k: 'pas', desc: '\u6700\u5927 HP + \u7b49\u7d1a×2\u3002', hp: function (p) { return LV(p) * 2 * (has(p, 'berserker', 'body2') ? 1 : 1); } });
+  add('berserker', 'speed', { n: '\u901f\u5ea6\u63d0\u5347', tier: '\u4e00\u822c', lv: 25, k: 'pas', desc: '\u4e8c\u6bb5\u52a0\u901f\uff1a\u653b\u901f +30%\u3002', stat: function (p, d) { d.atkSpdPct += 30; } });
+  add('berserker', 'slayer', { n: '\u5c60\u622e\u8005', tier: '\u4e00\u822c', lv: 30, k: 'pas', desc: '\u62ff\u96d9\u624b\u65a7\u6216\u96d9\u624b\u77db\u4e5f\u80fd\u5e36\u76fe\uff0c\u653b\u901f +10%\u3002\u62ff\u65a7\uff1a12% \u6a5f\u7387\u300c\u93a7\u7532\u7a81\u8972\u300d\u9020\u6210 350% \u50b7\u5bb3\u4e26\u8b93\u76ee\u6a19\u9632\u79a6 -5\uff085 \u79d2\uff09\uff1b\u62ff\u77db\uff1a8% \u6a5f\u7387\u300c\u96d9\u91cd\u9748\u9b42\u300d\u9023\u6253 2 \u4e0b\u3002\u6b66\u5668\u6bcf +1\uff0c\u6a5f\u7387\u518d +0.5%\u3002',
+    stat: function (p, d) { var f = wpnFam(p); if (f === '\u96d9\u624b\u920d\u5668' || f === '\u96d9\u624b\u77db') d.atkSpdPct += 10; },
+    hit: function (p, t) { var f = wpnFam(p), c = 0.08 + wpnEn(p) * 0.005; if (f === '\u96d9\u624b\u920d\u5668' && chance((c + 0.04) * (mast(p, 'awb_axe') ? 2 : 1))) { deal(p, t, 3.5, { src: 'raid' }); deb(t, 'acDown', mast(p, 'awb_axe') ? 10 : 5, 5); if (mast(p, 'awb_axe')) { var cv = typeof W.__awkCleave === 'function' ? W.__awkCleave(t) : near(t, 2)[1]; if (cv && cv !== t && alive(cv)) deal(p, cv, 1.0, { src: 'raid', show: false }); } }     else if (isSpear(f) && chance(c)) { for (var k = 0; k < (mast(p, 'awb_spear') ? 3 : 2); k++) { var sv = deal(p, t, 1.0, { src: 'soul2', show: k === 0 }); if (mast(p, 'awb_spear')) heal(p, N(sv) * 0.02); } } } });
+  add('berserker', 'warrior', { n: '\u6230\u58eb', tier: '\u4e00\u822c', lv: 32, k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u547d\u4e2d\u548c\u8fd1\u8ddd\u96e2\u50b7\u5bb3\u5404 + \u529b\u91cf÷10\u3002', stat: function (p, d) { var v = Math.floor(N(d.str) / 10); d.meleeHit += v; d.meleeDmg += v; } });
+  add('berserker', 'blood', { n: '\u529b\u91cf\u4e4b\u8840', tier: '\u4e00\u822c', lv: 35, k: 'buf', mp: 25, cd: 60, desc: '\u6301\u7e8c 60 \u79d2\uff1a\u653b\u64ca\u5438\u8840\uff0c\u56de\u5fa9 3% \u50b7\u5bb3\uff08\u6b66\u5668\u6bcf +1 \u518d +0.3%\uff09\u3002', run: function (p) { st(p).buf.blood = now() + 60; return true; } });
+  add('berserker', 'potion', { n: '\u96d9\u91cd\u85e5\u6c34', tier: '\u4e00\u822c', lv: 38, k: 'pas', desc: '\u559d\u6cbb\u7652\u85e5\u6c34\u6642\u6709 20% \u6a5f\u7387\u6548\u679c ×2\u3002' });
+  add('berserker', 'guard', { n: '\u93a7\u7532\u5b88\u885b', tier: '\u4e00\u822c', lv: 40, k: 'pas', desc: '\u50b7\u5bb3\u6e1b\u514d + \u76fe\u5f37\u5316\u503c÷2\u3002', stat: function (p, d) { if (hasOff(p)) d.dr += Math.floor(Math.max(0, offEn(p)) / 2); } });
+  add('berserker', 'pressure', { n: '\u58d3\u529b', tier: '\u4e00\u822c', lv: 43, k: 'pas', desc: '\u7d2f\u7a4d\u53d7\u5230\u6700\u5927 HP 30% \u7684\u50b7\u5bb3\u6642\u53cd\u64ca\u4e00\u6b21\uff0c\u50b7\u5bb3\u7b49\u65bc\u7d2f\u7a4d\u91cf\u3002',
+    taken: function (p, dmg, mob) { var S = st(p); S.cnt.press = N(S.cnt.press) + dmg; if (S.cnt.press >= N(p.mhp) * (mast(p, 'awb_titan') ? 0.2 : 0.3)) { var v = S.cnt.press; S.cnt.press = 0; var t = alive(mob) ? mob : target(); var api = R(); if (t && api) { api.damage(t, Math.floor(v), { actor: p, source: 'awk:press', type: 'physical', origin: 'class', generated: true, direct: true, settle: true }); pop(p, 'press', '\u58d3\u529b\u53cd\u64ca', '#fca5a5'); } } return dmg; } });
+  add('berserker', 'arrow', { n: '\u7bad\u77e2\u9632\u8b77', tier: '\u4e00\u822c', lv: 45, k: 'pas', desc: '\u8ff4\u907f +5\uff1b\u53d7\u5230\u7684\u9060\u8ddd\u96e2\u50b7\u5bb3 - \u7b49\u7d1a÷10\u3002', stat: function (p, d) { d.er += 5; },
     taken: function (p, dmg, mob, kind) { return kind === 'ranged' ? Math.max(0, dmg - Math.floor(LV(p) / 10)) : dmg; } });
-  add('berserker', 'heavy', { n: '泰坦：重擊', tier: '英雄', lv: 55, k: 'pas', desc: '攻擊無視目標傷害減免 +5。' });
-  add('berserker', 'limit', { n: '力量突破', tier: '英雄', lv: 60, k: 'pas', desc: '力量 +3。', attr: function (p, d) { d.str += 3; } });
-  add('berserker', 'bind', { n: '拘束移動', tier: '英雄', lv: 62, k: 'act', mp: 20, cd: 15, desc: '目標被定身 3 秒（王改成易傷），期間受到的近距離傷害 +10%。',
+  add('berserker', 'heavy', { n: '\u6cf0\u5766\uff1a\u91cd\u64ca', tier: '\u82f1\u96c4', lv: 55, k: 'pas', desc: '\u653b\u64ca\u7121\u8996\u76ee\u6a19\u50b7\u5bb3\u6e1b\u514d +5\u3002' });
+  add('berserker', 'limit', { n: '\u529b\u91cf\u7a81\u7834', tier: '\u82f1\u96c4', lv: 60, k: 'pas', desc: '\u529b\u91cf +3\u3002', attr: function (p, d) { d.str += 3; } });
+  add('berserker', 'bind', { n: '\u62d8\u675f\u79fb\u52d5', tier: '\u82f1\u96c4', lv: 62, k: 'act', mp: 20, cd: 15, desc: '\u76ee\u6a19\u88ab\u5b9a\u8eab 3 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\uff0c\u671f\u9593\u53d7\u5230\u7684\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +10%\u3002',
     run: function (p, t) { stun(p, t, 3); deb(t, 'meleeVuln', 0.10, 3); return true; } });
-  add('berserker', 'axes', { n: '印地安戰斧', tier: '英雄', lv: 65, k: 'act', mp: 30, cd: 10, desc: '要拿斧。一次丟出多把斧頭，打 4 隻，各 140%。', can: function (p) { var f = wpnFam(p); return f === '雙手鈍器' || f === '單手鈍器' || f === '雙斧'; },
+  add('berserker', 'axes', { n: '\u5370\u5730\u5b89\u6230\u65a7', tier: '\u82f1\u96c4', lv: 65, k: 'act', mp: 30, cd: 10, desc: '\u8981\u62ff\u65a7\u3002\u4e00\u6b21\u4e1f\u51fa\u591a\u628a\u65a7\u982d\uff0c\u6253 4 \u96bb\uff0c\u5404 140%\u3002', can: function (p) { var f = wpnFam(p); return f === '\u96d9\u624b\u920d\u5668' || f === '\u55ae\u624b\u920d\u5668' || f === '\u96d9\u65a7'; },
     run: function (p, t) { near(t, 4).forEach(function (x) { deal(p, x, 1.4, { src: 'axes' }); }); return true; } });
-  add('berserker', 'body2', { n: '體能強化（上升）', tier: '英雄', lv: 70, k: 'pas', desc: '最大 HP +10%。' });
+  add('berserker', 'body2', { n: '\u9ad4\u80fd\u5f37\u5316\uff08\u4e0a\u5347\uff09', tier: '\u82f1\u96c4', lv: 70, k: 'pas', desc: '\u6700\u5927 HP +10%\u3002' });
 
   
   
@@ -515,72 +515,72 @@
   };
   var areaHeal = function (p, frac) { [p].concat((p === P() ? (GiranPartyView.combatAllies(p)) : [])).forEach(function (a) { if (a && !a._downed && !a.dead) heal(a, N(a.mhp) * frac); }); };
   
-  add('thunder', 'plasma2', { n: '等離子電場', tier: '傳說', lv: 80, k: 'act', heal: 1, mp: 30, cd: 60, ctrl: true, desc: '解除自己的昏迷、凍結等控制，回復 20% HP，5 秒內受到的傷害 -50%；昏迷中也能放。',
+  add('thunder', 'plasma2', { n: '\u7b49\u96e2\u5b50\u96fb\u5834', tier: '\u50b3\u8aaa', lv: 80, k: 'act', heal: 1, mp: 30, cd: 60, ctrl: true, desc: '\u89e3\u9664\u81ea\u5df1\u7684\u660f\u8ff7\u3001\u51cd\u7d50\u7b49\u63a7\u5236\uff0c\u56de\u5fa9 20% HP\uff0c5 \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 -50%\uff1b\u660f\u8ff7\u4e2d\u4e5f\u80fd\u653e\u3002',
     can: function (p) { return controlled(p) || N(p.hp) < N(p.mhp) * 0.5; },
     run: function (p) { var z = p.statuses || {}; ['stun', 'freeze', 'stone', 'sleep', 'paralyze'].forEach(function (k) { if (z[k]) z[k] = 0; }); heal(p, N(p.mhp) * 0.2); st(p).buf.plasma = now() + 5; return true; },
     taken: function (p, dmg) { return buffOn(p, 'plasma') ? dmg * 0.5 : dmg; } });
-  add('thunder', 'valkyrie', { n: '女武神', tier: '傳說', lv: 80, k: 'pas', desc: '拿矛時鎖鏈閃光再多打 1 隻；雷電昏迷、鎖鏈閃光的傷害 +20%，攻擊無視傷害減免 5。',
+  add('thunder', 'valkyrie', { n: '\u5973\u6b66\u795e', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u62ff\u77db\u6642\u9396\u93c8\u9583\u5149\u518d\u591a\u6253 1 \u96bb\uff1b\u96f7\u96fb\u660f\u8ff7\u3001\u9396\u93c8\u9583\u5149\u7684\u50b7\u5bb3 +20%\uff0c\u653b\u64ca\u7121\u8996\u50b7\u5bb3\u6e1b\u514d 5\u3002',
     stat: function (p, d) { d.meleeHit += 5; } });
-  add('thunder', 'flash2', { n: '雷電一閃（神秘）', tier: '傳說', lv: 80, k: 'pas', desc: '雷電一閃依目標失去的 HP 比例追加最多 200% 傷害；擊殺目標時雷電一閃冷卻重置。' });
-  add('thunder', 'overload2', { n: '超載充能（神秘）', tier: '傳說', lv: 80, k: 'pas', desc: '超載充能持續 10 → 15 秒、爆擊再 +5%；發動時雷電昏迷冷卻重置。' });
-  add('thunder', 'tempest', { n: '暴風雨', tier: '神話', lv: 90, k: 'act', mp: 50, cd: 30, desc: '在全場每隻敵人身上疊 1 層閃電標誌，並落下 3 道雷，各造成 150% 雷擊。',
+  add('thunder', 'flash2', { n: '\u96f7\u96fb\u4e00\u9583\uff08\u795e\u79d8\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u96f7\u96fb\u4e00\u9583\u4f9d\u76ee\u6a19\u5931\u53bb\u7684 HP \u6bd4\u4f8b\u8ffd\u52a0\u6700\u591a 200% \u50b7\u5bb3\uff1b\u64ca\u6bba\u76ee\u6a19\u6642\u96f7\u96fb\u4e00\u9583\u51b7\u537b\u91cd\u7f6e\u3002' });
+  add('thunder', 'overload2', { n: '\u8d85\u8f09\u5145\u80fd\uff08\u795e\u79d8\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u8d85\u8f09\u5145\u80fd\u6301\u7e8c 10 \u2192 15 \u79d2\u3001\u7206\u64ca\u518d +5%\uff1b\u767c\u52d5\u6642\u96f7\u96fb\u660f\u8ff7\u51b7\u537b\u91cd\u7f6e\u3002' });
+  add('thunder', 'tempest', { n: '\u66b4\u98a8\u96e8', tier: '\u795e\u8a71', lv: 90, k: 'act', mp: 50, cd: 30, desc: '\u5728\u5168\u5834\u6bcf\u96bb\u6575\u4eba\u8eab\u4e0a\u758a 1 \u5c64\u9583\u96fb\u6a19\u8a8c\uff0c\u4e26\u843d\u4e0b 3 \u9053\u96f7\uff0c\u5404\u9020\u6210 150% \u96f7\u64ca\u3002',
     run: function (p, t) { near(t, 8).forEach(function (x) { mark(p, x, 1); for (var i = 0; i < 3; i++) deal(p, x, 1.5, { magic: true, ele: 'wind', src: 'tempest', show: i === 0 }); }); return true; } });
-  add('thunder', 'ragnarok', { n: '諸神黃昏', tier: '神話', lv: 90, k: 'act', mp: 60, cd: 45, desc: '對目標造成 600% 雷擊並昏迷 3 秒（王改成易傷）；周圍 3 隻敵人陷入恐懼，造成的傷害 -20%，持續 8 秒。',
+  add('thunder', 'ragnarok', { n: '\u8af8\u795e\u9ec3\u660f', tier: '\u795e\u8a71', lv: 90, k: 'act', mp: 60, cd: 45, desc: '\u5c0d\u76ee\u6a19\u9020\u6210 600% \u96f7\u64ca\u4e26\u660f\u8ff7 3 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\uff1b\u5468\u570d 3 \u96bb\u6575\u4eba\u9677\u5165\u6050\u61fc\uff0c\u9020\u6210\u7684\u50b7\u5bb3 -20%\uff0c\u6301\u7e8c 8 \u79d2\u3002',
     run: function (p, t) { deal(p, t, 6.0, { magic: true, ele: 'wind', src: 'ragnarok' }); stun(p, t, 3); near(t, 4).slice(1).forEach(function (x) { deb(x, 'weak', 0.2, 8); }); return true; } });
   
-  add('darkknight', 'mimic', { n: '變形怪王', tier: '傳說', lv: 80, k: 'buf', mp: 40, cd: 120, desc: '30 秒內攻速 +20%；攻擊有 12% 機率發出衝擊波浪，打目標與周圍 2 隻各 200%，並回復造成傷害的 10%。',
+  add('darkknight', 'mimic', { n: '\u8b8a\u5f62\u602a\u738b', tier: '\u50b3\u8aaa', lv: 80, k: 'buf', mp: 40, cd: 120, desc: '30 \u79d2\u5167\u653b\u901f +20%\uff1b\u653b\u64ca\u6709 12% \u6a5f\u7387\u767c\u51fa\u885d\u64ca\u6ce2\u6d6a\uff0c\u6253\u76ee\u6a19\u8207\u5468\u570d 2 \u96bb\u5404 200%\uff0c\u4e26\u56de\u5fa9\u9020\u6210\u50b7\u5bb3\u7684 10%\u3002',
     run: function (p) { st(p).buf.mimic = now() + 30; return true; }, stat: function (p, d) { if (buffOn(p, 'mimic')) d.atkSpdPct += 20; },
     hit: function (p, t) { if (buffOn(p, 'mimic') && chance(0.12)) { var sum = 0; near(t, 3).forEach(function (x) { sum += deal(p, x, 2.0, { magic: true, src: 'wave' }); }); heal(p, sum * 0.1); } } });
-  add('darkknight', 'stun2', { n: '暗黑之暈（復仇者）', tier: '傳說', lv: 80, k: 'pas', desc: '暗黑之暈的傷害減免下降 10% → 20%，持續 6 → 8 秒。' });
-  add('darkknight', 'illusion', { n: '幻覺', tier: '傳說', lv: 80, k: 'act', heal: 1, mp: 30, cd: 90, ctrl: true, desc: 'HP 低於 40% 時召喚幻影分身：回復 25% HP，5 秒內受到的傷害 -60%；昏迷中也能放。',
+  add('darkknight', 'stun2', { n: '\u6697\u9ed1\u4e4b\u6688\uff08\u5fa9\u4ec7\u8005\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u6697\u9ed1\u4e4b\u6688\u7684\u50b7\u5bb3\u6e1b\u514d\u4e0b\u964d 10% \u2192 20%\uff0c\u6301\u7e8c 6 \u2192 8 \u79d2\u3002' });
+  add('darkknight', 'illusion', { n: '\u5e7b\u89ba', tier: '\u50b3\u8aaa', lv: 80, k: 'act', heal: 1, mp: 30, cd: 90, ctrl: true, desc: 'HP \u4f4e\u65bc 40% \u6642\u53ec\u559a\u5e7b\u5f71\u5206\u8eab\uff1a\u56de\u5fa9 25% HP\uff0c5 \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 -60%\uff1b\u660f\u8ff7\u4e2d\u4e5f\u80fd\u653e\u3002',
     can: function (p) { return N(p.hp) < N(p.mhp) * 0.4; }, run: function (p) { heal(p, N(p.mhp) * 0.25); st(p).buf.phantom = now() + 5; return true; },
     taken: function (p, dmg) { return buffOn(p, 'phantom') ? dmg * 0.4 : dmg; } });
-  add('darkknight', 'dk2', { n: '黑暗騎士（復仇者）', tier: '傳說', lv: 80, k: 'pas', desc: '黑暗騎士的魔法追加 ×2；攻速 +5%。', stat: function (p, d) { d.atkSpdPct += 5; } });
-  add('darkknight', 'calypso', { n: '卡呂普索', tier: '神話', lv: 90, k: 'act', mp: 60, cd: 40, desc: '召喚隕石，對全場造成 500% 暗屬性魔法傷害，敵人 8 秒內造成的傷害 -15%。',
+  add('darkknight', 'dk2', { n: '\u9ed1\u6697\u9a0e\u58eb\uff08\u5fa9\u4ec7\u8005\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u9ed1\u6697\u9a0e\u58eb\u7684\u9b54\u6cd5\u8ffd\u52a0 ×2\uff1b\u653b\u901f +5%\u3002', stat: function (p, d) { d.atkSpdPct += 5; } });
+  add('darkknight', 'calypso', { n: '\u5361\u5442\u666e\u7d22', tier: '\u795e\u8a71', lv: 90, k: 'act', mp: 60, cd: 40, desc: '\u53ec\u559a\u9695\u77f3\uff0c\u5c0d\u5168\u5834\u9020\u6210 500% \u6697\u5c6c\u6027\u9b54\u6cd5\u50b7\u5bb3\uff0c\u6575\u4eba 8 \u79d2\u5167\u9020\u6210\u7684\u50b7\u5bb3 -15%\u3002',
     run: function (p, t) { near(t, 8).forEach(function (x) { deal(p, x, 5.0, { magic: true, src: 'calypso' }); deb(x, 'weak', 0.15, 8); }); return true; } });
-  add('darkknight', 'myth_barrier', { n: '復仇屏障（黑魔王）', tier: '神話', lv: 90, k: 'pas', desc: '復仇屏障迴避率再 +4%，復仇之劍傷害 ×2；迴避時 15% 機率對周圍 2 隻造成 150%。',
+  add('darkknight', 'myth_barrier', { n: '\u5fa9\u4ec7\u5c4f\u969c\uff08\u9ed1\u9b54\u738b\uff09', tier: '\u795e\u8a71', lv: 90, k: 'pas', desc: '\u5fa9\u4ec7\u5c4f\u969c\u8ff4\u907f\u7387\u518d +4%\uff0c\u5fa9\u4ec7\u4e4b\u528d\u50b7\u5bb3 ×2\uff1b\u8ff4\u907f\u6642 15% \u6a5f\u7387\u5c0d\u5468\u570d 2 \u96bb\u9020\u6210 150%\u3002',
     evade: function (p, m) { if (chance(0.15)) near(alive(m) ? m : target(), 2).forEach(function (x) { deal(p, x, 1.5, { magic: true, src: 'undead' }); }); } });
   
-  add('paladin', 'stun3', { n: '神聖衝暈（預言）', tier: '傳說', lv: 80, k: 'pas', desc: '神聖衝暈多 1 秒；暈住的目標受到的近距離傷害 +15%。' });
-  add('paladin', 'chaser', { n: '神聖追趕者', tier: '傳說', lv: 80, k: 'act', mp: 25, cd: 20, desc: '瞬間衝向目標，造成 300% 光屬性傷害並昏迷 1 秒（王改成易傷）。',
+  add('paladin', 'stun3', { n: '\u795e\u8056\u885d\u6688\uff08\u9810\u8a00\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u795e\u8056\u885d\u6688\u591a 1 \u79d2\uff1b\u6688\u4f4f\u7684\u76ee\u6a19\u53d7\u5230\u7684\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +15%\u3002' });
+  add('paladin', 'chaser', { n: '\u795e\u8056\u8ffd\u8d95\u8005', tier: '\u50b3\u8aaa', lv: 80, k: 'act', mp: 25, cd: 20, desc: '\u77ac\u9593\u885d\u5411\u76ee\u6a19\uff0c\u9020\u6210 300% \u5149\u5c6c\u6027\u50b7\u5bb3\u4e26\u660f\u8ff7 1 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002',
     run: function (p, t) { deal(p, t, 3.0, { magic: true, src: 'chaser', color: '#fef9c3' }); stun(p, t, 1); return true; } });
-  add('paladin', 'recover2', { n: '神聖回復（預言）', tier: '傳說', lv: 80, k: 'pas', desc: '迴避 +5；神聖回復冷卻 3 → 1.5 秒。', stat: function (p, d) { d.er += 5; } });
-  add('paladin', 'ench3', { n: '附魔武器：狂襲 Lv3', tier: '傳說', lv: 80, iconName: '附魔武器：狂襲 Lv3', k: 'pas', desc: '附魔武器：狂襲 Lv1 的機率 8% → 15%，傷害 ×2，無視魔防。' });
-  add('paladin', 'sanction', { n: '神聖制裁', tier: '神話', lv: 90, k: 'act', mp: 60, cd: 40, desc: '召喚魔法陣：全隊回復 20% HP；目標受到 400% 光屬性傷害並昏迷 2 秒（王改成易傷）。',
+  add('paladin', 'recover2', { n: '\u795e\u8056\u56de\u5fa9\uff08\u9810\u8a00\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u8ff4\u907f +5\uff1b\u795e\u8056\u56de\u5fa9\u51b7\u537b 3 \u2192 1.5 \u79d2\u3002', stat: function (p, d) { d.er += 5; } });
+  add('paladin', 'ench3', { n: '\u9644\u9b54\u6b66\u5668\uff1a\u72c2\u8972 Lv3', tier: '\u50b3\u8aaa', lv: 80, iconName: '\u9644\u9b54\u6b66\u5668\uff1a\u72c2\u8972 Lv3', k: 'pas', desc: '\u9644\u9b54\u6b66\u5668\uff1a\u72c2\u8972 Lv1 \u7684\u6a5f\u7387 8% \u2192 15%\uff0c\u50b7\u5bb3 ×2\uff0c\u7121\u8996\u9b54\u9632\u3002' });
+  add('paladin', 'sanction', { n: '\u795e\u8056\u5236\u88c1', tier: '\u795e\u8a71', lv: 90, k: 'act', mp: 60, cd: 40, desc: '\u53ec\u559a\u9b54\u6cd5\u9663\uff1a\u5168\u968a\u56de\u5fa9 20% HP\uff1b\u76ee\u6a19\u53d7\u5230 400% \u5149\u5c6c\u6027\u50b7\u5bb3\u4e26\u660f\u8ff7 2 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002',
     run: function (p, t) { areaHeal(p, 0.2); deal(p, t, 4.0, { magic: true, src: 'sanction', color: '#fef9c3' }); stun(p, t, 2); return true; } });
-  add('paladin', 'avatar', { n: '化身', tier: '神話', lv: 90, k: 'buf', mp: 50, cd: 120, desc: '30 秒內攻速 +15%；一般攻擊削減目標 MP，5% 機率「懲罰」讓目標昏迷 2 秒（王改成易傷）。',
+  add('paladin', 'avatar', { n: '\u5316\u8eab', tier: '\u795e\u8a71', lv: 90, k: 'buf', mp: 50, cd: 120, desc: '30 \u79d2\u5167\u653b\u901f +15%\uff1b\u4e00\u822c\u653b\u64ca\u524a\u6e1b\u76ee\u6a19 MP\uff0c5% \u6a5f\u7387\u300c\u61f2\u7f70\u300d\u8b93\u76ee\u6a19\u660f\u8ff7 2 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002',
     run: function (p) { st(p).buf.avatar = now() + 30; return true; }, stat: function (p, d) { if (buffOn(p, 'avatar')) d.atkSpdPct += 15; },
     hit: function (p, t) { if (!buffOn(p, 'avatar')) return; if (N(t.mp) > 0) t.mp = Math.max(0, N(t.mp) - 20); if (chance(0.05)) stun(p, t, 2); } });
   
-  add('runeblade', 'flow', { n: '生命流', tier: '傳說', lv: 80, k: 'act', heal: 1, mp: 40, cd: 45, desc: '回復全隊 LFE×20 的 HP。', can: function (p) { return N(p.hp) < N(p.mhp) * 0.8; },
+  add('runeblade', 'flow', { n: '\u751f\u547d\u6d41', tier: '\u50b3\u8aaa', lv: 80, k: 'act', heal: 1, mp: 40, cd: 45, desc: '\u56de\u5fa9\u5168\u968a LFE×20 \u7684 HP\u3002', can: function (p) { return N(p.hp) < N(p.mhp) * 0.8; },
     run: function (p) { [p].concat(p === P() ? (GiranPartyView.combatAllies(p)) : []).forEach(function (a) { if (a && !a._downed) heal(a, LFE(p) * 20); }); return true; } });
-  add('runeblade', 'illusion2', { n: '幻覺反擊（傳說）', tier: '傳說', lv: 80, k: 'pas', desc: '幻覺反擊的傷害 200% → 350%。' });
-  add('runeblade', 'burst2', { n: '符石爆裂（王牌）', tier: '傳說', lv: 80, k: 'pas', desc: '符石爆裂的傷害 ×1.6。' });
-  add('runeblade', 'master2', { n: '符石精通（傳說）', tier: '傳說', lv: 80, k: 'pas', desc: '符石精通的近距離傷害改成 LFE÷6；攻擊無視傷害減免 5。',
-    stat: function (p, d) { if (wpnFam(p) === '單手劍') d.meleeDmg += Math.floor(LFE(p) / 6) - Math.floor(LFE(p) / 10); } });
-  add('runeblade', 'dance', { n: '刀劍飛舞', tier: '神話', lv: 90, k: 'act', mp: 50, cd: 35, desc: '連斬 6 下，每下 100% + LFE×2，目標定身 3 秒（王改成易傷）。',
+  add('runeblade', 'illusion2', { n: '\u5e7b\u89ba\u53cd\u64ca\uff08\u50b3\u8aaa\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u5e7b\u89ba\u53cd\u64ca\u7684\u50b7\u5bb3 200% \u2192 350%\u3002' });
+  add('runeblade', 'burst2', { n: '\u7b26\u77f3\u7206\u88c2\uff08\u738b\u724c\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u7b26\u77f3\u7206\u88c2\u7684\u50b7\u5bb3 ×1.6\u3002' });
+  add('runeblade', 'master2', { n: '\u7b26\u77f3\u7cbe\u901a\uff08\u50b3\u8aaa\uff09', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u7b26\u77f3\u7cbe\u901a\u7684\u8fd1\u8ddd\u96e2\u50b7\u5bb3\u6539\u6210 LFE÷6\uff1b\u653b\u64ca\u7121\u8996\u50b7\u5bb3\u6e1b\u514d 5\u3002',
+    stat: function (p, d) { if (wpnFam(p) === '\u55ae\u624b\u528d') d.meleeDmg += Math.floor(LFE(p) / 6) - Math.floor(LFE(p) / 10); } });
+  add('runeblade', 'dance', { n: '\u5200\u528d\u98db\u821e', tier: '\u795e\u8a71', lv: 90, k: 'act', mp: 50, cd: 35, desc: '\u9023\u65ac 6 \u4e0b\uff0c\u6bcf\u4e0b 100% + LFE×2\uff0c\u76ee\u6a19\u5b9a\u8eab 3 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002',
     run: function (p, t) { for (var i = 0; i < 6; i++) deal(p, t, 1.0 + LFE(p) * 2 / Math.max(1, base(p)), { src: 'dance', show: i === 0 }); stun(p, t, 3); return true; } });
-  add('runeblade', 'myth_strike', { n: '符石打擊（神話）', tier: '神話', lv: 90, k: 'pas', desc: '攻擊時 5% 機率召喚符石魔法陣，對周圍 3 隻造成 250% 並昏迷 1 秒（王改成易傷）。',
+  add('runeblade', 'myth_strike', { n: '\u7b26\u77f3\u6253\u64ca\uff08\u795e\u8a71\uff09', tier: '\u795e\u8a71', lv: 90, k: 'pas', desc: '\u653b\u64ca\u6642 5% \u6a5f\u7387\u53ec\u559a\u7b26\u77f3\u9b54\u6cd5\u9663\uff0c\u5c0d\u5468\u570d 3 \u96bb\u9020\u6210 250% \u4e26\u660f\u8ff7 1 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\u3002',
     hit: function (p, t) { if (chance(0.05)) near(t, 3).forEach(function (x) { deal(p, x, 2.5, { magic: true, src: 'runecircle' }); stun(p, x, 1); }); } });
   
-  add('berserker', 'outlaw', { n: '亡命之徒', tier: '傳說', lv: 80, k: 'act', mp: 25, cd: 20, desc: '擲出斧頭把目標拉過來，造成 300% 傷害；目標 10 秒內受到的近距離傷害 +15%。',
+  add('berserker', 'outlaw', { n: '\u4ea1\u547d\u4e4b\u5f92', tier: '\u50b3\u8aaa', lv: 80, k: 'act', mp: 25, cd: 20, desc: '\u64f2\u51fa\u65a7\u982d\u628a\u76ee\u6a19\u62c9\u904e\u4f86\uff0c\u9020\u6210 300% \u50b7\u5bb3\uff1b\u76ee\u6a19 10 \u79d2\u5167\u53d7\u5230\u7684\u8fd1\u8ddd\u96e2\u50b7\u5bb3 +15%\u3002',
     run: function (p, t) { deal(p, t, 3.0, { src: 'outlaw' }); deb(t, 'meleeVuln', 0.15, 10); return true; } });
-  add('berserker', 'crisis', { n: '泰坦：危急', tier: '傳說', lv: 80, iconName: '泰坦：危急', k: 'pas', desc: '近距離爆擊 +5%；攻擊時 3% 機率粉碎護盾，追加 100% 傷害。',
+  add('berserker', 'crisis', { n: '\u6cf0\u5766\uff1a\u5371\u6025', tier: '\u50b3\u8aaa', lv: 80, iconName: '\u6cf0\u5766\uff1a\u5371\u6025', k: 'pas', desc: '\u8fd1\u8ddd\u96e2\u7206\u64ca +5%\uff1b\u653b\u64ca\u6642 3% \u6a5f\u7387\u7c89\u788e\u8b77\u76fe\uff0c\u8ffd\u52a0 100% \u50b7\u5bb3\u3002',
     stat: function (p, d) { d.meleeCrit += 5; }, hit: function (p, t) { if (chance(0.03)) deal(p, t, 1.0, { src: 'shatter' }); } });
-  add('berserker', 'gaia', { n: '蓋亞', tier: '傳說', lv: 80, k: 'act', heal: 1, mp: 30, cd: 60, ctrl: true, desc: 'HP 低於 50% 時：立即回復 20% HP，之後 10 秒每秒再回 2%；昏迷中也能放。',
+  add('berserker', 'gaia', { n: '\u84cb\u4e9e', tier: '\u50b3\u8aaa', lv: 80, k: 'act', heal: 1, mp: 30, cd: 60, ctrl: true, desc: 'HP \u4f4e\u65bc 50% \u6642\uff1a\u7acb\u5373\u56de\u5fa9 20% HP\uff0c\u4e4b\u5f8c 10 \u79d2\u6bcf\u79d2\u518d\u56de 2%\uff1b\u660f\u8ff7\u4e2d\u4e5f\u80fd\u653e\u3002',
     can: function (p) { return N(p.hp) < N(p.mhp) * 0.5; }, run: function (p) { heal(p, N(p.mhp) * 0.2); st(p).buf.gaia = now() + 10; return true; },
     tick: function (p) { var S = st(p); if (buffOn(p, 'gaia') && now() - N(S.cnt.gaiaAt) >= 1) { S.cnt.gaiaAt = now(); heal(p, N(p.mhp) * 0.02); } } });
-  add('berserker', 'heart', { n: '燃燒之心', tier: '傳說', lv: 80, k: 'pas', desc: '受到致命傷害時保留 1 HP，5 秒內不會倒下，期間近距離傷害 + 最大 HP 的 1%（每 120 秒一次）。',
-    taken: function (p, dmg) { var S = st(p); if (buffOn(p, 'heart')) return Math.min(dmg, Math.max(0, N(p.hp) - 1)); if (dmg >= N(p.hp) && N(S.cd.heart) <= now()) { S.cd.heart = now() + 120; S.buf.heart = now() + 5; pop(p, 'heart', '燃燒之心', '#f87171'); try { recomputeStats(); } catch (e) {} return Math.max(0, N(p.hp) - 1); } return dmg; },
+  add('berserker', 'heart', { n: '\u71c3\u71d2\u4e4b\u5fc3', tier: '\u50b3\u8aaa', lv: 80, k: 'pas', desc: '\u53d7\u5230\u81f4\u547d\u50b7\u5bb3\u6642\u4fdd\u7559 1 HP\uff0c5 \u79d2\u5167\u4e0d\u6703\u5012\u4e0b\uff0c\u671f\u9593\u8fd1\u8ddd\u96e2\u50b7\u5bb3 + \u6700\u5927 HP \u7684 1%\uff08\u6bcf 120 \u79d2\u4e00\u6b21\uff09\u3002',
+    taken: function (p, dmg) { var S = st(p); if (buffOn(p, 'heart')) return Math.min(dmg, Math.max(0, N(p.hp) - 1)); if (dmg >= N(p.hp) && N(S.cd.heart) <= now()) { S.cd.heart = now() + 120; S.buf.heart = now() + 5; pop(p, 'heart', '\u71c3\u71d2\u4e4b\u5fc3', '#f87171'); try { recomputeStats(); } catch (e) {} return Math.max(0, N(p.hp) - 1); } return dmg; },
     stat: function (p, d) { if (buffOn(p, 'heart')) d.meleeDmg += Math.floor(N(p.mhp) * 0.01); } });
-  add('berserker', 'titanstun', { n: '泰坦之暈', tier: '神話', lv: 90, k: 'act', mp: 40, cd: 30, desc: '造成 400% 傷害並昏迷 3 秒（王改成易傷），回復 10% HP。',
+  add('berserker', 'titanstun', { n: '\u6cf0\u5766\u4e4b\u6688', tier: '\u795e\u8a71', lv: 90, k: 'act', mp: 40, cd: 30, desc: '\u9020\u6210 400% \u50b7\u5bb3\u4e26\u660f\u8ff7 3 \u79d2\uff08\u738b\u6539\u6210\u6613\u50b7\uff09\uff0c\u56de\u5fa9 10% HP\u3002',
     run: function (p, t) { deal(p, t, 4.0, { src: 'titanstun' }); stun(p, t, 3); heal(p, N(p.mhp) * 0.1); return true; } });
-  add('berserker', 'golden', { n: '黃金盔甲', tier: '神話', lv: 90, k: 'buf', mp: 50, cd: 90, desc: '15 秒內受到的傷害 -40%，被打時反擊 50% 傷害。',
+  add('berserker', 'golden', { n: '\u9ec3\u91d1\u76d4\u7532', tier: '\u795e\u8a71', lv: 90, k: 'buf', mp: 50, cd: 90, desc: '15 \u79d2\u5167\u53d7\u5230\u7684\u50b7\u5bb3 -40%\uff0c\u88ab\u6253\u6642\u53cd\u64ca 50% \u50b7\u5bb3\u3002',
     run: function (p) { st(p).buf.golden = now() + 15; return true; },
     taken: function (p, dmg, mob) { if (!buffOn(p, 'golden')) return dmg; if (alive(mob)) { var api = R(); if (api) api.damage(mob, Math.floor(dmg * 0.5), { actor: p, source: 'awk:golden', type: 'physical', origin: 'class', generated: true, direct: true, settle: true }); } return dmg * 0.6; } });
 
   
-  var LABEL = { act: '主動', pas: '被動', buf: '增益' };
+  var LABEL = { act: '\u4e3b\u52d5', pas: '\u88ab\u52d5', buf: '\u589e\u76ca' };
   var LEG_COST = ['afk_ts_contempt_earth', 'afk_ts_contempt_water', 'afk_ts_contempt_wind', 'afk_ts_contempt_fire', 'afk_ts_dark_stardust', 'afk_ts_dream_dust'].map(function (id) { return [id, 300]; });
   var MYTH_COST = [['afk_dim_xcrystal', 500], ['afk_rift_shard', 1000]];   
   var BOOK_P = function (lv) { return Math.round((5000 + lv * lv * 120) / 1000) * 1000; };
@@ -588,11 +588,11 @@
     var s = SK[id], c = CLS[s.cls];
     DB.skills[id] = { n: s.n, type: s.k === 'act' ? 'atk' : s.k === 'buf' ? 'buff' : 'passive', healSlot: !!s.heal, dmgType: 'physical',    
       label: LABEL[s.k], tier: 1, awAct: s.k !== 'pas', awCls: s.cls, awLv: s.lv, awTier: s.tier, mp: s.mp || 0, img: s.img,
-      desc: s.desc + (s.k === 'act' ? '（MP ' + s.mp + '，冷卻 ' + s.cd + ' 秒，自動施放）' : s.k === 'buf' ? '（MP ' + s.mp + '，自動維持）' : '') };
+      desc: s.desc + (s.k === 'act' ? '\uff08MP ' + s.mp + '\uff0c\u51b7\u537b ' + s.cd + ' \u79d2\uff0c\u81ea\u52d5\u65bd\u653e\uff09' : s.k === 'buf' ? '\uff08MP ' + s.mp + '\uff0c\u81ea\u52d5\u7dad\u6301\uff09' : '') };
     var bk = 'bk_aw_' + s.cls + '_' + s.key;
-    DB.items[bk] = { type: 'skillbk', n: c.n + '技能書(' + s.n + ')', p: s.tier === '一般' ? BOOK_P(s.lv) : 0, sk: id, gachaWeight: 0, img: s.img, noShop: true,
-      d: '覺醒職業「' + c.n + '」的' + s.tier + '技能書。' + ({ 一般: '席琳神殿的覺醒導師有賣。', 英雄: '由王掉落。', 傳說: '由王掉落；學習時另外消耗轉生用時空材料六種各 300。', 神話: '只有次元裂縫難度的副本會掉落；學習時另外消耗異化次元結晶 500、裂縫碎光 1,000。' }[s.tier] || '') };
-    if (s.tier === '傳說') DB.items[bk].awCost = LEG_COST; else if (s.tier === '神話') DB.items[bk].awCost = MYTH_COST;
+    DB.items[bk] = { type: 'skillbk', n: c.n + '\u6280\u80fd\u66f8(' + s.n + ')', p: s.tier === '\u4e00\u822c' ? BOOK_P(s.lv) : 0, sk: id, gachaWeight: 0, img: s.img, noShop: true,
+      d: '\u89ba\u9192\u8077\u696d\u300c' + c.n + '\u300d\u7684' + s.tier + '\u6280\u80fd\u66f8\u3002' + ({ \u4e00\u822c: '\u5e2d\u7433\u795e\u6bbf\u7684\u89ba\u9192\u5c0e\u5e2b\u6709\u8ce3\u3002', \u82f1\u96c4: '\u7531\u738b\u6389\u843d\u3002', \u50b3\u8aaa: '\u7531\u738b\u6389\u843d\uff1b\u5b78\u7fd2\u6642\u53e6\u5916\u6d88\u8017\u8f49\u751f\u7528\u6642\u7a7a\u6750\u6599\u516d\u7a2e\u5404 300\u3002', \u795e\u8a71: '\u53ea\u6709\u6b21\u5143\u88c2\u7e2b\u96e3\u5ea6\u7684\u526f\u672c\u6703\u6389\u843d\uff1b\u5b78\u7fd2\u6642\u53e6\u5916\u6d88\u8017\u7570\u5316\u6b21\u5143\u7d50\u6676 500\u3001\u88c2\u7e2b\u788e\u5149 1,000\u3002' }[s.tier] || '') };
+    if (s.tier === '\u50b3\u8aaa') DB.items[bk].awCost = LEG_COST; else if (s.tier === '\u795e\u8a71') DB.items[bk].awCost = MYTH_COST;
     s.book = bk;
   });
   try { if (typeof createBase !== 'undefined') Object.keys(CLS).forEach(function (k) { var a = CLS[k].start; createBase[k] = { str: a.str, dex: a.dex, con: a.con, int: a.int, wis: a.wis, cha: a.cha, pts: a.pts }; }); } catch (e) {}
@@ -601,11 +601,11 @@
 
   
   var HERO_DROP = {
-    thunder: { flash: '冥法軍王海露拜', overload: '巴列斯', guard: '冰魔', mark2: '冰之女王', bolt2: '不滅的巫妖', chain2: '不死鳥' },
-    darkknight: { barrier: '暗殺軍王史雷佛', eye: '地獄的黑豹', hand: '恐怖的吸血鬼', nether: '闇黑的騎士范德', soul2: '邪惡的鐮刀死神' },
-    paladin: { unity: '巴風特', protect: '死亡騎士', grace: '不死的木乃伊王', cross: '底比斯 阿努比斯', stun2: '底比斯 賀洛斯', raid2: '法令軍王蕾雅' },
-    runeblade: { super: '變形怪首領', trinity: '古代巨人', phalanx2: '冷酷的艾莉絲', weapon2: '長老．琪娜', fly: '不幸的幻象眼魔' },
-    berserker: { heavy: '魔獸軍王巴蘭卡', limit: '喀瑪王', bind: '巨蟻女皇', axes: '克特', body2: '墮落' }
+    thunder: { flash: '\u51a5\u6cd5\u8ecd\u738b\u6d77\u9732\u62dc', overload: '\u5df4\u5217\u65af', guard: '\u51b0\u9b54', mark2: '\u51b0\u4e4b\u5973\u738b', bolt2: '\u4e0d\u6ec5\u7684\u5deb\u5996', chain2: '\u4e0d\u6b7b\u9ce5' },
+    darkknight: { barrier: '\u6697\u6bba\u8ecd\u738b\u53f2\u96f7\u4f5b', eye: '\u5730\u7344\u7684\u9ed1\u8c79', hand: '\u6050\u6016\u7684\u5438\u8840\u9b3c', nether: '\u95c7\u9ed1\u7684\u9a0e\u58eb\u8303\u5fb7', soul2: '\u90aa\u60e1\u7684\u942e\u5200\u6b7b\u795e' },
+    paladin: { unity: '\u5df4\u98a8\u7279', protect: '\u6b7b\u4ea1\u9a0e\u58eb', grace: '\u4e0d\u6b7b\u7684\u6728\u4e43\u4f0a\u738b', cross: '\u5e95\u6bd4\u65af \u963f\u52aa\u6bd4\u65af', stun2: '\u5e95\u6bd4\u65af \u8cc0\u6d1b\u65af', raid2: '\u6cd5\u4ee4\u8ecd\u738b\u857e\u96c5' },
+    runeblade: { super: '\u8b8a\u5f62\u602a\u9996\u9818', trinity: '\u53e4\u4ee3\u5de8\u4eba', phalanx2: '\u51b7\u9177\u7684\u827e\u8389\u7d72', weapon2: '\u9577\u8001\uff0e\u742a\u5a1c', fly: '\u4e0d\u5e78\u7684\u5e7b\u8c61\u773c\u9b54' },
+    berserker: { heavy: '\u9b54\u7378\u8ecd\u738b\u5df4\u862d\u5361', limit: '\u5580\u746a\u738b', bind: '\u5de8\u87fb\u5973\u7687', axes: '\u514b\u7279', body2: '\u58ae\u843d' }
   };
   var HERO_RATE = 2;   
   try {
@@ -614,11 +614,11 @@
 
   
   var LEG_DROP = {
-    thunder: { plasma2: '林德拜爾', valkyrie: '長老．泰瑪斯', flash2: '長老．安迪斯', overload2: '林德拜爾' },
-    darkknight: { mimic: '吉爾塔斯', stun2: '被侵蝕的狂怒安塔瑞斯', illusion: '長老．巴塔斯', dk2: '巨大骷髏' },
-    paladin: { stun3: '法利昂', chaser: '長老．拉曼斯', recover2: '長老．巴洛斯', ench3: '真‧死亡騎士 冥皇丹特斯' },
-    runeblade: { flow: '長老．巴陸德', illusion2: '牛鬼', burst2: '被侵蝕的安塔瑞斯', master2: '白面金毛九尾狐・殺生石' },
-    berserker: { outlaw: '安塔瑞斯', crisis: '巴拉卡斯', gaia: '被侵蝕的瘋狂安塔瑞斯', heart: '巴拉卡斯' }
+    thunder: { plasma2: '\u6797\u5fb7\u62dc\u723e', valkyrie: '\u9577\u8001\uff0e\u6cf0\u746a\u65af', flash2: '\u9577\u8001\uff0e\u5b89\u8fea\u65af', overload2: '\u6797\u5fb7\u62dc\u723e' },
+    darkknight: { mimic: '\u5409\u723e\u5854\u65af', stun2: '\u88ab\u4fb5\u8755\u7684\u72c2\u6012\u5b89\u5854\u745e\u65af', illusion: '\u9577\u8001\uff0e\u5df4\u5854\u65af', dk2: '\u5de8\u5927\u9ab7\u9acf' },
+    paladin: { stun3: '\u6cd5\u5229\u6602', chaser: '\u9577\u8001\uff0e\u62c9\u66fc\u65af', recover2: '\u9577\u8001\uff0e\u5df4\u6d1b\u65af', ench3: '\u771f\u2027\u6b7b\u4ea1\u9a0e\u58eb \u51a5\u7687\u4e39\u7279\u65af' },
+    runeblade: { flow: '\u9577\u8001\uff0e\u5df4\u9678\u5fb7', illusion2: '\u725b\u9b3c', burst2: '\u88ab\u4fb5\u8755\u7684\u5b89\u5854\u745e\u65af', master2: '\u767d\u9762\u91d1\u6bdb\u4e5d\u5c3e\u72d0\u30fb\u6bba\u751f\u77f3' },
+    berserker: { outlaw: '\u5b89\u5854\u745e\u65af', crisis: '\u5df4\u62c9\u5361\u65af', gaia: '\u88ab\u4fb5\u8755\u7684\u760b\u72c2\u5b89\u5854\u745e\u65af', heart: '\u5df4\u62c9\u5361\u65af' }
   };
   try {
     if (typeof MOB_DROPS !== 'undefined') Object.keys(LEG_DROP).forEach(function (c) { Object.keys(LEG_DROP[c]).forEach(function (k) { var boss = LEG_DROP[c][k], bk = 'bk_aw_' + c + '_' + k; if (!DB.items[bk]) return; var row = MOB_DROPS[boss] || (MOB_DROPS[boss] = []); if (!row.some(function (e) { return e[0] === bk; })) row.push([bk, 1]); }); });
@@ -628,14 +628,14 @@
     var X = W.AFK_DEX_EXTRA; if (!X || !X.acq) return;
     Object.keys(SK).forEach(function (id) {
       var sk = SK[id], bk = sk.book; if (!bk || !DB.items[bk] || X.acquire[bk]) return;
-      if (sk.tier === '一般') X.acq(bk, '席琳神殿「覺醒導師 伊瑟拉」販售（' + (DB.items[bk].p || 0).toLocaleString() + ' 金幣）。');
-      else if (sk.tier === '神話') X.acq(bk, '次元裂縫難度的副本（次元裂縫的多人副本、單人副本的次元裂縫難度）：王偶爾掉、一般怪極少掉（覺醒職業掉自己職業的書）；也可以在覺醒導師用失去光芒的覺醒職業 神話法術書 10 本＋神話技能秘笈 1 本兌換。學習時另外消耗異化次元結晶 500、裂縫碎光 1,000。');
-      else if (sk.tier === '傳說') X.acq(bk, '由王掉落（見掉落查詢）；也可以在覺醒導師用失去光芒的覺醒職業 神話法術書 10 本＋傳說技能秘笈 1 本兌換。學習時另外消耗時空材料六種各 300。');
+      if (sk.tier === '\u4e00\u822c') X.acq(bk, '\u5e2d\u7433\u795e\u6bbf\u300c\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9\u300d\u8ca9\u552e\uff08' + (DB.items[bk].p || 0).toLocaleString() + ' \u91d1\u5e63\uff09\u3002');
+      else if (sk.tier === '\u795e\u8a71') X.acq(bk, '\u6b21\u5143\u88c2\u7e2b\u96e3\u5ea6\u7684\u526f\u672c\uff08\u6b21\u5143\u88c2\u7e2b\u7684\u591a\u4eba\u526f\u672c\u3001\u55ae\u4eba\u526f\u672c\u7684\u6b21\u5143\u88c2\u7e2b\u96e3\u5ea6\uff09\uff1a\u738b\u5076\u723e\u6389\u3001\u4e00\u822c\u602a\u6975\u5c11\u6389\uff08\u89ba\u9192\u8077\u696d\u6389\u81ea\u5df1\u8077\u696d\u7684\u66f8\uff09\uff1b\u4e5f\u53ef\u4ee5\u5728\u89ba\u9192\u5c0e\u5e2b\u7528\u5931\u53bb\u5149\u8292\u7684\u89ba\u9192\u8077\u696d \u795e\u8a71\u6cd5\u8853\u66f8 10 \u672c\uff0b\u795e\u8a71\u6280\u80fd\u79d8\u7b08 1 \u672c\u514c\u63db\u3002\u5b78\u7fd2\u6642\u53e6\u5916\u6d88\u8017\u7570\u5316\u6b21\u5143\u7d50\u6676 500\u3001\u88c2\u7e2b\u788e\u5149 1,000\u3002');
+      else if (sk.tier === '\u50b3\u8aaa') X.acq(bk, '\u7531\u738b\u6389\u843d\uff08\u898b\u6389\u843d\u67e5\u8a62\uff09\uff1b\u4e5f\u53ef\u4ee5\u5728\u89ba\u9192\u5c0e\u5e2b\u7528\u5931\u53bb\u5149\u8292\u7684\u89ba\u9192\u8077\u696d \u795e\u8a71\u6cd5\u8853\u66f8 10 \u672c\uff0b\u50b3\u8aaa\u6280\u80fd\u79d8\u7b08 1 \u672c\u514c\u63db\u3002\u5b78\u7fd2\u6642\u53e6\u5916\u6d88\u8017\u6642\u7a7a\u6750\u6599\u516d\u7a2e\u5404 300\u3002');
     });
   };
   if (document.readyState === 'complete') setTimeout(dexReg, 0); else W.addEventListener('load', dexReg);
   
-  var MYTH_BOOKS = Object.keys(SK).filter(function (id) { return SK[id].tier === '神話'; }).map(function (id) { return SK[id].book; });
+  var MYTH_BOOKS = Object.keys(SK).filter(function (id) { return SK[id].tier === '\u795e\u8a71'; }).map(function (id) { return SK[id].book; });
   if (typeof W.killMob === 'function') {
     var oKillM = W.killMob;
     W.killMob = function (idx) {
@@ -644,7 +644,7 @@
       try {
         if (m && !was && m._dead && (m._rd || (m._solo && typeof W.__afkDimRiftOn === 'function' && W.__afkDimRiftOn())) && Math.random() < ((m.boss || m._rdBoss || m._nzBoss) ? 0.01 : 0.0001)) {
           var p = P(), pool = MYTH_BOOKS.filter(function (b) { return !isAw(p) || b.indexOf('bk_aw_' + p.cls + '_') === 0; });
-          var bk = pool[Math.floor(Math.random() * pool.length)]; if (bk) { gainItem(bk, 1, true, true); sys('<span class="text-fuchsia-300 font-bold">🌀 副本掉落：' + esc(DB.items[bk].n) + '</span>'); }
+          var bk = pool[Math.floor(Math.random() * pool.length)]; if (bk) { gainItem(bk, 1, true, true); sys('<span class="text-fuchsia-300 font-bold">\ud83c\udf00 \u526f\u672c\u6389\u843d\uff1a' + esc(DB.items[bk].n) + '</span>'); }
         }
       } catch (e) {}
       return r;
@@ -662,7 +662,7 @@
         if (skillReqLv(DB.skills[d.sk], d.sk) == null || LV(p) < skillReqLv(DB.skills[d.sk], d.sk)) return oUse.apply(this, arguments);   
         try { var MW = W.__afkMatWh; if (MW && MW.on && MW.on()) d.awCost.forEach(function (x) { var lack = x[1] - invCount(p, x[0]); if (lack > 0) try { MW.pull(x[0], lack); } catch (e) {} }); } catch (e) {}
         var miss = d.awCost.filter(function (x) { return invCount(p, x[0]) < x[1]; }).map(function (x) { return ((DB.items[x[0]] || {}).n || x[0]) + ' ' + invCount(p, x[0]).toLocaleString() + '/' + x[1].toLocaleString(); });
-        if (miss.length) { sys('<span class="text-amber-300">學習「' + esc(DB.skills[d.sk].n) + '」還缺：' + esc(miss.join('、')) + '</span>'); return; }
+        if (miss.length) { sys('<span class="text-amber-300">\u5b78\u7fd2\u300c' + esc(DB.skills[d.sk].n) + '\u300d\u9084\u7f3a\uff1a' + esc(miss.join('\u3001')) + '</span>'); return; }
         var before = (p.skills || []).length, r = oUse.apply(this, arguments);
         if ((p.skills || []).length > before) d.awCost.forEach(function (x) { invTake(p, x[0], x[1]); });
         return r;
@@ -674,36 +674,36 @@
   
   var MAST = {
     thunder: {
-      awt_mark: ['雷電精通', 'top', '標誌 2 層觸電、觸電更久、觸電的敵人更痛', '閃電標誌疊 2 層就觸電（原本 3 層）；觸電時間 +1 秒；觸電中的敵人受到你的傷害 +15%。'],
-      awt_chain: ['鎖鏈精通', 'left', '鎖鏈閃光更常發動、打更多隻，打觸電的更痛', '鎖鏈閃光多打 2 隻；發動機率 ×1.5；打到觸電中的目標時傷害 ×1.5。'],
-      awt_valk: ['女武神精通', 'right', '拿矛攻速 +30%、命中 +10，雷電一閃更快', '拿矛時攻速再 +30%（原本 +15%）、近距離命中 +10；雷電一閃冷卻 -3 秒。'],
-      awt_mag: ['電磁精通', 'bottom', '技能省 30% MP，15% 機率不進冷卻', '雷神技能的 MP 消耗 -30%；放雷神主動攻擊技能時有 15% 機率不進冷卻。'] },
+      awt_mark: ['\u96f7\u96fb\u7cbe\u901a', 'top', '\u6a19\u8a8c 2 \u5c64\u89f8\u96fb\u3001\u89f8\u96fb\u66f4\u4e45\u3001\u89f8\u96fb\u7684\u6575\u4eba\u66f4\u75db', '\u9583\u96fb\u6a19\u8a8c\u758a 2 \u5c64\u5c31\u89f8\u96fb\uff08\u539f\u672c 3 \u5c64\uff09\uff1b\u89f8\u96fb\u6642\u9593 +1 \u79d2\uff1b\u89f8\u96fb\u4e2d\u7684\u6575\u4eba\u53d7\u5230\u4f60\u7684\u50b7\u5bb3 +15%\u3002'],
+      awt_chain: ['\u9396\u93c8\u7cbe\u901a', 'left', '\u9396\u93c8\u9583\u5149\u66f4\u5e38\u767c\u52d5\u3001\u6253\u66f4\u591a\u96bb\uff0c\u6253\u89f8\u96fb\u7684\u66f4\u75db', '\u9396\u93c8\u9583\u5149\u591a\u6253 2 \u96bb\uff1b\u767c\u52d5\u6a5f\u7387 ×1.5\uff1b\u6253\u5230\u89f8\u96fb\u4e2d\u7684\u76ee\u6a19\u6642\u50b7\u5bb3 ×1.5\u3002'],
+      awt_valk: ['\u5973\u6b66\u795e\u7cbe\u901a', 'right', '\u62ff\u77db\u653b\u901f +30%\u3001\u547d\u4e2d +10\uff0c\u96f7\u96fb\u4e00\u9583\u66f4\u5feb', '\u62ff\u77db\u6642\u653b\u901f\u518d +30%\uff08\u539f\u672c +15%\uff09\u3001\u8fd1\u8ddd\u96e2\u547d\u4e2d +10\uff1b\u96f7\u96fb\u4e00\u9583\u51b7\u537b -3 \u79d2\u3002'],
+      awt_mag: ['\u96fb\u78c1\u7cbe\u901a', 'bottom', '\u6280\u80fd\u7701 30% MP\uff0c15% \u6a5f\u7387\u4e0d\u9032\u51b7\u537b', '\u96f7\u795e\u6280\u80fd\u7684 MP \u6d88\u8017 -30%\uff1b\u653e\u96f7\u795e\u4e3b\u52d5\u653b\u64ca\u6280\u80fd\u6642\u6709 15% \u6a5f\u7387\u4e0d\u9032\u51b7\u537b\u3002'] },
     berserker: {
-      awb_axe: ['斧精通', 'top', '鎧甲突襲 ×2 機率、降防 10、順劈 1 隻', '鎧甲突襲的機率 ×2；降防 5 → 10；突襲時順便劈中旁邊 1 隻造成 100% 傷害（場上另外 1 隻）。'],
-      awb_spear: ['矛精通', 'left', '雙重靈魂連打 3 下並吸血，拿矛攻速 +20%', '雙重靈魂改成連打 3 下，每下回復傷害 2% 的 HP；拿矛時攻速 +20%。'],
-      awb_titan: ['泰坦精通', 'right', 'HP 低於 60% 受傷 -20，壓力更快反擊', 'HP 低於 60% 時受到的傷害 -20（原本低於 40% 時 -10）；壓力反擊的門檻從最大 HP 30% 降到 20%。'],
-      awb_blood: ['血之精通', 'bottom', '力量之血吸血 ×2、攻速 +10%、冷卻 40 秒', '力量之血的吸血 ×2；力量之血期間攻速 +10%；冷卻 60 → 40 秒。'] },
+      awb_axe: ['\u65a7\u7cbe\u901a', 'top', '\u93a7\u7532\u7a81\u8972 ×2 \u6a5f\u7387\u3001\u964d\u9632 10\u3001\u9806\u5288 1 \u96bb', '\u93a7\u7532\u7a81\u8972\u7684\u6a5f\u7387 ×2\uff1b\u964d\u9632 5 \u2192 10\uff1b\u7a81\u8972\u6642\u9806\u4fbf\u5288\u4e2d\u65c1\u908a 1 \u96bb\u9020\u6210 100% \u50b7\u5bb3\uff08\u5834\u4e0a\u53e6\u5916 1 \u96bb\uff09\u3002'],
+      awb_spear: ['\u77db\u7cbe\u901a', 'left', '\u96d9\u91cd\u9748\u9b42\u9023\u6253 3 \u4e0b\u4e26\u5438\u8840\uff0c\u62ff\u77db\u653b\u901f +20%', '\u96d9\u91cd\u9748\u9b42\u6539\u6210\u9023\u6253 3 \u4e0b\uff0c\u6bcf\u4e0b\u56de\u5fa9\u50b7\u5bb3 2% \u7684 HP\uff1b\u62ff\u77db\u6642\u653b\u901f +20%\u3002'],
+      awb_titan: ['\u6cf0\u5766\u7cbe\u901a', 'right', 'HP \u4f4e\u65bc 60% \u53d7\u50b7 -20\uff0c\u58d3\u529b\u66f4\u5feb\u53cd\u64ca', 'HP \u4f4e\u65bc 60% \u6642\u53d7\u5230\u7684\u50b7\u5bb3 -20\uff08\u539f\u672c\u4f4e\u65bc 40% \u6642 -10\uff09\uff1b\u58d3\u529b\u53cd\u64ca\u7684\u9580\u6abb\u5f9e\u6700\u5927 HP 30% \u964d\u5230 20%\u3002'],
+      awb_blood: ['\u8840\u4e4b\u7cbe\u901a', 'bottom', '\u529b\u91cf\u4e4b\u8840\u5438\u8840 ×2\u3001\u653b\u901f +10%\u3001\u51b7\u537b 40 \u79d2', '\u529b\u91cf\u4e4b\u8840\u7684\u5438\u8840 ×2\uff1b\u529b\u91cf\u4e4b\u8840\u671f\u9593\u653b\u901f +10%\uff1b\u51b7\u537b 60 \u2192 40 \u79d2\u3002'] },
     paladin: {
-      awp_stun: ['衝暈精通', 'top', '神聖衝暈冷卻 -4 秒、昏迷 +1 秒、王易傷 5 秒', '神聖衝暈冷卻 -4 秒；昏迷時間 +1 秒；打王時的易傷 3 → 5 秒。'],
-      awp_guard: ['守護精通', 'left', '神聖保護減傷 ×2，全隊受到的傷害 -5%', '神聖保護的減傷 ×2；自己和全隊（含傭兵）受到的傷害 -5%。'],
-      awp_raid: ['狂襲精通', 'right', '神聖狂襲傷害 ×1.5、每 5 下判定', '神聖狂襲的傷害 ×1.5；每攻擊 5 次就判定一次（原本 7 次）。'],
-      awp_bless: ['祝福精通', 'bottom', '團結經驗上限 18%，恩典、回復 +50%', '團結的經驗加成上限 12% → 18%；神聖恩典、神聖回復的回復量 +50%。'] },
+      awp_stun: ['\u885d\u6688\u7cbe\u901a', 'top', '\u795e\u8056\u885d\u6688\u51b7\u537b -4 \u79d2\u3001\u660f\u8ff7 +1 \u79d2\u3001\u738b\u6613\u50b7 5 \u79d2', '\u795e\u8056\u885d\u6688\u51b7\u537b -4 \u79d2\uff1b\u660f\u8ff7\u6642\u9593 +1 \u79d2\uff1b\u6253\u738b\u6642\u7684\u6613\u50b7 3 \u2192 5 \u79d2\u3002'],
+      awp_guard: ['\u5b88\u8b77\u7cbe\u901a', 'left', '\u795e\u8056\u4fdd\u8b77\u6e1b\u50b7 ×2\uff0c\u5168\u968a\u53d7\u5230\u7684\u50b7\u5bb3 -5%', '\u795e\u8056\u4fdd\u8b77\u7684\u6e1b\u50b7 ×2\uff1b\u81ea\u5df1\u548c\u5168\u968a\uff08\u542b\u50ad\u5175\uff09\u53d7\u5230\u7684\u50b7\u5bb3 -5%\u3002'],
+      awp_raid: ['\u72c2\u8972\u7cbe\u901a', 'right', '\u795e\u8056\u72c2\u8972\u50b7\u5bb3 ×1.5\u3001\u6bcf 5 \u4e0b\u5224\u5b9a', '\u795e\u8056\u72c2\u8972\u7684\u50b7\u5bb3 ×1.5\uff1b\u6bcf\u653b\u64ca 5 \u6b21\u5c31\u5224\u5b9a\u4e00\u6b21\uff08\u539f\u672c 7 \u6b21\uff09\u3002'],
+      awp_bless: ['\u795d\u798f\u7cbe\u901a', 'bottom', '\u5718\u7d50\u7d93\u9a57\u4e0a\u9650 18%\uff0c\u6069\u5178\u3001\u56de\u5fa9 +50%', '\u5718\u7d50\u7684\u7d93\u9a57\u52a0\u6210\u4e0a\u9650 12% \u2192 18%\uff1b\u795e\u8056\u6069\u5178\u3001\u795e\u8056\u56de\u5fa9\u7684\u56de\u5fa9\u91cf +50%\u3002'] },
     darkknight: {
-      awk_rev: ['復仇精通', 'top', '屏障迴避 +4%，迴避 3 次就放復仇之劍', '復仇屏障的迴避率 +4%；迴避 3 次就放出復仇之劍（原本 5 次）。'],
-      awk_wave: ['劍氣精通', 'left', '劍氣打 3 隻、傷害 +30%', '暗黑之劍的劍氣打 3 隻（原本 1 隻）；劍氣傷害 +30%（大絕裡的劍氣也算）。'],
-      awk_imp: ['使魔精通', 'right', '使魔機率 ×2、傷害 300%、得到時回 MP', '虛空的使魔出現機率 ×2；使魔傷害 200% → 300%；每得到 1 隻使魔回復 5% MP。'],
-      awk_dark: ['黑暗精通', 'bottom', '黑暗騎士魔法追加 ×2、無視一半魔防', '黑暗騎士的魔法追加 ×2；這個追加無視目標 50% 魔防。'] },
+      awk_rev: ['\u5fa9\u4ec7\u7cbe\u901a', 'top', '\u5c4f\u969c\u8ff4\u907f +4%\uff0c\u8ff4\u907f 3 \u6b21\u5c31\u653e\u5fa9\u4ec7\u4e4b\u528d', '\u5fa9\u4ec7\u5c4f\u969c\u7684\u8ff4\u907f\u7387 +4%\uff1b\u8ff4\u907f 3 \u6b21\u5c31\u653e\u51fa\u5fa9\u4ec7\u4e4b\u528d\uff08\u539f\u672c 5 \u6b21\uff09\u3002'],
+      awk_wave: ['\u528d\u6c23\u7cbe\u901a', 'left', '\u528d\u6c23\u6253 3 \u96bb\u3001\u50b7\u5bb3 +30%', '\u6697\u9ed1\u4e4b\u528d\u7684\u528d\u6c23\u6253 3 \u96bb\uff08\u539f\u672c 1 \u96bb\uff09\uff1b\u528d\u6c23\u50b7\u5bb3 +30%\uff08\u5927\u7d55\u88e1\u7684\u528d\u6c23\u4e5f\u7b97\uff09\u3002'],
+      awk_imp: ['\u4f7f\u9b54\u7cbe\u901a', 'right', '\u4f7f\u9b54\u6a5f\u7387 ×2\u3001\u50b7\u5bb3 300%\u3001\u5f97\u5230\u6642\u56de MP', '\u865b\u7a7a\u7684\u4f7f\u9b54\u51fa\u73fe\u6a5f\u7387 ×2\uff1b\u4f7f\u9b54\u50b7\u5bb3 200% \u2192 300%\uff1b\u6bcf\u5f97\u5230 1 \u96bb\u4f7f\u9b54\u56de\u5fa9 5% MP\u3002'],
+      awk_dark: ['\u9ed1\u6697\u7cbe\u901a', 'bottom', '\u9ed1\u6697\u9a0e\u58eb\u9b54\u6cd5\u8ffd\u52a0 ×2\u3001\u7121\u8996\u4e00\u534a\u9b54\u9632', '\u9ed1\u6697\u9a0e\u58eb\u7684\u9b54\u6cd5\u8ffd\u52a0 ×2\uff1b\u9019\u500b\u8ffd\u52a0\u7121\u8996\u76ee\u6a19 50% \u9b54\u9632\u3002'] },
     runeblade: {
-      awr_adapt: ['適應精通', 'top', '攻擊適應每 2 下升階，換目標留一半', '攻擊適應每 2 下升一階（原本 3 下）；換目標時保留一半的階數（原本歸零）。'],
-      awr_rune: ['符石精通', 'left', '符石爆裂多打 1 次、冷卻 4 秒、回血', '符石爆裂多打 1 次；冷卻 5 → 4 秒；每次爆裂回復 LFE×1 的 HP。'],
-      awr_ill: ['幻影精通', 'right', '迴避 1 次就反擊、迴避 +5、反擊 ×1.5', '迴避 1 次就發動幻覺反擊（原本 2 次）；迴避 +5；幻覺反擊傷害 ×1.5。'],
-      awr_life: ['生命精通', 'bottom', 'LFE +30%、最大 HP + LFE×5', 'LFE +30%（原本 +20%）；最大 HP 增加 LFE×5。'] }
+      awr_adapt: ['\u9069\u61c9\u7cbe\u901a', 'top', '\u653b\u64ca\u9069\u61c9\u6bcf 2 \u4e0b\u5347\u968e\uff0c\u63db\u76ee\u6a19\u7559\u4e00\u534a', '\u653b\u64ca\u9069\u61c9\u6bcf 2 \u4e0b\u5347\u4e00\u968e\uff08\u539f\u672c 3 \u4e0b\uff09\uff1b\u63db\u76ee\u6a19\u6642\u4fdd\u7559\u4e00\u534a\u7684\u968e\u6578\uff08\u539f\u672c\u6b78\u96f6\uff09\u3002'],
+      awr_rune: ['\u7b26\u77f3\u7cbe\u901a', 'left', '\u7b26\u77f3\u7206\u88c2\u591a\u6253 1 \u6b21\u3001\u51b7\u537b 4 \u79d2\u3001\u56de\u8840', '\u7b26\u77f3\u7206\u88c2\u591a\u6253 1 \u6b21\uff1b\u51b7\u537b 5 \u2192 4 \u79d2\uff1b\u6bcf\u6b21\u7206\u88c2\u56de\u5fa9 LFE×1 \u7684 HP\u3002'],
+      awr_ill: ['\u5e7b\u5f71\u7cbe\u901a', 'right', '\u8ff4\u907f 1 \u6b21\u5c31\u53cd\u64ca\u3001\u8ff4\u907f +5\u3001\u53cd\u64ca ×1.5', '\u8ff4\u907f 1 \u6b21\u5c31\u767c\u52d5\u5e7b\u89ba\u53cd\u64ca\uff08\u539f\u672c 2 \u6b21\uff09\uff1b\u8ff4\u907f +5\uff1b\u5e7b\u89ba\u53cd\u64ca\u50b7\u5bb3 ×1.5\u3002'],
+      awr_life: ['\u751f\u547d\u7cbe\u901a', 'bottom', 'LFE +30%\u3001\u6700\u5927 HP + LFE×5', 'LFE +30%\uff08\u539f\u672c +20%\uff09\uff1b\u6700\u5927 HP \u589e\u52a0 LFE×5\u3002'] }
   };
   try {
     if (typeof MASTERY_DATA !== 'undefined') Object.keys(MAST).forEach(function (c) {
       var list = {}; Object.keys(MAST[c]).forEach(function (id) { var m = MAST[c][id]; list[id] = { n: m[0], pos: m[1], msg: m[2], d: m[3] }; });
       var first = Object.keys(SK).find(function (id) { return SK[id].cls === c; });
-      MASTERY_DATA[c] = { logo: SK[first].img, boss: '飛龍', list: list };
+      MASTERY_DATA[c] = { logo: SK[first].img, boss: '\u98db\u9f8d', list: list };
     });
   } catch (e) { console.warn('[AFK-awaken] mastery', e); }
   H_TITAN = function (p, dmg) {   
@@ -728,7 +728,7 @@
       var sk = DB.skills[id]; if (!(sk && sk.awCls)) return oCast.apply(this, arguments);
       var p = P(); if (!p) return false;
       var r = castNow(p, id, null, true);
-      if (r !== true && !AUTO_DEPTH && !(typeof _autoCastNow !== 'undefined' && _autoCastNow)) sys('<span class="text-slate-400">' + esc(sk.n) + '：' + esc(r) + '</span>');
+      if (r !== true && !AUTO_DEPTH && !(typeof _autoCastNow !== 'undefined' && _autoCastNow)) sys('<span class="text-slate-400">' + esc(sk.n) + '\uff1a' + esc(r) + '</span>');
       return r === true;
     };
   }
@@ -745,7 +745,7 @@
   };
   hookAutoQuiet(); W.addEventListener('load', function () { setTimeout(hookAutoQuiet, 0); });
   var KEEP = { sk_sunlight: 1, sk_charm: 20 };   
-  if (typeof W.classicSkillClassLabel === 'function') { var oLab = W.classicSkillClassLabel; W.classicSkillClassLabel = function () { var p = P(); return isAw(p) ? CLS[p.cls].n + '技能' : oLab.apply(this, arguments); }; }
+  if (typeof W.classicSkillClassLabel === 'function') { var oLab = W.classicSkillClassLabel; W.classicSkillClassLabel = function () { var p = P(); return isAw(p) ? CLS[p.cls].n + '\u6280\u80fd' : oLab.apply(this, arguments); }; }
   if (typeof W.classicSkillIsClassSkill === 'function') { var oIs = W.classicSkillIsClassSkill; W.classicSkillIsClassSkill = function (sk) { var p = P(); if (isAw(p)) return !!(sk && sk.awCls === p.cls); return oIs.apply(this, arguments); }; }
 
   
@@ -759,7 +759,7 @@
       var p = P(); if (!isAw(p) || !item) return oCan.apply(this, arguments);
       var self = this, args = arguments;
       var d0 = DB.items[item.id];
-      if (p.cls === 'darkknight' && d0 && d0.type === 'wpn' && !d0.isArrow && /雙刀|鋼爪/.test(fam(item.id))) return false;   
+      if (p.cls === 'darkknight' && d0 && d0.type === 'wpn' && !d0.isArrow && /\u96d9\u5200|\u92fc\u722a/.test(fam(item.id))) return false;   
       if (asBase(p, function () { return oCan.apply(self, args); })) return true;
       var d = DB.items[item.id]; if (!d) return false;
       if (d.reqAvatar && d.reqAvatar !== p.awkAvatar) return false;
@@ -772,16 +772,16 @@
   setInterval(function () {
     try {
       var p = P(); if (!p || p.cls !== 'darkknight' || !p.eq || !p.eq.wpn) return;
-      if (!/雙刀|鋼爪/.test(fam(p.eq.wpn.id) || '')) return;
+      if (!/\u96d9\u5200|\u92fc\u722a/.test(fam(p.eq.wpn.id) || '')) return;
       var n = (DB.items[p.eq.wpn.id] || {}).n || '';
       if (typeof unequipItem === 'function') unequipItem('wpn');
-      if (typeof logSys === 'function') logSys('<span class="text-amber-300">暗黑騎士不能使用雙刀、鋼爪，' + n + ' 已卸下放回背包。</span>');
+      if (typeof logSys === 'function') logSys('<span class="text-amber-300">\u6697\u9ed1\u9a0e\u58eb\u4e0d\u80fd\u4f7f\u7528\u96d9\u5200\u3001\u92fc\u722a\uff0c' + n + ' \u5df2\u5378\u4e0b\u653e\u56de\u80cc\u5305\u3002</span>');
     } catch (e) {}
   }, 5000);
   if (typeof W.effTwoHanded === 'function') {
     var oTwo = W.effTwoHanded;
     W.effTwoHanded = function (d, id) {
-      var p = P(); if (p && p.cls === 'berserker' && learned(p, 'sk_aw_berserker_slayer') && d && d.type === 'wpn') { var f = fam(id || ''); if (f === '雙手鈍器' || f === '雙手矛') return false; }
+      var p = P(); if (p && p.cls === 'berserker' && learned(p, 'sk_aw_berserker_slayer') && d && d.type === 'wpn') { var f = fam(id || ''); if (f === '\u96d9\u624b\u920d\u5668' || f === '\u96d9\u624b\u77db') return false; }
       return oTwo.apply(this, arguments);
     };
   }
@@ -862,7 +862,7 @@
       var p = actor;
       if (isAw(p) && mine(p)) {
         m *= modsMul('dealt', p, t, v, o);
-        if (p.cls === 'paladin' && has(p, 'paladin', 'pray') && t.race && /不死|惡魔|黑暗/.test(String(t.race))) m *= 1.15;
+        if (p.cls === 'paladin' && has(p, 'paladin', 'pray') && t.race && /\u4e0d\u6b7b|\u60e1\u9b54|\u9ed1\u6697/.test(String(t.race))) m *= 1.15;
         if (p.cls === 'darkknight' && has(p, 'darkknight', 'eye') && N(t.curHp) < N(t.mhp || t.hp) * 0.3 && o.kind === 'melee' && chance(0.15)) m *= 1.5;
         if (p.cls === 'runeblade' && has(p, 'runeblade', 'weapon2')) m *= 1 + N(st(p).cnt.adapt) * 0.01;
         if (p.cls === 'berserker' && has(p, 'berserker', 'heavy') && o.kind !== 'magic') m *= 1.04;
@@ -891,7 +891,7 @@
     });
     H.on('evade', function (mob) { var p = P(); if (!isAw(p)) return; (p.skills || []).forEach(function (id) { var s = SK[id]; if (s && s.evade && s.cls === p.cls) try { s.evade(p, mob, st(p)); } catch (e) {} }); });
     H.on('kill', function (mob) { var p = P(); if (!isAw(p)) return; (p.skills || []).forEach(function (id) { var s = SK[id]; if (s && s.kill && s.cls === p.cls) try { s.kill(p, mob, st(p)); } catch (e) {} }); });
-    H.on('potion', function (def, est) { var p = P(); if (p && p.cls === 'berserker' && has(p, 'berserker', 'potion') && chance(0.2)) { heal(p, N(est)); pop(p, 'dpot', '雙重藥水', '#86efac'); } if (p && p.cls === 'paladin' && buffOn(p, 'grace')) heal(p, N(est) * 0.3); });
+    H.on('potion', function (def, est) { var p = P(); if (p && p.cls === 'berserker' && has(p, 'berserker', 'potion') && chance(0.2)) { heal(p, N(est)); pop(p, 'dpot', '\u96d9\u91cd\u85e5\u6c34', '#86efac'); } if (p && p.cls === 'paladin' && buffOn(p, 'grace')) heal(p, N(est) * 0.3); });
     H.on('tick', tick);
     return true;
   };
@@ -937,16 +937,16 @@
   var BUFKEY = { armor: 'tarmor', barrier: 'barrier', blood: 'blood' };
   
   var castNow = function (p, id, t, manual) {
-    var s = SK[id], S = st(p); if (!s || !s.run || s.cls !== p.cls) return '不是你的技能';
-    if (!learned(p, id)) return '還沒學會';
-    if (N(S.cd[id]) > now()) return '冷卻中（' + Math.ceil(N(S.cd[id]) - now()) + ' 秒）';
-    if ((controlled(p) || silenced(p)) && !s.ctrl) return '目前無法施放';
-    if (s.k === 'buf' && s.key && S.buf[BUFKEY[s.key]] > now() && !manual) return '效果還在';
-    if (s.can && !s.can(p)) return '條件不符（武器或副手）';
-    t = t || target(); if (!t && s.k === 'act' && !s.ctrl) return '沒有目標';
-    var cost = Math.ceil(N(s.mp) * (p.cls === 'thunder' && mast(p, 'awt_mag') ? 0.7 : 1)); if (N(p.mp) < cost) return 'MP 不足';
+    var s = SK[id], S = st(p); if (!s || !s.run || s.cls !== p.cls) return '\u4e0d\u662f\u4f60\u7684\u6280\u80fd';
+    if (!learned(p, id)) return '\u9084\u6c92\u5b78\u6703';
+    if (N(S.cd[id]) > now()) return '\u51b7\u537b\u4e2d\uff08' + Math.ceil(N(S.cd[id]) - now()) + ' \u79d2\uff09';
+    if ((controlled(p) || silenced(p)) && !s.ctrl) return '\u76ee\u524d\u7121\u6cd5\u65bd\u653e';
+    if (s.k === 'buf' && s.key && S.buf[BUFKEY[s.key]] > now() && !manual) return '\u6548\u679c\u9084\u5728';
+    if (s.can && !s.can(p)) return '\u689d\u4ef6\u4e0d\u7b26\uff08\u6b66\u5668\u6216\u526f\u624b\uff09';
+    t = t || target(); if (!t && s.k === 'act' && !s.ctrl) return '\u6c92\u6709\u76ee\u6a19';
+    var cost = Math.ceil(N(s.mp) * (p.cls === 'thunder' && mast(p, 'awt_mag') ? 0.7 : 1)); if (N(p.mp) < cost) return 'MP \u4e0d\u8db3';
     var ok = false; try { ok = s.run(p, t, S); } catch (e) { console.warn('[AFK-awaken] cast', id, e); }
-    if (!ok) return '條件不符';
+    if (!ok) return '\u689d\u4ef6\u4e0d\u7b26';
     p.mp = Math.max(0, N(p.mp) - cost);
     var cd = N(s.cd); if (p.cls === 'runeblade' && has(p, 'runeblade', 'fly') && /stun/.test(s.key)) cd = Math.max(1, cd - 2);
     if (p.cls === 'paladin' && s.key === 'stun' && mast(p, 'awp_stun')) cd = Math.max(1, cd - 4);
@@ -954,7 +954,7 @@
     if (p.cls === 'berserker' && s.key === 'blood' && mast(p, 'awb_blood')) cd = Math.max(1, cd - 20);
     if (p.cls === 'runeblade' && s.key === 'burst' && mast(p, 'awr_rune')) cd = Math.max(1, cd - 1);
     var cdm = modsChainCd(p, s, cd); if (cdm > 0) cd = cdm;
-    if (p.cls === 'thunder' && s.k === 'act' && mast(p, 'awt_mag') && chance(0.15)) { cd = 0; pop(p, 'mag', '電磁精通：不進冷卻', '#93c5fd'); }
+    if (p.cls === 'thunder' && s.k === 'act' && mast(p, 'awt_mag') && chance(0.15)) { cd = 0; pop(p, 'mag', '\u96fb\u78c1\u7cbe\u901a\uff1a\u4e0d\u9032\u51b7\u537b', '#93c5fd'); }
     S.cd[id] = now() + cd; S.lastCast = now();
     if (s.k === 'buf') { try { p.buffs = p.buffs || {}; p.buffs[id] = Math.round(N(s.cd) * 10); if (p === P()) recomputeStats(); } catch (e) {} }
     pop(p, 'cast', s.n, '#fde68a');
@@ -978,7 +978,7 @@
   
   var ANIM = { berserker: 'berserker', paladin: 'holy', darkknight: 'dark', runeblade: 'spell', thunder: 'thunder' };
   var animVar = function (p) {
-    var g = /女|公主/.test(String(p.awkAvatar || p.avatar || '')) ? 'f' : 'm', v = ANIM[p.cls] + '_' + g;
+    var g = /\u5973|\u516c\u4e3b/.test(String(p.awkAvatar || p.avatar || '')) ? 'f' : 'm', v = ANIM[p.cls] + '_' + g;
     if (p.cls === 'thunder') v += isSpear(wpnFam(p)) ? '_spear' : '_swordshield';
     return v;
   };
@@ -1038,7 +1038,7 @@
   
   var PORT = {};
   var portrait = function (p) {
-    var name = (/女|公主/.test(String(p.awkAvatar || p.avatar || '')) ? '女' : '男') + CLS[p.cls].n, url = 'assets/character/' + name + '.webp';
+    var name = (/\u5973|\u516c\u4e3b/.test(String(p.awkAvatar || p.avatar || '')) ? '\u5973' : '\u7537') + CLS[p.cls].n, url = 'assets/character/' + name + '.webp';
     if (PORT[url] === undefined) { PORT[url] = null; var im = new Image(); im.onload = function () { PORT[url] = true; applyPort(); }; im.onerror = function () { PORT[url] = false; }; im.src = url; }
     return PORT[url] ? url : null;
   };
@@ -1059,7 +1059,7 @@
     if (typeof CREATION_CLASS_ANIM_FRAMES !== 'undefined') Object.keys(CLS).forEach(function (c) { ['m', 'f'].forEach(function (g) { CREATION_CLASS_ANIM_FRAMES['aw_' + c + '_' + g] = [0, 71]; }); });
     if (typeof W.loadStartKeyFromSummary === 'function') {
       var oKey = W.loadStartKeyFromSummary;
-      W.loadStartKeyFromSummary = function (sum) { if (sum && CLS[sum.rawCls]) return 'aw_' + sum.rawCls + '_' + (/女|公主/.test(String(sum.avatar || '')) ? 'f' : 'm'); return oKey.apply(this, arguments); };
+      W.loadStartKeyFromSummary = function (sum) { if (sum && CLS[sum.rawCls]) return 'aw_' + sum.rawCls + '_' + (/\u5973|\u516c\u4e3b/.test(String(sum.avatar || '')) ? 'f' : 'm'); return oKey.apply(this, arguments); };
       (0, eval)('loadStartKeyFromSummary = window.loadStartKeyFromSummary');
     }
     
@@ -1073,8 +1073,8 @@
   
   var NPC_ID = 'npc_afk_awaken', TOWN = 'town_sherine', SPR_KEY = 'awaken';   
   try {
-    var npc = { id: NPC_ID, n: '覺醒導師 伊瑟拉', title: '職業覺醒', type: 'quest', classicHide: true,
-      d: '守著席琳神殿深處的古老祭壇。她說，三段輪迴的魂魄疊在一起，就能讓一個職業醒來，成為另一種存在。' };
+    var npc = { id: NPC_ID, n: '\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9', title: '\u8077\u696d\u89ba\u9192', type: 'quest', classicHide: true,
+      d: '\u5b88\u8457\u5e2d\u7433\u795e\u6bbf\u6df1\u8655\u7684\u53e4\u8001\u796d\u58c7\u3002\u5979\u8aaa\uff0c\u4e09\u6bb5\u8f2a\u8ff4\u7684\u9b42\u9b44\u758a\u5728\u4e00\u8d77\uff0c\u5c31\u80fd\u8b93\u4e00\u500b\u8077\u696d\u9192\u4f86\uff0c\u6210\u70ba\u53e6\u4e00\u7a2e\u5b58\u5728\u3002' };
     var L = W.__afkLore; if (L && L.addNpc) L.addNpc(TOWN, npc, SPR_KEY, null); else if (DB.towns && DB.towns[TOWN]) DB.towns[TOWN].npcs.push(npc);
     if (typeof NPC_SPR !== 'undefined') NPC_SPR.awaken = Object.assign({ g: 'awaken', f: 1 }, NPC_SPR.awaken, { shadow: false });
     if (typeof NPC_SPR_FIXED !== 'undefined') NPC_SPR_FIXED[NPC_ID] = SPR_KEY;
@@ -1090,24 +1090,24 @@
     return out;
   };
   var gate = function (p) {
-    if (!p) return '請先進入遊戲。';
-    if (p.classicMode) return '經典模式沒有職業覺醒。';
-    if (isAw(p)) return '已經覺醒了。';
-    if (!BY_BASE[p.cls]) return BASE_N[p.cls] + '目前沒有覺醒職業。';
-    if (p.dead) return '死亡時不能覺醒。';
-    if ((p.allies || []).length) return '請先解除所有傭兵僱用。';
+    if (!p) return '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002';
+    if (p.classicMode) return '\u7d93\u5178\u6a21\u5f0f\u6c92\u6709\u8077\u696d\u89ba\u9192\u3002';
+    if (isAw(p)) return '\u5df2\u7d93\u89ba\u9192\u4e86\u3002';
+    if (!BY_BASE[p.cls]) return BASE_N[p.cls] + '\u76ee\u524d\u6c92\u6709\u89ba\u9192\u8077\u696d\u3002';
+    if (p.dead) return '\u6b7b\u4ea1\u6642\u4e0d\u80fd\u89ba\u9192\u3002';
+    if ((p.allies || []).length) return '\u8acb\u5148\u89e3\u9664\u6240\u6709\u50ad\u5175\u50f1\u7528\u3002';
 
     return '';
   };
   var awaken = function () {
     var p = P(), g = gate(p); if (g) return Promise.reject(Error(g));
-    var LC = W.LineageClasses; if (!LC || !LC.commit) return Promise.reject(Error('魂魄簿還沒準備好，請重新整理。'));
+    var LC = W.LineageClasses; if (!LC || !LC.commit) return Promise.reject(Error('\u9b42\u9b44\u7c3f\u9084\u6c92\u6e96\u5099\u597d\uff0c\u8acb\u91cd\u65b0\u6574\u7406\u3002'));
     var to = BY_BASE[p.cls], C = CLS[to];
-    return LC.commit('職業覺醒：' + C.n, function (q, v) {
-      var souls = pickSouls(q, v); if (souls.some(function (s) { return !s; })) throw Error('魂魄不足：需要' + BASE_N[q.cls] + ' 0 轉 Lv100 魂魄 5 顆。');
+    return LC.commit('\u8077\u696d\u89ba\u9192\uff1a' + C.n, function (q, v) {
+      var souls = pickSouls(q, v); if (souls.some(function (s) { return !s; })) throw Error('\u9b42\u9b44\u4e0d\u8db3\uff1a\u9700\u8981' + BASE_N[q.cls] + ' 0 \u8f49 Lv100 \u9b42\u9b44 5 \u9846\u3002');
       var ids = souls.map(function (s) { return s.id; });
       v.souls = v.souls.filter(function (s) { return ids.indexOf(s.id) < 0; }); ids.forEach(function (id) { v.spent[id] = Date.now(); }); v.revision = N(v.revision) + 1;
-      var female = /女|公主/.test(String(q.avatar || ''));
+      var female = /\u5973|\u516c\u4e3b/.test(String(q.avatar || ''));
       q.awkFrom = q.cls; q.awkAvatar = q.avatar; q.awkAt = Date.now();
       q.cls = to; q.avatar = C.av[female ? 1 : 0];
       var a = C.start; q.base = { str: a.str, dex: a.dex, con: a.con, int: a.int, wis: a.wis, cha: a.cha }; q.base[a.put] += a.pts;
@@ -1121,7 +1121,7 @@
       
       var doc = null; try { doc = JSON.parse(saveStateJson()); } catch (e) {}
       try { if (typeof loadGame === 'function' && typeof currentSlot !== 'undefined') loadGame(currentSlot); } catch (e) { console.warn('[AFK-awaken] reload', e); }
-      sys('<span class="text-amber-300 font-bold">✨ 覺醒成功！你成為了「' + C.n + '」。等級回到 1，重新開始吧。</span>');
+      sys('<span class="text-amber-300 font-bold">\u2728 \u89ba\u9192\u6210\u529f\uff01\u4f60\u6210\u70ba\u4e86\u300c' + C.n + '\u300d\u3002\u7b49\u7d1a\u56de\u5230 1\uff0c\u91cd\u65b0\u958b\u59cb\u5427\u3002</span>');
       return rec;
     });
   };
@@ -1132,7 +1132,7 @@
       var r = p.afkFinal; if (!r || typeof r !== 'object' || r.pending) return;
       if (N(r.at) && N(p.awkAt) && N(r.at) > N(p.awkAt)) return;   
       p.afkFinalPreAwk = r; p.afkFinal = null;
-      sys('<span class="text-amber-300">覺醒後重新開始：死亡女神的一轉挑戰要再打一次（覺醒前的紀錄已清除）。</span>');
+      sys('<span class="text-amber-300">\u89ba\u9192\u5f8c\u91cd\u65b0\u958b\u59cb\uff1a\u6b7b\u4ea1\u5973\u795e\u7684\u4e00\u8f49\u6311\u6230\u8981\u518d\u6253\u4e00\u6b21\uff08\u89ba\u9192\u524d\u7684\u7d00\u9304\u5df2\u6e05\u9664\uff09\u3002</span>');
       try { calcStats(); updateUI(); saveGame(); } catch (e) {}
     } catch (e) {}
   };
@@ -1155,7 +1155,7 @@
   var XT = function () { return (W.__afkAwaken && W.__afkAwaken.tabs) || []; };
   var TEST = W.__FB5_TEST_BUILD === true;   
   var gm = function (act, arg) {
-    var p = P(); if (!p) return '請先進入遊戲。';
+    var p = P(); if (!p) return '\u8acb\u5148\u9032\u5165\u904a\u6232\u3002';
     if (act === 'souls') {
       var v = W.LineageClasses.vault(), base = isAw(p) ? CLS[p.cls].base : p.cls, n = 0;
       (isAw(p) ? [0, 1, 2] : [0, 0, 0, 0, 0]).forEach(function (r, ix) {
@@ -1163,23 +1163,23 @@
         if (isAw(p) && (v.souls || []).some(function (x) { return x.cls === base && N(x.rebirth) === r; })) return;
         if (v.souls.length >= 8) return;
         var id = 'gm-' + Date.now() + '-' + ix, idt = 'gm|' + id;
-        v.sealed[idt] = id; v.souls.push({ id: id, identity: idt, name: '測試魂魄' + r + '轉', cls: base, level: 100, rebirth: r, classic: !!p.classicMode, sealedAt: Date.now(), sourceSlot: 0 }); n++;
+        v.sealed[idt] = id; v.souls.push({ id: id, identity: idt, name: '\u6e2c\u8a66\u9b42\u9b44' + r + '\u8f49', cls: base, level: 100, rebirth: r, classic: !!p.classicMode, sealedAt: Date.now(), sourceSlot: 0 }); n++;
       });
       v.revision = N(v.revision) + 1; localStorage.setItem(W.LineageClasses.KEY, JSON.stringify(v));
-      return '補了 ' + n + ' 顆測試魂魄（' + BASE_N[base] + '）。' + (v.souls.length >= 8 ? '魂魄簿滿了的話先解除一些。' : '');
+      return '\u88dc\u4e86 ' + n + ' \u9846\u6e2c\u8a66\u9b42\u9b44\uff08' + BASE_N[base] + '\uff09\u3002' + (v.souls.length >= 8 ? '\u9b42\u9b44\u7c3f\u6eff\u4e86\u7684\u8a71\u5148\u89e3\u9664\u4e00\u4e9b\u3002' : '');
     }
     if (act === 'lv' || act === 'gold') {   
       var lv = N(arg);
-      return W.LineageClasses.commit('測試工具：' + (act === 'lv' ? '等級 ' + lv : '金幣'), function (q) {
+      return W.LineageClasses.commit('\u6e2c\u8a66\u5de5\u5177\uff1a' + (act === 'lv' ? '\u7b49\u7d1a ' + lv : '\u91d1\u5e63'), function (q) {
         if (act === 'gold') q.gold = N(q.gold) + 100000000;
         else { q.lv = lv; q.exp = 0; var spent = 0; Object.keys(q.alloc || {}).forEach(function (k) { spent += N(q.alloc[k]); }); q.bonus = Math.max(0, Math.max(0, lv - 49) - spent); }
         return { player: q };
-      }).then(function () { try { loadGame(currentSlot); } catch (e) {} var r = P(); try { calcStats(); r.hp = r.mhp; r.mp = r.mmp; } catch (e) {} return act === 'lv' ? '等級設為 ' + lv + '（可分配點數 ' + r.bonus + '）。' : '金幣 +1 億。'; });
+      }).then(function () { try { loadGame(currentSlot); } catch (e) {} var r = P(); try { calcStats(); r.hp = r.mhp; r.mp = r.mmp; } catch (e) {} return act === 'lv' ? '\u7b49\u7d1a\u8a2d\u70ba ' + lv + '\uff08\u53ef\u5206\u914d\u9ede\u6578 ' + r.bonus + '\uff09\u3002' : '\u91d1\u5e63 +1 \u5104\u3002'; });
     }
-    if (act === 'learn') { if (!isAw(p)) return '要先覺醒。'; var c = 0; Object.keys(SK).forEach(function (id) { if (SK[id].cls === p.cls && p.skills.indexOf(id) < 0) { p.skills.push(id); c++; } }); calcStats(); try { renderTabs(); renderSkillSelects(); } catch (e) {} return '學會 ' + c + ' 個技能。'; }
-    if (act === 'books') { var cls = isAw(p) ? p.cls : BY_BASE[p.cls]; if (!cls) return '這個職業沒有覺醒。'; Object.keys(SK).forEach(function (id) { if (SK[id].cls === cls) gainItem(SK[id].book, 1); }); return '給了' + CLS[cls].n + '的全部技能書。'; }
-    if (act === 'full') { calcStats(); p.hp = p.mhp; p.mp = p.mmp; return 'HP、MP 回滿。'; }
-    if (act === 'unaw') { return '要取消覺醒，請在測試版重新匯入備份。'; }
+    if (act === 'learn') { if (!isAw(p)) return '\u8981\u5148\u89ba\u9192\u3002'; var c = 0; Object.keys(SK).forEach(function (id) { if (SK[id].cls === p.cls && p.skills.indexOf(id) < 0) { p.skills.push(id); c++; } }); calcStats(); try { renderTabs(); renderSkillSelects(); } catch (e) {} return '\u5b78\u6703 ' + c + ' \u500b\u6280\u80fd\u3002'; }
+    if (act === 'books') { var cls = isAw(p) ? p.cls : BY_BASE[p.cls]; if (!cls) return '\u9019\u500b\u8077\u696d\u6c92\u6709\u89ba\u9192\u3002'; Object.keys(SK).forEach(function (id) { if (SK[id].cls === cls) gainItem(SK[id].book, 1); }); return '\u7d66\u4e86' + CLS[cls].n + '\u7684\u5168\u90e8\u6280\u80fd\u66f8\u3002'; }
+    if (act === 'full') { calcStats(); p.hp = p.mhp; p.mp = p.mmp; return 'HP\u3001MP \u56de\u6eff\u3002'; }
+    if (act === 'unaw') { return '\u8981\u53d6\u6d88\u89ba\u9192\uff0c\u8acb\u5728\u6e2c\u8a66\u7248\u91cd\u65b0\u532f\u5165\u5099\u4efd\u3002'; }
     return '';
   };
   var render = function (box) {
@@ -1188,55 +1188,55 @@
     
     var p = P();
     if (!isAw(p) && (ui.tab === 'books' || ui.tab === 'auto')) ui.tab = 'awaken';   
-    var h = '<div class="afk-ax" id="afk-awk"><p class="ax-lore">「三段輪迴的魂魄疊在一起，就能讓一個職業醒來。」</p>';
-    h += '<div class="ax-filter">' + [['awaken', '職業覺醒']].concat(isAw(p) ? [['books', '技能書'], ['auto', '自動施放']] : []).concat(XT().filter(function (x) { return !x.show || x.show(p); }).map(function (x) { return [x.id, x.label]; })).concat(TEST ? [['gm', '測試工具']] : []).map(function (x) { return '<button type="button" data-aw-tab="' + x[0] + '"' + (ui.tab === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
+    var h = '<div class="afk-ax" id="afk-awk"><p class="ax-lore">\u300c\u4e09\u6bb5\u8f2a\u8ff4\u7684\u9b42\u9b44\u758a\u5728\u4e00\u8d77\uff0c\u5c31\u80fd\u8b93\u4e00\u500b\u8077\u696d\u9192\u4f86\u3002\u300d</p>';
+    h += '<div class="ax-filter">' + [['awaken', '\u8077\u696d\u89ba\u9192']].concat(isAw(p) ? [['books', '\u6280\u80fd\u66f8'], ['auto', '\u81ea\u52d5\u65bd\u653e']] : []).concat(XT().filter(function (x) { return !x.show || x.show(p); }).map(function (x) { return [x.id, x.label]; })).concat(TEST ? [['gm', '\u6e2c\u8a66\u5de5\u5177']] : []).map(function (x) { return '<button type="button" data-aw-tab="' + x[0] + '"' + (ui.tab === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
     if (ui.tab === 'awaken') {
-      h += '<div class="ax-h">可以覺醒的職業</div>';
-      Object.keys(CLS).forEach(function (k) { var c = CLS[k]; h += '<div class="ax-row' + (p && p.cls === c.base ? '' : ' off') + '"><div class="ax-main"><div><div class="ax-name">' + esc(BASE_N[c.base]) + ' → ' + esc(c.n) + '</div><div class="ax-desc">主要屬性：' + esc(c.main) + '；能拿：' + esc(WEAPONS[k].join('、')) + '、盾、臂甲（本職裝備也能穿）</div></div></div></div>'; });
+      h += '<div class="ax-h">\u53ef\u4ee5\u89ba\u9192\u7684\u8077\u696d</div>';
+      Object.keys(CLS).forEach(function (k) { var c = CLS[k]; h += '<div class="ax-row' + (p && p.cls === c.base ? '' : ' off') + '"><div class="ax-main"><div><div class="ax-name">' + esc(BASE_N[c.base]) + ' \u2192 ' + esc(c.n) + '</div><div class="ax-desc">\u4e3b\u8981\u5c6c\u6027\uff1a' + esc(c.main) + '\uff1b\u80fd\u62ff\uff1a' + esc(WEAPONS[k].join('\u3001')) + '\u3001\u76fe\u3001\u81c2\u7532\uff08\u672c\u8077\u88dd\u5099\u4e5f\u80fd\u7a7f\uff09</div></div></div></div>'; });
       var g = gate(p);
       if (!g) {
         var v = null, souls = []; try { v = W.LineageClasses.vault(); souls = pickSouls(p, v); } catch (e) { g = e.message; }
-        h += '<div class="ax-h">需要的魂魄（魂魄簿）</div>';
-        need(p).forEach(function (q, i) { var s = souls[i]; h += '<div class="ax-desc">' + esc(BASE_N[q.cls]) + ' ' + q.rebirth + ' 轉 Lv100：' + (s ? '<span class="ok">✔ ' + esc(s.name) + '（Lv' + s.level + '）</span>' : '<span class="no">✘ 沒有</span>') + '</div>'; });
-        h += '<div class="ax-note">覺醒後：等級回到 1、0 轉，本職技能、魔法（日光術、迷魅術保留）、精通、職業進化、技能強化（薇爾娜的三個階段）、天賦與巔峰全部移除；背包與裝備保留。五顆魂魄會用掉。這個角色如果正被別人僱用為傭兵，會以覺醒後的樣子出戰（第一期傭兵還沒有覺醒技能）。</div>';
+        h += '<div class="ax-h">\u9700\u8981\u7684\u9b42\u9b44\uff08\u9b42\u9b44\u7c3f\uff09</div>';
+        need(p).forEach(function (q, i) { var s = souls[i]; h += '<div class="ax-desc">' + esc(BASE_N[q.cls]) + ' ' + q.rebirth + ' \u8f49 Lv100\uff1a' + (s ? '<span class="ok">\u2714 ' + esc(s.name) + '\uff08Lv' + s.level + '\uff09</span>' : '<span class="no">\u2718 \u6c92\u6709</span>') + '</div>'; });
+        h += '<div class="ax-note">\u89ba\u9192\u5f8c\uff1a\u7b49\u7d1a\u56de\u5230 1\u30010 \u8f49\uff0c\u672c\u8077\u6280\u80fd\u3001\u9b54\u6cd5\uff08\u65e5\u5149\u8853\u3001\u8ff7\u9b45\u8853\u4fdd\u7559\uff09\u3001\u7cbe\u901a\u3001\u8077\u696d\u9032\u5316\u3001\u6280\u80fd\u5f37\u5316\uff08\u8587\u723e\u5a1c\u7684\u4e09\u500b\u968e\u6bb5\uff09\u3001\u5929\u8ce6\u8207\u5dd4\u5cf0\u5168\u90e8\u79fb\u9664\uff1b\u80cc\u5305\u8207\u88dd\u5099\u4fdd\u7559\u3002\u4e94\u9846\u9b42\u9b44\u6703\u7528\u6389\u3002\u9019\u500b\u89d2\u8272\u5982\u679c\u6b63\u88ab\u5225\u4eba\u50f1\u7528\u70ba\u50ad\u5175\uff0c\u6703\u4ee5\u89ba\u9192\u5f8c\u7684\u6a23\u5b50\u51fa\u6230\uff08\u7b2c\u4e00\u671f\u50ad\u5175\u9084\u6c92\u6709\u89ba\u9192\u6280\u80fd\uff09\u3002</div>';
         var ready = souls.length === 5 && souls.every(Boolean);
-        h += '<div class="ax-act" style="margin-top:8px"><button type="button" data-aw-go="1"' + (ready ? '' : ' disabled') + '>' + (ui.arm ? '再按一次確認覺醒成「' + esc(CLS[BY_BASE[p.cls]].n) + '」' : '覺醒成「' + esc(CLS[BY_BASE[p.cls]].n) + '」') + '</button></div>';
+        h += '<div class="ax-act" style="margin-top:8px"><button type="button" data-aw-go="1"' + (ready ? '' : ' disabled') + '>' + (ui.arm ? '\u518d\u6309\u4e00\u6b21\u78ba\u8a8d\u89ba\u9192\u6210\u300c' + esc(CLS[BY_BASE[p.cls]].n) + '\u300d' : '\u89ba\u9192\u6210\u300c' + esc(CLS[BY_BASE[p.cls]].n) + '\u300d') + '</button></div>';
       }
       if (g) h += '<div class="ax-err">' + esc(g) + '</div>';
     } else if (XT().some(function (x) { return x.id === ui.tab; })) {
       try { h += XT().find(function (x) { return x.id === ui.tab; }).render(p); } catch (er) { h += '<div class="ax-err">' + esc(er.message) + '</div>'; }
     } else if (ui.tab === 'auto') {
       var au = p.awkAuto || {};
-      h += '<div class="ax-h">自動施放（打勾的主動、增益技能在戰鬥中自動放）</div><div class="ax-note">也可以放進 F5～F12 熱鍵手動按，或在技能設定選成「攻擊技能」。</div>';
+      h += '<div class="ax-h">\u81ea\u52d5\u65bd\u653e\uff08\u6253\u52fe\u7684\u4e3b\u52d5\u3001\u589e\u76ca\u6280\u80fd\u5728\u6230\u9b25\u4e2d\u81ea\u52d5\u653e\uff09</div><div class="ax-note">\u4e5f\u53ef\u4ee5\u653e\u9032 F5\uff5eF12 \u71b1\u9375\u624b\u52d5\u6309\uff0c\u6216\u5728\u6280\u80fd\u8a2d\u5b9a\u9078\u6210\u300c\u653b\u64ca\u6280\u80fd\u300d\u3002</div>';
       Object.keys(SK).filter(function (id) { return SK[id].cls === p.cls && SK[id].run && learned(p, id); }).sort(function (a, b) { return SK[a].lv - SK[b].lv; }).forEach(function (id) {
-        var s = SK[id]; h += '<label class="ax-row" style="cursor:pointer"><div class="ax-main"><div class="ax-ico sm"><img src="' + esc(s.img) + '"></div><div><div class="ax-name">' + esc(s.n) + '</div><div class="ax-note">MP ' + s.mp + '，冷卻 ' + s.cd + ' 秒</div></div></div><input type="checkbox" data-aw-auto="' + esc(id) + '"' + (au[id] === false ? '' : ' checked') + ' style="width:20px;height:20px"></label>';
+        var s = SK[id]; h += '<label class="ax-row" style="cursor:pointer"><div class="ax-main"><div class="ax-ico sm"><img src="' + esc(s.img) + '"></div><div><div class="ax-name">' + esc(s.n) + '</div><div class="ax-note">MP ' + s.mp + '\uff0c\u51b7\u537b ' + s.cd + ' \u79d2</div></div></div><input type="checkbox" data-aw-auto="' + esc(id) + '"' + (au[id] === false ? '' : ' checked') + ' style="width:20px;height:20px"></label>';
       });
     } else if (ui.tab === 'gm') {
-      h += '<div class="ax-h">測試工具（只有本機測試版有）</div><div class="ax-act" style="flex-wrap:wrap;gap:6px">'
-        + '<button type="button" data-aw-gm="souls">補魂魄</button><button type="button" data-aw-gm="books">給全部技能書</button><button type="button" data-aw-gm="learn">學會全部技能</button>'
-        + [1, 30, 50, 60, 70, 80, 100].map(function (l) { return '<button type="button" data-aw-gm="lv" data-aw-arg="' + l + '">等級 ' + l + '</button>'; }).join('')
-        + '<button type="button" data-aw-gm="gold">金幣 +1 億</button><button type="button" data-aw-gm="full">HP／MP 回滿</button></div>'
-        + '<div class="ax-note">補魂魄後回「職業覺醒」分頁就能覺醒。設等級會把經驗歸零，Lv50 以上給對應的可分配點數。</div>';
+      h += '<div class="ax-h">\u6e2c\u8a66\u5de5\u5177\uff08\u53ea\u6709\u672c\u6a5f\u6e2c\u8a66\u7248\u6709\uff09</div><div class="ax-act" style="flex-wrap:wrap;gap:6px">'
+        + '<button type="button" data-aw-gm="souls">\u88dc\u9b42\u9b44</button><button type="button" data-aw-gm="books">\u7d66\u5168\u90e8\u6280\u80fd\u66f8</button><button type="button" data-aw-gm="learn">\u5b78\u6703\u5168\u90e8\u6280\u80fd</button>'
+        + [1, 30, 50, 60, 70, 80, 100].map(function (l) { return '<button type="button" data-aw-gm="lv" data-aw-arg="' + l + '">\u7b49\u7d1a ' + l + '</button>'; }).join('')
+        + '<button type="button" data-aw-gm="gold">\u91d1\u5e63 +1 \u5104</button><button type="button" data-aw-gm="full">HP\uff0fMP \u56de\u6eff</button></div>'
+        + '<div class="ax-note">\u88dc\u9b42\u9b44\u5f8c\u56de\u300c\u8077\u696d\u89ba\u9192\u300d\u5206\u9801\u5c31\u80fd\u89ba\u9192\u3002\u8a2d\u7b49\u7d1a\u6703\u628a\u7d93\u9a57\u6b78\u96f6\uff0cLv50 \u4ee5\u4e0a\u7d66\u5c0d\u61c9\u7684\u53ef\u5206\u914d\u9ede\u6578\u3002</div>';
     } else {
       var cls = isAw(p) ? p.cls : BY_BASE[p && p.cls] || 'thunder';
-      h += '<div class="ax-h">' + esc(CLS[cls].n) + '的一般技能書</div>';
-      Object.keys(SK).filter(function (id) { return SK[id].cls === cls && SK[id].tier === '一般'; }).sort(function (a, b) { return SK[a].lv - SK[b].lv; }).forEach(function (id) {
+      h += '<div class="ax-h">' + esc(CLS[cls].n) + '\u7684\u4e00\u822c\u6280\u80fd\u66f8</div>';
+      Object.keys(SK).filter(function (id) { return SK[id].cls === cls && SK[id].tier === '\u4e00\u822c'; }).sort(function (a, b) { return SK[a].lv - SK[b].lv; }).forEach(function (id) {
         var s = SK[id], it = DB.items[s.book], got = learned(p, id);
-        h += '<div class="ax-row"><div class="ax-main"><div class="ax-ico"><img src="' + esc(s.img) + '"></div><div><div class="ax-name">' + esc(s.n) + ' <span class="ax-note">Lv' + s.lv + '・' + esc({ act: '主動', pas: '被動', buf: '增益' }[s.k]) + '</span></div><div class="ax-desc">' + esc(s.desc) + '</div></div></div><div class="ax-act">' + (got ? '<span class="ok">已學會</span>' : '<button type="button" data-aw-buy="' + esc(s.book) + '">' + it.p.toLocaleString() + ' 金幣</button>') + '</div></div>';
+        h += '<div class="ax-row"><div class="ax-main"><div class="ax-ico"><img src="' + esc(s.img) + '"></div><div><div class="ax-name">' + esc(s.n) + ' <span class="ax-note">Lv' + s.lv + '\u30fb' + esc({ act: '\u4e3b\u52d5', pas: '\u88ab\u52d5', buf: '\u589e\u76ca' }[s.k]) + '</span></div><div class="ax-desc">' + esc(s.desc) + '</div></div></div><div class="ax-act">' + (got ? '<span class="ok">\u5df2\u5b78\u6703</span>' : '<button type="button" data-aw-buy="' + esc(s.book) + '">' + it.p.toLocaleString() + ' \u91d1\u5e63</button>') + '</div></div>';
       });
-      h += '<div class="ax-h">英雄技能書（王掉落）</div>';
-      Object.keys(HERO_DROP[cls]).forEach(function (k) { var s = SK['sk_aw_' + cls + '_' + k]; if (s) h += '<div class="ax-desc">' + esc(s.n) + '（Lv' + s.lv + '）：' + esc(HERO_DROP[cls][k]) + '</div>'; });
-      h += '<div class="ax-h">傳說技能書（Lv80 以上的王掉落；學習另外消耗時空材料六種各 300）</div>';
-      Object.keys(LEG_DROP[cls]).forEach(function (k) { var s = SK['sk_aw_' + cls + '_' + k]; if (s) h += '<div class="ax-desc">' + esc(s.n) + '（Lv' + s.lv + '）：' + esc(LEG_DROP[cls][k]) + (learned(p, s.id) ? ' <span class="ok">已學會</span>' : '') + '</div>'; });
-      h += '<div class="ax-h">神話技能書（只有次元裂縫難度的副本會掉；學習另外消耗異化次元結晶 500、裂縫碎光 1,000）</div>';
-      Object.keys(SK).filter(function (id) { return SK[id].cls === cls && SK[id].tier === '神話'; }).forEach(function (id) { var s = SK[id]; h += '<div class="ax-desc">' + esc(s.n) + '（Lv' + s.lv + '）：' + esc(s.desc) + (learned(p, id) ? ' <span class="ok">已學會</span>' : '') + '</div>'; });
+      h += '<div class="ax-h">\u82f1\u96c4\u6280\u80fd\u66f8\uff08\u738b\u6389\u843d\uff09</div>';
+      Object.keys(HERO_DROP[cls]).forEach(function (k) { var s = SK['sk_aw_' + cls + '_' + k]; if (s) h += '<div class="ax-desc">' + esc(s.n) + '\uff08Lv' + s.lv + '\uff09\uff1a' + esc(HERO_DROP[cls][k]) + '</div>'; });
+      h += '<div class="ax-h">\u50b3\u8aaa\u6280\u80fd\u66f8\uff08Lv80 \u4ee5\u4e0a\u7684\u738b\u6389\u843d\uff1b\u5b78\u7fd2\u53e6\u5916\u6d88\u8017\u6642\u7a7a\u6750\u6599\u516d\u7a2e\u5404 300\uff09</div>';
+      Object.keys(LEG_DROP[cls]).forEach(function (k) { var s = SK['sk_aw_' + cls + '_' + k]; if (s) h += '<div class="ax-desc">' + esc(s.n) + '\uff08Lv' + s.lv + '\uff09\uff1a' + esc(LEG_DROP[cls][k]) + (learned(p, s.id) ? ' <span class="ok">\u5df2\u5b78\u6703</span>' : '') + '</div>'; });
+      h += '<div class="ax-h">\u795e\u8a71\u6280\u80fd\u66f8\uff08\u53ea\u6709\u6b21\u5143\u88c2\u7e2b\u96e3\u5ea6\u7684\u526f\u672c\u6703\u6389\uff1b\u5b78\u7fd2\u53e6\u5916\u6d88\u8017\u7570\u5316\u6b21\u5143\u7d50\u6676 500\u3001\u88c2\u7e2b\u788e\u5149 1,000\uff09</div>';
+      Object.keys(SK).filter(function (id) { return SK[id].cls === cls && SK[id].tier === '\u795e\u8a71'; }).forEach(function (id) { var s = SK[id]; h += '<div class="ax-desc">' + esc(s.n) + '\uff08Lv' + s.lv + '\uff09\uff1a' + esc(s.desc) + (learned(p, id) ? ' <span class="ok">\u5df2\u5b78\u6703</span>' : '') + '</div>'; });
     }
     h += '<div class="ax-err">' + esc(ui.err) + '</div><div class="ax-msg">' + esc(ui.msg) + '</div></div>';
     box.innerHTML = (W.__afkDmgLabel && W.__afkDmgLabel.html ? W.__afkDmgLabel.html(h) : h); ui.box = box;   
   };
   var hook = function () {
     var K = W.__afkNpcKit;
-    if (K && K.hookNpc) K.hookNpc(NPC_ID, '覺醒導師 伊瑟拉', '職業覺醒', render);
+    if (K && K.hookNpc) K.hookNpc(NPC_ID, '\u89ba\u9192\u5c0e\u5e2b \u4f0a\u745f\u62c9', '\u8077\u696d\u89ba\u9192', render);
   };
   if (W.__afkNpcKit) hook(); else W.addEventListener('load', hook);
   document.addEventListener('click', function (e) {
@@ -1255,7 +1255,7 @@
     if (b.hasAttribute('data-aw-tab')) { ui.tab = b.getAttribute('data-aw-tab'); ui.arm = false; render(ui.box); return; }
     if (b.hasAttribute('data-aw-gm') && TEST) {
       var done = function (m) { ui.msg = m; try { updateUI(); saveGame(); } catch (er) {} render(ui.box); };
-      try { var r = gm(b.getAttribute('data-aw-gm'), b.getAttribute('data-aw-arg')); if (r && r.then) { ui.msg = '處理中…'; render(ui.box); r.then(done, function (er) { ui.err = er.message || String(er); render(ui.box); }); } else done(r); } catch (er) { ui.err = er.message; render(ui.box); }
+      try { var r = gm(b.getAttribute('data-aw-gm'), b.getAttribute('data-aw-arg')); if (r && r.then) { ui.msg = '\u8655\u7406\u4e2d\u2026'; render(ui.box); r.then(done, function (er) { ui.err = er.message || String(er); render(ui.box); }); } else done(r); } catch (er) { ui.err = er.message; render(ui.box); }
       return;
     }
     if (b.hasAttribute('data-aw-buy')) {
@@ -1263,15 +1263,15 @@
       if (!p || !it) return;
       
       var bsk = it.sk && SK[it.sk];
-      if (!isAw(p) || !bsk || bsk.book !== id || bsk.cls !== p.cls || bsk.tier !== '一般' || !(N(it.p) > 0)) { ui.err = '這裡只賣你覺醒職業的一般技能書。'; render(ui.box); return; }
-      if (N(p.gold) < N(it.p)) { ui.err = '金幣不足。'; render(ui.box); return; }
+      if (!isAw(p) || !bsk || bsk.book !== id || bsk.cls !== p.cls || bsk.tier !== '\u4e00\u822c' || !(N(it.p) > 0)) { ui.err = '\u9019\u88e1\u53ea\u8ce3\u4f60\u89ba\u9192\u8077\u696d\u7684\u4e00\u822c\u6280\u80fd\u66f8\u3002'; render(ui.box); return; }
+      if (N(p.gold) < N(it.p)) { ui.err = '\u91d1\u5e63\u4e0d\u8db3\u3002'; render(ui.box); return; }
       p.gold -= it.p; try { gainItem(id, 1); } catch (er) {}
-      ui.msg = '買了「' + it.n + '」，在背包裡使用就能學會。'; try { updateUI(); } catch (er) {} render(ui.box); return;
+      ui.msg = '\u8cb7\u4e86\u300c' + it.n + '\u300d\uff0c\u5728\u80cc\u5305\u88e1\u4f7f\u7528\u5c31\u80fd\u5b78\u6703\u3002'; try { updateUI(); } catch (er) {} render(ui.box); return;
     }
     if (b.hasAttribute('data-aw-go')) {
       if (!ui.arm) { ui.arm = true; render(ui.box); setTimeout(function () { ui.arm = false; }, 5000); return; }
       ui.arm = false; b.disabled = true;
-      awaken().then(function () { ui.msg = '覺醒完成。'; render(ui.box); }, function (er) { ui.err = er.message || String(er); render(ui.box); });
+      awaken().then(function () { ui.msg = '\u89ba\u9192\u5b8c\u6210\u3002'; render(ui.box); }, function (er) { ui.err = er.message || String(er); render(ui.box); });
     }
   }, true);
 })();

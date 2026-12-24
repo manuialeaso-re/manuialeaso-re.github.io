@@ -16,7 +16,7 @@ function _elfSpiritKingOverride(sm, owner) {
     const spec = _spiritSpec(sm.skId, sm.ele, king);
     sm.dmgDice = spec.dice; sm.elemScale = spec.scale; sm.dmgMult = spec.dmgMult;
     sm.mrPenBase = spec.mrPenBase; sm.hitLvOff = spec.hitLvOff; sm.interval = spec.aspd;
-    if (king && typeof SPIRIT_ELE_ZH !== 'undefined' && sm.ele && SPIRIT_ELE_ZH[sm.ele]) sm.n = '夥伴：' + SPIRIT_ELE_ZH[sm.ele] + '之精靈王';
+    if (king && typeof SPIRIT_ELE_ZH !== 'undefined' && sm.ele && SPIRIT_ELE_ZH[sm.ele]) sm.n = '\u5925\u4f34\uff1a' + SPIRIT_ELE_ZH[sm.ele] + '\u4e4b\u7cbe\u9748\u738b';
     sm._king = king;   
     sm.form = sm.n || sm.form;
     return sm;
@@ -54,7 +54,7 @@ function summonAttack(sm, owner, selected) {
     
     if((sm.skId === 'sk_elf_summon' || sm.skId === 'sk_elf_summon2') && typeof spiritAttackOnce === 'function') {
         let _st = selected || _petPickTarget(sm); if(!_st) return;
-        sm.form = sm.form || sm.n || '屬性精靈';
+        sm.form = sm.form || sm.n || '\u5c6c\u6027\u7cbe\u9748';
         sm._king = sm.skId === 'sk_elf_summon2' && (typeof _afkM === 'function' ? _afkM(owner, 'e_spirit') : owner.mastery === 'e_spirit');
         spiritAttackOnce(sm, _st, owner);
         return;
@@ -72,12 +72,12 @@ function summonAttack(sm, owner, selected) {
     if(sm.skId === 'sk_charm') {
         let hv = Math.max(1, Math.min(20, owner.lv + sm.hitBonus + cha - t.lv + mobEffAC(t) + _sgb.hit + (_teamAtk ? _teamAtk.eh : 0)));   
         let r = roll(1, 20);
-        if(!((r === 20) || (r !== 1 && hv >= r))) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`${sm.n} 的攻擊未命中。`, 'miss'); return; }
+        if(!((r === 20) || (r !== 1 && hv >= r))) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`${sm.n} \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss'); return; }
         let dmg = Math.max(1, roll(sm.dmgDice[0], sm.dmgDice[1]) + cha + _sgb.dmg + (_teamAtk ? _teamAtk.ed + _teamAtk.mel : 0) - (t.dr || 0));
         dmg += traumaPhysicalBonus(t);
         markBossPhysicalHit(t);
         t.justHit = 'normal'; t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(owner,t,dmg,{kind:'melee'}):dmg));   mobWake(t);
-        logCombat(`<span class="text-purple-300">${sm.n}</span> 攻擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dmg} 點傷害。`, 'player');
+        logCombat(`<span class="text-purple-300">${sm.n}</span> \u653b\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'player');
         if(t.curHp <= 0 && idx !== -1) killMob(idx); else renderMobs();
         return;
     }
@@ -89,7 +89,7 @@ function summonAttack(sm, owner, selected) {
         if(t.curHp <= 0) break;
         let hv = summonHitValue(sm, owner, t, _sgb.hit + (_teamAtk ? _teamAtk.eh : 0));
         let r = roll(1, 20);
-        if(!((r === 20) || (r !== 1 && hv >= r))) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`${sm.n} 的攻擊未命中。`, 'miss'); continue; }   
+        if(!((r === 20) || (r !== 1 && hv >= r))) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`${sm.n} \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss'); continue; }   
         let dmg;
         if(sm.kind === 'ranged') {
             let flat = Math.floor(cha * owner.lv / (sm.elemScale || 20));   
@@ -107,7 +107,7 @@ function summonAttack(sm, owner, selected) {
             markBossPhysicalHit(t);
         }
         t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(owner,t,dmg,{kind:sm.kind==='magic'?'magic':'melee'}):dmg)); mobWake(t);
-        logCombat(`<span class="text-purple-300">${sm.n}</span> 攻擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dmg} 點傷害。`, 'player');
+        logCombat(`<span class="text-purple-300">${sm.n}</span> \u653b\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span>\uff0c\u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'player');
     }
     if(t.curHp <= 0 && idx !== -1) killMob(idx);
     else renderMobs();
@@ -116,7 +116,7 @@ function summonTick(sm, clearFn, owner) {
     owner = owner || player;   
     if(!sm) return;
     if(state.ticks >= sm.endTick || (sm.skId && ((owner.buffs && owner.buffs[sm.skId]) || 0) <= 0)) {
-        logCombat(`<span class="text-purple-300">${sm.n}</span> 消失了。`, 'magic');
+        logCombat(`<span class="text-purple-300">${sm.n}</span> \u6d88\u5931\u4e86\u3002`, 'magic');
         clearFn(); return;
     }
     sm.cd = Math.max(0, (sm.cd ?? sm.interval ?? 1) - 1);
@@ -149,7 +149,7 @@ function summonTick(sm, clearFn, owner) {
                     pd = Math.max(1, Math.floor(raw) - (t.dr || 0) - hardSkin);
                 }
                 t.curHp -= (pd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(owner,t,pd,{kind:'magic'}):pd));   t.justHit = sm.proc.ele !== 'none' ? sm.proc.ele : 'magic';
-                logCombat(`${sm.n} 發動 ${sm.proc.name}，額外造成 ${pd} 點傷害。`, 'magic');
+                logCombat(`${sm.n} \u767c\u52d5 ${sm.proc.name}\uff0c\u984d\u5916\u9020\u6210 ${pd} \u9ede\u50b7\u5bb3\u3002`, 'magic');
                 let idx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
                 if(t.curHp <= 0 && idx !== -1) killMob(idx); else renderMobs();
             }
@@ -179,7 +179,7 @@ function cubeTick() {
                 let d = Math.max(1, Math.floor(summonElementDamage(c.dice, c.ele || 'none', t, player.d.magicDmg || 0, magicDamageCoef(player.d, magicAttrDefense(t, c.ele || 'none'), sk.tier)) * illuLvMult(player) * wpnEnFinalMult(player.eq && player.eq.wpn)));   
                 d = illusionMagicDmg(d, true);   
                 t.curHp -= (d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,t,d,{kind:'dot'}):d));   if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, t, d); t.justHit = (c.ele && c.ele !== 'none') ? c.ele : 'magic'; mobWake(t);
-                logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">【${sk.n}】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${d} 點傷害。`, 'dot', 'player');   
+                logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">\u3010${sk.n}\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${d} \u9ede\u50b7\u5bb3\u3002`, 'dot', 'player');   
                 if (t.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); }
                 renderMobs();
             }
@@ -190,7 +190,7 @@ function cubeTick() {
         if (c.kind === 'dmg') {
             let txt = [];
             live.forEach((m, i) => { let d = Math.max(1, Math.floor(summonElementDamage(c.dice, c.ele || 'none', m, player.d.magicDmg || 0, magicDamageCoef(player.d, magicAttrDefense(m, c.ele || 'none'), sk.tier)) * illuLvMult(player) * wpnEnFinalMult(player.eq && player.eq.wpn))); d = illusionMagicDmg(d, true, i === 0); m.curHp -= (d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,d,{kind:'dot'}):d)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, d); m.justHit = (c.ele && c.ele !== 'none') ? c.ele : 'magic'; mobWake(m); txt.push(d); });   
-            logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">【${sk.n}】</span>對全體造成 ${txt.join('、')} 點傷害。`, 'dot', 'player');   
+            logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">\u3010${sk.n}\u3011</span>\u5c0d\u5168\u9ad4\u9020\u6210 ${txt.join('\u3001')} \u9ede\u50b7\u5bb3\u3002`, 'dot', 'player');   
             live.forEach(m => { if (m.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
             renderMobs();
         } else if (c.kind === 'slow') {
@@ -206,9 +206,9 @@ function illuSummonTick(owner) {
     owner = owner || player;   
     if ((owner === player ? player.dead : owner._downed) || !state.running || !((typeof _afkM === 'function') ? _afkM(owner, 'i_illusion') : owner.mastery === 'i_illusion')) return;    
     const MAP = {
-        sk_illu_ogre:  { iv: 20, dice: [3, 20], div: 10, kind: 'melee', hitOff: 10, n: '歐吉' },
-        sk_illu_lich:  { iv: 30, dice: [3, 20], div: 10, kind: 'magic', n: '巫妖' },
-        sk_illu_golem: { iv: 10, dice: [2, 20], div: 5,  kind: 'melee', hitOff: 20, n: '鑽石高崙', iceLance: true }
+        sk_illu_ogre:  { iv: 20, dice: [3, 20], div: 10, kind: 'melee', hitOff: 10, n: '\u6b50\u5409' },
+        sk_illu_lich:  { iv: 30, dice: [3, 20], div: 10, kind: 'magic', n: '\u5deb\u5996' },
+        sk_illu_golem: { iv: 10, dice: [2, 20], div: 5,  kind: 'melee', hitOff: 20, n: '\u947d\u77f3\u9ad8\u5d19', iceLance: true }
     };
     owner._illuCd = owner._illuCd || {};
     let d = owner.d || {};
@@ -231,13 +231,13 @@ function illuSummonTick(owner) {
         } else {
             let hv = Math.max(1, Math.min(20, owner.lv + c.hitOff - t.lv + (d.int || 0) + mobEffAC(t)));
             let r = roll(1, 20);
-            if (!(r === 20 || (r !== 1 && hv >= r))) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="text-purple-300 font-bold">【幻覺：${c.n}】</span> 的攻擊未命中。`, 'miss', 'summon'); continue; }
+            if (!(r === 20 || (r !== 1 && hv >= r))) { if (typeof vfxMiss === 'function') vfxMiss(t); logCombat(`<span class="text-purple-300 font-bold">\u3010\u5e7b\u89ba\uff1a${c.n}\u3011</span> \u7684\u653b\u64ca\u672a\u547d\u4e2d\u3002`, 'miss', 'summon'); continue; }
             { let _ieMr = (t.st && t.st.mrhalf > 0) ? (t.mr / 2) : t.mr; if (t.st && (t.st.confuse > 0 || t.st.panic > 0)) _ieMr -= 10; dmg = Math.max(1, Math.floor(base * mrMult(Math.max(0, _ieMr)))); }    
             dmg += traumaPhysicalBonus(t);
         }
         dmg = Math.max(1, Math.floor(dmg * fragileMult(t) * illuLvMult(owner) * ((window.__afkArtTune && window.__afkArtTune.illuPhantom) || 1)));       
         t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(owner,t,dmg,{kind:c.kind==='magic'?'magic':'melee'}):dmg));   t.justHit = (c.kind === 'magic') ? 'magic' : 'none'; mobWake(t);
-        logCombat(`<span class="text-purple-300 font-bold">【幻覺：${c.n}】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點傷害。`, 'magic', 'summon');
+        logCombat(`<span class="text-purple-300 font-bold">\u3010\u5e7b\u89ba\uff1a${c.n}\u3011</span>\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'magic', 'summon');
         let idx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
         if (t.curHp <= 0) { if (idx !== -1) killMob(idx); continue; }
         if (c.iceLance && Math.random() < 0.10) { if (owner === player) { if (typeof witchIceLance === 'function') witchIceLance(); } else if (typeof allyWitchIceLance === 'function') { allyWitchIceLance(owner); } }   
@@ -248,35 +248,35 @@ function illuSummonTick(owner) {
 function manualCast(skId) {
     let sk = DB.skills[skId];
     if(!sk || !player.skills.includes(skId)) return;
-    if(inAbsBarrier()) { logSys('絕對屏障期間與世界隔絕，無法行動。'); return; }   
-    if(player.statuses && (player.statuses.silence > 0 || player.statuses.magicseal > 0)) { logSys('你被沉默／魔法封印，無法施放魔法。'); return; }   
-    if(sk.reqJustice && typeof pvpIsJustice === 'function' && !pvpIsJustice()) { logSys(`<span class="text-sky-300">${sk.n} 需要正義性向（性向值 ≥ 1000）才能施放。</span>`); return; }   
+    if(inAbsBarrier()) { logSys('\u7d55\u5c0d\u5c4f\u969c\u671f\u9593\u8207\u4e16\u754c\u9694\u7d55\uff0c\u7121\u6cd5\u884c\u52d5\u3002'); return; }   
+    if(player.statuses && (player.statuses.silence > 0 || player.statuses.magicseal > 0)) { logSys('\u4f60\u88ab\u6c89\u9ed8\uff0f\u9b54\u6cd5\u5c01\u5370\uff0c\u7121\u6cd5\u65bd\u653e\u9b54\u6cd5\u3002'); return; }   
+    if(sk.reqJustice && typeof pvpIsJustice === 'function' && !pvpIsJustice()) { logSys(`<span class="text-sky-300">${sk.n} \u9700\u8981\u6b63\u7fa9\u6027\u5411\uff08\u6027\u5411\u503c \u2265 1000\uff09\u624d\u80fd\u65bd\u653e\u3002</span>`); return; }   
     
     if(sk.mEff === 'teleport' && player.statuses &&
        (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
-        logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法使用傳送術。');
+        logSys('\u4f60\u76ee\u524d\u7121\u6cd5\u884c\u52d5\uff08\u77f3\u5316\uff0f\u9ebb\u75fa\uff0f\u51b0\u51cd\uff0f\u6688\u7729\uff09\uff0c\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u3002');
         return;
     }
     let __granted = player.grantedSkills && player.grantedSkills.includes(skId);
     let needLv = skillReqLv(sk, skId);   
-    if(!__granted && needLv === undefined) { logSys('你的職業無法使用此技能。'); return; }
-    if(!__granted && player.lv < needLv) { logSys('等級不足，無法使用此技能。'); return; }
-    if((player.manualCd[skId] || 0) > 0) { logSys('技能冷卻中。'); return; }
+    if(!__granted && needLv === undefined) { logSys('\u4f60\u7684\u8077\u696d\u7121\u6cd5\u4f7f\u7528\u6b64\u6280\u80fd\u3002'); return; }
+    if(!__granted && player.lv < needLv) { logSys('\u7b49\u7d1a\u4e0d\u8db3\uff0c\u7121\u6cd5\u4f7f\u7528\u6b64\u6280\u80fd\u3002'); return; }
+    if((player.manualCd[skId] || 0) > 0) { logSys('\u6280\u80fd\u51b7\u537b\u4e2d\u3002'); return; }
     let cost = sk.mp ? player.d.getMpCost(sk.mp, sk.tier) : 0;
     if (player._setIllusion3 && isSupportSkill(sk)) cost = Math.max(1, Math.ceil(cost / 2));   
     if (cost > 0 && player.cls === 'elf' && hasMastery('e_magic') && sk.ele && sk.ele !== 'none' && sk.ele === player.elfEle) cost = Math.max(1, Math.ceil(cost * 0.5));   
-    if ((sk.n === '加速術' || sk.n === '強力加速術') && playerHasWindHelm()) cost = 0;   
-    if (sk.n === '寒冰氣息' && player.eq && player.eq.wpn && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].freeChill) cost = 0;   
-    if(player.mp < cost) { logSys('MP 不足。'); return; }
-    if(sk.hpCost && player.hp <= sk.hpCost) { logSys('HP 不足。'); return; }
+    if ((sk.n === '\u52a0\u901f\u8853' || sk.n === '\u5f37\u529b\u52a0\u901f\u8853') && playerHasWindHelm()) cost = 0;   
+    if (sk.n === '\u5bd2\u51b0\u6c23\u606f' && player.eq && player.eq.wpn && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].freeChill) cost = 0;   
+    if(player.mp < cost) { logSys('MP \u4e0d\u8db3\u3002'); return; }
+    if(sk.hpCost && player.hp <= sk.hpCost) { logSys('HP \u4e0d\u8db3\u3002'); return; }
 
     let _mpBeforeManual = player.mp;   
     let t = getTarget();
     if(sk.mEff === 'teleport') {
-        if(KING_ROOMS[mapState.current]) { logSys('<span class="text-red-400">軍王之室的封印之力壓制了傳送術，無法生效。</span>'); return; }
-        if(prideTeleportBlocked()) { logSys('<span class="text-red-400">' + (state.riftRun ? '時空裂痕中無法使用傳送術。' : (state.prideRanked ? '排名挑戰中無法使用傳送術。' : '在此樓層需持有對應的傲慢之塔支配符才能使用傳送術。')) + '</span>'); return; }
-        if(state.oblivion) { logSys('<span class="text-red-400">遺忘之島的迷霧壓制了傳送術，無法生效。</span>'); return; }
-        if(state.antharas) { logSys('<span class="text-red-400">侵蝕的龍氣壓制了傳送術，無法生效。</span>'); return; }   
+        if(KING_ROOMS[mapState.current]) { logSys('<span class="text-red-400">\u8ecd\u738b\u4e4b\u5ba4\u7684\u5c01\u5370\u4e4b\u529b\u58d3\u5236\u4e86\u50b3\u9001\u8853\uff0c\u7121\u6cd5\u751f\u6548\u3002</span>'); return; }
+        if(prideTeleportBlocked()) { logSys('<span class="text-red-400">' + (state.riftRun ? '\u6642\u7a7a\u88c2\u75d5\u4e2d\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u3002' : (state.prideRanked ? '\u6392\u540d\u6311\u6230\u4e2d\u7121\u6cd5\u4f7f\u7528\u50b3\u9001\u8853\u3002' : '\u5728\u6b64\u6a13\u5c64\u9700\u6301\u6709\u5c0d\u61c9\u7684\u50b2\u6162\u4e4b\u5854\u652f\u914d\u7b26\u624d\u80fd\u4f7f\u7528\u50b3\u9001\u8853\u3002')) + '</span>'); return; }
+        if(state.oblivion) { logSys('<span class="text-red-400">\u907a\u5fd8\u4e4b\u5cf6\u7684\u8ff7\u9727\u58d3\u5236\u4e86\u50b3\u9001\u8853\uff0c\u7121\u6cd5\u751f\u6548\u3002</span>'); return; }
+        if(state.antharas) { logSys('<span class="text-red-400">\u4fb5\u8755\u7684\u9f8d\u6c23\u58d3\u5236\u4e86\u50b3\u9001\u8853\uff0c\u7121\u6cd5\u751f\u6548\u3002</span>'); return; }   
         
         if(window.GiranBookmarks?.pending){
             if(!GiranBookmarks.activate())return;
@@ -285,39 +285,39 @@ function manualCast(skId) {
         } else {
             let forceBoss = hasTeleportRing();
             doTeleport(forceBoss);
-            logCombat(`你使用了傳送術，當前的怪物消失了${forceBoss ? '；傳送控制戒指引動了強敵的氣息……' : ''}。`, 'magic');
+            logCombat(`\u4f60\u4f7f\u7528\u4e86\u50b3\u9001\u8853\uff0c\u7576\u524d\u7684\u602a\u7269\u6d88\u5931\u4e86${forceBoss ? '\uff1b\u50b3\u9001\u63a7\u5236\u6212\u6307\u5f15\u52d5\u4e86\u5f37\u6575\u7684\u6c23\u606f\u2026\u2026' : ''}\u3002`, 'magic');
         }
     } else if(sk.mEff === 'sense') {
-        if(!t) { logSys('沒有目標可以偵測。'); return; }
+        if(!t) { logSys('\u6c92\u6709\u76ee\u6a19\u53ef\u4ee5\u5075\u6e2c\u3002'); return; }
         let weak = { fire:'water', water:'wind', wind:'earth', earth:'fire' }[t.e];
-        let eName = { fire:'火', water:'水', wind:'風', earth:'地' }[weak];
-        logCombat(eName ? `<span class="${getMobColor(t.lv)}">${t.n}</span> 弱點是 ${eName}屬性。`
-                        : `<span class="${getMobColor(t.lv)}">${t.n}</span> 沒有明顯的屬性弱點。`, 'magic');
+        let eName = { fire:'\u706b', water:'\u6c34', wind:'\u98a8', earth:'\u5730' }[weak];
+        logCombat(eName ? `<span class="${getMobColor(t.lv)}">${t.n}</span> \u5f31\u9ede\u662f ${eName}\u5c6c\u6027\u3002`
+                        : `<span class="${getMobColor(t.lv)}">${t.n}</span> \u6c92\u6709\u660e\u986f\u7684\u5c6c\u6027\u5f31\u9ede\u3002`, 'magic');
         if(typeof playSpellFx === 'function') { try { if(!window.__dimMapSpellFx?.(player,sk.n,t))playSpellFx(sk.n, t); } catch(e){} }   
     
     
     } else if(sk.mEff === 'charm') {
-        if (player.d && player.d.charmOnHit) { logSys('裝備斯克巴女皇的魅惑之吻時，迷魅術會改為命中後自動施展。'); return; }
-        if(!t) { logSys('沒有目標。'); return; }
-        if(t.boss) { logSys('無法魅惑 BOSS。'); return; }
+        if (player.d && player.d.charmOnHit) { logSys('\u88dd\u5099\u65af\u514b\u5df4\u5973\u7687\u7684\u9b45\u60d1\u4e4b\u543b\u6642\uff0c\u8ff7\u9b45\u8853\u6703\u6539\u70ba\u547d\u4e2d\u5f8c\u81ea\u52d5\u65bd\u5c55\u3002'); return; }
+        if(!t) { logSys('\u6c92\u6709\u76ee\u6a19\u3002'); return; }
+        if(t.boss) { logSys('\u7121\u6cd5\u9b45\u60d1 BOSS\u3002'); return; }
         player.mp -= cost; cost = 0;
         
         if(!t.noCharm && ((hasMastery('m_summon') && !t.boss && (t.lv || 1) < player.lv) || abnormalMagicHit(t, 12))) {   
             let idx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
             player.buffs['sk_charm'] = 3600;
             player.charmed = {
-                skId:'sk_charm', n:'迷魅：' + t.n, dmgDice: t.dmg && t.dmg[1] ? t.dmg : [1,4],
+                skId:'sk_charm', n:'\u8ff7\u9b45\uff1a' + t.n, dmgDice: t.dmg && t.dmg[1] ? t.dmg : [1,4],
                 interval: Math.max(10, Math.floor((t.atkSpd || 2) * 10)), ele:'none', kind:'melee',
                 hitBonus:(t.hit||0), proc:null, cd:10, endTick: state.ticks + 36000
             };
-            logCombat(`<span class="${getMobColor(t.lv)}">${t.n}</span> 成為你的僕人。`, 'magic');
+            logCombat(`<span class="${getMobColor(t.lv)}">${t.n}</span> \u6210\u70ba\u4f60\u7684\u50d5\u4eba\u3002`, 'magic');
             if(typeof playSpellFx === 'function') { try { if(!window.__dimMapSpellFx?.(player,sk.n,t))playSpellFx(sk.n, t); } catch(e){} }   
             if(idx !== -1) { mapState.mobs[idx] = null; renderMobs(); }
-        } else logCombat('迷魅術失敗了。', 'miss');
+        } else logCombat('\u8ff7\u9b45\u8853\u5931\u6557\u4e86\u3002', 'miss');
     } else if(sk.mEff === 'barrier') {
         
         player.buffs.sk_abs_barrier = sk.dur;
-        logCombat(`<span class="font-bold" style="color:#7dd3fc;text-shadow:0 0 8px #38bdf8;">${sk.msg || '你感覺身體與這個世界隔絕了。'}</span>`, 'magic');
+        logCombat(`<span class="font-bold" style="color:#7dd3fc;text-shadow:0 0 8px #38bdf8;">${sk.msg || '\u4f60\u611f\u89ba\u8eab\u9ad4\u8207\u9019\u500b\u4e16\u754c\u9694\u7d55\u4e86\u3002'}</span>`, 'magic');
         if(typeof playSelfFx === 'function') { try { playSelfFx(sk.n); } catch(e){} }   
     }
     player.mp -= cost;
@@ -340,12 +340,12 @@ function relicCharmOnHit(t) {
     p.buffs = p.buffs || {};
     p.buffs.sk_charm = 3600;
     p.charmed = {
-        skId:'sk_charm', n:'迷魅：' + t.n, dmgDice: t.dmg && t.dmg[1] ? t.dmg : [1,4],
+        skId:'sk_charm', n:'\u8ff7\u9b45\uff1a' + t.n, dmgDice: t.dmg && t.dmg[1] ? t.dmg : [1,4],
         interval: Math.max(10, Math.floor((t.atkSpd || 2) * 10)), ele:'none', kind:'melee',
         hitBonus:(t.hit||0), proc:null, cd:10, endTick: state.ticks + 36000
     };
-    logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">【魅惑術】</span><span class="${getMobColor(t.lv)}">${t.n}</span> 成為你的僕人。`, 'magic');
-    if (typeof playSpellFx === 'function') { try { playSpellFx('迷魅術', t); } catch (e) {} }
+    logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #d946ef;">\u3010\u9b45\u60d1\u8853\u3011</span><span class="${getMobColor(t.lv)}">${t.n}</span> \u6210\u70ba\u4f60\u7684\u50d5\u4eba\u3002`, 'magic');
+    if (typeof playSpellFx === 'function') { try { playSpellFx('\u8ff7\u9b45\u8853', t); } catch (e) {} }
     mapState.mobs[idx] = null;
     renderMobs();
     return true;
@@ -365,7 +365,7 @@ function relicFlywingDouble(t) {
     } finally {
         if (prior == null) delete player._forceComboRate; else player._forceComboRate = prior;
     }
-    if (swings > 0) logCombat('<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #8b5cf6;">【飛翼雙連】</span>殘翼交錯，連續斬出兩次一般攻擊！', 'player-special');
+    if (swings > 0) logCombat('<span class="font-bold" style="color:#c4b5fd;text-shadow:0 0 6px #8b5cf6;">\u3010\u98db\u7ffc\u96d9\u9023\u3011</span>\u6b98\u7ffc\u4ea4\u932f\uff0c\u9023\u7e8c\u65ac\u51fa\u5169\u6b21\u4e00\u822c\u653b\u64ca\uff01', 'player-special');
     player.cds.atkSk = getAutoCastInterval(player, false, player.cds.atkSk);
     calcStats(); updateUI();
     return swings > 0;
@@ -427,19 +427,19 @@ function castSkillInner(skId) {
     let sk = DB.skills[skId];
     if(!sk) return false;
     if(inAbsBarrier()) return false;   
-    if(skId === 'sk_sunlight' && KING_ROOMS[mapState.current]) { logSys('<span class="text-red-400">此區域中，日光術無法生效。</span>'); return false; }   
+    if(skId === 'sk_sunlight' && KING_ROOMS[mapState.current]) { logSys('<span class="text-red-400">\u6b64\u5340\u57df\u4e2d\uff0c\u65e5\u5149\u8853\u7121\u6cd5\u751f\u6548\u3002</span>'); return false; }   
     if(skId === 'sk_magic_shield' && (player.magicShieldCd || 0) > 0) return false;   
     if(sk.reqJustice && typeof pvpIsJustice === 'function' && !pvpIsJustice()) {   
-        _logSilenceOnce(`<span class="text-sky-300">${sk.n} 需要正義性向才能施放。</span>`);
+        _logSilenceOnce(`<span class="text-sky-300">${sk.n} \u9700\u8981\u6b63\u7fa9\u6027\u5411\u624d\u80fd\u65bd\u653e\u3002</span>`);
         return false;
     }
 
     if(player.statuses.silence > 0 && !window.LineageSherine?.ignoreSilence(player)) {   
-        _logSilenceOnce(`沉默狀態中，無法施展魔法。`);   
+        _logSilenceOnce(`\u6c89\u9ed8\u72c0\u614b\u4e2d\uff0c\u7121\u6cd5\u65bd\u5c55\u9b54\u6cd5\u3002`);   
         return false;
     }
     if(player.statuses.magicseal > 0) {   
-        _logSilenceOnce(`魔法封印狀態中，無法施展技能。`);   
+        _logSilenceOnce(`\u9b54\u6cd5\u5c01\u5370\u72c0\u614b\u4e2d\uff0c\u7121\u6cd5\u65bd\u5c55\u6280\u80fd\u3002`);   
         return false;
     }
     
@@ -474,11 +474,11 @@ function castSkillInner(skId) {
         let base = getPhysicalDmg(dice, _t, wpn, null, true, false, false, true);    
         let raw = (base.dmg || 1) + mobHardSkin(_t);                     
         let dmg = Math.max(1, Math.floor(raw * mult));   
-        if (_t.race === '血盟') dmg *= 2;                                 
+        if (_t.race === '\u8840\u76df') dmg *= 2;                                 
         if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,_t,dmg,sk,{skillId:skId}); _t.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,_t,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(player)}):dmg));     _t.justHit = getWpnEle(player.eq.wpn, wpn); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, _t, dmg); mobWake(_t);
         if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(_t, dmg, (wpn && (wpn.isBow || wpn.ranged)) ? 'ranged' : 'melee', null);   
         if (player.dead) return true;   
-        logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 8px #d946ef;">【會心一擊】</span>對 <span class="${getMobColor(_t.lv)}">${_t.n}</span> 造成 ${dmg} 點致命傷害！`, 'player-crit');
+        logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 8px #d946ef;">\u3010\u6703\u5fc3\u4e00\u64ca\u3011</span>\u5c0d <span class="${getMobColor(_t.lv)}">${_t.n}</span> \u9020\u6210 ${dmg} \u9ede\u81f4\u547d\u50b7\u5bb3\uff01`, 'player-crit');
         let _i = mapState.mobs.findIndex(m => m && m.uid === _t.uid);
         if (_t.curHp <= 0) { if (_i !== -1) killMob(_i); } else renderMobs();
         player.cds.atkSk = getAutoCastInterval(player, false, player.cds.atkSk);   
@@ -488,8 +488,8 @@ function castSkillInner(skId) {
     let cost = sk.mp ? player.d.getMpCost(sk.mp, sk.tier) : 0;
     if (player._setIllusion3 && isSupportSkill(sk)) cost = Math.max(1, Math.ceil(cost / 2));   
     if (cost > 0 && player.cls === 'elf' && hasMastery('e_magic') && sk.ele && sk.ele !== 'none' && sk.ele === player.elfEle) cost = Math.max(1, Math.ceil(cost * 0.5));   
-    if ((sk.n === '加速術' || sk.n === '強力加速術') && playerHasWindHelm()) cost = 0;   
-    if (sk.n === '寒冰氣息' && player.eq && player.eq.wpn && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].freeChill) cost = 0;   
+    if ((sk.n === '\u52a0\u901f\u8853' || sk.n === '\u5f37\u529b\u52a0\u901f\u8853') && playerHasWindHelm()) cost = 0;   
+    if (sk.n === '\u5bd2\u51b0\u6c23\u606f' && player.eq && player.eq.wpn && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].freeChill) cost = 0;   
     if (_echoFree) cost = 0;   
     if (_royalFreeCast) cost = 0;   
     if (sk.throwAxe && hasMastery('k_dualaxe')) cost = 0;   
@@ -504,7 +504,7 @@ function castSkillInner(skId) {
     if(sk.costItem) {   
         let _ciQ = sk.costItem.qty || 1;
         if(typeof invCountId !== 'function' || invCountId(sk.costItem.id) < _ciQ) {
-            if(state.ticks - _costItemWarnAt > 600) { _costItemWarnAt = state.ticks; logSys(`${(DB.items[sk.costItem.id] || {}).n || '施法材料'}不足，無法施放 ${sk.n}。`); }
+            if(state.ticks - _costItemWarnAt > 600) { _costItemWarnAt = state.ticks; logSys(`${(DB.items[sk.costItem.id] || {}).n || '\u65bd\u6cd5\u6750\u6599'}\u4e0d\u8db3\uff0c\u7121\u6cd5\u65bd\u653e ${sk.n}\u3002`); }
             return false;
         }
     }
@@ -521,9 +521,9 @@ function castSkillInner(skId) {
             if(abnormalMagicHit(_t)) {
                 let gain = roll(1, Math.max(1, Math.floor((_t.lv || 1) / 2)));   
                 player.mp = Math.min(player.mmp, player.mp + gain);
-                logCombat(`施放 ${sk.n}，從 <span class="${getMobColor(_t.lv)}">${_t.n}</span> 吸取了 ${gain} 點魔力。`, 'heal');
+                logCombat(`\u65bd\u653e ${sk.n}\uff0c\u5f9e <span class="${getMobColor(_t.lv)}">${_t.n}</span> \u5438\u53d6\u4e86 ${gain} \u9ede\u9b54\u529b\u3002`, 'heal');
             } else {
-                logCombat(`${sk.n} 未能命中 <span class="${getMobColor(_t.lv)}">${_t.n}</span>。`, 'miss');
+                logCombat(`${sk.n} \u672a\u80fd\u547d\u4e2d <span class="${getMobColor(_t.lv)}">${_t.n}</span>\u3002`, 'miss');
             }
             player.cds.convertSk = getAutoCastInterval(player, true, player.cds.convertSk);
             calcStats(); updateUI(); return true;
@@ -533,7 +533,7 @@ function castSkillInner(skId) {
         player.hp = Math.max(1, player.hp - (sk.hpCost || 0));
         player.mp = Math.min(player.mmp, player.mp + sk.mpGain);
         player.cds.convertSk = getAutoCastInterval(player, true, player.cds.convertSk);
-        logCombat(`施放 ${sk.n}，消耗 ${sk.hpCost} HP，恢復了 ${sk.mpGain} 點 MP。`, 'heal');
+        logCombat(`\u65bd\u653e ${sk.n}\uff0c\u6d88\u8017 ${sk.hpCost} HP\uff0c\u6062\u5fa9\u4e86 ${sk.mpGain} \u9ede MP\u3002`, 'heal');
         calcStats(); updateUI(); return true;
     }
 
@@ -545,14 +545,14 @@ function castSkillInner(skId) {
         let _dk = (skId === 'sk_antidote') ? ['poison']
             : (skId === 'sk_holy_light') ? ['stone', 'paralyze']
             : (skId === 'sk_cancel') ? ['freeze', 'stone', 'poison', 'paralyze', 'burn', 'scald', 'weaken', 'disease', 'blind', 'potionFrost', 'foulWater'] : null;   
-        if(!_dk) { if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost;   player.cds.purifySk = getAutoCastInterval(player, true, player.cds.purifySk); logCombat(`施放 ${sk.n}。${sk.msg || ''}`, 'heal'); return true; }   
+        if(!_dk) { if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost;   player.cds.purifySk = getAutoCastInterval(player, true, player.cds.purifySk); logCombat(`\u65bd\u653e ${sk.n}\u3002${sk.msg || ''}`, 'heal'); return true; }   
         if(dispelCasterBlocked(player.statuses)) return false;   
         let _tgt = teamCleanseOne(_dk);
         if (_tgt) _lastHealFxTarget = _tgt;   
         if(!_tgt) return false;           
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost;  
         player.cds.purifySk = getAutoCastInterval(player, true, player.cds.purifySk);
-        logCombat(`施放 ${sk.n}，解除了 ${_dispelTargetName(_tgt)} 的負面狀態。${sk.msg || ''}`, 'heal');
+        logCombat(`\u65bd\u653e ${sk.n}\uff0c\u89e3\u9664\u4e86 ${_dispelTargetName(_tgt)} \u7684\u8ca0\u9762\u72c0\u614b\u3002${sk.msg || ''}`, 'heal');
         return true;
     }
 
@@ -564,7 +564,7 @@ function castSkillInner(skId) {
             if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost;  
             applyTeamHot(skId, sk, player.d, player);   
             player.cds.healSk = getAutoCastInterval(player, true, player.cds.healSk);  
-            logCombat(`施放 ${sk.n}，全隊開始持續回復 HP。`, 'heal');
+            logCombat(`\u65bd\u653e ${sk.n}\uff0c\u5168\u968a\u958b\u59cb\u6301\u7e8c\u56de\u5fa9 HP\u3002`, 'heal');
             return true;
         }
         
@@ -588,7 +588,7 @@ function castSkillInner(skId) {
                 _total += Math.max(0, _after - _before); _hit++;
             });
             if (typeof threatHeal === 'function') threatHeal(player, _total);   
-            logCombat(`施放 ${sk.n}，立即治癒全隊 ${_hit} 名成員，共恢復 ${_total} 點 HP。${sk.msg || ''}`, 'heal');
+            logCombat(`\u65bd\u653e ${sk.n}\uff0c\u7acb\u5373\u6cbb\u7652\u5168\u968a ${_hit} \u540d\u6210\u54e1\uff0c\u5171\u6062\u5fa9 ${_total} \u9ede HP\u3002${sk.msg || ''}`, 'heal');
         } else {
             let heal = rollHealingSpell(sk, player.d, player, _hTgt);
             if (!sk.ignoreWaterVital) heal = waterVitalHeal(heal, _hTgt);   
@@ -597,7 +597,7 @@ function castSkillInner(skId) {
             let _after = (typeof _supHp === 'function') ? _supHp(_hTgt) : (_hTgt === player ? player.hp : (_hTgt.curHp != null ? _hTgt.curHp : _hTgt.hp));
             let _actual = Math.max(0, _after - _before);
             if (typeof threatHeal === 'function') threatHeal(player, _actual);   
-            logCombat(`施放 ${sk.n}，恢復了${_hTgt === player ? '' : (' ' + ((typeof _supName === 'function') ? _supName(_hTgt) : ('協力·' + _hTgt._allyName)))} ${_actual} 點 HP。${sk.msg || ''}`, 'heal');
+            logCombat(`\u65bd\u653e ${sk.n}\uff0c\u6062\u5fa9\u4e86${_hTgt === player ? '' : (' ' + ((typeof _supName === 'function') ? _supName(_hTgt) : ('\u5354\u529b·' + _hTgt._allyName)))} ${_actual} \u9ede HP\u3002${sk.msg || ''}`, 'heal');
         }
         return true;
     }
@@ -630,14 +630,14 @@ function castSkillInner(skId) {
                 if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,ht,dmg,sk,{skillId:skId}); ht.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,ht,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(player)}):dmg)); ht.justHit = getWpnEle(player.eq.wpn, wpn); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, ht, dmg); total += dmg; mobWake(ht);
                 if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(ht, dmg, 'melee', null);   
                 if (player.dead) { if (consume && applied) t.weakExpose = 0; if (_slRand) _slHitSet.forEach(m => { if (!hasMastery('k_weakness') && !(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.keepExpose(wpn))) {if(m.weakExpose>=3)window.LineageSherine?.signal(player,'resource',m);m.weakExpose = 0;}   }); return true; }   
-                log.push(dmg + (res.heavy ? '(重)' : '') + (_slRand ? `→${ht.n}` : ''));
+                log.push(dmg + (res.heavy ? '(\u91cd)' : '') + (_slRand ? `\u2192${ht.n}` : ''));
                 if (ht.curHp > 0) wearHardSkin(ht, player.eq.wpn ? player.eq.wpn.id : null, res.heavy, false, true, player.classicMode);
                 if (_slRand && ht.curHp <= 0) { let _ki = mapState.mobs.findIndex(x => x && x.uid === ht.uid); if (_ki !== -1) killMob(_ki); }   
             }
             if (consume && applied && !_slRand){if(t.weakExpose>=3)window.LineageSherine?.signal(player,'resource',t);t.weakExpose = 0;}
             if (_slRand) _slHitSet.forEach(m => { if (!hasMastery('k_weakness') && !(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.keepExpose(wpn))) {if(m.weakExpose>=3)window.LineageSherine?.signal(player,'resource',m);m.weakExpose = 0;}   });   
-            if (total > 0) { logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>，${_slRand ? `亂舞斬擊造成 [${log.join(', ')}] 共 ${total} 點傷害` : `連續斬擊 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 [${log.join(', ')}] 共 ${total} 點傷害${bonus > 0 ? `（弱點曝光 每擊+${bonus}）` : ''}`}。`, 'skill'); if (!_slRand && t.curHp <= 0) killMob(mapState.targetIdx); else renderMobs(); }
-            else logCombat(`施放 ${sk.n} 未命中。`, 'miss');
+            if (total > 0) { logCombat(`\u65bd\u653e <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>\uff0c${_slRand ? `\u4e82\u821e\u65ac\u64ca\u9020\u6210 [${log.join(', ')}] \u5171 ${total} \u9ede\u50b7\u5bb3` : `\u9023\u7e8c\u65ac\u64ca <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 [${log.join(', ')}] \u5171 ${total} \u9ede\u50b7\u5bb3${bonus > 0 ? `\uff08\u5f31\u9ede\u66dd\u5149 \u6bcf\u64ca+${bonus}\uff09` : ''}`}\u3002`, 'skill'); if (!_slRand && t.curHp <= 0) killMob(mapState.targetIdx); else renderMobs(); }
+            else logCombat(`\u65bd\u653e ${sk.n} \u672a\u547d\u4e2d\u3002`, 'miss');
             return true;
         }
         
@@ -650,7 +650,7 @@ function castSkillInner(skId) {
             let base = 50 + Math.max(0, (player.lv || 1) - 30);
             targets.forEach(m => { if (player.dead) return; if (!m || m.curHp <= 0 || m._dead) return; let dmg = Math.max(1, Math.floor(base * fragileMult(m))); if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,m,dmg,sk,{skillId:skId}); m.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,dmg,{nativeRefund:'full',kind:'magic'}):dmg)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, dmg); m.justHit = 'magic'; m._spellHurt = true; mobWake(m); if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(m, dmg, 'magic', null); });   
             if (player.dead) return true;   
-            logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>，咆哮震懾全場，對所有敵人造成約 ${base} 點固定傷害。`, 'skill');
+            logCombat(`\u65bd\u653e <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>\uff0c\u5486\u54ee\u9707\u61fe\u5168\u5834\uff0c\u5c0d\u6240\u6709\u6575\u4eba\u9020\u6210\u7d04 ${base} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'skill');
             targets.forEach(m => { if (m && m.curHp <= 0 && !m._dead) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
             renderMobs();
             return true;
@@ -662,7 +662,7 @@ function castSkillInner(skId) {
             if (!allies.length) return false;
             if (player.mp < cost) return false;
             if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost;   player.cds.atkSk = getAutoCastInterval(player, false, player.cds.atkSk);
-            logCombat(`<span class="text-amber-300 font-bold">${sk.n}！</span>你號召盟友一同出擊。`, 'player');
+            logCombat(`<span class="text-amber-300 font-bold">${sk.n}\uff01</span>\u4f60\u865f\u53ec\u76df\u53cb\u4e00\u540c\u51fa\u64ca\u3002`, 'player');
             allies.forEach(a => { try { allyAttackOnce(a); } catch(e){} });
             return true;
         }
@@ -676,10 +676,10 @@ function castSkillInner(skId) {
             if (Math.random() < fs.chance && (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(t))) {  
                 if (!t.st) t.st = newMobStatus();
                 t.st[fs.kind] = (fs.dur || 16) * 10;
-                logCombat(`施放 ${sk.n}，<span class="${getMobColor(t.lv)}">${t.n}</span> 陷入了「${STATUS_NAME[fs.kind] || sk.n}」。`, 'magic');
+                logCombat(`\u65bd\u653e ${sk.n}\uff0c<span class="${getMobColor(t.lv)}">${t.n}</span> \u9677\u5165\u4e86\u300c${STATUS_NAME[fs.kind] || sk.n}\u300d\u3002`, 'magic');
                 if (!state.ff) renderMobs();
             } else {
-                logCombat(`施放 ${sk.n}，但未能影響 <span class="${getMobColor(t.lv)}">${t.n}</span>。`, 'miss');
+                logCombat(`\u65bd\u653e ${sk.n}\uff0c\u4f46\u672a\u80fd\u5f71\u97ff <span class="${getMobColor(t.lv)}">${t.n}</span>\u3002`, 'miss');
             }
             return true;
         }
@@ -715,7 +715,7 @@ function castSkillInner(skId) {
             if (typeof reflectWallOnDamage === 'function' && t._reflectWall) { let _rwW = player.eq.wpn && DB.items[player.eq.wpn.id]; reflectWallOnDamage(t, dmg, sk.weaponDmg ? ((_rwW && (_rwW.isBow || _rwW.ranged)) ? 'ranged' : 'melee') : 'magic', null); }   
             if (player.dead) return true;   
             if (sk.mpDmgPct && t.st && t.st.mrhalf > 0) t.st.mrhalf = 0;   
-            logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點傷害。`, 'skill');
+            logCombat(`\u65bd\u653e <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${dmg} \u9ede\u50b7\u5bb3\u3002`, 'skill');
             if (t.curHp > 0 && sk.status) applyMobStatus(t, sk.status, sk.n, magicDamageCoef(player.d, 0));
             if (t.curHp <= 0) killMob(mapState.targetIdx); else renderMobs();
             return true;
@@ -724,7 +724,7 @@ function castSkillInner(skId) {
             let t = getTarget();
             if(!t) return false;
             if(sk.reqWpn === 'w2h' && (!player.eq.wpn || !DB.items[player.eq.wpn.id].w2h || DB.items[player.eq.wpn.id].isBow)) {   
-                if (state.ticks - _reqWpnWarnAt > 600) { _reqWpnWarnAt = state.ticks; logSys(`<span class="text-slate-400">${sk.n} 需要「雙手（非弓）武器」，目前武器不符，已暫停施放。</span>`); }   
+                if (state.ticks - _reqWpnWarnAt > 600) { _reqWpnWarnAt = state.ticks; logSys(`<span class="text-slate-400">${sk.n} \u9700\u8981\u300c\u96d9\u624b\uff08\u975e\u5f13\uff09\u6b66\u5668\u300d\uff0c\u76ee\u524d\u6b66\u5668\u4e0d\u7b26\uff0c\u5df2\u66ab\u505c\u65bd\u653e\u3002</span>`); }   
                 return false;
             }
             
@@ -763,14 +763,14 @@ function castSkillInner(skId) {
                 if(skId === 'sk_elf_triple' && wpn && wpn.fullHpMultTriple && t.curHp === t.hp) res.dmg = Math.max(1, Math.floor(res.dmg * wpn.fullHpMultTriple));   
                 
                 
-                if(!delayDone && t.curHp === t.hp && t.beh === '被動' && res.ranged) { t._delayTicks = 30; delayDone = true; }
+                if(!delayDone && t.curHp === t.hp && t.beh === '\u88ab\u52d5' && res.ranged) { t._delayTicks = 30; delayDone = true; }
                 if (window.AFK_RELIC_RUNTIME) res.dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,t,res.dmg,sk,{skillId:skId}); t.curHp -= (res.dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,t,res.dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(player)}):res.dmg));
                 if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, t, res.dmg);
                 t.justHit = getWpnEle(player.eq.wpn, wpn);
                 if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, res.dmg, res.ranged ? 'ranged' : 'melee', null);   
                 if (player.dead) { player._skillHitBonus = 0; return true; }   
                 totalDmg += res.dmg;
-                let mark = (res.heavy && res.crit) ? '會心' : (res.crit ? '爆' : (res.heavy ? '重' : ''));
+                let mark = (res.heavy && res.crit) ? '\u6703\u5fc3' : (res.crit ? '\u7206' : (res.heavy ? '\u91cd' : ''));
                 hitsLog.push(res.dmg + (mark ? '(' + mark + ')' : ''));
                 mobWake(t);
                 if(sk.stun && (sk.stunChance == null || Math.random() < sk.stunChance)) applyMobStatus(t, { kind:'stun', pbase:sk.stun, dur:6, hitOff: (wpn && wpn.stunHitBonus && !wpn.isBow) ? Math.round(wpn.stunHitBonus / 5) : 0 }, sk.n);   
@@ -780,13 +780,13 @@ function castSkillInner(skId) {
             player._skillHitBonus = 0;   
 
             if(landed > 0) {
-                let detail = hits > 1 ? `[${hitsLog.join(', ')}] 共 ${totalDmg}` : `${totalDmg}`;
-                let tag = totalDmg > 0 && hitsLog.some(x => x.includes('爆') || x.includes('會心')) ? 'player-crit' : 'player';
-                logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>，對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${detail} 點物理傷害。`, 'skill');
+                let detail = hits > 1 ? `[${hitsLog.join(', ')}] \u5171 ${totalDmg}` : `${totalDmg}`;
+                let tag = totalDmg > 0 && hitsLog.some(x => x.includes('\u7206') || x.includes('\u6703\u5fc3')) ? 'player-crit' : 'player';
+                logCombat(`\u65bd\u653e <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>\uff0c\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 ${detail} \u9ede\u7269\u7406\u50b7\u5bb3\u3002`, 'skill');
                 if(t.curHp <= 0) { if(!killed) killMob(mapState.targetIdx); }
                 else renderMobs();
             } else {
-                logCombat(`施放 ${sk.n} 未命中 <span class="${getMobColor(t.lv)}">${t.n}</span>。`, 'miss');
+                logCombat(`\u65bd\u653e ${sk.n} \u672a\u547d\u4e2d <span class="${getMobColor(t.lv)}">${t.n}</span>\u3002`, 'miss');
             }
 
             
@@ -821,7 +821,7 @@ function castSkillInner(skId) {
             let _burstDmg = 0;   
             targets.forEach((t, tidx) => {
                 
-                if (t.curHp === t.hp && t.beh === '被動') {
+                if (t.curHp === t.hp && t.beh === '\u88ab\u52d5') {
                     t._delayTicks = 30;
                 }
 
@@ -870,20 +870,20 @@ function castSkillInner(skId) {
                     t.justHit = (sk.ele && sk.ele !== 'none') ? sk.ele : 'magic';
                     t._spellHurt = true;   
                     if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(t, totalDmg, 'magic', null);   
-                    let multiText = hitsLog.length > 1 ? `[${hitsLog.join(", ")}] (總和: ${totalDmg})` : `${totalDmg}`;
-                    if (isCrit) multiText += " (爆擊!)";
-                    totalDmgText.push(`對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 <span class="${isCrit?'text-yellow-500 font-bold':'text-cyan-300'}">${multiText} 點傷害</span>`);
+                    let multiText = hitsLog.length > 1 ? `[${hitsLog.join(", ")}] (\u7e3d\u548c: ${totalDmg})` : `${totalDmg}`;
+                    if (isCrit) multiText += " (\u7206\u64ca!)";
+                    totalDmgText.push(`\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u9020\u6210 <span class="${isCrit?'text-yellow-500 font-bold':'text-cyan-300'}">${multiText} \u9ede\u50b7\u5bb3</span>`);
                     if (player.dead) return;   
                                                
                 } else {
                     
                     t.justHit = (sk.ele && sk.ele !== 'none') ? sk.ele : 'magic';
-                    totalDmgText.push(`對 <span class="${getMobColor(t.lv)}">${t.n}</span> 施放`);
+                    totalDmgText.push(`\u5c0d <span class="${getMobColor(t.lv)}">${t.n}</span> \u65bd\u653e`);
                 }
                 mobWake(t);
                 if(typeof playSpellFx === 'function') { try { if(!window.__dimMapSpellFx?.(player,sk.n,t))playSpellFx(sk.n, t); } catch(e){} }   
                 if(t.st && t.st.mrhalf > 0) t.st.mrhalf = 0; 
-                if(sk.lifesteal) { let h = Math.min(totalDmg, player.mhp - player.hp); if(h > 0){ player.hp += h; logCombat(`你吸取了 ${h} 點生命。`, 'heal'); } }
+                if(sk.lifesteal) { let h = Math.min(totalDmg, player.mhp - player.hp); if(h > 0){ player.hp += h; logCombat(`\u4f60\u5438\u53d6\u4e86 ${h} \u9ede\u751f\u547d\u3002`, 'heal'); } }
                 if(sk.freeze) applyMobStatus(t, { kind:'freeze', pbase:sk.freeze, dur:6 }, sk.n);
                 if(sk.status) applyMobStatus(t, sk.status, sk.n, spCoef);
                 
@@ -892,12 +892,12 @@ function castSkillInner(skId) {
                       && t.curHp > 0 && !(t.boss && BOSS_IMMUNE.includes('freeze')) && Math.random() * 100 < _wfW.waterFreezeProc.pct && (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(t))) {  
                       if (!t.st) t.st = newMobStatus();
                       t.st.freeze = (_wfW.waterFreezeProc.dur || 4) * 10;
-                      logCombat(`<span class="font-bold text-sky-300">【${_wfW.n}】</span><span class="${getMobColor(t.lv)}">${t.n}</span> 被寒流冰凍了！`, 'player-special');
+                      logCombat(`<span class="font-bold text-sky-300">\u3010${_wfW.n}\u3011</span><span class="${getMobColor(t.lv)}">${t.n}</span> \u88ab\u5bd2\u6d41\u51b0\u51cd\u4e86\uff01`, 'player-special');
                   } }
                 if(t.curHp > 0 && sk.instakill) tryInstakill(t, sk.instakill, sk.n, mapState.mobs.findIndex(m => m && m.uid === t.uid));
             });
             
-            logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span> -> ${totalDmgText.join(" | ")}`, 'skill');
+            logCombat(`\u65bd\u653e <span style="font-weight:700;color:#7dd3fc">${sk.n}</span> -> ${totalDmgText.join(" | ")}`, 'skill');
             if (player.dead) return true;   
             targets.forEach((t) => {
                 if(t.curHp <= 0) {
@@ -910,7 +910,7 @@ function castSkillInner(skId) {
                 let _ww = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
                 if (_ww && _ww.windSpellProcRate && sk.ele === 'wind' && _burstDmg > 0 && Math.random() * 100 < _ww.windSpellProcRate) {
                     let _wt = mapState.mobs.find(m => m && m.curHp > 0 && !m._dead && (!window.GiranCombat || GiranCombat.onTerrain(player,m,sk.dmgType==='physical'?'basic':'magic')));
-                    if (_wt) { logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">【${_ww.n}】</span>狂風共振，額外觸發龍捲風！`, 'player-special'); procFreeMagicSkill(_wt, 'sk_tornado', capWpnEn((player.eq.wpn && player.eq.wpn.en) || 0), false, _ww); }
+                    if (_wt) { logCombat(`<span class="font-bold" style="color:#86efac;text-shadow:0 0 6px #16a34a;">\u3010${_ww.n}\u3011</span>\u72c2\u98a8\u5171\u632f\uff0c\u984d\u5916\u89f8\u767c\u9f8d\u6372\u98a8\uff01`, 'player-special'); procFreeMagicSkill(_wt, 'sk_tornado', capWpnEn((player.eq.wpn && player.eq.wpn.en) || 0), false, _ww); }
                 }
             }
             
@@ -927,11 +927,11 @@ function castSkillInner(skId) {
                         let _live = mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead && (!window.GiranCombat || GiranCombat.onTerrain(player,m,sk.dmgType==='physical'?'basic':'magic')));
                         if (_live.length) {
                             let _ex = Math.max(1, Math.floor(_burstDmg * 0.3 / _live.length));   
-                            logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #c026d3;">【魔爆】</span>魔力過載爆炸，波及全場！`, 'player-special');
+                            logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #c026d3;">\u3010\u9b54\u7206\u3011</span>\u9b54\u529b\u904e\u8f09\u7206\u70b8\uff0c\u6ce2\u53ca\u5168\u5834\uff01`, 'player-special');
                             _live.forEach((m, i) => {
                                 let _d = Math.max(1, Math.floor(_ex * fragileMult(m)));
                                 _d = illusionMagicDmg(_d, true, i === 0); if (window.AFK_RELIC_RUNTIME) _d=window.AFK_RELIC_RUNTIME.spellDamage(player,m,_d,sk,{skillId:skId}); m.curHp -= (_d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,_d,{nativeRefund:'terror',kind:'magic',inherited:window.AFK_CARD_COMBAT.inherited(player,targets)}):_d)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, _d); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, _d, 'magic'); m.justHit = 'magic'; mobWake(m);   
-                                logCombat(`魔爆波及 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${_d} 點無屬性傷害。`, 'player');
+                                logCombat(`\u9b54\u7206\u6ce2\u53ca <span class="${getMobColor(m.lv)}">${m.n}</span>\uff0c\u9020\u6210 ${_d} \u9ede\u7121\u5c6c\u6027\u50b7\u5bb3\u3002`, 'player');
                                 if (m.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (ri !== -1) killMob(ri); }
                             });
                         }
@@ -944,7 +944,7 @@ function castSkillInner(skId) {
             let _echoRate = (11 - (sk.tier || 1)) / 10;
             if (sk.target !== 'all') _echoRate *= 2;   
             if (hasMastery('m_echo') && !_echoFree && Math.random() < _echoRate) {
-                logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">【迴響精通】</span>${sk.n} 的魔力迴盪不息，再次轟出！`, 'magic');
+                logCombat(`<span class="font-bold" style="color:#93c5fd;text-shadow:0 0 6px #3b82f6;">\u3010\u8ff4\u97ff\u7cbe\u901a\u3011</span>${sk.n} \u7684\u9b54\u529b\u8ff4\u76ea\u4e0d\u606f\uff0c\u518d\u6b21\u8f5f\u51fa\uff01`, 'magic');
                 _echoFree = true;
                 try { castSkill(skId); } finally { _echoFree = false; }
             }
@@ -956,8 +956,8 @@ function castSkillInner(skId) {
         if(sk.noRefresh && (player.buffs[skId] || 0) > 0) return false;   
         if(sk.reqWpn === 'w2h' && (!player.eq.wpn || !DB.items[player.eq.wpn.id].w2h)) return false;
         if(sk.reqWpnMelee && (!player.eq.wpn || DB.items[player.eq.wpn.id].isBow || DB.items[player.eq.wpn.id].ranged)) return false;   
-        if(sk.reqWpnBlunt && (!player.eq.wpn || !(getWeaponTags(player.eq.wpn.id).includes('單手鈍器') || getWeaponTags(player.eq.wpn.id).includes('雙手鈍器')))) return false;   
-        if(sk.reqShield && !player.eq.shield && !(player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('武士刀'))) return false;   
+        if(sk.reqWpnBlunt && (!player.eq.wpn || !(getWeaponTags(player.eq.wpn.id).includes('\u55ae\u624b\u920d\u5668') || getWeaponTags(player.eq.wpn.id).includes('\u96d9\u624b\u920d\u5668')))) return false;   
+        if(sk.reqShield && !player.eq.shield && !(player.eq.wpn && getWeaponTags(player.eq.wpn.id).includes('\u6b66\u58eb\u5200'))) return false;   
         
         if(sk.summon) {
             if (typeof SUMMON_V2_SKILLS !== 'undefined' && SUMMON_V2_SKILLS.includes(skId) && typeof summonV2CastFor === 'function') {
@@ -974,7 +974,7 @@ function castSkillInner(skId) {
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost;  
         if(sk.hpCost) player.hp = Math.max(1, player.hp - effHpCost(sk));  
         if(sk.costItem && typeof consumeMaterialById === 'function') consumeMaterialById(sk.costItem.id, sk.costItem.qty || 1);   
-        logCombat(`施放 ${sk.n}。${sk.msg || ''}`, 'magic');
+        logCombat(`\u65bd\u653e ${sk.n}\u3002${sk.msg || ''}`, 'magic');
         calcStats();
         return true;
     }
@@ -1022,7 +1022,7 @@ function autoActions() {
             if (needed > 0 && player.gold >= needed * unitPrice) {
                 player.gold -= needed * unitPrice;
                 gainItem(potId, needed, true, true);
-                logSys(`自動消耗 ${needed * unitPrice} 金幣購買了 ${needed} 瓶${DB.items[potId].n}。`);
+                logSys(`\u81ea\u52d5\u6d88\u8017 ${needed * unitPrice} \u91d1\u5e63\u8cfc\u8cb7\u4e86 ${needed} \u74f6${DB.items[potId].n}\u3002`);
                 let fresh = player.inv.find(i => i.id === potId);
                 if(fresh) useItem(fresh.uid, true);
             }
@@ -1200,7 +1200,7 @@ if (typeof castSkillInner === 'function' && !castSkillInner._bloodWrapped) {
             let _spent = _mpB - player.mp;
             if (r && _spent > 0 && player.hp > 200 && !player.dead) {
                 let _w = player.eq.wpn && DB.items[player.eq.wpn.id];
-                if (_w && _w.autocastBacklash) { player.hp = Math.max(1, player.hp - _spent); logCombat(`<span class="font-bold text-red-400">【血祭】</span>短刀吸取了你的血肉，受到 ${_spent} 點固定傷害。`, 'enemy'); }
+                if (_w && _w.autocastBacklash) { player.hp = Math.max(1, player.hp - _spent); logCombat(`<span class="font-bold text-red-400">\u3010\u8840\u796d\u3011</span>\u77ed\u5200\u5438\u53d6\u4e86\u4f60\u7684\u8840\u8089\uff0c\u53d7\u5230 ${_spent} \u9ede\u56fa\u5b9a\u50b7\u5bb3\u3002`, 'enemy'); }
             }
         } catch (e) {}
         return r;

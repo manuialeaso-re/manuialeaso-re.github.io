@@ -39,7 +39,7 @@
     if (!document.querySelector('meta[name="theme-color"]')) add('meta', { name: 'theme-color', content: '#1b211b' });
     if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
     if (!document.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
-    if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) add('meta', { name: 'apple-mobile-web-app-title', content: '次元時空RE' });
+    if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) add('meta', { name: 'apple-mobile-web-app-title', content: '\u6b21\u5143\u6642\u7a7aRE' });
   }
 
   
@@ -55,35 +55,35 @@
     if (/Edg\//.test(u)) return 'edge';
     return 'menu';
   }
-  var KEEP = '移除 APP 時存檔可能一起被清掉，移除前請先匯出存檔。';
-  var SPLIT = 'APP 讀不到這裡的存檔：請先匯出存檔，再到 APP 裡匯入。';
+  var KEEP = '\u79fb\u9664 APP \u6642\u5b58\u6a94\u53ef\u80fd\u4e00\u8d77\u88ab\u6e05\u6389\uff0c\u79fb\u9664\u524d\u8acb\u5148\u532f\u51fa\u5b58\u6a94\u3002';
+  var SPLIT = 'APP \u8b80\u4e0d\u5230\u9019\u88e1\u7684\u5b58\u6a94\uff1a\u8acb\u5148\u532f\u51fa\u5b58\u6a94\uff0c\u518d\u5230 APP \u88e1\u532f\u5165\u3002';
   var GUIDE = {
-    ios: ['點「分享」鈕，選「加入主畫面」。', SPLIT],
-    'inapp-ios': ['這裡不能安裝。請先用 Safari 開啟這個網址，再點「分享」鈕選「加入主畫面」。', SPLIT],
-    inapp: ['這裡不能安裝。請先點右上角選單，用 Chrome 開啟這個網址，再按一次「安裝成 APP」。', '這裡的存檔不會跟過去：請先匯出存檔，再到 Chrome 匯入。'],
-    mac: ['點上方選單「檔案」，選「加入 Dock」。', SPLIT],
-    none: ['這個瀏覽器不能安裝，請改用 Chrome 或 Edge 開啟這個網址。', '這裡的存檔不會跟過去：請先匯出存檔，再到那邊匯入。'],
-    edge: ['點右上角「⋯」選單，選「應用程式」，再選「安裝」這個網站。', KEEP],
-    menu: ['點右上角「⋮」選單，選「安裝應用程式」或「加到主畫面」。', KEEP]
+    ios: ['\u9ede\u300c\u5206\u4eab\u300d\u9215\uff0c\u9078\u300c\u52a0\u5165\u4e3b\u756b\u9762\u300d\u3002', SPLIT],
+    'inapp-ios': ['\u9019\u88e1\u4e0d\u80fd\u5b89\u88dd\u3002\u8acb\u5148\u7528 Safari \u958b\u555f\u9019\u500b\u7db2\u5740\uff0c\u518d\u9ede\u300c\u5206\u4eab\u300d\u9215\u9078\u300c\u52a0\u5165\u4e3b\u756b\u9762\u300d\u3002', SPLIT],
+    inapp: ['\u9019\u88e1\u4e0d\u80fd\u5b89\u88dd\u3002\u8acb\u5148\u9ede\u53f3\u4e0a\u89d2\u9078\u55ae\uff0c\u7528 Chrome \u958b\u555f\u9019\u500b\u7db2\u5740\uff0c\u518d\u6309\u4e00\u6b21\u300c\u5b89\u88dd\u6210 APP\u300d\u3002', '\u9019\u88e1\u7684\u5b58\u6a94\u4e0d\u6703\u8ddf\u904e\u53bb\uff1a\u8acb\u5148\u532f\u51fa\u5b58\u6a94\uff0c\u518d\u5230 Chrome \u532f\u5165\u3002'],
+    mac: ['\u9ede\u4e0a\u65b9\u9078\u55ae\u300c\u6a94\u6848\u300d\uff0c\u9078\u300c\u52a0\u5165 Dock\u300d\u3002', SPLIT],
+    none: ['\u9019\u500b\u700f\u89bd\u5668\u4e0d\u80fd\u5b89\u88dd\uff0c\u8acb\u6539\u7528 Chrome \u6216 Edge \u958b\u555f\u9019\u500b\u7db2\u5740\u3002', '\u9019\u88e1\u7684\u5b58\u6a94\u4e0d\u6703\u8ddf\u904e\u53bb\uff1a\u8acb\u5148\u532f\u51fa\u5b58\u6a94\uff0c\u518d\u5230\u90a3\u908a\u532f\u5165\u3002'],
+    edge: ['\u9ede\u53f3\u4e0a\u89d2\u300c\u22ef\u300d\u9078\u55ae\uff0c\u9078\u300c\u61c9\u7528\u7a0b\u5f0f\u300d\uff0c\u518d\u9078\u300c\u5b89\u88dd\u300d\u9019\u500b\u7db2\u7ad9\u3002', KEEP],
+    menu: ['\u9ede\u53f3\u4e0a\u89d2\u300c\u22ee\u300d\u9078\u55ae\uff0c\u9078\u300c\u5b89\u88dd\u61c9\u7528\u7a0b\u5f0f\u300d\u6216\u300c\u52a0\u5230\u4e3b\u756b\u9762\u300d\u3002', KEEP]
   };
   function onInstallClick() {
     if (document.getElementById('afk-pwa-notice')) return;
-    var ev = deferredPrompt, g = ev ? ['安裝後從桌面圖示開啟，存檔跟現在共用。', KEEP] : GUIDE[plat()];
+    var ev = deferredPrompt, g = ev ? ['\u5b89\u88dd\u5f8c\u5f9e\u684c\u9762\u5716\u793a\u958b\u555f\uff0c\u5b58\u6a94\u8ddf\u73fe\u5728\u5171\u7528\u3002', KEEP] : GUIDE[plat()];
     var m = document.createElement('div');
     m.id = 'afk-pwa-notice';
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
-    m.setAttribute('aria-label', '安裝成 APP');
+    m.setAttribute('aria-label', '\u5b89\u88dd\u6210 APP');
     m.setAttribute('style', 'position:fixed;inset:0;top:var(--orig-bar-h,0px);z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;');
     var B = 'type="button" style="flex:1;min-height:44px;padding:10px;border-radius:8px;cursor:pointer;';
     m.innerHTML =
       '<div style="background:#1e293b;border:1px solid #334155;border-radius:12px;max-width:380px;width:100%;max-height:100%;overflow:auto;padding:20px;color:#e2e8f0;text-align:left;">' +
-      '<div style="font-weight:bold;font-size:16px;margin-bottom:12px;text-align:center;">📥 安裝成 APP</div>' +
+      '<div style="font-weight:bold;font-size:16px;margin-bottom:12px;text-align:center;">\ud83d\udce5 \u5b89\u88dd\u6210 APP</div>' +
       '<div class="lm-install-body" style="line-height:1.8;font-size:14px;margin-bottom:16px;">' + g[0] +
       '<div style="color:#fbbf24;margin-top:10px;">' + g[1] + '</div></div>' +
       '<div style="display:flex;gap:10px;">' +
-      (ev ? '<button id="afk-pwa-ni-cancel" ' + B + 'border:1px solid #475569;background:#334155;color:#e2e8f0;">取消</button>' : '') +
-      '<button id="afk-pwa-ni-ok" ' + B + 'border:1px solid #16a34a;background:#15803d;color:#fff;">' + (ev ? '安裝' : '知道了') + '</button></div></div>';
+      (ev ? '<button id="afk-pwa-ni-cancel" ' + B + 'border:1px solid #475569;background:#334155;color:#e2e8f0;">\u53d6\u6d88</button>' : '') +
+      '<button id="afk-pwa-ni-ok" ' + B + 'border:1px solid #16a34a;background:#15803d;color:#fff;">' + (ev ? '\u5b89\u88dd' : '\u77e5\u9053\u4e86') + '</button></div></div>';
     document.body.appendChild(m);
     function remove() { if (m.parentNode) m.parentNode.removeChild(m); }
     var layer = window.AFK_UI ? AFK_UI.openLayer(remove) : null, done = false;   
@@ -95,7 +95,7 @@
       close();
       if (!ev || deferredPrompt !== ev) return;
       deferredPrompt = null;                               
-      try { Promise.resolve(ev.prompt()).catch(function (e) { console.warn('[AFK-pwa] 安裝視窗沒開成功：', e && e.message); }); } catch (e) { console.warn('[AFK-pwa] 安裝視窗沒開成功：', e && e.message); }
+      try { Promise.resolve(ev.prompt()).catch(function (e) { console.warn('[AFK-pwa] \u5b89\u88dd\u8996\u7a97\u6c92\u958b\u6210\u529f\uff1a', e && e.message); }); } catch (e) { console.warn('[AFK-pwa] \u5b89\u88dd\u8996\u7a97\u6c92\u958b\u6210\u529f\uff1a', e && e.message); }
     });
   }
   
@@ -103,7 +103,7 @@
   function registerInstallSetting() {
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({
-      label: '📥 安裝成 APP',
+      label: '\ud83d\udce5 \u5b89\u88dd\u6210 APP',
       visible: function () { return pwaCapable() && !isStandalone() && lsGet(FLAG) !== '1'; },
       onClick: onInstallClick
     });
@@ -241,7 +241,7 @@
     if (pwaCapable()) {
       watchUpdates();
     }
-    console.log('[AFK-pwa] hooks OK — PWA 安裝/圖桶對帳已就緒(不預抓,圖片用到才抓)。');
+    console.log('[AFK-pwa] hooks OK \u2014 PWA \u5b89\u88dd/\u5716\u6876\u5c0d\u5e33\u5df2\u5c31\u7dd2(\u4e0d\u9810\u6293,\u5716\u7247\u7528\u5230\u624d\u6293)\u3002');
   }
 
   ready(init);

@@ -5,16 +5,16 @@ window.TwistedSpace = (() => {
   const proof = 'dimensional_hunt_proof';
   
   const gdHere = () => !!(state.riftRun && state._r2Mode === 'gd' && mapState.current === 'rift_battle');
-  DB.items[proof] = {n:'次元獵殺證明', type:'etc', p:0, weight:0, gachaWeight:0,
-    noUse:true, noSell:true, c:'text-cyan-300', img:'assets/icons/items/法令軍王徽印.png',
-    d:'次元模式的時光屋每次擊殺有 1% 機會掉落 1 張。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'};
+  DB.items[proof] = {n:'\u6b21\u5143\u7375\u6bba\u8b49\u660e', type:'etc', p:0, weight:0, gachaWeight:0,
+    noUse:true, noSell:true, c:'text-cyan-300', img:'assets/icons/items/\u6cd5\u4ee4\u8ecd\u738b\u5fbd\u5370.png',
+    d:'\u6b21\u5143\u6a21\u5f0f\u7684\u6642\u5149\u5c4b\u6bcf\u6b21\u64ca\u6bba\u6709 1% \u6a5f\u6703\u6389\u843d 1 \u5f35\u3002\u5728\u5e2d\u7433\u795e\u6bbf\u7684\u88c2\u7e2b\u4e4b\u9580\uff0c\u7528\u8b49\u660e\u548c\u8840\u9f8d\u947d\u53ef\u514c\u63db\u6bcf\u65e5\u6b21\u5143\u526f\u672c\u7684\u984d\u5916\u5165\u5834\u3002'};
   function rebuild() {
     const existing = new Set(Object.values(DB.mobs).filter(m => m?.boss).map(m => m.n));
     const register = (key, name, base, art) => {
       if (!name || !base || existing.has(name)) return;
       existing.add(name);
       const def = {...base,n:name,boss:true,questOnly:true};
-      if (def.race === '建築' || def.race === '血盟') def.race = '其他';
+      if (def.race === '\u5efa\u7bc9' || def.race === '\u8840\u76df') def.race = '\u5176\u4ed6';
       for (const tag of ['afkWe','afkRb','afkMb','transformTo','transformHpPct','siegeEnemy','pledgeEnemy','trollPlayer']) delete def[tag];
       DB.mobs['twisted_boss_'+key] = def;
       if (art && art !== name) window.__afkLore?.aliasAnim(name,art);
@@ -65,13 +65,13 @@ window.TwistedSpace = (() => {
   }
   function onHit(ent, mob, kind) {
     if (!gdHere() || !mob || kind === 'dot' || Math.random() >= R3.stunHit) return;   
-    if (stunOne(ent, R3.stunHitSec, mob)) try { if (!state.ff) logCombat('<span class="text-yellow-300">' + (ent === player ? '你' : (ent._allyName || '傭兵')) + '被' + mob.n + '打暈了（' + R3.stunHitSec + ' 秒）。</span>', 'enemy'); } catch (e) {}
+    if (stunOne(ent, R3.stunHitSec, mob)) try { if (!state.ff) logCombat('<span class="text-yellow-300">' + (ent === player ? '\u4f60' : (ent._allyName || '\u50ad\u5175')) + '\u88ab' + mob.n + '\u6253\u6688\u4e86\uff08' + R3.stunHitSec + ' \u79d2\uff09\u3002</span>', 'enemy'); } catch (e) {}
   }
   function bossEntryStun(mob) {
     if (!gdHere()) return 0;
     let n = 0;
     [player].concat(GiranPartyView.combatAllies(player)).forEach(e => { if (stunOne(e, R3.stunBossSec, mob)) n++; });
-    if (n) try { if (!state.ff) logCombat('<span class="text-yellow-300 font-bold">' + (mob && mob.n || '王') + '出場的威壓讓 ' + n + ' 人暈眩（' + R3.stunBossSec + ' 秒）。</span>', 'enemy'); } catch (e) {}
+    if (n) try { if (!state.ff) logCombat('<span class="text-yellow-300 font-bold">' + (mob && mob.n || '\u738b') + '\u51fa\u5834\u7684\u5a01\u58d3\u8b93 ' + n + ' \u4eba\u6688\u7729\uff08' + R3.stunBossSec + ' \u79d2\uff09\u3002</span>', 'enemy'); } catch (e) {}
     return n;
   }
   return {proof,gdHere,R3,onHit,bossEntryStun};

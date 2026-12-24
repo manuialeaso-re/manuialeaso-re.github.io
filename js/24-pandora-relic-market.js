@@ -27,201 +27,201 @@
         'town_windwood_castle',   
         'town_flame_audience'     
     ]);
-    const EXCLUDED_TOWN_NAMES = ['席琳神殿'];
+    const EXCLUDED_TOWN_NAMES = ['\u5e2d\u7433\u795e\u6bbf'];
 
     const PLAYER_AVATARS = [
-        '王子', '公主', '男騎士', '女騎士', '男法師', '女法師', '男妖精', '女妖精',
-        '男黑暗妖精', '女黑暗妖精', '男幻術士', '女幻術士', '男龍騎士', '女龍騎士', '男戰士', '女戰士'
+        '\u738b\u5b50', '\u516c\u4e3b', '\u7537\u9a0e\u58eb', '\u5973\u9a0e\u58eb', '\u7537\u6cd5\u5e2b', '\u5973\u6cd5\u5e2b', '\u7537\u5996\u7cbe', '\u5973\u5996\u7cbe',
+        '\u7537\u9ed1\u6697\u5996\u7cbe', '\u5973\u9ed1\u6697\u5996\u7cbe', '\u7537\u5e7b\u8853\u58eb', '\u5973\u5e7b\u8853\u58eb', '\u7537\u9f8d\u9a0e\u58eb', '\u5973\u9f8d\u9a0e\u58eb', '\u7537\u6230\u58eb', '\u5973\u6230\u58eb'
     ];
     const SILENCE_COMPLAINTS = [
-        '吵死了', '安靜一點', '別再喊了', '不要一直廣播', '別洗了', '可以停一下嗎', '別再洗頻了', '安靜啦',
-        '不要重複喊', '我已經看到了', '別一直刷訊息', '可以閉嘴了', '讓頻道安靜一下', '不要再洗版', '停一下好嗎', '夠了喔',
-        '別喊個不停', '大家都看見了', '不要一直刷存在感', '休息一下吧', '請停止廣播', '耳朵都要聾了', '真的很吵', '不要再重複了',
-        '訊息看到了別再喊', '安靜三分鐘好嗎', '別一直佔頻道', '讓別人說話啦', '不要再刷頻', '已經知道你要收了', '先停一下', '別吵了',
-        '能不能小聲一點', '請你安靜', '廣播到此為止', '不用再提醒了', '別再大聲宣傳', '頻道都被你洗掉了', '不要每次都喊', '收購訊息看到了',
-        '可以不要洗畫面嗎', '安靜做生意吧', '別再吵大家', '讓頻道休息一下', '不用一直宣傳', '停手吧廣播王', '別把頻道當你家', '少喊兩句',
-        '這裡不是廣播台', '請停止洗頻行為', '別再連續宣傳', '你的收購大家知道了', '先安靜做生意', '不要再佔版面', '可以收聲了', '別一直洗同一句',
-        '拜託安靜一下', '不要再廣播收購了', '讓我看其他訊息', '你的廣播太密集了', '別再吵人了', '到此為止吧', '停止重播', '請把廣播關掉'
+        '\u5435\u6b7b\u4e86', '\u5b89\u975c\u4e00\u9ede', '\u5225\u518d\u558a\u4e86', '\u4e0d\u8981\u4e00\u76f4\u5ee3\u64ad', '\u5225\u6d17\u4e86', '\u53ef\u4ee5\u505c\u4e00\u4e0b\u55ce', '\u5225\u518d\u6d17\u983b\u4e86', '\u5b89\u975c\u5566',
+        '\u4e0d\u8981\u91cd\u8907\u558a', '\u6211\u5df2\u7d93\u770b\u5230\u4e86', '\u5225\u4e00\u76f4\u5237\u8a0a\u606f', '\u53ef\u4ee5\u9589\u5634\u4e86', '\u8b93\u983b\u9053\u5b89\u975c\u4e00\u4e0b', '\u4e0d\u8981\u518d\u6d17\u7248', '\u505c\u4e00\u4e0b\u597d\u55ce', '\u5920\u4e86\u5594',
+        '\u5225\u558a\u500b\u4e0d\u505c', '\u5927\u5bb6\u90fd\u770b\u898b\u4e86', '\u4e0d\u8981\u4e00\u76f4\u5237\u5b58\u5728\u611f', '\u4f11\u606f\u4e00\u4e0b\u5427', '\u8acb\u505c\u6b62\u5ee3\u64ad', '\u8033\u6735\u90fd\u8981\u807e\u4e86', '\u771f\u7684\u5f88\u5435', '\u4e0d\u8981\u518d\u91cd\u8907\u4e86',
+        '\u8a0a\u606f\u770b\u5230\u4e86\u5225\u518d\u558a', '\u5b89\u975c\u4e09\u5206\u9418\u597d\u55ce', '\u5225\u4e00\u76f4\u4f54\u983b\u9053', '\u8b93\u5225\u4eba\u8aaa\u8a71\u5566', '\u4e0d\u8981\u518d\u5237\u983b', '\u5df2\u7d93\u77e5\u9053\u4f60\u8981\u6536\u4e86', '\u5148\u505c\u4e00\u4e0b', '\u5225\u5435\u4e86',
+        '\u80fd\u4e0d\u80fd\u5c0f\u8072\u4e00\u9ede', '\u8acb\u4f60\u5b89\u975c', '\u5ee3\u64ad\u5230\u6b64\u70ba\u6b62', '\u4e0d\u7528\u518d\u63d0\u9192\u4e86', '\u5225\u518d\u5927\u8072\u5ba3\u50b3', '\u983b\u9053\u90fd\u88ab\u4f60\u6d17\u6389\u4e86', '\u4e0d\u8981\u6bcf\u6b21\u90fd\u558a', '\u6536\u8cfc\u8a0a\u606f\u770b\u5230\u4e86',
+        '\u53ef\u4ee5\u4e0d\u8981\u6d17\u756b\u9762\u55ce', '\u5b89\u975c\u505a\u751f\u610f\u5427', '\u5225\u518d\u5435\u5927\u5bb6', '\u8b93\u983b\u9053\u4f11\u606f\u4e00\u4e0b', '\u4e0d\u7528\u4e00\u76f4\u5ba3\u50b3', '\u505c\u624b\u5427\u5ee3\u64ad\u738b', '\u5225\u628a\u983b\u9053\u7576\u4f60\u5bb6', '\u5c11\u558a\u5169\u53e5',
+        '\u9019\u88e1\u4e0d\u662f\u5ee3\u64ad\u53f0', '\u8acb\u505c\u6b62\u6d17\u983b\u884c\u70ba', '\u5225\u518d\u9023\u7e8c\u5ba3\u50b3', '\u4f60\u7684\u6536\u8cfc\u5927\u5bb6\u77e5\u9053\u4e86', '\u5148\u5b89\u975c\u505a\u751f\u610f', '\u4e0d\u8981\u518d\u4f54\u7248\u9762', '\u53ef\u4ee5\u6536\u8072\u4e86', '\u5225\u4e00\u76f4\u6d17\u540c\u4e00\u53e5',
+        '\u62dc\u8a17\u5b89\u975c\u4e00\u4e0b', '\u4e0d\u8981\u518d\u5ee3\u64ad\u6536\u8cfc\u4e86', '\u8b93\u6211\u770b\u5176\u4ed6\u8a0a\u606f', '\u4f60\u7684\u5ee3\u64ad\u592a\u5bc6\u96c6\u4e86', '\u5225\u518d\u5435\u4eba\u4e86', '\u5230\u6b64\u70ba\u6b62\u5427', '\u505c\u6b62\u91cd\u64ad', '\u8acb\u628a\u5ee3\u64ad\u95dc\u6389'
     ];
     const LOW_PRICE_COMPLAINTS = [
-        '出這什麼白目價', '先去看一下市場價格好嗎？', '不會喊價就不要喊', '這價格你自己留著吧', '你是在收裝還是在搶劫？',
-        '這點錢也敢洗頻？', '市場價都不查就來收？', '你當大家都是新手？', '這價格連路邊商人都笑你', '少拿這種破價來騙人',
-        '你這出價是在侮辱誰？', '先把行情搞懂再喊', '這種價格還敢說意者密', '你是少打一個零吧？', '這價錢連鑑定費都不夠',
-        '收不到不是沒有原因', '拿零頭出來收神裝喔？', '你乾脆叫人免費送你好了', '這價格是在釣新手吧', '別把便宜當成行情',
-        '你的算盤是不是壞了？', '這價我丟商店都比較多', '商店老闆都比你有誠意', '這種出價還想成交？', '喊這價不怕被全頻笑？',
-        '你先補點金幣再來收', '這價低到我以為看錯', '你收購價少得太誇張了', '別用乞丐價洗頻道', '想撿漏也不是這樣撿',
-        '這行情你從哪個夢裡看的？', '你是不是沒逛過市場？', '出不起就別一直喊', '這價格只夠買空氣', '你的誠意跟出價一樣低',
-        '這價連我倉庫灰塵都不賣', '先學會估價再來做生意', '你把別人都當白癡喔？', '這價也想收到東西，做夢吧', '少在頻道喊這種笑話',
-        '這不是收購，這是明搶', '你的價格比掉寶率還低', '看到這出價我都笑了', '這點金幣留著買藥水吧', '行情差成這樣還敢收',
-        '你先問問正常玩家怎麼出價', '這種價只騙得到剛創角的', '你是不是以為裝備不用打？', '價格開正常一點再說', '再喊這種低價照樣噴你'
+        '\u51fa\u9019\u4ec0\u9ebc\u767d\u76ee\u50f9', '\u5148\u53bb\u770b\u4e00\u4e0b\u5e02\u5834\u50f9\u683c\u597d\u55ce\uff1f', '\u4e0d\u6703\u558a\u50f9\u5c31\u4e0d\u8981\u558a', '\u9019\u50f9\u683c\u4f60\u81ea\u5df1\u7559\u8457\u5427', '\u4f60\u662f\u5728\u6536\u88dd\u9084\u662f\u5728\u6436\u52ab\uff1f',
+        '\u9019\u9ede\u9322\u4e5f\u6562\u6d17\u983b\uff1f', '\u5e02\u5834\u50f9\u90fd\u4e0d\u67e5\u5c31\u4f86\u6536\uff1f', '\u4f60\u7576\u5927\u5bb6\u90fd\u662f\u65b0\u624b\uff1f', '\u9019\u50f9\u683c\u9023\u8def\u908a\u5546\u4eba\u90fd\u7b11\u4f60', '\u5c11\u62ff\u9019\u7a2e\u7834\u50f9\u4f86\u9a19\u4eba',
+        '\u4f60\u9019\u51fa\u50f9\u662f\u5728\u4fae\u8fb1\u8ab0\uff1f', '\u5148\u628a\u884c\u60c5\u641e\u61c2\u518d\u558a', '\u9019\u7a2e\u50f9\u683c\u9084\u6562\u8aaa\u610f\u8005\u5bc6', '\u4f60\u662f\u5c11\u6253\u4e00\u500b\u96f6\u5427\uff1f', '\u9019\u50f9\u9322\u9023\u9451\u5b9a\u8cbb\u90fd\u4e0d\u5920',
+        '\u6536\u4e0d\u5230\u4e0d\u662f\u6c92\u6709\u539f\u56e0', '\u62ff\u96f6\u982d\u51fa\u4f86\u6536\u795e\u88dd\u5594\uff1f', '\u4f60\u4e7e\u8106\u53eb\u4eba\u514d\u8cbb\u9001\u4f60\u597d\u4e86', '\u9019\u50f9\u683c\u662f\u5728\u91e3\u65b0\u624b\u5427', '\u5225\u628a\u4fbf\u5b9c\u7576\u6210\u884c\u60c5',
+        '\u4f60\u7684\u7b97\u76e4\u662f\u4e0d\u662f\u58de\u4e86\uff1f', '\u9019\u50f9\u6211\u4e1f\u5546\u5e97\u90fd\u6bd4\u8f03\u591a', '\u5546\u5e97\u8001\u95c6\u90fd\u6bd4\u4f60\u6709\u8aa0\u610f', '\u9019\u7a2e\u51fa\u50f9\u9084\u60f3\u6210\u4ea4\uff1f', '\u558a\u9019\u50f9\u4e0d\u6015\u88ab\u5168\u983b\u7b11\uff1f',
+        '\u4f60\u5148\u88dc\u9ede\u91d1\u5e63\u518d\u4f86\u6536', '\u9019\u50f9\u4f4e\u5230\u6211\u4ee5\u70ba\u770b\u932f', '\u4f60\u6536\u8cfc\u50f9\u5c11\u5f97\u592a\u8a87\u5f35\u4e86', '\u5225\u7528\u4e5e\u4e10\u50f9\u6d17\u983b\u9053', '\u60f3\u64bf\u6f0f\u4e5f\u4e0d\u662f\u9019\u6a23\u64bf',
+        '\u9019\u884c\u60c5\u4f60\u5f9e\u54ea\u500b\u5922\u88e1\u770b\u7684\uff1f', '\u4f60\u662f\u4e0d\u662f\u6c92\u901b\u904e\u5e02\u5834\uff1f', '\u51fa\u4e0d\u8d77\u5c31\u5225\u4e00\u76f4\u558a', '\u9019\u50f9\u683c\u53ea\u5920\u8cb7\u7a7a\u6c23', '\u4f60\u7684\u8aa0\u610f\u8ddf\u51fa\u50f9\u4e00\u6a23\u4f4e',
+        '\u9019\u50f9\u9023\u6211\u5009\u5eab\u7070\u5875\u90fd\u4e0d\u8ce3', '\u5148\u5b78\u6703\u4f30\u50f9\u518d\u4f86\u505a\u751f\u610f', '\u4f60\u628a\u5225\u4eba\u90fd\u7576\u767d\u7661\u5594\uff1f', '\u9019\u50f9\u4e5f\u60f3\u6536\u5230\u6771\u897f\uff0c\u505a\u5922\u5427', '\u5c11\u5728\u983b\u9053\u558a\u9019\u7a2e\u7b11\u8a71',
+        '\u9019\u4e0d\u662f\u6536\u8cfc\uff0c\u9019\u662f\u660e\u6436', '\u4f60\u7684\u50f9\u683c\u6bd4\u6389\u5bf6\u7387\u9084\u4f4e', '\u770b\u5230\u9019\u51fa\u50f9\u6211\u90fd\u7b11\u4e86', '\u9019\u9ede\u91d1\u5e63\u7559\u8457\u8cb7\u85e5\u6c34\u5427', '\u884c\u60c5\u5dee\u6210\u9019\u6a23\u9084\u6562\u6536',
+        '\u4f60\u5148\u554f\u554f\u6b63\u5e38\u73a9\u5bb6\u600e\u9ebc\u51fa\u50f9', '\u9019\u7a2e\u50f9\u53ea\u9a19\u5f97\u5230\u525b\u5275\u89d2\u7684', '\u4f60\u662f\u4e0d\u662f\u4ee5\u70ba\u88dd\u5099\u4e0d\u7528\u6253\uff1f', '\u50f9\u683c\u958b\u6b63\u5e38\u4e00\u9ede\u518d\u8aaa', '\u518d\u558a\u9019\u7a2e\u4f4e\u50f9\u7167\u6a23\u5674\u4f60'
     ];
     const SILENCE_APOLOGIES = [
-        '對不起', '抱歉', '打擾了', '不好意思', '真的很抱歉', '我會安靜的', '對不起我不喊了', '抱歉打擾大家',
-        '知道了，我會停下來', '不好意思，我收聲', '抱歉，我沒注意到', '對不起，造成困擾了', '我這就停止廣播', '抱歉讓你覺得吵', '不好意思，打擾你了', '收到，我不再喊了',
-        '對不起，我安靜做生意', '抱歉，是我喊太多次了', '我明白了，對不起', '不好意思，我會克制', '抱歉佔用頻道了', '對不起，已經關掉廣播', '我不再重複了，抱歉', '抱歉影響你看訊息',
-        '不好意思，馬上停止', '對不起，讓大家困擾了', '抱歉，我會保持安靜', '了解，我不廣播了', '是我太吵了，對不起', '抱歉，我只是急著收東西', '不好意思，我會小聲點', '收到，我停止宣傳',
-        '對不起，不會再洗頻了', '抱歉，我這就閉麥', '不好意思，造成打擾', '了解，接下來我會安靜', '對不起，我不再刷訊息', '抱歉，讓你的頻道被洗掉了', '我會停手，真的抱歉', '不好意思，是我太心急',
-        '對不起，我沒有惡意', '抱歉，我馬上關掉廣播', '收到，之後不再打擾', '不好意思，我安靜等人來', '抱歉，我會耐心一點', '對不起，辛苦你提醒了', '好，我不喊了，抱歉', '不好意思，廣播已停止',
-        '抱歉，我會注意頻率', '對不起，讓你不舒服了', '了解，謝謝提醒', '不好意思，我不再佔版面', '抱歉，接下來保持安靜', '收到，我會乖乖等', '對不起，我已經停止重播', '抱歉，是我宣傳過頭了',
-        '不好意思，我不再吵大家', '了解，廣播到此為止', '對不起，我會改進', '抱歉，給你添麻煩了', '不好意思，我這就停', '收到，請別生氣', '對不起，打擾到你了', '抱歉，我會安靜等候'
+        '\u5c0d\u4e0d\u8d77', '\u62b1\u6b49', '\u6253\u64fe\u4e86', '\u4e0d\u597d\u610f\u601d', '\u771f\u7684\u5f88\u62b1\u6b49', '\u6211\u6703\u5b89\u975c\u7684', '\u5c0d\u4e0d\u8d77\u6211\u4e0d\u558a\u4e86', '\u62b1\u6b49\u6253\u64fe\u5927\u5bb6',
+        '\u77e5\u9053\u4e86\uff0c\u6211\u6703\u505c\u4e0b\u4f86', '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u6536\u8072', '\u62b1\u6b49\uff0c\u6211\u6c92\u6ce8\u610f\u5230', '\u5c0d\u4e0d\u8d77\uff0c\u9020\u6210\u56f0\u64fe\u4e86', '\u6211\u9019\u5c31\u505c\u6b62\u5ee3\u64ad', '\u62b1\u6b49\u8b93\u4f60\u89ba\u5f97\u5435', '\u4e0d\u597d\u610f\u601d\uff0c\u6253\u64fe\u4f60\u4e86', '\u6536\u5230\uff0c\u6211\u4e0d\u518d\u558a\u4e86',
+        '\u5c0d\u4e0d\u8d77\uff0c\u6211\u5b89\u975c\u505a\u751f\u610f', '\u62b1\u6b49\uff0c\u662f\u6211\u558a\u592a\u591a\u6b21\u4e86', '\u6211\u660e\u767d\u4e86\uff0c\u5c0d\u4e0d\u8d77', '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u6703\u514b\u5236', '\u62b1\u6b49\u4f54\u7528\u983b\u9053\u4e86', '\u5c0d\u4e0d\u8d77\uff0c\u5df2\u7d93\u95dc\u6389\u5ee3\u64ad', '\u6211\u4e0d\u518d\u91cd\u8907\u4e86\uff0c\u62b1\u6b49', '\u62b1\u6b49\u5f71\u97ff\u4f60\u770b\u8a0a\u606f',
+        '\u4e0d\u597d\u610f\u601d\uff0c\u99ac\u4e0a\u505c\u6b62', '\u5c0d\u4e0d\u8d77\uff0c\u8b93\u5927\u5bb6\u56f0\u64fe\u4e86', '\u62b1\u6b49\uff0c\u6211\u6703\u4fdd\u6301\u5b89\u975c', '\u4e86\u89e3\uff0c\u6211\u4e0d\u5ee3\u64ad\u4e86', '\u662f\u6211\u592a\u5435\u4e86\uff0c\u5c0d\u4e0d\u8d77', '\u62b1\u6b49\uff0c\u6211\u53ea\u662f\u6025\u8457\u6536\u6771\u897f', '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u6703\u5c0f\u8072\u9ede', '\u6536\u5230\uff0c\u6211\u505c\u6b62\u5ba3\u50b3',
+        '\u5c0d\u4e0d\u8d77\uff0c\u4e0d\u6703\u518d\u6d17\u983b\u4e86', '\u62b1\u6b49\uff0c\u6211\u9019\u5c31\u9589\u9ea5', '\u4e0d\u597d\u610f\u601d\uff0c\u9020\u6210\u6253\u64fe', '\u4e86\u89e3\uff0c\u63a5\u4e0b\u4f86\u6211\u6703\u5b89\u975c', '\u5c0d\u4e0d\u8d77\uff0c\u6211\u4e0d\u518d\u5237\u8a0a\u606f', '\u62b1\u6b49\uff0c\u8b93\u4f60\u7684\u983b\u9053\u88ab\u6d17\u6389\u4e86', '\u6211\u6703\u505c\u624b\uff0c\u771f\u7684\u62b1\u6b49', '\u4e0d\u597d\u610f\u601d\uff0c\u662f\u6211\u592a\u5fc3\u6025',
+        '\u5c0d\u4e0d\u8d77\uff0c\u6211\u6c92\u6709\u60e1\u610f', '\u62b1\u6b49\uff0c\u6211\u99ac\u4e0a\u95dc\u6389\u5ee3\u64ad', '\u6536\u5230\uff0c\u4e4b\u5f8c\u4e0d\u518d\u6253\u64fe', '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u5b89\u975c\u7b49\u4eba\u4f86', '\u62b1\u6b49\uff0c\u6211\u6703\u8010\u5fc3\u4e00\u9ede', '\u5c0d\u4e0d\u8d77\uff0c\u8f9b\u82e6\u4f60\u63d0\u9192\u4e86', '\u597d\uff0c\u6211\u4e0d\u558a\u4e86\uff0c\u62b1\u6b49', '\u4e0d\u597d\u610f\u601d\uff0c\u5ee3\u64ad\u5df2\u505c\u6b62',
+        '\u62b1\u6b49\uff0c\u6211\u6703\u6ce8\u610f\u983b\u7387', '\u5c0d\u4e0d\u8d77\uff0c\u8b93\u4f60\u4e0d\u8212\u670d\u4e86', '\u4e86\u89e3\uff0c\u8b1d\u8b1d\u63d0\u9192', '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u4e0d\u518d\u4f54\u7248\u9762', '\u62b1\u6b49\uff0c\u63a5\u4e0b\u4f86\u4fdd\u6301\u5b89\u975c', '\u6536\u5230\uff0c\u6211\u6703\u4e56\u4e56\u7b49', '\u5c0d\u4e0d\u8d77\uff0c\u6211\u5df2\u7d93\u505c\u6b62\u91cd\u64ad', '\u62b1\u6b49\uff0c\u662f\u6211\u5ba3\u50b3\u904e\u982d\u4e86',
+        '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u4e0d\u518d\u5435\u5927\u5bb6', '\u4e86\u89e3\uff0c\u5ee3\u64ad\u5230\u6b64\u70ba\u6b62', '\u5c0d\u4e0d\u8d77\uff0c\u6211\u6703\u6539\u9032', '\u62b1\u6b49\uff0c\u7d66\u4f60\u6dfb\u9ebb\u7169\u4e86', '\u4e0d\u597d\u610f\u601d\uff0c\u6211\u9019\u5c31\u505c', '\u6536\u5230\uff0c\u8acb\u5225\u751f\u6c23', '\u5c0d\u4e0d\u8d77\uff0c\u6253\u64fe\u5230\u4f60\u4e86', '\u62b1\u6b49\uff0c\u6211\u6703\u5b89\u975c\u7b49\u5019'
     ];
     const SILENCE_SPICY_REPLIES = [
-        '叫三小？', '來 PK 啊', '你算老幾？', '你很大聲欸', '不爽來奇岩外面', '少在那邊指揮', '我收東西礙到你喔', '有種報座標',
-        '別哭啦', '安靜的是你吧', '你誰啦', '不要一副 GM 樣', '打字很兇喔', '來啊，單挑', '笑死，玻璃心喔', '我就喊，怎樣',
-        '先問你等級多少', '別躲安全區嘴', '菜味很重喔', '懂不懂市場行情', '這頻道你開的？', '我喊我的，你練你的', '想管我先打贏', '你這麼急幹嘛',
-        '怕吵可以關頻道', '看不爽就來', '喔是喔真的假的', '你先排隊啦', '講那麼多，不服來戰', '別在那邊裝大哥', '小聲點？你先啦', '已讀不回也要管？',
-        '笑死，講得你好像很強', '你的存在感比掉寶率還低', '先把裝備穿好再嘴', '你那戰力也敢出聲喔', '喊你一下就破防？', '你很勇嘛，報名牌啊', '別急著丟臉', '你先去練等啦',
-        '嘴很快，手速有跟上嗎', '別只會在安全區當高手', '你這氣勢只夠買紅水', '講那麼大聲，錢夠嗎', '你是不是沒人理才來管我', '我還以為是哪位大人物呢', '這麼兇，結果只會按抱怨', '別把自尊拿來拍賣',
-        '你的意見我放倉庫了', '收到，完全不想聽', '再吵我加價收給你看', '你管天管地管不到我喊價', '先贏一場再教我安靜', '你這發言很有 Lv.1 的美感', '別鬧，市場不是給你哭的', '笑到我忘記要收什麼',
-        '你這句話傷害大概 1 點', '你是不是把勇氣喝到嘴上了', '來啊，我站著等你', '你喊破喉嚨也不會變強', '嘴砲有安定值嗎', '你這氣勢連卷軸都點不亮', '別演了，大家都看著呢', '先存夠傳送費再兇'
+        '\u53eb\u4e09\u5c0f\uff1f', '\u4f86 PK \u554a', '\u4f60\u7b97\u8001\u5e7e\uff1f', '\u4f60\u5f88\u5927\u8072\u6b38', '\u4e0d\u723d\u4f86\u5947\u5ca9\u5916\u9762', '\u5c11\u5728\u90a3\u908a\u6307\u63ee', '\u6211\u6536\u6771\u897f\u7919\u5230\u4f60\u5594', '\u6709\u7a2e\u5831\u5ea7\u6a19',
+        '\u5225\u54ed\u5566', '\u5b89\u975c\u7684\u662f\u4f60\u5427', '\u4f60\u8ab0\u5566', '\u4e0d\u8981\u4e00\u526f GM \u6a23', '\u6253\u5b57\u5f88\u5147\u5594', '\u4f86\u554a\uff0c\u55ae\u6311', '\u7b11\u6b7b\uff0c\u73bb\u7483\u5fc3\u5594', '\u6211\u5c31\u558a\uff0c\u600e\u6a23',
+        '\u5148\u554f\u4f60\u7b49\u7d1a\u591a\u5c11', '\u5225\u8eb2\u5b89\u5168\u5340\u5634', '\u83dc\u5473\u5f88\u91cd\u5594', '\u61c2\u4e0d\u61c2\u5e02\u5834\u884c\u60c5', '\u9019\u983b\u9053\u4f60\u958b\u7684\uff1f', '\u6211\u558a\u6211\u7684\uff0c\u4f60\u7df4\u4f60\u7684', '\u60f3\u7ba1\u6211\u5148\u6253\u8d0f', '\u4f60\u9019\u9ebc\u6025\u5e79\u561b',
+        '\u6015\u5435\u53ef\u4ee5\u95dc\u983b\u9053', '\u770b\u4e0d\u723d\u5c31\u4f86', '\u5594\u662f\u5594\u771f\u7684\u5047\u7684', '\u4f60\u5148\u6392\u968a\u5566', '\u8b1b\u90a3\u9ebc\u591a\uff0c\u4e0d\u670d\u4f86\u6230', '\u5225\u5728\u90a3\u908a\u88dd\u5927\u54e5', '\u5c0f\u8072\u9ede\uff1f\u4f60\u5148\u5566', '\u5df2\u8b80\u4e0d\u56de\u4e5f\u8981\u7ba1\uff1f',
+        '\u7b11\u6b7b\uff0c\u8b1b\u5f97\u4f60\u597d\u50cf\u5f88\u5f37', '\u4f60\u7684\u5b58\u5728\u611f\u6bd4\u6389\u5bf6\u7387\u9084\u4f4e', '\u5148\u628a\u88dd\u5099\u7a7f\u597d\u518d\u5634', '\u4f60\u90a3\u6230\u529b\u4e5f\u6562\u51fa\u8072\u5594', '\u558a\u4f60\u4e00\u4e0b\u5c31\u7834\u9632\uff1f', '\u4f60\u5f88\u52c7\u561b\uff0c\u5831\u540d\u724c\u554a', '\u5225\u6025\u8457\u4e1f\u81c9', '\u4f60\u5148\u53bb\u7df4\u7b49\u5566',
+        '\u5634\u5f88\u5feb\uff0c\u624b\u901f\u6709\u8ddf\u4e0a\u55ce', '\u5225\u53ea\u6703\u5728\u5b89\u5168\u5340\u7576\u9ad8\u624b', '\u4f60\u9019\u6c23\u52e2\u53ea\u5920\u8cb7\u7d05\u6c34', '\u8b1b\u90a3\u9ebc\u5927\u8072\uff0c\u9322\u5920\u55ce', '\u4f60\u662f\u4e0d\u662f\u6c92\u4eba\u7406\u624d\u4f86\u7ba1\u6211', '\u6211\u9084\u4ee5\u70ba\u662f\u54ea\u4f4d\u5927\u4eba\u7269\u5462', '\u9019\u9ebc\u5147\uff0c\u7d50\u679c\u53ea\u6703\u6309\u62b1\u6028', '\u5225\u628a\u81ea\u5c0a\u62ff\u4f86\u62cd\u8ce3',
+        '\u4f60\u7684\u610f\u898b\u6211\u653e\u5009\u5eab\u4e86', '\u6536\u5230\uff0c\u5b8c\u5168\u4e0d\u60f3\u807d', '\u518d\u5435\u6211\u52a0\u50f9\u6536\u7d66\u4f60\u770b', '\u4f60\u7ba1\u5929\u7ba1\u5730\u7ba1\u4e0d\u5230\u6211\u558a\u50f9', '\u5148\u8d0f\u4e00\u5834\u518d\u6559\u6211\u5b89\u975c', '\u4f60\u9019\u767c\u8a00\u5f88\u6709 Lv.1 \u7684\u7f8e\u611f', '\u5225\u9b27\uff0c\u5e02\u5834\u4e0d\u662f\u7d66\u4f60\u54ed\u7684', '\u7b11\u5230\u6211\u5fd8\u8a18\u8981\u6536\u4ec0\u9ebc',
+        '\u4f60\u9019\u53e5\u8a71\u50b7\u5bb3\u5927\u6982 1 \u9ede', '\u4f60\u662f\u4e0d\u662f\u628a\u52c7\u6c23\u559d\u5230\u5634\u4e0a\u4e86', '\u4f86\u554a\uff0c\u6211\u7ad9\u8457\u7b49\u4f60', '\u4f60\u558a\u7834\u5589\u56a8\u4e5f\u4e0d\u6703\u8b8a\u5f37', '\u5634\u7832\u6709\u5b89\u5b9a\u503c\u55ce', '\u4f60\u9019\u6c23\u52e2\u9023\u5377\u8ef8\u90fd\u9ede\u4e0d\u4eae', '\u5225\u6f14\u4e86\uff0c\u5927\u5bb6\u90fd\u770b\u8457\u5462', '\u5148\u5b58\u5920\u50b3\u9001\u8cbb\u518d\u5147'
     ];
     const OFFLINE_TAUNT_CHOICES = {
         lowPrice: [
-            '出 {price} 金幣收 {item}，你是少打一個零嗎？',
-            '這種價格也敢喊，你當整個頻道都是新手？',
-            '{price} 金幣留著買紅水吧，別拿來侮辱 {item}。',
-            '你的出價比掉寶率還難看，先去市場繞一圈。',
-            '開這種破價還敢叫人密你，臉皮點幾的？',
-            '收不起 {item} 就直說，不用在這裡裝行情大師。',
-            '這價錢拿去買箭都嫌寒酸，別拿來喊 {item}。',
-            '{item} 被你喊到像清倉廢料，拜託尊重一下物品。',
-            '你這不是收購，是在公開示範什麼叫沒預算。',
-            '出 {price} 金幣還敢喊那麼大聲，勇氣藥水喝太多？',
-            '市場看到你這價格都想登出。',
-            '別侮辱 {item}，它再爛也不是這個價。',
-            '喊這種低價還裝老手，笑點比價格還低。',
-            '{price} 金幣收 {item}？你是不是把倉庫當慈善箱。',
-            '這價位連路過的新手都會搖頭。',
-            '省錢不是問題，問題是你省到沒尊嚴。'
+            '\u51fa {price} \u91d1\u5e63\u6536 {item}\uff0c\u4f60\u662f\u5c11\u6253\u4e00\u500b\u96f6\u55ce\uff1f',
+            '\u9019\u7a2e\u50f9\u683c\u4e5f\u6562\u558a\uff0c\u4f60\u7576\u6574\u500b\u983b\u9053\u90fd\u662f\u65b0\u624b\uff1f',
+            '{price} \u91d1\u5e63\u7559\u8457\u8cb7\u7d05\u6c34\u5427\uff0c\u5225\u62ff\u4f86\u4fae\u8fb1 {item}\u3002',
+            '\u4f60\u7684\u51fa\u50f9\u6bd4\u6389\u5bf6\u7387\u9084\u96e3\u770b\uff0c\u5148\u53bb\u5e02\u5834\u7e5e\u4e00\u5708\u3002',
+            '\u958b\u9019\u7a2e\u7834\u50f9\u9084\u6562\u53eb\u4eba\u5bc6\u4f60\uff0c\u81c9\u76ae\u9ede\u5e7e\u7684\uff1f',
+            '\u6536\u4e0d\u8d77 {item} \u5c31\u76f4\u8aaa\uff0c\u4e0d\u7528\u5728\u9019\u88e1\u88dd\u884c\u60c5\u5927\u5e2b\u3002',
+            '\u9019\u50f9\u9322\u62ff\u53bb\u8cb7\u7bad\u90fd\u5acc\u5bd2\u9178\uff0c\u5225\u62ff\u4f86\u558a {item}\u3002',
+            '{item} \u88ab\u4f60\u558a\u5230\u50cf\u6e05\u5009\u5ee2\u6599\uff0c\u62dc\u8a17\u5c0a\u91cd\u4e00\u4e0b\u7269\u54c1\u3002',
+            '\u4f60\u9019\u4e0d\u662f\u6536\u8cfc\uff0c\u662f\u5728\u516c\u958b\u793a\u7bc4\u4ec0\u9ebc\u53eb\u6c92\u9810\u7b97\u3002',
+            '\u51fa {price} \u91d1\u5e63\u9084\u6562\u558a\u90a3\u9ebc\u5927\u8072\uff0c\u52c7\u6c23\u85e5\u6c34\u559d\u592a\u591a\uff1f',
+            '\u5e02\u5834\u770b\u5230\u4f60\u9019\u50f9\u683c\u90fd\u60f3\u767b\u51fa\u3002',
+            '\u5225\u4fae\u8fb1 {item}\uff0c\u5b83\u518d\u721b\u4e5f\u4e0d\u662f\u9019\u500b\u50f9\u3002',
+            '\u558a\u9019\u7a2e\u4f4e\u50f9\u9084\u88dd\u8001\u624b\uff0c\u7b11\u9ede\u6bd4\u50f9\u683c\u9084\u4f4e\u3002',
+            '{price} \u91d1\u5e63\u6536 {item}\uff1f\u4f60\u662f\u4e0d\u662f\u628a\u5009\u5eab\u7576\u6148\u5584\u7bb1\u3002',
+            '\u9019\u50f9\u4f4d\u9023\u8def\u904e\u7684\u65b0\u624b\u90fd\u6703\u6416\u982d\u3002',
+            '\u7701\u9322\u4e0d\u662f\u554f\u984c\uff0c\u554f\u984c\u662f\u4f60\u7701\u5230\u6c92\u5c0a\u56b4\u3002'
         ],
         price: [
-            '{price} 金幣的行情是你夢裡查到的嗎？',
-            '有錢喊價不代表你懂價格，先做點功課吧。',
-            '你這價格很有自信，可惜看起來沒什麼常識。',
-            '拿金幣砸頻道很帥嗎？先確定真的有人想賣。',
-            '喊得像市場老大，結果價格一看就露餡。',
-            '價格開成這樣，你是收裝還是在收笑話？',
-            '你這價格像亂數骰出來的，還敢叫行情。',
-            '喊價前先醒醒，別把夢裡的市場搬出來。',
-            '{price} 金幣講得像很豪邁，實際看起來很外行。',
-            '這價格不是盤，就是想找盤。',
-            '你是不是把估價師點到負數了？',
-            '行情不是靠你嘴硬就會成立。',
-            '別用這種價格測大家智商。',
-            '你喊價的自信，比你的市場觀念還誇張。',
-            '價格開成這樣，我懷疑你連商店在哪都不知道。',
-            '先學會算錢，再來當收購大師。'
+            '{price} \u91d1\u5e63\u7684\u884c\u60c5\u662f\u4f60\u5922\u88e1\u67e5\u5230\u7684\u55ce\uff1f',
+            '\u6709\u9322\u558a\u50f9\u4e0d\u4ee3\u8868\u4f60\u61c2\u50f9\u683c\uff0c\u5148\u505a\u9ede\u529f\u8ab2\u5427\u3002',
+            '\u4f60\u9019\u50f9\u683c\u5f88\u6709\u81ea\u4fe1\uff0c\u53ef\u60dc\u770b\u8d77\u4f86\u6c92\u4ec0\u9ebc\u5e38\u8b58\u3002',
+            '\u62ff\u91d1\u5e63\u7838\u983b\u9053\u5f88\u5e25\u55ce\uff1f\u5148\u78ba\u5b9a\u771f\u7684\u6709\u4eba\u60f3\u8ce3\u3002',
+            '\u558a\u5f97\u50cf\u5e02\u5834\u8001\u5927\uff0c\u7d50\u679c\u50f9\u683c\u4e00\u770b\u5c31\u9732\u9921\u3002',
+            '\u50f9\u683c\u958b\u6210\u9019\u6a23\uff0c\u4f60\u662f\u6536\u88dd\u9084\u662f\u5728\u6536\u7b11\u8a71\uff1f',
+            '\u4f60\u9019\u50f9\u683c\u50cf\u4e82\u6578\u9ab0\u51fa\u4f86\u7684\uff0c\u9084\u6562\u53eb\u884c\u60c5\u3002',
+            '\u558a\u50f9\u524d\u5148\u9192\u9192\uff0c\u5225\u628a\u5922\u88e1\u7684\u5e02\u5834\u642c\u51fa\u4f86\u3002',
+            '{price} \u91d1\u5e63\u8b1b\u5f97\u50cf\u5f88\u8c6a\u9081\uff0c\u5be6\u969b\u770b\u8d77\u4f86\u5f88\u5916\u884c\u3002',
+            '\u9019\u50f9\u683c\u4e0d\u662f\u76e4\uff0c\u5c31\u662f\u60f3\u627e\u76e4\u3002',
+            '\u4f60\u662f\u4e0d\u662f\u628a\u4f30\u50f9\u5e2b\u9ede\u5230\u8ca0\u6578\u4e86\uff1f',
+            '\u884c\u60c5\u4e0d\u662f\u9760\u4f60\u5634\u786c\u5c31\u6703\u6210\u7acb\u3002',
+            '\u5225\u7528\u9019\u7a2e\u50f9\u683c\u6e2c\u5927\u5bb6\u667a\u5546\u3002',
+            '\u4f60\u558a\u50f9\u7684\u81ea\u4fe1\uff0c\u6bd4\u4f60\u7684\u5e02\u5834\u89c0\u5ff5\u9084\u8a87\u5f35\u3002',
+            '\u50f9\u683c\u958b\u6210\u9019\u6a23\uff0c\u6211\u61f7\u7591\u4f60\u9023\u5546\u5e97\u5728\u54ea\u90fd\u4e0d\u77e5\u9053\u3002',
+            '\u5148\u5b78\u6703\u7b97\u9322\uff0c\u518d\u4f86\u7576\u6536\u8cfc\u5927\u5e2b\u3002'
         ],
         item: [
-            '連 {item} 都要靠洗頻收，你平常到底在打什麼？',
-            '為了 {item} 喊成這樣，看來你真的很缺。',
-            '收個 {item} 也能這麼高調，你是怕沒人認識你？',
-            '{item} 還沒收到，存在感倒是先刷滿了。',
-            '你跟 {item} 哪一個比較難掉？我看是你的面子。',
-            '一直喊 {item}，不知道的還以為你在解新手任務。',
-            '你連 {item} 都收不到，還敢在這裡擺架子。',
-            '為了 {item} 叫成這樣，場面真的很難看。',
-            '{item} 還沒到手，你的名聲先掉光了。',
-            '一直喊 {item}，是怕大家不知道你打不到嗎？',
-            '你跟 {item} 的距離，大概比你跟強者還遠。',
-            '收個 {item} 搞得像攻城宣戰，有必要嗎？',
-            '{item} 不難，難的是忍受你一直喊。',
-            '看你收 {item} 收成這樣，我都替你裝備難過。',
-            '缺 {item} 就去打，別在這裡演悲情頻道主。',
-            '{item} 聽到你喊價大概自己躲回倉庫。'
+            '\u9023 {item} \u90fd\u8981\u9760\u6d17\u983b\u6536\uff0c\u4f60\u5e73\u5e38\u5230\u5e95\u5728\u6253\u4ec0\u9ebc\uff1f',
+            '\u70ba\u4e86 {item} \u558a\u6210\u9019\u6a23\uff0c\u770b\u4f86\u4f60\u771f\u7684\u5f88\u7f3a\u3002',
+            '\u6536\u500b {item} \u4e5f\u80fd\u9019\u9ebc\u9ad8\u8abf\uff0c\u4f60\u662f\u6015\u6c92\u4eba\u8a8d\u8b58\u4f60\uff1f',
+            '{item} \u9084\u6c92\u6536\u5230\uff0c\u5b58\u5728\u611f\u5012\u662f\u5148\u5237\u6eff\u4e86\u3002',
+            '\u4f60\u8ddf {item} \u54ea\u4e00\u500b\u6bd4\u8f03\u96e3\u6389\uff1f\u6211\u770b\u662f\u4f60\u7684\u9762\u5b50\u3002',
+            '\u4e00\u76f4\u558a {item}\uff0c\u4e0d\u77e5\u9053\u7684\u9084\u4ee5\u70ba\u4f60\u5728\u89e3\u65b0\u624b\u4efb\u52d9\u3002',
+            '\u4f60\u9023 {item} \u90fd\u6536\u4e0d\u5230\uff0c\u9084\u6562\u5728\u9019\u88e1\u64fa\u67b6\u5b50\u3002',
+            '\u70ba\u4e86 {item} \u53eb\u6210\u9019\u6a23\uff0c\u5834\u9762\u771f\u7684\u5f88\u96e3\u770b\u3002',
+            '{item} \u9084\u6c92\u5230\u624b\uff0c\u4f60\u7684\u540d\u8072\u5148\u6389\u5149\u4e86\u3002',
+            '\u4e00\u76f4\u558a {item}\uff0c\u662f\u6015\u5927\u5bb6\u4e0d\u77e5\u9053\u4f60\u6253\u4e0d\u5230\u55ce\uff1f',
+            '\u4f60\u8ddf {item} \u7684\u8ddd\u96e2\uff0c\u5927\u6982\u6bd4\u4f60\u8ddf\u5f37\u8005\u9084\u9060\u3002',
+            '\u6536\u500b {item} \u641e\u5f97\u50cf\u653b\u57ce\u5ba3\u6230\uff0c\u6709\u5fc5\u8981\u55ce\uff1f',
+            '{item} \u4e0d\u96e3\uff0c\u96e3\u7684\u662f\u5fcd\u53d7\u4f60\u4e00\u76f4\u558a\u3002',
+            '\u770b\u4f60\u6536 {item} \u6536\u6210\u9019\u6a23\uff0c\u6211\u90fd\u66ff\u4f60\u88dd\u5099\u96e3\u904e\u3002',
+            '\u7f3a {item} \u5c31\u53bb\u6253\uff0c\u5225\u5728\u9019\u88e1\u6f14\u60b2\u60c5\u983b\u9053\u4e3b\u3002',
+            '{item} \u807d\u5230\u4f60\u558a\u50f9\u5927\u6982\u81ea\u5df1\u8eb2\u56de\u5009\u5eab\u3002'
         ],
         spam: [
-            '整個頻道都是你，收不到就安靜一點。',
-            '喊這麼久還收不到，問題可能不是頻道。',
-            '別再刷存在感了，大家早就看到你要收什麼。',
-            '{town}不是你家的廣播台，少洗幾次行不行？',
-            '收東西靠行情，不是靠把別人的訊息洗掉。',
-            '你再喊下去，大家記住的只會是你很吵。',
-            '{town} 的頻道快被你刷成個人頻道了。',
-            '你這廣播頻率比怪物重生還煩。',
-            '洗這麼久還沒人理，答案已經很明顯了。',
-            '大家不是沒看到，是懶得理你。',
-            '拜託把頻道還給正常人。',
-            '你再喊下去，NPC 都想把你封鎖。',
-            '收購不是靠音量，少刷一點。',
-            '你把 {town} 當自己血盟頻道喔？',
-            '刷到我都會背了，還是沒人賣你。',
-            '你的廣播存在感很高，價值感很低。'
+            '\u6574\u500b\u983b\u9053\u90fd\u662f\u4f60\uff0c\u6536\u4e0d\u5230\u5c31\u5b89\u975c\u4e00\u9ede\u3002',
+            '\u558a\u9019\u9ebc\u4e45\u9084\u6536\u4e0d\u5230\uff0c\u554f\u984c\u53ef\u80fd\u4e0d\u662f\u983b\u9053\u3002',
+            '\u5225\u518d\u5237\u5b58\u5728\u611f\u4e86\uff0c\u5927\u5bb6\u65e9\u5c31\u770b\u5230\u4f60\u8981\u6536\u4ec0\u9ebc\u3002',
+            '{town}\u4e0d\u662f\u4f60\u5bb6\u7684\u5ee3\u64ad\u53f0\uff0c\u5c11\u6d17\u5e7e\u6b21\u884c\u4e0d\u884c\uff1f',
+            '\u6536\u6771\u897f\u9760\u884c\u60c5\uff0c\u4e0d\u662f\u9760\u628a\u5225\u4eba\u7684\u8a0a\u606f\u6d17\u6389\u3002',
+            '\u4f60\u518d\u558a\u4e0b\u53bb\uff0c\u5927\u5bb6\u8a18\u4f4f\u7684\u53ea\u6703\u662f\u4f60\u5f88\u5435\u3002',
+            '{town} \u7684\u983b\u9053\u5feb\u88ab\u4f60\u5237\u6210\u500b\u4eba\u983b\u9053\u4e86\u3002',
+            '\u4f60\u9019\u5ee3\u64ad\u983b\u7387\u6bd4\u602a\u7269\u91cd\u751f\u9084\u7169\u3002',
+            '\u6d17\u9019\u9ebc\u4e45\u9084\u6c92\u4eba\u7406\uff0c\u7b54\u6848\u5df2\u7d93\u5f88\u660e\u986f\u4e86\u3002',
+            '\u5927\u5bb6\u4e0d\u662f\u6c92\u770b\u5230\uff0c\u662f\u61f6\u5f97\u7406\u4f60\u3002',
+            '\u62dc\u8a17\u628a\u983b\u9053\u9084\u7d66\u6b63\u5e38\u4eba\u3002',
+            '\u4f60\u518d\u558a\u4e0b\u53bb\uff0cNPC \u90fd\u60f3\u628a\u4f60\u5c01\u9396\u3002',
+            '\u6536\u8cfc\u4e0d\u662f\u9760\u97f3\u91cf\uff0c\u5c11\u5237\u4e00\u9ede\u3002',
+            '\u4f60\u628a {town} \u7576\u81ea\u5df1\u8840\u76df\u983b\u9053\u5594\uff1f',
+            '\u5237\u5230\u6211\u90fd\u6703\u80cc\u4e86\uff0c\u9084\u662f\u6c92\u4eba\u8ce3\u4f60\u3002',
+            '\u4f60\u7684\u5ee3\u64ad\u5b58\u5728\u611f\u5f88\u9ad8\uff0c\u50f9\u503c\u611f\u5f88\u4f4e\u3002'
         ],
         strength: [
-            '嘴那麼大聲，戰力有跟上嗎？',
-            '先把裝備穿好，再來裝市場老大。',
-            '你是來收裝，還是來證明自己很缺存在感？',
-            '有本事出安全區講，別只會躲著喊。',
-            '看你喊得這麼有力，我還以為你能單吃頭目。',
-            '你這氣勢很強，可惜看起來只有頻道吃得到傷害。',
-            '你這口氣很像會噴裝的人。',
-            '少裝大尾，出村三步就知道答案。',
-            '別只會嘴，武器拿穩再說。',
-            '你那氣勢拿去打怪，大概怪都覺得吵。',
-            '講得像王者，站姿像等救援。',
-            '你這程度還想壓場，先壓住自己的嘴。',
-            '別在頻道裝狠，傷害數字會說真話。',
-            '你看起來比較適合躲倉庫，不適合嗆人。',
-            '嘴巴點滿也不會加命中。',
-            '你如果真的很強，就不會需要一直刷存在感。'
+            '\u5634\u90a3\u9ebc\u5927\u8072\uff0c\u6230\u529b\u6709\u8ddf\u4e0a\u55ce\uff1f',
+            '\u5148\u628a\u88dd\u5099\u7a7f\u597d\uff0c\u518d\u4f86\u88dd\u5e02\u5834\u8001\u5927\u3002',
+            '\u4f60\u662f\u4f86\u6536\u88dd\uff0c\u9084\u662f\u4f86\u8b49\u660e\u81ea\u5df1\u5f88\u7f3a\u5b58\u5728\u611f\uff1f',
+            '\u6709\u672c\u4e8b\u51fa\u5b89\u5168\u5340\u8b1b\uff0c\u5225\u53ea\u6703\u8eb2\u8457\u558a\u3002',
+            '\u770b\u4f60\u558a\u5f97\u9019\u9ebc\u6709\u529b\uff0c\u6211\u9084\u4ee5\u70ba\u4f60\u80fd\u55ae\u5403\u982d\u76ee\u3002',
+            '\u4f60\u9019\u6c23\u52e2\u5f88\u5f37\uff0c\u53ef\u60dc\u770b\u8d77\u4f86\u53ea\u6709\u983b\u9053\u5403\u5f97\u5230\u50b7\u5bb3\u3002',
+            '\u4f60\u9019\u53e3\u6c23\u5f88\u50cf\u6703\u5674\u88dd\u7684\u4eba\u3002',
+            '\u5c11\u88dd\u5927\u5c3e\uff0c\u51fa\u6751\u4e09\u6b65\u5c31\u77e5\u9053\u7b54\u6848\u3002',
+            '\u5225\u53ea\u6703\u5634\uff0c\u6b66\u5668\u62ff\u7a69\u518d\u8aaa\u3002',
+            '\u4f60\u90a3\u6c23\u52e2\u62ff\u53bb\u6253\u602a\uff0c\u5927\u6982\u602a\u90fd\u89ba\u5f97\u5435\u3002',
+            '\u8b1b\u5f97\u50cf\u738b\u8005\uff0c\u7ad9\u59ff\u50cf\u7b49\u6551\u63f4\u3002',
+            '\u4f60\u9019\u7a0b\u5ea6\u9084\u60f3\u58d3\u5834\uff0c\u5148\u58d3\u4f4f\u81ea\u5df1\u7684\u5634\u3002',
+            '\u5225\u5728\u983b\u9053\u88dd\u72e0\uff0c\u50b7\u5bb3\u6578\u5b57\u6703\u8aaa\u771f\u8a71\u3002',
+            '\u4f60\u770b\u8d77\u4f86\u6bd4\u8f03\u9069\u5408\u8eb2\u5009\u5eab\uff0c\u4e0d\u9069\u5408\u55c6\u4eba\u3002',
+            '\u5634\u5df4\u9ede\u6eff\u4e5f\u4e0d\u6703\u52a0\u547d\u4e2d\u3002',
+            '\u4f60\u5982\u679c\u771f\u7684\u5f88\u5f37\uff0c\u5c31\u4e0d\u6703\u9700\u8981\u4e00\u76f4\u5237\u5b58\u5728\u611f\u3002'
         ]
     };
     const OFFLINE_NPC_CHAT = {
         fierce: {
-            open: ['叫三小？', '你又是哪位？', '嘴很秋喔，', '敢這樣講，'],
-            end: ['不爽就來城外。', '有種報座標。', '別只會躲安全區。', '先打贏我再繼續嘴。']
+            open: ['\u53eb\u4e09\u5c0f\uff1f', '\u4f60\u53c8\u662f\u54ea\u4f4d\uff1f', '\u5634\u5f88\u79cb\u5594\uff0c', '\u6562\u9019\u6a23\u8b1b\uff0c'],
+            end: ['\u4e0d\u723d\u5c31\u4f86\u57ce\u5916\u3002', '\u6709\u7a2e\u5831\u5ea7\u6a19\u3002', '\u5225\u53ea\u6703\u8eb2\u5b89\u5168\u5340\u3002', '\u5148\u6253\u8d0f\u6211\u518d\u7e7c\u7e8c\u5634\u3002']
         },
         proud: {
-            open: ['笑死，', '就這？', '我還以為是哪位大人物，', '嘴完了嗎？'],
-            end: ['先照照鏡子再回來。', '你的意見我先丟倉庫。', '再練幾級才比較有說服力。', '別急著在頻道丟臉。']
+            open: ['\u7b11\u6b7b\uff0c', '\u5c31\u9019\uff1f', '\u6211\u9084\u4ee5\u70ba\u662f\u54ea\u4f4d\u5927\u4eba\u7269\uff0c', '\u5634\u5b8c\u4e86\u55ce\uff1f'],
+            end: ['\u5148\u7167\u7167\u93e1\u5b50\u518d\u56de\u4f86\u3002', '\u4f60\u7684\u610f\u898b\u6211\u5148\u4e1f\u5009\u5eab\u3002', '\u518d\u7df4\u5e7e\u7d1a\u624d\u6bd4\u8f03\u6709\u8aaa\u670d\u529b\u3002', '\u5225\u6025\u8457\u5728\u983b\u9053\u4e1f\u81c9\u3002']
         },
         trader: {
-            open: ['先學會看行情再開口，', '做生意不是靠你一張嘴，', '沒貨就別裝專家，', '市場看久一點再來，'],
-            end: ['有東西就拿來，沒有就旁邊站。', '成交不了也輪不到你教我。', '行情不是你喊了算。', '別拿嘴巴當貨交。']
+            open: ['\u5148\u5b78\u6703\u770b\u884c\u60c5\u518d\u958b\u53e3\uff0c', '\u505a\u751f\u610f\u4e0d\u662f\u9760\u4f60\u4e00\u5f35\u5634\uff0c', '\u6c92\u8ca8\u5c31\u5225\u88dd\u5c08\u5bb6\uff0c', '\u5e02\u5834\u770b\u4e45\u4e00\u9ede\u518d\u4f86\uff0c'],
+            end: ['\u6709\u6771\u897f\u5c31\u62ff\u4f86\uff0c\u6c92\u6709\u5c31\u65c1\u908a\u7ad9\u3002', '\u6210\u4ea4\u4e0d\u4e86\u4e5f\u8f2a\u4e0d\u5230\u4f60\u6559\u6211\u3002', '\u884c\u60c5\u4e0d\u662f\u4f60\u558a\u4e86\u7b97\u3002', '\u5225\u62ff\u5634\u5df4\u7576\u8ca8\u4ea4\u3002']
         },
         cool: {
-            open: ['講完了嗎？', '嗯，然後呢？', '你很在意我喔，', '特地點我就為了這句？'],
-            end: ['要賣就密，不賣就算了。', '我繼續收，你慢慢氣。', '別讓自己看起來更急。', '省點力氣去打怪吧。']
+            open: ['\u8b1b\u5b8c\u4e86\u55ce\uff1f', '\u55ef\uff0c\u7136\u5f8c\u5462\uff1f', '\u4f60\u5f88\u5728\u610f\u6211\u5594\uff0c', '\u7279\u5730\u9ede\u6211\u5c31\u70ba\u4e86\u9019\u53e5\uff1f'],
+            end: ['\u8981\u8ce3\u5c31\u5bc6\uff0c\u4e0d\u8ce3\u5c31\u7b97\u4e86\u3002', '\u6211\u7e7c\u7e8c\u6536\uff0c\u4f60\u6162\u6162\u6c23\u3002', '\u5225\u8b93\u81ea\u5df1\u770b\u8d77\u4f86\u66f4\u6025\u3002', '\u7701\u9ede\u529b\u6c23\u53bb\u6253\u602a\u5427\u3002']
         }
     };
     const OFFLINE_NPC_REPLY_CORES = {
         price: [
-            '我開 {price} 金幣，收不收輪不到你替別人決定。',
-            '價格看不懂就別裝行情專家。',
-            '嫌價格不合就別賣，市場又不是只有你。',
-            '至少我金幣拿得出來，你有貨嗎？',
-            '會嫌價的人很多，真的有 {item} 的沒幾個。'
+            '\u6211\u958b {price} \u91d1\u5e63\uff0c\u6536\u4e0d\u6536\u8f2a\u4e0d\u5230\u4f60\u66ff\u5225\u4eba\u6c7a\u5b9a\u3002',
+            '\u50f9\u683c\u770b\u4e0d\u61c2\u5c31\u5225\u88dd\u884c\u60c5\u5c08\u5bb6\u3002',
+            '\u5acc\u50f9\u683c\u4e0d\u5408\u5c31\u5225\u8ce3\uff0c\u5e02\u5834\u53c8\u4e0d\u662f\u53ea\u6709\u4f60\u3002',
+            '\u81f3\u5c11\u6211\u91d1\u5e63\u62ff\u5f97\u51fa\u4f86\uff0c\u4f60\u6709\u8ca8\u55ce\uff1f',
+            '\u6703\u5acc\u50f9\u7684\u4eba\u5f88\u591a\uff0c\u771f\u7684\u6709 {item} \u7684\u6c92\u5e7e\u500b\u3002'
         ],
         item: [
-            '至少我收得起 {item}，你身上有嗎？',
-            '打不到 {item} 才需要收，這道理很難懂？',
-            '我要收什麼關你什麼事，先顧好自己的背包。',
-            '{item} 還沒看到，倒是先看到你跑來刷存在感。',
-            '有貨就拿出來，沒貨別拿嘴巴湊數。'
+            '\u81f3\u5c11\u6211\u6536\u5f97\u8d77 {item}\uff0c\u4f60\u8eab\u4e0a\u6709\u55ce\uff1f',
+            '\u6253\u4e0d\u5230 {item} \u624d\u9700\u8981\u6536\uff0c\u9019\u9053\u7406\u5f88\u96e3\u61c2\uff1f',
+            '\u6211\u8981\u6536\u4ec0\u9ebc\u95dc\u4f60\u4ec0\u9ebc\u4e8b\uff0c\u5148\u9867\u597d\u81ea\u5df1\u7684\u80cc\u5305\u3002',
+            '{item} \u9084\u6c92\u770b\u5230\uff0c\u5012\u662f\u5148\u770b\u5230\u4f60\u8dd1\u4f86\u5237\u5b58\u5728\u611f\u3002',
+            '\u6709\u8ca8\u5c31\u62ff\u51fa\u4f86\uff0c\u6c92\u8ca8\u5225\u62ff\u5634\u5df4\u6e4a\u6578\u3002'
         ],
         spam: [
-            '頻道又不是你租的，我喊我的，你可以不看。',
-            '我每三分鐘才喊一次，這樣你就破防了？',
-            '大家都沒說話，就你急著跳出來管。',
-            '收得到自然就不喊，還用你提醒？',
-            '嫌吵可以關頻道，別把自己當管理員。'
+            '\u983b\u9053\u53c8\u4e0d\u662f\u4f60\u79df\u7684\uff0c\u6211\u558a\u6211\u7684\uff0c\u4f60\u53ef\u4ee5\u4e0d\u770b\u3002',
+            '\u6211\u6bcf\u4e09\u5206\u9418\u624d\u558a\u4e00\u6b21\uff0c\u9019\u6a23\u4f60\u5c31\u7834\u9632\u4e86\uff1f',
+            '\u5927\u5bb6\u90fd\u6c92\u8aaa\u8a71\uff0c\u5c31\u4f60\u6025\u8457\u8df3\u51fa\u4f86\u7ba1\u3002',
+            '\u6536\u5f97\u5230\u81ea\u7136\u5c31\u4e0d\u558a\uff0c\u9084\u7528\u4f60\u63d0\u9192\uff1f',
+            '\u5acc\u5435\u53ef\u4ee5\u95dc\u983b\u9053\uff0c\u5225\u628a\u81ea\u5df1\u7576\u7ba1\u7406\u54e1\u3002'
         ],
         strength: [
-            '你 Lv.{level} 的自信，是哪隻怪掉的？',
-            '{player}，先出安全區再說，別只讓鍵盤替你打。',
-            '戰力先報出來，不然我以為在跟新手說話。',
-            '嘴砲沒有命中加成，你喊再大聲也一樣。',
-            '等你能單吃頭目，再來評論別人的裝備。'
+            '\u4f60 Lv.{level} \u7684\u81ea\u4fe1\uff0c\u662f\u54ea\u96bb\u602a\u6389\u7684\uff1f',
+            '{player}\uff0c\u5148\u51fa\u5b89\u5168\u5340\u518d\u8aaa\uff0c\u5225\u53ea\u8b93\u9375\u76e4\u66ff\u4f60\u6253\u3002',
+            '\u6230\u529b\u5148\u5831\u51fa\u4f86\uff0c\u4e0d\u7136\u6211\u4ee5\u70ba\u5728\u8ddf\u65b0\u624b\u8aaa\u8a71\u3002',
+            '\u5634\u7832\u6c92\u6709\u547d\u4e2d\u52a0\u6210\uff0c\u4f60\u558a\u518d\u5927\u8072\u4e5f\u4e00\u6a23\u3002',
+            '\u7b49\u4f60\u80fd\u55ae\u5403\u982d\u76ee\uff0c\u518d\u4f86\u8a55\u8ad6\u5225\u4eba\u7684\u88dd\u5099\u3002'
         ]
     };
-    const OFFLINE_NPC_REPEAT_OPENERS = ['同一套一直講，', '又是這句？', '你只會抓著這點喔？', '講第二次也不會比較有傷害，'];
+    const OFFLINE_NPC_REPEAT_OPENERS = ['\u540c\u4e00\u5957\u4e00\u76f4\u8b1b\uff0c', '\u53c8\u662f\u9019\u53e5\uff1f', '\u4f60\u53ea\u6703\u6293\u8457\u9019\u9ede\u5594\uff1f', '\u8b1b\u7b2c\u4e8c\u6b21\u4e5f\u4e0d\u6703\u6bd4\u8f03\u6709\u50b7\u5bb3\uff0c'];
 
     const RELIC_CATEGORIES = {
-        weapon: { label: '武器遺物', short: '武器' },
-        armor: { label: '防具遺物', short: '防具' },
-        accessory: { label: '飾品遺物', short: '飾品' },
-        unknown: { label: '未知遺物', short: '未知' }   
+        weapon: { label: '\u6b66\u5668\u907a\u7269', short: '\u6b66\u5668' },
+        armor: { label: '\u9632\u5177\u907a\u7269', short: '\u9632\u5177' },
+        accessory: { label: '\u98fe\u54c1\u907a\u7269', short: '\u98fe\u54c1' },
+        unknown: { label: '\u672a\u77e5\u907a\u7269', short: '\u672a\u77e5' }   
     };
 
     let _lastBroadcastCycles = Object.create(null);
@@ -352,11 +352,11 @@
                 
                 
                 try { if (typeof result.rollback === 'function') result.rollback(); } catch (e) {}
-                return { ok: false, error: '共用資料儲存失敗，請稍後重試。', state: st };
+                return { ok: false, error: '\u5171\u7528\u8cc7\u6599\u5132\u5b58\u5931\u6557\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002', state: st };
             }
             return Object.assign({ ok: true, state: st }, result);
         } catch (e) {
-            return { ok: false, error: '共用資料暫時忙碌，請稍後重試。' };
+            return { ok: false, error: '\u5171\u7528\u8cc7\u6599\u66ab\u6642\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002' };
         } finally {
             try { if (_lsGet(LOCK_KEY) === stamp) _lsRemove(LOCK_KEY); } catch (e) {}
         }
@@ -412,7 +412,7 @@
 
     function _logWandererBlocked(w) {
         if (typeof logSys !== 'function') return;
-        logSys('<span class="text-slate-400">你已被對方封鎖</span>');
+        logSys('<span class="text-slate-400">\u4f60\u5df2\u88ab\u5c0d\u65b9\u5c01\u9396</span>');
     }
 
     function _startWandererChase(w) {
@@ -424,7 +424,7 @@
             : _normalizeAlignmentValue(w.alignmentValue);
         let chase = {
             n: w.name,
-            avatar: w.avatar || '男戰士',
+            avatar: w.avatar || '\u7537\u6230\u58eb',
             alignmentValue: alignmentValue,
             until: Date.now() + 2 * 60 * 60 * 1000
         };
@@ -484,7 +484,7 @@
             try {
                 let res = npcClanAssignOpponent({
                     n: n,
-                    avatar: w.avatar || '男戰士',
+                    avatar: w.avatar || '\u7537\u6230\u58eb',
                     alignmentValue: _normalizeAlignmentValue(w.alignmentValue),
                     levelOffset: 0,
                     pvpRandom: true
@@ -499,7 +499,7 @@
     }
     function _wandererClanRowHtml(w) {
         let clan = _wandererClanName(w);
-        return clan ? `<div class="wc-menu-clan">［${_esc(clan)}］</div>` : '';   
+        return clan ? `<div class="wc-menu-clan">\uff3b${_esc(clan)}\uff3d</div>` : '';   
     }
 
     function _wandererNameHtml(w) {
@@ -555,9 +555,9 @@
         let isGold = _wandererCurrency(w) === 'gold';
         return {
             item: _requirementText(w.itemId, w.en),
-            price: isGold ? _goldBuyerPrice(w).toLocaleString() : '龍之鑽石',
+            price: isGold ? _goldBuyerPrice(w).toLocaleString() : '\u9f8d\u4e4b\u947d\u77f3',
             town: _townName(w.townId),
-            player: (typeof player !== 'undefined' && player && player.name) ? player.name : '你',
+            player: (typeof player !== 'undefined' && player && player.name) ? player.name : '\u4f60',
             level: Math.max(1, Math.floor(Number(typeof player !== 'undefined' && player && player.lv) || 1)),
             basePrice: Math.max(0, Math.floor(Number(d && d.p) || 0)),
             isGold: isGold
@@ -644,7 +644,7 @@
     }
 
     function _buyerTitle(w) {
-        return _wandererCurrency(w) === 'gold' ? '金幣收購' : '龍鑽收購';
+        return _wandererCurrency(w) === 'gold' ? '\u91d1\u5e63\u6536\u8cfc' : '\u9f8d\u947d\u6536\u8cfc';
     }
 
     function _requirementText(id, en) {
@@ -706,7 +706,7 @@
         for (let tries = 0; tries < 12; tries++) {
             made = (typeof pvpRandomNameWith === 'function')
                 ? pvpRandomNameWith(() => _rand(st, 'name-pvp'))
-                : (typeof pvpRandomName === 'function' ? pvpRandomName() : ('玩家' + Math.floor(_rand(st, 'name-fallback') * 100000)));
+                : (typeof pvpRandomName === 'function' ? pvpRandomName() : ('\u73a9\u5bb6' + Math.floor(_rand(st, 'name-fallback') * 100000)));
             if (!history.has(made)) break;
         }
         st.nameHistory.push(made);
@@ -757,7 +757,7 @@
             try {
                 let _afkR = window.__afkWandererMake(buyer, { rand: tag => _rand(st, tag), safeValue: _safeValue, isEnhanceable: _isEnhanceableDef });
                 if (_afkR === false) return null;
-            } catch (e) { try { console.warn('[afk] __afkWandererMake 失敗，改用原版內容', e); } catch (e2) {} }
+            } catch (e) { try { console.warn('[afk] __afkWandererMake \u5931\u6557\uff0c\u6539\u7528\u539f\u7248\u5167\u5bb9', e); } catch (e2) {} }
         }
         return buyer;
     }
@@ -896,12 +896,12 @@
 
     function _broadcastLineHTML(w) {
         let offer = _wandererCurrency(w) === 'gold'
-            ? `收 ${_esc(_requirementText(w.itemId, w.en))} ${_goldBuyerPrice(w).toLocaleString()} 金幣`
-            : `鑽收 ${_esc(_requirementText(w.itemId, w.en))}`;
+            ? `\u6536 ${_esc(_requirementText(w.itemId, w.en))} ${_goldBuyerPrice(w).toLocaleString()} \u91d1\u5e63`
+            : `\u947d\u6536 ${_esc(_requirementText(w.itemId, w.en))}`;
         return `<button type="button" class="wander-broadcast-name" ` +
             `onclick="openWanderingShoutMenu('${_esc(w.id)}',event)">${_wandererNameHtml(w)}</button>` +
-            `<span class="wander-broadcast-text">：${offer}，人在 ` +
-            `<span class="text-amber-200">${_esc(_townName(w.townId))}</span>，意者密</span>`;
+            `<span class="wander-broadcast-text">\uff1a${offer}\uff0c\u4eba\u5728 ` +
+            `<span class="text-amber-200">${_esc(_townName(w.townId))}</span>\uff0c\u610f\u8005\u5bc6</span>`;
     }
 
     
@@ -996,7 +996,7 @@
         let _dirs = ['', 'F', '2'];
         let _sid = String((w && w.id) || ''), _h = 0;
         for (let i = 0; i < _sid.length; i++) _h = (_h * 31 + _sid.charCodeAt(i)) >>> 0;
-        let folder = String((w && w.avatar) || '男騎士') + _dirs[_h % 3];
+        let folder = String((w && w.avatar) || '\u7537\u9a0e\u58eb') + _dirs[_h % 3];
         let key = folder + '|idle';
         if (!_classFrameCache[key]) {
             let base = 'assets/classanim/' + folder;
@@ -1125,9 +1125,9 @@
         let d = Math.floor(totalMin / 1440);
         let h = Math.floor((totalMin % 1440) / 60);
         let m = totalMin % 60;
-        if (d) return `${d}天 ${h}小時`;
-        if (h) return `${h}小時 ${m}分`;
-        return `${Math.max(1, m)}分`;
+        if (d) return `${d}\u5929 ${h}\u5c0f\u6642`;
+        if (h) return `${h}\u5c0f\u6642 ${m}\u5206`;
+        return `${Math.max(1, m)}\u5206`;
     }
 
     let _shoutMenuDocHandler = null;
@@ -1171,7 +1171,7 @@
         
         if (!_wandererPresent(w)) {
             
-            if (typeof logSys === 'function') logSys('<span class="text-slate-400">這名玩家已經離開。</span>');
+            if (typeof logSys === 'function') logSys('<span class="text-slate-400">\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002</span>');
             _lastMapSignature = '__force__';   
             renderWanderBroadcastPins(st);
             return;
@@ -1182,9 +1182,9 @@
         menu.className = 'wandering-shout-menu';
         menu.innerHTML =
             _wandererClanRowHtml(w) +   
-            `<button type="button" class="wandering-taunt-entry" onclick="openWanderingTauntMenu('${_esc(w.id)}',event)">嘲諷</button>` +
-            (w.broadcastStopped ? '' : `<button type="button" onclick="silenceWanderingBuyer('${_esc(w.id)}')">吵死了</button>`) +   
-            `<button type="button" onclick="hurryToWanderingBuyer('${_esc(w.id)}')">馬上到</button>`;
+            `<button type="button" class="wandering-taunt-entry" onclick="openWanderingTauntMenu('${_esc(w.id)}',event)">\u5632\u8af7</button>` +
+            (w.broadcastStopped ? '' : `<button type="button" onclick="silenceWanderingBuyer('${_esc(w.id)}')">\u5435\u6b7b\u4e86</button>`) +   
+            `<button type="button" onclick="hurryToWanderingBuyer('${_esc(w.id)}')">\u99ac\u4e0a\u5230</button>`;
         _mountWanderingShoutMenu(menu, ev);
     }
 
@@ -1197,7 +1197,7 @@
         let st = _readState();
         let w = _findWanderer(st, wandererId);
         if (!_wandererPresent(w)) {
-            if (typeof logSys === 'function') logSys('<span class="text-slate-400">這名玩家已經離開。</span>');
+            if (typeof logSys === 'function') logSys('<span class="text-slate-400">\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002</span>');
             renderWanderBroadcastPins(st);
             return;
         }
@@ -1211,7 +1211,7 @@
         menu.id = 'wandering-shout-menu';
         menu.className = 'wandering-shout-menu wandering-taunt-menu';
         menu.innerHTML =
-            `<div class="wandering-taunt-heading">選一句回 ${_wandererNameHtml(w)}</div>` +
+            `<div class="wandering-taunt-heading">\u9078\u4e00\u53e5\u56de ${_wandererNameHtml(w)}</div>` +
             choices.map((choice, index) =>
                 `<button type="button" onclick="tauntWanderingBuyer('${_esc(w.id)}',${index})">${_esc(choice.text)}</button>`
             ).join('');
@@ -1227,7 +1227,7 @@
         let w = _findWanderer(st, wandererId);
         _closeWanderingShoutMenu();
         if (!_wandererPresent(w)) {
-            if (typeof logSys === 'function') logSys('<span class="text-slate-400">這名玩家已經離開。</span>');
+            if (typeof logSys === 'function') logSys('<span class="text-slate-400">\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002</span>');
             renderWanderBroadcastPins(st);
             return;
         }
@@ -1236,7 +1236,7 @@
             return;
         }
         if (!choice) {
-            if (typeof logSys === 'function') logSys('<span class="text-slate-400">嘲諷選項已失效，請重新點選這名玩家。</span>');
+            if (typeof logSys === 'function') logSys('<span class="text-slate-400">\u5632\u8af7\u9078\u9805\u5df2\u5931\u6548\uff0c\u8acb\u91cd\u65b0\u9ede\u9078\u9019\u540d\u73a9\u5bb6\u3002</span>');
             return;
         }
         let reply = _buildOfflineNpcReply(w, choice);
@@ -1252,7 +1252,7 @@
         }
         if (Math.random() < _tauntChaseRate(w.alignmentValue)) {
             if (_startWandererChase(w) && typeof logSys === 'function') {
-                logWorld(`<span class="text-rose-400 font-bold">[${_wandererNameHtml(w)}] 惡狠狠地記住了你……</span>`);
+                logWorld(`<span class="text-rose-400 font-bold">[${_wandererNameHtml(w)}] \u60e1\u72e0\u72e0\u5730\u8a18\u4f4f\u4e86\u4f60\u2026\u2026</span>`);
             }
             return;
         }
@@ -1262,7 +1262,7 @@
                 w.playerBlocked = true;
                 _logWandererBlocked(w);
             } else if (!blockResult.gone && typeof logSys === 'function') {
-                logSys(`<span class="text-slate-400">${_esc(blockResult.error || '共用資料暫時忙碌，封鎖狀態未能儲存。')}</span>`);
+                logSys(`<span class="text-slate-400">${_esc(blockResult.error || '\u5171\u7528\u8cc7\u6599\u66ab\u6642\u5fd9\u788c\uff0c\u5c01\u9396\u72c0\u614b\u672a\u80fd\u5132\u5b58\u3002')}</span>`);
             }
         }
     }
@@ -1272,7 +1272,7 @@
             let w = _findWanderer(st, wandererId);
             if (!_wandererPresent(w)) {
                 
-                return { commit: false, gone: true, error: '這名玩家已經離開。' };
+                return { commit: false, gone: true, error: '\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002' };
             }
             if (w.broadcastStopped) return { commit: false, already: true, name: w.name };
             w.broadcastStopped = true;
@@ -1305,7 +1305,7 @@
         
         if (!result.ok) {
             if (!result.already && typeof logSys === 'function') {
-                logSys(`<span class="text-slate-400">${_esc(result.error || '共用資料暫時忙碌，請稍後重試。')}</span>`);
+                logSys(`<span class="text-slate-400">${_esc(result.error || '\u5171\u7528\u8cc7\u6599\u66ab\u6642\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002')}</span>`);
             }
             return;
         }
@@ -1323,7 +1323,7 @@
         }
         
         if (_reply.spicy && (forceSpicy || TEST_BUILD || Math.random() < 0.2) && _startWandererChase(w)) {   
-            if (typeof logWorld === "function") logWorld(`<span class="text-rose-400 font-bold">[${_wandererNameHtml(w)}] 惡狠狠地記住了你……</span>`);
+            if (typeof logWorld === "function") logWorld(`<span class="text-rose-400 font-bold">[${_wandererNameHtml(w)}] \u60e1\u72e0\u72e0\u5730\u8a18\u4f4f\u4e86\u4f60\u2026\u2026</span>`);
         }
     }
 
@@ -1338,7 +1338,7 @@
             typeof setMapSelectors !== 'function' || typeof changeMap !== 'function') {
             _closeWanderingShoutMenu();
             if (typeof logSys === 'function') {
-                logSys('<span class="text-red-400">目前無法前往該玩家所在的安全區。</span>');
+                logSys('<span class="text-red-400">\u76ee\u524d\u7121\u6cd5\u524d\u5f80\u8a72\u73a9\u5bb6\u6240\u5728\u7684\u5b89\u5168\u5340\u3002</span>');
             }
             return;
         }
@@ -1351,18 +1351,18 @@
         
         
         if (result.gone) {
-            if (typeof logSys === 'function') logSys('<span class="text-slate-400">這名玩家已經離開。</span>');
+            if (typeof logSys === 'function') logSys('<span class="text-slate-400">\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002</span>');
             return;
         }
         if (!result.ok && !result.already && typeof logSys === 'function') {
-            logSys(`<span class="text-amber-300">${_esc(result.error || '共用資料暫時忙碌，叫賣沒能停下。')}</span>`);
+            logSys(`<span class="text-amber-300">${_esc(result.error || '\u5171\u7528\u8cc7\u6599\u66ab\u6642\u5fd9\u788c\uff0c\u53eb\u8ce3\u6c92\u80fd\u505c\u4e0b\u3002')}</span>`);
         }
         _lastBroadcastCycles[w.id] = 'quiet';
 
         if (typeof logSys === 'function') {
             logWorld(
                 `<span class="wander-chat-out"><span class="wander-chat-arrow">-&gt;</span> ` +
-                `<span class="wander-chat-target">[${_wandererNameHtml(w)}]</span> 馬上到</span>`
+                `<span class="wander-chat-target">[${_wandererNameHtml(w)}]</span> \u99ac\u4e0a\u5230</span>`
             );
         }
 
@@ -1384,7 +1384,7 @@
         setMapSelectors(w.townId);
         changeMap(true);
         if (typeof logSys === 'function') {
-            logSys(`<span class="text-emerald-300">你傳送到了 ${_esc(_townName(w.townId))}。</span>`);
+            logSys(`<span class="text-emerald-300">\u4f60\u50b3\u9001\u5230\u4e86 ${_esc(_townName(w.townId))}\u3002</span>`);
         }
         try { saveGame(); } catch (e) {}
     }
@@ -1393,7 +1393,7 @@
         let st = _readState();
         let w = wandererId ? _findWanderer(st, wandererId) : _currentTownWanderer(st);
         if (!_wandererPresent(w)) {
-            if (typeof logSys === 'function') logSys('<span class="text-slate-400">這名玩家已經離開。</span>');
+            if (typeof logSys === 'function') logSys('<span class="text-slate-400">\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002</span>');
             
             
             _lastMapSignature = '__force__';
@@ -1415,7 +1415,7 @@
         let st = _readState();
         let w = wandererId ? _findWanderer(st, wandererId) : _currentTownWanderer(st);
         if (!_wandererPresent(w)) {
-            div.innerHTML = '<div class="p-8 text-center text-slate-400">這名玩家已經離開。</div>';
+            div.innerHTML = '<div class="p-8 text-center text-slate-400">\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002</div>';
             return;
         }
         let d = DB.items[w.itemId];
@@ -1424,19 +1424,19 @@
         let icon = d ? getIconUrl(d) : '';
         let isGoldBuyer = _wandererCurrency(w) === 'gold';
         let goldPrice = _goldBuyerPrice(w);
-        let buyerVerb = isGoldBuyer ? '收' : '鑽收';
-        let buyerAmount = isGoldBuyer ? ` <b>${goldPrice.toLocaleString()} 金幣</b>` : '';
-        let rewardText = isGoldBuyer ? `報酬：${goldPrice.toLocaleString()} 金幣` : `報酬：龍之鑽石 × ${Math.max(1, Math.floor(Number(w.reward) || 1))}`;
+        let buyerVerb = isGoldBuyer ? '\u6536' : '\u947d\u6536';
+        let buyerAmount = isGoldBuyer ? ` <b>${goldPrice.toLocaleString()} \u91d1\u5e63</b>` : '';
+        let rewardText = isGoldBuyer ? `\u5831\u916c\uff1a${goldPrice.toLocaleString()} \u91d1\u5e63` : `\u5831\u916c\uff1a\u9f8d\u4e4b\u947d\u77f3 × ${Math.max(1, Math.floor(Number(w.reward) || 1))}`;
         let proofText = d && _isEquipmentDef(d)
-            ? '成交後會消耗道具欄或倉庫內這件指定裝備；已穿戴的裝備不會被消耗。'
-            : '成交後會消耗道具欄或倉庫內 1 個指定物品。';
+            ? '\u6210\u4ea4\u5f8c\u6703\u6d88\u8017\u9053\u5177\u6b04\u6216\u5009\u5eab\u5167\u9019\u4ef6\u6307\u5b9a\u88dd\u5099\uff1b\u5df2\u7a7f\u6234\u7684\u88dd\u5099\u4e0d\u6703\u88ab\u6d88\u8017\u3002'
+            : '\u6210\u4ea4\u5f8c\u6703\u6d88\u8017\u9053\u5177\u6b04\u6216\u5009\u5eab\u5167 1 \u500b\u6307\u5b9a\u7269\u54c1\u3002';
         div.innerHTML = `
             <div class="wandering-buyer-dialog">
                 <div class="wandering-buyer-head">
                     <div class="wandering-buyer-avatar">${_esc(w.avatar || '')}</div>
                     <div>
-                        <div class="wandering-buyer-line">${_wandererNameHtml(w)}：${buyerVerb} <b>${_esc(_requirementText(w.itemId, w.en))}</b>${buyerAmount}</div>
-                        <div class="wandering-buyer-meta">位於 ${_esc(_townName(w.townId))}・剩餘 ${_remainingText(w.expiresAt - Date.now())}${_wandererClanName(w) ? '・血盟 ' + _esc(_wandererClanName(w)) : ''}</div>
+                        <div class="wandering-buyer-line">${_wandererNameHtml(w)}\uff1a${buyerVerb} <b>${_esc(_requirementText(w.itemId, w.en))}</b>${buyerAmount}</div>
+                        <div class="wandering-buyer-meta">\u4f4d\u65bc ${_esc(_townName(w.townId))}\u30fb\u5269\u9918 ${_remainingText(w.expiresAt - Date.now())}${_wandererClanName(w) ? '\u30fb\u8840\u76df ' + _esc(_wandererClanName(w)) : ''}</div>
                     </div>
                 </div>
                 <div class="wandering-buyer-offer">
@@ -1446,11 +1446,11 @@
                         <div class="wandering-buyer-reward">${rewardText}</div>
                         <div class="wandering-buyer-note">${_esc(proofText)}</div>
                     </div>
-                    <div class="${match.ok ? 'text-green-400' : 'text-red-400'} wandering-buyer-state">${match.ok ? '可交付' : '道具欄／倉庫缺少'}</div>
+                    <div class="${match.ok ? 'text-green-400' : 'text-red-400'} wandering-buyer-state">${match.ok ? '\u53ef\u4ea4\u4ed8' : '\u9053\u5177\u6b04\uff0f\u5009\u5eab\u7f3a\u5c11'}</div>
                 </div>
                 <div class="wandering-buyer-actions">
-                    <button class="btn wandering-buyer-dismiss" onclick="dismissWanderingBuyer('${_esc(w.id)}')">驅離</button>
-                    <button class="btn wandering-buyer-submit ${match.ok ? '' : 'opacity-60'}" onclick="performWanderingBuyerTrade('${_esc(w.id)}')">交付物品</button>
+                    <button class="btn wandering-buyer-dismiss" onclick="dismissWanderingBuyer('${_esc(w.id)}')">\u9a45\u96e2</button>
+                    <button class="btn wandering-buyer-submit ${match.ok ? '' : 'opacity-60'}" onclick="performWanderingBuyerTrade('${_esc(w.id)}')">\u4ea4\u4ed8\u7269\u54c1</button>
                 </div>
                 <div id="wandering-buyer-msg"></div>
             </div>`;
@@ -1465,13 +1465,13 @@
         let before = _readState();
         let w = _findWanderer(before, wandererId);
         if (!_wandererPresent(w)) {
-            _wanderingMessage('這名玩家已經離開。', true);
+            _wanderingMessage('\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002', true);
             return;
         }
         let result = _withStateLock(st => {
             let liveWanderer = _findWanderer(st, wandererId);
             if (!_wandererPresent(liveWanderer)) {
-                return { commit: false, gone: true, error: '這名玩家已經離開。' };
+                return { commit: false, gone: true, error: '\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002' };
             }
             liveWanderer.dismissed = true;
             liveWanderer.dismissedAt = Date.now();
@@ -1480,7 +1480,7 @@
             return { name: liveWanderer.name, expiresAt: liveWanderer.expiresAt };
         });
         if (!result.ok) {
-            _wanderingMessage(result.error || '共用資料暫時忙碌，請稍後重試。', true);
+            _wanderingMessage(result.error || '\u5171\u7528\u8cc7\u6599\u66ab\u6642\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002', true);
             return;
         }
         _lastBroadcastCycles[w.id] = 'dismissed';
@@ -1489,7 +1489,7 @@
         _refreshTownMapIfNeeded(_activeSignature(after.wanderers));
         renderWanderBroadcastPins(after);
         if (typeof logSys === 'function') {
-            logSys(`<span class="text-slate-300">你將 ${_wandererNameHtml(w)} 驅離了這座城鎮。</span>`);
+            logSys(`<span class="text-slate-300">\u4f60\u5c07 ${_wandererNameHtml(w)} \u9a45\u96e2\u4e86\u9019\u5ea7\u57ce\u93ae\u3002</span>`);
         }
         try { closeNpcInteraction(); } catch (e) {}
     }
@@ -1498,30 +1498,30 @@
         let before = _readState();
         let w = wandererId ? _findWanderer(before, wandererId) : _currentTownWanderer(before);
         if (!_wandererPresent(w)) {
-            _wanderingMessage('這名玩家已經離開。', true);
+            _wanderingMessage('\u9019\u540d\u73a9\u5bb6\u5df2\u7d93\u96e2\u958b\u3002', true);
             return;
         }
         let match = _findMatches([{ id: w.itemId, en: w.en }], before);
         if (!match.ok) {
-            _wanderingMessage('道具欄與倉庫內都沒有符合強化值的指定物品。', true);
+            _wanderingMessage('\u9053\u5177\u6b04\u8207\u5009\u5eab\u5167\u90fd\u6c92\u6709\u7b26\u5408\u5f37\u5316\u503c\u7684\u6307\u5b9a\u7269\u54c1\u3002', true);
             return;
         }
         let result = _withStateLock(st => {
             let liveWanderer = _findWanderer(st, w.id);
             if (!_wandererPresent(liveWanderer)) {
-                return { commit: false, error: '這筆收購已經結束。' };
+                return { commit: false, error: '\u9019\u7b46\u6536\u8cfc\u5df2\u7d93\u7d50\u675f\u3002' };
             }
             let liveMatch = _findMatches([{ id: liveWanderer.itemId, en: liveWanderer.en }], st);
             if (!liveMatch.ok) {
-                return { commit: false, error: '道具欄與倉庫內都沒有符合強化值的指定物品。' };
+                return { commit: false, error: '\u9053\u5177\u6b04\u8207\u5009\u5eab\u5167\u90fd\u6c92\u6709\u7b26\u5408\u5f37\u5316\u503c\u7684\u6307\u5b9a\u7269\u54c1\u3002' };
             }
             let isGoldBuyer = _wandererCurrency(liveWanderer) === 'gold';
             if (isGoldBuyer && (typeof player === 'undefined' || !player)) {
-                return { commit: false, error: '目前無法發放金幣，請稍後重試。' };
+                return { commit: false, error: '\u76ee\u524d\u7121\u6cd5\u767c\u653e\u91d1\u5e63\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002' };
             }
             let _rb = _snapshotItemState();   
             if (!_consumeMatchedItems(liveMatch.matches)) {
-                return { commit: false, error: '交付物品時倉庫資料發生變動，請重新開啟視窗確認。' };
+                return { commit: false, error: '\u4ea4\u4ed8\u7269\u54c1\u6642\u5009\u5eab\u8cc7\u6599\u767c\u751f\u8b8a\u52d5\uff0c\u8acb\u91cd\u65b0\u958b\u555f\u8996\u7a97\u78ba\u8a8d\u3002' };
             }
             let amount = isGoldBuyer
                 ? _goldBuyerPrice(liveWanderer)
@@ -1540,16 +1540,16 @@
             };
         });
         if (!result.ok) {
-            _wanderingMessage(result.error || '交易資料正忙碌，請稍後重試。', true);
+            _wanderingMessage(result.error || '\u4ea4\u6613\u8cc7\u6599\u6b63\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002', true);
             return;
         }
         try { saveGame(); } catch (e) {}
         try { updateUI(); renderTabs(); } catch (e) {}
         if (typeof logSys === 'function') {
             let rewardText = result.isGoldBuyer
-                ? `${result.amount.toLocaleString()} 金幣`
-                : `龍之鑽石 × ${result.amount}`;
-            logSys(`<span class="text-amber-300">完成 ${_wandererNameHtml(w)} 的收購，獲得 <b>${rewardText}</b>。</span>`);
+                ? `${result.amount.toLocaleString()} \u91d1\u5e63`
+                : `\u9f8d\u4e4b\u947d\u77f3 × ${result.amount}`;
+            logSys(`<span class="text-amber-300">\u5b8c\u6210 ${_wandererNameHtml(w)} \u7684\u6536\u8cfc\uff0c\u7372\u5f97 <b>${rewardText}</b>\u3002</span>`);
         }
         _lastMapSignature = '__force__';
         let _after = result.state || _readState();
@@ -1611,7 +1611,7 @@
             }
             return _relicCategoryOf(d) === category && (TEST_BUILD || !owned.has(id));
         });
-        if (!relicPool.length) return { error: category === 'unknown' ? '所有遺物都已收錄圖鑑，目前沒有可搜尋的未知遺物。' : '此類別目前沒有可搜尋的新遺物。' };
+        if (!relicPool.length) return { error: category === 'unknown' ? '\u6240\u6709\u907a\u7269\u90fd\u5df2\u6536\u9304\u5716\u9451\uff0c\u76ee\u524d\u6c92\u6709\u53ef\u641c\u5c0b\u7684\u672a\u77e5\u907a\u7269\u3002' : '\u6b64\u985e\u5225\u76ee\u524d\u6c92\u6709\u53ef\u641c\u5c0b\u7684\u65b0\u907a\u7269\u3002' };
         let relicId = _pick(st, relicPool, 'relic-target|' + category);
         let craftable = _craftableIds();
         let base = Object.keys(DB.items).filter(id => {
@@ -1628,7 +1628,7 @@
             let w = Math.floor(Number(DB.items[id].gachaWeight) || 0);
             return (w >= 1 && w <= 50) || craftable.has(id);
         });
-        if (!p1.length || !p2.length || !p3.length) return { error: '遺物委託材料池不足，請先檢查潘朵拉權重與製作資料。' };
+        if (!p1.length || !p2.length || !p3.length) return { error: '\u907a\u7269\u59d4\u8a17\u6750\u6599\u6c60\u4e0d\u8db3\uff0c\u8acb\u5148\u6aa2\u67e5\u6f58\u6735\u62c9\u6b0a\u91cd\u8207\u88fd\u4f5c\u8cc7\u6599\u3002' };
         let chosen = [];
         function choose(pool, tag) {
             let avail = pool.filter(id => !chosen.includes(id));
@@ -1639,7 +1639,7 @@
         let a = choose(p1, 'relic-req-weight1');
         let b = choose(p2, 'relic-req-weight1-20');
         let c = choose(p3, 'relic-req-weight1-50-craft');
-        if (!a || !b || !c) return { error: '無法建立三種不重複的委託物品。' };
+        if (!a || !b || !c) return { error: '\u7121\u6cd5\u5efa\u7acb\u4e09\u7a2e\u4e0d\u91cd\u8907\u7684\u59d4\u8a17\u7269\u54c1\u3002' };
         return {
             contract: {
                 id: 'relic-' + Date.now().toString(36) + '-' + Math.floor(_rand(st, 'relic-contract-id') * 0xffffff).toString(36),
@@ -1658,10 +1658,10 @@
 
     function pandoraRelicSuggestionHTML(query) {
         query = String(query || '').trim();
-        if (!query.includes('遺物')) return '';
+        if (!query.includes('\u907a\u7269')) return '';
         return Object.keys(RELIC_CATEGORIES).map(key => {
             let c = RELIC_CATEGORIES[key];
-            return `<button type="button" class="pandora-buy-suggestion pandora-relic-suggestion" onclick="pandoraChooseRelicSearch('${key}')">${c.label}<span>消耗 ${RELIC_SEARCH_COST} 龍之鑽石</span></button>`;
+            return `<button type="button" class="pandora-buy-suggestion pandora-relic-suggestion" onclick="pandoraChooseRelicSearch('${key}')">${c.label}<span>\u6d88\u8017 ${RELIC_SEARCH_COST} \u9f8d\u4e4b\u947d\u77f3</span></button>`;
         }).join('');
     }
 
@@ -1675,7 +1675,7 @@
             if (priceEl) {
                 priceEl.disabled = false;
                 priceEl.value = '';
-                priceEl.placeholder = '收購價錢';
+                priceEl.placeholder = '\u6536\u8cfc\u50f9\u9322';
             }
         }
     }
@@ -1698,7 +1698,7 @@
             nameEl.dataset.relicCat = category;
         }
         if (priceEl) {
-            priceEl.value = String(RELIC_SEARCH_COST) + ' 龍之鑽石';
+            priceEl.value = String(RELIC_SEARCH_COST) + ' \u9f8d\u4e4b\u947d\u77f3';
             priceEl.disabled = true;
         }
         if (box) {
@@ -1731,8 +1731,8 @@
                 return false;
             });
         }
-        if (!category && name === '遺物') {
-            _setPandoraNotice('error', '請先從候補選擇武器遺物、防具遺物、飾品遺物或未知遺物。');
+        if (!category && name === '\u907a\u7269') {
+            _setPandoraNotice('error', '\u8acb\u5148\u5f9e\u5019\u88dc\u9078\u64c7\u6b66\u5668\u907a\u7269\u3001\u9632\u5177\u907a\u7269\u3001\u98fe\u54c1\u907a\u7269\u6216\u672a\u77e5\u907a\u7269\u3002');
             _rerenderPandora();
             return true;
         }
@@ -1746,8 +1746,8 @@
         let now = Date.now();
         let result = _withStateLock(st => {
             let slot = st.boards.findIndex(b => !b.contract && Number(b.cooldownUntil || 0) <= now);
-            if (slot < 0) return { commit: false, error: '三個遺物欄位都在使用中或冷卻中。' };
-            if (st.diamonds < RELIC_SEARCH_COST) return { commit: false, error: `龍之鑽石不足，需要 ${RELIC_SEARCH_COST} 顆。` };
+            if (slot < 0) return { commit: false, error: '\u4e09\u500b\u907a\u7269\u6b04\u4f4d\u90fd\u5728\u4f7f\u7528\u4e2d\u6216\u51b7\u537b\u4e2d\u3002' };
+            if (st.diamonds < RELIC_SEARCH_COST) return { commit: false, error: `\u9f8d\u4e4b\u947d\u77f3\u4e0d\u8db3\uff0c\u9700\u8981 ${RELIC_SEARCH_COST} \u9846\u3002` };
             let made = _makeRelicContract(st, category);
             if (made.error) return { commit: false, error: made.error };
             st.diamonds -= RELIC_SEARCH_COST;
@@ -1756,10 +1756,10 @@
             return { slot: slot, contract: made.contract };
         });
         if (!result.ok) {
-            _setPandoraNotice('error', result.error || '遺物搜尋資料正忙碌，請稍後重試。');
+            _setPandoraNotice('error', result.error || '\u907a\u7269\u641c\u5c0b\u8cc7\u6599\u6b63\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002');
         } else {
             let d = DB.items[result.contract.relicId];
-            _setPandoraNotice('success', `已在第 ${result.slot + 1} 欄找到${d ? d.n : '遺物'}的布告，消耗 ${RELIC_SEARCH_COST} 顆龍之鑽石。`);
+            _setPandoraNotice('success', `\u5df2\u5728\u7b2c ${result.slot + 1} \u6b04\u627e\u5230${d ? d.n : '\u907a\u7269'}\u7684\u5e03\u544a\uff0c\u6d88\u8017 ${RELIC_SEARCH_COST} \u9846\u9f8d\u4e4b\u947d\u77f3\u3002`);
             try { saveGame(); } catch (e) {}
         }
         _rerenderPandora();
@@ -1767,7 +1767,7 @@
 
     function pandoraRelicBalanceHTML() {
         let st = _readState();
-        return `｜龍之鑽石 <span class="pandora-diamond-count">${st.diamonds.toLocaleString()}</span>`;
+        return `\uff5c\u9f8d\u4e4b\u947d\u77f3 <span class="pandora-diamond-count">${st.diamonds.toLocaleString()}</span>`;
     }
 
     function pandoraRelicBoardHTML() {
@@ -1787,9 +1787,9 @@
                         <span>${_esc(_requirementText(req.id, req.en))}</span>
                     </div>`;
                 }).join('');
-                let category = RELIC_CATEGORIES[c.category] || { short: '遺物' };
+                let category = RELIC_CATEGORIES[c.category] || { short: '\u907a\u7269' };
                 return `<div class="pandora-relic-slot active">
-                    <div class="pandora-relic-slot-no">布告 ${i + 1}・${category.short}</div>
+                    <div class="pandora-relic-slot-no">\u5e03\u544a ${i + 1}\u30fb${category.short}</div>
                     <div class="pandora-relic-target" onmouseenter="pandoraRelicTipShow(event,'${_esc(c.relicId)}')" onmousemove="pandoraTipMove(event)" onmouseleave="pandoraTipHide()">
                         <div class="pandora-collection-icon pandora-relic-icon-wrap">
                             <img src="${d ? _esc(getIconUrl(d)) : ''}" alt="">
@@ -1799,30 +1799,30 @@
                     </div>
                     <div class="pandora-relic-reqs">${reqHtml}</div>
                     <div class="pandora-relic-actions">
-                        <button class="btn pandora-relic-exchange ${match.ok ? '' : 'opacity-60'}" onclick="pandoraExchangeRelic(${i})">兌換</button>
-                        <button class="pandora-relic-cancel" onclick="pandoraCancelRelicBoard(${i})">取消布告</button>
+                        <button class="btn pandora-relic-exchange ${match.ok ? '' : 'opacity-60'}" onclick="pandoraExchangeRelic(${i})">\u514c\u63db</button>
+                        <button class="pandora-relic-cancel" onclick="pandoraCancelRelicBoard(${i})">\u53d6\u6d88\u5e03\u544a</button>
                     </div>
                 </div>`;
             }
             if (Number(b.cooldownUntil || 0) > now) {
                 return `<div class="pandora-relic-slot cooling">
-                    <div class="pandora-relic-slot-no">布告 ${i + 1}</div>
-                    <div class="pandora-relic-empty-icon">⌛</div>
-                    <div>欄位冷卻中</div>
+                    <div class="pandora-relic-slot-no">\u5e03\u544a ${i + 1}</div>
+                    <div class="pandora-relic-empty-icon">\u231b</div>
+                    <div>\u6b04\u4f4d\u51b7\u537b\u4e2d</div>
                     <small class="pandora-relic-cd" data-until="${Math.floor(b.cooldownUntil)}">${_remainingText(b.cooldownUntil - now)}</small>
                 </div>`;
             }
             return `<div class="pandora-relic-slot empty">
-                <div class="pandora-relic-slot-no">布告 ${i + 1}</div>
-                <div class="pandora-relic-empty-icon">◇</div>
-                <div>尚未搜尋遺物</div>
-                <small>在上方輸入「遺物」選擇類別</small>
+                <div class="pandora-relic-slot-no">\u5e03\u544a ${i + 1}</div>
+                <div class="pandora-relic-empty-icon">\u25c7</div>
+                <div>\u5c1a\u672a\u641c\u5c0b\u907a\u7269</div>
+                <small>\u5728\u4e0a\u65b9\u8f38\u5165\u300c\u907a\u7269\u300d\u9078\u64c7\u985e\u5225</small>
             </div>`;
         }).join('');
         return `<section class="pandora-relic-board">
             <div class="pandora-relic-board-head">
-                <b>遺物布告欄</b>
-                <span>搜尋費用 ${RELIC_SEARCH_COST} 龍之鑽石・完成或取消後，該欄冷卻 24 小時</span>
+                <b>\u907a\u7269\u5e03\u544a\u6b04</b>
+                <span>\u641c\u5c0b\u8cbb\u7528 ${RELIC_SEARCH_COST} \u9f8d\u4e4b\u947d\u77f3\u30fb\u5b8c\u6210\u6216\u53d6\u6d88\u5f8c\uff0c\u8a72\u6b04\u51b7\u537b 24 \u5c0f\u6642</span>
             </div>
             <div class="pandora-relic-grid">${cards}</div>
         </section>`;
@@ -1831,7 +1831,7 @@
     function pandoraRelicBindBoardCountdowns() {
         document.querySelectorAll('.pandora-relic-cd[data-until]').forEach(el => {
             let until = Number(el.dataset.until) || 0;
-            el.textContent = until > Date.now() ? _remainingText(until - Date.now()) : '冷卻完成，重新開啟黑市即可使用';
+            el.textContent = until > Date.now() ? _remainingText(until - Date.now()) : '\u51b7\u537b\u5b8c\u6210\uff0c\u91cd\u65b0\u958b\u555f\u9ed1\u5e02\u5373\u53ef\u4f7f\u7528';
         });
     }
 
@@ -1852,34 +1852,34 @@
         let board = before.boards[slotIndex];
         let contract = board && board.contract;
         if (!contract) {
-            _setPandoraNotice('error', '此遺物布告已不存在。');
+            _setPandoraNotice('error', '\u6b64\u907a\u7269\u5e03\u544a\u5df2\u4e0d\u5b58\u5728\u3002');
             _rerenderPandora();
             return;
         }
         let match = _findMatches(contract.requirements || [], before);
         if (!match.ok) {
             let missing = match.missing;
-            _setPandoraNotice('error', `道具欄與倉庫缺少：${_requirementText(missing.id, missing.en)}。`);
+            _setPandoraNotice('error', `\u9053\u5177\u6b04\u8207\u5009\u5eab\u7f3a\u5c11\uff1a${_requirementText(missing.id, missing.en)}\u3002`);
             _rerenderPandora();
             return;
         }
         let result = _withStateLock(st => {
             let live = st.boards[slotIndex] && st.boards[slotIndex].contract;
-            if (!live || live.id !== contract.id) return { commit: false, error: '此遺物布告已被完成或取消。' };
+            if (!live || live.id !== contract.id) return { commit: false, error: '\u6b64\u907a\u7269\u5e03\u544a\u5df2\u88ab\u5b8c\u6210\u6216\u53d6\u6d88\u3002' };
             let liveMatch = _findMatches(live.requirements || [], st);
             if (!liveMatch.ok) {
-                return { commit: false, error: `道具欄與倉庫缺少：${_requirementText(liveMatch.missing.id, liveMatch.missing.en)}。` };
+                return { commit: false, error: `\u9053\u5177\u6b04\u8207\u5009\u5eab\u7f3a\u5c11\uff1a${_requirementText(liveMatch.missing.id, liveMatch.missing.en)}\u3002` };
             }
             let _rb = _snapshotItemState();   
             if (!_consumeMatchedItems(liveMatch.matches)) {
-                return { commit: false, error: '交付物品時倉庫資料發生變動，請重新開啟黑市確認。' };
+                return { commit: false, error: '\u4ea4\u4ed8\u7269\u54c1\u6642\u5009\u5eab\u8cc7\u6599\u767c\u751f\u8b8a\u52d5\uff0c\u8acb\u91cd\u65b0\u958b\u555f\u9ed1\u5e02\u78ba\u8a8d\u3002' };
             }
             st.boards[slotIndex].contract = null;
             st.boards[slotIndex].cooldownUntil = Date.now() + BOARD_COOLDOWN_MS;
             return { relicId: live.relicId, rollback: _rb };
         });
         if (!result.ok) {
-            _setPandoraNotice('error', result.error || '兌換資料正忙碌，請稍後重試。');
+            _setPandoraNotice('error', result.error || '\u514c\u63db\u8cc7\u6599\u6b63\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002');
             _rerenderPandora();
             return;
         }
@@ -1893,8 +1893,8 @@
             gainItem(result.relicId, 1, true, true, false);
         }
         let d = DB.items[result.relicId];
-        _setPandoraNotice('success', `完成遺物布告，獲得${d ? d.n : '遺物'}。第 ${slotIndex + 1} 欄進入 24 小時冷卻。`);
-        if (typeof logSys === 'function') logSys(`<span class="text-purple-300 font-bold">完成潘朵拉遺物布告，獲得 ${_esc(d ? d.n : result.relicId)}。</span>`);
+        _setPandoraNotice('success', `\u5b8c\u6210\u907a\u7269\u5e03\u544a\uff0c\u7372\u5f97${d ? d.n : '\u907a\u7269'}\u3002\u7b2c ${slotIndex + 1} \u6b04\u9032\u5165 24 \u5c0f\u6642\u51b7\u537b\u3002`);
+        if (typeof logSys === 'function') logSys(`<span class="text-purple-300 font-bold">\u5b8c\u6210\u6f58\u6735\u62c9\u907a\u7269\u5e03\u544a\uff0c\u7372\u5f97 ${_esc(d ? d.n : result.relicId)}\u3002</span>`);
         try { updateUI(); renderTabs(); saveGame(); } catch (e) {}
         _rerenderPandora();
     }
@@ -1902,14 +1902,14 @@
     function pandoraCancelRelicBoard(slotIndex) {
         let result = _withStateLock(st => {
             let b = st.boards[slotIndex];
-            if (!b || !b.contract) return { commit: false, error: '此欄目前沒有遺物布告。' };
+            if (!b || !b.contract) return { commit: false, error: '\u6b64\u6b04\u76ee\u524d\u6c92\u6709\u907a\u7269\u5e03\u544a\u3002' };
             let relicId = b.contract.relicId;
             b.contract = null;
             b.cooldownUntil = Date.now() + BOARD_COOLDOWN_MS;
             return { relicId: relicId };
         });
-        if (!result.ok) _setPandoraNotice('error', result.error || '取消資料正忙碌，請稍後重試。');
-        else _setPandoraNotice('info', `已取消第 ${slotIndex + 1} 欄的遺物布告，該欄進入 24 小時冷卻。`);
+        if (!result.ok) _setPandoraNotice('error', result.error || '\u53d6\u6d88\u8cc7\u6599\u6b63\u5fd9\u788c\uff0c\u8acb\u7a0d\u5f8c\u91cd\u8a66\u3002');
+        else _setPandoraNotice('info', `\u5df2\u53d6\u6d88\u7b2c ${slotIndex + 1} \u6b04\u7684\u907a\u7269\u5e03\u544a\uff0c\u8a72\u6b04\u9032\u5165 24 \u5c0f\u6642\u51b7\u537b\u3002`);
         _rerenderPandora();
     }
 
@@ -1936,8 +1936,8 @@
         let result = _withStateLock(st => {
             if (mailReceipt && st.lastMailReceipt === mailReceipt) return { diamonds: st.diamonds };
             let next = Math.floor(Number(st.diamonds) || 0) + delta;
-            if (next < 0) return { commit: false, error: '龍之鑽石不足。' };
-            if (!Number.isSafeInteger(next)) return { commit: false, error: '龍之鑽石已達上限。' };
+            if (next < 0) return { commit: false, error: '\u9f8d\u4e4b\u947d\u77f3\u4e0d\u8db3\u3002' };
+            if (!Number.isSafeInteger(next)) return { commit: false, error: '\u9f8d\u4e4b\u947d\u77f3\u5df2\u9054\u4e0a\u9650\u3002' };
             st.diamonds = next;
             if (mailReceipt) st.lastMailReceipt = mailReceipt;
             return { diamonds: next };

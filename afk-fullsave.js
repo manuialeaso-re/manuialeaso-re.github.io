@@ -5,13 +5,13 @@
   var VER = ((document.currentScript && /[?&]v=([\w]+)/.exec(document.currentScript.src)) || [])[1] || '';   
 
   if (window.AFK_TOGGLES) AFK_TOGGLES.register({
-    id: 'fullsave', parent: 'storage', name: '完整資料備份與還原', group: '系統與其他', def: true,
-    desc: '把整台裝置的遊戲資料存成一個檔案，換手機時一次搬完，也可以傳給作者查問題'
+    id: 'fullsave', parent: 'storage', name: '\u5b8c\u6574\u8cc7\u6599\u5099\u4efd\u8207\u9084\u539f', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', def: true,
+    desc: '\u628a\u6574\u53f0\u88dd\u7f6e\u7684\u904a\u6232\u8cc7\u6599\u5b58\u6210\u4e00\u500b\u6a94\u6848\uff0c\u63db\u624b\u6a5f\u6642\u4e00\u6b21\u642c\u5b8c\uff0c\u4e5f\u53ef\u4ee5\u50b3\u7d66\u4f5c\u8005\u67e5\u554f\u984c'
   });
   function on() { try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('fullsave'); } catch (e) { return true; } }
 
   if (typeof window._lzSetStoredRaw !== 'function') {
-    try { console.warn('[AFK-fullsave] 缺核心 _lzSetStoredRaw,完整資料備份與還原停用。'); } catch (e) {}
+    try { console.warn('[AFK-fullsave] \u7f3a\u6838\u5fc3 _lzSetStoredRaw,\u5b8c\u6574\u8cc7\u6599\u5099\u4efd\u8207\u9084\u539f\u505c\u7528\u3002'); } catch (e) {}
     return;
   }
 
@@ -40,7 +40,7 @@
   function buildPack() {
     var keys = {};
     lsKeys().forEach(function (k) { if (k === 'lineage_growth_transaction_backup_v1' || k === 'afk_clock_v1' || k === 'fb5_saveshadow_idx_v1') return; var v = localStorage.getItem(k); if (v != null) keys[k] = packVal(k, v); });   
-    var log = window.LineageImportLog, meta = {}; try { if (log) meta = log.meta(keys); } catch (e) { console.warn('[fullsave] 版本標記', e); }
+    var log = window.LineageImportLog, meta = {}; try { if (log) meta = log.meta(keys); } catch (e) { console.warn('[fullsave] \u7248\u672c\u6a19\u8a18', e); }
     return { format: FORMAT, schema: SCHEMA, app: meta.app, roles: meta.roles, imports: meta.imports, audit: meta.audit, exportedAt: new Date().toISOString(), keyCount: Object.keys(keys).length, keys: keys };
   }
 
@@ -53,7 +53,7 @@
     if (typeof window.showSaveFilePicker === 'function') {
       return window.showSaveFilePicker({
         suggestedName: fname,
-        types: [{ description: '備份檔', accept: { 'application/json': ['.json'] } }]
+        types: [{ description: '\u5099\u4efd\u6a94', accept: { 'application/json': ['.json'] } }]
       }).then(function (handle) {
         return handle.createWritable().then(function (w) {
           return w.write(text).then(function () { return w.close(); }).then(function () { return 'saved'; });
@@ -81,10 +81,10 @@
     var fname = 'idle-lineage-backup-' + stamp() + '.json';
     var text;
     try { text = JSON.stringify(buildPack()); }
-    catch (e) { note('❌ 打包失敗：' + (e && e.message || e), true); return Promise.resolve(null); }
+    catch (e) { note('\u274c \u6253\u5305\u5931\u6557\uff1a' + (e && e.message || e), true); return Promise.resolve(null); }
     return download(text, fname).then(function (r) {
       if (r === 'cancel') return null;
-      if (r !== 'saved') { note('❌ 存檔失敗（瀏覽器可能擋住了下載）。', true); return null; }
+      if (r !== 'saved') { note('\u274c \u5b58\u6a94\u5931\u6557\uff08\u700f\u89bd\u5668\u53ef\u80fd\u64cb\u4f4f\u4e86\u4e0b\u8f09\uff09\u3002', true); return null; }
       return { fname: fname };
     });
   }
@@ -93,13 +93,13 @@
     var d;
     try { d = JSON.parse(String(text || "").replace(/^\ufeff/, "")); } catch (e) { d = null; }   
     
-    if (!d || typeof d !== 'object' || d.format !== FORMAT) return { ok: false, err: '這不是備份檔，或檔案是空的。請選你用「📤 匯出備份」存出來的檔案。' };
-    if (!(d.schema <= SCHEMA)) return { ok: false, err: '這個備份檔是比較新的版本存的，請先更新遊戲再還原。' };
+    if (!d || typeof d !== 'object' || d.format !== FORMAT) return { ok: false, err: '\u9019\u4e0d\u662f\u5099\u4efd\u6a94\uff0c\u6216\u6a94\u6848\u662f\u7a7a\u7684\u3002\u8acb\u9078\u4f60\u7528\u300c\ud83d\udce4 \u532f\u51fa\u5099\u4efd\u300d\u5b58\u51fa\u4f86\u7684\u6a94\u6848\u3002' };
+    if (!(d.schema <= SCHEMA)) return { ok: false, err: '\u9019\u500b\u5099\u4efd\u6a94\u662f\u6bd4\u8f03\u65b0\u7684\u7248\u672c\u5b58\u7684\uff0c\u8acb\u5148\u66f4\u65b0\u904a\u6232\u518d\u9084\u539f\u3002' };
     var keys = d.keys;
-    if (!keys || typeof keys !== 'object' || Array.isArray(keys)) return { ok: false, err: '備份檔不完整，請重新匯出一份。' };
+    if (!keys || typeof keys !== 'object' || Array.isArray(keys)) return { ok: false, err: '\u5099\u4efd\u6a94\u4e0d\u5b8c\u6574\uff0c\u8acb\u91cd\u65b0\u532f\u51fa\u4e00\u4efd\u3002' };
     var names = Object.keys(keys);
-    if (!names.length || (d.keyCount != null && d.keyCount !== names.length)) return { ok: false, err: '備份檔不完整，請重新匯出一份。' };
-    for (var i = 0; i < names.length; i++) if (typeof keys[names[i]] !== 'string') return { ok: false, err: '備份檔不完整，請重新匯出一份。' };
+    if (!names.length || (d.keyCount != null && d.keyCount !== names.length)) return { ok: false, err: '\u5099\u4efd\u6a94\u4e0d\u5b8c\u6574\uff0c\u8acb\u91cd\u65b0\u532f\u51fa\u4e00\u4efd\u3002' };
+    for (var i = 0; i < names.length; i++) if (typeof keys[names[i]] !== 'string') return { ok: false, err: '\u5099\u4efd\u6a94\u4e0d\u5b8c\u6574\uff0c\u8acb\u91cd\u65b0\u532f\u51fa\u4e00\u4efd\u3002' };
     return { ok: true, pack: d };
   }
 
@@ -107,12 +107,12 @@
   function applyPack(pack) {
     var names = Object.keys(pack.keys);
     try { localStorage.clear(); }
-    catch (e) { return { ok: false, done: 0, err: '清除舊資料時失敗：' + (e && e.message || e) }; }
+    catch (e) { return { ok: false, done: 0, err: '\u6e05\u9664\u820a\u8cc7\u6599\u6642\u5931\u6557\uff1a' + (e && e.message || e) }; }
     for (var i = 0; i < names.length; i++) {
       var k = names[i], okw = false;
       if (k === 'fb5_saveshadow_idx_v1') continue;   
       try { okw = _lzSetStoredRaw(k, pack.keys[k]) !== false; } catch (e) { okw = false; }
-      if (!okw) return { ok: false, err: '儲存空間不足' };
+      if (!okw) return { ok: false, err: '\u5132\u5b58\u7a7a\u9593\u4e0d\u8db3' };
     }
     return { ok: true, done: names.length };
   }
@@ -125,10 +125,10 @@
       var f = input.files && input.files[0];
       if (!f) return;
       var reader = new FileReader();
-      reader.onerror = function () { note('❌ 讀取檔案失敗。', true); };
+      reader.onerror = function () { note('\u274c \u8b80\u53d6\u6a94\u6848\u5931\u6557\u3002', true); };
       reader.onload = function () {
         var v = validate(String(reader.result || ''));
-        if (!v.ok) { note('❌ ' + v.err, true); return; }
+        if (!v.ok) { note('\u274c ' + v.err, true); return; }
         confirmAndApply(v);
       };
       reader.readAsText(f);
@@ -147,20 +147,20 @@
     
     if (window.LineageBoot && G && G.mergePreview) {
       G.mergePreview(pack).then(function (pv) {
-        if (!pv || !pv.deviceHas) { ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。', function () { runApply(pack); }); return; }
+        if (!pv || !pv.deviceHas) { ask('\u5099\u4efd\u6a94\uff1a' + when + '\n\n1. \u8acb\u78ba\u8a8d\u5df2\u95dc\u9589\u5176\u4ed6\u904a\u6232\u5206\u9801\u3002\n2. \u9019\u53f0\u88dd\u7f6e\u539f\u672c\u7684\u7d00\u9304\u5c07\u88ab\u8986\u84cb\u3002', function () { runApply(pack); }); return; }
         chooseMode(pack, pv, when);
-      }).catch(function () { ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。', function () { runApply(pack); }); });
+      }).catch(function () { ask('\u5099\u4efd\u6a94\uff1a' + when + '\n\n1. \u8acb\u78ba\u8a8d\u5df2\u95dc\u9589\u5176\u4ed6\u904a\u6232\u5206\u9801\u3002\n2. \u9019\u53f0\u88dd\u7f6e\u539f\u672c\u7684\u7d00\u9304\u5c07\u88ab\u8986\u84cb\u3002', function () { runApply(pack); }); });
       return;
     }
-    ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。',
+    ask('\u5099\u4efd\u6a94\uff1a' + when + '\n\n1. \u8acb\u78ba\u8a8d\u5df2\u95dc\u9589\u5176\u4ed6\u904a\u6232\u5206\u9801\u3002\n2. \u9019\u53f0\u88dd\u7f6e\u539f\u672c\u7684\u7d00\u9304\u5c07\u88ab\u8986\u84cb\u3002',
       function () { runApply(pack); });
   }
 
   
-  var CLSN = { royal: '王族', knight: '騎士', elf: '妖精', mage: '法師', dark: '黑暗妖精', dragon: '龍騎士', illusion: '幻術士', warrior: '戰士' };
-  function fmtAt(t) { if (!t) return '不明（舊存檔）'; try { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } catch (e) { return '不明'; } }
-  function sumTxt(x) { return x ? (CLSN[x.cls] || x.cls || '') + ' Lv' + x.lv + '・' + x.rb + ' 轉' : ''; }
-  function nm(x) { return x && x.name ? x.name : '（未命名）'; }
+  var CLSN = { royal: '\u738b\u65cf', knight: '\u9a0e\u58eb', elf: '\u5996\u7cbe', mage: '\u6cd5\u5e2b', dark: '\u9ed1\u6697\u5996\u7cbe', dragon: '\u9f8d\u9a0e\u58eb', illusion: '\u5e7b\u8853\u58eb', warrior: '\u6230\u58eb' };
+  function fmtAt(t) { if (!t) return '\u4e0d\u660e\uff08\u820a\u5b58\u6a94\uff09'; try { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } catch (e) { return '\u4e0d\u660e'; } }
+  function sumTxt(x) { return x ? (CLSN[x.cls] || x.cls || '') + ' Lv' + x.lv + '\u30fb' + x.rb + ' \u8f49' : ''; }
+  function nm(x) { return x && x.name ? x.name : '\uff08\u672a\u547d\u540d\uff09'; }
   function modal(html, bind) {
     var old = document.getElementById('m-fsv-choose'); if (old) old.remove();
     var o = document.createElement('div'); o.id = 'm-fsv-choose';
@@ -174,13 +174,13 @@
   var BTN = 'display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:14px';
   function chooseMode(pack, pv, when) {
     var div = pv.roles.filter(function (r) { return r.rel === 'diverged'; });
-    var h = '<div style="font-size:17px;font-weight:bold;color:#fde68a;margin-bottom:4px">這台裝置已經有角色</div>'
-      + '<div style="color:#94a3b8;font-size:12px">備份檔：' + esc(when) + '。不管選哪一個，這台目前的資料都會先自動備份一份。請先關閉其他遊戲分頁。</div>'
-      + '<button type="button" data-fsv="replace" style="' + BTN + ';border-color:#ca8a04;background:linear-gradient(180deg,rgba(113,63,18,.45),#1e293b)"><b style="color:#fde68a">📲 整台換成這份備份</b>（換裝置建議用這個）<br><span style="color:#cbd5e1;font-size:13px">角色、倉庫、寵物、血盟、龍之鑽石、收集冊全部換成備份的內容。這台獨有的角色會不見'
-      + (pv.deviceOnly ? '（這台有 ' + pv.deviceOnly + ' 個角色備份裡沒有）' : '') + '。</span></button>'
-      + '<button type="button" data-fsv="merge" style="' + BTN + '"><b style="color:#c4b5fd">🔀 合併</b><br><span style="color:#cbd5e1;font-size:13px">每個角色各自比較，看得出哪邊是接著玩下去的就用那邊；分不出來的' + (div.length ? '（' + div.length + ' 個）' : '') + '讓你選。'
-      + (pv.shared.length ? '兩台都動過的「' + esc(pv.shared.join('、')) + '」也讓你選。' : '') + '</span></button>'
-      + '<button type="button" data-fsv="cancel" style="' + BTN + ';text-align:center;color:#94a3b8">取消</button>';
+    var h = '<div style="font-size:17px;font-weight:bold;color:#fde68a;margin-bottom:4px">\u9019\u53f0\u88dd\u7f6e\u5df2\u7d93\u6709\u89d2\u8272</div>'
+      + '<div style="color:#94a3b8;font-size:12px">\u5099\u4efd\u6a94\uff1a' + esc(when) + '\u3002\u4e0d\u7ba1\u9078\u54ea\u4e00\u500b\uff0c\u9019\u53f0\u76ee\u524d\u7684\u8cc7\u6599\u90fd\u6703\u5148\u81ea\u52d5\u5099\u4efd\u4e00\u4efd\u3002\u8acb\u5148\u95dc\u9589\u5176\u4ed6\u904a\u6232\u5206\u9801\u3002</div>'
+      + '<button type="button" data-fsv="replace" style="' + BTN + ';border-color:#ca8a04;background:linear-gradient(180deg,rgba(113,63,18,.45),#1e293b)"><b style="color:#fde68a">\ud83d\udcf2 \u6574\u53f0\u63db\u6210\u9019\u4efd\u5099\u4efd</b>\uff08\u63db\u88dd\u7f6e\u5efa\u8b70\u7528\u9019\u500b\uff09<br><span style="color:#cbd5e1;font-size:13px">\u89d2\u8272\u3001\u5009\u5eab\u3001\u5bf5\u7269\u3001\u8840\u76df\u3001\u9f8d\u4e4b\u947d\u77f3\u3001\u6536\u96c6\u518a\u5168\u90e8\u63db\u6210\u5099\u4efd\u7684\u5167\u5bb9\u3002\u9019\u53f0\u7368\u6709\u7684\u89d2\u8272\u6703\u4e0d\u898b'
+      + (pv.deviceOnly ? '\uff08\u9019\u53f0\u6709 ' + pv.deviceOnly + ' \u500b\u89d2\u8272\u5099\u4efd\u88e1\u6c92\u6709\uff09' : '') + '\u3002</span></button>'
+      + '<button type="button" data-fsv="merge" style="' + BTN + '"><b style="color:#c4b5fd">\ud83d\udd00 \u5408\u4f75</b><br><span style="color:#cbd5e1;font-size:13px">\u6bcf\u500b\u89d2\u8272\u5404\u81ea\u6bd4\u8f03\uff0c\u770b\u5f97\u51fa\u54ea\u908a\u662f\u63a5\u8457\u73a9\u4e0b\u53bb\u7684\u5c31\u7528\u90a3\u908a\uff1b\u5206\u4e0d\u51fa\u4f86\u7684' + (div.length ? '\uff08' + div.length + ' \u500b\uff09' : '') + '\u8b93\u4f60\u9078\u3002'
+      + (pv.shared.length ? '\u5169\u53f0\u90fd\u52d5\u904e\u7684\u300c' + esc(pv.shared.join('\u3001')) + '\u300d\u4e5f\u8b93\u4f60\u9078\u3002' : '') + '</span></button>'
+      + '<button type="button" data-fsv="cancel" style="' + BTN + ';text-align:center;color:#94a3b8">\u53d6\u6d88</button>';
     modal(h, function (a, o, close) {
       if (a === 'cancel') { close(); return; }
       if (a === 'replace') { close(); runApply(pack, { mode: 'replace' }); return; }
@@ -193,16 +193,16 @@
     var card = function (r, side) {
       var x = side === 'backup' ? r.bak : r.dev, on = pick[r.id] === side;
       return '<button type="button" data-fsv="p|' + r.id + '|' + side + '" style="flex:1;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid ' + (on ? '#a78bfa' : '#334155') + ';background:' + (on ? 'rgba(76,29,149,.45)' : '#1e293b') + ';color:#e2e8f0;font-size:13px">'
-        + (on ? '◉ ' : '○ ') + '<b>' + (side === 'backup' ? '備份的' : '這台的') + '</b><br>' + esc(sumTxt(x)) + '<br><span style="color:#94a3b8">最後存檔：' + esc(fmtAt(x.at)) + '</span></button>';
+        + (on ? '\u25c9 ' : '\u25cb ') + '<b>' + (side === 'backup' ? '\u5099\u4efd\u7684' : '\u9019\u53f0\u7684') + '</b><br>' + esc(sumTxt(x)) + '<br><span style="color:#94a3b8">\u6700\u5f8c\u5b58\u6a94\uff1a' + esc(fmtAt(x.at)) + '</span></button>';
     };
     var draw = function (o) {
-      var h = '<div style="font-size:17px;font-weight:bold;color:#fde68a">要留哪一邊？</div><div style="color:#94a3b8;font-size:12px;margin-bottom:6px">這些角色兩台都各自玩過，分不出哪一邊比較新，請自己選。沒選到的那一邊會被蓋掉（還原前會自動備份）。</div>';
-      div.forEach(function (r) { h += '<div style="margin:10px 0 4px;color:#c4b5fd;font-weight:bold">第 ' + r.slot + ' 格「' + esc(nm(r.dev)) + '」</div><div style="display:flex;gap:8px">' + card(r, 'device') + card(r, 'backup') + '</div>'; });
+      var h = '<div style="font-size:17px;font-weight:bold;color:#fde68a">\u8981\u7559\u54ea\u4e00\u908a\uff1f</div><div style="color:#94a3b8;font-size:12px;margin-bottom:6px">\u9019\u4e9b\u89d2\u8272\u5169\u53f0\u90fd\u5404\u81ea\u73a9\u904e\uff0c\u5206\u4e0d\u51fa\u54ea\u4e00\u908a\u6bd4\u8f03\u65b0\uff0c\u8acb\u81ea\u5df1\u9078\u3002\u6c92\u9078\u5230\u7684\u90a3\u4e00\u908a\u6703\u88ab\u84cb\u6389\uff08\u9084\u539f\u524d\u6703\u81ea\u52d5\u5099\u4efd\uff09\u3002</div>';
+      div.forEach(function (r) { h += '<div style="margin:10px 0 4px;color:#c4b5fd;font-weight:bold">\u7b2c ' + r.slot + ' \u683c\u300c' + esc(nm(r.dev)) + '\u300d</div><div style="display:flex;gap:8px">' + card(r, 'device') + card(r, 'backup') + '</div>'; });
       if (pv.shared.length) {
-        var sb = function (side, label) { var on = shared === side; return '<button type="button" data-fsv="s|' + side + '" style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid ' + (on ? '#a78bfa' : '#334155') + ';background:' + (on ? 'rgba(76,29,149,.45)' : '#1e293b') + ';color:#e2e8f0;font-size:13px">' + (on ? '◉ ' : '○ ') + label + '</button>'; };
-        h += '<div style="margin:12px 0 4px;color:#c4b5fd;font-weight:bold">' + esc(pv.shared.join('、')) + '</div><div style="color:#94a3b8;font-size:12px">兩台都有變動，選一邊：</div><div style="display:flex;gap:8px;margin-top:4px">' + sb('device', '這台的') + sb('backup', '備份的') + '</div>';
+        var sb = function (side, label) { var on = shared === side; return '<button type="button" data-fsv="s|' + side + '" style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid ' + (on ? '#a78bfa' : '#334155') + ';background:' + (on ? 'rgba(76,29,149,.45)' : '#1e293b') + ';color:#e2e8f0;font-size:13px">' + (on ? '\u25c9 ' : '\u25cb ') + label + '</button>'; };
+        h += '<div style="margin:12px 0 4px;color:#c4b5fd;font-weight:bold">' + esc(pv.shared.join('\u3001')) + '</div><div style="color:#94a3b8;font-size:12px">\u5169\u53f0\u90fd\u6709\u8b8a\u52d5\uff0c\u9078\u4e00\u908a\uff1a</div><div style="display:flex;gap:8px;margin-top:4px">' + sb('device', '\u9019\u53f0\u7684') + sb('backup', '\u5099\u4efd\u7684') + '</div>';
       }
-      h += '<div style="display:flex;gap:8px;margin-top:14px"><button type="button" data-fsv="back" style="flex:1;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#cbd5e1">返回</button><button type="button" data-fsv="go" style="flex:2;padding:10px;border-radius:10px;border:1px solid #a78bfa;background:linear-gradient(180deg,#7c3aed,#5b21b6);color:#fff;font-weight:bold">照這樣合併</button></div>';
+      h += '<div style="display:flex;gap:8px;margin-top:14px"><button type="button" data-fsv="back" style="flex:1;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#cbd5e1">\u8fd4\u56de</button><button type="button" data-fsv="go" style="flex:2;padding:10px;border-radius:10px;border:1px solid #a78bfa;background:linear-gradient(180deg,#7c3aed,#5b21b6);color:#fff;font-weight:bold">\u7167\u9019\u6a23\u5408\u4f75</button></div>';
       o.firstChild.innerHTML = h;
     };
     var o = modal('', function (a, o2, close) {
@@ -216,29 +216,29 @@
   function runApply(pack, opt) {
     
     if (window.LineageBoot) {
-      if (!window.LineageSaveGate) { note('存檔保護工具尚未載入，請重新開啟合併版。', true); return; }
-      note('正在備份目前資料並還原…');
+      if (!window.LineageSaveGate) { note('\u5b58\u6a94\u4fdd\u8b77\u5de5\u5177\u5c1a\u672a\u8f09\u5165\uff0c\u8acb\u91cd\u65b0\u958b\u555f\u5408\u4f75\u7248\u3002', true); return; }
+      note('\u6b63\u5728\u5099\u4efd\u76ee\u524d\u8cc7\u6599\u4e26\u9084\u539f\u2026');
       window.LineageSaveGate.restoreFull(pack, opt).then(function () {
         try { localStorage.setItem('afk_mkt_restore', String(Date.now())); } catch (e) {}   
-        note('✅ 已還原，操作前資料已保留，重新載入中…');
+        note('\u2705 \u5df2\u9084\u539f\uff0c\u64cd\u4f5c\u524d\u8cc7\u6599\u5df2\u4fdd\u7559\uff0c\u91cd\u65b0\u8f09\u5165\u4e2d\u2026');
         setTimeout(function () { location.reload(); }, 900);
-      }).catch(function (e) { note('❌ 還原未完成：' + String(e.message || '').replace(/。$/, '') + (e.causeCode ? '（' + ({ QuotaExceededError: '這台裝置的瀏覽器空間不夠', 22: '這台裝置的瀏覽器空間不夠', VERIFY: '寫入後讀回不一致', CONFLICT: '還原時資料被其他分頁改動' }[e.causeCode] || e.causeCode) + (e.failKey ? '；卡在 ' + e.failKey + '，' + Math.round((e.failSize || 0) / 1024) + 'K 字' : '') + (e.used ? '；目前已用 ' + Math.round(e.used / 1024) + 'K 字' : '') + '）' : '') + '。' + (VER ? '（程式版本 ' + VER.slice(0, 6) + '）' : '') + '可到「存檔與修復」查看操作前備份。', true); });
+      }).catch(function (e) { note('\u274c \u9084\u539f\u672a\u5b8c\u6210\uff1a' + String(e.message || '').replace(/\u3002$/, '') + (e.causeCode ? '\uff08' + ({ QuotaExceededError: '\u9019\u53f0\u88dd\u7f6e\u7684\u700f\u89bd\u5668\u7a7a\u9593\u4e0d\u5920', 22: '\u9019\u53f0\u88dd\u7f6e\u7684\u700f\u89bd\u5668\u7a7a\u9593\u4e0d\u5920', VERIFY: '\u5beb\u5165\u5f8c\u8b80\u56de\u4e0d\u4e00\u81f4', CONFLICT: '\u9084\u539f\u6642\u8cc7\u6599\u88ab\u5176\u4ed6\u5206\u9801\u6539\u52d5' }[e.causeCode] || e.causeCode) + (e.failKey ? '\uff1b\u5361\u5728 ' + e.failKey + '\uff0c' + Math.round((e.failSize || 0) / 1024) + 'K \u5b57' : '') + (e.used ? '\uff1b\u76ee\u524d\u5df2\u7528 ' + Math.round(e.used / 1024) + 'K \u5b57' : '') + '\uff09' : '') + '\u3002' + (VER ? '\uff08\u7a0b\u5f0f\u7248\u672c ' + VER.slice(0, 6) + '\uff09' : '') + '\u53ef\u5230\u300c\u5b58\u6a94\u8207\u4fee\u5fa9\u300d\u67e5\u770b\u64cd\u4f5c\u524d\u5099\u4efd\u3002', true); });
       return;
     }
-    note('還原中…請不要關掉頁面。');
+    note('\u9084\u539f\u4e2d\u2026\u8acb\u4e0d\u8981\u95dc\u6389\u9801\u9762\u3002');
     var r = applyPack(pack);
     if (!r.ok) {
-      note('❌ 還原沒有完成（' + r.err + '）。這台裝置的資料現在是不完整的，請重新匯入一次備份檔，或改用空間比較夠的裝置。', true);
+      note('\u274c \u9084\u539f\u6c92\u6709\u5b8c\u6210\uff08' + r.err + '\uff09\u3002\u9019\u53f0\u88dd\u7f6e\u7684\u8cc7\u6599\u73fe\u5728\u662f\u4e0d\u5b8c\u6574\u7684\uff0c\u8acb\u91cd\u65b0\u532f\u5165\u4e00\u6b21\u5099\u4efd\u6a94\uff0c\u6216\u6539\u7528\u7a7a\u9593\u6bd4\u8f03\u5920\u7684\u88dd\u7f6e\u3002', true);
       return;
     }
     try { localStorage.setItem('afk_mkt_restore', String(Date.now())); } catch (e) {}   
-    note('✅ 已還原，重新載入中…');
+    note('\u2705 \u5df2\u9084\u539f\uff0c\u91cd\u65b0\u8f09\u5165\u4e2d\u2026');
     setTimeout(function () { try { location.reload(); } catch (e) {} }, 900);
   }
 
   function ask(message, onOk) {
     if (window.AFK_UI && AFK_UI.confirm) {
-      AFK_UI.confirm({ title: '⚠️ 還原完整資料備份', message: message, align: 'left', okText: '我了解，繼續', cancelText: '取消', danger: true, onOk: onOk });
+      AFK_UI.confirm({ title: '\u26a0\ufe0f \u9084\u539f\u5b8c\u6574\u8cc7\u6599\u5099\u4efd', message: message, align: 'left', okText: '\u6211\u4e86\u89e3\uff0c\u7e7c\u7e8c', cancelText: '\u53d6\u6d88', danger: true, onOk: onOk });
     } else if (window.confirm(message)) { onOk(); }
   }
 
@@ -253,11 +253,11 @@
   
   function renderBody() {
     
-    return '<div class="fsv-warn">進度只存在這台裝置的瀏覽器裡，清除瀏覽器資料或換手機就會不見，記得定期匯出備份留一份。</div>'
-      + '<div class="fsv-desc">把全部角色的進度存成一個檔案，換手機時一次搬完，也可以傳給作者查問題。</div>'
+    return '<div class="fsv-warn">\u9032\u5ea6\u53ea\u5b58\u5728\u9019\u53f0\u88dd\u7f6e\u7684\u700f\u89bd\u5668\u88e1\uff0c\u6e05\u9664\u700f\u89bd\u5668\u8cc7\u6599\u6216\u63db\u624b\u6a5f\u5c31\u6703\u4e0d\u898b\uff0c\u8a18\u5f97\u5b9a\u671f\u532f\u51fa\u5099\u4efd\u7559\u4e00\u4efd\u3002</div>'
+      + '<div class="fsv-desc">\u628a\u5168\u90e8\u89d2\u8272\u7684\u9032\u5ea6\u5b58\u6210\u4e00\u500b\u6a94\u6848\uff0c\u63db\u624b\u6a5f\u6642\u4e00\u6b21\u642c\u5b8c\uff0c\u4e5f\u53ef\u4ee5\u50b3\u7d66\u4f5c\u8005\u67e5\u554f\u984c\u3002</div>'
       + '<div class="fsv-btns">'
-      + '<button id="m-fsv-exp" class="fsv-b fsv-go">📤 匯出備份</button>'
-      + '<button id="m-fsv-imp" class="fsv-b fsv-danger">📥 還原備份</button>'
+      + '<button id="m-fsv-exp" class="fsv-b fsv-go">\ud83d\udce4 \u532f\u51fa\u5099\u4efd</button>'
+      + '<button id="m-fsv-imp" class="fsv-b fsv-danger">\ud83d\udce5 \u9084\u539f\u5099\u4efd</button>'
       + '</div>'
       + '<div id="m-fsv-note" class="fsv-note"></div>';
   }
@@ -270,7 +270,7 @@
     document.getElementById('m-fsv-body').innerHTML = renderBody();
     var e1 = document.getElementById('m-fsv-exp');
     if (e1) e1.addEventListener('click', function () {
-      doExport().then(function (b) { if (b) note('✅ 已匯出：' + b.fname); });
+      doExport().then(function (b) { if (b) note('\u2705 \u5df2\u532f\u51fa\uff1a' + b.fname); });
     });
     var e2 = document.getElementById('m-fsv-imp');
     if (e2) e2.addEventListener('click', startRestore);
@@ -286,7 +286,7 @@
     var modal = document.createElement('div');
     modal.id = 'm-fsv-modal';
     modal.innerHTML = '<div id="m-fsv-card">'
-      + '<div id="m-fsv-head"><span id="m-fsv-title">💾 完整資料備份與還原</span><button id="m-fsv-close" title="關閉">✕</button></div>'
+      + '<div id="m-fsv-head"><span id="m-fsv-title">\ud83d\udcbe \u5b8c\u6574\u8cc7\u6599\u5099\u4efd\u8207\u9084\u539f</span><button id="m-fsv-close" title="\u95dc\u9589">\u2715</button></div>'
       + '<div id="m-fsv-body"></div></div>';
     document.body.appendChild(modal);
     document.getElementById('m-fsv-close').addEventListener('click', closeModal);
@@ -331,7 +331,7 @@
 
   function init() {
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
-    AFK_SETTINGS.add({ label: '💾 完整資料備份與還原', onClick: openModal });
+    AFK_SETTINGS.add({ label: '\ud83d\udcbe \u5b8c\u6574\u8cc7\u6599\u5099\u4efd\u8207\u9084\u539f', onClick: openModal });
     window.__afkFullSaveOpen = openModal;
     try { console.log('[AFK-fullsave] hooks OK'); } catch (e) {}
   }

@@ -6,7 +6,7 @@
   const transient=new Set(['fb5_active_role_sessions_v1','lineage_admin_receipts_v1','lineage_growth_transaction_backup_v1','afk_clock_v1']);
   function inspect(text,signature=value=>value,withRecords=false){
     const parsed=bridge.inspect(text),full=parsed.kind==='full';
-    const entries=full?bridge.roleKeys(parsed.keys).map(slot=>[slot,bridge.decode(parsed.keys[slot])]):[['角色',parsed]];
+    const entries=full?bridge.roleKeys(parsed.keys).map(slot=>[slot,bridge.decode(parsed.keys[slot])]):[['\u89d2\u8272',parsed]];
     const roles=entries.map(([slot,role])=>{
       bridge.validateRole(role.value);
       const p=role.value.p;
