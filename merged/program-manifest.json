@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "build": "single-38adb23a60e4",
+ "build": "single-37a1a6ab5abf",
  "files": [
   {
    "url": "afk-anim-sheets-data.js?v=4e4db4aa8ad1",
@@ -93,8 +93,8 @@
    "type": "text/javascript; charset=utf-8"
   },
   {
-   "url": "afk-repair.js?v=b16f7aa07e92",
-   "sha256": "b16f7aa07e92c876af226ba6808ae6fd295abf802be6a5a79d398693fe7dad17",
+   "url": "afk-repair.js?v=3ad414967bb0",
+   "sha256": "3ad414967bb0f0d9ada03efd5c6505c5af6029d02a42ad70141dd344d51cda56",
    "type": "text/javascript; charset=utf-8"
   },
   {
@@ -888,8 +888,8 @@
    "type": "text/javascript; charset=utf-8"
   },
   {
-   "url": "site-config.js?v=ca02c3748779",
-   "sha256": "ca02c3748779e4e01ed02d9ab6fa5464c80ac88ff884c4a80891787fba88300b",
+   "url": "site-config.js?v=30acd862950c",
+   "sha256": "30acd862950c52d06d6ebfa95f83a6085253dce221742b37d40995a7b82ad516",
    "type": "text/javascript; charset=utf-8"
   },
   {

@@ -2,7 +2,7 @@
 
 (function () {
   'use strict';
-  var API = 'https://re-save-repair.manuialeaso.workers.dev', SITE = 'https://manuialeaso-re.github.io/', ID = 'repair', LIVE = false  , ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', T = window.AFK_TOGGLES;
+  var API = 'https://re-save-repair.manuialeaso.workers.dev', SITE = 'https://manuialeaso-re.github.io/', ID = 'repair', LIVE = true, ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', T = window.AFK_TOGGLES;
   if (T && T.register) T.register({ id: ID, name: '\u9001\u4fee', group: '\u7cfb\u7d71\u8207\u5176\u4ed6', def: true, desc: '\u9047\u5230\u554f\u984c\u6642\uff0c\u628a\u5b58\u6a94\u9001\u7d66\u7dad\u8b77\u8005\u67e5\u770b' });
   if (T && !T.enabled(ID)) return;
   if (!LIVE || location.href.indexOf(SITE) !== 0 || !window.crypto || !crypto.subtle || typeof CompressionStream !== 'function') return;
