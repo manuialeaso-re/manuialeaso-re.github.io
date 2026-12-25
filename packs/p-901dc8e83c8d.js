@@ -857,6 +857,8 @@ body #poly-modal>.panel>button.btn.mt-4{position:sticky;bottom:0;z-index:2}
    (9600); confirmations keep their own higher layer. Do not close the log or
    change its scroll position merely because the user inspects an item. */
 body.afk-readable :is(#item-modal,#poly-modal,#town-interaction-container,#card-book,#equip-book,#misc-book,#relic-book,#collection-panel):not(.hidden){z-index:9700!important}
+/* \u5f9e\u6642\u7a7a\u88c2\u75d5\u7b49\u8996\u7a97\u9ede\u958b\u7684\u5c0f\u767e\u79d1\u3001\u6389\u843d\u67e5\u8a62\u8981\u758a\u5728\u90a3\u500b\u8996\u7a97\u4e0a\u9762\uff0812-25\uff1a\u96fb\u8166\u7248\u6703\u88ab\u8996\u7a97\u84cb\u4f4f\uff09 */
+body.afk-readable:not(.m-mobile) :is(#m-wiki-modal,#m-dex-modal){z-index:9710!important}
 /* The fixed app stage is itself a stacking context. Raise it only while a
    native dialog is open, so a child z-index can actually clear the log sheet. */
 body.afk-readable.m-mobile #app-stage.afk-dialog-raised{z-index:9700}

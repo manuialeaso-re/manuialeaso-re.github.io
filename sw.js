@@ -1,8 +1,8 @@
 importScripts('site-config.js','merged/media-paths.js','merged/media-router.js');
 
 
-const CODE_VERSION = 'code-ebe5b5c3513e';   
-const BUILD_ID     = 'single-ebe5b5'; 
+const CODE_VERSION = 'code-267a4a0de015';   
+const BUILD_ID     = 'single-267a4a'; 
 const IMG_VERSION  = 'img-v3';    
 const CODE_CACHE = 'code-v1';     
 const IMG_CACHE  = IMG_VERSION;

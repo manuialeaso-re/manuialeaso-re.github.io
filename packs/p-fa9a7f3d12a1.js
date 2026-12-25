@@ -2851,16 +2851,18 @@
     legend: 0.01, legendPct: 0.15, legendId: 'afk_rune_po_l' };   
   var SEG = { mad: [[9, 'box1'], [55, 'box2'], [1e9, 'box3']], dream: [[9, 'box1'], [35, 'box2'], [55, 'box3'], [1e9, 'fate']] };   
   
-  var RELIC = { min: 9, day: 3, lv: { mad: 5, dream: 10 } };   
+  var RELIC = { min: 9, day: 3, mats: { mad: { sherine_crystal: 20 }, dream: { sherine_crystal: 40 } } };   
   
-  var EARLY = { day: 3, lv: { mad: 0, dream: 0 } };   
+  var EARLY = { day: 3, part: 0.5 };
+  var matsOf = function (mode, part) { var m = RELIC.mats[mode], o = {}; if (!m) return null; Object.keys(m).forEach(function (id) { o[id] = Math.max(1, Math.floor(m[id] * (part || 1))); }); return o; };
+  var matsTxt = function (m) { return Object.keys(m).map(function (id) { return ((DB.items[id] || {}).n || id) + ' ×' + m[id].toLocaleString(); }).join('\u3001'); };
   
   
   var GD = W.__afkGdTune = W.__afkGdTune || {
     from: 60,                      
     lvStart: 40, lvPerMin: 2.5, lvSpan: 10,   
     dropX: 10, rollN: 2,           
-    p5: 0.01, p10: 0.000001,       
+    p5: 0.01,                      
     s2: 0.00005, s3: 0.000001, dim: 0.0000001,   
     resEvery: 5, resStep: 50,      
     healFrom: 10, healEvery: 10, healStep: 0.1, healMax: 0.8,   
@@ -2878,9 +2880,8 @@
     var nm = { box1: '\u5931\u53bb\u5149\u8292\u7684\u7b26\u6587\u77f3\uff08\u968e\u6bb5\u4e00\uff09', box2: '\u5931\u53bb\u5149\u8292\u7684\u7b26\u6587\u77f3\uff08\u968e\u6bb5\u4e8c\uff09', box3: '\u5931\u53bb\u5149\u8292\u7684\u7b26\u6587\u77f3\uff08\u968e\u6bb5\u4e09\uff09', fate: '\u7634\u9ab8·\u7834\u6750\u6599\uff08\u96a8\u6a5f\u4e00\u7a2e\uff09' };
     var out = [], from = 0;
     sg.forEach(function (x, i) { out.push((i === sg.length - 1 ? from + ' \u5206\u4ee5\u4e0a\u6216\u5b8c\u5168\u901a\u95dc' : from + '\uff5e' + x[0] + ' \u5206') + '\uff1a' + nm[x[1]]); from = x[0]; });
-    var lv = RELIC.lv[mode];
-    var ev = EARLY.lv[mode];
-    return out.join('\uff1b') + (ev != null ? '\uff1b\u672a\u6eff ' + RELIC.min + ' \u5206\u9418\uff08\u64a4\u96e2\u6216\u6230\u6b7b\uff09\u6539\u7d66\u96a8\u6a5f\u907a\u7269 +' + ev + '\uff08\u98fe\u54c1\u3001\u738b\u8005\u907a\u7269\u3001\u6b21\u5143\u907a\u7269\u7b49\u4e0d\u6703\u51fa\u73fe\uff1b\u6bcf\u500b\u89d2\u8272\u6bcf\u5929\u6700\u591a ' + EARLY.day + ' \u4ef6\uff0c\u760b\u72c2\u8207\u5922\u57df\u93e1\u5408\u8a08\uff1b\u8d85\u904e\u7167\u820a\u7d66\u968e\u6bb5\u4e00\uff09' : '') + (lv ? '\uff1b\u6490\u904e ' + RELIC.min + ' \u5206\u9418\u53e6\u7d66\u96a8\u6a5f\u907a\u7269 +' + lv + '\uff08\u98fe\u54c1\u3001\u738b\u8005\u907a\u7269\u3001\u6b21\u5143\u907a\u7269\u7b49\u4e0d\u6703\u51fa\u73fe\uff1b\u6bcf\u500b\u89d2\u8272\u6bcf\u5929\u6700\u591a ' + RELIC.day + ' \u4ef6\uff0c\u760b\u72c2\u8207\u5922\u57df\u93e1\u5408\u8a08\uff1b\u8d85\u904e\u6539\u7d66\u5931\u53bb\u5149\u8292\u7684\u7b26\u6587\u77f3\uff08\u968e\u6bb5\u4e00\uff09\uff09' : '');
+    var ms = matsOf(mode), ev = matsOf(mode, EARLY.part);
+    return out.join('\uff1b') + (ev ? '\uff1b\u672a\u6eff ' + RELIC.min + ' \u5206\u9418\uff08\u64a4\u96e2\u6216\u6230\u6b7b\uff09\u6539\u7d66 ' + matsTxt(ev) + '\uff08\u6bcf\u500b\u89d2\u8272\u6bcf\u5929\u6700\u591a ' + EARLY.day + ' \u6b21\uff0c\u760b\u72c2\u8207\u5922\u57df\u93e1\u5408\u8a08\uff1b\u8d85\u904e\u7167\u820a\u7d66\u968e\u6bb5\u4e00\uff09' : '') + (ms ? '\uff1b\u6490\u904e ' + RELIC.min + ' \u5206\u9418\u53e6\u7d66 ' + matsTxt(ms) + '\uff08\u6bcf\u500b\u89d2\u8272\u6bcf\u5929\u6700\u591a ' + RELIC.day + ' \u6b21\uff0c\u760b\u72c2\u8207\u5922\u57df\u93e1\u5408\u8a08\uff1b\u8d85\u904e\u6539\u7d66\u5931\u53bb\u5149\u8292\u7684\u7b26\u6587\u77f3\uff08\u968e\u6bb5\u4e00\uff09\uff09' : '');
   };
   
   var onceAt = {};
@@ -3242,7 +3243,7 @@
   });
   
   var gdRelic = function (itemId, mob) {
-    var R = W.__afkRelicPlus, r = Math.random(), n = r < GD.p10 ? 10 : (r < GD.p10 + GD.p5 ? 5 : 0), id = itemId;
+    var R = W.__afkRelicPlus, n = Math.random() < GD.p5 ? 5 : 0, id = itemId;
     try { if (DB.items[itemId] && DB.items[itemId].type === 'acc') n = 0; } catch (e) {}   
     if (n && R && R.makeId) {
       try { var d = DB.items[itemId]; n = Math.min(n, d && d.type === 'acc' ? 10 : 15); var fx = null;
@@ -3289,35 +3290,21 @@
   }
 
   
-  
-  
-  
-  var ORIG_RELIC = 'relic_amp_staff relic_ancient_spider_claw relic_ant_incubessence relic_ant_pincer relic_apprentice_wand relic_armadillo_helm relic_armor_spareblade relic_arrowfur_cloak relic_aruba_haste relic_ash_fist relic_ashwarrior_flamesword relic_avenger_crossbow relic_axetaurus_brutalaxe relic_bara_eye relic_bara_wing relic_bat_wing relic_bear_fur relic_beheading_scythe relic_beholder_gaze relic_bk_lance relic_black_gale relic_blackmage_pants relic_blackmane_coat relic_blacktiger_whip relic_blood_ritual_dagger relic_bloodknight_dual relic_bombflower_core relic_bone_bow relic_broken_halfhelm relic_burden_gauntlet relic_burning_love relic_cat_paw relic_caveman_webbing relic_cerberus_horn relic_cerberus_pin relic_cerberus_wand relic_charm_heart relic_cockatrice_gaze relic_cold_blueflame relic_collie_fur relic_corpse_needle relic_corrosive_jelly_skin relic_crab_claw relic_croc_fang relic_croc_leather relic_croc_soul relic_croc_tshirt relic_cross_tombshield relic_crusher_hammer relic_cyclops_dollsuit relic_dark_manaball relic_dark_metal_club relic_darkelf_chainsword relic_darkelf_grindblade relic_darkelf_shootglove relic_darkremnant_boots relic_darkscorpion_pincers relic_darkspirit_shroud relic_darkthief_claw relic_deadgeneral_greatsword relic_death_leaf relic_deepfish_skin relic_doberman_fang relic_doro_vitality relic_dragonturtle_shell relic_drake_pawprint relic_dream_flamesoul relic_dream_mushroom_soul relic_dullahan_ember relic_dwarf_chainmail relic_dwarf_sheet relic_earth_barrier relic_earthfang_core relic_earthking_resist relic_earthshatter_sword relic_elastic_rib relic_elder_obsidian_orb relic_elder_thunder relic_elmo_spear relic_elmore_greatsword relic_endless_nightmare relic_ent_bark relic_eto_wand relic_eto_whip relic_evillizard_eye relic_executor_axe relic_executor_skewer relic_eye_crystal relic_fearless_charge relic_fighter_armor relic_fighter_axe relic_fire_barrier relic_fire_hide relic_fireegg_orb relic_firefang_ember relic_fireking_blast relic_flame_avatar relic_flame_baphomet_armor relic_flame_dk_sword relic_flamearcher_bracer relic_flamemage_robe relic_follower_cloak relic_forgotten_sniperbow relic_forgotten_spear relic_frost_avatar relic_frost_stone_shield relic_frostdeath_breath relic_gale_fistblade relic_gatekeeper_boots relic_general_swordguard relic_ghoul_fang relic_ghoul_visage relic_giant_clubfrag relic_giant_throwstone relic_giant_toothpick relic_giantant_antenna relic_giantant_eye relic_gladiator_scimitar relic_gnomeearth_tshirt relic_goat_demon_feet relic_goblin_blade relic_golem_fist relic_golem_lifemark relic_green_imp_nail relic_gremlin_club relic_griffin_claw relic_griffin_feather relic_guard_pike relic_guard_roughgloves relic_guard_spear relic_guard_towershield relic_guardian_greatsword relic_guardian_riddle relic_handy_quiver relic_harvey_claw relic_healer_wand relic_hellfire_hammer relic_hermitcrab_shell relic_high_lizard_armguard relic_hobgoblin_grinder relic_husky_bone relic_icefang_armguard relic_icefield_pick relic_icestone_maul relic_iron_stone_shield relic_jack_sling relic_kaira_fang relic_kaira_hood relic_kangaroo_gloves relic_kasta_hump relic_killerbee_sting relic_kurt_shield relic_lamia_tailscale relic_lava_fists relic_lava_nozzle relic_lightbeam_wand relic_lining_chainshirt relic_lizard_scale relic_lizard_shield relic_lizard_tongue relic_lizardlord_crown relic_lizardman_cleaver relic_lycan_swiftlegs relic_mage_dagger relic_mageblade_knife relic_magic_resist_shirt relic_maid_gift relic_mana_array_boots relic_mana_spring_boots relic_mandra_spirit relic_marksman_corset relic_maze_demon_glare relic_medusa_stinger relic_metalshell_shin relic_militia_armor relic_mini_darkelf relic_minotaur_flail relic_modded_crossbow relic_monia_sandals relic_monkey_staff relic_monsterhand_skin relic_moonhowl_helm relic_morph_blade relic_mud_idol relic_mud_jar relic_mushroom_cap relic_mutant_lamia_scale relic_myriad_avatar relic_necro_book relic_ocean_orb relic_ogi_greataxe relic_ogre_mawashi relic_ohm_heavyarmor relic_ohm_hidepants relic_ohm_maul relic_orc_butcher relic_orc_cleaver relic_orc_gloves relic_orc_lid relic_orc_loincloth relic_orc_nail relic_orc_pole relic_orcarcher_bow relic_orcmage_cloth relic_pan_staff relic_panda_eyes relic_paper_cloak relic_parrot_beak relic_petrify_essence relic_pirate_bandana relic_pirate_dual relic_pirate_scimitar relic_poison_vial relic_powder_arrow relic_priest_gloves relic_priest_hood relic_priest_robe relic_priest_sandals relic_raccoon_leaf relic_ratman_skewer relic_reaper_scythe relic_red_wraith relic_redimp_nail relic_remnant_barrier relic_roach_shell relic_rockmage_secret relic_scarab_nest relic_scarab_shin relic_scorch_greatsword relic_scorpion_sting relic_scout_scope relic_seawater_shirt relic_serpent_fang relic_serrated_fangs relic_shadow_stinger relic_shapeshifter_underwear relic_shark_teeth relic_sharpshooter_bow relic_shepherd_boots relic_silent_venom relic_ska_armguard relic_ska_soul relic_sky_god_avatar relic_slave_shirt relic_soldier_medal relic_soldierant_carapace relic_soulreaper_dual relic_sparta_grudge relic_sparto_shard relic_sphinx_black_wing relic_spider_claw relic_spider_queen_footprints relic_sr_akaoni_pants relic_sr_aooni_shirt relic_sr_asura_arm relic_sr_gasha_skull relic_sr_kama_blade relic_sr_kappa_plate relic_sr_kettle_lid relic_sr_kettle_maul relic_sr_kyuubi_wand relic_sr_nue_tail relic_sr_old_umbrella relic_sr_tengu_fan relic_sr_ushioni_horn relic_stalker_chest relic_starfish_arm relic_steel_bulwark relic_steelmonk_staff relic_strong_femur relic_succubus_queen_kiss relic_succubus_temptation relic_succubus_wand relic_summon_cloth relic_summoner_whip relic_swordsman_underwear relic_tamer_dogclub relic_tamer_petarm relic_teo_footprint relic_teo_hammer relic_thorn_curse relic_thorn_needle relic_thunder_crown relic_tiger_fur relic_treasured_carrot relic_troll_belly relic_true_dragonslayer relic_ungoliant_plate relic_unsealed_baphomet_wand relic_venom_avatar relic_venom_fang relic_veteran_greatsword relic_veteran_lizard_gauntlet relic_warlock_grimoire relic_warrior_blackblade relic_water_barrier relic_water_orb relic_waterfang_tear relic_waterking_caress relic_watersprite_string relic_weathered_obelisk relic_weathered_skull relic_werewolf_mace relic_whirlwind_xbow relic_whiteant_shell relic_whitetiger_coat relic_wild_mane_coat relic_wind_barrier relic_windfang_breeze relic_windking_roar relic_wing_chaos_blades relic_wisp_remnant relic_wolf_shawl relic_wornout_underwear relic_yeti_fist relic_yeti_foot relic_yuka_blowdart relic_yuka_quiver relic_zombie_shin wpn_uncursed_emperor_blade'.split(' ');
-  var randomRelic = function (lv) {
-    var R = W.__afkRelicPlus; if (!R) return null;
-    var pool = ORIG_RELIC.filter(function (id) { var d = DB.items[id]; return d && d.relic && !d.wbRelic && !d.gxRelic && !d.bossRelicKey && !d.gmOnly && (d.type === 'wpn' || d.type === 'arm') && R.kindOk && R.kindOk(d); });       
-    if (!pool.length) return null;
-    var base = pool[Math.floor(Math.random() * pool.length)], d = DB.items[base];
-    var n = Math.min(lv, d.type === 'acc' ? 10 : 15), fx = null;
-    if (n >= R.fxAt(base)) { var ds = R.donorsFor(base); fx = ds.length ? ds[Math.floor(Math.random() * ds.length)] : null; }
-    var id = R.makeId(base, n, fx); if (!R.ensure(id)) return null; R.remember(id);
-    return id;
-  };
   var giveFate = function () { var k = ['sherine', 'mad', 'dream'][Math.floor(Math.random() * 3)], c = RD.CLEAR[k]; gainItem(c[0], c[1], true, true); return DB.items[c[0]].n + ' ×' + c[1]; };
   var reward = function (info) {
     var got = [], add = function (id, n) { if (!id || !DB.items[id]) return; gainItem(id, n || 1, true, true); got.push('<span class="' + (DB.items[id].c || '') + '">' + DB.items[id].n + '</span>' + ((n || 1) > 1 ? ' ×' + n : '')); };
     var m = info.min, mode = info.mode, kind = 'box1';
     if (mode === 'mad' || mode === 'dream') { var seg = SEG[mode], k = info.clear ? 1e9 - 1 : m; for (var i = 0; i < seg.length; i++) if (k < seg[i][0]) { kind = seg[i][1]; break; } }
-    var early = EARLY.lv[mode] != null && !info.clear && m < RELIC.min, pe = P(), eid = null;
-    if (early && pe && earlyUsed(pe) < EARLY.day) { eid = randomRelic(EARLY.lv[mode]); if (eid) pe.afkRift2EarlyDay = { d: relicDay(), n: earlyUsed(pe) + 1 }; }
-    if (eid) add(eid);
+    var early = RELIC.mats[mode] && !info.clear && m < RELIC.min, pe = P(), em = null;
+    if (early && pe && earlyUsed(pe) < EARLY.day) { em = matsOf(mode, EARLY.part); pe.afkRift2EarlyDay = { d: relicDay(), n: earlyUsed(pe) + 1 }; }
+    if (em) Object.keys(em).forEach(function (id) { add(id, em[id]); });
     else if (kind === 'fate') got.push(giveFate());
     else add(RD.BOX[Number(kind.slice(3))]);
-    if (RELIC.lv[mode] && (info.clear || m >= RELIC.min)) {
+    if (RELIC.mats[mode] && (info.clear || m >= RELIC.min)) {
       var p = P();
       if (p && relicUsed(p) < RELIC.day) {
-        var rid = randomRelic(RELIC.lv[mode]);
-        if (rid) { add(rid); p.afkRift2RelicDay = { d: relicDay(), n: relicUsed(p) + 1 }; }
+        var ms = matsOf(mode); Object.keys(ms).forEach(function (id) { add(id, ms[id]); });
+        p.afkRift2RelicDay = { d: relicDay(), n: relicUsed(p) + 1 };
       } else add(RD.BOX[1]);
     }
     if (info.clear && RD.CLEAR[mode]) { var ks = ['sherine', 'mad', 'dream']; ks.slice(0, ks.indexOf(mode) + 1).reverse().forEach(function (k) { add(RD.CLEAR[k][0], RD.CLEAR[k][1]); }); }   
