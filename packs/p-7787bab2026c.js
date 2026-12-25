@@ -1117,7 +1117,7 @@ window.AFK_TAGCARD_DATA={"\u5996\u9b54":{"b":0,"s":[[{"k":"parity","a":"dex","b"
   
   
   
-  var ruler = null, mobPx = 0;
+  var ruler = null, mobPx = 0, lastPx = 0;
   var textW = function (txt, cs) {   
     if (!ruler || !ruler.isConnected) { ruler = document.createElement('span'); ruler.setAttribute('aria-hidden', 'true'); ruler.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none;padding:0;border:0'; document.body.appendChild(ruler); }
     ruler.style.fontFamily = cs.fontFamily; ruler.style.fontWeight = cs.fontWeight; ruler.style.fontSize = cs.fontSize; ruler.style.letterSpacing = cs.letterSpacing;
@@ -1131,13 +1131,14 @@ window.AFK_TAGCARD_DATA={"\u5996\u9b54":{"b":0,"s":[[{"k":"parity","a":"dex","b"
   };
   var measureMob = function () {
     var list = document.querySelectorAll('#giran-mob-heads .giran-head:not([hidden]) .giran-head-name span, #battle-view #mob-list .mob-name > span');
-    for (var i = 0; i < list.length && i < 8; i++) { var v = shownPx(list[i]); if (v > 4) { mobPx = Math.round(v * 10) / 10; return; } }
+    for (var i = 0; i < list.length && i < 8; i++) { var v = shownPx(list[i]); if (v > 4) { v = Math.round(v * 10) / 10; if (Math.abs(v - lastPx) <= 0.3) mobPx = v; lastPx = v; return; } }   
   };
   var fit = function (t) {
     if (!mobPx) { if (t.style.fontSize) t.style.fontSize = ''; return; }
     var nm = t.lastChild; if (!nm || nm.nodeType !== 1) return;
     var cur = parseFloat(getComputedStyle(t).fontSize) || 11, now = shownPx(nm); if (!now) return;
-    var want = Math.max(6, Math.min(32, cur * mobPx / now));
+    var gs = document.getElementById('game-screen'), low = innerWidth > 640 ? 12.4 * (parseFloat(gs && gs.style.zoom) || 1) : 0;   
+    var want = Math.max(6, Math.min(32, cur * Math.max(low, mobPx) / now));
     if (Math.abs(want - cur) > 0.3) t.style.fontSize = (Math.round(want * 10) / 10) + 'px';
   };
 

@@ -273,19 +273,24 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
   }
 
   
-  var MARK = ['blessLv', 'anc', 'ancLv', 'attr', 'will', 'dmark', 'dscar', 'tree', 'dres', 'seteff'], SKIP = { p: 1, safe: 1, gachaWeight: 1, w: 1, wt: 1, weight: 1, lv: 1, tier: 1 };
+  
+  var bl = function (i) { return i.bless === true ? Math.max(1, Number(i.blessLv) || 1) : 0; }, al = function (i) { return i.anc ? Math.max(1, Number(i.ancLv) || 1) : 0; };
+  var atLow = function (i, e) { return !!e.attr && (String(i.attr || '').slice(0, 2) !== String(e.attr).slice(0, 2) || N(String(i.attr).slice(2)) < N(String(e.attr).slice(2))); };   
+  var MARK = ['attrMagic', 'dimSet', 'will', 'dmark', 'dscar', 'tree', 'dres', 'seteff'], SKIP = { p: 1, safe: 1, gachaWeight: 1, w: 1, wt: 1, weight: 1, lv: 1, tier: 1 };
   var N = function (v) { return Number(v) || 0; };
   var better = function (i, e) {
     var d = DB.items[i.id], q = DB.items[e.id], g, h, k;
     if (!q || N(i.en) < N(e.en) || (i.id !== e.id && (d.type === 'acc' || d.type !== q.type || (d.type === 'wpn' && N(d.dmgS) < N(q.dmgS))))) return false;   
     g = G.of(i); h = G.of(e);
-    if (g < h || i.bless === 'cursed' || (e.bless === true && i.bless !== true)) return false;
-    for (k = 0; k < MARK.length; k++) if (e[MARK[k]] && i[MARK[k]] !== e[MARK[k]]) return false;
+    if (g < h || i.bless === 'cursed' || bl(i) < bl(e) || al(i) < al(e) || (e.anc && i.anc !== e.anc)) return false;
+    var plus = bl(i) > bl(e) || al(i) > al(e);
+    for (k = 0; k < MARK.length; k++) if (e[MARK[k]] && JSON.stringify(i[MARK[k]]) !== JSON.stringify(e[MARK[k]])) return false;
+    if (atLow(i, e)) return false;
     if ((e.afkCarve && e.afkCarve.k) || (Array.isArray(e.sockets) && e.sockets.some(Boolean))) return false;
-    if (i.id === e.id) return N(i.en) >= N(e.en) && (g > h || N(i.en) > N(e.en));
-    if (d.type === 'acc' || relic(d) || relic(q) || q.set || (q.legend && !d.legend) || (q.eff && q.eff !== d.eff) || N(i.en) < N(e.en)) return false;
+    if (i.id === e.id) return plus || g > h || N(i.en) > N(e.en);
+    if (d.type === 'acc' || relic(d) || relic(q) || (q.set && d.set !== q.set) || (q.legend && !d.legend) || (q.eff && q.eff !== d.eff) || N(i.en) < N(e.en)) return false;
     if (d.type === 'wpn' && equipCatKey(i.id, d) !== equipCatKey(e.id, q)) return false;
-    var up = g > h || N(i.en) > N(e.en);
+    var up = plus || g > h || N(i.en) > N(e.en);
     for (k in q) { if (SKIP[k]) continue; var v = q[k]; if (typeof v === 'number') { if (N(d[k]) < v) return false; if (N(d[k]) > v) up = true; } else if (v && typeof v === 'object' && JSON.stringify(v) !== JSON.stringify(d[k])) return false; }
     return up;
   };
@@ -331,7 +336,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
   };
   var openSell = function (type) {
     var old = document.getElementById('afk-bt-modal'); if (old) old.__close();
-    var all = picks(type), by = {}, off = {}; all.forEach(function (x) { (by[x.g] = by[x.g] || []).push(x); });
+    var ask = '', all = picks(type), by = {}, off = {}; all.forEach(function (x) { (by[x.g] = by[x.g] || []).push(x); });
     var what = type === 'wpn' ? '\u6b66\u5668' : '\u9632\u5177\u3001\u98fe\u54c1', ov = document.createElement('div'); ov.id = 'afk-bt-modal';
     ov.style.cssText = 'position:fixed;inset:0;top:var(--orig-bar-h,0px);z-index:10070;background:#020617aa;display:flex;align-items:center;justify-content:center;color:#e2e8f0';
     var btn = 'border-radius:6px;padding:10px 16px;font-size:16px;font-weight:bold;flex:1;';
@@ -342,9 +347,10 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
     document.body.appendChild(ov);
     var on = function () { return all.filter(function (x) { return !off[x.g]; }); };
     var sum = function () {
-      var a = on(), n = 0, gold = 0, top = -1, rel = 0; a.forEach(function (x) { n += x.q; top = Math.max(top, x.g); if (relic(DB.items[x.i.id])) rel += x.q; else gold += getSellPrice(x.i) * x.q; });
-      ov.querySelector('[data-bt-sum]').innerHTML = n ? '\u5171 ' + n.toLocaleString() + ' \u4ef6\uff0c\u6700\u9ad8 <span style="color:' + G.COLOR[top] + '">' + G.LADDER[top] + '</span>\uff0c\u5f97 ' + gold.toLocaleString() + ' \u91d1\u5e63' + (rel ? '\uff0c\u907a\u7269 ' + rel + ' \u4ef6\u63db\u9f8d\u4e4b\u947d\u77f3' : '') : '';
-      var b = ov.querySelector('[data-bt-ok]'); b.disabled = !n; b.style.opacity = n ? 1 : .4; return top;
+      var a = on(), n = 0, gold = 0, top = -1, rel = 0, b1 = 0, a1 = 0; a.forEach(function (x) { n += x.q; if (bl(x.i)) b1 += x.q; if (al(x.i)) a1 += x.q; top = Math.max(top, x.g); if (relic(DB.items[x.i.id])) rel += x.q; else gold += getSellPrice(x.i) * x.q; });
+      ov.querySelector('[data-bt-sum]').innerHTML = n ? '\u5171 ' + n.toLocaleString() + ' \u4ef6\uff0c\u6700\u9ad8 <span style="color:' + G.COLOR[top] + '">' + G.LADDER[top] + '</span>\uff0c\u5f97 ' + gold.toLocaleString() + ' \u91d1\u5e63' + (rel ? '\uff0c\u907a\u7269 ' + rel + ' \u4ef6\u63db\u9f8d\u4e4b\u947d\u77f3' : '') + (b1 || a1 ? '<div data-bt-good style="color:#fca5a5">\u88e1\u9762\u6709' + [b1 ? '\u795d\u798f ' + b1.toLocaleString() + ' \u4ef6' : '', a1 ? '\u9060\u53e4\u7cfb ' + a1.toLocaleString() + ' \u4ef6' : ''].filter(Boolean).join('\u3001') + '</div>' : '') : '';
+      ask = [top >= 5 ? '\u7d05\u8272\u4ee5\u4e0a' : '', b1 ? '\u795d\u798f' : '', a1 ? '\u9060\u53e4\u7cfb' : ''].filter(Boolean).join('\u3001');
+      var b = ov.querySelector('[data-bt-ok]'); b.disabled = !n; b.style.opacity = n ? 1 : .4; return ask;
     };
     var nav = null; try { if (W.AFK_NAV) nav = W.AFK_NAV.push(function () { nav = null; ov.remove(); }); } catch (e) {}
     var close = ov.__close = function () { if (nav && W.AFK_NAV) { var h = nav; nav = null; try { W.AFK_NAV.pop(h); } catch (e) {} } ov.remove(); };
@@ -352,7 +358,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
     ov.addEventListener('click', function (ev) {
       if (ev.target === ov || ev.target.closest('[data-bt-x]')) return close();
       if (!ev.target.closest('[data-bt-ok]')) return;
-      if (sum() >= 5 && !W.confirm('\u88e1\u9762\u6709\u7d05\u8272\u4ee5\u4e0a\u7684\u88dd\u5099\uff0c\u78ba\u5b9a\u4e00\u8d77\u8ce3\u6389\uff1f')) return;
+      if (sum() && !W.confirm('\u88e1\u9762\u6709' + ask + '\u7684\u88dd\u5099\uff0c\u78ba\u5b9a\u4e00\u8d77\u8ce3\u6389\uff1f')) return;
       
       var ok = new Map(on().map(function (x) { return [x.i.uid, x.q]; })), list = picks(type).filter(function (x) { if (!ok.has(x.i.uid) || off[x.g]) return false; x.q = Math.min(x.q, ok.get(x.i.uid)); return true; });
       close(); if (list.length) sellPicks(list);
@@ -373,7 +379,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
       var k = base(i.id), a = by.get(k); if (!a || a.length < 2) { out.push(i); return; }
       hit = true; if (a[0] !== i) return;
       var id = 'fold:' + k; heads.set(id, { k: k, a: a }); out.push({ id: DB.items[k] ? k : i.id, uid: id, cnt: 1, en: 0, bless: false, anc: false, attr: false, seteff: false, lock: false, junk: false });
-      if (open.has(k)) out.push.apply(out, a.slice().sort(function (x, y) { return G.of(y) - G.of(x) || N(y.en) - N(x.en); }));
+      if (open.has(k)) out.push.apply(out, a.slice().sort(function (x, y) { return bl(y) + al(y) - bl(x) - al(x) || G.of(y) - G.of(x) || N(y.en) - N(x.en); }));
     });
     return hit ? out : null;
   };
@@ -383,11 +389,11 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
     if (!el || !i || el.getAttribute('data-tip-uid') !== String(i.uid)) return;
     var h = heads.get(i.uid), flags = el.querySelector('.classic-item-flags'), icon = el.querySelector('.classic-icon-box');
     if (h) {
-        var n = 0, top = 0, up = false; h.a.forEach(function (i) { n += N(i.cnt) || 1; top = Math.max(top, G.of(i)); if (!up && swapNow(i)) up = true; });
+        var n = 0, top = 0, up = false, b1 = 0, a1 = 0; h.a.forEach(function (i) { var c = N(i.cnt) || 1; n += c; if (bl(i)) b1 += c; if (al(i)) a1 += c; top = Math.max(top, G.of(i)); if (!up && swapNow(i)) up = true; });
         var name = el.querySelector('.classic-name-box > span'), isOpen = open.has(h.k);
         el.classList.remove('tip-host', 'bg-red-950/40'); el.classList.add('afk-fold', 'bg-slate-800'); if (isOpen) el.classList.add('afk-fold-open'); el.removeAttribute('data-tip-uid'); el.removeAttribute('data-tip-src'); el.dataset.fold = h.k;
         if (name) { name.className = 'font-bold'; name.style.color = G.COLOR[top]; name.textContent = (DB.items[h.k] || DB.items[h.a[0].id]).n + ' ×' + n.toLocaleString(); }
-        if (flags) { flags.textContent = ''; if (up) chip(flags, 'afk-bt-up', '\u53ef\u63db'); chip(flags, 'afk-bt-top', '\u6700\u9ad8 ' + G.LADDER[top]).style.color = G.COLOR[top]; chip(flags, 'afk-bt-arrow', isOpen ? '\u25be' : '\u25b8'); }
+        if (flags) { flags.textContent = ''; if (up) chip(flags, 'afk-bt-up', '\u53ef\u63db'); chip(flags, 'afk-bt-top', '\u6700\u9ad8 ' + G.LADDER[top]).style.color = G.COLOR[top]; if (b1) chip(flags, 'afk-bt-bless', '\u795d\u798f ×' + b1); if (a1) chip(flags, 'afk-bt-anc', '\u9060\u53e4 ×' + a1); chip(flags, 'afk-bt-arrow', isOpen ? '\u25be' : '\u25b8'); }
         if (icon) { chip(icon, 'afk-bt-n', '×' + n); if (up) chip(icon, 'afk-bt-dot', '\u63db'); }
         el.setAttribute('role', 'button'); el.setAttribute('aria-expanded', String(isOpen)); el.tabIndex = 0;
         el.ondblclick = null; el.onclick = function () { if (open.has(h.k)) open.delete(h.k); else open.add(h.k); renderTabs(true); };
@@ -402,11 +408,15 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
   };
   var css = document.createElement('style'); css.textContent = [
     '.afk-bt-up{color:#052e16!important;background:#4ade80;border-radius:4px;padding:0 5px;font-weight:700}.afk-bt-top{font-weight:700}.afk-bt-arrow{color:#fde68a;padding:0 2px}',
-    'body.afk-invlist .classic-inventory-viewport>.list-item .classic-item-flags>:is(.afk-bt-up,.afk-bt-top,.afk-bt-arrow):not(#_):not(#_){font-size:13px!important;line-height:18px!important}body.afk-invlist .classic-inventory-viewport>.afk-fold .afk-bt-arrow:not(#_):not(#_):not(#_){font-size:18px!important}',
+    'body.afk-invlist .classic-inventory-viewport>.list-item .classic-item-flags>:is(.afk-bt-up,.afk-bt-top,.afk-bt-bless,.afk-bt-anc,.afk-bt-arrow):not(#_):not(#_){font-size:13px!important;line-height:18px!important}body.afk-invlist .classic-inventory-viewport>.afk-fold .afk-bt-arrow:not(#_):not(#_):not(#_){font-size:18px!important}',
     'body.afk-invlist .classic-inventory-viewport>.afk-fold-in:not(#_):not(#_){padding-left:20px!important}',
     '.afk-bt-n,.afk-bt-dot{position:absolute;z-index:2;font-size:11px;line-height:13px;font-weight:700;text-shadow:0 1px 2px #000;pointer-events:none}.afk-bt-n{right:1px;bottom:0;color:#fff}.afk-bt-dot{left:0;top:0;color:#052e16;background:#4ade80;border-radius:3px;padding:0 2px;text-shadow:none}',
     'body.afk-invlist :is(.afk-bt-n,.afk-bt-dot){display:none}',
     '.classic-inventory-viewport>.afk-fold.afk-fold-open{border-color:#b89243!important}.classic-inventory-viewport>.afk-fold-in{box-shadow:inset 3px 0 0 #b89243!important}',
+    '.afk-bt-bless{color:#fcd34d!important;font-weight:700}.afk-bt-anc{color:#c4b5fd!important;font-weight:700}',
+    
+    'body.afk-invlist .classic-inventory-viewport>.afk-fold .classic-name-box:not(#_):not(#_){flex-flow:row wrap!important;gap:0 8px!important;align-content:center}',
+    'body.afk-invlist .classic-inventory-viewport>.afk-fold .classic-name-box>span.classic-item-flags:not(#_):not(#_):not(#_){display:flex!important;flex:1 0 100%!important;gap:0 8px;align-items:center;white-space:nowrap!important;overflow:hidden}',
     
     'body.afk-invlist .classic-inventory-viewport>.afk-fold-txt .classic-name-box:not(#_):not(#_){flex-flow:row wrap!important;gap:0 8px!important;align-content:center}',
     'body.afk-invlist .classic-inventory-viewport>.afk-fold-txt .classic-name-box>span.font-bold:not(#_):not(#_):not(#_){display:block!important;flex:0 1 auto!important;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;line-height:19px!important}',
