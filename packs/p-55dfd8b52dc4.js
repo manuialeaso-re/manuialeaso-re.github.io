@@ -1005,18 +1005,23 @@ window.AFK_ARTFIX={"fx/\u4fdd\u8b77\u7f69":{"221-0_0":"fe454888de5b11d","221-0_1
       
       var keep = function (i) { return !!only && tabOfItem(i) === only; };
       
-      var win = only ? planWindow(only) : null;
+      
+      var tidy = window.AfkBagTidy; if (only && tidy) tidy.begin();
+      var list = only && tidy && !fullBuildReason(only) ? tidy.order(only, inv.filter(keep)) : null;
+      foldedTab = list ? only : '';
+      var win = only ? planWindow(only, list && list.length) : null;
       var tabDiv = only ? document.getElementById('tab-' + only) : null;
       var pageHost = phoneWindow() ? document.getElementById('game-screen') : null;
       var pageTop = pageHost ? pageHost.scrollTop : 0;
       Object.defineProperty(inv, 'forEach', { configurable: true, enumerable: false, writable: true,
         value: function (fn, thisArg) {
-          var idx = 0, topDone = false;
-          for (var k = 0; k < this.length; k++) {
-            var it = this[k]; if (!keep(it)) continue;
+          var idx = 0, topDone = false, src = list || this;
+          for (var k = 0; k < src.length; k++) {
+            var it = src[k]; if (!list && !keep(it)) continue;
             if (win && (idx < win.start || idx >= win.end)) { idx++; continue; }
             if (win && !topDone) { topDone = true; if (win.startRow > 0 && tabDiv) tabDiv.appendChild(makeSpacer(win.startRow, win)); }
             fn.call(thisArg, it, k, this); idx++;
+            if (tidy && tabDiv) try { tidy.paint(tabDiv.lastElementChild, it); } catch (e) { console.warn('[AFK-bagtidy]', e); }   
           }
           if (win && tabDiv && win.totalRows > win.endRow) tabDiv.appendChild(makeSpacer(win.totalRows - win.endRow, win));
         } });
@@ -1045,7 +1050,7 @@ window.AFK_ARTFIX={"fx/\u4fdd\u8b77\u7f69":{"221-0_0":"fe454888de5b11d","221-0_1
     
     
     
-    var winState = {}, geom = {}, uneven = {};
+    var winState = {}, geom = {}, uneven = {}, foldedTab = '';
     var MIN_ITEMS = 150;
     var countOf = function (tab) { var n = 0, inv = player.inv; for (var i = 0; i < inv.length; i++) if (tabOfItem(inv[i]) === tab) n++; return n; };
     var vpOf = function (tab) { var el = document.getElementById('tab-' + tab); return el && el.querySelector('.classic-inventory-viewport'); };
@@ -1070,13 +1075,13 @@ window.AFK_ARTFIX={"fx/\u4fdd\u8b77\u7f69":{"221-0_0":"fe454888de5b11d","221-0_1
     
     var DESK_ROW = { pitch: 53, cols: 1, scrolls: true, gap: 3, grid: false };
     var deskRows = function () { var c = document.body.classList; return c.contains('afk-invlist') && !c.contains('m-unified') && !c.contains('giran-chrome'); };
-    var planWindow = function (tab) {
+    var planWindow = function (tab, count) {
       if (window.__afkPerfNoWindow) return null;   
       var g = phoneWindow() ? { pitch: 58, cols: 1, scrolls: true, gap: 2, grid: false } : geom[tab] || (deskRows() ? DESK_ROW : null);
       if (!g || !g.pitch || !g.cols || !g.scrolls) return null;
       if (fullBuildReason(tab)) return null;
       if (uneven[tab]) return null;   
-      var total = countOf(tab); if (total < MIN_ITEMS) return null;
+      var total = count == null ? countOf(tab) : count; if (total < MIN_ITEMS) return null;
       var position = scrollInfo(tab), top = position.top, viewH = position.height || g.viewH || 400;
       var totalRows = Math.ceil(total / g.cols), visRows = Math.ceil(viewH / g.pitch) + 1, over = Math.max(8, visRows * 2);
       var firstRow = Math.floor(top / g.pitch);
@@ -1130,7 +1135,7 @@ window.AFK_ARTFIX={"fx/\u4fdd\u8b77\u7f69":{"221-0_0":"fe454888de5b11d","221-0_1
     
     document.addEventListener('input', function (ev) {
       if (!ev.target || ev.target.id !== 'afk-isearch-input') return;
-      var vis = visibleTab(); if (vis && winState[vis]) { try { window.renderTabs(true); } catch (e) {} }
+      var vis = visibleTab(); if (vis && (winState[vis] || foldedTab === vis || !ev.target.value.trim())) { try { window.renderTabs(true); } catch (e) {} }
     }, true);
     window.__afkPerfInvWindow = function () { var o = {}; for (var t in winState) o[t] = winState[t] ? { \u5efa\u7acb: (winState[t].end - winState[t].start) + '/' + winState[t].total, \u5217: winState[t].startRow + '~' + winState[t].endRow + '/' + winState[t].totalRows } : '\u5b8c\u6574\u5efa\u7acb'; return o; };
     perfRenderTabs.__afkPerf = true;

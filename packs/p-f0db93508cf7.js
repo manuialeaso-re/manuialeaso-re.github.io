@@ -2499,7 +2499,7 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
   var relicOf = function (i) { var d = i && DB.items[i.id]; return !!(d && (d.relic || (typeof isRelic === 'function' && isRelic(d)))); };
   var relicSafe = function () { try { return getAutoSellRules().protectRelic !== false; } catch (e) { return true; } };
   
-  var gradeHit = function (map, i) { var g = gradeOf(i); return g >= 0 && !!(map && map[g]) && !(relicOf(i) && relicSafe()); };
+  var gradeHit = function (map, i) { var g = gradeOf(i); return g >= 0 && !!(map && map[g]) && !(relicOf(i) && relicSafe()) && !(W.AfkBagTidy && W.AfkBagTidy.kept(i)); };
   var relicAsk = function (g) { return g < 5 || relicSafe() || W.confirm('\u907a\u7269\u4e5f\u7b97\u300c' + gradeName(g) + '\u300d\uff0c\u6703\u4e00\u8d77\u8b8a\u6210\u5ee2\u54c1\u3002\u8981\u52fe\u9078\u55ce\uff1f'); };
   var gradeBoxes = function (attr, on) { var h = ''; for (var g = 0; g < GRADES; g++) h += '<label style="white-space:nowrap;cursor:pointer;color:' + gradeColor(g) + '"><input type="checkbox" ' + attr + '="' + g + '"' + (on(g) ? ' checked' : '') + '> ' + gradeName(g) + '</label> '; return h; };
   var NAME = {}; AFFIX.forEach(function (a) { NAME[a[0]] = a[1]; });

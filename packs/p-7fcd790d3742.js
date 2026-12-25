@@ -117,6 +117,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
  const graded=it=>!!(it&&(it.reGrade||it.gd)),sig=it=>graded(it)?'|G'+(it.gd&&it.gd.u||it.uid||''):'';
  
  function lines(it){if(!honest(it))return [];const r=it.gd,A=(W.AffixFrozen||{})[r.v];return A?A.show({uid:r.u,id:r.i,grade:r.g,cls:r.c}):[];}
+ const texts=it=>lines(it).map(l=>l.text.replace('\uff08\u81ea\u7531\u6a21\u5f0f\u7121\u6548\uff09',''));
  const glob=n=>{try{(0,eval)(n+' = window.'+n);}catch(e){}};
  
  let foe=null;
@@ -170,16 +171,273 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
  {const o=W.getItemFullName;W.getItemFullName=function(it){const r=o.apply(this,arguments);if(!show(it))return r;const g=of(it);return '<span class="gear-grade" style="color:'+COLOR[g]+'"><i>\u3010</i>'+LADDER[g]+'<i>\u3011</i></span>'+r;};Object.keys(o).forEach(k=>{W.getItemFullName[k]=o[k];});glob('getItemFullName');}
  function describe(it){
   if(!show(it))return '';const g=of(it);
-  return '<span style="color:'+COLOR[g]+';font-weight:700">\u54c1\u968e\uff1a'+LADDER[g]+'</span><br>'+lines(it).map(l=>'<span style="color:#fcd34d">\u30fb'+l.text.replace('\uff08\u81ea\u7531\u6a21\u5f0f\u7121\u6548\uff09','')+'</span><br>').join('')+'<span style="color:#94a3b8">\u8a5e\u7db4\u80fd\u529b\u5c07\u5728\u8aa1\u547d\u7248\u751f\u6548</span><br>';
+  return '<span style="color:'+COLOR[g]+';font-weight:700">\u54c1\u968e\uff1a'+LADDER[g]+'</span><br>'+texts(it).map(t=>'<span style="color:#fcd34d">\u30fb'+t+'</span><br>').join('')+'<span style="color:#94a3b8">\u8a5e\u7db4\u80fd\u529b\u5c07\u5728\u8aa1\u547d\u7248\u751f\u6548</span><br>';
  }
  if(typeof W.buildItemDescHTML==='function'){const o=W.buildItemDescHTML,f=function(it){const r=o.apply(this,arguments);let h='';try{h=describe(it);}catch(e){}return h+r;};Object.keys(o).forEach(k=>{f[k]=o[k];});W.buildItemDescHTML=f;glob('buildItemDescHTML');}
  
  function tidy(){const p=P();if(!p||!p.junkPrefs)return;const live=new Set((p.inv||[]).filter(graded).map(x=>String(x.uid)));for(const k of Object.keys(p.junkPrefs)){const m=/\|G([^|]*)/.exec(k);if(m&&!live.has(m[1]))delete p.junkPrefs[k];}}
  if(typeof W.loadGame==='function'){const o=W.loadGame;W.loadGame=function(){const r=o.apply(this,arguments);try{dressAll(P());tidy();}catch(e){}return r;};glob('loadGame');}
- W.LineageGrade=Object.freeze({LADDER,COLOR,plain,of,sig,honest,lines,dressAll,label:it=>LADDER[of(it)]});
+ W.LineageGrade=Object.freeze({LADDER,COLOR,plain,of,sig,honest,lines,texts,dressAll,label:it=>LADDER[of(it)]});
 })(window);
 
 }catch(e){try{console.error("[pack] merged/gear-grade.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
+;try{ 
+
+
+(function () {
+  'use strict';
+  var W = window, T = W.AFK_TOGGLES;
+  if (T && T.register) T.register({ id: 'bagtidy', name: '\u80cc\u5305\u6574\u7406\uff08\u4fdd\u7559\u8a5e\u7db4\u3001\u53ef\u63db\u3001\u540c\u540d\u6536\u5408\uff09', group: '\u904a\u6232\u4ecb\u9762', desc: '\u81ea\u52d5\u8ca9\u8ce3\u53ef\u4ee5\u4fdd\u7559\u6307\u5b9a\u8a5e\u7db4\u3001\u80cc\u5305\u6a19\u51fa\u53ef\u63db\u7684\u88dd\u5099\u3001\u540c\u540d\u88dd\u5099\u6536\u6210\u4e00\u683c' });
+  if (T && !T.enabled('bagtidy')) return;
+  if (typeof DB === 'undefined' || !W.LineageGrade || !W.__afkItemGuard || typeof W._autoSellDecision !== 'function') { console.warn('[AFK-bagtidy] \u7f3a\u6838\u5fc3\u51fd\u5f0f\uff0c\u505c\u7528'); return; }
+  var G = W.LineageGrade, IG = W.__afkItemGuard;
+  var P = function () { return typeof player !== 'undefined' && player && Array.isArray(player.inv) ? player : null; };
+  var glob = function (n) { try { (0, eval)(n + ' = window.' + n); } catch (e) {} };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var say = function (h) { try { logSys(h); } catch (e) {} };
+  var base = function (id) { return String(id).split('~')[0]; };
+  var relic = function (d) { return !!(d && (d.relic || (typeof isRelic === 'function' && isRelic(d)))); };
+
+  
+  var A = (W.AffixFrozen || {})[1], TAG = { boss: '\u5c0d\u982d\u76ee', bossLow: '\u5c0d\u534a\u8840\u982d\u76ee', race: '\u5c0d\u7a2e\u65cf', size: '\u5c0d\u9ad4\u578b', ele: '\u5c6c\u6027\u50b7\u5bb3', melee: '\u8fd1\u6230\u50b7\u5bb3', ranged: '\u9060\u653b\u50b7\u5bb3', magic: '\u9b54\u6cd5\u50b7\u5bb3', nextPhys: '\u4e0b\u6b21\u7269\u50b7', chase: '\u7269\u7406\u8ffd\u64ca', echo: '\u6cd5\u8853\u5171\u9cf4', vuln: '\u6613\u50b7', dual: '\u96d9\u5c6c\u6613\u50b7', limit: '\u6613\u50b7\u4e0a\u9650', cast: '\u653b\u64ca\u65bd\u653e', counter: '\u53d7\u64ca\u53cd\u64ca', eleDr: '\u5c6c\u6027\u6e1b\u50b7', bossDr: '\u982d\u76ee\u6e1b\u50b7', physDr: '\u7269\u7406\u6e1b\u50b7', magDr: '\u6cd5\u8853\u6e1b\u50b7', lowDr: '\u4f4e\u8840\u6e1b\u50b7', resist: '\u7570\u5e38\u6297\u6027', ero: '\u4fb5\u8755\u6e1b\u7de9', recoil: '\u53cd\u566c\u6e1b\u50b7', cheat: '\u81f4\u547d\u4fdd\u547d', regen: '\u56de\u5fa9\u751f\u547d', mpTick: '\u56de\u5fa9 MP', leech: '\u547d\u4e2d\u56de\u8840', hitMp: '\u547d\u4e2d\u56de\u9b54', swift: '\u547d\u4e2d\u52a0\u901f', killHeal: '\u64ca\u6bba\u56de\u8840', killMp: '\u64ca\u6bba\u56de\u9b54', potion: '\u85e5\u6c34\u56de\u5fa9', shield: '\u6ea2\u88dc\u8b77\u76fe', petHeal: '\u5bf5\u7269\u56de\u8840', bite: '\u5bf5\u7269\u6495\u54ac' };
+  var seen = new WeakMap();
+  var keysOf = function (i) {
+    var g = i && i.gd; if (!g || !G.honest(i)) return [];
+    var c = seen.get(g); if (c) return c; c = [];
+    try { var F = (W.AffixFrozen || {})[g.v]; if (F) F.roll({ uid: g.u, id: g.i, grade: g.g, cls: g.c }).forEach(function (l) { var k = l[0]; if (k.indexOf('skill:') === 0) c.push('skill', k); else c.push(k.indexOf('tag:') === 0 ? k.split(':').slice(0, 2).join(':') : k); }); } catch (e) {}
+    seen.set(g, c); return c;
+  };
+  var kept = function (i, r) {
+    if (i && i.gd && !(W.AffixFrozen || {})[i.gd.v]) return true;   
+    r = r || (P() && getAutoSellRules()); var m = r && r.keepAffix; if (!m) return false;
+    for (var k in m) return keysOf(i).some(function (x) { return m[x] === true; });
+    return false;
+  };
+  var oDec = W._autoSellDecision;
+  W._autoSellDecision = function (i, r) { return kept(i, r) ? { sell: false } : oDec.apply(this, arguments); }; glob('_autoSellDecision');
+
+  
+  var eqType = function (d) { return typeof _asEquipType === 'function' ? _asEquipType(d) : null; };
+  if (typeof W.gainItem === 'function') {
+    var same = function (i, id) { return !!i && (i.id === id || (typeof i.id === 'string' && i.id.indexOf('~') > 0 && base(i.id) === id)); };
+    var oGain = W.gainItem, f = function (id) {
+      
+      var p = P(), et = p && typeof _lootMobInfo !== 'undefined' && _lootMobInfo && p.autoSellOn !== false ? eqType(DB.items[id]) : null, r = et && getAutoSellRules(), had = null;
+      if (r && r.instant !== false && r.equip[et] && !(typeof _asBackup !== 'undefined' && _asBackup)) { had = new Set(); p.inv.forEach(function (i) { if (same(i, id)) had.add(i.uid); }); }
+      var res = oGain.apply(this, arguments);
+      if (had) try {
+        for (var k = 0; k < p.inv.length; k++) {
+          var i = p.inv[k]; if (!same(i, id) || had.has(i.uid) || i.lock) continue;
+          if (r.protectCraftEquip && _craftEquipNeeds()[i.id]) continue;   
+          var x = W._autoSellDecision(i); if (!x.sell) continue;
+          i.junk = true; i._ruleJunk = true; i.junkSince = 1; i._autoSellQty = x.qty;
+        }
+      } catch (e) { console.warn('[AFK-bagtidy] \u64bf\u5230\u5c31\u8ce3', e); }
+      return res;
+    };
+    Object.keys(oGain).forEach(function (k) { f[k] = oGain[k]; }); W.gainItem = f; glob('gainItem');
+  }
+
+  var boxes = function (list, m) { return '<div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0">' + list.map(function (x) { return '<label style="white-space:nowrap;cursor:pointer"><input type="checkbox" class="as-bt-keep" data-k="' + esc(x[0]) + '"' + (m[x[0]] ? ' checked' : '') + '> ' + esc(x[1]) + '</label>'; }).join('') + '</div>'; };
+  if (typeof W.openAutoSellRules === 'function' && A) {
+    var oOpen = W.openAutoSellRules;
+    W.openAutoSellRules = function () {
+      var res = oOpen.apply(this, arguments);
+      try {
+        var at = document.getElementById('as-ig-sec'); if (!at || document.getElementById('as-bt-sec')) return res;
+        var r = getAutoSellRules(), m = r.keepAffix || {}, S = A.table, sk = (S.skills[player.cls] || []).map(function (s) { return ['skill:' + s, S.names[s] || s]; });
+        var mine = {}; sk.forEach(function (x) { mine[x[0]] = 1; });
+        Object.keys(m).forEach(function (k) { if (k.indexOf('skill:') === 0 && !mine[k]) sk.push([k, S.names[k.slice(6)] || k.slice(6)]); });   
+        var part = function (t, list) { var n = list.filter(function (x) { return m[x[0]]; }).length; return '<details' + (n ? ' open' : '') + ' style="margin:4px 0"><summary style="cursor:pointer;color:#fbbf24;font-weight:bold;padding:4px 0">' + t + (n ? '\uff08\u5df2\u52fe ' + n + '\uff09' : '') + '</summary>' + boxes(list, m) + '</details>'; };
+        var sec = document.createElement('div'); sec.className = 'as-sec'; sec.id = 'as-bt-sec';
+        sec.innerHTML = '<label class="as-row"><input id="as-bt-now" type="checkbox"' + (r.instant === false ? '' : ' checked') + '> \u6253\u602a\u6389\u7684\u88dd\u5099\u64bf\u5230\u5c31\u8ce3\uff0c\u4e0d\u7b49\u79d2\u6578</label>'
+          + '<div class="as-title" style="margin-top:8px">\u5e36\u9019\u4e9b\u8a5e\u7db4\u7684\u4e00\u5f8b\u4fdd\u7559</div>'
+          + part('\u80fd\u529b', [['skill', '\u6280\u80fd\u589e\u5f37\uff08\u4efb\u4e00\uff09']].concat(S.lines.map(function (x) { return [x.k, x.n]; }))) + part('\u6a19\u7c64', S.tags.map(function (x) { return ['tag:' + x.k, TAG[x.k] || x.k]; })) + part('\u6307\u5b9a\u6280\u80fd', sk);
+        at.parentNode.insertBefore(sec, at.nextSibling);
+        var asked = false;
+        at.addEventListener('change', function (ev) {
+          var x = ev.target; if (!x.matches('.as-ig-grade') || Number(x.getAttribute('data-g')) < 5) return;
+          if (!x.checked) { asked = false; return; }
+          if (asked) return;
+          if (W.confirm('\u7d05\u8272\u4ee5\u4e0a\u52fe\u4e86\u6703\u81ea\u52d5\u8ce3\u6389\uff0c\u8ce3\u6389\u62ff\u4e0d\u56de\u4f86\u3002\u8981\u52fe\u9078\u55ce\uff1f')) asked = true; else x.checked = false;
+        });
+      } catch (e) { console.warn('[AFK-bagtidy] \u898f\u5247\u8996\u7a97', e); }
+      return res;
+    }; glob('openAutoSellRules');
+    var oRead = W._readAutoSellForm;
+    W._readAutoSellForm = function () {
+      var r = oRead.apply(this, arguments), now = document.getElementById('as-bt-now');
+      if (r && now) { r.instant = now.checked; var m = {}; document.querySelectorAll('#as-bt-sec .as-bt-keep').forEach(function (x) { if (x.checked) m[x.getAttribute('data-k')] = true; }); r.keepAffix = m; }
+      return r;
+    }; glob('_readAutoSellForm');
+  }
+
+  
+  var MARK = ['blessLv', 'anc', 'ancLv', 'attr', 'will', 'dmark', 'dscar', 'tree', 'dres', 'seteff'], SKIP = { p: 1, safe: 1, gachaWeight: 1, w: 1, wt: 1, weight: 1, lv: 1, tier: 1 };
+  var N = function (v) { return Number(v) || 0; };
+  var better = function (i, e) {
+    var d = DB.items[i.id], q = DB.items[e.id], g, h, k;
+    if (!q || N(i.en) < N(e.en) || (i.id !== e.id && (d.type === 'acc' || d.type !== q.type || (d.type === 'wpn' && N(d.dmgS) < N(q.dmgS))))) return false;   
+    g = G.of(i); h = G.of(e);
+    if (g < h || i.bless === 'cursed' || (e.bless === true && i.bless !== true)) return false;
+    for (k = 0; k < MARK.length; k++) if (e[MARK[k]] && i[MARK[k]] !== e[MARK[k]]) return false;
+    if ((e.afkCarve && e.afkCarve.k) || (Array.isArray(e.sockets) && e.sockets.some(Boolean))) return false;
+    if (i.id === e.id) return N(i.en) >= N(e.en) && (g > h || N(i.en) > N(e.en));
+    if (d.type === 'acc' || relic(d) || relic(q) || q.set || (q.legend && !d.legend) || (q.eff && q.eff !== d.eff) || N(i.en) < N(e.en)) return false;
+    if (d.type === 'wpn' && equipCatKey(i.id, d) !== equipCatKey(e.id, q)) return false;
+    var up = g > h || N(i.en) > N(e.en);
+    for (k in q) { if (SKIP[k]) continue; var v = q[k]; if (typeof v === 'number') { if (N(d[k]) < v) return false; if (N(d[k]) > v) up = true; } else if (v && typeof v === 'object' && JSON.stringify(v) !== JSON.stringify(d[k])) return false; }
+    return up;
+  };
+  var canSwap = function (i) {
+    var p = P(), d = i && DB.items[i.id]; if (!p || !d || d.xv || !eqType(d) || /^pet/.test(d.slot || '') || d.slot === 'doll' || d.remains) return false;
+    var two = p.eq.wpn && typeof effTwoHanded === 'function' && effTwoHanded(DB.items[p.eq.wpn.id], p.eq.wpn.id);
+    var s = d.type === 'wpn' ? ['wpn'] : d.slot === 'ring' ? ['ring1', 'ring2'].concat(p.lv >= 76 ? ['ring3'] : [], p.lv >= 81 ? ['ring4'] : []) : d.slot === 'ear' ? ['ear1'].concat(p.lv >= 59 ? ['ear2'] : []) : [d.slot];
+    if (d.slot === 'shield' && !d.armguard && (two || p.eq.offwpn)) return false;
+    if (d.unique && Object.values(p.eq).some(function (e) { return e && e.id === i.id; }) && !s.some(function (k) { return p.eq[k] && p.eq[k].id === i.id; })) return false;
+    if (!s.some(function (k) { return k && (p.eq[k] ? better(i, p.eq[k]) : i.bless !== 'cursed'); })) return false;
+    try { return !!checkCanEquip(i); } catch (e) { return false; }
+  };
+
+  
+  var memo = new WeakMap(), wornKey = '', wornRead = function () {
+    var p = P(), s = [p.cls, p.lv, p.avatar, Math.floor(Date.now() / 10000)];
+    for (var k in p.eq) { var e = p.eq[k]; if (e) s.push(k, e.uid, e.id, e.en, e.bless, e.anc, e.attr, e.seteff, e.reGrade); }
+    wornKey = s.join('|');
+  };
+  var swapNow = function (i) {
+    var c = memo.get(i); if (c && c[0] === wornKey && c[1] === i.en && c[2] === i.bless && c[3] === i.anc && c[4] === i.attr && c[5] === i.id) return c[6];
+    var v = canSwap(i); memo.set(i, [wornKey, i.en, i.bless, i.anc, i.attr, i.id, v]); return v;
+  };
+
+  
+  var tabOf = function (d) { var t = eqType(d); return t === 'wpn' ? 'wpn' : t ? 'arm' : ''; };
+  var picks = function (type) {
+    var p = P(), r = JSON.parse(JSON.stringify(getAutoSellRules())), left = _craftReserveMap(r), out = [];
+    r.parts = null; r.grades = {}; ['wpn', 'arm', 'acc'].forEach(function (k) { r.equip[k] = { on: true, max: 99 }; });
+    p.inv.forEach(function (i) {
+      var d = i && DB.items[i.id]; if (!d || d.xv || tabOf(d) !== type || i.lock || (i.afkCarve && i.afkCarve.k)) return;
+      var x = W._autoSellDecision(i, r, left); if (x.sell && !canSwap(i)) out.push({ i: i, q: Math.min(N(i.cnt) || 1, x.qty), g: Math.max(0, IG.gradeOf(i)) });
+    });
+    return out;
+  };
+  var sellPicks = function (list) {
+    var p = P(), held = [], want = new Map(list.map(function (x) { return [x.i.uid, x.q]; }));
+    
+    p.inv.forEach(function (i) { if (!want.has(i.uid)) { if (i.junk) { held.push(i); i.junk = false; } } else if (!i.lock) { i.junk = true; i._autoSellQty = want.get(i.uid); } });
+    try { W.autoSellJunk(true); } finally { held.forEach(function (i) { i.junk = true; }); }
+    if (held.length) try { saveGame(); } catch (e) {}
+    try { renderTabs(true); } catch (e) {}
+  };
+  var openSell = function (type) {
+    var old = document.getElementById('afk-bt-modal'); if (old) old.__close();
+    var all = picks(type), by = {}, off = {}; all.forEach(function (x) { (by[x.g] = by[x.g] || []).push(x); });
+    var what = type === 'wpn' ? '\u6b66\u5668' : '\u9632\u5177\u3001\u98fe\u54c1', ov = document.createElement('div'); ov.id = 'afk-bt-modal';
+    ov.style.cssText = 'position:fixed;inset:0;top:var(--orig-bar-h,0px);z-index:10070;background:#020617aa;display:flex;align-items:center;justify-content:center;color:#e2e8f0';
+    var btn = 'border-radius:6px;padding:10px 16px;font-size:16px;font-weight:bold;flex:1;';
+    ov.innerHTML = '<div role="dialog" aria-modal="true" aria-label="\u8ce3\u6389\u672a\u9396\u5b9a" style="width:min(420px,94vw);max-height:calc((100dvh - var(--orig-bar-h,0px)) * .92);overflow:auto;background:#172033;border:2px solid #b7791f;border-radius:14px;padding:16px;box-shadow:0 18px 60px #000">'
+      + '<b style="font-size:20px;color:#fde68a">\u8ce3\u6389\u672a\u9396\u5b9a\u7684' + what + '</b><div style="margin:8px 0;font-size:14px;color:#cbd5e1">\u9396\u5b9a\u3001\u53ef\u63db\u3001\u8a2d\u4e86\u4fdd\u8b77\u7684\u6703\u7559\u4e0b\u3002\u8ce3\u6389\u62ff\u4e0d\u56de\u4f86\u3002</div>'
+      + (all.length ? Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (g) { return '<label style="display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #334155;cursor:pointer;font-size:16px"><input type="checkbox" data-bt-g="' + g + '" checked style="width:20px;height:20px"><b style="color:' + G.COLOR[g] + '">' + G.LADDER[g] + '</b><span style="margin-left:auto">' + by[g].reduce(function (a, x) { return a + x.q; }, 0).toLocaleString() + ' \u4ef6</span></label>'; }).join('') : '<div style="padding:12px 4px">\u6c92\u6709\u53ef\u4ee5\u8ce3\u7684\u3002</div>')
+      + '<div data-bt-sum style="margin:12px 0;font-weight:bold;color:#fcd34d"></div><div style="display:flex;gap:10px"><button type="button" data-bt-x style="' + btn + 'background:#334155;border:1px solid #64748b;color:#fff">\u53d6\u6d88</button><button type="button" data-bt-ok style="' + btn + 'background:#b45309;border:1px solid #f59e0b;color:#fff">\u8ce3\u6389</button></div></div>';
+    document.body.appendChild(ov);
+    var on = function () { return all.filter(function (x) { return !off[x.g]; }); };
+    var sum = function () {
+      var a = on(), n = 0, gold = 0, top = -1, rel = 0; a.forEach(function (x) { n += x.q; top = Math.max(top, x.g); if (relic(DB.items[x.i.id])) rel += x.q; else gold += getSellPrice(x.i) * x.q; });
+      ov.querySelector('[data-bt-sum]').innerHTML = n ? '\u5171 ' + n.toLocaleString() + ' \u4ef6\uff0c\u6700\u9ad8 <span style="color:' + G.COLOR[top] + '">' + G.LADDER[top] + '</span>\uff0c\u5f97 ' + gold.toLocaleString() + ' \u91d1\u5e63' + (rel ? '\uff0c\u907a\u7269 ' + rel + ' \u4ef6\u63db\u9f8d\u4e4b\u947d\u77f3' : '') : '';
+      var b = ov.querySelector('[data-bt-ok]'); b.disabled = !n; b.style.opacity = n ? 1 : .4; return top;
+    };
+    var nav = null; try { if (W.AFK_NAV) nav = W.AFK_NAV.push(function () { nav = null; ov.remove(); }); } catch (e) {}
+    var close = ov.__close = function () { if (nav && W.AFK_NAV) { var h = nav; nav = null; try { W.AFK_NAV.pop(h); } catch (e) {} } ov.remove(); };
+    ov.addEventListener('change', function (ev) { var g = ev.target.getAttribute('data-bt-g'); if (g == null) return; off[g] = !ev.target.checked; sum(); });
+    ov.addEventListener('click', function (ev) {
+      if (ev.target === ov || ev.target.closest('[data-bt-x]')) return close();
+      if (!ev.target.closest('[data-bt-ok]')) return;
+      if (sum() >= 5 && !W.confirm('\u88e1\u9762\u6709\u7d05\u8272\u4ee5\u4e0a\u7684\u88dd\u5099\uff0c\u78ba\u5b9a\u4e00\u8d77\u8ce3\u6389\uff1f')) return;
+      
+      var ok = new Map(on().map(function (x) { return [x.i.uid, x.q]; })), list = picks(type).filter(function (x) { if (!ok.has(x.i.uid) || off[x.g]) return false; x.q = Math.min(x.q, ok.get(x.i.uid)); return true; });
+      close(); if (list.length) sellPicks(list);
+    });
+    sum();
+  };
+  W.openBagSell = openSell;
+
+  
+  var KEY = 'afk_bagfold', folded = true; try { folded = localStorage.getItem(KEY) !== '0'; } catch (e) {}
+  var open = new Set(), heads = new Map();
+  
+  var order = function (tab, items) {
+    heads = new Map(); if (!folded || (tab !== 'weapons' && tab !== 'armors')) return null;
+    var by = new Map(); items.forEach(function (i) { var d = DB.items[i.id]; if (!d || d.xv || !eqType(d)) return; var k = base(i.id), a = by.get(k); if (a) a.push(i); else by.set(k, [i]); });
+    var out = [], hit = false;
+    items.forEach(function (i) {
+      var k = base(i.id), a = by.get(k); if (!a || a.length < 2) { out.push(i); return; }
+      hit = true; if (a[0] !== i) return;
+      var id = 'fold:' + k; heads.set(id, { k: k, a: a }); out.push({ id: DB.items[k] ? k : i.id, uid: id, cnt: 1, en: 0, bless: false, anc: false, attr: false, seteff: false, lock: false, junk: false });
+      if (open.has(k)) out.push.apply(out, a.slice().sort(function (x, y) { return G.of(y) - G.of(x) || N(y.en) - N(x.en); }));
+    });
+    return hit ? out : null;
+  };
+  var chip = function (box, cls, text) { var s = document.createElement('span'); s.className = cls; s.textContent = text; box.appendChild(s); return s; };
+  
+  var paint = function (el, i) {
+    if (!el || !i || el.getAttribute('data-tip-uid') !== String(i.uid)) return;
+    var h = heads.get(i.uid), flags = el.querySelector('.classic-item-flags'), icon = el.querySelector('.classic-icon-box');
+    if (h) {
+        var n = 0, top = 0, up = false; h.a.forEach(function (i) { n += N(i.cnt) || 1; top = Math.max(top, G.of(i)); if (!up && swapNow(i)) up = true; });
+        var name = el.querySelector('.classic-name-box > span'), isOpen = open.has(h.k);
+        el.classList.remove('tip-host', 'bg-red-950/40'); el.classList.add('afk-fold', 'bg-slate-800'); if (isOpen) el.classList.add('afk-fold-open'); el.removeAttribute('data-tip-uid'); el.removeAttribute('data-tip-src'); el.dataset.fold = h.k;
+        if (name) { name.className = 'font-bold'; name.style.color = G.COLOR[top]; name.textContent = (DB.items[h.k] || DB.items[h.a[0].id]).n + ' ×' + n.toLocaleString(); }
+        if (flags) { flags.textContent = ''; if (up) chip(flags, 'afk-bt-up', '\u53ef\u63db'); chip(flags, 'afk-bt-top', '\u6700\u9ad8 ' + G.LADDER[top]).style.color = G.COLOR[top]; chip(flags, 'afk-bt-arrow', isOpen ? '\u25be' : '\u25b8'); }
+        if (icon) { chip(icon, 'afk-bt-n', '×' + n); if (up) chip(icon, 'afk-bt-dot', '\u63db'); }
+        el.setAttribute('role', 'button'); el.setAttribute('aria-expanded', String(isOpen)); el.tabIndex = 0;
+        el.ondblclick = null; el.onclick = function () { if (open.has(h.k)) open.delete(h.k); else open.add(h.k); renderTabs(true); };
+        el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } };
+        return;
+      }
+      if (swapNow(i)) { if (flags) flags.insertBefore(chip(flags, 'afk-bt-up', '\u53ef\u63db'), flags.firstChild); if (icon) chip(icon, 'afk-bt-dot', '\u63db'); }
+      if (heads.has('fold:' + base(i.id))) {
+        el.classList.add('afk-fold-in'); var t = G.texts(i).join('\u3001'), nb = el.querySelector('.classic-name-box');
+        if (t && nb) { el.classList.add('afk-fold-txt'); chip(nb, 'classic-item-flags afk-bt-aff', t); }
+      }
+  };
+  var css = document.createElement('style'); css.textContent = [
+    '.afk-bt-up{color:#052e16!important;background:#4ade80;border-radius:4px;padding:0 5px;font-weight:700}.afk-bt-top{font-weight:700}.afk-bt-arrow{color:#fde68a;padding:0 2px}',
+    'body.afk-invlist .classic-inventory-viewport>.list-item .classic-item-flags>:is(.afk-bt-up,.afk-bt-top,.afk-bt-arrow):not(#_):not(#_){font-size:13px!important;line-height:18px!important}body.afk-invlist .classic-inventory-viewport>.afk-fold .afk-bt-arrow:not(#_):not(#_):not(#_){font-size:18px!important}',
+    'body.afk-invlist .classic-inventory-viewport>.afk-fold-in:not(#_):not(#_){padding-left:20px!important}',
+    '.afk-bt-n,.afk-bt-dot{position:absolute;z-index:2;font-size:11px;line-height:13px;font-weight:700;text-shadow:0 1px 2px #000;pointer-events:none}.afk-bt-n{right:1px;bottom:0;color:#fff}.afk-bt-dot{left:0;top:0;color:#052e16;background:#4ade80;border-radius:3px;padding:0 2px;text-shadow:none}',
+    'body.afk-invlist :is(.afk-bt-n,.afk-bt-dot){display:none}',
+    '.classic-inventory-viewport>.afk-fold.afk-fold-open{border-color:#b89243!important}.classic-inventory-viewport>.afk-fold-in{box-shadow:inset 3px 0 0 #b89243!important}',
+    
+    'body.afk-invlist .classic-inventory-viewport>.afk-fold-txt .classic-name-box:not(#_):not(#_){flex-flow:row wrap!important;gap:0 8px!important;align-content:center}',
+    'body.afk-invlist .classic-inventory-viewport>.afk-fold-txt .classic-name-box>span.font-bold:not(#_):not(#_):not(#_){display:block!important;flex:0 1 auto!important;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;line-height:19px!important}',
+    'body.afk-invlist .classic-inventory-viewport>.afk-fold-txt .classic-name-box>span.afk-bt-aff:not(#_):not(#_):not(#_){display:block!important;flex:1 0 100%!important;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;font-size:12px!important;line-height:16px!important;color:#fcd34d}',
+    '.afk-bt-bar{display:flex;gap:4px;margin-top:4px}.afk-bt-bar button{flex:1;min-height:32px;font-size:14px;font-weight:700;border-radius:4px;white-space:nowrap}'
+  ].join('\n'); document.head.appendChild(css);
+
+  
+  if (typeof W.buildQuickHeader === 'function') {
+    var oHdr = W.buildQuickHeader;
+    W.buildQuickHeader = function (type) {
+      var hdr = oHdr.apply(this, arguments);
+      try {
+        if (hdr && (type === 'wpn' || type === 'arm') && !quickJunk[type].active && !quickEnh[type].active) {
+          var bar = document.createElement('div'); bar.className = 'afk-bt-bar';
+          bar.innerHTML = '<button type="button" data-bt="sell" class="btn border-amber-700 bg-slate-800 text-amber-200">\u8ce3\u6389\u672a\u9396\u5b9a</button><button type="button" data-bt="fold" class="btn border-slate-600 bg-slate-800 text-slate-300">' + (folded ? '\u540c\u540d\u5206\u958b\u5217' : '\u540c\u540d\u6536\u4e00\u683c') + '</button>';
+          bar.onclick = function (ev) {
+            var b = ev.target.closest('[data-bt]'); if (!b) return;
+            if (b.dataset.bt === 'sell') return openSell(type);
+            folded = !folded; try { localStorage.setItem(KEY, folded ? '1' : '0'); } catch (e) {} renderTabs(true);
+          };
+          hdr.appendChild(bar);
+        }
+      } catch (e) {}
+      return hdr;
+    }; glob('buildQuickHeader');
+  }
+  W.AfkBagTidy = { order: order, begin: function () { wornRead(); heads = new Map(); }, paint: paint, kept: kept, keysOf: keysOf, canSwap: canSwap, better: better, picks: picks, open: open, isFolded: function () { return folded; } };
+})();
+
+}catch(e){try{console.error("[pack] afk-bagtidy.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
 ;try{ 
 
 
