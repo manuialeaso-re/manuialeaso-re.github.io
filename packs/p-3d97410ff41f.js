@@ -1146,7 +1146,9 @@
     item_dantes_letter: 1, item_ancient_book: 1, item_sealed_intel: 1, item_spy_report: 1, item_royal_order: 1,
     
     item_dk_book: 1, item_giltas_seal: 1, item_summonorb_full: 1, item_mastery_proof: 1, afk_hd_mark: 1, afk_hp_scale: 1, afk_hp_heart: 1, afk_hp_seed: 1, afk_kurt_guard: 1 };   
-  var isQuest = function (id, d) { var s = String(id); return !!(d && (d.questItem || QX[s] || d.type === 'quest' || /^(quest_|afk_q_|afk_aq_)/.test(s))); };
+  var QID = Object.create(null);   
+  var questId = function (id) { var v = QID[id]; if (v === undefined) { var s = String(id); v = QID[id] = !!(QX[s] || /^(quest_|afk_q_|afk_aq_)/.test(s)); } return v; };
+  var isQuest = function (id, d) { return !!(d && (d.questItem || d.type === 'quest' || questId(id))); };
   try { Object.keys(QX).forEach(function (id) { var d = DB.items[id]; if (d && typeof d.d === 'string') d.d = d.d.replace(/\uff08\u7121\u6cd5\u8ca9\u552e\uff09/g, '').replace(/\u7121\u6cd5\u522a\u9664\u3001/g, ''); }); } catch (e) {}
   var openQuest = function () { var n = 0; Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (isQuest(id, d) && (d.noSell || d.noJunk) && !d.doll) { d.noSell = false; d.noJunk = false; d.afkQuestSell = true; n++; } }); return n; };
   openQuest(); W.addEventListener('load', function () { openQuest(); setTimeout(openQuest, 3000); setTimeout(openQuest, 10000); });

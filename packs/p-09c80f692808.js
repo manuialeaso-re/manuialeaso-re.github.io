@@ -1570,7 +1570,7 @@
   
   var lwBackfill = function () {
     var p = P(); if (!p || typeof trialQStateFor !== 'function') return;
-    var id = LW_CLS[QC(p)], k = 'afkL_redlion_7_' + QC(p);
+    var id = LW_CLS[QC(p)]; if (id && W.__afkQuestWeapon) id = W.__afkQuestWeapon.right(id); var k = 'afkL_redlion_7_' + QC(p);
     if (!id || !DB.items[id] || (p.afkLionWpn && p.afkLionWpn[QC(p)]) || trialQStateFor(p, k) !== 2) return;
     (p.afkLionWpn = p.afkLionWpn || {})[QC(p)] = 1;
     try { gainItem(id, 1, true); L.sys('<span class="text-amber-300">\ud83d\udcdc \u5287\u60c5\u300c\u7d05\u7345\u4e4b\u8a93\u300d\u65b0\u589e\u7b2c 7 \u7ae0\u734e\u52f5\uff1a\u88dc\u767c\u300c' + L.esc(DB.items[id].n) + '\u300d\u3002</span>'); } catch (e) { console.warn('[AFK-lore-main] backfill', e); }

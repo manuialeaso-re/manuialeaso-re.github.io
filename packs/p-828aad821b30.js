@@ -1841,6 +1841,7 @@
     var p = P(); if (!on(p)) return false; var s = store(p);
     if (s.got && owns(p)) return false;
     s.got = true; gainItem(ID, 1, true, true);
+    if (W.__afkNoviceGuide) W.__afkNoviceGuide.equipNew((p.inv || []).filter(function (x) { return x && x.id === ID; }).pop());
     sys('<span style="color:#fbbf24;font-weight:bold">\ud83e\udeb2 \u8389\u5a1c\u628a\u4e00\u96bb\u6c89\u7761\u7684\u8056\u7532\u87f2\u653e\u5230\u4f60\u624b\u4e0a\uff1a\u300c\u88dd\u5728\u8056\u7269\u683c\uff0c\u7260\u6703\u8ddf\u4f60\u4e00\u8d77\u9577\u5927\u3002\u300d</span>');
     checkMs(p); try { recomputeStats(); saveGame(); } catch (e) {}
     return true;

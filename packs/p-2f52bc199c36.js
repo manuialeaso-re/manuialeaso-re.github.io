@@ -221,7 +221,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
     return false;
   };
   var oDec = W._autoSellDecision;
-  W._autoSellDecision = function (i, r) { return kept(i, r) ? { sell: false } : oDec.apply(this, arguments); }; glob('_autoSellDecision');
+  W._autoSellDecision = function (i, r) { r = r || (P() ? getAutoSellRules() : undefined); return kept(i, r) ? { sell: false } : oDec.call(this, i, r, arguments[2]); }; glob('_autoSellDecision');
 
   
   var eqType = function (d) { return typeof _asEquipType === 'function' ? _asEquipType(d) : null; };

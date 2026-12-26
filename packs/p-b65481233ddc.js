@@ -3032,6 +3032,10 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
   if (typeof DB === 'undefined' || !DB.items) return;
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   
+  var ALT = { darkknight: 'knight' };   
+  var FIX = { wpn_death_finger: 'wpn_blackflame_sword', afk_lion_dual: 'afk_lion_sword', wpn_aden_dual: 'wpn_aden_sword', wpn_saga_dark: 'wpn_saga_knight' };
+  var right = function (id) { var p = P(); return p && p.cls === 'darkknight' && FIX[id] && DB.items[FIX[id]] ? FIX[id] : id; };
+  var WC = function (p) { return p && ALT[p.cls] || QC(p); };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
   var NPC_ID = 'npc_afk_novice', NPC_N = '\u65b0\u624b\u6307\u5c0e\u54e1 \u8389\u5a1c', TOWN = 'town_talking';
@@ -3054,7 +3058,7 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
     d.img = typeof getIconUrl === 'function' ? getIconUrl(s) : s.img;
     ['legend', 'relic', 'procSkill', 'procRate', 'procRateBase', 'procRatePerEn', 'spellProc', 'gachaWeight', 'set'].forEach(function (k) { delete d[k]; });
     Object.assign(d, { n: t.pre + b[1], req: cls, safe: 0, p: 1000, gachaWeight: 0, noTrade: true, noEnhance: true, ttmiMaxLevel: cap, afkQuestWpn: cap, c: t.c,
-      d: CLS_N[cls] + '\u5c08\u7528\u3002' + (cap === 40 ? '\u8aaa\u8a71\u4e4b\u5cf6\u65b0\u624b\u4efb\u52d9\u7684\u734e\u52f5' : '\u5b8c\u6210 30 \u7d1a\u8077\u696d\u8a66\u7149\uff08\u6216\u7528\u72e9\u7375\u5fbd\u7ae0\u63db\uff09\u7684\u734e\u52f5') + '\uff0c\u62ff\u5230\u6642\u5c31\u662f +' + EN + '\uff0c\u4e0d\u80fd\u5f37\u5316\uff1bLv' + cap + ' \u4ee5\u4e0b\u624d\u80fd\u88dd\u5099\uff08\u7b49\u7d1a\u8d85\u904e\u6703\u81ea\u52d5\u5378\u4e0b\uff09\u3002\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u62ff\u4e00\u628a\u3002' });
+      d: (CLS_N[cls] + (cls === 'knight' ? '\u3001\u6697\u9ed1\u9a0e\u58eb' : '')) + '\u5c08\u7528\u3002' + (cap === 40 ? '\u8aaa\u8a71\u4e4b\u5cf6\u65b0\u624b\u4efb\u52d9\u7684\u734e\u52f5' : '\u5b8c\u6210 30 \u7d1a\u8077\u696d\u8a66\u7149\uff08\u6216\u7528\u72e9\u7375\u5fbd\u7ae0\u63db\uff09\u7684\u734e\u52f5') + '\uff0c\u62ff\u5230\u6642\u5c31\u662f +' + EN + '\uff0c\u4e0d\u80fd\u5f37\u5316\uff1bLv' + cap + ' \u4ee5\u4e0b\u624d\u80fd\u88dd\u5099\uff08\u7b49\u7d1a\u8d85\u904e\u6703\u81ea\u52d5\u5378\u4e0b\uff09\u3002\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u62ff\u4e00\u628a\u3002' });
     Object.keys(t.st).forEach(function (k) { d[k] = (Number(d[k]) || 0) + t.st[k]; });
     if (cls === 'mage' || cls === 'illusion') Object.keys(t.cast).forEach(function (k) { d[k] = (Number(d[k]) || 0) + t.cast[k]; });
     DB.items[id] = d;
@@ -3072,14 +3076,26 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
     });
   };
   var give = function (p, cap) {
-    var id = idOf(cap, QC(p)); if (!DB.items[id]) return false;
+    var id = idOf(cap, WC(p)); if (!DB.items[id]) return false;
     var it = gainItem(id, 1, true, true); var got = (p.inv || []).filter(function (x) { return x && x.id === id; }).pop();
     if (got) got.en = EN;
+    if (got && p === P() && W.__afkNoviceGuide) W.__afkNoviceGuide.equipNew(got);
     return !!(it || got);
   };
   
   
-  var has40 = function (p) { var id = idOf(40, QC(p)), eq = p.eq || {}, wh = 0; try { wh = typeof whCountId === 'function' ? whCountId(id) : 0; } catch (e) {} return wh > 0 || (p.inv || []).some(function (x) { return x && x.id === id; }) || Object.keys(eq).some(function (k) { return eq[k] && eq[k].id === id; }); };
+  var hasId = function (p, id) { var eq = p.eq || {}, wh = 0; try { wh = typeof whCountId === 'function' ? whCountId(id) : 0; } catch (e) {} return wh > 0 || (p.inv || []).some(function (x) { return x && x.id === id; }) || Object.keys(eq).some(function (k) { return eq[k] && eq[k].id === id; }); };
+  var has40 = function (p) { return hasId(p, idOf(40, WC(p))) || hasId(p, idOf(40, QC(p))); };
+  
+  var oldOf = function (p, cap) { var id = idOf(cap, QC(p)); return id === idOf(cap, WC(p)) || hasId(p, idOf(cap, WC(p))) ? null : (p.inv || []).filter(function (x) { return x && x.id === id; })[0] || (p.eq && p.eq.wpn && p.eq.wpn.id === id ? p.eq.wpn : null); };
+  var swap = function (cap) {
+    var p = P(), o = p && !p.classicMode && oldOf(p, cap); if (!o) return false;
+    if (p.eq.wpn === o) { unequipItem('wpn'); o = oldOf(p, cap); if (!o || p.eq.wpn === o) return false; }
+    if (!give(p, cap)) return false;
+    if ((o.cnt || 1) > 1) o.cnt--; else p.inv = p.inv.filter(function (x) { return x !== o; });
+    sys('<span class="c-legend font-bold">' + NPC_N + '\uff1a</span><span class="text-amber-200">\u63db\u6210 ' + esc(DB.items[idOf(cap, WC(p))].n) + ' +' + EN + ' \u4e86\u3002</span>');
+    try { saveGame(); renderTabs(); } catch (e) {} return true;
+  };
   var again = function (p, q) { return q.st === 2 && (p.lv || 1) <= ACCEPT_MAX && !has40(p); };
   var accept = function () {
     var p = P(), q = store(p); if (!p || p.classicMode) return false;
@@ -3092,7 +3108,7 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
     var p = P(), q = store(p); if (!p || q.st !== 1 || q.kills < KILLS) return false;
     if (!give(p, 40)) return false;
     q.st = 2; q.w40 = true;
-    sys('<span class="c-legend font-bold">' + NPC_N + '\uff1a\u65b0\u624b\u4efb\u52d9\u5b8c\u6210\uff01</span><span class="text-amber-200">\u4f60\u7372\u5f97\u4e86 ' + esc(DB.items[idOf(40, QC(p))].n) + ' +' + EN + '\u3002</span>');
+    sys('<span class="c-legend font-bold">' + NPC_N + '\uff1a\u65b0\u624b\u4efb\u52d9\u5b8c\u6210\uff01</span><span class="text-amber-200">\u4f60\u7372\u5f97\u4e86 ' + esc(DB.items[idOf(40, WC(p))].n) + ' +' + EN + '\u3002</span>');
     try { saveGame(); renderTabs(); } catch (e) {} return true;
   };
   var claim60 = function (how) {
@@ -3105,7 +3121,7 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
     }
     if (!give(p, 60)) return false;
     q.w60 = true;
-    sys('<span class="c-legend font-bold">' + NPC_N + '\uff1a</span><span class="text-amber-200">\u4f60\u7372\u5f97\u4e86 ' + esc(DB.items[idOf(60, QC(p))].n) + ' +' + EN + '\u3002</span>');
+    sys('<span class="c-legend font-bold">' + NPC_N + '\uff1a</span><span class="text-amber-200">\u4f60\u7372\u5f97\u4e86 ' + esc(DB.items[idOf(60, WC(p))].n) + ' +' + EN + '\u3002</span>');
     try { saveGame(); renderTabs(); } catch (e) {} return true;
   };
   
@@ -3118,6 +3134,20 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
     };
     try { (0, eval)('trialQComplete = window.trialQComplete'); } catch (e) {}
   }
+  
+  try {
+    Object.keys(TRIAL_Q).forEach(function (k) { var c = TRIAL_Q[k], r = c && c.rewards; if (!c || c.cls !== 'dark' || !Array.isArray(r) || !r.some(function (id) { return FIX[id]; })) return;
+      Object.defineProperty(c, 'rewards', { configurable: true, enumerable: true, get: function () { return r.map(right); } }); });
+    var t50 = TRIAL_50_CFG.dark, r50 = t50.rewards;
+    Object.defineProperty(t50, 'rewards', { configurable: true, enumerable: true, get: function () { return r50.map(function (x) { var id = right(x.id); return id === x.id ? x : { id: id, nm: DB.items[id].n }; }); } });
+  } catch (e) { console.warn('[AFK-questweapon] \u734e\u52f5', e); }
+  var fixList = function (p) { return p.cls !== 'darkknight' ? [] : (p.inv || []).filter(function (x) { return x && right(x.id) !== x.id; }); };
+  var fixOne = function (uid) {   
+    var p = P(), o = p && fixList(p).filter(function (x) { return String(x.uid) === uid; })[0]; if (!o) return false;
+    o.id = right(o.id); try { registerEquipObtained(o.id); } catch (e) {}
+    sys('<span class="c-legend font-bold">' + NPC_N + '\uff1a</span><span class="text-amber-200">\u63db\u6210 ' + esc(DB.items[o.id].n) + ' \u4e86\u3002</span>');
+    try { saveGame(); renderTabs(); } catch (e) {} return true;
+  };
   
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
@@ -3161,7 +3191,7 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
   } catch (e) {}
   var render = function (div) {
     var p = P(); if (!p || !div) return;
-    var q = store(p), w40 = DB.items[idOf(40, QC(p))], w60 = DB.items[idOf(60, QC(p))], H = W.__afkHunter, badges = H && H.store ? (H.store(p).badges || 0) : 0;
+    var q = store(p), w40 = DB.items[idOf(40, WC(p))], w60 = DB.items[idOf(60, WC(p))], H = W.__afkHunter, badges = H && H.store ? (H.store(p).badges || 0) : 0;
     var box = function (title, body) { return '<div style="margin:10px 0;padding:10px 12px;border:1px solid #6b4e36;border-radius:6px;background:rgba(40,39,48,.6)"><div style="font-weight:bold;color:#e7d2a7;margin-bottom:6px">' + title + '</div>' + body + '</div>'; };
     var btn = function (act, label, ok) { return '<button class="btn ' + (ok ? 'bg-amber-800 hover:bg-amber-700' : 'bg-slate-700 opacity-60') + ' py-1.5 px-3 font-bold" data-afk-nq="' + act + '"' + (ok ? '' : ' disabled') + '>' + label + '</button>'; };
     if (p.classicMode) { div.innerHTML = '<div class="p-4 text-slate-300">' + NPC_N + '\uff1a\u7d93\u5178\u6a21\u5f0f\u4e0d\u958b\u653e\u3002</div>'; return; }
@@ -3171,13 +3201,14 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
     else if (q.st === 2) s1 += '<div class="text-emerald-400 mt-1">\u2705 \u5df2\u5b8c\u6210\u3002</div>';
     else if (q.st === 1) s1 += '<div class="mt-1">\u6253\u5012\u602a\u7269\uff1a<b class="' + (q.kills >= KILLS ? 'text-emerald-300' : 'text-amber-200') + '">' + q.kills + '\uff0f' + KILLS + '</b></div><div class="mt-2">' + btn('done', '\u4ea4\u56de\u4efb\u52d9', q.kills >= KILLS) + '</div>';
     else s1 += '<div class="mt-1">\u6253\u5012 ' + KILLS + ' \u96bb\u602a\u7269\uff08\u54ea\u88e1\u7684\u90fd\u53ef\u4ee5\uff09\u3002Lv' + ACCEPT_MAX + ' \u4ee5\u4e0b\u624d\u80fd\u63a5\u3002</div><div class="mt-2">' + btn('accept', '\u63a5\u4e0b\u65b0\u624b\u4efb\u52d9', (p.lv || 1) <= ACCEPT_MAX) + '</div>';
-    h += box('\ud83c\udf31 \u65b0\u624b\u4efb\u52d9', s1);
+    var sw = function (cap, w) { var o = oldOf(p, cap); return o ? '<div class="mt-2">' + btn('swap' + cap, '\u628a' + esc(DB.items[o.id].n) + '\u63db\u6210' + esc(w.n), true) + '</div>' : ''; };
+    h += box('\ud83c\udf31 \u65b0\u624b\u4efb\u52d9', s1 + sw(40, w40));
     var s2 = '\u734e\u52f5\uff1a<b class="text-sky-300">' + esc(w60 ? w60.n : '') + ' +' + EN + '</b>\uff08Lv60 \u4ee5\u4e0b\u7528\u3001\u4e0d\u80fd\u5f37\u5316\uff09\uff0c\u6bcf\u500b\u89d2\u8272\u53ea\u80fd\u62ff\u4e00\u628a\u3002';
     if (q.w60) s2 += '<div class="text-emerald-400 mt-1">\u2705 \u5df2\u7d93\u9818\u904e\u3002</div>';
     else s2 += '<div class="mt-2" style="display:flex;gap:8px;flex-wrap:wrap">' + btn('trial', '\u5b8c\u6210 30 \u7d1a\u8077\u696d\u8a66\u7149\u7684\u734e\u52f5', trial30(p)) + btn('badge', '\u7528 ' + BADGE_COST + ' \u679a\u72e9\u7375\u5fbd\u7ae0\u63db\uff08\u6709 ' + badges + ' \u679a\uff09', badges >= BADGE_COST) + '</div>';
-    h += box('\u2694\ufe0f \u4efb\u52d9\u6b66\u5668', s2) + '</div>';
+    h += box('\u2694\ufe0f \u4efb\u52d9\u6b66\u5668', s2 + sw(60, w60)) + (fixList(p).length ? box('\ud83d\udde1\ufe0f \u6697\u9ed1\u9a0e\u58eb\u7684\u6b66\u5668', fixList(p).map(function (x) { return '<div class="mt-2">' + btn('fix:' + esc(x.uid), '\u628a' + esc(DB.items[x.id].n) + (x.en ? ' +' + x.en : '') + '\u63db\u6210' + esc(DB.items[right(x.id)].n), true) + '</div>'; }).join('')) : '') + '</div>';
     div.innerHTML = h;
-    div.querySelectorAll('[data-afk-nq]').forEach(function (b) { b.onclick = function () { var a = b.getAttribute('data-afk-nq'); if (a === 'accept') accept(); else if (a === 'done') complete(); else claim60(a); render(div); }; });
+    div.querySelectorAll('[data-afk-nq]').forEach(function (b) { b.onclick = function () { var a = b.getAttribute('data-afk-nq'); if (a === 'accept') accept(); else if (a === 'done') complete(); else if (a.indexOf('fix:') === 0) fixOne(a.slice(4)); else if (a === 'swap40') swap(40); else if (a === 'swap60') swap(60); else claim60(a); render(div); }; });
   };
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
@@ -3187,7 +3218,7 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
       return r;
     };
   }
-  W.__afkQuestWeapon = { NPC_ID: NPC_ID, KILLS: KILLS, ACCEPT_MAX: ACCEPT_MAX, EN: EN, BADGE_COST: BADGE_COST, idOf: idOf, store: store, accept: accept, complete: complete, claim60: claim60, render: render };
+  W.__afkQuestWeapon = { right: right, swap: swap, wpnCls: WC, NPC_ID: NPC_ID, KILLS: KILLS, ACCEPT_MAX: ACCEPT_MAX, EN: EN, BADGE_COST: BADGE_COST, idOf: idOf, store: store, accept: accept, complete: complete, claim60: claim60, render: render };
 })();
 
 }catch(e){try{console.error("[pack] afk-questweapon.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

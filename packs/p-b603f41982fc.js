@@ -1001,21 +1001,13 @@
 
   
   
-  var seenUid = { p: null, set: null };
-  var autoEquip = function (p) {
-    var inv = p.inv || [], cur = {};
-    inv.forEach(function (i) { if (i && i.uid != null && (i.id === 'afk_scarab' || /^afk_qw(40|60)_/.test(i.id))) cur[i.uid] = i; });
-    if (seenUid.p !== p) { seenUid.p = p; seenUid.set = cur; return; }
-    var fresh = Object.keys(cur).filter(function (u) { return !seenUid.set[u]; });
-    seenUid.set = cur;
-    fresh.forEach(function (u) {
-      var it = cur[u], d = DB.items[it.id]; if (!d || typeof equipItem !== 'function') return;
-      var eq = p.eq || {}, ok = false;
-      if (it.id === 'afk_scarab') ok = !eq.holy;
-      else { var w = eq.wpn, cap = /^afk_qw60_/.test(it.id) ? 60 : 40; ok = N(p.lv) <= cap && (!w || (!/^afk_qw60_/.test(w.id) && N(w.en) < 7)); }
-      if (!ok) return;
-      try { equipItem(it); } catch (e) {}   
-    });
+  var equipNew = function (it) {
+    var p = P(), d = it && DB.items[it.id]; if (!p || !d || !on() || N(p.lv) >= LV_MAX || typeof equipItem !== 'function') return;
+    var eq = p.eq || {}, ok = false;
+    if (it.id === 'afk_scarab') ok = !eq.holy;
+    else if (d.afkQuestWpn) { var w = eq.wpn, wd = w && DB.items[w.id] || {}; ok = N(p.lv) <= d.afkQuestWpn && (!w || (!(wd.afkQuestWpn >= 60) && !wd.relic && !wd.legend && N(w.en) < 7)); }
+    if (!ok) return;
+    try { equipItem(it); } catch (e) {}   
   };
 
   
@@ -1036,7 +1028,6 @@
       if (p !== lastP) { lastP = p; hidden = false; deaths = []; wasDead = false; }
       if (p) trackDeath(p);
       if (typeof state !== 'undefined' && state && state.ff) return;
-      if (p && on() && N(p.lv) < LV_MAX) autoEquip(p);
       render(); labelOptions();
     } catch (e) {}
   }, 2000);
@@ -1058,7 +1049,7 @@
     try { (0, eval)('updateCreateUI = window.updateCreateUI'); } catch (e) {}
   }
 
-  W.__afkNoviceGuide = { render: render, mapAvg: mapAvg, suggestMap: suggestMap, labelOptions: labelOptions };
+  W.__afkNoviceGuide = { equipNew: equipNew, render: render, mapAvg: mapAvg, suggestMap: suggestMap, labelOptions: labelOptions };
   console.log('[AFK-novice-guide] \u5df2\u555f\u7528\uff1a\u65b0\u624b\u4e0b\u4e00\u6b65\uff0b\u5730\u5716\u7b49\u7d1a');
 })();
 

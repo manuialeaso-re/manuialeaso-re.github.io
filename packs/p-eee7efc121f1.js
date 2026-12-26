@@ -2505,7 +2505,7 @@
     var q = p.afkNovQ || {}, s0 = N(q.st), k = N(q.kills), max = Q.ACCEPT_MAX || 50, need = Q.KILLS || 30;
     if (s0 === 2 || (s0 === 0 && N(p.lv) > max)) return null;
     return { kind: 'nov', key: 'nov', lv: 1, title: '\u65b0\u624b\u4efb\u52d9', map: '\u6253\u5012 ' + need + ' \u96bb\u602a\u7269\uff0c\u54ea\u88e1\u7684\u90fd\u53ef\u4ee5', mobs: [], giver: '\u8aaa\u8a71\u4e4b\u5cf6 \u65b0\u624b\u6307\u5c0e\u54e1 \u8389\u5a1c', s: s0 === 1 ? (k >= need ? 'ready' : 'active') : 'new',
-      prog: s0 === 1 ? [{ n: '\u6253\u5012\u602a\u7269', h: Math.min(k, need), need: need }] : [], rw: [itemN(Q.idOf(40, QC(p))) + ' +' + (Q.EN || 7)], line: '\u65b0\u624b\u4efb\u52d9', li: 0 };
+      prog: s0 === 1 ? [{ n: '\u6253\u5012\u602a\u7269', h: Math.min(k, need), need: need }] : [], rw: [itemN(Q.idOf(40, Q.wpnCls(p))) + ' +' + (Q.EN || 7)], line: '\u65b0\u624b\u4efb\u52d9', li: 0 };
   };
   
   var roadChapter = function (p) {

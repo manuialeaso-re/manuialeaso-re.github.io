@@ -12,6 +12,8 @@
   var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
   var IC = function (n) { return 'assets/icons/items/' + n + '.png'; };
 
+  var SW = function (c) { return c === 'dark' && W.__afkQuestWeapon && W.__afkQuestWeapon.right('wpn_saga_dark') !== 'wpn_saga_dark' ? SAGA_WPN.knight : SAGA_WPN[c]; };   
+
   
   
   var SAGA = {
@@ -351,7 +353,7 @@
       var k = st === 2 ? 'done' : !prevDone(p, q) ? 'lock' : (p.lv || 1) < q.lv ? 'lv' : st === 0 ? 'new' : have >= q.need ? 'ready' : 'active';
       var rw = chip('exp', '經驗', 'text-yellow-300', expOf(q).toLocaleString())
         + scrollsOf(q).map(function (x) { return chip(x[0], (DB.items[x[0]] || {}).n, colorOf(x[0]), '×' + x[1]); }).join('')
-        + (q.i === 5 ? chip(s.belt.id, s.belt.n, colorOf(s.belt.id), '', s.belt.txt) + (SAGA_WPN[q.cls] && DB.items[SAGA_WPN[q.cls].id] ? chip(SAGA_WPN[q.cls].id, SAGA_WPN[q.cls].n, colorOf(SAGA_WPN[q.cls].id), '', SAGA_WPN[q.cls].txt) : '') : '');
+        + (q.i === 5 ? chip(s.belt.id, s.belt.n, colorOf(s.belt.id), '', s.belt.txt) + (SW(q.cls) && DB.items[SW(q.cls).id] ? chip(SW(q.cls).id, SW(q.cls).n, colorOf(SW(q.cls).id), '', SW(q.cls).txt) : '') : '');
       var body = '<div class="asg-story">' + esc(q.story) + '</div>'
         + '<div class="asg-meta">地點：<b>' + esc(q.map) + '</b>（' + q.mobs.map(esc).join('、') + '）</div>'
         + row('需求：', chip(q.item, q.itemN, 'text-amber-200', '<span class="' + (have >= q.need ? 'ok' : 'no') + '">' + Math.min(have, q.need) + '</span>/' + q.need))
@@ -386,7 +388,7 @@
   
   var backfillWpn = function () {
     var p = P(); if (!p || (p.afkSagaWpnGiven && p.afkSagaWpnGiven[QC(p)])) return;
-    var w = SAGA_WPN[QC(p)], q = chOf(QC(p))[5]; if (!w || !q || !DB.items[w.id]) return;
+    var w = SW(QC(p)), q = chOf(QC(p))[5]; if (!w || !q || !DB.items[w.id]) return;
     if (stOf(p, q) !== 2) return;
     (p.afkSagaWpnGiven = p.afkSagaWpnGiven || {})[QC(p)] = 1;
     try { gainItem(w.id, 1, true); sys('<span class="text-amber-300">📜 職業劇情「' + esc(SAGA[QC(p)].arc) + '」新增最終獎勵：補發「' + esc(w.n) + '」。</span>'); } catch (e) { console.warn('[AFK-class-saga] backfill', e); }

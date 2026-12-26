@@ -2502,7 +2502,7 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
   var gradeHit = function (map, i) { var g = gradeOf(i); return g >= 0 && !!(map && map[g]) && !(relicOf(i) && relicSafe()) && !(W.AfkBagTidy && W.AfkBagTidy.kept(i)); };
   var relicAsk = function (g) { return g < 5 || relicSafe() || W.confirm('\u907a\u7269\u4e5f\u7b97\u300c' + gradeName(g) + '\u300d\uff0c\u6703\u4e00\u8d77\u8b8a\u6210\u5ee2\u54c1\u3002\u8981\u52fe\u9078\u55ce\uff1f'); };
   var gradeBoxes = function (attr, on) { var h = ''; for (var g = 0; g < GRADES; g++) h += '<label style="white-space:nowrap;cursor:pointer;color:' + gradeColor(g) + '"><input type="checkbox" ' + attr + '="' + g + '"' + (on(g) ? ' checked' : '') + '> ' + gradeName(g) + '</label> '; return h; };
-  var NAME = {}; AFFIX.forEach(function (a) { NAME[a[0]] = a[1]; });
+  var NAME = {}, ORDER = {}; AFFIX.forEach(function (a, n) { NAME[a[0]] = a[1]; ORDER[a[0]] = n; });
   var P = function () { return (typeof player !== 'undefined' && player && Array.isArray(player.inv)) ? player : null; };
   var cfg = function () {
     var p = P(); if (!p) return { sell: {}, store: {}, junk: {}, sellEn: -1, storeEn: -1, junkEn: -1, sellG: -1, storeG: {}, junkG: {}, quickG: {} };
@@ -2521,9 +2521,11 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
   var why = function (i, kind) {
     if (!i || !DB.items[i.id]) return '';
     var g = cfg(), set = kind === 'store' ? g.store : kind === 'junk' ? g.junk : g.sell, en = Number(kind === 'store' ? g.storeEn : kind === 'junk' ? g.junkEn : g.sellEn);
-    for (var n = 0; n < AFFIX.length; n++) { var k = AFFIX[n][0]; if (set[k] && has(i, k)) return NAME[k]; }
-    var gr = gradeOf(i);
-    if (gr >= 0 && (kind === 'store' ? g.storeG[gr] : kind === 'junk' ? gradeHit(g.junkG, i) : Number(g.sellG) >= 0 && gr >= Number(g.sellG))) return '\u54c1\u968e ' + gradeName(gr);
+    
+    var hit = AFFIX.length; for (var k in set) if (set[k] && ORDER[k] < hit && has(i, k)) hit = ORDER[k];
+    if (hit < AFFIX.length) return AFFIX[hit][1];
+    var gr = kind !== 'store' && kind !== 'junk' && !(Number(g.sellG) >= 0) ? -1 : gradeOf(i);
+    if (gr >= 0 && (kind === 'store' ? g.storeG[gr] : kind === 'junk' ? gradeHit(g.junkG, i) : gr >= Number(g.sellG))) return '\u54c1\u968e ' + gradeName(gr);
     var d = DB.items[i.id];
     if (en >= 0 && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && (kind === 'junk' ? (Number(i.en) || 0) <= en : (Number(i.en) || 0) >= en)) return (kind === 'junk' ? '+' + en + ' \u4ee5\u4e0b' : '+' + en + ' \u4ee5\u4e0a');
     return '';
@@ -2531,7 +2533,7 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
   var blocked = function (i, kind) { return !!why(i, kind); };
   var count = function (kind) { var g = cfg(), set = kind === 'store' ? g.store : kind === 'junk' ? g.junk : g.sell; return Object.keys(set).filter(function (k) { return set[k]; }).length + (kind === 'store' ? Object.keys(g.storeG).filter(function (k) { return g.storeG[k]; }).length : kind === 'junk' ? Object.keys(g.junkG).filter(function (k) { return g.junkG[k]; }).length : Number(g.sellG) >= 0 ? 1 : 0) + (Number(kind === 'store' ? g.storeEn : kind === 'junk' ? g.junkEn : g.sellEn) >= 0 ? 1 : 0); };
   
-  var autoJunk = function (i) { var d = i && DB.items[i.id]; return !!(d && !i.lock && !d.noSell && !d.noJunk && !i._userKeep && !blocked(i, 'sell') && why(i, 'junk')); };
+  var autoJunk = function (i, clear) { var d = i && DB.items[i.id]; return !!(d && !i.lock && !d.noSell && !d.noJunk && !i._userKeep && (clear || !blocked(i, 'sell')) && why(i, 'junk')); };   
 
   
   var tmp = [];
@@ -2584,15 +2586,16 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
   if (typeof W._autoSellDecision === 'function') {
     var oDec = W._autoSellDecision;
     W._autoSellDecision = function (i, r) {
-      if (blocked(i, 'sell')) return { sell: false };
-      var rr = r || (typeof getAutoSellRules === 'function' ? getAutoSellRules() : null), d = i && DB.items[i.id];
+      var d = i && DB.items[i.id];
+      if (!d || i.lock || d.noSell || d.noJunk || i._userKeep || blocked(i, 'sell')) return { sell: false };   
+      var rr = r || (typeof getAutoSellRules === 'function' ? getAutoSellRules() : null);
       if (rr && gradeOff(rr, gradeOf(i)) && !(!rr.grades && (rr.overrides || {})[i.id])) return { sell: false };   
-      if (rr && rr.overrides && rr.overrides[i.id] !== 'keep' && autoJunk(i)) return { sell: true, qty: Number(i.cnt) || 1 };
+      if (rr && rr.overrides && rr.overrides[i.id] !== 'keep' && autoJunk(i, true)) return { sell: true, qty: Number(i.cnt) || 1 };
       if (rr && rr.parts && d && typeof _asEquipType === 'function' && _asEquipType(d)) {
         var ck = ''; try { ck = equipCatKey(i.id, d); } catch (e) {}
         if (ck && rr.parts[ck] === false) return { sell: false };
       }
-      return oDec.apply(this, arguments);
+      return oDec.call(this, i, rr || r, arguments[2]);   
     };
   }
   if (typeof W.autoSellJunk === 'function') W.autoSellJunk = guarded('sell', W.autoSellJunk);
