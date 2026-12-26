@@ -13,7 +13,7 @@
 
   
   var ITEMS = {
-    afk_dream_crystal: { n: '夢艷結晶', c: 'text-fuchsia-300', d: '惡夢裡開出的花，凝成一顆妖豔的結晶，摸起來仍是溫的。昇華支配的材料。（席琳夢域鏡：一般怪隨機掉落、頭目必掉）' },
+    afk_dream_crystal: { n: '夢艷結晶', c: 'text-fuchsia-300', d: '惡夢裡開出的花，凝成一顆妖豔的結晶，摸起來仍是溫的。昇華支配的材料。（席琳夢域鏡：一般怪機率跟席琳結晶一樣、頭目必掉）' },
     afk_hell_essence: { n: '地獄精華', c: 'text-red-400', d: '地獄之主心臟裡淬出的一滴精華，靠近時能聽見遙遠的哀嚎。昇華支配的材料；20 個可在哈瑪大師合成至暗星塵。（席琳夢域鏡頭目必掉）' },
     afk_contempt_earth: { n: '滅魔蔑視水晶(地)', c: 'text-amber-300', d: '吞下安塔瑞斯怒火的大地水晶，對一切魔力都不屑一顧。昇華支配的材料。（被侵蝕的瘋狂安塔瑞斯、席琳夢域鏡 80 級以上的頭目；碎片 100 個合成）' },
     afk_contempt_water: { n: '滅魔蔑視水晶(水)', c: 'text-sky-300', d: '凍住法利昂潮息的水之水晶，對一切魔力都不屑一顧。昇華支配的材料。（破滅的瘋狂法利昂、席琳夢域鏡 80 級以上的頭目；碎片 100 個合成）' },
@@ -443,8 +443,8 @@
           try { _lootMobInfo = { n: m.n, lv: m.lv, boss: !!m.boss }; } catch (e) {}
           try {
             
-            if (m.boss) { gainItem('afk_dream_crystal', 3); gainItem('afk_hell_essence', 1); }
-            else if (Math.random() < 0.10) gainItem('afk_dream_crystal', 1);
+            if (m.boss) { gainItem('afk_dream_crystal', 1); gainItem('afk_hell_essence', 1); }
+            else if (Math.random() < dreamCrystalRate(m)) gainItem('afk_dream_crystal', 1);
             if (m.boss && (m.lv || 0) >= 80) gainItem(CONTEMPT[Math.floor(Math.random() * 4)], 1);
             if (!m.boss && Math.random() < 0.01) gainItem('afk_contempt_shard', 1);   
             if (window.__afkCardPlus && window.__afkCardPlus.platFull()) {   
@@ -557,8 +557,10 @@
       return r;
     } catch (e) { return rate; }
   };
+  
+  function dreamCrystalRate(m) { return partyDropRate(window.__afkCrystalRate(m, 0) * classicDropMult()); }
   window.__afkCrystalRate.TUNE = CRYSTAL;
-  window.__afkDreamHell = { on: dreamOn, applyDream: applyDream, items: Object.keys(ITEMS), illuStat: illuStat, illuMp: ILLU_MP };
+  window.__afkDreamHell = { on: dreamOn, dreamCrystalRate: dreamCrystalRate, applyDream: applyDream, items: Object.keys(ITEMS), illuStat: illuStat, illuMp: ILLU_MP };
   console.log('[AFK-dreamhell] 已啟用：席琳夢域鏡模式（在席琳神殿開啟）');
 })();
 

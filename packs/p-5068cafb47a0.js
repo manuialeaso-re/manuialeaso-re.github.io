@@ -220,6 +220,11 @@
       g: { hp0: 15, hpI: 8, mp0: 3, mpI: 2.5, mr0: 15, mr: 3, ac: 7, er: 4, xd: 4, xh: 3 },
       start: { str: 13, dex: 12, con: 13, int: 11, wis: 10, cha: 8, pts: 8, put: 'str' } }
   };
+  W.AfkAwakenAllows = function (id, cls, base) {   
+    var c = CLS[cls], d = DB.items[id]; if (!c) return base(d, cls); if (!d) return false; var f = d.type === 'wpn' && !d.isArrow ? fam(id) : null;
+    if (cls === 'darkknight' && f && /\u96d9\u5200|\u92fc\u722a/.test(f)) return false;
+    return base(d, c.base) || (f ? WEAPONS[cls].indexOf(f) >= 0 : !!(d.armguard || d.slot === 'shield'));
+  };
   var BY_BASE = {}; Object.keys(CLS).forEach(function (k) { BY_BASE[CLS[k].base] = k; });
   var isAw = function (p) { return !!(p && CLS[p.cls]); };
   var BASE_N = { knight: '\u9a0e\u58eb', mage: '\u6cd5\u5e2b', elf: '\u5996\u7cbe', dark: '\u9ed1\u6697\u5996\u7cbe', illusion: '\u5e7b\u8853\u58eb', dragon: '\u9f8d\u9a0e\u58eb', warrior: '\u6230\u58eb', royal: '\u738b\u65cf' };

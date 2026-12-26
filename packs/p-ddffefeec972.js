@@ -153,12 +153,19 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
  
  const known=new Map(),relicId=id=>{let k=known.get(id);if(k===undefined){k=kind(baseOf(id))==='relic';if(DB.items[baseOf(id)])known.set(id,k);}return k;};   
  const bare=it=>!!(it&&it.uid!=null&&!it.gd&&!it.reGrade&&relicId(it.id));
- function dress(it){const g=red(it),r={g,m:'own',t:0,u:String(it.uid),i:baseOf(it.id),c:'',v:VER,s:''};it.reGrade=g;r.s=seal(it,r);it.gd=r;}
+ const JOBS=['royal','knight','mage','elf','dark','illusion','dragon','warrior','berserker','thunder','paladin','darkknight','runeblade'];   
+ 
+ const NOHOST={8:'summon_cloth',256:'boss_gorun boss_spartoi boss_gate boss_giantking boss_armor37 fill_m07 fill_m32 fill_m52 fill_m61 fill_b03 fill_b06 fill_b28 fill_b62 fill_b70 echo_flame_avatar echo_iv_imp',512:'boss_saka boss_ronin boss_reaper boss_necro fill_m04 fill_m20 fill_m24 fill_m55 fill_b07 fill_b36 fill_b56 fill_b77 fill_b78 r126_036 r126_050 r126_061',2048:'boss_skelwar fill_m25 fill_m43 fill_b17 fill_b22 fill_b42 fill_b66 fill_b75 echo_giant_ancient echo_nm_034 echo_de_elder_taimas r126_015 r126_040 r126_065 r126_102',2560:'echo_de_elder_andis echo_sanct_giltas',3840:'echo_ant_earth_wild_dragon',4608:'echo_sanct_cursed_knight echo_iv_deathsword',6656:'echo_iv_hatin echo_pride_vander_mob echo_pride_vander_boss true_dk_flameblade',6912:'echo_ant_giant_white echo_tomb_guardian echo_tomb_guardian_giant',7424:'echo_iv_flameslave echo_flameshadow_guard_baphomet echo_de_king_heruby',7936:'echo_pride_small_phantom'},off=new Map();for(const k in NOHOST)for(const r of NOHOST[k].split(' '))off.set('relic_'+r,+k);
+ function jobFor(id,cls){const d=DB.items[baseOf(id)],can=d?JOBS.filter((j,i)=>!((off.get(baseOf(id))||0)&1<<i)&&(W.AfkAwakenAllows?W.AfkAwakenAllows(baseOf(id),j,reqAllowsClass):reqAllowsClass(d,j))):[];return can.length&&!can.includes(cls)?can[0]:JOBS.includes(cls)?cls:'';}
+ const jobless=it=>!!(it&&it.gd&&it.gd.m==='own'&&!it.gd.c&&honest(it));
+ const need=it=>bare(it)||jobless(it);
+ function dress(it,cls){const c=jobFor(it.id,cls);if(!c)return false;const g=red(it),r={g,m:'own',t:0,u:String(it.uid),i:baseOf(it.id),c,v:VER,s:''};it.reGrade=g;r.s=seal(it,r);it.gd=r;return true;}
  function dressAll(p){
   if(!p||p.classicMode)return 0;let n=0;const add=[];
-  for(const it of p.inv||[])if(bare(it)){for(let k=Math.floor(N(it.cnt)||1);k>1;k--){const x=JSON.parse(JSON.stringify(it));x.uid=uid();x.cnt=1;dress(x);add.push(x);n++;}it.cnt=1;dress(it);n++;}
+  if(!jobFor('',p.cls))return 0;
+  for(const it of p.inv||[])if(need(it)){for(let k=Math.floor(N(it.cnt)||1);k>1;k--){const x=JSON.parse(JSON.stringify(it));x.uid=uid();x.cnt=1;dress(x,p.cls);add.push(x);n++;}it.cnt=1;dress(it,p.cls);n++;}
   if(add.length)p.inv.push(...add);
-  for(const who of [p,...(p.allies||[])])for(const it of Object.values(who&&who.eq||{}))if(bare(it)&&!(N(it.cnt)>1)){dress(it);n++;}
+  for(const who of [p,...(p.allies||[])])for(const it of Object.values(who&&who.eq||{}))if(need(it)&&!(N(it.cnt)>1)&&dress(it,who.cls))n++;
   if(n)try{resetCatchupGainItemIndex();}catch(e){}
   return n;
  }
@@ -177,7 +184,7 @@ else(root.AffixFrozen=root.AffixFrozen||{})[VERSION]=api;
  
  function tidy(){const p=P();if(!p||!p.junkPrefs)return;const live=new Set((p.inv||[]).filter(graded).map(x=>String(x.uid)));for(const k of Object.keys(p.junkPrefs)){const m=/\|G([^|]*)/.exec(k);if(m&&!live.has(m[1]))delete p.junkPrefs[k];}}
  if(typeof W.loadGame==='function'){const o=W.loadGame;W.loadGame=function(){const r=o.apply(this,arguments);try{dressAll(P());tidy();}catch(e){}return r;};glob('loadGame');}
- W.LineageGrade=Object.freeze({LADDER,COLOR,plain,of,sig,honest,lines,texts,dressAll,label:it=>LADDER[of(it)]});
+ W.LineageGrade=Object.freeze({LADDER,COLOR,plain,of,sig,honest,lines,texts,dressAll,jobFor,label:it=>LADDER[of(it)]});
 })(window);
 
 }catch(e){try{console.error("[pack] merged/gear-grade.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

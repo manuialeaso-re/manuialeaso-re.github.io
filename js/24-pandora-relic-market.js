@@ -933,8 +933,17 @@
         } catch (e) {}
     }
 
+    
+    let _wasInGame = false;
+    function _inGame() { return typeof state !== 'undefined' && !!(state && state.running); }
+    function _enterGameWatch() {   
+        let on = _inGame();
+        if (on && !_wasInGame) wanderingBuyerSystemTick();
+        _wasInGame = on;
+    }
+
     function wanderingBuyerSystemTick() {
-        if (typeof DB === 'undefined' || !DB.items || !DB.towns) return;
+        if (typeof DB === 'undefined' || !DB.items || !DB.towns || !_inGame()) return;
         let now = Date.now();
         let bucket = Math.floor(now / CHECK_MS);
         let before = _readState();
@@ -1991,7 +2000,7 @@
     window.pandoraRestoreSharedDiamonds = pandoraRestoreSharedDiamonds;
     window.pandoraListWanderers = function () { return _readState().wanderers.filter(w => _wandererPresent(w)); };   
 
-    setTimeout(wanderingBuyerSystemTick, 1500);
+    setInterval(_enterGameWatch, 1000);
     setInterval(wanderingBuyerSystemTick, 30000);
     setInterval(pandoraRelicBindBoardCountdowns, 1000);
     setInterval(_pinExpiryWatch, 1000);   
