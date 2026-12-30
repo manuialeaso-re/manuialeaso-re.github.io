@@ -40,7 +40,8 @@
     list.forEach(function (id) { keepQuest(id, '\u53e4\u7269\u5287\u60c5\uff0f\u5e38\u99d0\u59d4\u8a17\uff1a' + (i + 1)); });
   });
   var restoredQuests = Object.keys(DEL).filter(function (id) { return !!QUEST_KEEP[id]; });
-  restoredQuests.forEach(function (id) { delete DEL[id]; });
+  
+  var OFF = Object.create(null); restoredQuests.forEach(function (id) { delete DEL[id]; OFF[id] = 1; DB.items[id].afkOff = true; });   
   extra = extra.filter(function (id) { return !QUEST_KEEP[id]; });
   
   
@@ -66,11 +67,9 @@
       (r.req || []).forEach(function (q) {
         var id = q && q.id, m = DB.items[id]; if (!m || id === 'gold' || m.ttmiPolyRemoved || m.gmOnly) return;
         var uses = CRAFT_KEEP[id] || (CRAFT_KEEP[id] = []); if (uses.indexOf(r.result) < 0) uses.push(r.result);
-        if (DEL[id]) { delete DEL[id]; restoredCraft.push(id); changed = true; }
       });
     });
   }
-  extra = extra.filter(function (id) { return !CRAFT_KEEP[id]; });
   
   
   Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (!d || QUEST_KEEP[id] || !/^\u5931\u53bb\u6c23\u606f\u7684 ?\u5c01\u5370\u7684\u50b2\u6162\u4e4b\u5854([2-9]|10)\u6a13\u50b3\u9001\u7b26/.test(String(d.n || ''))) return; delete CRAFT_KEEP[id]; if (!DEL[id]) { DEL[id] = 1; extra.push(id); } });
@@ -91,7 +90,7 @@
         var L = t[m]; if (!Array.isArray(L)) return;
         for (var i = L.length - 1; i >= 0; i--) {
           var e = L[i], id = idOf(e);
-          if (DEL[id] || PET[id]) { L.splice(i, 1); stats.removed++; continue; }
+          if (DEL[id] || PET[id] || OFF[id]) { L.splice(i, 1); stats.removed++; continue; }
           if (RED[id] && Array.isArray(e) && typeof e[1] === 'number' && !done.has(e)) { e[1] = round(e[1]); done.add(e); stats.reduced++; }
           if (MIN1[id] && Array.isArray(e) && typeof e[1] === 'number' && e[1] < 1) { e[1] = 1; done.add(e); }   
         }
@@ -100,12 +99,17 @@
   };
   
   var purged = false;
+  var gone = function (id) { return !!(DEL[id] || OFF[id]); };
+  
+  if (typeof W.pandoraBuyOrderAllowed === 'function') { var oAllow = W.pandoraBuyOrderAllowed; W.pandoraBuyOrderAllowed = function (id) { return gone(id) ? false : oAllow.apply(this, arguments); }; }
+  if (typeof W._pandoraStock === 'function') { var oStock = W._pandoraStock; W._pandoraStock = function (nowT, market) { try { if (market && market.buyOrder && gone(market.buyOrder.id)) market.buyOrder = null; } catch (e) {} return oStock.apply(this, arguments); }; }
   var purge = function () {
-    try { var A = W.AFK_TTMI_ITEMS; if (A && A.purge && !purged) { var r = A.purge(DEL); stats.recipes += r.recipes || 0; if (A.unDrop) A.unDrop(PET); } } catch (e) {}
+    try { var AR = W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.recipes; if (AR) for (var j = AR.length - 1; j >= 0; j--) if (AR[j] && (OFF[AR[j].result] || (AR[j].req || []).some(function (q) { return q && OFF[q.id]; }))) { AR.splice(j, 1); stats.recipes++; } } catch (e) {}
+    try { var A = W.AFK_TTMI_ITEMS; if (A && A.purge && !purged) { var r = A.purge(DEL); stats.recipes += r.recipes || 0; if (A.unDrop) { A.unDrop(PET); A.unDrop(OFF); } } } catch (e) {}
     try {
       if (typeof CRAFT_RECIPES !== 'undefined') Object.keys(CRAFT_RECIPES).forEach(function (npc) {
         var L = CRAFT_RECIPES[npc]; if (!Array.isArray(L)) return;
-        for (var i = L.length - 1; i >= 0; i--) { var r = L[i]; if (r && (DEL[r.result] || (r.req || []).some(function (q) { return q && DEL[q.id]; }))) { L.splice(i, 1); stats.recipes++; } }
+        for (var i = L.length - 1; i >= 0; i--) { var r = L[i]; if (r && (gone(r.result) || (r.req || []).some(function (q) { return q && gone(q.id); }))) { L.splice(i, 1); stats.recipes++; } }
       });
     } catch (e) {}
     try {
@@ -116,7 +120,7 @@
     } catch (e) {}
     try {
       if (typeof MISC_CAT_ITEMS !== 'undefined') Object.keys(MISC_CAT_ITEMS).forEach(function (k) { var L = MISC_CAT_ITEMS[k]; for (var i = L.length - 1; i >= 0; i--) if (DEL[L[i]]) { delete MISC_ITEM_CAT[L[i]]; L.splice(i, 1); stats.misc++; } });
-      if (typeof OBTAINABLE_MISC !== 'undefined') Object.keys(DEL).forEach(function (id) { delete OBTAINABLE_MISC[id]; });
+      if (typeof OBTAINABLE_MISC !== 'undefined') Object.keys(DEL).concat(Object.keys(OFF)).forEach(function (id) { delete OBTAINABLE_MISC[id]; });
     } catch (e) {}
     try {
       if (typeof EQUIP_CAT_ITEMS !== 'undefined') Object.keys(EQUIP_CAT_ITEMS).forEach(function (k) { var L = EQUIP_CAT_ITEMS[k]; if (!Array.isArray(L)) return; for (var i = L.length - 1; i >= 0; i--) if (DEL[L[i]]) { delete EQUIP_ITEM_CAT[L[i]]; L.splice(i, 1); stats.equip++; } });
@@ -150,14 +154,14 @@
   var addDrops = function () {
     try {
       if (typeof MOB_DROPS === 'undefined' || (typeof player !== 'undefined' && player && player.classicMode)) return;
-      ADD_1120.forEach(function (a) { if (!DB.items[a[1]] || DEL[a[1]]) return; var L = MOB_DROPS[a[0]] || (MOB_DROPS[a[0]] = []); if (!L.some(function (e) { return e && e[0] === a[1]; })) { var ne = [a[1], Math.max(1, a[2])]; done.add(ne); L.push(ne); } });
+      ADD_1120.forEach(function (a) { if (!DB.items[a[1]] || DEL[a[1]] || OFF[a[1]]) return; var L = MOB_DROPS[a[0]] || (MOB_DROPS[a[0]] = []); if (!L.some(function (e) { return e && e[0] === a[1]; })) { var ne = [a[1], Math.max(1, a[2])]; done.add(ne); L.push(ne); } });
       tables();
       if (typeof W.__afkDexCacheBump === 'function') W.__afkDexCacheBump();
     } catch (e) {}
   };
   
   
-  var OPT = function (id) { var d = DB.items[id]; return !!(d && d.lmDropOptional); };
+  var OPT = function (id) { var d = DB.items[id]; return !!(OFF[id] || d && d.lmDropOptional); };
   var colPurge = function () {
     try {
       if (typeof EQUIP_CAT_ITEMS !== 'undefined') Object.keys(EQUIP_CAT_ITEMS).forEach(function (k) { var L = EQUIP_CAT_ITEMS[k]; if (!Array.isArray(L)) return; for (var i = L.length - 1; i >= 0; i--) if (DEL[L[i]] || OPT(L[i])) { try { delete EQUIP_ITEM_CAT[L[i]]; } catch (e) {} L.splice(i, 1); } });
@@ -183,10 +187,11 @@
       try { (0, eval)(fn + ' = window.' + fn); } catch (e) {}
     });
   };
+  var srcText = function () { var X = W.AFK_DEX_EXTRA; if (X && X.acq) Object.keys(OFF).forEach(function (id) { X.acq(id, '\u5947\u5ca9\u300c\u53e4\u7269\u5b78\u8005 \u585e\u52d2\u65af\u300d\u7684\u59d4\u8a17\u5728\u6536\u9019\u500b\u6642\uff0c\u6253\u5012\u4e00\u822c\u602a\u6709\u6a5f\u6703\u6389\uff0c\u6536\u9f4a\u5c31\u4e0d\u518d\u6389\u3002'); }); };
   var run = function () { try { tables(); purge(); pets(); notes(); addDrops(); colPurge(); } catch (e) { console.warn('[AFK-dropcut]', e); } };
   run();
-  W.addEventListener('load', function () { try { tables(); } catch (e) {} setTimeout(function () { addDrops(); colPurge(); wrapReg(); }, 600); setTimeout(function () { wrapReg(); colPurge(); }, 3000); });
-  W.__afkDropCut = { EXTRA: extra, DEL: DEL, RED: RED, PET: PET, K: K, stats: stats, run: run, data: DATA, questProtected: QUEST_KEEP, restoredQuestItems: restoredQuests, craftProtected: CRAFT_KEEP, restoredCraftItems: restoredCraft };
+  W.addEventListener('load', function () { try { tables(); } catch (e) {} setTimeout(function () { addDrops(); colPurge(); wrapReg(); srcText(); }, 600); setTimeout(function () { wrapReg(); colPurge(); }, 3000); });
+  W.__afkDropCut = { EXTRA: extra, DEL: DEL, OFF: OFF, RED: RED, PET: PET, K: K, stats: stats, run: run, data: DATA, questProtected: QUEST_KEEP, restoredQuestItems: restoredQuests, craftProtected: CRAFT_KEEP, restoredCraftItems: restoredCraft };
 })();
 
 }catch(e){try{console.error("[pack] afk-dropcut.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

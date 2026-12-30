@@ -410,7 +410,7 @@ window.__AFK_TTMI_ICON_FB = {"i551.jpg":"assets/icons/items/\u7ffc\u9f8d\u4e4b\u
     } else if(action==='exchange') {
       if(silent||!DB.items[d.ttmiResult])return false;give(d.ttmiResult,1);
     } else if(action==='box') {
-      if(silent)return false;var row=rows[id],out=(row.contents||[]).filter(function(x){var dd=DB.items[resolve(x.sourceId)];return resolve(x.sourceId)&&!(dd&&(dd.ttmiRiftOnly||dd.gmOnly||(dd.ttmiEvent&&!dd.ttmiCurated)));});
+      if(silent)return false;var row=rows[id],out=(row.contents||[]).filter(function(x){var dd=DB.items[resolve(x.sourceId)];return resolve(x.sourceId)&&!(dd&&(dd.ttmiRiftOnly||dd.gmOnly||dd.afkOff||(dd.ttmiEvent&&!dd.ttmiCurated)));});
       if(!out.length){say('\u300c'+esc(d.n)+'\u300d\u88e1\u7684\u7269\u54c1\u5df2\u96a8\u6d3b\u52d5\u7d50\u675f\u800c\u5931\u6548\uff0c\u7121\u6cd5\u958b\u555f\u3002',silent);return false;}
       var ready=player.ttmiBoxes=player.ttmiBoxes||{};
       if(d.ttmiBoxCooldown&&ready[id]>Date.now()){say('\u5c01\u5370\u5c1a\u672a\u91cd\u65b0\u51dd\u805a\uff0c\u518d\u7b49\u7b49\u5427\u3002',silent);return false;}
@@ -630,7 +630,7 @@ window.__AFK_TTMI_ICON_FB = {"i551.jpg":"assets/icons/items/\u7ffc\u9f8d\u4e4b\u
   });})();
   var giftPool=null;
   function openGift(it,d,silent){
-    if(!giftPool)giftPool=imported.filter(function(id){var x=DB.items[id];return x&&x.ttmiMaterial&&!x.ttmiEvent&&!x.ttmiRiftOnly&&!x.gmOnly&&price(id)>0&&isFinite(price(id));});
+    if(!giftPool)giftPool=imported.filter(function(id){var x=DB.items[id];return x&&x.ttmiMaterial&&!x.afkOff&&!x.ttmiEvent&&!x.ttmiRiftOnly&&!x.gmOnly&&price(id)>0&&isFinite(price(id));});
     if(!giftPool.length)return false;
     var want=d.giftValue||0,got=0,bag=Object.create(null),guard=0;
     while(got<=want&&guard++<500){var id=giftPool[randomInt(0,giftPool.length-1)],pr=price(id),n=Math.max(1,Math.min(50,Math.ceil((want-got+1)*0.25/pr)));bag[id]=(bag[id]||0)+n;got+=pr*n;}

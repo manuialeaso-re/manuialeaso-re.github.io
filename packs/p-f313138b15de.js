@@ -411,6 +411,7 @@
   var noviceDrop = function (m) {
     var p = P(); if (!p || !m || m.boss || m.race === '\u5efa\u7bc9' || m._train || m._rd || m._solo) return;
     var map = (typeof mapState !== 'undefined' && mapState) ? String(mapState.current || '') : '';
+    try { if (W.__afkDimRiftOn && W.__afkDimRiftOn()) return; } catch (e) {}   
     if (!map || /^town_/.test(map) || map === 'time_room' || map === 'growth_mushroom' || (DB.towns && DB.towns[map])) return;   
     if (Math.random() >= NOVICE_RATE) return;
     var need = noviceNeed(); if (!need.length) return;

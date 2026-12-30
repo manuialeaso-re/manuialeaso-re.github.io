@@ -126,7 +126,10 @@
   }
 
   function startRestore() {
+    
+    var old = document.getElementById('afk-fsv-file'); if (old) old.remove();
     var input = document.createElement('input');
+    input.id = 'afk-fsv-file'; input.style.display = 'none'; document.body.appendChild(input);
     input.type = 'file';
     input.accept = '.json,.txt,application/json,text/plain';
     input.onchange = function () {

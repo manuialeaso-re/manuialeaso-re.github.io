@@ -1212,7 +1212,8 @@ window.__afkRelic126SpecFn = function (K) {
   };
   var save = function () { try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} };
   var pick = function () {
-    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    var last = document.getElementById('afk-face-file'); if (last) last.remove();   
+    var inp = document.createElement('input'); inp.id = 'afk-face-file'; inp.style.display = 'none'; document.body.appendChild(inp); inp.type = 'file'; inp.accept = 'image/*';
     inp.onchange = function () {
       var f = inp.files && inp.files[0]; if (!f) return;
       if (f.size > 20 * 1024 * 1024) { alert('\u5716\u7247\u592a\u5927\uff08\u8d85\u904e 20MB\uff09\u3002'); return; }

@@ -798,7 +798,7 @@
   var TUNE = W.__afkKurtTune = W.__afkKurtTune || { lvAdd: 8, dmgMult: 1, royalMult: 1.3 };
   var MARK_EVERY = 450, MARK_DELAY = 50, SUMMON_AT = [0.7, 0.4];
   var ORDER = 'afk_kurt_order', SCROLL = 'afk_kurt_guard', HELM = 'afk_kurt_helm';
-  var BOX = 'ttmi_13986', GEAR = ['hlm_kurt', 'amr_kurt', 'arm_97', 'arm_101'];
+  var GEAR = ['hlm_kurt', 'amr_kurt', 'arm_97', 'arm_101'];
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
   var tk = function () { return Number(S().ticks) || 0; };
@@ -1096,8 +1096,6 @@
           m._kurtPaid = true;
           var L = m._kurtL || 30, got = [];
           gainItem(ORDER, 1, true, true); got.push(DB.items[ORDER].n);
-          var br = L < 40 ? 0.10 : L < 80 ? 0.25 : 0.5;
-          if (DB.items[BOX] && Math.random() < br) { gainItem(BOX, 1, true, true); got.push(DB.items[BOX].n); }
           GEAR.forEach(function (id) { if (DB.items[id] && Math.random() < 0.02) { gainItem(id, 1, true, true); got.push(DB.items[id].n); } });
           sys('<span class="text-amber-300">\u514b\u7279\u7559\u4e0b\u4e86\uff1a' + got.join('\u3001') + '</span>');
           end('kill');
